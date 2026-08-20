@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from corsheaders.defaults import default_headers
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -206,6 +207,11 @@ DEV_CORS_ORIGINS = [
 CORS_ALLOWED_ORIGINS = get_env_list('CORS_ALLOWED_ORIGINS', ','.join(DEV_CORS_ORIGINS))
 CSRF_TRUSTED_ORIGINS = get_env_list('CSRF_TRUSTED_ORIGINS', ','.join(DEV_CORS_ORIGINS))
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = tuple(default_headers) + (
+    "idempotency-key",
+    "x-chat-locale",
+    "last-event-id",
+)
 
 API_SESSION_GATE_ENABLED = get_env_bool('API_SESSION_GATE_ENABLED', False)
 API_SESSION_COOKIE_AGE = int(os.getenv('API_SESSION_COOKIE_AGE', '3600'))
@@ -287,11 +293,18 @@ LOGGING = {
             'format': '{levelname} {message}',
             'style': '{',
         },
+        'ai_chat_json': {
+            '()': 'ai_chat.logging_utils.JSONMessageFormatter',
+        },
     },
     'handlers': {
         'console': {
             'class': 'logging.StreamHandler',
             'formatter': 'verbose',
+        },
+        'ai_chat_console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'ai_chat_json',
         },
     },
     'root': {
@@ -315,6 +328,11 @@ LOGGING = {
         'financials': {
             'handlers': ['console'],
             'level': 'DEBUG' if DEBUG else 'INFO',
+        },
+        'ai_chat.runtime': {
+            'handlers': ['ai_chat_console'],
+            'level': 'INFO',
+            'propagate': False,
         },
         'news': {
             'handlers': ['console'],
@@ -441,8 +459,14 @@ AI_CHAT_V2_INFLIGHT_TTL_SEC = int(os.getenv("AI_CHAT_V2_INFLIGHT_TTL_SEC", "300"
 AI_CHAT_V2_INFLIGHT_MARGIN_SEC = int(os.getenv("AI_CHAT_V2_INFLIGHT_MARGIN_SEC", "30"))
 AI_CHAT_V2_ASYNC_EXECUTION = os.getenv("AI_CHAT_V2_ASYNC_EXECUTION", "true").lower() in ("1", "true", "yes", "on")
 AI_CHAT_V2_SSE_MAX_SEC = int(os.getenv("AI_CHAT_V2_SSE_MAX_SEC", "60"))
-AI_CHAT_LOG_RETENTION_DAYS = int(os.getenv("AI_CHAT_LOG_RETENTION_DAYS", "90"))
 AI_CHAT_RETENTION_BATCH_SIZE = int(os.getenv("AI_CHAT_RETENTION_BATCH_SIZE", "500"))
+AI_CHAT_HISTORY_RETENTION_DAYS = os.getenv("AI_CHAT_HISTORY_RETENTION_DAYS", "").strip() or None
+AI_CHAT_USAGE_RETENTION_DAYS = os.getenv("AI_CHAT_USAGE_RETENTION_DAYS", "").strip() or None
+AI_CHAT_RETENTION_APPROVAL_REFERENCE = os.getenv("AI_CHAT_RETENTION_APPROVAL_REFERENCE", "").strip()
+AI_CHAT_LOG_HMAC_KEY = os.getenv("AI_CHAT_LOG_HMAC_KEY", "").strip()
+AI_CHAT_CONVERSATION_PAGE_MAX = int(os.getenv("AI_CHAT_CONVERSATION_PAGE_MAX", "100"))
+AI_CHAT_HISTORY_PAGE_MAX = int(os.getenv("AI_CHAT_HISTORY_PAGE_MAX", "200"))
+AI_CHAT_PAGE_OFFSET_MAX = int(os.getenv("AI_CHAT_PAGE_OFFSET_MAX", "10000"))
 AI_CHAT_R2_ALLOWED_PLANS = tuple(
     item.strip()
     for item in os.getenv("AI_CHAT_R2_ALLOWED_PLANS", "premium,enterprise,internal").split(",")

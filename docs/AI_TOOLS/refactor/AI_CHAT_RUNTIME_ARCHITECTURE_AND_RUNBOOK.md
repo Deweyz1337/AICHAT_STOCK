@@ -117,6 +117,12 @@ duplicate deliveries become no-ops. SSE reads the append-only event ledger and
 does not execute the turn. Clients reconcile with `GET /turns/<id>` and resume
 SSE using `Last-Event-ID` or `?after=<sequence>`.
 
+Conversation and history endpoints are bounded offset pages. They return the
+existing `conversations`/`turns` arrays plus `pagination.limit`, `offset`,
+`next_offset` and `has_more`; default limits are 50 conversations and 100
+turns, with hard caps of 100 and 200. Existing clients can continue reading
+the arrays, while page-aware clients use the `*Page` frontend API helpers.
+
 This queue-based transport is distinct from **R4 semantics**. An R1 structured
 lookup may run on the worker while remaining a deterministic R1 capability. R4
 adds a separately governed multi-step research artifact, budget and completion
@@ -141,8 +147,11 @@ AI_CHAT_QUEUE_RETRY_MAX_SEC=30
 AI_CHAT_CELERY_VISIBILITY_TIMEOUT_SEC=3600
 AI_CHAT_TASK_SOFT_TIME_LIMIT=120
 AI_CHAT_TASK_TIME_LIMIT=180
-AI_CHAT_LOG_RETENTION_DAYS=90
 AI_CHAT_RETENTION_BATCH_SIZE=500
+AI_CHAT_HISTORY_RETENTION_DAYS=
+AI_CHAT_USAGE_RETENTION_DAYS=
+AI_CHAT_RETENTION_APPROVAL_REFERENCE=
+AI_CHAT_PAGE_OFFSET_MAX=10000
 AI_CHAT_V2_SSE_MAX_SEC=60
 AI_CHAT_R2_ALLOWED_PLANS=premium,enterprise,internal
 ```
@@ -172,12 +181,35 @@ AI_CHAT_R2_ALLOWED_PLANS=premium,enterprise,internal
     --age-seconds 30 --limit 100
   ```
 
+### Retention purge (fail-closed)
+
+Application log retention is owned by the host journald/logrotate policy and
+must be verified separately; it is never a default for database history. The
+Chat purge command is dry-run by default and
+reports terminal turns plus the event/evidence/usage rows that would be
+cascaded, and conversations that would become empty. Database execution is
+blocked unless history and usage periods are both configured, equal (the
+current `ChatTurn` cascade contract), an explicit approval reference is
+provided, and `governance_matrix.v1.yaml` is approved:
+
+```bash
+python manage.py purge_chat_history --tenant-key public --history-days 90 --usage-days 90
+python manage.py purge_chat_history --history-days 90 --usage-days 90 \
+  --tenant-key public --approval-reference TICKET-123 --execute
+```
+
+Use `--all-tenants --confirm-all-tenants` only for an explicitly approved
+global operation. An empty/null period or a non-approved governance matrix always fails closed;
+there is no executable 90-day default.
+
 - Repeat recovery in bounded batches and inspect worker logs. Do not mutate
   statuses or delete event/evidence/usage ledgers by hand.
 - Chat request/worker logs use structured fields (`chat_event`, `turn_id`,
-  redacted scope digest, capability and status) and deliberately omit input,
+  redacted scope digest, capability and status). Lifecycle events include
+  `queue_published`, `worker_deferred` (bounded attempt/countdown),
+  `worker_cancelled`, and terminal `worker_failed` error codes. They deliberately omit input,
   answer text, tokens and provider payloads. Retention is explicit: inspect
-  with `python manage.py purge_chat_history` (dry-run by default), then use
+  with `python manage.py purge_chat_history --tenant-key <tenant>` (dry-run by default), then use
   `--execute` only after reviewing the counts. Only completed/failed/cancelled
   turns older than the configured window are removed; pending/running turns are
   never selected.

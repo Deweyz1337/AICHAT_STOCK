@@ -158,6 +158,18 @@ export interface ChatV2Conversation {
     updated_at: string
 }
 
+export interface ChatV2Pagination {
+    limit: number
+    offset: number
+    next_offset: number | null
+    has_more: boolean
+}
+
+export interface ChatV2PageOptions {
+    limit?: number
+    offset?: number
+}
+
 export interface ChatV2TurnInput {
     text: string
     idempotency_key: string
@@ -235,9 +247,24 @@ export async function getChatV2Skills(): Promise<ChatV2Skill[]> {
     return payload.skills
 }
 
+function pageQuery(options: ChatV2PageOptions = {}): string {
+    const params = new URLSearchParams()
+    if (options.limit !== undefined) params.set('limit', String(options.limit))
+    if (options.offset !== undefined) params.set('offset', String(options.offset))
+    const query = params.toString()
+    return query ? `?${query}` : ''
+}
+
+export async function listChatV2ConversationsPage(options: ChatV2PageOptions = {}): Promise<{
+    conversations: ChatV2Conversation[]
+    pagination: ChatV2Pagination
+}> {
+    const response = await chatFetch(buildChatV2Url(`/conversations${pageQuery(options)}`), { credentials: 'include' })
+    return parseResponse<{ conversations: ChatV2Conversation[]; pagination: ChatV2Pagination }>(response)
+}
+
 export async function listChatV2Conversations(): Promise<ChatV2Conversation[]> {
-    const response = await chatFetch(buildChatV2Url('/conversations'), { credentials: 'include' })
-    const payload = await parseResponse<{ conversations: ChatV2Conversation[] }>(response)
+    const payload = await listChatV2ConversationsPage()
     return payload.conversations
 }
 
@@ -251,12 +278,21 @@ export async function createChatV2Conversation(title = ''): Promise<ChatV2Conver
     return parseResponse<ChatV2Conversation>(response)
 }
 
-export async function listChatV2ConversationTurns(conversationId: string, signal?: AbortSignal): Promise<ChatV2Turn[]> {
+export async function listChatV2ConversationTurnsPage(
+    conversationId: string,
+    options: ChatV2PageOptions = {},
+    signal?: AbortSignal,
+): Promise<{ turns: ChatV2Turn[]; pagination: ChatV2Pagination }> {
     const response = await chatFetch(
-        buildChatV2Url(`/conversations/${encodeURIComponent(conversationId)}/turns`),
+        buildChatV2Url(`/conversations/${encodeURIComponent(conversationId)}/turns${pageQuery(options)}`),
         { credentials: 'include', signal },
     )
-    const payload = await parseResponse<{ turns: ChatV2Turn[] }>(response)
+    const payload = await parseResponse<{ turns: ChatV2Turn[]; pagination: ChatV2Pagination }>(response)
+    return payload
+}
+
+export async function listChatV2ConversationTurns(conversationId: string, signal?: AbortSignal): Promise<ChatV2Turn[]> {
+    const payload = await listChatV2ConversationTurnsPage(conversationId, {}, signal)
     return payload.turns
 }
 

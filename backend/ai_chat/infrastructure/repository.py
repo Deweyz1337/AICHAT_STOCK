@@ -60,7 +60,7 @@ class ChatTurnRepository:
                         title=request.text.strip()[:120],
                         locale=requested_locale,
                     )
-                return ChatTurn.objects.create(
+                turn = ChatTurn.objects.create(
                     tenant_key=auth.tenant_key,
                     principal_id=auth.principal_id,
                     conversation=conversation,
@@ -75,7 +75,15 @@ class ChatTurnRepository:
                     },
                     capability=request.capability_id or "unknown",
                     status=ChatTurn.Status.ADMITTED,
-                ), True
+                )
+                # Conversation ordering represents last activity, including
+                # an admitted turn that has not completed yet. Keep this in
+                # the same transaction as the turn so retries/concurrency do
+                # not expose a stale ordering.
+                ChatConversation.objects.filter(id=conversation.id).update(
+                    updated_at=timezone.now()
+                )
+                return turn, True
         except IntegrityError:
             turn = ChatTurn.objects.get(
                 tenant_key=auth.tenant_key,

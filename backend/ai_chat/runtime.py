@@ -127,4 +127,13 @@ def validate_runtime_config(settings_obj: Any) -> list[str]:
     margin = int(getattr(settings_obj, "AI_CHAT_V2_INFLIGHT_MARGIN_SEC", 0) or 0)
     if enabled and async_execution and ttl < hard_limit + margin:
         errors.append("AI_CHAT_V2_INFLIGHT_TTL_SEC must cover AI_CHAT_TASK_TIME_LIMIT plus AI_CHAT_V2_INFLIGHT_MARGIN_SEC")
+    conversation_page_max = int(getattr(settings_obj, "AI_CHAT_CONVERSATION_PAGE_MAX", 0) or 0)
+    history_page_max = int(getattr(settings_obj, "AI_CHAT_HISTORY_PAGE_MAX", 0) or 0)
+    offset_max = int(getattr(settings_obj, "AI_CHAT_PAGE_OFFSET_MAX", 0) or 0)
+    if conversation_page_max < 1:
+        errors.append("AI_CHAT_CONVERSATION_PAGE_MAX must be >= 1")
+    if history_page_max < 1:
+        errors.append("AI_CHAT_HISTORY_PAGE_MAX must be >= 1")
+    if offset_max < 1:
+        errors.append("AI_CHAT_PAGE_OFFSET_MAX must be >= 1")
     return errors

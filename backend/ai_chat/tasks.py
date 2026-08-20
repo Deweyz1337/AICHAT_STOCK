@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import hashlib
-import json
 import logging
 
 from celery import shared_task
@@ -12,6 +10,7 @@ from ai_chat.application.authorization import ChatAuthorizationError, worker_con
 from ai_chat.application.factory import build_chat_service
 from ai_chat.infrastructure.admission import DjangoCacheAdmission
 from ai_chat.infrastructure.repository import ChatTurnRepository
+from ai_chat.logging_utils import log_chat_event, scope_digest
 from ai_chat.models import ChatTurn
 
 
@@ -19,26 +18,19 @@ LOGGER = logging.getLogger("ai_chat.runtime")
 
 
 def _scope_digest(turn: ChatTurn) -> str:
-    return hashlib.sha256(
-        f"{turn.tenant_key}:{turn.principal_id}".encode("utf-8")
-    ).hexdigest()[:16]
+    return scope_digest(turn.tenant_key, turn.principal_id)
 
 
 def _log_task_event(event: str, turn: ChatTurn, **fields: object) -> None:
-    payload = {
-        "chat_event": event,
-        "turn_id": str(turn.id),
-        "scope": _scope_digest(turn),
-        "capability": turn.capability,
-        "status": turn.status,
+    log_chat_event(
+        LOGGER,
+        event,
+        turn_id=str(turn.id),
+        tenant_key=turn.tenant_key,
+        principal_id=turn.principal_id,
+        capability=turn.capability,
+        status=turn.status,
         **fields,
-    }
-    LOGGER.info(
-        "ai_chat.turn %s",
-        json.dumps(payload, sort_keys=True, separators=(",", ":")),
-        extra={
-            **payload,
-        },
     )
 
 
@@ -86,6 +78,7 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
             "chat_async_runtime_disabled",
             retryable=False,
         )
+        _log_task_event("worker_failed", turn, error_code="CHAT_RUNTIME_DISABLED")
         return {"turn_id": str(turn.id), "status": turn.status}
 
     repository = ChatTurnRepository()
@@ -96,6 +89,7 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
         turn = repository.requeue_running(turn)
     if turn.status == ChatTurn.Status.CANCEL_REQUESTED:
         turn = repository.request_cancel(turn)
+        _log_task_event("worker_cancelled", turn)
         return {"turn_id": str(turn.id), "status": turn.status}
 
     lease = None
@@ -111,10 +105,19 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
                     "principal_inflight_capacity_timeout",
                     retryable=True,
                 )
+                _log_task_event("worker_failed", turn, error_code="QUEUE_TIMEOUT")
                 return {"turn_id": str(turn.id), "status": turn.status}
             base = max(1, int(getattr(settings, "AI_CHAT_QUEUE_RETRY_BASE_SEC", 2)))
             ceiling = max(base, int(getattr(settings, "AI_CHAT_QUEUE_RETRY_MAX_SEC", 30)))
-            raise self.retry(countdown=min(ceiling, base ** max(1, self.request.retries)))
+            countdown = min(ceiling, base ** max(1, self.request.retries))
+            _log_task_event(
+                "worker_deferred",
+                turn,
+                attempt=int(self.request.retries),
+                countdown=int(countdown),
+                redelivered=redelivered,
+            )
+            raise self.retry(countdown=countdown)
         turn = build_chat_service().run(auth, turn)
         _log_task_event("worker_finished", turn)
         return {"turn_id": str(turn.id), "status": turn.status}
