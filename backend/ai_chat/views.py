@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
+import logging
 import secrets
 from typing import Any
 
@@ -24,10 +26,37 @@ from ai_chat.domain.contracts import AuthorizationContext, TurnRequest
 from ai_chat.infrastructure.admission import DjangoCacheAdmission
 from ai_chat.infrastructure.repository import ChatTurnRepository, ConversationNotFound, IdempotencyConflict
 from ai_chat.models import ChatConversation, ChatEvent, ChatTurn
+from ai_chat.runtime import runtime_status
 
 
 _CHAT_BINDING_COOKIE = "tw_chat_session"
 _CHAT_BINDING_SALT = "ai-chat-v2"
+LOGGER = logging.getLogger("ai_chat.runtime")
+
+
+def _scope_digest(auth: AuthorizationContext) -> str:
+    return hashlib.sha256(
+        f"{auth.tenant_key}:{auth.principal_id}".encode("utf-8")
+    ).hexdigest()[:16]
+
+
+def _log_turn_event(event: str, turn: ChatTurn, auth: AuthorizationContext, **fields: object) -> None:
+    # Never include input text, answer text, token values or provider payloads.
+    payload = {
+        "chat_event": event,
+        "turn_id": str(turn.id),
+        "scope": _scope_digest(auth),
+        "capability": turn.capability,
+        "status": turn.status,
+        **fields,
+    }
+    LOGGER.info(
+        "ai_chat.turn %s",
+        json.dumps(payload, sort_keys=True, separators=(",", ":")),
+        extra={
+            **payload,
+        },
+    )
 
 
 async def _auth_context(request: HttpRequest) -> AuthorizationContext:
@@ -42,6 +71,20 @@ async def _auth_context(request: HttpRequest) -> AuthorizationContext:
     else:
         user = await sync_to_async(lambda: getattr(request, "user", None), thread_sensitive=True)()
     is_authenticated = user is not None and getattr(user, "is_authenticated", False)
+    # The main API uses SimpleJWT, while Django's AuthenticationMiddleware
+    # only resolves session cookies.  Chat is an ASGI process and must honor
+    # the same Bearer contract; an invalid Bearer token fails closed rather
+    # than silently becoming a guest/free request.
+    authorization = request.headers.get("Authorization", "")
+    if authorization.lower().startswith("bearer "):
+        try:
+            bearer_user = await sync_to_async(_jwt_user, thread_sensitive=True)(request)
+        except Exception:
+            bearer_user = None
+        if bearer_user is None:
+            raise PermissionError("UNAUTHENTICATED")
+        user = bearer_user
+        is_authenticated = True
     if not is_authenticated:
         session_key = getattr(getattr(request, "session", None), "session_key", None) or "anonymous"
         binding = request.get_signed_cookie(_CHAT_BINDING_COOKIE, salt=_CHAT_BINDING_SALT, default=None)
@@ -61,6 +104,15 @@ async def _auth_context(request: HttpRequest) -> AuthorizationContext:
         service_plan="free",
         locale=locale,
     )
+
+
+def _jwt_user(request: HttpRequest):
+    """Resolve the existing project JWT without adding DRF to the Chat URL surface."""
+
+    from rest_framework_simplejwt.authentication import JWTAuthentication
+
+    result = JWTAuthentication().authenticate(request)
+    return result[0] if result else None
 
 
 def _json_body(request: HttpRequest) -> dict[str, Any]:
@@ -87,9 +139,9 @@ async def health_view(request: HttpRequest) -> JsonResponse:
 async def readiness_view(request: HttpRequest) -> JsonResponse:
     if request.method != "GET":
         return JsonResponse({"error": {"code": "METHOD_NOT_ALLOWED"}}, status=405)
-    ready = await sync_to_async(_database_ready, thread_sensitive=True)()
-    status = 200 if ready else 503
-    return JsonResponse({"status": "ready" if ready else "not_ready", "database": "ok" if ready else "unavailable"}, status=status)
+    runtime = await sync_to_async(runtime_status, thread_sensitive=True)()
+    status = 200 if runtime["ready"] else 503
+    return JsonResponse({"status": "ready" if runtime["ready"] else "not_ready", **runtime}, status=status)
 
 
 async def capabilities_view(request: HttpRequest) -> JsonResponse:
@@ -99,6 +151,11 @@ async def capabilities_view(request: HttpRequest) -> JsonResponse:
     try:
         auth = await _auth_context(request)
     except PermissionError:
+        # An explicitly supplied credential must never silently become the
+        # anonymous catalog. This also covers malformed/non-Bearer auth
+        # headers; guest fallback is reserved for requests without credentials.
+        if request.headers.get("Authorization"):
+            return JsonResponse({"error": {"code": "UNAUTHENTICATED"}}, status=401)
         auth = None
     response = JsonResponse(
         {
@@ -140,9 +197,25 @@ async def conversations_view(request: HttpRequest) -> JsonResponse:
             return JsonResponse({"error": {"code": "INVALID_REQUEST"}}, status=400)
         conversation = await sync_to_async(repository.create_conversation, thread_sensitive=True)(auth, str(payload.get("title") or ""))
         return JsonResponse(_conversation_payload(conversation), status=201)
-    conversations = await sync_to_async(list, thread_sensitive=True)(repository.list_conversations(auth))
-    payload = await sync_to_async(lambda: [_conversation_payload(item) for item in conversations], thread_sensitive=True)()
-    return JsonResponse({"conversations": payload})
+    try:
+        limit, offset = _page_params(request, default_limit=50, max_limit=100)
+    except ValueError:
+        return JsonResponse({"error": {"code": "INVALID_REQUEST"}}, status=400)
+    conversations = await sync_to_async(list, thread_sensitive=True)(repository.list_conversations(auth, limit, offset))
+    has_more = len(conversations) > limit
+    page = conversations[:limit]
+    payload = await sync_to_async(lambda: [_conversation_payload(item) for item in page], thread_sensitive=True)()
+    return JsonResponse(
+        {
+            "conversations": payload,
+            "pagination": {
+                "limit": limit,
+                "offset": offset,
+                "next_offset": offset + limit if has_more else None,
+                "has_more": has_more,
+            },
+        }
+    )
 
 
 async def conversation_turns_view(request: HttpRequest, conversation_id: str) -> JsonResponse:
@@ -155,9 +228,23 @@ async def conversation_turns_view(request: HttpRequest, conversation_id: str) ->
     exists = await sync_to_async(_owns_conversation, thread_sensitive=True)(conversation_id, auth)
     if not exists:
         return JsonResponse({"error": {"code": "NOT_FOUND"}}, status=404)
-    turns = await sync_to_async(_conversation_turns, thread_sensitive=True)(conversation_id, auth)
+    try:
+        limit, offset = _page_params(request, default_limit=100, max_limit=200)
+    except ValueError:
+        return JsonResponse({"error": {"code": "INVALID_REQUEST"}}, status=400)
+    turns, has_more = await sync_to_async(_conversation_turns, thread_sensitive=True)(conversation_id, auth, limit, offset)
     payload = await sync_to_async(lambda: [_turn_payload(item) for item in turns], thread_sensitive=True)()
-    return JsonResponse({"turns": payload})
+    return JsonResponse(
+        {
+            "turns": payload,
+            "pagination": {
+                "limit": limit,
+                "offset": offset,
+                "next_offset": offset + limit if has_more else None,
+                "has_more": has_more,
+            },
+        }
+    )
 
 
 async def create_turn_view(request: HttpRequest) -> JsonResponse:
@@ -231,6 +318,7 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
         return JsonResponse({"error": {"code": "IDEMPOTENCY_CONFLICT", "retryable": False}}, status=409)
     except ConversationNotFound:
         return JsonResponse({"error": {"code": "NOT_FOUND"}}, status=404)
+    _log_turn_event("admitted", turn, auth, turn_created=created)
     if getattr(settings, "AI_CHAT_V2_ASYNC_EXECUTION", True) and turn.status in {
         ChatTurn.Status.ADMITTED,
         ChatTurn.Status.QUEUED,
@@ -248,6 +336,7 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
 
                 await sync_to_async(enqueue_chat_turn, thread_sensitive=True)(str(turn.id))
         except Exception:
+            _log_turn_event("queue_publish_failed", turn, auth)
             # Keep the durable turn pending.  Broker publication has an
             # ambiguous outcome (the broker may have accepted the message
             # before the client observed an exception), so marking the turn
@@ -391,16 +480,32 @@ def _owns_conversation(conversation_id: str, auth: AuthorizationContext) -> bool
     ).exists()
 
 
-def _conversation_turns(conversation_id: str, auth: AuthorizationContext) -> list[ChatTurn]:
-    return list(
+def _conversation_turns(
+    conversation_id: str,
+    auth: AuthorizationContext,
+    limit: int = 100,
+    offset: int = 0,
+) -> tuple[list[ChatTurn], bool]:
+    rows = list(
         ChatTurn.objects.filter(
             conversation_id=conversation_id,
             tenant_key=auth.tenant_key,
             principal_id=auth.principal_id,
         )
         .prefetch_related("evidence")
-        .order_by("created_at")
+        .order_by("created_at", "id")[offset : offset + limit + 1]
     )
+    return rows[:limit], len(rows) > limit
+
+
+def _page_params(request: HttpRequest, *, default_limit: int, max_limit: int) -> tuple[int, int]:
+    raw_limit = request.GET.get("limit", str(default_limit))
+    raw_offset = request.GET.get("offset", "0")
+    limit = int(raw_limit)
+    offset = int(raw_offset)
+    if limit < 1 or limit > max_limit or offset < 0:
+        raise ValueError("invalid pagination")
+    return limit, offset
 
 
 def _events_after(turn_id: str, sequence: int) -> list[ChatEvent]:
@@ -439,7 +544,10 @@ def _conversation_payload(conversation) -> dict[str, Any]:
         "status": conversation.status,
         "title": conversation.title,
         "locale": conversation.locale,
-        "turn_count": conversation.turns.count(),
+        # list_conversations annotates this count in the same query; the
+        # fallback keeps create-conversation responses correct without an
+        # extra query in the paginated list path.
+        "turn_count": getattr(conversation, "turn_count", 0),
         "created_at": conversation.created_at.isoformat(),
         "updated_at": conversation.updated_at.isoformat(),
     }

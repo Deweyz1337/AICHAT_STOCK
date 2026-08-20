@@ -32,7 +32,10 @@ async function ensureApiSession(): Promise<void> {
 // Attach Bearer token to every request
 apiClient.interceptors.request.use((config) => {
     const token = useAuthStore.getState().accessToken
-    if (token) {
+    const isAuthEndpoint = config.url?.includes('/auth/login')
+        || config.url?.includes('/auth/register')
+        || config.url?.includes('/auth/refresh')
+    if (token && !isAuthEndpoint) {
         config.headers.Authorization = `Bearer ${token}`
     }
 

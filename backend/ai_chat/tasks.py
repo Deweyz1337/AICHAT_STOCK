@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import hashlib
+import json
+import logging
+
 from celery import shared_task
 from celery.exceptions import Retry
 from django.conf import settings
@@ -9,6 +13,33 @@ from ai_chat.application.factory import build_chat_service
 from ai_chat.infrastructure.admission import DjangoCacheAdmission
 from ai_chat.infrastructure.repository import ChatTurnRepository
 from ai_chat.models import ChatTurn
+
+
+LOGGER = logging.getLogger("ai_chat.runtime")
+
+
+def _scope_digest(turn: ChatTurn) -> str:
+    return hashlib.sha256(
+        f"{turn.tenant_key}:{turn.principal_id}".encode("utf-8")
+    ).hexdigest()[:16]
+
+
+def _log_task_event(event: str, turn: ChatTurn, **fields: object) -> None:
+    payload = {
+        "chat_event": event,
+        "turn_id": str(turn.id),
+        "scope": _scope_digest(turn),
+        "capability": turn.capability,
+        "status": turn.status,
+        **fields,
+    }
+    LOGGER.info(
+        "ai_chat.turn %s",
+        json.dumps(payload, sort_keys=True, separators=(",", ":")),
+        extra={
+            **payload,
+        },
+    )
 
 
 def _authorization_for(turn: ChatTurn):
@@ -22,7 +53,9 @@ def _authorization_for(turn: ChatTurn):
     name="ai_chat.tasks.execute_chat_turn_task",
     acks_late=True,
     reject_on_worker_lost=True,
-    max_retries=12,
+    max_retries=getattr(settings, "AI_CHAT_QUEUE_MAX_RETRIES", 12),
+    soft_time_limit=getattr(settings, "AI_CHAT_TASK_SOFT_TIME_LIMIT", 120),
+    time_limit=getattr(settings, "AI_CHAT_TASK_TIME_LIMIT", 180),
 )
 def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
     try:
@@ -36,6 +69,23 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
         ChatTurn.Status.CANCELLED,
     }
     if turn.status in terminal:
+        return {"turn_id": str(turn.id), "status": turn.status}
+
+    _log_task_event("worker_started", turn, redelivered=bool((getattr(self.request, "delivery_info", {}) or {}).get("redelivered")))
+
+    # A kill-switch or worker disable can race a message already present in
+    # Redis. Never execute that stale message after async Chat is disabled;
+    # persist a deterministic terminal state for client reconciliation.
+    if getattr(settings, "AI_CHAT_V2_ASYNC_EXECUTION", True) and (
+        not getattr(settings, "AI_CHAT_V2_ENABLED", False)
+        or not getattr(settings, "AI_CHAT_WORKER_ENABLED", False)
+    ):
+        turn = ChatTurnRepository().fail(
+            turn,
+            "CHAT_RUNTIME_DISABLED",
+            "chat_async_runtime_disabled",
+            retryable=False,
+        )
         return {"turn_id": str(turn.id), "status": turn.status}
 
     repository = ChatTurnRepository()
@@ -62,20 +112,25 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
                     retryable=True,
                 )
                 return {"turn_id": str(turn.id), "status": turn.status}
-            raise self.retry(countdown=min(30, 2 ** max(0, self.request.retries)))
+            base = max(1, int(getattr(settings, "AI_CHAT_QUEUE_RETRY_BASE_SEC", 2)))
+            ceiling = max(base, int(getattr(settings, "AI_CHAT_QUEUE_RETRY_MAX_SEC", 30)))
+            raise self.retry(countdown=min(ceiling, base ** max(1, self.request.retries)))
         turn = build_chat_service().run(auth, turn)
+        _log_task_event("worker_finished", turn)
         return {"turn_id": str(turn.id), "status": turn.status}
     except Retry:
         raise
     except ChatAuthorizationError as exc:
         try:
             turn = repository.fail(turn, exc.code, exc.detail, retryable=False)
+            _log_task_event("worker_failed", turn, error_code=exc.code)
             return {"turn_id": str(turn.id), "status": turn.status}
         except Exception:
             raise
     except Exception as exc:
         try:
             turn = repository.fail(turn, "INTERNAL_ERROR", type(exc).__name__, retryable=True)
+            _log_task_event("worker_failed", turn, error_code="INTERNAL_ERROR", exception=type(exc).__name__)
             return {"turn_id": str(turn.id), "status": turn.status}
         except Exception:
             # Preserve the original exception so Celery can redeliver the

@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Iterable
 
 from django.db import IntegrityError, transaction
+from django.db.models import Count
 from django.utils import timezone
 
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest
@@ -35,26 +36,30 @@ class ChatTurnRepository:
             return turn, False
         except ChatTurn.DoesNotExist:
             pass
-        if request.conversation_id:
-            try:
-                conversation = ChatConversation.objects.get(
-                    id=request.conversation_id,
-                    tenant_key=auth.tenant_key,
-                    principal_id=auth.principal_id,
-                    status=ChatConversation.Status.ACTIVE,
-                    locale=requested_locale,
-                )
-            except (ChatConversation.DoesNotExist, ValueError):
-                raise ConversationNotFound
-        else:
-            conversation = ChatConversation.objects.create(
-                tenant_key=auth.tenant_key,
-                principal_id=auth.principal_id,
-                title=request.text.strip()[:120],
-                locale=requested_locale,
-            )
         try:
             with transaction.atomic():
+                # Keep implicit conversation creation in the same transaction
+                # as the idempotent turn insert. If a concurrent request wins
+                # the unique idempotency constraint, this conversation rolls
+                # back with the failed insert instead of becoming an orphan.
+                if request.conversation_id:
+                    try:
+                        conversation = ChatConversation.objects.get(
+                            id=request.conversation_id,
+                            tenant_key=auth.tenant_key,
+                            principal_id=auth.principal_id,
+                            status=ChatConversation.Status.ACTIVE,
+                            locale=requested_locale,
+                        )
+                    except (ChatConversation.DoesNotExist, ValueError):
+                        raise ConversationNotFound
+                else:
+                    conversation = ChatConversation.objects.create(
+                        tenant_key=auth.tenant_key,
+                        principal_id=auth.principal_id,
+                        title=request.text.strip()[:120],
+                        locale=requested_locale,
+                    )
                 return ChatTurn.objects.create(
                     tenant_key=auth.tenant_key,
                     principal_id=auth.principal_id,
@@ -311,11 +316,15 @@ class ChatTurnRepository:
     def events_after(self, turn_id: str, sequence: int) -> Iterable[ChatEvent]:
         return ChatEvent.objects.filter(turn_id=turn_id, sequence__gt=sequence).order_by("sequence")
 
-    def list_conversations(self, auth: AuthorizationContext, limit: int = 50):
+    def list_conversations(self, auth: AuthorizationContext, limit: int = 50, offset: int = 0):
+        safe_limit = max(1, min(int(limit), 100))
+        safe_offset = max(0, int(offset))
         return ChatConversation.objects.filter(
             tenant_key=auth.tenant_key,
             principal_id=auth.principal_id,
-        ).order_by("-updated_at")[: max(1, min(limit, 100))]
+        ).annotate(turn_count=Count("turns")).order_by("-updated_at", "-id")[
+            safe_offset : safe_offset + safe_limit + 1
+        ]
 
     def create_conversation(self, auth: AuthorizationContext, title: str = "") -> ChatConversation:
         return ChatConversation.objects.create(

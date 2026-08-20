@@ -4,6 +4,7 @@
  * It becomes the serving client only after the v2 cutover gate is approved.
  */
 import { API_BASE_URL } from './base'
+import { useAuthStore } from '../store/authStore'
 
 function buildChatV2Url(path: string): string {
     const v2Base = API_BASE_URL.replace(/\/api\/v1$/, '/api/v2')
@@ -37,6 +38,75 @@ export interface ChatV2Capability {
     max_steps: number
     max_llm_calls: number
     release_train: 'R1' | 'R2' | 'R3' | 'R4' | 'DEFERRED'
+}
+
+let chatApiSessionBootstrap: Promise<void> | null = null
+let chatApiSessionReady = false
+let chatRefreshPromise: Promise<string | null> | null = null
+
+async function ensureChatApiSession(): Promise<void> {
+    // API_SESSION_GATE is shared with the main API.  The Chat client uses raw
+    // fetch (not the Axios interceptor), so bootstrap it explicitly before a
+    // request; this is a no-op when the gate is disabled.
+    if (chatApiSessionReady) return
+    if (!chatApiSessionBootstrap) {
+        chatApiSessionBootstrap = fetch(`${API_BASE_URL}/core/health/`, {
+            credentials: 'include',
+            headers: { Accept: 'application/json' },
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error('API session bootstrap failed')
+                chatApiSessionReady = true
+            })
+            .catch((error) => {
+                chatApiSessionReady = false
+                throw error
+            })
+            .finally(() => { chatApiSessionBootstrap = null })
+    }
+    return chatApiSessionBootstrap
+}
+
+async function refreshChatToken(): Promise<string | null> {
+    if (!chatRefreshPromise) {
+        chatRefreshPromise = useAuthStore.getState().refreshToken()
+            .then((token) => token || null)
+            .catch(() => null)
+            .finally(() => { chatRefreshPromise = null })
+    }
+    return chatRefreshPromise
+}
+
+function withChatAuth(init?: RequestInit): RequestInit {
+    const headers = new Headers(init?.headers)
+    const token = useAuthStore.getState().accessToken
+    if (token) headers.set('Authorization', `Bearer ${token}`)
+    return { ...init, headers }
+}
+
+async function chatFetch(
+    input: RequestInfo | URL,
+    init?: RequestInit,
+    allowRefresh = true,
+    allowSessionRetry = true,
+): Promise<Response> {
+    await ensureChatApiSession()
+    const response = await fetch(input, withChatAuth(init))
+    if (response.status === 403 && allowSessionRetry) {
+        const body = await response.clone().json().catch(() => ({})) as { error?: { code?: string } }
+        if (body.error?.code === 'api_session_required') {
+            chatApiSessionReady = false
+            await ensureChatApiSession()
+            return chatFetch(input, init, allowRefresh, false)
+        }
+    }
+    if (response.status !== 401 || !allowRefresh) return response
+    // Match the main API's bounded refresh behavior without an unbounded
+    // interceptor loop. Request bodies in this module are JSON strings and
+    // remain replayable for the single retry.
+    const token = await refreshChatToken()
+    if (!token) return response
+    return chatFetch(input, init, false, allowSessionRetry)
 }
 
 export interface ChatV2Skill {
@@ -154,25 +224,25 @@ async function parseResponse<T>(response: Response): Promise<T> {
 }
 
 export async function getChatV2Capabilities(locale: ChatV2Locale = 'vi'): Promise<ChatV2Capability[]> {
-    const response = await fetch(buildChatV2Url('/capabilities'), { credentials: 'include', headers: { 'X-Chat-Locale': locale } })
+    const response = await chatFetch(buildChatV2Url('/capabilities'), { credentials: 'include', headers: { 'X-Chat-Locale': locale } })
     const payload = await parseResponse<{ capabilities: ChatV2Capability[] }>(response)
     return payload.capabilities
 }
 
 export async function getChatV2Skills(): Promise<ChatV2Skill[]> {
-    const response = await fetch(buildChatV2Url('/skills'), { credentials: 'include' })
+    const response = await chatFetch(buildChatV2Url('/skills'), { credentials: 'include' })
     const payload = await parseResponse<{ skills: ChatV2Skill[] }>(response)
     return payload.skills
 }
 
 export async function listChatV2Conversations(): Promise<ChatV2Conversation[]> {
-    const response = await fetch(buildChatV2Url('/conversations'), { credentials: 'include' })
+    const response = await chatFetch(buildChatV2Url('/conversations'), { credentials: 'include' })
     const payload = await parseResponse<{ conversations: ChatV2Conversation[] }>(response)
     return payload.conversations
 }
 
 export async function createChatV2Conversation(title = ''): Promise<ChatV2Conversation> {
-    const response = await fetch(buildChatV2Url('/conversations'), {
+    const response = await chatFetch(buildChatV2Url('/conversations'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', ...csrfHeaders() },
@@ -182,7 +252,7 @@ export async function createChatV2Conversation(title = ''): Promise<ChatV2Conver
 }
 
 export async function listChatV2ConversationTurns(conversationId: string, signal?: AbortSignal): Promise<ChatV2Turn[]> {
-    const response = await fetch(
+    const response = await chatFetch(
         buildChatV2Url(`/conversations/${encodeURIComponent(conversationId)}/turns`),
         { credentials: 'include', signal },
     )
@@ -201,7 +271,7 @@ export async function createChatV2Turn(
     for (let attempt = 0; ; attempt += 1) {
         throwIfAborted(signal)
         try {
-            const response = await fetch(buildChatV2Url('/turns'), {
+            const response = await chatFetch(buildChatV2Url('/turns'), {
                 method: 'POST',
                 credentials: 'include',
                 headers: {
@@ -243,12 +313,12 @@ export async function createChatV2Turn(
 }
 
 export async function getChatV2Turn(turnId: string, signal?: AbortSignal): Promise<ChatV2Turn> {
-    const response = await fetch(buildChatV2Url(`/turns/${encodeURIComponent(turnId)}`), { credentials: 'include', signal })
+    const response = await chatFetch(buildChatV2Url(`/turns/${encodeURIComponent(turnId)}`), { credentials: 'include', signal })
     return parseResponse<ChatV2Turn>(response)
 }
 
 export async function cancelChatV2Turn(turnId: string, signal?: AbortSignal): Promise<ChatV2Turn> {
-    const response = await fetch(buildChatV2Url(`/turns/${encodeURIComponent(turnId)}/cancel`), {
+    const response = await chatFetch(buildChatV2Url(`/turns/${encodeURIComponent(turnId)}/cancel`), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', ...csrfHeaders() },
@@ -262,7 +332,7 @@ export async function streamChatV2Events(
     handlers: { onEvent?: (event: ChatV2Event) => void; signal?: AbortSignal; after?: number; locale?: ChatV2Locale } = {},
 ): Promise<void> {
     const after = handlers.after && handlers.after > 0 ? `?after=${encodeURIComponent(String(handlers.after))}` : ''
-    const response = await fetch(buildChatV2Url(`/turns/${encodeURIComponent(turnId)}/events`) + after, {
+    const response = await chatFetch(buildChatV2Url(`/turns/${encodeURIComponent(turnId)}/events`) + after, {
         credentials: 'include',
         headers: {
             Accept: 'text/event-stream',
