@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bộ lọc - Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "secondary-container": "#c5020b",
+                    "tertiary-container": "#3ae168",
+                    "primary": "#ffdca1",
+                    "background": "#121414",
+                    "surface-container-high": "#282a2b",
+                    "tertiary": "#5efe81",
+                    "surface-tint": "#ffba20",
+                    "primary-fixed-dim": "#ffba20",
+                    "outline": "#9e8f78",
+                    "surface-bright": "#37393a",
+                    "surface-container": "#1e2020",
+                    "surface": "#121414",
+                    "primary-container": "#ffb800",
+                    "surface-variant": "#333535",
+                    "surface-container-highest": "#333535",
+                    "on-primary": "#412d00",
+                    "surface-dim": "#121414",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-background": "#e2e2e2",
+                    "surface-container-low": "#1a1c1c",
+                    "on-surface-variant": "#d5c4ab",
+                    "outline-variant": "#514532",
+                    "on-surface": "#e2e2e2",
+                    "grid-line": "#2a2a2a",
+                    "row-dark": "#0a0a0a",
+                    "row-light": "#111111",
+                    "term-up": "#ff3b30",
+                    "term-down": "#00c853"
+                },
+                "spacing": {
+                    "padding-sm": "4px",
+                    "row-height": "28px",
+                    "header-height": "40px",
+                    "padding-xs": "2px",
+                    "gutter": "1px",
+                    "padding-md": "8px"
+                },
+                "fontFamily": {
+                    "label-md": ["Inter"],
+                    "heading-md": ["Inter"],
+                    "data-primary": ["JetBrains Mono"],
+                    "data-secondary": ["JetBrains Mono"],
+                    "heading-lg": ["Inter"]
+                },
+                "fontSize": {
+                    "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                    "heading-md": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                    "data-primary": ["12px", { "lineHeight": "16px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                    "data-secondary": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                    "heading-lg": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { background-color: #0a0a0a; color: #e2e2e2; overflow: hidden; }
+    .table-cell { border-right: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; padding: 0 8px; display: flex; align-items: center; }
+    .table-header { background-color: #1a1c1c; font-weight: bold; border-top: 1px solid #2a2a2a; }
+    .row-even { background-color: #0a0a0a; }
+    .row-odd { background-color: #111111; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; border-left: 1px solid #2a2a2a; }
+    ::-webkit-scrollbar-thumb { background: #333535; }
+    ::-webkit-scrollbar-thumb:hover { background: #514532; }
+
+    /* Custom range slider */
+    input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 4px;
+        background: #2a2a2a;
+        outline: none;
+        border-radius: 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 14px;
+        height: 14px;
+        background: #ffb800;
+        cursor: pointer;
+        border-radius: 0;
+        border: 1px solid #412d00;
+    }
+    input[type="range"]::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        background: #ffb800;
+        cursor: pointer;
+        border-radius: 0;
+        border: 1px solid #412d00;
+    }
+
+    /* Custom checkbox */
+    .filter-checkbox {
+        width: 14px;
+        height: 14px;
+        border: 1px solid #514532;
+        background: #0a0a0a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+    .filter-checkbox.checked {
+        background: #ffb800;
+        border-color: #ffb800;
+    }
+    .filter-checkbox.checked::after {
+        content: '✓';
+        color: #0a0a0a;
+        font-size: 10px;
+        font-weight: bold;
+        line-height: 1;
+    }
+
+    /* Mobile filter toggle */
+    .mobile-filter-open { max-height: 500px; overflow-y: auto; }
+    .mobile-filter-closed { max-height: 0; overflow: hidden; }
+</style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+<!-- HEADER -->
+<header class="bg-background text-primary font-label-md text-label-md flex justify-between items-center w-full px-padding-md h-[40px] border-b border-outline-variant shrink-0">
+    <div class="flex items-center gap-4 h-full">
+        <span class="font-heading-lg text-heading-lg font-bold text-primary mr-4">VN</span>
+        <nav class="hidden md:flex items-center h-full gap-1">
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="market.html">Thị trường</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="company-detail.html">Doanh nghiệp</a>
+            <a class="text-primary border-b-2 border-primary h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Bộ lọc</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="statistics.html">Thống kê</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Vĩ mô</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Chính sách</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-2">
+        <div class="relative flex items-center h-[24px] bg-row-dark border border-grid-line px-2">
+            <span class="material-symbols-outlined text-[14px] text-on-surface-variant mr-1">search</span>
+            <input class="bg-transparent border-none text-on-surface font-data-primary text-data-primary p-0 w-32 focus:ring-0 outline-none placeholder-on-surface-variant" placeholder="Tìm mã CK..." type="text"/>
+        </div>
+    </div>
+</header>
+
+<!-- MOBILE FILTER TOGGLE (visible < md) -->
+<div class="md:hidden flex items-center justify-between bg-row-light border-b border-grid-line h-[32px] px-padding-md shrink-0">
+    <button id="mobileFilterToggle" class="flex items-center gap-1 text-primary-container font-label-md text-label-md" onclick="toggleMobileFilter()">
+        <span class="material-symbols-outlined text-[16px]">tune</span>
+        <span>BỘ LỌC</span>
+        <span class="material-symbols-outlined text-[14px] transition-transform duration-200" id="filterArrow">expand_more</span>
+    </button>
+    <span class="text-on-surface-variant font-data-secondary text-data-secondary">7 kết quả</span>
+</div>
+
+<!-- MOBILE FILTER PANEL (visible < md) -->
+<div id="mobileFilterPanel" class="md:hidden mobile-filter-closed transition-all duration-300 bg-row-light border-b border-grid-line shrink-0">
+    <div class="p-padding-md space-y-3">
+        <!-- Sàn -->
+        <div>
+            <div class="text-on-surface-variant font-label-md text-data-secondary mb-1 uppercase tracking-wider">Sàn giao dịch</div>
+            <div class="flex items-center gap-3">
+                <label class="flex items-center gap-1 cursor-pointer">
+                    <span class="filter-checkbox checked" onclick="this.classList.toggle('checked')"></span>
+                    <span class="font-data-primary text-data-primary text-on-surface">HOSE</span>
+                </label>
+                <label class="flex items-center gap-1 cursor-pointer">
+                    <span class="filter-checkbox checked" onclick="this.classList.toggle('checked')"></span>
+                    <span class="font-data-primary text-data-primary text-on-surface">HNX</span>
+                </label>
+                <label class="flex items-center gap-1 cursor-pointer">
+                    <span class="filter-checkbox" onclick="this.classList.toggle('checked')"></span>
+                    <span class="font-data-primary text-data-primary text-on-surface">UPCOM</span>
+                </label>
+            </div>
+        </div>
+        <!-- P/E -->
+        <div>
+            <div class="flex justify-between items-center mb-1">
+                <span class="text-on-surface-variant font-label-md text-data-secondary uppercase tracking-wider">P/E</span>
+                <span class="font-data-primary text-data-primary text-primary-container">&lt; 15</span>
+            </div>
+            <input type="range" min="0" max="100" value="15" class="w-full"/>
+        </div>
+        <!-- Vốn hóa -->
+        <div>
+            <div class="text-on-surface-variant font-label-md text-data-secondary mb-1 uppercase tracking-wider">Vốn hóa (Tỷ VND)</div>
+            <div class="flex gap-2">
+                <input type="text" value="500" class="w-full h-[24px] bg-row-dark border border-grid-line text-on-surface font-data-primary text-data-primary px-2 focus:ring-0 focus:border-primary-container outline-none" placeholder="Min"/>
+                <span class="text-on-surface-variant">—</span>
+                <input type="text" value="500,000" class="w-full h-[24px] bg-row-dark border border-grid-line text-on-surface font-data-primary text-data-primary px-2 focus:ring-0 focus:border-primary-container outline-none" placeholder="Max"/>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="flex flex-1 overflow-hidden">
+
+    <!-- LEFT FILTER PANEL (desktop only) -->
+    <aside class="hidden md:flex flex-col w-[200px] bg-row-light border-r border-grid-line shrink-0 overflow-y-auto">
+        <!-- Panel Header -->
+        <div class="flex justify-between items-center px-padding-md h-[32px] border-b border-grid-line bg-surface-container-low shrink-0">
+            <span class="font-heading-md text-heading-md text-on-surface uppercase tracking-wider" style="font-size: 11px;">Điều kiện lọc</span>
+            <a href="#" class="text-primary-container font-data-secondary text-data-secondary hover:text-primary">TẠO MỚI</a>
+        </div>
+
+        <div class="p-padding-md space-y-4 flex-1">
+
+            <!-- SÀN GIAO DỊCH -->
+            <div>
+                <div class="text-on-surface-variant font-label-md text-data-secondary mb-2 uppercase tracking-wider" style="font-size: 10px; letter-spacing: 0.08em;">Sàn giao dịch</div>
+                <div class="space-y-1.5">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <span class="filter-checkbox checked" onclick="this.classList.toggle('checked')"></span>
+                        <span class="font-data-primary text-data-primary text-on-surface group-hover:text-primary">HOSE</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <span class="filter-checkbox checked" onclick="this.classList.toggle('checked')"></span>
+                        <span class="font-data-primary text-data-primary text-on-surface group-hover:text-primary">HNX</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <span class="filter-checkbox" onclick="this.classList.toggle('checked')"></span>
+                        <span class="font-data-primary text-data-primary text-on-surface-variant group-hover:text-primary">UPCOM</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-grid-line"></div>
+
+            <!-- VỐN HÓA -->
+            <div>
+                <div class="text-on-surface-variant font-label-md text-data-secondary mb-2 uppercase tracking-wider" style="font-size: 10px; letter-spacing: 0.08em;">Vốn hóa (Tỷ VND)</div>
+                <div class="mb-1">
+                    <input type="range" min="0" max="500000" value="250000" class="w-full"/>
+                </div>
+                <div class="flex justify-between font-data-secondary text-data-secondary text-on-surface-variant">
+                    <span>500</span>
+                    <span>500,000</span>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-grid-line"></div>
+
+            <!-- P/E -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-on-surface-variant font-label-md text-data-secondary uppercase tracking-wider" style="font-size: 10px; letter-spacing: 0.08em;">P/E</span>
+                    <span class="font-data-primary text-data-primary text-primary-container">&lt; 15</span>
+                </div>
+                <input type="range" min="0" max="100" value="15" class="w-full"/>
+                <div class="flex justify-between font-data-secondary text-data-secondary text-on-surface-variant mt-1">
+                    <span>0</span>
+                    <span>100</span>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-grid-line"></div>
+
+            <!-- ROE -->
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-on-surface-variant font-label-md text-data-secondary uppercase tracking-wider" style="font-size: 10px; letter-spacing: 0.08em;">ROE (%)</span>
+                    <span class="font-data-primary text-data-primary text-primary-container">&gt; 15</span>
+                </div>
+                <input type="range" min="0" max="50" value="15" class="w-full"/>
+                <div class="flex justify-between font-data-secondary text-data-secondary text-on-surface-variant mt-1">
+                    <span>0</span>
+                    <span>50</span>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-grid-line"></div>
+
+            <!-- KLGD TB 10 PHIÊN -->
+            <div>
+                <div class="text-on-surface-variant font-label-md text-data-secondary mb-2 uppercase tracking-wider" style="font-size: 10px; letter-spacing: 0.08em;">KLGD TB 10 phiên</div>
+                <div class="relative">
+                    <input type="text" value="500,000" class="w-full h-[24px] bg-row-dark border border-grid-line text-on-surface font-data-primary text-data-primary px-2 focus:ring-0 focus:border-primary-container outline-none"/>
+                </div>
+                <div class="font-data-secondary text-data-secondary text-on-surface-variant mt-1">≥ giá trị nhập</div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-grid-line"></div>
+
+            <!-- Apply button -->
+            <div class="pt-1">
+                <button class="w-full h-[28px] bg-primary-container text-on-primary font-heading-md text-data-primary font-bold hover:brightness-110 transition-all">
+                    ÁP DỤNG LỌC
+                </button>
+                <button class="w-full h-[24px] mt-1 bg-transparent border border-grid-line text-on-surface-variant font-data-secondary text-data-secondary hover:text-on-surface hover:border-outline transition-all">
+                    XÓA BỘ LỌC
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RIGHT RESULTS TABLE -->
+    <main class="flex-1 overflow-auto bg-row-dark relative">
+        <!-- Desktop Table -->
+        <div class="hidden md:block min-w-max w-full">
+            <!-- Table Header -->
+            <div class="grid font-label-md text-label-md text-on-surface-variant table-header h-row-height w-full sticky top-0 z-20" style="grid-template-columns: 65px 70px 70px 100px 60px 70px;">
+                <div class="table-cell font-bold">Mã CK</div>
+                <div class="table-cell justify-end">Giá</div>
+                <div class="table-cell justify-end">+/- (%)</div>
+                <div class="table-cell justify-end">Vốn hóa (Tỷ)</div>
+                <div class="table-cell justify-end">P/E</div>
+                <div class="table-cell justify-end">ROE (%)</div>
+            </div>
+            <!-- Table Body -->
+            <div class="font-data-primary text-data-primary text-on-surface w-full" id="table-body"></div>
+        </div>
+
+        <!-- Mobile Card View -->
+        <div class="md:hidden pb-[80px]" id="mobile-cards"></div>
+    </main>
+</div>
+
+<!-- BOTTOM STATUS BAR (desktop) -->
+<footer class="hidden md:flex bg-surface-container-lowest text-on-surface font-data-secondary text-data-secondary border-t border-outline-variant w-full z-50 justify-between items-center px-padding-md h-[28px] shrink-0">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+        <span>Tổng: 1,834 mã</span>
+        <span class="text-primary-container">Lọc: 7 kết quả</span>
+    </div>
+    <div class="flex items-center gap-4 text-on-surface-variant">
+        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Cập nhật: 15:02:30</span>
+    </div>
+</footer>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant h-[56px] flex items-center justify-around z-50">
+    <a href="market.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">monitoring</span>
+        <span class="text-[10px]">Thị trường</span>
+    </a>
+    <a href="company-detail.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">apartment</span>
+        <span class="text-[10px]">Doanh nghiệp</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-primary-container">
+        <span class="material-symbols-outlined text-[20px]">filter_alt</span>
+        <span class="text-[10px] font-bold">Bộ lọc</span>
+    </a>
+    <a href="statistics.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">analytics</span>
+        <span class="text-[10px]">Thống kê</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">public</span>
+        <span class="text-[10px]">Vĩ mô</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">gavel</span>
+        <span class="text-[10px]">Chính sách</span>
+    </a>
+</nav>
+
+<script>
+// Sample screener data
+const screenerData = [
+    { symbol: "FPT", price: "112.50", chg: "+1.87", dir: "up", cap: "134,250", pe: "14.2", roe: "21.5" },
+    { symbol: "VCB", price: "92.50", chg: "+1.30", dir: "up", cap: "343,120", pe: "12.8", roe: "23.1" },
+    { symbol: "HPG", price: "28.45", chg: "+1.78", dir: "up", cap: "125,480", pe: "8.9", roe: "18.7" },
+    { symbol: "VHM", price: "41.20", chg: "-2.60", dir: "down", cap: "142,500", pe: "7.2", roe: "16.3" },
+    { symbol: "MWG", price: "48.50", chg: "-2.42", dir: "down", cap: "69,840", pe: "13.5", roe: "19.8" },
+    { symbol: "TCB", price: "35.80", chg: "+0.84", dir: "up", cap: "125,300", pe: "6.1", roe: "17.2" },
+    { symbol: "SSI", price: "36.20", chg: "+4.15", dir: "up", cap: "23,450", pe: "11.3", roe: "15.4" },
+];
+
+// Render desktop table
+const tableBody = document.getElementById('table-body');
+screenerData.forEach((t, i) => {
+    const rowClass = i % 2 === 0 ? 'row-even' : 'row-odd';
+    let chgColor = 'text-on-surface';
+    if (t.dir === 'up') chgColor = 'text-term-up';
+    if (t.dir === 'down') chgColor = 'text-term-down';
+    tableBody.innerHTML += `
+    <div class="grid h-row-height w-full ${rowClass} hover:bg-surface-variant cursor-pointer" style="grid-template-columns: 65px 70px 70px 100px 60px 70px;">
+        <div class="table-cell font-bold text-on-surface">${t.symbol}</div>
+        <div class="table-cell justify-end ${chgColor}">${t.price}</div>
+        <div class="table-cell justify-end ${chgColor}">${t.chg}%</div>
+        <div class="table-cell justify-end text-on-surface">${t.cap}</div>
+        <div class="table-cell justify-end text-on-surface">${t.pe}</div>
+        <div class="table-cell justify-end text-on-surface">${t.roe}</div>
+    </div>`;
+});
+
+// Render mobile cards
+const mobileCards = document.getElementById('mobile-cards');
+screenerData.forEach((t, i) => {
+    let chgColor = 'text-on-surface';
+    if (t.dir === 'up') chgColor = 'text-term-up';
+    if (t.dir === 'down') chgColor = 'text-term-down';
+    const bgClass = i % 2 === 0 ? 'bg-row-dark' : 'bg-row-light';
+    mobileCards.innerHTML += `
+    <div class="${bgClass} border-b border-grid-line px-padding-md py-2">
+        <div class="flex justify-between items-center mb-1">
+            <span class="font-heading-md text-heading-md text-on-surface">${t.symbol}</span>
+            <span class="font-data-primary text-data-primary ${chgColor}">${t.price} <span class="text-data-secondary">(${t.chg}%)</span></span>
+        </div>
+        <div class="flex gap-4 font-data-secondary text-data-secondary text-on-surface-variant">
+            <span>Vốn hóa: ${t.cap}</span>
+            <span>P/E: ${t.pe}</span>
+            <span>ROE: ${t.roe}%</span>
+        </div>
+    </div>`;
+});
+
+// Toggle mobile filter
+function toggleMobileFilter() {
+    const panel = document.getElementById('mobileFilterPanel');
+    const arrow = document.getElementById('filterArrow');
+    if (panel.classList.contains('mobile-filter-closed')) {
+        panel.classList.remove('mobile-filter-closed');
+        panel.classList.add('mobile-filter-open');
+        arrow.style.transform = 'rotate(180deg)';
+    } else {
+        panel.classList.remove('mobile-filter-open');
+        panel.classList.add('mobile-filter-closed');
+        arrow.style.transform = 'rotate(0deg)';
+    }
+}
+</script>
+</body></html>

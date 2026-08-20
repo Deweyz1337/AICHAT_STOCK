@@ -1,0 +1,59 @@
+{
+  "schema": "ai-knowledge-hybrid-retrieval/v1",
+  "candidate_id": "vn100-r2-hybrid-bge-m3-20260721-v1",
+  "status": "rejected_after_holdout",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-pilot",
+  "embedding_index": {
+    "index_id": "vn100-bge-m3-20260721-staging-v1",
+    "manifest_sha256": "9595bc47098f3237fa962a4685bb6ee00f3859714e5a0c04af2de6bf5ce434cb",
+    "model_id": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dimension": 1024,
+    "distance_metric": "cosine",
+    "search_kind": "exact"
+  },
+  "retrieval": {
+    "metadata_filters_before_scoring": true,
+    "lexical_channel": "postgresql_simple_fts",
+    "vector_channel": "pgvector_exact_cosine",
+    "fusion": "weighted_rrf",
+    "lexical_weight": 1.0,
+    "vector_weight": 1.0,
+    "rrf_k": 60,
+    "channel_limit": 20,
+    "result_limit": 10,
+    "stable_tie_breaker": "chunk_id"
+  },
+  "selection_evidence": {
+    "split": "development",
+    "query_count": 20,
+    "hit_rate_at_10": 0.9,
+    "mrr_at_10": 0.624583,
+    "ndcg_at_10": 0.674158,
+    "report": "output/ai_knowledge_eval/hybrid_dev_lw10_20260721.json"
+  },
+  "holdout_evidence": {
+    "configuration_changed_after_selection": false,
+    "query_count": 12,
+    "hit_rate_at_10": 0.916667,
+    "mrr_at_10": 0.509259,
+    "ndcg_at_10": 0.566619,
+    "vector_only_mrr_at_10": 0.606481,
+    "vector_only_ndcg_at_10": 0.615424,
+    "ranking_non_regression_passed": false,
+    "report": "output/ai_knowledge_eval/hybrid_holdout_locked_20260721.json"
+  },
+  "insufficient_evidence_gate": {
+    "status": "not_approved",
+    "lexical_threshold": null,
+    "vector_similarity_threshold": null,
+    "reason": "Development answerable and out-of-corpus similarity distributions overlap; no score-only threshold avoids unacceptable false abstention.",
+    "required_next_evidence": "Add corpus-coverage/temporal route policy and a larger reviewed answerability set before activation."
+  },
+  "publication": {
+    "active": false,
+    "chat_serving_enabled": false,
+    "holdout_configuration_mutation_allowed": false
+  }
+}

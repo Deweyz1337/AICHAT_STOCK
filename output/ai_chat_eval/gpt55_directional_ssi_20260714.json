@@ -1,0 +1,70 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T10:31:23.521877+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "investment_view",
+          "market_data",
+          "fundamental_context",
+          "technical_context"
+        ],
+        "reason_code": "resolved_vn_listed_equity_current_buy_sell_directional"
+      },
+      "answer_state": "error",
+      "selected_tools": [
+        "get_ohlcv_summary",
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_company_profile",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news"
+      ],
+      "output": "Phiên phân tích đã dừng sau giới hạn 240 giây trước khi hoàn tất toàn bộ kiểm chứng. Hệ thống không đưa ra thiên hướng mua/bán từ kết quả chưa hoàn chỉnh; vui lòng thử lại sau.\n\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "ai-knowledge-retrieval-judgments/v1",
+  "dataset_id": "vn100-financial-statements-retrieval-20260721",
+  "description": "Source-traceable page-level judgments for the R2 PostgreSQL FTS baseline and later embedding/hybrid comparisons.",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-pilot",
+  "locale": "vi",
+  "split_policy": {
+    "kind": "document_level",
+    "development_tickers": ["ACB", "SSI", "HPG", "MWG", "IMP"],
+    "holdout_tickers": ["BVH", "VJC", "ANV"],
+    "reason": "Prevent retrieval tuning from seeing other questions from the same document used in holdout."
+  },
+  "documents": {
+    "ACB": {
+      "version_id": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+      "source_file": "ACB_BCTC_HN_Q1_2026.pdf",
+      "period_end": "2026-03-31",
+      "report_type": "quarterly_financial_statement",
+      "consolidated": true,
+      "split": "development"
+    },
+    "SSI": {
+      "version_id": "sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb",
+      "source_file": "SSI_BCTC_HN_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "split": "development"
+    },
+    "HPG": {
+      "version_id": "sha256:3f1c993df61fc76696de7e6eb2750a5e06689f18f4fd8a24d150f18c96d0bffc",
+      "source_file": "HPG_BCTC_HN_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "split": "development"
+    },
+    "MWG": {
+      "version_id": "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058",
+      "source_file": "MWG_BCTC_HN_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "split": "development"
+    },
+    "IMP": {
+      "version_id": "sha256:b902440582f4ccac2eeda2ef98ea8bd884a53bcf24c2f8a92b4b0225f030990f",
+      "source_file": "IMP_BCTC_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": false,
+      "split": "development"
+    },
+    "BVH": {
+      "version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+      "source_file": "BVH_BCTC_HN_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "split": "holdout"
+    },
+    "VJC": {
+      "version_id": "sha256:284b37aa5f07456cb13873a8b387f6c4023d35d6d43acec8715137fd7128c261",
+      "source_file": "VJC_BCTC_HN_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "split": "holdout"
+    },
+    "ANV": {
+      "version_id": "sha256:908fde8c1be333ec26c01663e7e03b06e7996764bec36fa8e8e3e9ace0bf88d3",
+      "source_file": "ANV_BCTC_HN_2025_KT.pdf",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "split": "holdout"
+    }
+  },
+  "judgments": [
+    {"query_id":"dev-acb-01","ticker":"ACB","query":"Báo cáo kết quả hoạt động hợp nhất quý 1 năm 2026 của ACB","relevant_pages":[6],"query_type":"exact_heading"},
+    {"query_id":"dev-acb-02","ticker":"ACB","query":"Tiền gửi của khách hàng tại ACB","relevant_pages":[21],"query_type":"exact_heading"},
+    {"query_id":"dev-acb-03","ticker":"ACB","query":"Danh mục chứng khoán đầu tư của ACB gồm những gì?","relevant_pages":[19],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-acb-04","ticker":"ACB","query":"ACB quản lý khả năng đáp ứng nghĩa vụ đến hạn như thế nào?","relevant_pages":[32],"query_type":"semantic_paraphrase"},
+
+    {"query_id":"dev-ssi-01","ticker":"SSI","query":"Báo cáo kết quả hoạt động hợp nhất năm 2025 của SSI","relevant_pages":[16],"query_type":"exact_heading"},
+    {"query_id":"dev-ssi-02","ticker":"SSI","query":"Các loại tài sản tài chính của SSI","relevant_pages":[47],"query_type":"exact_heading"},
+    {"query_id":"dev-ssi-03","ticker":"SSI","query":"SSI vay ngắn hạn và thuê tài sản tài chính bao nhiêu?","relevant_pages":[62],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-ssi-04","ticker":"SSI","query":"SSI tính lợi nhuận cho mỗi cổ phiếu thế nào?","relevant_pages":[86],"query_type":"semantic_paraphrase"},
+
+    {"query_id":"dev-hpg-01","ticker":"HPG","query":"Báo cáo kết quả hoạt động kinh doanh hợp nhất năm 2025 của HPG","relevant_pages":[10],"query_type":"exact_heading"},
+    {"query_id":"dev-hpg-02","ticker":"HPG","query":"Thuyết minh hàng tồn kho của HPG","relevant_pages":[30],"query_type":"exact_heading"},
+    {"query_id":"dev-hpg-03","ticker":"HPG","query":"Chi tiết doanh thu của Hòa Phát năm 2025","relevant_pages":[48],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-hpg-04","ticker":"HPG","query":"Các khoản nợ vay ngắn hạn và dài hạn của HPG","relevant_pages":[37,38],"query_type":"lexical_paraphrase"},
+
+    {"query_id":"dev-mwg-01","ticker":"MWG","query":"Kết quả kinh doanh hợp nhất năm 2025 của MWG","relevant_pages":[9],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-mwg-02","ticker":"MWG","query":"Hàng tồn kho của Thế Giới Di Động","relevant_pages":[26,27],"query_type":"exact_heading"},
+    {"query_id":"dev-mwg-03","ticker":"MWG","query":"Doanh thu theo chuỗi bán lẻ của MWG","relevant_pages":[37],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-mwg-04","ticker":"MWG","query":"MWG có giao dịch nào với các bên có quan hệ đặc biệt?","relevant_pages":[42],"query_type":"semantic_paraphrase"},
+
+    {"query_id":"dev-imp-01","ticker":"IMP","query":"Kết quả hoạt động kinh doanh năm 2025 của Imexpharm","relevant_pages":[13],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-imp-02","ticker":"IMP","query":"Thuyết minh hàng tồn kho của IMP","relevant_pages":[30],"query_type":"exact_heading"},
+    {"query_id":"dev-imp-03","ticker":"IMP","query":"Doanh thu bán dược phẩm của Imexpharm","relevant_pages":[47],"query_type":"lexical_paraphrase"},
+    {"query_id":"dev-imp-04","ticker":"IMP","query":"Các giao dịch lớn với bên liên quan của IMP","relevant_pages":[52],"query_type":"lexical_paraphrase"},
+
+    {"query_id":"hold-bvh-01","ticker":"BVH","query":"Kết quả hoạt động kinh doanh hợp nhất năm 2025 của Bảo Việt","relevant_pages":[14,15,16],"query_type":"lexical_paraphrase"},
+    {"query_id":"hold-bvh-02","ticker":"BVH","query":"Dự phòng nghiệp vụ bảo hiểm của BVH","relevant_pages":[65],"query_type":"exact_heading"},
+    {"query_id":"hold-bvh-03","ticker":"BVH","query":"Danh mục đầu tư tài chính của Bảo Việt","relevant_pages":[52,53,54,55,56],"query_type":"lexical_paraphrase"},
+    {"query_id":"hold-bvh-04","ticker":"BVH","query":"Phí bảo hiểm gốc và phí nhận tái bảo hiểm của BVH","relevant_pages":[70],"query_type":"semantic_paraphrase"},
+
+    {"query_id":"hold-vjc-01","ticker":"VJC","query":"Báo cáo kết quả hoạt động kinh doanh hợp nhất năm 2025 của Vietjet","relevant_pages":[11],"query_type":"exact_heading"},
+    {"query_id":"hold-vjc-02","ticker":"VJC","query":"Tài sản cố định thuê tài chính của VJC","relevant_pages":[46],"query_type":"exact_heading"},
+    {"query_id":"hold-vjc-03","ticker":"VJC","query":"Các khoản vay và nghĩa vụ thuê máy bay của Vietjet","relevant_pages":[50,51,58,59],"query_type":"semantic_paraphrase"},
+    {"query_id":"hold-vjc-04","ticker":"VJC","query":"Tranh chấp thương mại liên quan đến tàu bay của Vietjet","relevant_pages":[73,74],"query_type":"lexical_paraphrase"},
+
+    {"query_id":"hold-anv-01","ticker":"ANV","query":"Báo cáo kết quả hoạt động kinh doanh hợp nhất năm 2025 của Nam Việt","relevant_pages":[11],"query_type":"exact_heading"},
+    {"query_id":"hold-anv-02","ticker":"ANV","query":"Hàng tồn kho thủy sản của ANV","relevant_pages":[19],"query_type":"lexical_paraphrase"},
+    {"query_id":"hold-anv-03","ticker":"ANV","query":"ANV ghi nhận doanh thu bán cá và doanh thu điện như thế nào?","relevant_pages":[23],"query_type":"semantic_paraphrase"},
+    {"query_id":"hold-anv-04","ticker":"ANV","query":"Nợ vay dài hạn và thuê tài chính của Nam Việt","relevant_pages":[35],"query_type":"lexical_paraphrase"}
+  ],
+  "provenance_policy": {
+    "judgment_unit": "source page",
+    "source_chain": "query -> relevant page -> immutable document version -> source_file",
+    "review_basis": "Accepted source-verified fixtures plus direct inspection of normalized Markdown page headings/content.",
+    "excluded": ["LLM-generated answers", "derived values not explicit in the source", "candidate fixtures without source verification"]
+  }
+}

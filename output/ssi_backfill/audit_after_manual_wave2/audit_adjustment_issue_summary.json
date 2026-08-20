@@ -1,0 +1,76 @@
+{
+  "parse": {
+    "total": 15,
+    "by_classification": {
+      "still_needs_review": 15
+    },
+    "by_old_action_type": {
+      "rights_issue": 11,
+      "cash_dividend": 4
+    },
+    "by_new_action_type": {
+      "rights_issue": 11,
+      "cash_dividend": 4
+    },
+    "remaining_symbols": [
+      "BWS",
+      "CNN",
+      "FMC",
+      "GLT",
+      "HVN",
+      "IPA",
+      "KDH",
+      "LHG",
+      "MGG",
+      "MNB",
+      "PGV",
+      "SAV",
+      "TDM",
+      "TPS",
+      "VRC"
+    ]
+  },
+  "factor": {
+    "total": 43,
+    "by_classification": {
+      "still_outlier": 12,
+      "chain_blocked_by_later_manual": 20,
+      "still_failed": 11
+    },
+    "symbols_by_classification": {
+      "still_outlier": [
+        "BIG",
+        "DHM",
+        "EVG",
+        "PDV",
+        "TNI",
+        "TTB",
+        "VNX"
+      ],
+      "chain_blocked_by_later_manual": [
+        "BIG",
+        "CHC",
+        "DHM",
+        "DL1",
+        "G20",
+        "PDV",
+        "PTX",
+        "VNX"
+      ],
+      "still_failed": [
+        "CHC",
+        "DL1",
+        "DLG",
+        "G20",
+        "PTX",
+        "TOP",
+        "VNX"
+      ]
+    }
+  },
+  "recommendation": [
+    "Review audit_parse_dry_run.csv for remaining blocked_by_parse_review rows before rerun.",
+    "Rerun corporate-action normalization/crawl with the fixed parser, then recompute factors and reapply adjustments.",
+    "Keep still_failed/still_outlier symbols quarantined unless a manual policy is approved."
+  ]
+}

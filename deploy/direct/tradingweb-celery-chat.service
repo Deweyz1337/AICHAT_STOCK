@@ -1,0 +1,31 @@
+[Unit]
+Description=TRADINGWEB AI Chat v2 Celery worker
+After=network.target postgresql.service redis-server.service
+Wants=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=tradingweb
+Group=www-data
+WorkingDirectory=/opt/tradingweb/backend
+EnvironmentFile=/etc/tradingweb/backend.env
+# Force the same narrow composition root as the Chat ASGI process.  The shared
+# Celery module uses setdefault(), so this prevents the worker from installing
+# or auto-discovering Trading Agents merely because it imports ``config``.
+Environment=DJANGO_SETTINGS_MODULE=config.settings_chat
+
+ExecStart=/usr/bin/env DJANGO_SETTINGS_MODULE=config.settings_chat /opt/tradingweb/.venv/bin/celery -A config worker --loglevel=INFO --queues=${AI_CHAT_CELERY_QUEUE} --concurrency=${AI_CHAT_CELERY_CONCURRENCY} --hostname=ai-chat@%H
+
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingweb-ai-chat
+
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tradingweb/backend/media /opt/tradingweb/backend/staticfiles
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/sse_event.schema.json",
+  "title": "R1 Chat SSE Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sequence", "event", "data"],
+  "properties": {
+    "sequence": {"type": "integer", "minimum": 1},
+    "event": {"enum": ["meta", "token", "done", "error"]},
+    "data": {"type": "object"}
+  }
+}

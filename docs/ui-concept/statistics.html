@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thống kê - Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "secondary-container": "#c5020b",
+                    "tertiary-container": "#3ae168",
+                    "primary": "#ffdca1",
+                    "background": "#121414",
+                    "surface-container-high": "#282a2b",
+                    "tertiary": "#5efe81",
+                    "surface-tint": "#ffba20",
+                    "primary-fixed-dim": "#ffba20",
+                    "outline": "#9e8f78",
+                    "surface-bright": "#37393a",
+                    "surface-container": "#1e2020",
+                    "surface": "#121414",
+                    "primary-container": "#ffb800",
+                    "surface-variant": "#333535",
+                    "surface-container-highest": "#333535",
+                    "on-primary": "#412d00",
+                    "surface-dim": "#121414",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-background": "#e2e2e2",
+                    "surface-container-low": "#1a1c1c",
+                    "on-surface-variant": "#d5c4ab",
+                    "outline-variant": "#514532",
+                    "on-surface": "#e2e2e2",
+                    "grid-line": "#2a2a2a",
+                    "row-dark": "#0a0a0a",
+                    "row-light": "#111111",
+                    "term-up": "#ff3b30",
+                    "term-down": "#00c853"
+                },
+                "spacing": {
+                    "padding-sm": "4px",
+                    "row-height": "28px",
+                    "header-height": "40px",
+                    "padding-xs": "2px",
+                    "gutter": "1px",
+                    "padding-md": "8px"
+                },
+                "fontFamily": {
+                    "label-md": ["Inter"],
+                    "heading-md": ["Inter"],
+                    "data-primary": ["JetBrains Mono"],
+                    "data-secondary": ["JetBrains Mono"],
+                    "heading-lg": ["Inter"]
+                },
+                "fontSize": {
+                    "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                    "heading-md": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                    "data-primary": ["12px", { "lineHeight": "16px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                    "data-secondary": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                    "heading-lg": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { background-color: #0a0a0a; color: #e2e2e2; overflow: hidden; }
+    .table-cell { border-right: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; padding: 0 6px; display: flex; align-items: center; white-space: nowrap; }
+    .table-cell:last-child { border-right: none; }
+    .table-header { background-color: #1a1c1c; font-weight: bold; border-top: 1px solid #2a2a2a; }
+    .row-even { background-color: #0a0a0a; }
+    .row-odd { background-color: #111111; }
+    .frozen-col { position: sticky; left: 0; z-index: 10; border-right: 1px solid #2a2a2a !important; }
+    .row-even .frozen-col { background-color: #0a0a0a; }
+    .row-odd .frozen-col { background-color: #111111; }
+    .table-header .frozen-col { background-color: #1a1c1c; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; border-left: 1px solid #2a2a2a; }
+    ::-webkit-scrollbar-thumb { background: #333535; }
+    ::-webkit-scrollbar-thumb:hover { background: #514532; }
+</style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+<!-- HEADER -->
+<header class="bg-background text-primary font-label-md text-label-md flex justify-between items-center w-full px-padding-md h-[40px] border-b border-outline-variant shrink-0">
+    <div class="flex items-center gap-4 h-full">
+        <span class="font-heading-lg text-heading-lg font-bold text-primary mr-4">VN</span>
+        <nav class="hidden md:flex items-center h-full gap-1">
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="market.html">Thị trường</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="company-detail.html">Doanh nghiệp</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="screener.html">Bộ lọc</a>
+            <a class="text-primary border-b-2 border-primary h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Thống kê</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Vĩ mô</a>
+            <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Chính sách</a>
+        </nav>
+    </div>
+    <div class="flex items-center gap-2">
+        <div class="relative flex items-center h-[24px] bg-row-dark border border-grid-line px-2">
+            <span class="material-symbols-outlined text-[14px] text-on-surface-variant mr-1">search</span>
+            <input class="bg-transparent border-none text-on-surface font-data-primary text-data-primary p-0 w-32 focus:ring-0 outline-none placeholder-on-surface-variant" placeholder="Tìm mã CK..." type="text"/>
+        </div>
+    </div>
+</header>
+
+<!-- AUDIT WARNING BANNER -->
+<div class="w-full px-padding-md flex items-center gap-2 h-[32px] shrink-0 font-label-md text-label-md" style="background-color: #332200; border-bottom: 1px solid #554400;">
+    <span class="material-symbols-outlined text-[16px]" style="color: #ff9800;">warning</span>
+    <span style="color: #ff9800;">⚠ Dữ liệu intraday đang được kiểm toán. Không sử dụng làm tín hiệu giao dịch.</span>
+</div>
+
+<!-- CONTROL BAR -->
+<div class="w-full flex items-center justify-between px-padding-md h-[32px] bg-row-light border-b border-grid-line shrink-0 font-label-md text-label-md">
+    <div class="flex items-center gap-2">
+        <span class="text-on-surface-variant">Ngày:</span>
+        <div class="flex items-center gap-0">
+            <button class="w-[24px] h-[24px] bg-surface-variant border border-grid-line text-on-surface-variant hover:text-on-surface hover:bg-surface-bright flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[14px]">chevron_left</span>
+            </button>
+            <input type="text" value="2026-06-03" class="h-[24px] w-[100px] bg-row-dark border-y border-grid-line text-on-surface font-data-primary text-data-primary px-2 text-center focus:ring-0 outline-none"/>
+            <button class="w-[24px] h-[24px] bg-surface-variant border border-grid-line text-on-surface-variant hover:text-on-surface hover:bg-surface-bright flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+            </button>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 text-on-surface-variant font-data-secondary text-data-secondary">
+        <span>Hiển thị: <span class="text-on-surface">847</span> mã</span>
+    </div>
+</div>
+
+<!-- MAIN DATA TABLE -->
+<main class="flex-1 overflow-auto bg-row-dark relative">
+    <!-- Desktop Table -->
+    <div class="hidden md:block min-w-max w-full">
+        <!-- Table Header -->
+        <div class="grid font-label-md text-on-surface-variant table-header h-row-height w-full sticky top-0 z-20" style="grid-template-columns: 65px 85px 80px 80px 70px 75px 65px 70px 70px 80px 70px 60px; font-size: 11px; line-height: 14px;">
+            <div class="table-cell frozen-col font-bold">Mã CK</div>
+            <div class="table-cell justify-center">Ngày</div>
+            <div class="table-cell justify-end">KL Mua</div>
+            <div class="table-cell justify-end">KL Bán</div>
+            <div class="table-cell justify-end">OFI</div>
+            <div class="table-cell justify-end">VWAP</div>
+            <div class="table-cell justify-end">Số lệnh</div>
+            <div class="table-cell justify-end">OFI Sáng</div>
+            <div class="table-cell justify-end">OFI Chiều</div>
+            <div class="table-cell justify-end">OFI 30p cuối</div>
+            <div class="table-cell justify-end">OFI ATC</div>
+            <div class="table-cell justify-end">Độ phủ</div>
+        </div>
+        <!-- Table Body -->
+        <div class="font-data-primary text-data-primary w-full" id="table-body"></div>
+    </div>
+
+    <!-- Mobile Card View -->
+    <div class="md:hidden pb-[80px]" id="mobile-cards"></div>
+</main>
+
+<!-- BOTTOM STATUS BAR (desktop) -->
+<footer class="hidden md:flex bg-surface-container-lowest text-on-surface font-data-secondary text-data-secondary border-t border-outline-variant w-full z-50 justify-between items-center px-padding-md h-[28px] shrink-0">
+    <div class="flex items-center gap-4 text-on-surface-variant">
+        <span>Tổng: 847 mã</span>
+        <span>Nguồn: OFI Engine v2.1</span>
+    </div>
+    <div class="flex items-center gap-4 text-on-surface-variant">
+        <span>Kiểm toán: Đang xử lý</span>
+        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background-color: #ff9800;"></span> Cập nhật: 15:02:30</span>
+    </div>
+</footer>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant h-[56px] flex items-center justify-around z-50">
+    <a href="market.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">monitoring</span>
+        <span class="text-[10px]">Thị trường</span>
+    </a>
+    <a href="company-detail.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">apartment</span>
+        <span class="text-[10px]">Doanh nghiệp</span>
+    </a>
+    <a href="screener.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">filter_alt</span>
+        <span class="text-[10px]">Bộ lọc</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-primary-container">
+        <span class="material-symbols-outlined text-[20px]">analytics</span>
+        <span class="text-[10px] font-bold">Thống kê</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">public</span>
+        <span class="text-[10px]">Vĩ mô</span>
+    </a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]">gavel</span>
+        <span class="text-[10px]">Chính sách</span>
+    </a>
+</nav>
+
+<script>
+// Realistic intraday statistics data — ALL values plain (no red/green coloring)
+const statsData = [
+    { symbol: "VCB",  date: "03/06", buyVol: "2,345,800", sellVol: "1,987,200", ofi: "+358,600",  vwap: "92.38",  orders: "4,521",  ofiAM: "+245,100",  ofiPM: "+113,500",  ofi30: "+89,200",   ofiATC: "+42,300",  coverage: "98.2%" },
+    { symbol: "FPT",  date: "03/06", buyVol: "3,128,400", sellVol: "2,890,100", ofi: "+238,300",  vwap: "112.15", orders: "6,234",  ofiAM: "+180,200",  ofiPM: "+58,100",   ofi30: "+34,500",   ofiATC: "+18,200",  coverage: "97.8%" },
+    { symbol: "HPG",  date: "03/06", buyVol: "8,456,200", sellVol: "7,234,800", ofi: "+1,221,400",vwap: "28.32",  orders: "12,890", ofiAM: "+890,200",  ofiPM: "+331,200",  ofi30: "+245,100",  ofiATC: "+67,800",  coverage: "99.1%" },
+    { symbol: "VHM",  date: "03/06", buyVol: "1,234,500", sellVol: "1,890,300", ofi: "-655,800",  vwap: "41.45",  orders: "3,210",  ofiAM: "-234,500",  ofiPM: "-421,300",  ofi30: "-189,400",  ofiATC: "-56,200",  coverage: "96.5%" },
+    { symbol: "MWG",  date: "03/06", buyVol: "2,567,100", sellVol: "3,012,400", ofi: "-445,300",  vwap: "48.62",  orders: "5,678",  ofiAM: "-123,400",  ofiPM: "-321,900",  ofi30: "-167,200",  ofiATC: "-34,500",  coverage: "97.3%" },
+    { symbol: "TCB",  date: "03/06", buyVol: "4,890,300", sellVol: "4,567,800", ofi: "+322,500",  vwap: "35.71",  orders: "8,456",  ofiAM: "+234,100",  ofiPM: "+88,400",   ofi30: "+56,700",   ofiATC: "+23,400",  coverage: "98.7%" },
+    { symbol: "SSI",  date: "03/06", buyVol: "5,234,700", sellVol: "4,012,300", ofi: "+1,222,400",vwap: "36.08",  orders: "9,012",  ofiAM: "+678,900",  ofiPM: "+543,500",  ofi30: "+312,400",  ofiATC: "+89,100",  coverage: "99.0%" },
+    { symbol: "VNM",  date: "03/06", buyVol: "1,567,200", sellVol: "1,589,400", ofi: "-22,200",   vwap: "68.48",  orders: "2,890",  ofiAM: "+12,300",   ofiPM: "-34,500",   ofi30: "-8,900",    ofiATC: "-3,200",   coverage: "95.8%" },
+    { symbol: "BID",  date: "03/06", buyVol: "3,456,700", sellVol: "3,123,400", ofi: "+333,300",  vwap: "49.72",  orders: "5,123",  ofiAM: "+189,200",  ofiPM: "+144,100",  ofi30: "+78,400",   ofiATC: "+45,600",  coverage: "98.4%" },
+    { symbol: "CTG",  date: "03/06", buyVol: "2,890,100", sellVol: "3,234,500", ofi: "-344,400",  vwap: "34.28",  orders: "4,567",  ofiAM: "-89,200",   ofiPM: "-255,200",  ofi30: "-134,500",  ofiATC: "-45,100",  coverage: "97.1%" },
+    { symbol: "MBB",  date: "03/06", buyVol: "6,789,400", sellVol: "5,890,200", ofi: "+899,200",  vwap: "24.08",  orders: "10,234", ofiAM: "+567,300",  ofiPM: "+331,900",  ofi30: "+178,200",  ofiATC: "+78,400",  coverage: "98.9%" },
+    { symbol: "ACB",  date: "03/06", buyVol: "3,234,500", sellVol: "3,456,700", ofi: "-222,200",  vwap: "27.85",  orders: "5,890",  ofiAM: "+45,600",   ofiPM: "-267,800",  ofi30: "-89,400",   ofiATC: "-34,200",  coverage: "97.6%" },
+    { symbol: "VND",  date: "03/06", buyVol: "4,567,800", sellVol: "3,890,100", ofi: "+677,700",  vwap: "21.32",  orders: "7,890",  ofiAM: "+345,600",  ofiPM: "+332,100",  ofi30: "+189,200",  ofiATC: "+56,700",  coverage: "98.5%" },
+    { symbol: "PNJ",  date: "03/06", buyVol: "890,200",   sellVol: "756,400",   ofi: "+133,800",  vwap: "95.28",  orders: "1,678",  ofiAM: "+89,200",   ofiPM: "+44,600",   ofi30: "+23,400",   ofiATC: "+12,100",  coverage: "94.2%" },
+    { symbol: "SAB",  date: "03/06", buyVol: "456,700",   sellVol: "478,900",   ofi: "-22,200",   vwap: "58.18",  orders: "987",    ofiAM: "+5,600",    ofiPM: "-27,800",   ofi30: "-12,300",   ofiATC: "-4,500",   coverage: "91.5%" },
+    { symbol: "GAS",  date: "03/06", buyVol: "1,234,500", sellVol: "1,456,700", ofi: "-222,200",  vwap: "78.52",  orders: "2,345",  ofiAM: "-67,800",   ofiPM: "-154,400",  ofi30: "-89,100",   ofiATC: "-23,400",  coverage: "96.8%" },
+    { symbol: "GVR",  date: "03/06", buyVol: "5,678,900", sellVol: "4,567,800", ofi: "+1,111,100",vwap: "29.68",  orders: "8,901",  ofiAM: "+678,400",  ofiPM: "+432,700",  ofi30: "+267,300",  ofiATC: "+89,200",  coverage: "98.8%" },
+    { symbol: "POW",  date: "03/06", buyVol: "7,890,100", sellVol: "7,456,300", ofi: "+433,800",  vwap: "11.18",  orders: "11,234", ofiAM: "+234,500",  ofiPM: "+199,300",  ofi30: "+112,400",  ofiATC: "+45,600",  coverage: "99.2%" },
+    { symbol: "VRE",  date: "03/06", buyVol: "2,345,600", sellVol: "2,890,100", ofi: "-544,500",  vwap: "22.68",  orders: "3,456",  ofiAM: "-123,400",  ofiPM: "-421,100",  ofi30: "-234,500",  ofiATC: "-67,800",  coverage: "97.0%" },
+    { symbol: "NVL",  date: "03/06", buyVol: "3,890,200", sellVol: "3,567,400", ofi: "+322,800",  vwap: "16.35",  orders: "6,789",  ofiAM: "+189,200",  ofiPM: "+133,600",  ofi30: "+78,400",   ofiATC: "+34,500",  coverage: "97.9%" },
+];
+
+// Render desktop table — ALL values in plain text-on-surface, NO red/green
+const tableBody = document.getElementById('table-body');
+const colTemplate = '65px 85px 80px 80px 70px 75px 65px 70px 70px 80px 70px 60px';
+statsData.forEach((t, i) => {
+    const rowClass = i % 2 === 0 ? 'row-even' : 'row-odd';
+    tableBody.innerHTML += `
+    <div class="grid h-row-height w-full ${rowClass} hover:bg-surface-variant text-on-surface" style="grid-template-columns: ${colTemplate};">
+        <div class="table-cell frozen-col font-bold">${t.symbol}</div>
+        <div class="table-cell justify-center text-on-surface-variant">${t.date}</div>
+        <div class="table-cell justify-end">${t.buyVol}</div>
+        <div class="table-cell justify-end">${t.sellVol}</div>
+        <div class="table-cell justify-end">${t.ofi}</div>
+        <div class="table-cell justify-end">${t.vwap}</div>
+        <div class="table-cell justify-end">${t.orders}</div>
+        <div class="table-cell justify-end">${t.ofiAM}</div>
+        <div class="table-cell justify-end">${t.ofiPM}</div>
+        <div class="table-cell justify-end">${t.ofi30}</div>
+        <div class="table-cell justify-end">${t.ofiATC}</div>
+        <div class="table-cell justify-end text-on-surface-variant">${t.coverage}</div>
+    </div>`;
+});
+
+// Render mobile cards — simplified view
+const mobileCards = document.getElementById('mobile-cards');
+statsData.forEach((t, i) => {
+    const bgClass = i % 2 === 0 ? 'bg-row-dark' : 'bg-row-light';
+    mobileCards.innerHTML += `
+    <div class="${bgClass} border-b border-grid-line px-padding-md py-2">
+        <div class="flex justify-between items-center mb-1">
+            <span class="font-heading-md text-heading-md text-on-surface">${t.symbol}</span>
+            <span class="font-data-secondary text-data-secondary text-on-surface-variant">${t.date}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 font-data-primary text-data-primary">
+            <div class="flex justify-between">
+                <span class="text-on-surface-variant text-data-secondary">KL Mua</span>
+                <span class="text-on-surface">${t.buyVol}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-on-surface-variant text-data-secondary">KL Bán</span>
+                <span class="text-on-surface">${t.sellVol}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-on-surface-variant text-data-secondary">OFI</span>
+                <span class="text-on-surface">${t.ofi}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-on-surface-variant text-data-secondary">VWAP</span>
+                <span class="text-on-surface">${t.vwap}</span>
+            </div>
+        </div>
+    </div>`;
+});
+</script>
+</body></html>

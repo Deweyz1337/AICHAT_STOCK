@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/chat_turn_request.schema.json",
+  "title": "R1 Chat Turn Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["text"],
+  "properties": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 8000},
+    "idempotency_key": {"type": "string", "minLength": 1, "maxLength": 160},
+    "conversation_id": {"type": "string", "format": "uuid"},
+    "capability_id": {"type": "string", "maxLength": 80},
+    "ticker": {"type": "string", "pattern": "^[A-Z0-9]{1,10}$"},
+    "known_as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Latest knowledge/release/vintage date the answer may use; it does not override an observation period stated in text."
+    },
+    "locale": {"type": "string", "enum": ["vi", "en", "zh-CN", "zh-TW"]}
+  }
+}

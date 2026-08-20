@@ -1,0 +1,8 @@
+WARNING 2026-06-07 19:16:21,481 health_scoring Could not load scoring_profiles.json from /home/ubuntu/tradingweb_smoke/data/health_calculating/scoring_profiles.json
+INFO 2026-06-07 19:16:22,474 log "GET /api/v1/core/health/ HTTP/1.1" 200 61
+INFO 2026-06-07 19:16:22,541 log "GET /api/v1/companies/SSI/adjustments/status/ HTTP/1.1" 200 279
+INFO 2026-06-07 19:16:22,596 log "GET /api/v1/companies/VNX/adjustments/status/ HTTP/1.1" 200 271
+INFO 2026-06-07 19:16:22,659 log "GET /api/v1/companies/KDH/adjustments/status/ HTTP/1.1" 200 279
+INFO 2026-06-07 19:16:22,711 log "GET /api/v1/companies/TDM/adjustments/status/ HTTP/1.1" 200 279
+INFO 2026-06-07 19:16:22,761 log "GET /api/v1/companies/FPT/adjustments/status/ HTTP/1.1" 200 279
+INFO 2026-06-07 19:16:22,845 log "GET /api/v1/companies/AAA/adjustments/status/ HTTP/1.1" 200 279

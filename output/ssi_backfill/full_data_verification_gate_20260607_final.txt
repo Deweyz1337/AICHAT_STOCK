@@ -1,0 +1,90 @@
+Pager usage is off.
+          check_name           | failing_rows 
+-------------------------------+--------------
+ 01_duplicate_price_history_pk |            0
+(1 row)
+
+      check_name      | completed_tasks | non_completed_tasks | rows_written 
+----------------------+-----------------+---------------------+--------------
+ 02_ohlcv_batch_tasks |           42228 |                   0 |      3105254
+(1 row)
+
+        check_name        | symbols | earliest_first_date | latest_last_date | min_rows_per_symbol | median_rows_per_symbol | max_rows_per_symbol 
+--------------------------+---------+---------------------+------------------+---------------------+------------------------+---------------------
+ 03_ohlcv_symbol_coverage |    1552 | 2000-07-28          | 2026-06-05       |                   1 |                   1801 |                6268
+(1 row)
+
+          check_name           | failing_rows 
+-------------------------------+--------------
+ 04_symbols_without_price_rows |           13
+(1 row)
+
+           check_name           | raw_rows | normalized_rows 
+--------------------------------+----------+-----------------
+ 05_corporate_raw_vs_normalized |    29245 |           29245
+(1 row)
+
+         check_name         | parse_status | rows  
+----------------------------+--------------+-------
+ 06_normalized_parse_status | needs_review |   490
+ 06_normalized_parse_status | parsed       | 28755
+(2 rows)
+
+       check_name       |  audit_status   | rows  
+------------------------+-----------------+-------
+ 07_factor_audit_status | failed          |     8
+ 07_factor_audit_status | needs_review    |    30
+ 07_factor_audit_status | sample_verified | 10510
+(3 rows)
+
+          check_name          | failing_rows 
+------------------------------+--------------
+ 08_bad_apply_eligible_factor |            0
+(1 row)
+
+         check_name          | adjusted_rows | first_adjusted_date | last_adjusted_date | min_adjustment_factor | max_adjustment_factor 
+-----------------------------+---------------+---------------------+--------------------+-----------------------+-----------------------
+ 09_materialized_adjustments |       2293953 | 2000-07-28          | 2026-06-04         | 0.0017229355540058246 |    2.5112470698852767
+(1 row)
+
+      check_name      | failing_rows 
+----------------------+--------------
+ 10_bad_adjusted_rows |            0
+(1 row)
+
+             check_name             | failing_rows 
+------------------------------------+--------------
+ 10b_apply_eligible_factor_outliers |            0
+(1 row)
+
+      check_name       | symbol | exright_date | cash_amount_vnd_total | stock_ratio_total | rights_ratio_total | rights_issue_price_vnd_weighted | event_count | group_parse_status 
+-----------------------+--------+--------------+-----------------------+-------------------+--------------------+---------------------------------+-------------+--------------------
+ 11_ssi_20240923_group | SSI    | 2024-09-23   |             1000.0000 |      0.2000000000 |       0.1000000000 |                      15000.0000 |           3 | parsed
+(1 row)
+
+       check_name       | symbol | exright_date | prev_trading_date | prev_adjusted_close_vnd | prev_unadjusted_close_vnd | single_event_factor |  audit_status   
+------------------------+--------+--------------+-------------------+-------------------------+---------------------------+---------------------+-----------------
+ 12_ssi_20240923_factor | SSI    | 2024-09-23   | 2024-09-20        |              23300.0000 |                33602.3524 |   0.780676854324535 | sample_verified
+(1 row)
+
+         check_name         | symbol | trading_date | close_price | unadjusted_close_price | adjustment_factor  | adjustment_quality 
+----------------------------+--------+--------------+-------------+------------------------+--------------------+--------------------
+ 13_ssi_materialized_sample | SSI    | 2024-09-20   |        23.3 |      33.60235237329043 | 0.6934038349803306 | inferred
+ 13_ssi_materialized_sample | SSI    | 2024-09-23   |       23.63 |     26.604113125812244 | 0.8882085220526801 | inferred
+(2 rows)
+
+       check_name       | yield_rows | bad_yield_rows 
+------------------------+------------+----------------
+ 14_cash_dividend_yield |       9259 |              0
+(1 row)
+
+        check_name        | failing_rows 
+--------------------------+--------------
+ 15_timeline_only_factors |            0
+(1 row)
+
+            check_name            | parse_review_rows 
+----------------------------------+-------------------
+ 16_parse_issue_export_candidates |               490
+(1 row)
+

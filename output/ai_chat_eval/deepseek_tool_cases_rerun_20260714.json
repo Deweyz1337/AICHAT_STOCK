@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:31:19.968018+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 0,
+    "failed": 2,
+    "pass_rate": 0.0
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "screening_market",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "history_explicit_reference",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    }
+  ]
+}

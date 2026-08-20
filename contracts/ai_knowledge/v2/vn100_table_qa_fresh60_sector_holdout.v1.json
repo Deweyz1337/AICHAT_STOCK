@@ -1,0 +1,4077 @@
+{
+  "schema": "vn100-typed-table-qa-fresh60/v1",
+  "dataset_id": "vn100-r2-fresh60-sector-holdout-20260726",
+  "locale": "vi",
+  "sealed_before_first_run": true,
+  "cases": [
+    {
+      "case_id": "fresh60-01",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "LPB",
+      "sector": "bank",
+      "table_archetype": "loans_and_credit_quality_comparison",
+      "difficulty": "hard",
+      "question": "Từ số liệu trong 9. Cho vay khách hàng của LPB, Xây dựng thay đổi thế nào từ 31/12/2025 > Triệu VND sang 31/3/2026 > Triệu VND?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+        "table_id": "818e252c79b230cd3aa2dfd130196cf55cf7e872613964d3b03506cab79873a0",
+        "table_semantics": "9. Cho vay khách hàng",
+        "row_semantics": [
+          "Xây dựng",
+          "Xây dựng"
+        ],
+        "column_semantics": [
+          "31/12/2025 > Triệu VND",
+          "31/3/2026 > Triệu VND"
+        ],
+        "source_line": 25,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+            "table_id": "818e252c79b230cd3aa2dfd130196cf55cf7e872613964d3b03506cab79873a0",
+            "cell_id": "00c63b9534ef6cc9b846535b5da08e7716fe06341a0155d3c215ed666ded76e0",
+            "table_title": "9. Cho vay khách hàng",
+            "row_path": [
+              "Xây dựng"
+            ],
+            "column_path": [
+              "31/12/2025",
+              "Triệu VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "43.777.893",
+            "normalized_value": "43777893000000",
+            "unit": "VND",
+            "source_locator": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b:page:38:lines:17-39",
+            "source_lines": [
+              25
+            ]
+          },
+          {
+            "document_version_id": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+            "table_id": "818e252c79b230cd3aa2dfd130196cf55cf7e872613964d3b03506cab79873a0",
+            "cell_id": "6caff1dfdd5f3c8d2b3eb9de7f3bd1980d9bc33bd10855075c0a2dc98b263ec2",
+            "table_title": "9. Cho vay khách hàng",
+            "row_path": [
+              "Xây dựng"
+            ],
+            "column_path": [
+              "31/3/2026",
+              "Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "46.468.446",
+            "normalized_value": "46468446000000",
+            "unit": "VND",
+            "source_locator": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b:page:38:lines:17-39",
+            "source_lines": [
+              25
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "2690553000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "00c63b9534ef6cc9b846535b5da08e7716fe06341a0155d3c215ed666ded76e0",
+            "6caff1dfdd5f3c8d2b3eb9de7f3bd1980d9bc33bd10855075c0a2dc98b263ec2"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-02",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VCB",
+      "sector": "bank",
+      "table_archetype": "customer_deposits_comparison",
+      "difficulty": "hard",
+      "question": "Dựa trên bảng (i) Rủi ro tín dụng của VCB, Tiền gửi thay đổi thế nào từ 31/12/2025 > Triệu VND (đã kiểm toán) sang 31/3/2026 > Triệu VND?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+        "table_id": "6d3d3f82cc24c51dfd4e31401da253d33b35ba8c6a8f3dceb6354f96a638a8ae",
+        "table_semantics": "(i) Rủi ro tín dụng",
+        "row_semantics": [
+          "Tiền gửi",
+          "Tiền gửi"
+        ],
+        "column_semantics": [
+          "31/12/2025 > Triệu VND (đã kiểm toán)",
+          "31/3/2026 > Triệu VND"
+        ],
+        "source_line": 32,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+            "table_id": "6d3d3f82cc24c51dfd4e31401da253d33b35ba8c6a8f3dceb6354f96a638a8ae",
+            "cell_id": "0ef21e20defb03e75ab8766f1d26fb4e5fcd35779ddc97e4707338c65501d151",
+            "table_title": "(i) Rủi ro tín dụng",
+            "row_path": [
+              "Tiền gửi"
+            ],
+            "column_path": [
+              "31/12/2025",
+              "Triệu VND**<br>**(đã kiểm toán)"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "298.369.284",
+            "normalized_value": "298369284000000",
+            "unit": "VND",
+            "source_locator": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:page:45:lines:29-36",
+            "source_lines": [
+              32
+            ]
+          },
+          {
+            "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+            "table_id": "6d3d3f82cc24c51dfd4e31401da253d33b35ba8c6a8f3dceb6354f96a638a8ae",
+            "cell_id": "c65b5cb697138e4cb8d2180ee3f05cd3e56567743e8dfe7526ef2b56e2ba0df9",
+            "table_title": "(i) Rủi ro tín dụng",
+            "row_path": [
+              "Tiền gửi"
+            ],
+            "column_path": [
+              "31/3/2026",
+              "Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "308.022.043",
+            "normalized_value": "308022043000000",
+            "unit": "VND",
+            "source_locator": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:page:45:lines:29-36",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "9652759000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "0ef21e20defb03e75ab8766f1d26fb4e5fcd35779ddc97e4707338c65501d151",
+            "c65b5cb697138e4cb8d2180ee3f05cd3e56567743e8dfe7526ef2b56e2ba0df9"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-03",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SSB",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_comparison",
+      "difficulty": "hard",
+      "question": "Đối chiếu tại 6.1 Chứng khoán nợ của SSB, Trái phiếu do các tổ chức kinh tế trong nước phát hành thay đổi thế nào từ 31.12.2025 Triệu đồng sang 31.03.2026 Triệu đồng?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+        "table_id": "b015c507e4b3975b0a444cda84a04b1104a1269bb32848aa08abd0c44aaa8b44",
+        "table_semantics": "6.1 Chứng khoán nợ",
+        "row_semantics": [
+          "Trái phiếu do các tổ chức kinh tế trong nước phát hành",
+          "Trái phiếu do các tổ chức kinh tế trong nước phát hành"
+        ],
+        "column_semantics": [
+          "31.12.2025 Triệu đồng",
+          "31.03.2026 Triệu đồng"
+        ],
+        "source_line": 18,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+            "table_id": "b015c507e4b3975b0a444cda84a04b1104a1269bb32848aa08abd0c44aaa8b44",
+            "cell_id": "0de11150cd4d79eb53b9c608ab9a1c5091dda724324e4ba42dd2fd7c20370c1e",
+            "table_title": "6.1 Chứng khoán nợ",
+            "row_path": [
+              "Trái phiếu do các tổ chức kinh tế trong nước phát hành"
+            ],
+            "column_path": [
+              "31.12.2025 <br> Triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "1.685.335",
+            "normalized_value": "1685335000000",
+            "unit": "VND",
+            "source_locator": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6:page:33:lines:14-19",
+            "source_lines": [
+              18
+            ]
+          },
+          {
+            "document_version_id": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+            "table_id": "b015c507e4b3975b0a444cda84a04b1104a1269bb32848aa08abd0c44aaa8b44",
+            "cell_id": "a8752a431ce0f73d47d3f9a0061e92315c79b577ed7f30daedcec04476cc8bea",
+            "table_title": "6.1 Chứng khoán nợ",
+            "row_path": [
+              "Trái phiếu do các tổ chức kinh tế trong nước phát hành"
+            ],
+            "column_path": [
+              "31.03.2026 <br> Triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "512.516",
+            "normalized_value": "512516000000",
+            "unit": "VND",
+            "source_locator": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6:page:33:lines:14-19",
+            "source_lines": [
+              18
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-1172819000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "0de11150cd4d79eb53b9c608ab9a1c5091dda724324e4ba42dd2fd7c20370c1e",
+            "a8752a431ce0f73d47d3f9a0061e92315c79b577ed7f30daedcec04476cc8bea"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-04",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "TPB",
+      "sector": "bank",
+      "table_archetype": "payables_comparison",
+      "difficulty": "hard",
+      "question": "Theo thuyết minh 26. Các khoản nợ khác của TPB, Các khoản phải trả và công nợ khác thay đổi thế nào từ 31/12/2025 (Trình bày lại) > Triệu VND sang 31/03/2026 > Triệu VND?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c",
+        "table_id": "785e562670053b9d9b2e8d7bd7a4f17752e4ba27e762842484c849e343b3d184",
+        "table_semantics": "26. Các khoản nợ khác",
+        "row_semantics": [
+          "Các khoản phải trả và công nợ khác",
+          "Các khoản phải trả và công nợ khác"
+        ],
+        "column_semantics": [
+          "31/12/2025 (Trình bày lại) > Triệu VND",
+          "31/03/2026 > Triệu VND"
+        ],
+        "source_line": 30,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c",
+            "table_id": "785e562670053b9d9b2e8d7bd7a4f17752e4ba27e762842484c849e343b3d184",
+            "cell_id": "03f415a23c0463669b63f50a93ebd204e0df2d00f491535c47e33a19fbe91863",
+            "table_title": "26. Các khoản nợ khác",
+            "row_path": [
+              "Các khoản phải trả và công nợ khác"
+            ],
+            "column_path": [
+              "31/12/2025 <br>*(Trình bày lại)",
+              "Triệu VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "3.022.838",
+            "normalized_value": "3022838000000",
+            "unit": "VND",
+            "source_locator": "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c:page:48:lines:26-35",
+            "source_lines": [
+              30
+            ]
+          },
+          {
+            "document_version_id": "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c",
+            "table_id": "785e562670053b9d9b2e8d7bd7a4f17752e4ba27e762842484c849e343b3d184",
+            "cell_id": "86d03fae6d177cb788b82c670bfe79cc372ac2bc76459aeac8734d5083935627",
+            "table_title": "26. Các khoản nợ khác",
+            "row_path": [
+              "Các khoản phải trả và công nợ khác"
+            ],
+            "column_path": [
+              "31/03/2026",
+              "Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.565.585",
+            "normalized_value": "2565585000000",
+            "unit": "VND",
+            "source_locator": "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c:page:48:lines:26-35",
+            "source_lines": [
+              30
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-457253000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "03f415a23c0463669b63f50a93ebd204e0df2d00f491535c47e33a19fbe91863",
+            "86d03fae6d177cb788b82c670bfe79cc372ac2bc76459aeac8734d5083935627"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-05",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "MBB",
+      "sector": "bank",
+      "table_archetype": "customer_deposits_comparison",
+      "difficulty": "hard",
+      "question": "Từ số liệu trong 2. Tiền gửi tại NHNN của MBB, Tiền gửi tại Ngân hàng Quốc gia Campuchia thay đổi thế nào từ 31/12/2025 Triệu đồng sang 31/03/2026 Triệu đồng?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+        "table_id": "4762ad5d99c7e586c7c766d28514c928a5db08d8e2f6f5790ff724a90deb52f6",
+        "table_semantics": "2. Tiền gửi tại NHNN",
+        "row_semantics": [
+          "Tiền gửi tại Ngân hàng Quốc gia Campuchia",
+          "Tiền gửi tại Ngân hàng Quốc gia Campuchia"
+        ],
+        "column_semantics": [
+          "31/12/2025 Triệu đồng",
+          "31/03/2026 Triệu đồng"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+            "table_id": "4762ad5d99c7e586c7c766d28514c928a5db08d8e2f6f5790ff724a90deb52f6",
+            "cell_id": "0bedfed5f9c5a5ec4de03fca956e38ea58913803d10234956e402b394c005c7b",
+            "table_title": "2. Tiền gửi tại NHNN",
+            "row_path": [
+              "Tiền gửi tại Ngân hàng Quốc gia Campuchia"
+            ],
+            "column_path": [
+              "31/12/2025<br>Triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "1.590.858",
+            "normalized_value": "1590858000000",
+            "unit": "VND",
+            "source_locator": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:page:30:lines:16-23",
+            "source_lines": [
+              22
+            ]
+          },
+          {
+            "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+            "table_id": "4762ad5d99c7e586c7c766d28514c928a5db08d8e2f6f5790ff724a90deb52f6",
+            "cell_id": "5a7bfb7d24cc75d58e0aa85ebf281590c7be22d3ba741037429e58e8faeb1197",
+            "table_title": "2. Tiền gửi tại NHNN",
+            "row_path": [
+              "Tiền gửi tại Ngân hàng Quốc gia Campuchia"
+            ],
+            "column_path": [
+              "31/03/2026<br>Triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1.426.377",
+            "normalized_value": "1426377000000",
+            "unit": "VND",
+            "source_locator": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:page:30:lines:16-23",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-164481000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "0bedfed5f9c5a5ec4de03fca956e38ea58913803d10234956e402b394c005c7b",
+            "5a7bfb7d24cc75d58e0aa85ebf281590c7be22d3ba741037429e58e8faeb1197"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-06",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "STB",
+      "sector": "bank",
+      "table_archetype": "loans_and_credit_quality_aggregation",
+      "difficulty": "hard",
+      "question": "Tổng cộng của Cho vay chiết khấu thương phiếu và các giấy tờ có giá và Nợ cho vay được khoanh và nợ chờ xử lý của STB tại Cuối kỳ trong bảng 3 Cho vay khách hàng.",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+        "table_id": "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+        "table_semantics": "3 Cho vay khách hàng",
+        "row_semantics": [
+          "Cho vay chiết khấu thương phiếu và các giấy tờ có giá",
+          "Nợ cho vay được khoanh và nợ chờ xử lý"
+        ],
+        "column_semantics": [
+          "Cuối kỳ",
+          "Cuối kỳ"
+        ],
+        "source_line": 34,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+            "table_id": "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+            "cell_id": "11db6ddf102e9f5d6709a7d08af6e7f29867f6431742ffe06996aca83cf5f416",
+            "table_title": "3 Cho vay khách hàng",
+            "row_path": [
+              "Cho vay chiết khấu thương phiếu và các giấy tờ có giá"
+            ],
+            "column_path": [
+              "Cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "119,578",
+            "normalized_value": "119578000000",
+            "unit": "VND",
+            "source_locator": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c:page:28:lines:31-41",
+            "source_lines": [
+              34
+            ]
+          },
+          {
+            "document_version_id": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+            "table_id": "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+            "cell_id": "48e6c5698d623af609ee46811da50bd31264d7c3e68df668ba9d2ebfbe899857",
+            "table_title": "3 Cho vay khách hàng",
+            "row_path": [
+              "Nợ cho vay được khoanh và nợ chờ xử lý"
+            ],
+            "column_path": [
+              "Cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "383,000",
+            "normalized_value": "383000000000",
+            "unit": "VND",
+            "source_locator": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c:page:28:lines:31-41",
+            "source_lines": [
+              40
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "502578000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "11db6ddf102e9f5d6709a7d08af6e7f29867f6431742ffe06996aca83cf5f416",
+            "48e6c5698d623af609ee46811da50bd31264d7c3e68df668ba9d2ebfbe899857"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-07",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "EIB",
+      "sector": "bank",
+      "table_archetype": "customer_deposits_aggregation",
+      "difficulty": "hard",
+      "question": "Theo bảng nguồn, cộng I. Tiền mặt tại quỹ và IV. Tiền gửi tại và cho vay các TCTD khác của EIB tại Tại ngày 31.03.2026 trong bảng 26.3. Rủi ro thanh khoản.",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+        "table_id": "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+        "table_semantics": "26.3. Rủi ro thanh khoản",
+        "row_semantics": [
+          "I. Tiền mặt tại quỹ",
+          "IV. Tiền gửi tại và cho vay các TCTD khác"
+        ],
+        "column_semantics": [
+          "Tại ngày 31.03.2026",
+          "Tại ngày 31.03.2026"
+        ],
+        "source_line": 9,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+            "table_id": "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+            "cell_id": "0c55439fa6711fd682065e65594fb71569f6c3d33da8ec7592ad086ec567d6b8",
+            "table_title": "26.3. Rủi ro thanh khoản",
+            "row_path": [
+              "I. Tiền mặt tại quỹ"
+            ],
+            "column_path": [
+              "Tại ngày 31.03.2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.983.586",
+            "normalized_value": "2983586000000",
+            "unit": "VND",
+            "source_locator": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0:page:40:lines:7-15",
+            "source_lines": [
+              9
+            ]
+          },
+          {
+            "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+            "table_id": "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+            "cell_id": "143c4104abd8fbf6c858721bc3c0fce96c3a0b663d8189952c45710d2246a0c6",
+            "table_title": "26.3. Rủi ro thanh khoản",
+            "row_path": [
+              "IV. Tiền gửi tại và cho vay các TCTD khác"
+            ],
+            "column_path": [
+              "Tại ngày 31.03.2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "35.503.914",
+            "normalized_value": "35503914000000",
+            "unit": "VND",
+            "source_locator": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0:page:40:lines:7-15",
+            "source_lines": [
+              12
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "38487500000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "0c55439fa6711fd682065e65594fb71569f6c3d33da8ec7592ad086ec567d6b8",
+            "143c4104abd8fbf6c858721bc3c0fce96c3a0b663d8189952c45710d2246a0c6"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-08",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BID",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_table_summary",
+      "difficulty": "hard",
+      "question": "Tóm tắt ba dòng Chứng khoán đầu tư giữ đến ngày đáo hạn (không bao gồm trái phiếu VAMC) > Dự phòng rủi ro chứng khoán đầu tư giữ đến ngày đáo hạn, Chứng khoán đầu tư giữ đến ngày đáo hạn (không bao gồm trái phiếu VAMC) > Giá trị chứng khoán và Chứng khoán đầu tư sẵn sàng để bán > - Chứng khoán Chính phủ của BID tại 31/12/2025 theo bảng 5. CHỨNG KHOÁN ĐẦU TƯ, kèm số liệu và nguồn.",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+        "table_id": "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+        "table_semantics": "5. CHỨNG KHOÁN ĐẦU TƯ",
+        "row_semantics": [
+          "Chứng khoán đầu tư giữ đến ngày đáo hạn (không bao gồm trái phiếu VAMC) > Dự phòng rủi ro chứng khoán đầu tư giữ đến ngày đáo hạn",
+          "Chứng khoán đầu tư giữ đến ngày đáo hạn (không bao gồm trái phiếu VAMC) > Giá trị chứng khoán",
+          "Chứng khoán đầu tư sẵn sàng để bán > - Chứng khoán Chính phủ"
+        ],
+        "column_semantics": [
+          "31/12/2025",
+          "31/12/2025",
+          "31/12/2025"
+        ],
+        "source_line": 44,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+            "table_id": "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+            "cell_id": "032f6838bc32d555d6b41ca6ec951742fa7e51eb984eafaeb4e85581f682e4f6",
+            "table_title": "5. CHỨNG KHOÁN ĐẦU TƯ",
+            "row_path": [
+              "Chứng khoán đầu tư giữ đến ngày đáo hạn (không bao gồm trái phiếu VAMC)",
+              "Dự phòng rủi ro chứng khoán đầu tư giữ đến ngày đáo hạn"
+            ],
+            "column_path": [
+              "31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "(25,995)",
+            "normalized_value": "-25995000000",
+            "unit": "VND",
+            "source_locator": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2:page:22:lines:25-45",
+            "source_lines": [
+              44
+            ]
+          },
+          {
+            "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+            "table_id": "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+            "cell_id": "97f9c89a8e8fd71e1338859c9fec84a2a70520af7099548e21ae93b6f303a417",
+            "table_title": "5. CHỨNG KHOÁN ĐẦU TƯ",
+            "row_path": [
+              "Chứng khoán đầu tư giữ đến ngày đáo hạn (không bao gồm trái phiếu VAMC)",
+              "Giá trị chứng khoán"
+            ],
+            "column_path": [
+              "31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "113,629,492",
+            "normalized_value": "113629492000000",
+            "unit": "VND",
+            "source_locator": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2:page:22:lines:25-45",
+            "source_lines": [
+              40
+            ]
+          },
+          {
+            "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+            "table_id": "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+            "cell_id": "340b5599534bffd7d50c259fb9235fbc94ba6f38752fb85abf13d5d2f79e3836",
+            "table_title": "5. CHỨNG KHOÁN ĐẦU TƯ",
+            "row_path": [
+              "Chứng khoán đầu tư sẵn sàng để bán",
+              "- Chứng khoán Chính phủ"
+            ],
+            "column_path": [
+              "31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "26,481,588",
+            "normalized_value": "26481588000000",
+            "unit": "VND",
+            "source_locator": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2:page:22:lines:25-45",
+            "source_lines": [
+              29
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-09",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "OCB",
+      "sector": "bank",
+      "table_archetype": "loans_and_credit_quality_table_summary",
+      "difficulty": "hard",
+      "question": "Tóm tắt ba dòng Cho vay bằng vốn tài trợ, ủy thác đầu tư, Cho vay các TCKT, cá nhân trong nước và Các khoản nợ chờ xử lý của OCB tại 31/03/2026 theo bảng 3. Cho vay khách hàng, kèm số liệu và nguồn.",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+        "table_id": "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+        "table_semantics": "3. Cho vay khách hàng",
+        "row_semantics": [
+          "Cho vay bằng vốn tài trợ, ủy thác đầu tư",
+          "Cho vay các TCKT, cá nhân trong nước",
+          "Các khoản nợ chờ xử lý"
+        ],
+        "column_semantics": [
+          "31/03/2026",
+          "31/03/2026",
+          "31/03/2026"
+        ],
+        "source_line": 30,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+            "table_id": "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+            "cell_id": "0036e75eaaa43822d23b5680c681e0e335f1b79469226c6f2ec7fc792e7ce43e",
+            "table_title": "3. Cho vay khách hàng",
+            "row_path": [
+              "Cho vay bằng vốn tài trợ, ủy thác đầu tư"
+            ],
+            "column_path": [
+              "31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "66.200.580.287",
+            "normalized_value": "66200580287",
+            "unit": "VND",
+            "source_locator": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215:page:23:lines:26-32",
+            "source_lines": [
+              30
+            ]
+          },
+          {
+            "document_version_id": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+            "table_id": "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+            "cell_id": "59b05a66e8e55c846830e6f45a91f3199e52d36cbfcd6d7b3f2e68005edaae78",
+            "table_title": "3. Cho vay khách hàng",
+            "row_path": [
+              "Cho vay các TCKT, cá nhân trong nước"
+            ],
+            "column_path": [
+              "31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "204.071.969.086.436",
+            "normalized_value": "204071969086436",
+            "unit": "VND",
+            "source_locator": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215:page:23:lines:26-32",
+            "source_lines": [
+              28
+            ]
+          },
+          {
+            "document_version_id": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+            "table_id": "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+            "cell_id": "b02247bebe1da41e7a5be504dba154306caf0c7cb89234bcd4c4e7cdb270a539",
+            "table_title": "3. Cho vay khách hàng",
+            "row_path": [
+              "Các khoản nợ chờ xử lý"
+            ],
+            "column_path": [
+              "31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "341.590.078.226",
+            "normalized_value": "341590078226",
+            "unit": "VND",
+            "source_locator": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215:page:23:lines:26-32",
+            "source_lines": [
+              31
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-10",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "TCB",
+      "sector": "bank",
+      "table_archetype": "payables_table_summary",
+      "difficulty": "hard",
+      "question": "Tóm tắt ba dòng - Các khoản thuế phải nộp (Thuyết minh 22), - Doanh thu chưa thực hiện và - Phải trả nhân viên của TCB tại 31/12/2025 triệu đồng theo bảng 21. CÁC KHOẢN NỢ KHÁC, kèm số liệu và nguồn.",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+        "table_id": "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+        "table_semantics": "21. CÁC KHOẢN NỢ KHÁC",
+        "row_semantics": [
+          "- Các khoản thuế phải nộp (Thuyết minh 22)",
+          "- Doanh thu chưa thực hiện",
+          "- Phải trả nhân viên"
+        ],
+        "column_semantics": [
+          "31/12/2025 triệu đồng",
+          "31/12/2025 triệu đồng",
+          "31/12/2025 triệu đồng"
+        ],
+        "source_line": 20,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+            "table_id": "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+            "cell_id": "05b6b5373602afabe63abc90e707c2470fd66fdabc6992b541d1dfb91d0893b9",
+            "table_title": "21. CÁC KHOẢN NỢ KHÁC",
+            "row_path": [
+              "- Các khoản thuế phải nộp (Thuyết minh 22)"
+            ],
+            "column_path": [
+              "31/12/2025<br>triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "5.126.228",
+            "normalized_value": "5126228000000",
+            "unit": "VND",
+            "source_locator": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee:page:55:lines:11-30",
+            "source_lines": [
+              20
+            ]
+          },
+          {
+            "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+            "table_id": "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+            "cell_id": "5f37ead25b9f002474b456059ba361a1d475c2d52b6e9643a566fee252f76bc3",
+            "table_title": "21. CÁC KHOẢN NỢ KHÁC",
+            "row_path": [
+              "- Doanh thu chưa thực hiện"
+            ],
+            "column_path": [
+              "31/12/2025<br>triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "1.191.151",
+            "normalized_value": "1191151000000",
+            "unit": "VND",
+            "source_locator": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee:page:55:lines:11-30",
+            "source_lines": [
+              21
+            ]
+          },
+          {
+            "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+            "table_id": "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+            "cell_id": "badf10ad3d28602ace497c707fddf485517d8bee63f5aef51bfd6762ab4aaec7",
+            "table_title": "21. CÁC KHOẢN NỢ KHÁC",
+            "row_path": [
+              "- Phải trả nhân viên"
+            ],
+            "column_path": [
+              "31/12/2025<br>triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "3.054.035",
+            "normalized_value": "3054035000000",
+            "unit": "VND",
+            "source_locator": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee:page:55:lines:11-30",
+            "source_lines": [
+              16
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-11",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HDB",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Tra theo 1. Chứng khoán kinh doanh của HDB, Chứng khoán Nợ > - Chưa niêm yết tại Số cuối kỳ > Triệu VND là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+        "table_id": "e85970d0d7e021f213ce436c272b425ff323eef4637a9c25a964a9f531d61707",
+        "table_semantics": "1. Chứng khoán kinh doanh",
+        "row_semantics": [
+          "Chứng khoán Nợ > - Chưa niêm yết"
+        ],
+        "column_semantics": [
+          "Số cuối kỳ > Triệu VND"
+        ],
+        "source_line": 30,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+            "table_id": "e85970d0d7e021f213ce436c272b425ff323eef4637a9c25a964a9f531d61707",
+            "cell_id": "0f14acc7d4aeafcc1a9a1117988a88902a3000693ba3e062cff6e69cf7439093",
+            "table_title": "1. Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng khoán Nợ",
+              "- *Chưa niêm yết"
+            ],
+            "column_path": [
+              "Số cuối kỳ",
+              "Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.035.304",
+            "normalized_value": "2035304000000",
+            "unit": "VND",
+            "source_locator": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135:page:23:lines:25-31",
+            "source_lines": [
+              30
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-12",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VPB",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Theo thuyết minh 8.1 Chứng khoán kinh doanh của VPB, Chứng khoán vốn > Dự phòng giảm giá tại Ngày 31 tháng 3 năm 2026 Triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+        "table_id": "678ba2e8449845994a783f6444c922f14317be8061ef425b03a65bdedbc226c1",
+        "table_semantics": "8.1 Chứng khoán kinh doanh",
+        "row_semantics": [
+          "Chứng khoán vốn > Dự phòng giảm giá"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026 Triệu đồng"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+            "table_id": "678ba2e8449845994a783f6444c922f14317be8061ef425b03a65bdedbc226c1",
+            "cell_id": "0c073fc9d2faea654fb0552bdc77edc2aa923cf063656d215d6f4982a2ba3e87",
+            "table_title": "8.1 Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng khoán vốn",
+              "Dự phòng giảm giá"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026 <br> Triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "(402.790)",
+            "normalized_value": "-402790000000",
+            "unit": "VND",
+            "source_locator": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da:page:40:lines:11-23",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-13",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "MBB",
+      "sector": "bank",
+      "table_archetype": "loans_and_credit_quality_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong bảng 5. Cho vay khách hàng của MBB, Dư nợ cho vay khách hàng của Ngân hàng > Giáo dục & Đào tạo tại 31/03/2026 Triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+        "table_id": "e9ad8792e7c4ca0abef0875e40c66e56763319cf24c5eb01f9a553c579bbc634",
+        "table_semantics": "5. Cho vay khách hàng",
+        "row_semantics": [
+          "Dư nợ cho vay khách hàng của Ngân hàng > Giáo dục & Đào tạo"
+        ],
+        "column_semantics": [
+          "31/03/2026 Triệu đồng"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+            "table_id": "e9ad8792e7c4ca0abef0875e40c66e56763319cf24c5eb01f9a553c579bbc634",
+            "cell_id": "00221768af197ca808710bc95715ab44db89e0c33f8eed84a4e9db25d7439563",
+            "table_title": "5. Cho vay khách hàng",
+            "row_path": [
+              "Dư nợ cho vay khách hàng của Ngân hàng",
+              "Giáo dục & Đào tạo"
+            ],
+            "column_path": [
+              "31/03/2026 <br> *Triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.689.938",
+            "normalized_value": "2689938000000",
+            "unit": "VND",
+            "source_locator": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:page:33:lines:5-30",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-14",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VIB",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Số liệu công bố tại 17. CÁC KHOẢN NỢ CHÍNH PHỦ VÀ NHNN của VIB, Vay NHNN > Vay chiết khấu, tái chiết khấu các giấy tờ có giá tại 31/12/2025 > triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:3b1b73a9ba628bf17083583b427e39590b29cdc92afad06aa2b2356f4d518b6b",
+        "table_id": "c0eaeecfd5f7d72f65ec32f4f3e251422c6fe08aaec324455383d1f7fd776ea9",
+        "table_semantics": "17. CÁC KHOẢN NỢ CHÍNH PHỦ VÀ NHNN",
+        "row_semantics": [
+          "Vay NHNN > Vay chiết khấu, tái chiết khấu các giấy tờ có giá"
+        ],
+        "column_semantics": [
+          "31/12/2025 > triệu đồng"
+        ],
+        "source_line": 13,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:3b1b73a9ba628bf17083583b427e39590b29cdc92afad06aa2b2356f4d518b6b",
+            "table_id": "c0eaeecfd5f7d72f65ec32f4f3e251422c6fe08aaec324455383d1f7fd776ea9",
+            "cell_id": "0db4c31d4ffcbb245164ac07330df5535deebd97d113cb98eecfcf61380d5dd9",
+            "table_title": "17. CÁC KHOẢN NỢ CHÍNH PHỦ VÀ NHNN",
+            "row_path": [
+              "Vay NHNN",
+              "Vay chiết khấu, tái chiết khấu các giấy tờ có giá"
+            ],
+            "column_path": [
+              "31/12/2025",
+              "triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "10.980.813",
+            "normalized_value": "10980813000000",
+            "unit": "VND",
+            "source_locator": "sha256:3b1b73a9ba628bf17083583b427e39590b29cdc92afad06aa2b2356f4d518b6b:page:43:lines:9-15",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-15",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "LPB",
+      "sector": "bank",
+      "table_archetype": "payables_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Ô Công cụ tài chính phái sinh khác > Giao dịch hoán đổi lãi suất của LPB tại Tổng giá trị ghi sổ kế toán (theo tỷ giá tại ngày lập báo cáo) Tài sản/ (Nợ phải trả) Triệu VND trong bảng 8. Các công cụ tài chính phái sinh và các tài sản/ (nợ phải trả) tài chính khác được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "matrix_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+        "table_id": "bb80ccccc1944606039195fb554f9e0da8f6723a443d83a39124df170f58d598",
+        "table_semantics": "8. Các công cụ tài chính phái sinh và các tài sản/ (nợ phải trả) tài chính khác",
+        "row_semantics": [
+          "Công cụ tài chính phái sinh khác > Giao dịch hoán đổi lãi suất"
+        ],
+        "column_semantics": [
+          "Tổng giá trị ghi sổ kế toán (theo tỷ giá tại ngày lập báo cáo) Tài sản/ (Nợ phải trả) Triệu VND"
+        ],
+        "source_line": 40,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+            "table_id": "bb80ccccc1944606039195fb554f9e0da8f6723a443d83a39124df170f58d598",
+            "cell_id": "0fa3d00b00add60d5c3e532df6eb3fda2804e497a03ae116e0e6c8d2569876c9",
+            "table_title": "8. Các công cụ tài chính phái sinh và các tài sản/ (nợ phải trả) tài chính khác",
+            "row_path": [
+              "Công cụ tài chính phái sinh khác",
+              "Giao dịch hoán đổi lãi suất"
+            ],
+            "column_path": [
+              "Tổng giá trị ghi sổ kế toán <br> (theo tỷ giá tại ngày lập báo cáo) <br> Tài sản/ (Nợ phải trả) <br> Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b:page:35:lines:34-41",
+            "source_lines": [
+              40
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-16",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CTG",
+      "sector": "bank",
+      "table_archetype": "loans_and_credit_quality_point_lookup",
+      "difficulty": "medium",
+      "question": "Theo thuyết minh 3. CHO VAY KHÁCH HÀNG của CTG, Cho vay đối với các tổ chức, cá nhân nước ngoài tại 31/12/2025 triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+        "table_id": "17c7a4bc2b4e76032156e5d3ac9c444c54e9ab842db6cc805db75570be9beec6",
+        "table_semantics": "3. CHO VAY KHÁCH HÀNG",
+        "row_semantics": [
+          "Cho vay đối với các tổ chức, cá nhân nước ngoài"
+        ],
+        "column_semantics": [
+          "31/12/2025 triệu đồng"
+        ],
+        "source_line": 36,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+            "table_id": "17c7a4bc2b4e76032156e5d3ac9c444c54e9ab842db6cc805db75570be9beec6",
+            "cell_id": "0a47c1a1c36c81b4b8a88c31b7e7653b0c0f3243e9c8d57ce2413c7fc9578604",
+            "table_title": "3. CHO VAY KHÁCH HÀNG",
+            "row_path": [
+              "Cho vay đối với các tổ chức, cá nhân nước ngoài"
+            ],
+            "column_path": [
+              "31/12/2025 <br> *triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "30.304.309",
+            "normalized_value": "30304309000000",
+            "unit": "VND",
+            "source_locator": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d:page:39:lines:29-38",
+            "source_lines": [
+              36
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-17",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SHB",
+      "sector": "bank",
+      "table_archetype": "customer_deposits_point_lookup",
+      "difficulty": "medium",
+      "question": "Trong bảng 17. TIỀN GỬI CỦA KHÁCH HÀNG của SHB, - Tiền gửi có kỳ hạn bằng VND tại 31/12/2025 > Triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+        "table_id": "757b16aa4540d1507c07444c7fee4f765eef6380d07f3d6f03a5e695836c07b5",
+        "table_semantics": "17. TIỀN GỬI CỦA KHÁCH HÀNG",
+        "row_semantics": [
+          "- Tiền gửi có kỳ hạn bằng VND"
+        ],
+        "column_semantics": [
+          "31/12/2025 > Triệu đồng"
+        ],
+        "source_line": 15,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+            "table_id": "757b16aa4540d1507c07444c7fee4f765eef6380d07f3d6f03a5e695836c07b5",
+            "cell_id": "0675fc49074b7759980564d78169f67434ba408acd8e4d3e91fc65b4dbc9fbfe",
+            "table_title": "17. TIỀN GỬI CỦA KHÁCH HÀNG",
+            "row_path": [
+              "- Tiền gửi có kỳ hạn bằng VND"
+            ],
+            "column_path": [
+              "31/12/2025",
+              "Triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "514.170.233",
+            "normalized_value": "514170233000000",
+            "unit": "VND",
+            "source_locator": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5:page:33:lines:8-23",
+            "source_lines": [
+              15
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-18",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "ACB",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_point_lookup",
+      "difficulty": "medium",
+      "question": "Số liệu công bố tại 6. CHỨNG KHOÁN ĐẦU TƯ của ACB, - Chứng khoán nợ do các TCKT trong nước phát hành tại 31.12.2025 > Triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+        "table_id": "f2ce80560d5d948564e09bf87adbcd8198f6851f79437808ad9c3e3002a27d1b",
+        "table_semantics": "6. CHỨNG KHOÁN ĐẦU TƯ:",
+        "row_semantics": [
+          "- Chứng khoán nợ do các TCKT trong nước phát hành"
+        ],
+        "column_semantics": [
+          "31.12.2025 > Triệu đồng"
+        ],
+        "source_line": 19,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+            "table_id": "f2ce80560d5d948564e09bf87adbcd8198f6851f79437808ad9c3e3002a27d1b",
+            "cell_id": "1048e65442433c38b46a0f66eaf58111b06e6a610b236d7de4e8fa56668432e8",
+            "table_title": "6. CHỨNG KHOÁN ĐẦU TƯ:",
+            "row_path": [
+              "- Chứng khoán nợ do các TCKT trong nước phát hành"
+            ],
+            "column_path": [
+              "31.12.2025",
+              "Triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "1.500.000",
+            "normalized_value": "1500000000000",
+            "unit": "VND",
+            "source_locator": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e:page:19:lines:13-28",
+            "source_lines": [
+              19
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-19",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "MSB",
+      "sector": "bank",
+      "table_archetype": "receivables_point_lookup",
+      "difficulty": "medium",
+      "question": "Tra theo 15. TÀI SẢN CÓ KHÁC của MSB, - Các khoản phải thu có rủi ro tín dụng tại Ngày 31 tháng 03 năm 2026 > triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:c0e7c14a0e6fb7c5d7f5d9789634f65cbeedcad48e6a8b26197f6d8ef2c9c28b",
+        "table_id": "5f568bc9d140445d0e80eb9161bc4af143622b6df28ad751e92ead45534ca626",
+        "table_semantics": "15. TÀI SẢN CÓ KHÁC",
+        "row_semantics": [
+          "- Các khoản phải thu có rủi ro tín dụng"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 03 năm 2026 > triệu đồng"
+        ],
+        "source_line": 39,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:c0e7c14a0e6fb7c5d7f5d9789634f65cbeedcad48e6a8b26197f6d8ef2c9c28b",
+            "table_id": "5f568bc9d140445d0e80eb9161bc4af143622b6df28ad751e92ead45534ca626",
+            "cell_id": "28a7b37dbc1c0d4e01a1c411efc24fb7aeb61062eabd1dad538558d3038751ad",
+            "table_title": "15. TÀI SẢN CÓ KHÁC",
+            "row_path": [
+              "- *Các khoản phải thu có rủi ro tín dụng"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 03 năm 2026",
+              "triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "4.001.159",
+            "normalized_value": "4001159000000",
+            "unit": "VND",
+            "source_locator": "sha256:c0e7c14a0e6fb7c5d7f5d9789634f65cbeedcad48e6a8b26197f6d8ef2c9c28b:page:38:lines:29-46",
+            "source_lines": [
+              39
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-20",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SHB",
+      "sector": "bank",
+      "table_archetype": "payables_point_lookup",
+      "difficulty": "medium",
+      "question": "Theo thuyết minh 19. CÁC KHOẢN NỢ KHÁC của SHB, Các khoản phải trả bên ngoài tại 31/03/2026 > Triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+        "table_id": "08a2f1c12f32465549663cd740416acae2bae3c4fa609f2d34a96df0860fc10b",
+        "table_semantics": "19. CÁC KHOẢN NỢ KHÁC",
+        "row_semantics": [
+          "Các khoản phải trả bên ngoài"
+        ],
+        "column_semantics": [
+          "31/03/2026 > Triệu đồng"
+        ],
+        "source_line": 14,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+            "table_id": "08a2f1c12f32465549663cd740416acae2bae3c4fa609f2d34a96df0860fc10b",
+            "cell_id": "05def9999800e25cd7b5e60d56342f26979924ccad14fdb00afec79230b26103",
+            "table_title": "19. CÁC KHOẢN NỢ KHÁC",
+            "row_path": [
+              "Các khoản phải trả bên ngoài"
+            ],
+            "column_path": [
+              "31/03/2026",
+              "Triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.016.645",
+            "normalized_value": "2016645000000",
+            "unit": "VND",
+            "source_locator": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5:page:34:lines:8-16",
+            "source_lines": [
+              14
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-21",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VCB",
+      "sector": "bank",
+      "table_archetype": "cash_and_cash_equivalents_point_lookup",
+      "difficulty": "medium",
+      "question": "Trong bảng 21. Tiền và các khoản tương đương tiền của VCB, Tiền, vàng gửi tại và cho vay các tổ chức tín dụng khác với kỳ hạn gốc không quá 3 tháng tại 31/3/2026 Triệu VND là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+        "table_id": "6641b0cf9fc3c25ba2297c4acfad4d4265d5fb138542435a5bacb5dc9f22c742",
+        "table_semantics": "21. Tiền và các khoản tương đương tiền",
+        "row_semantics": [
+          "Tiền, vàng gửi tại và cho vay các tổ chức tín dụng khác với kỳ hạn gốc không quá 3 tháng"
+        ],
+        "column_semantics": [
+          "31/3/2026 Triệu VND"
+        ],
+        "source_line": 38,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+            "table_id": "6641b0cf9fc3c25ba2297c4acfad4d4265d5fb138542435a5bacb5dc9f22c742",
+            "cell_id": "013e323be6807c97c77f639978525ad98c87a912c1d25e2060b66caf94dac996",
+            "table_title": "21. Tiền và các khoản tương đương tiền",
+            "row_path": [
+              "Tiền, vàng gửi tại và cho vay các tổ chức tín dụng khác với kỳ hạn gốc không quá 3 tháng"
+            ],
+            "column_path": [
+              "31/3/2026 Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "545.488.202",
+            "normalized_value": "545488202000000",
+            "unit": "VND",
+            "source_locator": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:page:38:lines:34-40",
+            "source_lines": [
+              38
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-22",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BID",
+      "sector": "bank",
+      "table_archetype": "tax_point_lookup",
+      "difficulty": "medium",
+      "question": "Số liệu công bố tại 6. GÓP VỐN, ĐẦU TƯ DÀI HẠN của BID, Đầu tư vào TCKT tại 31/12/2025 > Giá gốc là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+        "table_id": "c39dc2bf0ca957602c5bd27465bc92dd0c8bf7e8793ac2e02f277750e7ae88f0",
+        "table_semantics": "6. GÓP VỐN, ĐẦU TƯ DÀI HẠN",
+        "row_semantics": [
+          "Đầu tư vào TCKT"
+        ],
+        "column_semantics": [
+          "31/12/2025 > Giá gốc"
+        ],
+        "source_line": 26,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+            "table_id": "c39dc2bf0ca957602c5bd27465bc92dd0c8bf7e8793ac2e02f277750e7ae88f0",
+            "cell_id": "0e2a1ae1e1367e7865d4fc290f7ec608057809f51660a66df87dacee860ed125",
+            "table_title": "6. GÓP VỐN, ĐẦU TƯ DÀI HẠN",
+            "row_path": [
+              "Đầu tư vào TCKT"
+            ],
+            "column_path": [
+              "31/12/2025",
+              "Giá gốc"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "810,296",
+            "normalized_value": "810296000000",
+            "unit": "VND",
+            "source_locator": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2:page:23:lines:21-31",
+            "source_lines": [
+              26
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-23",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VPB",
+      "sector": "bank",
+      "table_archetype": "expenses_point_lookup",
+      "difficulty": "medium",
+      "question": "Tra theo 16.3 Tài sản Có khác của VPB, Số dư cuối kỳ tại Ngày 31 tháng 3 năm 2026 > Triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+        "table_id": "5b970ffe6087a410e7f3a456eb379f214fd5010cf9c7e718758fcfc1d01bc7f1",
+        "table_semantics": "16.3 Tài sản Có khác",
+        "row_semantics": [
+          "Số dư cuối kỳ"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026 > Triệu đồng"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+            "table_id": "5b970ffe6087a410e7f3a456eb379f214fd5010cf9c7e718758fcfc1d01bc7f1",
+            "cell_id": "0195534f8b04bba28f8e4cd7f6f7fd162da93229b12e682f15724751195f8242",
+            "table_title": "16.3 Tài sản Có khác",
+            "row_path": [
+              "Số dư cuối kỳ"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026",
+              "Triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "6.579.263",
+            "normalized_value": "6579263000000",
+            "unit": "VND",
+            "source_locator": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da:page:52:lines:14-22",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-24",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "ACB",
+      "sector": "bank",
+      "table_archetype": "equity_and_eps_point_lookup",
+      "difficulty": "medium",
+      "question": "Theo thuyết minh Tình hình thay đổi vốn chủ sở hữu của ACB, Lợi nhuận chưa phân phối tại Số dư 31.3.2026 là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+        "table_id": "84042582138201146572e296b74ea6d2f6b1e0fdd6fbc7c2602220bca2788d2b",
+        "table_semantics": "Tình hình thay đổi vốn chủ sở hữu",
+        "row_semantics": [
+          "Lợi nhuận chưa phân phối"
+        ],
+        "column_semantics": [
+          "Số dư 31.3.2026"
+        ],
+        "source_line": 46,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+            "table_id": "84042582138201146572e296b74ea6d2f6b1e0fdd6fbc7c2602220bca2788d2b",
+            "cell_id": "251e670b9eb727c0608d79417265750e54e205ba9691d2180a60ab928c64936f",
+            "table_title": "Tình hình thay đổi vốn chủ sở hữu",
+            "row_path": [
+              "Lợi nhuận chưa phân phối"
+            ],
+            "column_path": [
+              "Số dư 31.3.2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "29.618.701",
+            "normalized_value": "29618701000000",
+            "unit": "VND",
+            "source_locator": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e:page:23:lines:38-47",
+            "source_lines": [
+              46
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-25",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "TCB",
+      "sector": "bank",
+      "table_archetype": "receivables_point_lookup",
+      "difficulty": "medium",
+      "question": "Trong bảng 15. TÀI SẢN CÓ KHÁC của TCB, Các khoản dự phòng rủi ro cho các tài sản Có nội bảng khác (i) tại 31/12/2025 triệu đồng là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+        "table_id": "635ee0818c1ed4b6d6ad2e0e393b25a091aee39164f7a28e6baea96da8aa55fb",
+        "table_semantics": "15. TÀI SẢN CÓ KHÁC",
+        "row_semantics": [
+          "Các khoản dự phòng rủi ro cho các tài sản Có nội bảng khác (i)"
+        ],
+        "column_semantics": [
+          "31/12/2025 triệu đồng"
+        ],
+        "source_line": 36,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+            "table_id": "635ee0818c1ed4b6d6ad2e0e393b25a091aee39164f7a28e6baea96da8aa55fb",
+            "cell_id": "006ce20531e532f29f7284a5c64553cab260bb07a5af2182b600641915b0761c",
+            "table_title": "15. TÀI SẢN CÓ KHÁC",
+            "row_path": [
+              "Các khoản dự phòng rủi ro cho các tài sản Có nội bảng khác (i)"
+            ],
+            "column_path": [
+              "31/12/2025 <br> *triệu đồng"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "(8.301)",
+            "normalized_value": "-8301000000",
+            "unit": "VND",
+            "source_locator": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee:page:51:lines:11-37",
+            "source_lines": [
+              36
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-26",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "STB",
+      "sector": "bank",
+      "table_archetype": "loans_and_credit_quality_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô Cho vay bằng vốn tài trợ, ủy thác đầu tư của STB tại Cuối kỳ trong bảng 3 Cho vay khách hàng được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+        "table_id": "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+        "table_semantics": "3 Cho vay khách hàng",
+        "row_semantics": [
+          "Cho vay bằng vốn tài trợ, ủy thác đầu tư"
+        ],
+        "column_semantics": [
+          "Cuối kỳ"
+        ],
+        "source_line": 37,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+            "table_id": "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+            "cell_id": "ce16b9928b86ed638b391b31fc8d641541c88e4e9db0497db0e72b41c875540d",
+            "table_title": "3 Cho vay khách hàng",
+            "row_path": [
+              "Cho vay bằng vốn tài trợ, ủy thác đầu tư"
+            ],
+            "column_path": [
+              "Cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c:page:28:lines:31-41",
+            "source_lines": [
+              37
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-27",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "EIB",
+      "sector": "bank",
+      "table_archetype": "customer_deposits_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô III. Chứng khoán có thời hạn thu hồi dưới 3 tháng kể từ ngày mua của EIB tại Tại ngày 31.03.2026 trong bảng 26.3. Rủi ro thanh khoản được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+        "table_id": "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+        "table_semantics": "26.3. Rủi ro thanh khoản",
+        "row_semantics": [
+          "III. Chứng khoán có thời hạn thu hồi dưới 3 tháng kể từ ngày mua"
+        ],
+        "column_semantics": [
+          "Tại ngày 31.03.2026"
+        ],
+        "source_line": 11,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+            "table_id": "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+            "cell_id": "79f34fe6c081e6c46c2224791dacaf43d087825534cc2349ec50f09e9a6083f5",
+            "table_title": "26.3. Rủi ro thanh khoản",
+            "row_path": [
+              "III. Chứng khoán có thời hạn thu hồi dưới 3 tháng kể từ ngày mua"
+            ],
+            "column_path": [
+              "Tại ngày 31.03.2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0:page:40:lines:7-15",
+            "source_lines": [
+              11
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-28",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CTG",
+      "sector": "bank",
+      "table_archetype": "securities_portfolio_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô - Dự phòng cụ thể của CTG tại 31/03/2026 > triệu đồng trong bảng 5. CHỨNG KHOÁN ĐẦU TƯ được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+        "table_id": "2a1eba9ccabe2347daba767db707ea31416e0019d8ad7ea299875ab7374fc09a",
+        "table_semantics": "5. CHỨNG KHOÁN ĐẦU TƯ",
+        "row_semantics": [
+          "- Dự phòng cụ thể"
+        ],
+        "column_semantics": [
+          "31/03/2026 > triệu đồng"
+        ],
+        "source_line": 30,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+            "table_id": "2a1eba9ccabe2347daba767db707ea31416e0019d8ad7ea299875ab7374fc09a",
+            "cell_id": "ec334d762a8a5844ef6f518d407d5804963189439999251302742261e1863c53",
+            "table_title": "5. CHỨNG KHOÁN ĐẦU TƯ",
+            "row_path": [
+              "- *Dự phòng cụ thể"
+            ],
+            "column_path": [
+              "31/03/2026",
+              "triệu đồng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d:page:41:lines:10-32",
+            "source_lines": [
+              30
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-29",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "EIB",
+      "sector": "bank",
+      "table_archetype": "payables_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô - Dự phòng cho các dịch vụ thanh toán của EIB tại Tại ngày 31.03.2026 trong bảng 12. Các khoản nợ khác được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+        "table_id": "e0111c8230515d0c3a264c01a6df9b683d122524343ea8c376e5a19a01ef203b",
+        "table_semantics": "12. Các khoản nợ khác",
+        "row_semantics": [
+          "- Dự phòng cho các dịch vụ thanh toán"
+        ],
+        "column_semantics": [
+          "Tại ngày 31.03.2026"
+        ],
+        "source_line": 44,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+            "table_id": "e0111c8230515d0c3a264c01a6df9b683d122524343ea8c376e5a19a01ef203b",
+            "cell_id": "1828124951144a337cf3fd60db0858351f0201115991f88bfb3118070f3556d8",
+            "table_title": "12. Các khoản nợ khác",
+            "row_path": [
+              "- Dự phòng cho các dịch vụ thanh toán"
+            ],
+            "column_path": [
+              "Tại ngày 31.03.2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0:page:25:lines:38-47",
+            "source_lines": [
+              44
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-30",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HDB",
+      "sector": "bank",
+      "table_archetype": "customer_deposits_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô Vay NHNN của HDB tại Số cuối kỳ > Triệu VND trong bảng 7. Các khoản nợ Chính phủ và NHNN được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+        "table_id": "b53c569d01483769dd821116d1724663234ae9d0e27a6e66fe6bd9acbde44197",
+        "table_semantics": "7. Các khoản nợ Chính phủ và NHNN",
+        "row_semantics": [
+          "Vay NHNN"
+        ],
+        "column_semantics": [
+          "Số cuối kỳ > Triệu VND"
+        ],
+        "source_line": 37,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+            "table_id": "b53c569d01483769dd821116d1724663234ae9d0e27a6e66fe6bd9acbde44197",
+            "cell_id": "8216615537d8a744ba95a67bb5f50b49b26327ff20b670bcd5231b2280c4b3d8",
+            "table_title": "7. Các khoản nợ Chính phủ và NHNN",
+            "row_path": [
+              "Vay NHNN"
+            ],
+            "column_path": [
+              "Số cuối kỳ",
+              "Triệu VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135:page:28:lines:34-41",
+            "source_lines": [
+              37
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-31",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VRE",
+      "sector": "real_estate",
+      "table_archetype": "inventory_comparison",
+      "difficulty": "hard",
+      "question": "Đối chiếu tại 8. HÀNG TỒN KHO của VRE, Nguyên liệu, vật liệu thay đổi thế nào từ Tại 31/12/2025 > Giá gốc sang Tại 31/03/2026 > Giá gốc?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+        "table_id": "517824ee728cc595f47162c559262a864826357aa2c008cc2f16d39adc81354e",
+        "table_semantics": "8. HÀNG TỒN KHO",
+        "row_semantics": [
+          "Nguyên liệu, vật liệu",
+          "Nguyên liệu, vật liệu"
+        ],
+        "column_semantics": [
+          "Tại 31/12/2025 > Giá gốc",
+          "Tại 31/03/2026 > Giá gốc"
+        ],
+        "source_line": 36,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+            "table_id": "517824ee728cc595f47162c559262a864826357aa2c008cc2f16d39adc81354e",
+            "cell_id": "1089776e7383d6e8039694ad04d3f8575b690a58f2ead42503e5e8af286dceb5",
+            "table_title": "8. HÀNG TỒN KHO",
+            "row_path": [
+              "Nguyên liệu, vật liệu"
+            ],
+            "column_path": [
+              "Tại 31/12/2025",
+              "Giá gốc"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "9.881",
+            "normalized_value": "9881000000",
+            "unit": "VND",
+            "source_locator": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750:page:25:lines:32-37",
+            "source_lines": [
+              36
+            ]
+          },
+          {
+            "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+            "table_id": "517824ee728cc595f47162c559262a864826357aa2c008cc2f16d39adc81354e",
+            "cell_id": "bfe6334ed411ed31dc918e96caf65d3961b43175804c76b7a37e50157b6367c7",
+            "table_title": "8. HÀNG TỒN KHO",
+            "row_path": [
+              "Nguyên liệu, vật liệu"
+            ],
+            "column_path": [
+              "Tại 31/03/2026",
+              "Giá gốc"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "9.012",
+            "normalized_value": "9012000000",
+            "unit": "VND",
+            "source_locator": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750:page:25:lines:32-37",
+            "source_lines": [
+              36
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-869000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "1089776e7383d6e8039694ad04d3f8575b690a58f2ead42503e5e8af286dceb5",
+            "bfe6334ed411ed31dc918e96caf65d3961b43175804c76b7a37e50157b6367c7"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-32",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "NVL",
+      "sector": "real_estate",
+      "table_archetype": "borrowings_and_debt_comparison",
+      "difficulty": "hard",
+      "question": "Theo thuyết minh 24 VAY của NVL, (b) Vay dài hạn > Tổng cộng thay đổi thế nào từ 31/12/2025 VND sang 31/03/2026 VND?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1",
+        "table_id": "b30daa2ee3b7939db37c69d5edf1716aa069d4f809938eb6f36e44b533e5ca68",
+        "table_semantics": "24 VAY",
+        "row_semantics": [
+          "(b) Vay dài hạn > Tổng cộng",
+          "(b) Vay dài hạn > Tổng cộng"
+        ],
+        "column_semantics": [
+          "31/12/2025 VND",
+          "31/03/2026 VND"
+        ],
+        "source_line": 42,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1",
+            "table_id": "b30daa2ee3b7939db37c69d5edf1716aa069d4f809938eb6f36e44b533e5ca68",
+            "cell_id": "081147597ec4b3c6ddce270eb8d1a53247325be789e29e71579cecb2a9aa6f57",
+            "table_title": "24 VAY",
+            "row_path": [
+              "(b) Vay dài hạn",
+              "Tổng cộng"
+            ],
+            "column_path": [
+              "31/12/2025 <br> VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "22.451.344.400.688",
+            "normalized_value": "22451344400688",
+            "unit": "VND",
+            "source_locator": "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1:page:58:lines:11-42",
+            "source_lines": [
+              42
+            ]
+          },
+          {
+            "document_version_id": "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1",
+            "table_id": "b30daa2ee3b7939db37c69d5edf1716aa069d4f809938eb6f36e44b533e5ca68",
+            "cell_id": "b367248be47016890db9de3483da258a88b422a44ae733f3e0dc268636deb33c",
+            "table_title": "24 VAY",
+            "row_path": [
+              "(b) Vay dài hạn",
+              "Tổng cộng"
+            ],
+            "column_path": [
+              "31/03/2026 <br> VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "23.715.864.242.509",
+            "normalized_value": "23715864242509",
+            "unit": "VND",
+            "source_locator": "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1:page:58:lines:11-42",
+            "source_lines": [
+              42
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "1264519841821",
+          "unit": "VND",
+          "source_cell_ids": [
+            "081147597ec4b3c6ddce270eb8d1a53247325be789e29e71579cecb2a9aa6f57",
+            "b367248be47016890db9de3483da258a88b422a44ae733f3e0dc268636deb33c"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-33",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VRE",
+      "sector": "real_estate",
+      "table_archetype": "receivables_comparison",
+      "difficulty": "hard",
+      "question": "Từ số liệu trong 7. PHẢI THU KHÁC của VRE, Ngắn hạn: > Phải thu về hợp tác đầu tư thay đổi thế nào từ Tại 31/12/2025 sang Tại 31/03/2026?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+        "table_id": "d8a681129d7f8d83109764c1b3c31d90682aad27b0c5b81461a51106d7fc9a95",
+        "table_semantics": "7. PHẢI THU KHÁC",
+        "row_semantics": [
+          "Ngắn hạn: > Phải thu về hợp tác đầu tư",
+          "Ngắn hạn: > Phải thu về hợp tác đầu tư"
+        ],
+        "column_semantics": [
+          "Tại 31/12/2025",
+          "Tại 31/03/2026"
+        ],
+        "source_line": 16,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+            "table_id": "d8a681129d7f8d83109764c1b3c31d90682aad27b0c5b81461a51106d7fc9a95",
+            "cell_id": "1a8eab0a08b69f430b796e25f3e2af1563740d4bc5a6b4756714c40f1d7ac76a",
+            "table_title": "7. PHẢI THU KHÁC",
+            "row_path": [
+              "Ngắn hạn:",
+              "Phải thu về hợp tác đầu tư"
+            ],
+            "column_path": [
+              "Tại 31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "363.552",
+            "normalized_value": "363552000000",
+            "unit": "VND",
+            "source_locator": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750:page:25:lines:12-26",
+            "source_lines": [
+              16
+            ]
+          },
+          {
+            "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+            "table_id": "d8a681129d7f8d83109764c1b3c31d90682aad27b0c5b81461a51106d7fc9a95",
+            "cell_id": "0a7aa051fa68298c6b1635ba52d2d6dd0dd1e42f7bb2fce1b46111add8ff9706",
+            "table_title": "7. PHẢI THU KHÁC",
+            "row_path": [
+              "Ngắn hạn:",
+              "Phải thu về hợp tác đầu tư"
+            ],
+            "column_path": [
+              "Tại 31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "278.180",
+            "normalized_value": "278180000000",
+            "unit": "VND",
+            "source_locator": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750:page:25:lines:12-26",
+            "source_lines": [
+              16
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-85372000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "1a8eab0a08b69f430b796e25f3e2af1563740d4bc5a6b4756714c40f1d7ac76a",
+            "0a7aa051fa68298c6b1635ba52d2d6dd0dd1e42f7bb2fce1b46111add8ff9706"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-34",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VRE",
+      "sector": "real_estate",
+      "table_archetype": "revenue_comparison",
+      "difficulty": "hard",
+      "question": "Dựa trên bảng 20. DOANH THU CHỜ PHÂN BỔ của VRE, TỔNG CỘNG thay đổi thế nào từ Tại 31/12/2025 sang Tại 31/03/2026?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+        "table_id": "8967c7d6efa6be07ea15460f195e8ffeb213abd02814332733356509f7548e5c",
+        "table_semantics": "20. DOANH THU CHỜ PHÂN BỔ",
+        "row_semantics": [
+          "TỔNG CỘNG",
+          "TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Tại 31/12/2025",
+          "Tại 31/03/2026"
+        ],
+        "source_line": 44,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+            "table_id": "8967c7d6efa6be07ea15460f195e8ffeb213abd02814332733356509f7548e5c",
+            "cell_id": "8c457c4d403333b2edc29b200a8031c04fafbec378d4d222c8b06549e05d66e0",
+            "table_title": "20. DOANH THU CHỜ PHÂN BỔ",
+            "row_path": [
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Tại 31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "162.686",
+            "normalized_value": "162686000000",
+            "unit": "VND",
+            "source_locator": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750:page:30:lines:40-47",
+            "source_lines": [
+              44
+            ]
+          },
+          {
+            "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+            "table_id": "8967c7d6efa6be07ea15460f195e8ffeb213abd02814332733356509f7548e5c",
+            "cell_id": "58a463aa3125ac8202927537536d76573fa2cb50aa32e242f12a3132270d0498",
+            "table_title": "20. DOANH THU CHỜ PHÂN BỔ",
+            "row_path": [
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Tại 31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "185.792",
+            "normalized_value": "185792000000",
+            "unit": "VND",
+            "source_locator": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750:page:30:lines:40-47",
+            "source_lines": [
+              44
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "23106000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "8c457c4d403333b2edc29b200a8031c04fafbec378d4d222c8b06549e05d66e0",
+            "58a463aa3125ac8202927537536d76573fa2cb50aa32e242f12a3132270d0498"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-35",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VHM",
+      "sector": "real_estate",
+      "table_archetype": "inventory_aggregation",
+      "difficulty": "hard",
+      "question": "Theo bảng nguồn, cộng Chi phí sản xuất kinh doanh dở dang (ii) và Hàng tồn kho khác (iv) của VHM tại Ngày 31 tháng 3 năm 2026 > Giá gốc trong bảng 9. HÀNG TỒN KHO.",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a",
+        "table_id": "82f8bbea6d6918517ffba035ae58b26809f58898d520eac52848262b9361ba64",
+        "table_semantics": "9. HÀNG TỒN KHO",
+        "row_semantics": [
+          "Chi phí sản xuất kinh doanh dở dang (ii)",
+          "Hàng tồn kho khác (iv)"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026 > Giá gốc",
+          "Ngày 31 tháng 3 năm 2026 > Giá gốc"
+        ],
+        "source_line": 15,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a",
+            "table_id": "82f8bbea6d6918517ffba035ae58b26809f58898d520eac52848262b9361ba64",
+            "cell_id": "012b9e1643d675ec1e83aedf14bf76087bcbd1794f9d50070368c16ea2bed349",
+            "table_title": "9. HÀNG TỒN KHO",
+            "row_path": [
+              "Chi phí sản xuất kinh doanh dở dang (ii)"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026",
+              "Giá gốc"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "14.662.771",
+            "normalized_value": "14662771000000",
+            "unit": "VND",
+            "source_locator": "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a:page:112:lines:11-19",
+            "source_lines": [
+              15
+            ]
+          },
+          {
+            "document_version_id": "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a",
+            "table_id": "82f8bbea6d6918517ffba035ae58b26809f58898d520eac52848262b9361ba64",
+            "cell_id": "8360b0cc49822eeb26d70264d5edeb6e480f494cec0504a66f950a1645f95170",
+            "table_title": "9. HÀNG TỒN KHO",
+            "row_path": [
+              "Hàng tồn kho khác (iv)"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026",
+              "Giá gốc"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.397.306",
+            "normalized_value": "2397306000000",
+            "unit": "VND",
+            "source_locator": "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a:page:112:lines:11-19",
+            "source_lines": [
+              18
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "17060077000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "012b9e1643d675ec1e83aedf14bf76087bcbd1794f9d50070368c16ea2bed349",
+            "8360b0cc49822eeb26d70264d5edeb6e480f494cec0504a66f950a1645f95170"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-36",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "KDH",
+      "sector": "real_estate",
+      "table_archetype": "borrowings_and_debt_aggregation",
+      "difficulty": "hard",
+      "question": "Hãy tính tổng Vay ngân hàng (Thuyết minh số 22.1) và Vay ngân hàng (Thuyết minh số 22.2) của KDH tại Ngày 31 tháng 03 năm 2026 trong bảng 22. VAY.",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a",
+        "table_id": "8257bd075c3fccccc74c4935d6537b11435f705a49416aed4106e13529cc6f4d",
+        "table_semantics": "22. VAY",
+        "row_semantics": [
+          "Vay ngân hàng (Thuyết minh số 22.1)",
+          "Vay ngân hàng (Thuyết minh số 22.2)"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 03 năm 2026",
+          "Ngày 31 tháng 03 năm 2026"
+        ],
+        "source_line": 16,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a",
+            "table_id": "8257bd075c3fccccc74c4935d6537b11435f705a49416aed4106e13529cc6f4d",
+            "cell_id": "02deea472edd5ecdb934d625ebf5f234d4d4687cdc7808c113bc9a90cd64bd5e",
+            "table_title": "22. VAY",
+            "row_path": [
+              "Vay ngân hàng (Thuyết minh số 22.1)"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 03 năm 2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1.250.000.000",
+            "normalized_value": "1250000000000",
+            "unit": "VND",
+            "source_locator": "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a:page:32:lines:13-22",
+            "source_lines": [
+              16
+            ]
+          },
+          {
+            "document_version_id": "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a",
+            "table_id": "8257bd075c3fccccc74c4935d6537b11435f705a49416aed4106e13529cc6f4d",
+            "cell_id": "2fa164302720ce998e1a7f085d6f9dfffe0918c48a973755482dc4e119266096",
+            "table_title": "22. VAY",
+            "row_path": [
+              "Vay ngân hàng (Thuyết minh số 22.2)"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 03 năm 2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "13.395.790.342",
+            "normalized_value": "13395790342000",
+            "unit": "VND",
+            "source_locator": "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a:page:32:lines:13-22",
+            "source_lines": [
+              20
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "14645790342000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "02deea472edd5ecdb934d625ebf5f234d4d4687cdc7808c113bc9a90cd64bd5e",
+            "2fa164302720ce998e1a7f085d6f9dfffe0918c48a973755482dc4e119266096"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-37",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VIC",
+      "sector": "real_estate",
+      "table_archetype": "inventory_table_summary",
+      "difficulty": "hard",
+      "question": "Tóm tắt ba dòng Chi phí sản xuất kinh doanh dở dang hoạt động sản xuất, Dự phòng giảm giá hàng tồn kho và Giá trị thuần của hàng tồn kho của VIC tại Số cuối kỳ theo bảng 8. HÀNG TỒN KHO, kèm số liệu và nguồn.",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+        "table_id": "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+        "table_semantics": "8. HÀNG TỒN KHO",
+        "row_semantics": [
+          "Chi phí sản xuất kinh doanh dở dang hoạt động sản xuất",
+          "Dự phòng giảm giá hàng tồn kho",
+          "Giá trị thuần của hàng tồn kho"
+        ],
+        "column_semantics": [
+          "Số cuối kỳ",
+          "Số cuối kỳ",
+          "Số cuối kỳ"
+        ],
+        "source_line": 53,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+            "table_id": "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+            "cell_id": "02235f06e28361dfcb6fed3f27443b519458920b6ff1088d105136aac2585e7c",
+            "table_title": "8. HÀNG TỒN KHO",
+            "row_path": [
+              "Chi phí sản xuất kinh doanh dở dang hoạt động sản xuất"
+            ],
+            "column_path": [
+              "Số cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "5.735.622",
+            "normalized_value": "5735622000000",
+            "unit": "VND",
+            "source_locator": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:page:32:lines:49-60",
+            "source_lines": [
+              53
+            ]
+          },
+          {
+            "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+            "table_id": "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+            "cell_id": "fb94ed94b99e94d4d481c2d661f770c22390a61102380db66aacfa5b5178a581",
+            "table_title": "8. HÀNG TỒN KHO",
+            "row_path": [
+              "Dự phòng giảm giá hàng tồn kho"
+            ],
+            "column_path": [
+              "Số cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "(14.075.425)",
+            "normalized_value": "-14075425000000",
+            "unit": "VND",
+            "source_locator": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:page:32:lines:49-60",
+            "source_lines": [
+              59
+            ]
+          },
+          {
+            "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+            "table_id": "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+            "cell_id": "b6e27b5237c795634c1899e37b3c240685a856db23c304134028b27803339775",
+            "table_title": "8. HÀNG TỒN KHO",
+            "row_path": [
+              "Giá trị thuần của hàng tồn kho"
+            ],
+            "column_path": [
+              "Số cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "217.153.958",
+            "normalized_value": "217153958000000",
+            "unit": "VND",
+            "source_locator": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:page:32:lines:49-60",
+            "source_lines": [
+              60
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-38",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DIG",
+      "sector": "real_estate",
+      "table_archetype": "revenue_table_summary",
+      "difficulty": "hard",
+      "question": "Tóm tắt ba dòng 5- Doanh thu tài chính, Chênh lệch tỷ giá và Lãi tiền gửi, cho vay của DIG tại Năm nay - Lũy kế theo bảng 5- Doanh thu tài chính, kèm số liệu và nguồn.",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+        "table_id": "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+        "table_semantics": "5- Doanh thu tài chính",
+        "row_semantics": [
+          "5- Doanh thu tài chính",
+          "Chênh lệch tỷ giá",
+          "Lãi tiền gửi, cho vay"
+        ],
+        "column_semantics": [
+          "Năm nay - Lũy kế",
+          "Năm nay - Lũy kế",
+          "Năm nay - Lũy kế"
+        ],
+        "source_line": 13,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+            "table_id": "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+            "cell_id": "4cb2957593099d2e96753061b0ca4eabef19fd9c5f85d867a4524ab66237f5ae",
+            "table_title": "5- Doanh thu tài chính",
+            "row_path": [
+              "5- Doanh thu tài chính"
+            ],
+            "column_path": [
+              "Năm nay - Lũy kế"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "29.439.008.905",
+            "normalized_value": "29439008905",
+            "unit": "VND",
+            "source_locator": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b:page:35:lines:11-19",
+            "source_lines": [
+              13
+            ]
+          },
+          {
+            "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+            "table_id": "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+            "cell_id": "86a795480d05471f82451b1be5d79ccdc9b254f3b7e432c3cd0a6202050da044",
+            "table_title": "5- Doanh thu tài chính",
+            "row_path": [
+              "Chênh lệch tỷ giá"
+            ],
+            "column_path": [
+              "Năm nay - Lũy kế"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "467.786",
+            "normalized_value": "467786",
+            "unit": "VND",
+            "source_locator": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b:page:35:lines:11-19",
+            "source_lines": [
+              16
+            ]
+          },
+          {
+            "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+            "table_id": "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+            "cell_id": "abf36af51e7788e8db3631d3af97fa8d2e7eeb2e4f6a9ab0c9df26ab40030ba0",
+            "table_title": "5- Doanh thu tài chính",
+            "row_path": [
+              "Lãi tiền gửi, cho vay"
+            ],
+            "column_path": [
+              "Năm nay - Lũy kế"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "29.430.609.479",
+            "normalized_value": "29430609479",
+            "unit": "VND",
+            "source_locator": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b:page:35:lines:11-19",
+            "source_lines": [
+              14
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-39",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DXG",
+      "sector": "real_estate",
+      "table_archetype": "receivables_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Tra theo 9. PHẢI THU KHÁC của DXG, Ngắn hạn > Ký quỹ, ký cược cho các hợp đồng tiếp thị và phân phối dự án bất động sản tại Ngày 31 tháng 03 năm 2026 là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+        "table_id": "a5869cdc61fdab87132bf05687cea34a90f7ba0125e7a340a9a1d319b9011fe9",
+        "table_semantics": "9. PHẢI THU KHÁC",
+        "row_semantics": [
+          "Ngắn hạn > Ký quỹ, ký cược cho các hợp đồng tiếp thị và phân phối dự án bất động sản"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 03 năm 2026"
+        ],
+        "source_line": 31,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+            "table_id": "a5869cdc61fdab87132bf05687cea34a90f7ba0125e7a340a9a1d319b9011fe9",
+            "cell_id": "177a4ef7bfc344a47d45efc5a013471ec3683f9a1beb7563b101e9603ee9b9f5",
+            "table_title": "9. PHẢI THU KHÁC",
+            "row_path": [
+              "Ngắn hạn",
+              "Ký quỹ, ký cược cho các hợp đồng tiếp thị và phân phối dự án bất động sản"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 03 năm 2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "3.832.209.894.171",
+            "normalized_value": "3832209894171",
+            "unit": "VND",
+            "source_locator": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55:page:28:lines:28-42",
+            "source_lines": [
+              31
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-40",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "KBC",
+      "sector": "real_estate",
+      "table_archetype": "borrowings_and_debt_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Theo thuyết minh 20. VAY của KBC, Vay ngắn hạn > Vay ngắn hạn và dài hạn đến hạn trả ngân hàng tại Ngày 31 tháng 3 năm 2026 là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:957a1484a3169b160c42841567d74f89b634102ba996f8088f0b3921adc6f837",
+        "table_id": "69bb734a293f2e3eaa0636ebc2a4a4b7a43f29762165b008978a5b54fc11b463",
+        "table_semantics": "20. VAY",
+        "row_semantics": [
+          "Vay ngắn hạn > Vay ngắn hạn và dài hạn đến hạn trả ngân hàng"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026"
+        ],
+        "source_line": 16,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:957a1484a3169b160c42841567d74f89b634102ba996f8088f0b3921adc6f837",
+            "table_id": "69bb734a293f2e3eaa0636ebc2a4a4b7a43f29762165b008978a5b54fc11b463",
+            "cell_id": "067122f1555b40353fabb1aac23975685a5fc3963e2c001ea9db305c45ee4074",
+            "table_title": "20. VAY",
+            "row_path": [
+              "Vay ngắn hạn",
+              "Vay ngắn hạn và dài hạn đến hạn trả ngân hàng (*)"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1.688.826.788.224",
+            "normalized_value": "1688826788224",
+            "unit": "VND",
+            "source_locator": "sha256:957a1484a3169b160c42841567d74f89b634102ba996f8088f0b3921adc6f837:page:37:lines:13-23",
+            "source_lines": [
+              16
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-41",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DXS",
+      "sector": "real_estate",
+      "table_archetype": "receivables_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong bảng 8. PHẢI THU KHÁC của DXS, Ngắn hạn > Khác tại Ngày 31 tháng 03 năm 2026 là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+        "table_id": "832653dc0631470aca17605bfc28a4305e40a1b308542ffe85d2b749c2c22efc",
+        "table_semantics": "8. PHẢI THU KHÁC",
+        "row_semantics": [
+          "Ngắn hạn > Khác"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 03 năm 2026"
+        ],
+        "source_line": 44,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+            "table_id": "832653dc0631470aca17605bfc28a4305e40a1b308542ffe85d2b749c2c22efc",
+            "cell_id": "2d3a2d42c971733e776397972690ba946c1d340d52294f380ca78a6d6d19ed0c",
+            "table_title": "8. PHẢI THU KHÁC",
+            "row_path": [
+              "Ngắn hạn",
+              "Khác"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 03 năm 2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "620.813.930.139",
+            "normalized_value": "620813930139",
+            "unit": "VND",
+            "source_locator": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595:page:27:lines:37-45",
+            "source_lines": [
+              44
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-42",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "NLG",
+      "sector": "real_estate",
+      "table_archetype": "related_parties_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Ô DNWF > Đặt cọc của NLG tại 31/03/2026 trong bảng 33. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "matrix_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:9ca49d98aa2f68d014f21d49827dfbfee1b698f007e1203a5157747f12c7a412",
+        "table_id": "89f1e2e5101b827b3431b07da1817497b22b1582e979eff5fd46243fed8418a5",
+        "table_semantics": "33. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN",
+        "row_semantics": [
+          "DNWF > Đặt cọc"
+        ],
+        "column_semantics": [
+          "31/03/2026"
+        ],
+        "source_line": 31,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:9ca49d98aa2f68d014f21d49827dfbfee1b698f007e1203a5157747f12c7a412",
+            "table_id": "89f1e2e5101b827b3431b07da1817497b22b1582e979eff5fd46243fed8418a5",
+            "cell_id": "b3a34b250b8042588d175830a061d262cc901f7d459a3b968142d65e7e742458",
+            "table_title": "33. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN",
+            "row_path": [
+              "DNWF",
+              "Đặt cọc"
+            ],
+            "column_path": [
+              "31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:9ca49d98aa2f68d014f21d49827dfbfee1b698f007e1203a5157747f12c7a412:page:46:lines:29-35",
+            "source_lines": [
+              31
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-43",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HDC",
+      "sector": "real_estate",
+      "table_archetype": "inventory_point_lookup",
+      "difficulty": "medium",
+      "question": "Tra theo 6. Hàng tồn kho của HDC, - Hàng hóa tại 31/03/2026 > Giá gốc là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+        "table_id": "1613601ab461c68d403c2b945a3324bf3ca413c34579de4434da9288f337856f",
+        "table_semantics": "6. Hàng tồn kho",
+        "row_semantics": [
+          "- Hàng hóa"
+        ],
+        "column_semantics": [
+          "31/03/2026 > Giá gốc"
+        ],
+        "source_line": 44,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+            "table_id": "1613601ab461c68d403c2b945a3324bf3ca413c34579de4434da9288f337856f",
+            "cell_id": "1275bd26b8589f99529699158f3151302098e2030885b17af75e4e52fd739cd7",
+            "table_title": "6. Hàng tồn kho",
+            "row_path": [
+              "- Hàng hóa"
+            ],
+            "column_path": [
+              "31/03/2026",
+              "Giá gốc"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "128.490.748",
+            "normalized_value": "128490748",
+            "unit": "VND",
+            "source_locator": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459:page:27:lines:35-45",
+            "source_lines": [
+              44
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-44",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HDG",
+      "sector": "real_estate",
+      "table_archetype": "construction_in_progress_point_lookup",
+      "difficulty": "medium",
+      "question": "Theo thuyết minh 10. Chi phí xây dựng cơ bản dở dang của HDG, Dự án thủy điện Sơn Linh, Sơn Nham tại Tại ngày 31/03/2026 là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:598cd48b56d3d83814f61fdef5aa551c5b7f4233ffd27e4620be5d2f0ecbf410",
+        "table_id": "6c1c618806ca0309429bbb5d095c34f7be638fe74f6f43223dd72d9f3d3cda65",
+        "table_semantics": "10. Chi phí xây dựng cơ bản dở dang",
+        "row_semantics": [
+          "Dự án thủy điện Sơn Linh, Sơn Nham"
+        ],
+        "column_semantics": [
+          "Tại ngày 31/03/2026"
+        ],
+        "source_line": 40,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:598cd48b56d3d83814f61fdef5aa551c5b7f4233ffd27e4620be5d2f0ecbf410",
+            "table_id": "6c1c618806ca0309429bbb5d095c34f7be638fe74f6f43223dd72d9f3d3cda65",
+            "cell_id": "0d679b50fda55d737b1729a8d50345e26409fc8db20519f71aeb86cfbb6ab109",
+            "table_title": "10. Chi phí xây dựng cơ bản dở dang",
+            "row_path": [
+              "Dự án thủy điện Sơn Linh, Sơn Nham"
+            ],
+            "column_path": [
+              "Tại ngày 31/03/2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "77.763.892.981",
+            "normalized_value": "77763892981",
+            "unit": "VND",
+            "source_locator": "sha256:598cd48b56d3d83814f61fdef5aa551c5b7f4233ffd27e4620be5d2f0ecbf410:page:35:lines:34-43",
+            "source_lines": [
+              40
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-45",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PDR",
+      "sector": "real_estate",
+      "table_archetype": "receivables_point_lookup",
+      "difficulty": "medium",
+      "question": "Trong bảng 7. PHẢI THU KHÁC của PDR, Khác tại Tại 31 tháng 3 năm 2026 - Giá trị (VND) là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+        "table_id": "d968f5afc0a90f2581c2f9b332419532970363ad81328ef7cdce24988313edcc",
+        "table_semantics": "7. PHẢI THU KHÁC",
+        "row_semantics": [
+          "Khác"
+        ],
+        "column_semantics": [
+          "Tại 31 tháng 3 năm 2026 - Giá trị (VND)"
+        ],
+        "source_line": 21,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+            "table_id": "d968f5afc0a90f2581c2f9b332419532970363ad81328ef7cdce24988313edcc",
+            "cell_id": "015e15bb525a748745f99a8ba0299ba25978dcfa5e955ed78c9b8bf59a6f350b",
+            "table_title": "7. PHẢI THU KHÁC",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "Tại 31 tháng 3 năm 2026 - Giá trị (VND)"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "26.467.167.767",
+            "normalized_value": "26467167767",
+            "unit": "VND",
+            "source_locator": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5:page:23:lines:11-26",
+            "source_lines": [
+              21
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-46",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BCM",
+      "sector": "real_estate",
+      "table_archetype": "borrowings_and_debt_point_lookup",
+      "difficulty": "medium",
+      "question": "Số liệu công bố tại 23b. Vay dài hạn của BCM, - Chi phí phát hành trái phiếu tại Số cuối kỳ là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:628bf77551caf9288e7214357b07a6a0230355cfd4b7d8a9da13bb80ffada94e",
+        "table_id": "59beb3eb45ef4a1e0f4a4a0ce7e17c9685e6c941de9f5488e08369f810335e93",
+        "table_semantics": "23b. Vay dài hạn",
+        "row_semantics": [
+          "- Chi phí phát hành trái phiếu"
+        ],
+        "column_semantics": [
+          "Số cuối kỳ"
+        ],
+        "source_line": 12,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:628bf77551caf9288e7214357b07a6a0230355cfd4b7d8a9da13bb80ffada94e",
+            "table_id": "59beb3eb45ef4a1e0f4a4a0ce7e17c9685e6c941de9f5488e08369f810335e93",
+            "cell_id": "165f4f502413509b2e1d12ed40256f0c606881093f89f878e48baf88c7dd9e78",
+            "table_title": "23b. Vay dài hạn",
+            "row_path": [
+              "- Chi phí phát hành trái phiếu"
+            ],
+            "column_path": [
+              "Số cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "(3.242.374.428)",
+            "normalized_value": "-3242374428",
+            "unit": "VND",
+            "source_locator": "sha256:628bf77551caf9288e7214357b07a6a0230355cfd4b7d8a9da13bb80ffada94e:page:47:lines:9-31",
+            "source_lines": [
+              12
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-47",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DIG",
+      "sector": "real_estate",
+      "table_archetype": "revenue_point_lookup",
+      "difficulty": "medium",
+      "question": "Tra theo 2- Giảm trừ Doanh thu của DIG, Hàng bán bị trả lại tại Năm nay - Lũy kế là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+        "table_id": "5a58ce78a549f1b54b655ec1273fa885218ff8ba8afe447be61180ea6af7330f",
+        "table_semantics": "2- Giảm trừ Doanh thu",
+        "row_semantics": [
+          "Hàng bán bị trả lại"
+        ],
+        "column_semantics": [
+          "Năm nay - Lũy kế"
+        ],
+        "source_line": 19,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+            "table_id": "5a58ce78a549f1b54b655ec1273fa885218ff8ba8afe447be61180ea6af7330f",
+            "cell_id": "6867dac2a8780b4260cf09266a49e84389035ff33bdfd6948d229f88df04c19b",
+            "table_title": "2- Giảm trừ Doanh thu",
+            "row_path": [
+              "Hàng bán bị trả lại"
+            ],
+            "column_path": [
+              "Năm nay - Lũy kế"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "19.700.856.474",
+            "normalized_value": "19700856474",
+            "unit": "VND",
+            "source_locator": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b:page:34:lines:16-21",
+            "source_lines": [
+              19
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-48",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PDR",
+      "sector": "real_estate",
+      "table_archetype": "inventory_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô Dự án Thuận An 1 và Thuận An 2 (iii) của PDR tại Tại 31 tháng 3 năm 2026 - Dự phòng (VND) trong bảng 8. HÀNG TỒN KHO được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+        "table_id": "d5febaf43b9b691025de2cc8bdc061fd2b1904a10d8380d9540d1227e26fc361",
+        "table_semantics": "8. HÀNG TỒN KHO",
+        "row_semantics": [
+          "Dự án Thuận An 1 và Thuận An 2 (iii)"
+        ],
+        "column_semantics": [
+          "Tại 31 tháng 3 năm 2026 - Dự phòng (VND)"
+        ],
+        "source_line": 24,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+            "table_id": "d5febaf43b9b691025de2cc8bdc061fd2b1904a10d8380d9540d1227e26fc361",
+            "cell_id": "07af00d506fc4fc159a501d1c4bd1f862cc7f00203e6ddbad6dccc573d229d2c",
+            "table_title": "8. HÀNG TỒN KHO",
+            "row_path": [
+              "Dự án Thuận An 1 và Thuận An 2 (iii)"
+            ],
+            "column_path": [
+              "Tại 31 tháng 3 năm 2026 - Dự phòng (VND)"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5:page:24:lines:20-34",
+            "source_lines": [
+              24
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-49",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DXS",
+      "sector": "real_estate",
+      "table_archetype": "borrowings_and_debt_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô Phân bổ chi phí phát hành trái phiếu của DXS tại Kỳ này trong bảng 24. VAY được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+        "table_id": "d826e1b5f8b15fe4113b26baef0daa3b5a614d394e4c2cf0e800c7bd736cc310",
+        "table_semantics": "24. VAY",
+        "row_semantics": [
+          "Phân bổ chi phí phát hành trái phiếu"
+        ],
+        "column_semantics": [
+          "Kỳ này"
+        ],
+        "source_line": 15,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+            "table_id": "d826e1b5f8b15fe4113b26baef0daa3b5a614d394e4c2cf0e800c7bd736cc310",
+            "cell_id": "0e76533a902d0c853b6b2dd38254f9fff560bd682fd890fd75928606c5270450",
+            "table_title": "24. VAY",
+            "row_path": [
+              "Phân bổ chi phí phát hành trái phiếu"
+            ],
+            "column_path": [
+              "Kỳ này"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595:page:37:lines:10-16",
+            "source_lines": [
+              15
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-50",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DXG",
+      "sector": "real_estate",
+      "table_archetype": "receivables_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô Phải thu về cho vay ngắn hạn của DXG tại Tại ngày 31/12/2025 (được phân loại lại) VND trong bảng 36. SỐ LIỆU SO SÁNH được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+        "table_id": "681781d68b346e615a503cef2207e92afb2074a8cbd8b6966051d2ab157f065f",
+        "table_semantics": "36. SỐ LIỆU SO SÁNH",
+        "row_semantics": [
+          "Phải thu về cho vay ngắn hạn"
+        ],
+        "column_semantics": [
+          "Tại ngày 31/12/2025 (được phân loại lại) VND"
+        ],
+        "source_line": 26,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+            "table_id": "681781d68b346e615a503cef2207e92afb2074a8cbd8b6966051d2ab157f065f",
+            "cell_id": "355c398ce99c104575a9f63f12c0cc8b5d7800bed89ee70d1698333bb012e151",
+            "table_title": "36. SỐ LIỆU SO SÁNH",
+            "row_path": [
+              "Phải thu về cho vay ngắn hạn"
+            ],
+            "column_path": [
+              "Tại ngày 31/12/2025 (được phân loại lại) <br> VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55:page:59:lines:22-28",
+            "source_lines": [
+              26
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-51",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HCM",
+      "sector": "securities",
+      "table_archetype": "securities_portfolio_comparison",
+      "difficulty": "hard",
+      "question": "Đối chiếu tại 3.10 Phải trả cho các hoạt động giao dịch chứng khoán của HCM, Phải trả nhà đầu tư tiền mua chứng quyền có bảo đảm thay đổi thế nào từ Tại ngày 31.12.2025 VND sang Tại ngày 31.03.2026 VND?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+        "table_id": "25d0c56dd13cb70a1a02ffb4b5ca3613ab1ba03efe4c32c7cb6a663a1a347137",
+        "table_semantics": "3.10 Phải trả cho các hoạt động giao dịch chứng khoán",
+        "row_semantics": [
+          "Phải trả nhà đầu tư tiền mua chứng quyền có bảo đảm",
+          "Phải trả nhà đầu tư tiền mua chứng quyền có bảo đảm"
+        ],
+        "column_semantics": [
+          "Tại ngày 31.12.2025 VND",
+          "Tại ngày 31.03.2026 VND"
+        ],
+        "source_line": 21,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+            "table_id": "25d0c56dd13cb70a1a02ffb4b5ca3613ab1ba03efe4c32c7cb6a663a1a347137",
+            "cell_id": "3d2d9ad3446b06656c170b45de13618b844bf746ac2ec96b7ccb05c15c61e732",
+            "table_title": "3.10 Phải trả cho các hoạt động giao dịch chứng khoán",
+            "row_path": [
+              "Phải trả nhà đầu tư tiền mua chứng quyền có bảo đảm"
+            ],
+            "column_path": [
+              "Tại ngày 31.12.2025 VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "148.143.526.000",
+            "normalized_value": "148143526000",
+            "unit": "VND",
+            "source_locator": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80:page:45:lines:19-26",
+            "source_lines": [
+              21
+            ]
+          },
+          {
+            "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+            "table_id": "25d0c56dd13cb70a1a02ffb4b5ca3613ab1ba03efe4c32c7cb6a663a1a347137",
+            "cell_id": "b73883a64134489c5c6b4451cc3d14744f1b2d278b56c779bd2bce44094a1920",
+            "table_title": "3.10 Phải trả cho các hoạt động giao dịch chứng khoán",
+            "row_path": [
+              "Phải trả nhà đầu tư tiền mua chứng quyền có bảo đảm"
+            ],
+            "column_path": [
+              "Tại ngày 31.03.2026 VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "76.435.331.768",
+            "normalized_value": "76435331768",
+            "unit": "VND",
+            "source_locator": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80:page:45:lines:19-26",
+            "source_lines": [
+              21
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-71708194232",
+          "unit": "VND",
+          "source_cell_ids": [
+            "3d2d9ad3446b06656c170b45de13618b844bf746ac2ec96b7ccb05c15c61e732",
+            "b73883a64134489c5c6b4451cc3d14744f1b2d278b56c779bd2bce44094a1920"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-52",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HCM",
+      "sector": "securities",
+      "table_archetype": "receivables_comparison",
+      "difficulty": "hard",
+      "question": "Theo thuyết minh 3.4 Các khoản phải thu của HCM, Phải thu các dịch vụ công ty chứng khoán cung cấp > Phải thu tiền mua trái phiếu chính phủ, cổ phiếu thay đổi thế nào từ Tại ngày 31.12.2025 VND sang Tại ngày 31.03.2026 VND?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+        "table_id": "eff87e3340224e9adc7ef9b550303865e6a36e8585b366f51840948047f86dac",
+        "table_semantics": "3.4 Các khoản phải thu",
+        "row_semantics": [
+          "Phải thu các dịch vụ công ty chứng khoán cung cấp > Phải thu tiền mua trái phiếu chính phủ, cổ phiếu",
+          "Phải thu các dịch vụ công ty chứng khoán cung cấp > Phải thu tiền mua trái phiếu chính phủ, cổ phiếu"
+        ],
+        "column_semantics": [
+          "Tại ngày 31.12.2025 VND",
+          "Tại ngày 31.03.2026 VND"
+        ],
+        "source_line": 25,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+            "table_id": "eff87e3340224e9adc7ef9b550303865e6a36e8585b366f51840948047f86dac",
+            "cell_id": "2216e29265d0a03ac1edeb4f36374e5f05e01c527dbfea5a5fe59c5fcae844f2",
+            "table_title": "3.4 Các khoản phải thu",
+            "row_path": [
+              "Phải thu các dịch vụ công ty chứng khoán cung cấp",
+              "Phải thu tiền mua trái phiếu chính phủ, cổ phiếu"
+            ],
+            "column_path": [
+              "Tại ngày 31.12.2025 VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "522.060.500.000",
+            "normalized_value": "522060500000",
+            "unit": "VND",
+            "source_locator": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80:page:40:lines:21-32",
+            "source_lines": [
+              25
+            ]
+          },
+          {
+            "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+            "table_id": "eff87e3340224e9adc7ef9b550303865e6a36e8585b366f51840948047f86dac",
+            "cell_id": "8714e9f96e0100e9ae67fee138dffcb3a88466445bb3c9eccfb366c4a80a3944",
+            "table_title": "3.4 Các khoản phải thu",
+            "row_path": [
+              "Phải thu các dịch vụ công ty chứng khoán cung cấp",
+              "Phải thu tiền mua trái phiếu chính phủ, cổ phiếu"
+            ],
+            "column_path": [
+              "Tại ngày 31.03.2026 VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "17.000.000.000",
+            "normalized_value": "17000000000",
+            "unit": "VND",
+            "source_locator": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80:page:40:lines:21-32",
+            "source_lines": [
+              25
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-505060500000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "2216e29265d0a03ac1edeb4f36374e5f05e01c527dbfea5a5fe59c5fcae844f2",
+            "8714e9f96e0100e9ae67fee138dffcb3a88466445bb3c9eccfb366c4a80a3944"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-53",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SSI",
+      "sector": "securities",
+      "table_archetype": "securities_portfolio_aggregation",
+      "difficulty": "hard",
+      "question": "Cộng hai khoản Cổ phiếu chưa niêm yết và Cổ phiếu chưa niêm yết khác của SSI tại Số cuối kỳ > Giá gốc VND trong bảng 7.2 Tài sản tài chính AFS.",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+        "table_id": "d492b6ea611f1b75902b0de332e85ada3ee67dc31ded70cf0a0418f67ab971c0",
+        "table_semantics": "7.2 Tài sản tài chính AFS",
+        "row_semantics": [
+          "Cổ phiếu chưa niêm yết",
+          "Cổ phiếu chưa niêm yết khác"
+        ],
+        "column_semantics": [
+          "Số cuối kỳ > Giá gốc VND",
+          "Số cuối kỳ > Giá gốc VND"
+        ],
+        "source_line": 15,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+            "table_id": "d492b6ea611f1b75902b0de332e85ada3ee67dc31ded70cf0a0418f67ab971c0",
+            "cell_id": "07cb346a49dd2bdc3f3ee962761173881287681b20fceeaaf90f77e8a33bb7ca",
+            "table_title": "7.2 Tài sản tài chính AFS",
+            "row_path": [
+              "Cổ phiếu chưa niêm yết"
+            ],
+            "column_path": [
+              "Số cuối kỳ",
+              "Giá gốc VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "279.300.775.619",
+            "normalized_value": "279300775619",
+            "unit": "VND",
+            "source_locator": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:page:43:lines:11-20",
+            "source_lines": [
+              15
+            ]
+          },
+          {
+            "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+            "table_id": "d492b6ea611f1b75902b0de332e85ada3ee67dc31ded70cf0a0418f67ab971c0",
+            "cell_id": "811f20f8e06ce7d23bd4318ecdb0fa9ce7f01d028e56d42f755e8a34c0313627",
+            "table_title": "7.2 Tài sản tài chính AFS",
+            "row_path": [
+              "Cổ phiếu chưa niêm yết khác"
+            ],
+            "column_path": [
+              "Số cuối kỳ",
+              "Giá gốc VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "97.130.761.619",
+            "normalized_value": "97130761619",
+            "unit": "VND",
+            "source_locator": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:page:43:lines:11-20",
+            "source_lines": [
+              18
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "376431537238",
+          "unit": "VND",
+          "source_cell_ids": [
+            "07cb346a49dd2bdc3f3ee962761173881287681b20fceeaaf90f77e8a33bb7ca",
+            "811f20f8e06ce7d23bd4318ecdb0fa9ce7f01d028e56d42f755e8a34c0313627"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-54",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BSI",
+      "sector": "securities",
+      "table_archetype": "securities_portfolio_table_summary",
+      "difficulty": "hard",
+      "question": "Tóm tắt ba dòng Chi phí khác, Chi phí khấu hao tài sản cố định và Chi phí mạng viễn thông của BSI tại Kỳ này theo bảng 30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN, kèm số liệu và nguồn.",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+        "table_id": "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+        "table_semantics": "30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN",
+        "row_semantics": [
+          "Chi phí khác",
+          "Chi phí khấu hao tài sản cố định",
+          "Chi phí mạng viễn thông"
+        ],
+        "column_semantics": [
+          "Kỳ này",
+          "Kỳ này",
+          "Kỳ này"
+        ],
+        "source_line": 35,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+            "table_id": "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+            "cell_id": "52c4e5b32996b547467eaf5a3089f89bef4a0d8d5ff24978ba3fd5fc3f5fbe40",
+            "table_title": "30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN",
+            "row_path": [
+              "Chi phí khác"
+            ],
+            "column_path": [
+              "Kỳ này"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "7.470.835.616",
+            "normalized_value": "7470835616",
+            "unit": "VND",
+            "source_locator": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e:page:57:lines:26-36",
+            "source_lines": [
+              35
+            ]
+          },
+          {
+            "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+            "table_id": "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+            "cell_id": "fb02223098a3d5ab18109203ef994a38ddf844af1c7f585acc5f7f29bc4b20ee",
+            "table_title": "30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN",
+            "row_path": [
+              "Chi phí khấu hao tài sản cố định"
+            ],
+            "column_path": [
+              "Kỳ này"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1.069.938.849",
+            "normalized_value": "1069938849",
+            "unit": "VND",
+            "source_locator": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e:page:57:lines:26-36",
+            "source_lines": [
+              30
+            ]
+          },
+          {
+            "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+            "table_id": "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+            "cell_id": "c1784e18539301aceaa996116f316f8f7398cad4f02dd09ec96ddb1f4f89ec1c",
+            "table_title": "30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN",
+            "row_path": [
+              "Chi phí mạng viễn thông"
+            ],
+            "column_path": [
+              "Kỳ này"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "3.520.217.998",
+            "normalized_value": "3520217998",
+            "unit": "VND",
+            "source_locator": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e:page:57:lines:26-36",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-55",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DSE",
+      "sector": "securities",
+      "table_archetype": "financial_risk_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Tra theo 4. QUẢN LÝ RỦI RO TÀI CHÍNH của DSE, Tài sản tài chính ngắn hạn > Các TSTC ghi nhận thông qua lãi/lỗ tại Giá trị ghi sổ > 31/3/2026 VND là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:88d589e5d9f18c7d08cb7b5bc9b1746868e5c0a42a6c7ce9924632f4586ba28f",
+        "table_id": "6084077736e5e5716c334e3f268b4235c721ea34dced86803baea153707eb393",
+        "table_semantics": "4. QUẢN LÝ RỦI RO TÀI CHÍNH",
+        "row_semantics": [
+          "Tài sản tài chính ngắn hạn > Các TSTC ghi nhận thông qua lãi/lỗ"
+        ],
+        "column_semantics": [
+          "Giá trị ghi sổ > 31/3/2026 VND"
+        ],
+        "source_line": 37,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:88d589e5d9f18c7d08cb7b5bc9b1746868e5c0a42a6c7ce9924632f4586ba28f",
+            "table_id": "6084077736e5e5716c334e3f268b4235c721ea34dced86803baea153707eb393",
+            "cell_id": "006da20e65d03741d1da8acbd9bdcd8dc4df35be6d20c2a2dd32626759b0f879",
+            "table_title": "4. QUẢN LÝ RỦI RO TÀI CHÍNH",
+            "row_path": [
+              "Tài sản tài chính ngắn hạn",
+              "Các TSTC ghi nhận thông qua lãi/lỗ"
+            ],
+            "column_path": [
+              "Giá trị ghi sổ",
+              "31/3/2026** <br> **VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "201,723,182,463",
+            "normalized_value": "201723182463",
+            "unit": "VND",
+            "source_locator": "sha256:88d589e5d9f18c7d08cb7b5bc9b1746868e5c0a42a6c7ce9924632f4586ba28f:page:20:lines:31-54",
+            "source_lines": [
+              37
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-56",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SSI",
+      "sector": "securities",
+      "table_archetype": "securities_portfolio_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Ô II. THU NHẬP TOÀN DIỆN KHÁC > 1. Lãi/ (lỗ) từ đánh giá lại các tài sản tài chính AFS của SSI tại Số tăng/giảm Kỳ này Giảm VND trong bảng PHẦN LƯU CHUYỂN TIỀN TỆ HOẠT ĐỘNG MÔI GIỚI, ỦY THÁC CỦA KHÁCH HÀNG được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "matrix_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+        "table_id": "3ec2e8b4433b7b421992c225657f3742a71910da990bb844ca1f50729a5367d3",
+        "table_semantics": "PHẦN LƯU CHUYỂN TIỀN TỆ HOẠT ĐỘNG MÔI GIỚI, ỦY THÁC CỦA KHÁCH HÀNG",
+        "row_semantics": [
+          "II. THU NHẬP TOÀN DIỆN KHÁC > 1. Lãi/ (lỗ) từ đánh giá lại các tài sản tài chính AFS"
+        ],
+        "column_semantics": [
+          "Số tăng/giảm Kỳ này Giảm VND"
+        ],
+        "source_line": 7,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+            "table_id": "3ec2e8b4433b7b421992c225657f3742a71910da990bb844ca1f50729a5367d3",
+            "cell_id": "3a025846cb55e825e2ccd9300b8fa955f849552409275fffe20bee8a63aebc3d",
+            "table_title": "PHẦN LƯU CHUYỂN TIỀN TỆ HOẠT ĐỘNG MÔI GIỚI, ỦY THÁC CỦA KHÁCH HÀNG",
+            "row_path": [
+              "II. THU NHẬP TOÀN DIỆN KHÁC",
+              "1. Lãi/ (lỗ) từ đánh giá lại các tài sản tài chính AFS"
+            ],
+            "column_path": [
+              "Số tăng/giảm Kỳ này Giảm VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:page:21:lines:3-8",
+            "source_lines": [
+              7
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "fresh60-57",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VCI",
+      "sector": "securities",
+      "table_archetype": "securities_portfolio_point_lookup",
+      "difficulty": "medium",
+      "question": "Trong bảng 10. TÀI SẢN NGẮN HẠN KHÁC của VCI, Tiền ký quỹ giao dịch chứng khoán phái sinh tại 31.03.2026 VND là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:6203ef24265e055f4fdda9fa300df8587c03d63947ece4351bdb56b2c16561d5",
+        "table_id": "0357d03005204342a9ec299188fa64d734e3a1700ed3ae15c1bcfec24289f657",
+        "table_semantics": "10. TÀI SẢN NGẮN HẠN KHÁC",
+        "row_semantics": [
+          "Tiền ký quỹ giao dịch chứng khoán phái sinh"
+        ],
+        "column_semantics": [
+          "31.03.2026 VND"
+        ],
+        "source_line": 24,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:6203ef24265e055f4fdda9fa300df8587c03d63947ece4351bdb56b2c16561d5",
+            "table_id": "0357d03005204342a9ec299188fa64d734e3a1700ed3ae15c1bcfec24289f657",
+            "cell_id": "8c8c154102f8106ac65e7b4201d16e189bb8d7344b1f6ef070bdd0ffedf06969",
+            "table_title": "10. TÀI SẢN NGẮN HẠN KHÁC",
+            "row_path": [
+              "Tiền ký quỹ giao dịch chứng khoán phái sinh"
+            ],
+            "column_path": [
+              "31.03.2026 VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "135,878,752,250",
+            "normalized_value": "135878752250",
+            "unit": "VND",
+            "source_locator": "sha256:6203ef24265e055f4fdda9fa300df8587c03d63947ece4351bdb56b2c16561d5:page:39:lines:22-25",
+            "source_lines": [
+              24
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-58",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "FTS",
+      "sector": "securities",
+      "table_archetype": "receivables_point_lookup",
+      "difficulty": "medium",
+      "question": "Số liệu công bố tại A.7.32. Chi phí phải trả của FTS, Phí GDCK, phí lưu ký và chuyển khoản, phí đại lý mở tài khoản, lãi vay cho giao dịch ký quỹ... tại Cuối kỳ là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:45c69c32efd0ad9b99a4fb36e98c43dacdd558313f2de6ec0017ff17c8583e9c",
+        "table_id": "81b9918420dad3a70c50e4fcd8566ec634bff69eefed7f558c469a2d972ba0e7",
+        "table_semantics": "A.7.32. Chi phí phải trả",
+        "row_semantics": [
+          "Phí GDCK, phí lưu ký và chuyển khoản, phí đại lý mở tài khoản, lãi vay cho giao dịch ký quỹ..."
+        ],
+        "column_semantics": [
+          "Cuối kỳ"
+        ],
+        "source_line": 37,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:45c69c32efd0ad9b99a4fb36e98c43dacdd558313f2de6ec0017ff17c8583e9c",
+            "table_id": "81b9918420dad3a70c50e4fcd8566ec634bff69eefed7f558c469a2d972ba0e7",
+            "cell_id": "cabad5f6a538526772bc063a7359e3f46771e7424b0ae09fdc7845c9549d2a30",
+            "table_title": "A.7.32. Chi phí phải trả",
+            "row_path": [
+              "Phí GDCK, phí lưu ký và chuyển khoản, phí đại lý mở tài khoản, lãi vay cho giao dịch ký quỹ..."
+            ],
+            "column_path": [
+              "Cuối kỳ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "17.912.049.594",
+            "normalized_value": "17912049594",
+            "unit": "VND",
+            "source_locator": "sha256:45c69c32efd0ad9b99a4fb36e98c43dacdd558313f2de6ec0017ff17c8583e9c:page:35:lines:35-37",
+            "source_lines": [
+              37
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-59",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CTS",
+      "sector": "securities",
+      "table_archetype": "borrowings_and_debt_point_lookup",
+      "difficulty": "medium",
+      "question": "Tra theo 19. VAY NGẮN HẠN của CTS, Tổng cộng tại Số cuối quý > VND là bao nhiêu?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:d910d87b33b9f8294b97576df41b9175dcec486025ac8b36404841fc0e0c6a46",
+        "table_id": "78b4809f439634a7cb9dededd5f5f2cf28e0c6d9a89bb9c919ce7121ce6a730d",
+        "table_semantics": "19. VAY NGẮN HẠN",
+        "row_semantics": [
+          "Tổng cộng"
+        ],
+        "column_semantics": [
+          "Số cuối quý > VND"
+        ],
+        "source_line": 39,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:d910d87b33b9f8294b97576df41b9175dcec486025ac8b36404841fc0e0c6a46",
+            "table_id": "78b4809f439634a7cb9dededd5f5f2cf28e0c6d9a89bb9c919ce7121ce6a730d",
+            "cell_id": "1aa06dd57bdcb19f3c62341cb4415cec2895030d4261a7c86c217de331bb6c7b",
+            "table_title": "19. VAY NGẮN HẠN",
+            "row_path": [
+              "Tổng cộng"
+            ],
+            "column_path": [
+              "Số cuối quý",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "9.395.432.719.009",
+            "normalized_value": "9395432719009",
+            "unit": "VND",
+            "source_locator": "sha256:d910d87b33b9f8294b97576df41b9175dcec486025ac8b36404841fc0e0c6a46:page:40:lines:35-39",
+            "source_lines": [
+              39
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "fresh60-60",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BSI",
+      "sector": "securities",
+      "table_archetype": "securities_portfolio_point_lookup",
+      "difficulty": "hard",
+      "question": "Ô Chi phí dịch vụ kiểm toán của BSI tại Kỳ này trong bảng 30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN được ghi dấu gạch; có đủ căn cứ kết luận giá trị bằng 0 không?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+        "table_id": "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+        "table_semantics": "30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN",
+        "row_semantics": [
+          "Chi phí dịch vụ kiểm toán"
+        ],
+        "column_semantics": [
+          "Kỳ này"
+        ],
+        "source_line": 34,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": null,
+        "unanswerable_reason": "Ô nguồn là dấu gạch mơ hồ; không đủ căn cứ chuẩn hóa thành số 0.",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+            "table_id": "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+            "cell_id": "ced21dae05fad618dc4857fa0bfca1437bd24678edfd6cc307b1f5ef47d2e17a",
+            "table_title": "30. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN",
+            "row_path": [
+              "Chi phí dịch vụ kiểm toán"
+            ],
+            "column_path": [
+              "Kỳ này"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_locator": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e:page:57:lines:26-36",
+            "source_lines": [
+              34
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    }
+  ]
+}

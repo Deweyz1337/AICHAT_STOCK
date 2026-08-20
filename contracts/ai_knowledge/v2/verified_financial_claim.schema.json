@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verified_financial_claim.schema.json",
+  "title": "Verified Financial Claim V2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "claim_id",
+    "claim_type",
+    "subject",
+    "predicate",
+    "value",
+    "unit",
+    "period",
+    "scope",
+    "source_cell_ids",
+    "execution_trace_id",
+    "status",
+    "verification_reasons"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "verified-financial-claim/v2"
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_type": {
+      "enum": ["observed", "derived"]
+    },
+    "subject": {
+      "type": "string"
+    },
+    "predicate": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string"
+    },
+    "source_cell_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "execution_trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["accepted", "rejected"]
+    },
+    "verification_reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

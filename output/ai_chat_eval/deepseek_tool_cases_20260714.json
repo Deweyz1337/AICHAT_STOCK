@@ -1,0 +1,77 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:13:18.295397+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 0,
+    "failed": 2,
+    "pass_rate": 0.0
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "screening_market",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APITimeoutError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "history_explicit_reference",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:directional!=outlook"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "previous",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "technical_analysis"
+        ],
+        "reason_code": "User asks for technical analysis of SSI ('kỹ thuật của mã này'), which refers to a previously mentioned Vietnam equity. The request seeks a directional view based on technical indicators, thus task directional with scope vn_equity, reference to previous entity, and need for latest market data."
+      },
+      "answer_state": "conditional",
+      "selected_tools": [
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_ohlcv_summary"
+      ],
+      "output": "Đây là góc nhìn theo dõi có điều kiện; hệ thống chưa đưa ra thiên hướng mua/bán chắc chắn.\n\nTín hiệu đã kiểm chứng:\n- Cơ bản: Authoritative tools returned usable data for this pillar. Use the attached evidence ledger; the prior no-data claim was discarded.\n- Định lượng: Authoritative tools returned usable data for this pillar. Use the attached evidence ledger; the prior no-data claim was discarded.\n- Kỹ thuật: Authoritative tools returned usable data for this pillar. Use the attached evidence ledger; the prior no-data claim was discarded.\n\nBằng chứng hiện tại mâu thuẫn hoặc đã cũ hơn chính sách tươi mới — chuyển sang trạng thái theo dõi (watchlist), chưa đủ để khẳng định thiên hướng. (SYNTHESIS_DRAFT_UNUSABLE)\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+name: Deploy Direct VPS
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://trading.panvnstock.com
+    env:
+      APP_DIR: /opt/tradingweb
+      ENV_FILE: /etc/tradingweb/backend.env
+      SERVICE_NAME: tradingweb-backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Validate required secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${{ secrets.VPS_HOST }}"
+          test -n "${{ secrets.VPS_PORT }}"
+          test -n "${{ secrets.VPS_USER }}"
+          test -n "${{ secrets.VPS_SSH_KEY }}"
+          test -n "${{ secrets.VPS_KNOWN_HOSTS }}"
+
+      - name: Configure SSH key
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          cat > ~/.ssh/id_ed25519 <<'EOF'
+          ${{ secrets.VPS_SSH_KEY }}
+          EOF
+          chmod 600 ~/.ssh/id_ed25519
+
+          cat > ~/.ssh/known_hosts <<'EOF'
+          ${{ secrets.VPS_KNOWN_HOSTS }}
+          EOF
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Sync source to VPS
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -az --delete \
+            --exclude '.git/' \
+            --exclude '.venv/' \
+            --exclude '.worktrees/' \
+            --exclude 'backend/media/' \
+            --exclude 'backend/staticfiles/' \
+            --exclude 'frontend/dist/' \
+            --exclude 'frontend/node_modules/' \
+            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -p ${{ secrets.VPS_PORT }}" \
+            ./ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/tmp/tradingweb-release/"
+
+          ssh -i ~/.ssh/id_ed25519 \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -p "${{ secrets.VPS_PORT }}" \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
+            "sudo mkdir -p '$APP_DIR' && sudo rsync -az --delete --exclude '.venv/' --exclude 'backend/media/' --exclude 'backend/staticfiles/' --exclude 'frontend/dist/' --exclude 'frontend/node_modules/' /tmp/tradingweb-release/ '$APP_DIR'/ && sudo chown -R '${{ secrets.VPS_USER }}:www-data' '$APP_DIR'"
+
+      - name: Run direct deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/id_ed25519 \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -p "${{ secrets.VPS_PORT }}" \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" \
+            "cd '$APP_DIR' && sudo env APP_DIR='$APP_DIR' ENV_FILE='$ENV_FILE' SERVICE_NAME='$SERVICE_NAME' RUN_AS_ROOT=1 bash scripts/deploy_direct.sh"

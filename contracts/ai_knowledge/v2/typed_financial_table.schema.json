@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "typed_financial_table.schema.json",
+  "title": "Typed Financial Table V2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "parser_version",
+    "table_id",
+    "document_version_id",
+    "source_locator",
+    "ticker",
+    "report_period",
+    "report_type",
+    "consolidated",
+    "note_number",
+    "note_title",
+    "table_title",
+    "table_family",
+    "industry_profile",
+    "currency",
+    "unit",
+    "unit_source",
+    "header_depth",
+    "row_axis",
+    "column_axis",
+    "cells",
+    "validation_issues",
+    "searchable"
+  ],
+  "properties": {
+    "schema_version": {"const": "typed-financial-table/v2"},
+    "parser_version": {"const": "canonical-financial-table-parser/v2"},
+    "table_id": {"type": "string", "minLength": 1},
+    "document_version_id": {"type": "string", "minLength": 1},
+    "source_locator": {"type": "string", "minLength": 1},
+    "ticker": {"type": "string", "minLength": 1},
+    "report_period": {"type": "string"},
+    "report_type": {"type": "string"},
+    "consolidated": {"type": ["boolean", "null"]},
+    "note_number": {"type": "string"},
+    "note_title": {"type": "string"},
+    "table_title": {"type": "string"},
+    "table_family": {"type": "string", "minLength": 1},
+    "industry_profile": {"type": "string", "minLength": 1},
+    "currency": {"type": "string"},
+    "unit": {"type": "string"},
+    "unit_source": {"type": "string", "minLength": 1},
+    "header_depth": {"type": "integer", "minimum": 1},
+    "row_axis": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/axisMember"}
+    },
+    "column_axis": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/axisMember"}
+    },
+    "cells": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/cell"}
+    },
+    "validation_issues": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "searchable": {"type": "boolean"}
+  },
+  "$defs": {
+    "axisMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axis_id", "kind", "role", "path", "label", "confidence"],
+      "properties": {
+        "axis_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["row", "column"]},
+        "role": {
+          "enum": ["dimension", "measure", "period", "position", "scope", "label"]
+        },
+        "path": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "label": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "row_index",
+        "column_index",
+        "row_path",
+        "column_path",
+        "role",
+        "raw_value",
+        "normalized_value",
+        "scaled_value",
+        "status",
+        "measure",
+        "period",
+        "position",
+        "unit",
+        "currency",
+        "source_line",
+        "confidence"
+      ],
+      "properties": {
+        "cell_id": {"type": "string", "minLength": 1},
+        "row_index": {"type": "integer", "minimum": 0},
+        "column_index": {"type": "integer", "minimum": 0},
+        "row_path": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "column_path": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "role": {
+          "enum": ["header", "row_header", "column_header", "data", "reference"]
+        },
+        "raw_value": {"type": "string"},
+        "normalized_value": {"type": "string"},
+        "scaled_value": {"type": "string"},
+        "status": {
+          "enum": [
+            "numeric",
+            "zero_explicit",
+            "dash_ambiguous",
+            "not_applicable",
+            "missing",
+            "reference_only",
+            "subtotal",
+            "derived"
+          ]
+        },
+        "measure": {"type": "string"},
+        "period": {"type": "string"},
+        "position": {"type": "string"},
+        "unit": {"type": "string"},
+        "currency": {"type": "string"},
+        "source_line": {"type": "integer", "minimum": 0},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

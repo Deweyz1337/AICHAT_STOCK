@@ -1,0 +1,5 @@
+event_list_code,rows,event_name_present,event_title_present,description_present,value_present,value_nonzero,ratio_present,ratio_nonzero,public_date_present,issue_date_present,exright_date_present,record_date_present,raw_has_value_key,raw_has_ratio_key,raw_has_description_key
+AGME,15249,15249,15249,15236,15249,0,15249,0,15249,12940,15249,15249,15249,15249,15249
+DIV,9942,9942,9942,9732,9942,8814,9942,8816,9942,9940,9942,9942,9942,9942,9942
+ISS,2355,2355,2355,2312,2355,1,2355,2087,2355,2350,2355,2355,2355,2355,2355
+EGME,1699,1699,1699,1640,1699,1,1699,0,1699,1130,1699,1699,1699,1699,1699

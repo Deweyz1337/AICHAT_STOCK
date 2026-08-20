@@ -1,0 +1,76 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+  &rsaquo; Ops health / flags
+</div>
+{% endblock %}
+
+{% block content %}
+<h1>Ops health / flags</h1>
+<p>Read-only feature flags and best-effort dependency checks. Secrets are never shown.</p>
+
+<div class="module">
+  <h2>Metrics snapshot</h2>
+  <table>
+    <tr><th>New users (7d)</th><td>{{ metrics.new_users_7d }}</td></tr>
+    <tr><th>Premium active</th><td>{{ metrics.premium_active }}</td></tr>
+    <tr><th>Failed analysis runs (24h)</th><td>{{ metrics.failed_runs_24h }}</td></tr>
+  </table>
+</div>
+
+<div class="module">
+  <h2>Settings flags</h2>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      {% for name, value in flags %}
+      <tr>
+        <th>{{ name }}</th>
+        <td><code>{{ value }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="module">
+  <h2>Dependencies (best-effort)</h2>
+  <table>
+    <tr>
+      <th>Cache / Redis</th>
+      <td>
+        {% if redis.ok %}<strong style="color:green;">OK</strong>{% else %}<strong style="color:#a00;">DOWN / unknown</strong>{% endif %}
+        — {{ redis.detail }}
+      </td>
+    </tr>
+    <tr>
+      <th>Celery workers</th>
+      <td>
+        {% if celery.ok %}<strong style="color:green;">OK</strong>{% else %}<strong style="color:#a00;">DOWN / unknown</strong>{% endif %}
+        — {{ celery.detail }}
+        {% if celery.workers %}
+        <br><small>Workers: {{ celery.workers|join:", " }}</small>
+        {% endif %}
+      </td>
+    </tr>
+  </table>
+</div>
+
+{% if can_clear_cache %}
+<div class="module">
+  <h2>Dev tools</h2>
+  <p>Clear the default Django cache (superuser or DEBUG only). Does not impersonate users.</p>
+  <form method="post" action="{% url 'admin:ops_clear_cache' %}">
+    {% csrf_token %}
+    <input type="submit" value="Clear default cache" class="default">
+  </form>
+</div>
+{% endif %}
+
+<p><a href="{% url 'admin:index' %}">← Back to admin index</a></p>
+{% endblock %}

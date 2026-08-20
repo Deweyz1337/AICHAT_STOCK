@@ -1,0 +1,326 @@
+from __future__ import annotations
+
+from typing import Iterable
+
+from django.db import IntegrityError, transaction
+from django.utils import timezone
+
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest
+from ai_chat.models import ChatConversation, ChatEvent, ChatEvidence, ChatTurn, ChatUsageLedger
+
+
+class IdempotencyConflict(Exception):
+    pass
+
+
+class ConversationNotFound(Exception):
+    pass
+
+
+class InvalidTurnTransition(RuntimeError):
+    pass
+
+
+class ChatTurnRepository:
+    def get_or_create(self, auth: AuthorizationContext, request: TurnRequest) -> tuple[ChatTurn, bool]:
+        requested_locale = request.locale or auth.locale
+        try:
+            turn = ChatTurn.objects.get(
+                tenant_key=auth.tenant_key,
+                principal_id=auth.principal_id,
+                idempotency_key=request.idempotency_key,
+            )
+            if not self._same_request(turn, request, requested_locale):
+                raise IdempotencyConflict
+            return turn, False
+        except ChatTurn.DoesNotExist:
+            pass
+        if request.conversation_id:
+            try:
+                conversation = ChatConversation.objects.get(
+                    id=request.conversation_id,
+                    tenant_key=auth.tenant_key,
+                    principal_id=auth.principal_id,
+                    status=ChatConversation.Status.ACTIVE,
+                    locale=requested_locale,
+                )
+            except (ChatConversation.DoesNotExist, ValueError):
+                raise ConversationNotFound
+        else:
+            conversation = ChatConversation.objects.create(
+                tenant_key=auth.tenant_key,
+                principal_id=auth.principal_id,
+                title=request.text.strip()[:120],
+                locale=requested_locale,
+            )
+        try:
+            with transaction.atomic():
+                return ChatTurn.objects.create(
+                    tenant_key=auth.tenant_key,
+                    principal_id=auth.principal_id,
+                    conversation=conversation,
+                    idempotency_key=request.idempotency_key,
+                    input_text=request.text,
+                    request_payload={
+                        "capability_id": request.capability_id,
+                        "ticker": request.ticker,
+                        "known_as_of": request.known_as_of,
+                        "locale": requested_locale,
+                        "service_plan": auth.service_plan,
+                    },
+                    capability=request.capability_id or "unknown",
+                    status=ChatTurn.Status.ADMITTED,
+                ), True
+        except IntegrityError:
+            turn = ChatTurn.objects.get(
+                tenant_key=auth.tenant_key,
+                principal_id=auth.principal_id,
+                idempotency_key=request.idempotency_key,
+            )
+            if not self._same_request(turn, request, requested_locale):
+                raise IdempotencyConflict
+            return turn, False
+
+    @staticmethod
+    def _same_request(turn: ChatTurn, request: TurnRequest, requested_locale: str) -> bool:
+        payload = turn.request_payload or {}
+        stored_ticker = str(payload.get("ticker")).upper() if payload.get("ticker") else None
+        requested_ticker = str(request.ticker).upper() if request.ticker else None
+        return (
+            turn.input_text == request.text
+            and (payload.get("locale") or turn.conversation.locale or "vi") == requested_locale
+            and (payload.get("capability_id") or None) == (request.capability_id or None)
+            and stored_ticker == requested_ticker
+            and (payload.get("known_as_of") or None) == (request.known_as_of or None)
+            and (
+                not request.conversation_id
+                or str(turn.conversation_id) == str(request.conversation_id)
+            )
+        )
+
+    @transaction.atomic
+    def mark_running(self, turn: ChatTurn) -> tuple[ChatTurn, bool]:
+        claimed = ChatTurn.objects.filter(
+            id=turn.id,
+            status__in={ChatTurn.Status.ADMITTED, ChatTurn.Status.QUEUED},
+        ).update(status=ChatTurn.Status.RUNNING, updated_at=timezone.now())
+        turn.refresh_from_db()
+        return turn, claimed == 1
+
+    @transaction.atomic
+    def mark_queued(self, turn: ChatTurn) -> ChatTurn:
+        ChatTurn.objects.filter(
+            id=turn.id,
+            status=ChatTurn.Status.ADMITTED,
+        ).update(status=ChatTurn.Status.QUEUED, updated_at=timezone.now())
+        turn.refresh_from_db()
+        return turn
+
+    @transaction.atomic
+    def requeue_running(self, turn: ChatTurn) -> ChatTurn:
+        """Recover a RUNNING turn redelivered after a worker loss."""
+        locked = ChatTurn.objects.select_for_update().get(id=turn.id)
+        if locked.status == ChatTurn.Status.RUNNING:
+            locked.status = ChatTurn.Status.QUEUED
+            locked.save(update_fields=["status", "updated_at"])
+        return locked
+
+    def conversation_context(self, turn: ChatTurn) -> dict[str, object]:
+        previous = (
+            ChatTurn.objects.filter(
+                conversation_id=turn.conversation_id,
+                tenant_key=turn.tenant_key,
+                principal_id=turn.principal_id,
+                status=ChatTurn.Status.COMPLETED,
+            )
+            .exclude(id=turn.id)
+            .filter(created_at__lt=turn.created_at)
+            .prefetch_related("evidence")
+            .order_by("-created_at")[:8]
+        )
+        for item in previous:
+            answer_state = (item.answer_payload or {}).get("state")
+            if answer_state not in {"full", "conditional", "partial"}:
+                continue
+            payload = item.request_payload or {}
+            ticker = payload.get("ticker")
+            if not ticker:
+                for receipt in item.evidence.all():
+                    candidate = (receipt.metadata or {}).get("ticker")
+                    if candidate:
+                        ticker = candidate
+                        break
+            if ticker:
+                return {
+                    "ticker": str(ticker).upper(),
+                    "capability_id": item.capability,
+                    "source_turn_id": str(item.id),
+                }
+        return {}
+
+    @transaction.atomic
+    def publish(self, turn: ChatTurn, answer: Answer) -> ChatTurn:
+        turn = ChatTurn.objects.select_for_update().get(id=turn.id)
+        if turn.status == ChatTurn.Status.CANCEL_REQUESTED:
+            return self._cancel_locked(turn)
+        if turn.status in {
+            ChatTurn.Status.COMPLETED,
+            ChatTurn.Status.FAILED,
+            ChatTurn.Status.CANCELLED,
+        }:
+            return turn
+        if turn.status != ChatTurn.Status.RUNNING:
+            raise InvalidTurnTransition(
+                f"cannot publish turn {turn.id} from status {turn.status}"
+            )
+        now = timezone.now()
+        terminal_answer_states = {
+            "full",
+            "conditional",
+            "partial",
+            "clarify",
+            "insufficient",
+            "review_required",
+            "out_of_scope",
+        }
+        turn.status = (
+            ChatTurn.Status.COMPLETED
+            if answer.state in terminal_answer_states
+            else ChatTurn.Status.FAILED
+        )
+        turn.capability = answer.capability_id
+        turn.answer_text = answer.text
+        turn.answer_payload = {
+            "state": answer.state,
+            "capability_id": answer.capability_id,
+            "claims": list(answer.claims),
+            "degradation": answer.degradation,
+        }
+        turn.sequence = 3
+        turn.completed_at = now
+        turn.save(update_fields=["status", "capability", "answer_text", "answer_payload", "sequence", "completed_at", "updated_at"])
+        for receipt in answer.evidence:
+            ChatEvidence.objects.get_or_create(
+                turn=turn,
+                evidence_id=receipt.evidence_id,
+                defaults={
+                    "source_type": receipt.source_type,
+                    "source_ref": receipt.source_ref,
+                    "claim_scope": receipt.claim_scope,
+                    "metadata": receipt.metadata,
+                    "accepted": True,
+                },
+            )
+        events = (
+            (1, "meta", {"capability_id": answer.capability_id, "state": answer.state}),
+            (2, "token", {"text": answer.text}),
+            (3, "done", {"state": answer.state, "sequence": 3}),
+        )
+        for sequence, event_type, payload in events:
+            ChatEvent.objects.get_or_create(turn=turn, sequence=sequence, defaults={"event_type": event_type, "payload": payload})
+        ChatUsageLedger.objects.get_or_create(
+            turn=turn,
+            entry_type=ChatUsageLedger.EntryType.SETTLE,
+            defaults={
+                "capability": answer.capability_id,
+                "llm_calls": 0,
+                "tool_calls": 1 if answer.evidence else 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "cost_usd": 0,
+                "pricing_snapshot": {"policy": "deterministic_r1", "currency": "USD"},
+            },
+        )
+        return turn
+
+    @transaction.atomic
+    def fail(
+        self,
+        turn: ChatTurn,
+        code: str,
+        message: str,
+        *,
+        retryable: bool = False,
+    ) -> ChatTurn:
+        turn = ChatTurn.objects.select_for_update().get(id=turn.id)
+        if turn.status == ChatTurn.Status.CANCEL_REQUESTED:
+            return self._cancel_locked(turn)
+        if turn.status in {
+            ChatTurn.Status.COMPLETED,
+            ChatTurn.Status.FAILED,
+            ChatTurn.Status.CANCELLED,
+        }:
+            return turn
+        turn.status = ChatTurn.Status.FAILED
+        turn.error_code = code
+        turn.error_message = message[:500]
+        turn.sequence = max(turn.sequence, 1)
+        turn.completed_at = timezone.now()
+        turn.save(update_fields=["status", "error_code", "error_message", "sequence", "completed_at", "updated_at"])
+        ChatEvent.objects.get_or_create(
+            turn=turn,
+            sequence=turn.sequence,
+            defaults={
+                "event_type": "error",
+                "payload": {"code": code, "retryable": retryable},
+            },
+        )
+        ChatUsageLedger.objects.get_or_create(
+            turn=turn,
+            entry_type=ChatUsageLedger.EntryType.SETTLE,
+            defaults={
+                "capability": turn.capability,
+                "llm_calls": 0,
+                "tool_calls": 0,
+                "cost_usd": None,
+                "pricing_snapshot": {"policy": "unknown_cost_is_null"},
+            },
+        )
+        return turn
+
+    @transaction.atomic
+    def request_cancel(self, turn: ChatTurn) -> ChatTurn:
+        turn = ChatTurn.objects.select_for_update().get(id=turn.id)
+        if turn.status in {
+            ChatTurn.Status.ADMITTED,
+            ChatTurn.Status.QUEUED,
+            ChatTurn.Status.CANCEL_REQUESTED,
+        }:
+            return self._cancel_locked(turn)
+        elif turn.status == ChatTurn.Status.RUNNING:
+            turn.status = ChatTurn.Status.CANCEL_REQUESTED
+            turn.save(update_fields=["status", "updated_at"])
+        return turn
+
+    @staticmethod
+    def _cancel_locked(turn: ChatTurn) -> ChatTurn:
+        turn.status = ChatTurn.Status.CANCELLED
+        turn.sequence = max(turn.sequence, 1)
+        turn.completed_at = timezone.now()
+        turn.save(update_fields=["status", "sequence", "completed_at", "updated_at"])
+        ChatEvent.objects.get_or_create(
+            turn=turn,
+            sequence=turn.sequence,
+            defaults={
+                "event_type": "done",
+                "payload": {"state": "cancelled", "sequence": turn.sequence},
+            },
+        )
+        return turn
+
+    def events_after(self, turn_id: str, sequence: int) -> Iterable[ChatEvent]:
+        return ChatEvent.objects.filter(turn_id=turn_id, sequence__gt=sequence).order_by("sequence")
+
+    def list_conversations(self, auth: AuthorizationContext, limit: int = 50):
+        return ChatConversation.objects.filter(
+            tenant_key=auth.tenant_key,
+            principal_id=auth.principal_id,
+        ).order_by("-updated_at")[: max(1, min(limit, 100))]
+
+    def create_conversation(self, auth: AuthorizationContext, title: str = "") -> ChatConversation:
+        return ChatConversation.objects.create(
+            tenant_key=auth.tenant_key,
+            principal_id=auth.principal_id,
+            title=title.strip()[:200],
+            locale=auth.locale,
+        )

@@ -1,0 +1,62 @@
+Output format is aligned.
+Pager usage is off.
+## latest market_daily.eod_crawl_log
+ trading_date | crawl_phase |         endpoint          | status  | symbols_total | symbols_success | symbols_failed |                                                                                                                                                                                                                                                 metadata                                                                                                                                                                                                                                                  
+--------------+-------------+---------------------------+---------+---------------+-----------------+----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 2026-06-05   | primary     | vietcap_proprietary       | success |             8 |              47 |              0 | {}
+ 2026-06-05   | primary     | fiintrade_latest_snapshot | partial |           403 |             402 |              0 | {"no_data_count": 0, "no_data_ratio": 0.0, "snapshot_phase": "eod", "missing_organ_code": ["AAN"], "wrote_canonical_equity": true}
+ 2026-06-05   | primary     | ssi_charts_history        | success |           410 |             367 |              0 | {"index_symbols": ["VNINDEX", "VN30", "VN100", "VNALL", "HNXIndex", "HNX30", "HNXUpcomIndex"], "no_data_count": 43, "no_data_ratio": 0.1048780487804878, "no_data_symbols": ["ACC", "ACL", "BCG", "BTT", "CLC", "CLW", "CMV", "COM", "CRV", "CVT", "DMC", "DTT", "HNXINDEX", "HNXUPCOMINDEX", "HTL", "HTV", "HU1", "L10", "LAF", "LGC", "LM8", "NAV", "NVT", "OPC", "PGI", "QNP", "S4A", "SFC", "SGT", "SMA", "SPM", "SSC", "TCD", "TCR", "TDW", "TIX", "TMS", "TNC", "TTE", "TVT", "VDP", "VMD", "VSI"]}
+ 2026-06-05   | manual      | fiintrade_latest_snapshot | partial |           403 |               0 |              0 | {"no_data_count": 0, "no_data_ratio": 0.0, "snapshot_phase": "afternoon", "missing_organ_code": ["AAN"], "wrote_canonical_equity": false}
+ 2026-06-05   | manual      | fiintrade_latest_snapshot | partial |           403 |               0 |              0 | {"no_data_count": 0, "no_data_ratio": 0.0, "snapshot_phase": "morning", "missing_organ_code": ["AAN"], "wrote_canonical_equity": false}
+ 2026-06-04   | primary     | vietcap_proprietary       | success |             8 |              44 |              0 | {}
+ 2026-06-04   | primary     | fiintrade_latest_snapshot | partial |           403 |             402 |              0 | {"no_data_count": 0, "no_data_ratio": 0.0, "snapshot_phase": "eod", "missing_organ_code": ["AAN"], "wrote_canonical_equity": true}
+ 2026-06-04   | primary     | ssi_charts_history        | success |           410 |             371 |              0 | {"index_symbols": ["VNINDEX", "VN30", "VN100", "VNALL", "HNXIndex", "HNX30", "HNXUpcomIndex"], "no_data_count": 39, "no_data_ratio": 0.0951219512195122, "no_data_symbols": ["ACL", "ASG", "BCG", "BTT", "CLW", "CMV", "CVT", "DAT", "DMC", "DTT", "DXV", "GMH", "GTA", "HMC", "HNA", "HNXINDEX", "HNXUPCOMINDEX", "HTL", "HTV", "ICT", "L10", "LAF", "LGC", "NVT", "OPC", "PGI", "PNC", "SC5", "SFC", "SMA", "SPM", "SSC", "TCD", "TIX", "TN1", "TNC", "TTE", "VDP", "VSI"]}
+(8 rows)
+
+## latest ingestion.runs market_daily
+ run_id | trading_date |     lane     |      job_name      |  phase  | provider |   endpoint   | status  | request_count | rows_written | stop_reason |                                                                                                                                                  metadata                                                                                                                                                   
+--------+--------------+--------------+--------------------+---------+----------+--------------+---------+---------------+--------------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     68 | 2026-06-05   | market_daily | crawl_eod_snapshot | primary | multi    | eod_snapshot | partial |          1222 |         1218 |             | {"market": "HOSE", "skip_price": false, "index_symbols": 7, "items_partial": 1, "equity_symbols": 403, "skip_fiintrade": false, "skip_valuation": false, "snapshot_phase": "auto", "universe_source": "snapshot", "explicit_symbols": [], "skip_proprietary": false, "universe_session_date": "2026-06-05"}
+     66 | 2026-06-05   | market_daily | crawl_eod_snapshot | manual  | multi    | eod_snapshot | partial |           402 |          402 |             | {"market": "HOSE", "skip_price": true, "index_symbols": 7, "items_partial": 1, "equity_symbols": 403, "skip_fiintrade": false, "skip_valuation": true, "snapshot_phase": "auto", "universe_source": "snapshot", "explicit_symbols": [], "skip_proprietary": true, "universe_session_date": "2026-06-05"}
+     65 | 2026-06-05   | market_daily | crawl_eod_snapshot | manual  | multi    | eod_snapshot | partial |           402 |          402 |             | {"market": "HOSE", "skip_price": true, "index_symbols": 7, "items_partial": 1, "equity_symbols": 403, "skip_fiintrade": false, "skip_valuation": true, "snapshot_phase": "auto", "universe_source": "snapshot", "explicit_symbols": [], "skip_proprietary": true, "universe_session_date": "2026-06-05"}
+     64 | 2026-06-04   | market_daily | crawl_eod_snapshot | primary | multi    | eod_snapshot | partial |          1222 |         1219 |             | {"market": "HOSE", "skip_price": false, "index_symbols": 7, "items_partial": 1, "equity_symbols": 403, "skip_fiintrade": false, "skip_valuation": false, "snapshot_phase": "auto", "universe_source": "snapshot", "explicit_symbols": [], "skip_proprietary": false, "universe_session_date": "2026-06-04"}
+     62 | 2026-06-04   | market_daily | crawl_eod_snapshot | primary | multi    | eod_snapshot | partial |          1222 |         1226 |             | {"market": "HOSE", "skip_price": false, "index_symbols": 7, "items_partial": 1, "equity_symbols": 403, "skip_fiintrade": false, "skip_valuation": false, "snapshot_phase": "auto", "universe_source": "snapshot", "explicit_symbols": [], "skip_proprietary": false, "universe_session_date": "2026-06-04"}
+(5 rows)
+
+## price_history adjustment columns
+       column_name        |        data_type         
+--------------------------+--------------------------
+ open_price               | double precision
+ high_price               | double precision
+ low_price                | double precision
+ close_price              | double precision
+ source                   | character varying
+ unadjusted_open_price    | double precision
+ unadjusted_high_price    | double precision
+ unadjusted_low_price     | double precision
+ unadjusted_close_price   | double precision
+ adjustment_factor        | double precision
+ adjustment_factor_source | character varying
+ adjustment_policy        | character varying
+ adjustment_quality       | character varying
+ adjustment_computed_at   | timestamp with time zone
+ adjustment_version       | character varying
+(15 rows)
+
+## latest price rows materialization sample
+ symbol | trading_date |       source       | open_price | close_price | unadjusted_close_price | adjustment_factor | adjustment_quality | adjustment_version 
+--------+--------------+--------------------+------------+-------------+------------------------+-------------------+--------------------+--------------------
+ FPT    | 2026-06-05   | ssi_charts_history |         76 |          75 |                        |                   |                    | 
+ SSI    | 2026-06-05   | ssi_charts_history |      27.15 |          27 |                        |                   |                    | 
+ FPT    | 2026-06-04   | ssi_charts_history |       76.7 |        76.1 |                        |                   |                    | 
+ SSI    | 2026-06-04   | ssi_charts_history |      27.35 |        27.1 |                        |                   |                    | 
+ FPT    | 2026-06-03   | ssi_charts_history |       75.1 |        76.5 |                        |                   |                    | 
+ SSI    | 2026-06-03   | ssi_charts_history |         27 |        27.3 |                        |                   |                    | 
+ FPT    | 2026-06-02   | ssi_charts_history |         73 |        74.8 |                        |                   |                    | 
+ SSI    | 2026-06-02   | ssi_charts_history |      27.45 |          27 |                        |                   |                    | 
+ FPT    | 2026-06-01   | ssi_charts_history |       72.2 |        72.9 |                        |                   |                    | 
+ SSI    | 2026-06-01   | ssi_charts_history |       27.5 |       27.45 |                        |                   |                    | 
+ FPT    | 2026-05-29   | ssi_charts_history |       71.2 |        71.6 |                        |                   |                    | 
+ SSI    | 2026-05-29   | ssi_charts_history |       27.6 |        27.5 |                        |                   |                    | 
+(12 rows)
+

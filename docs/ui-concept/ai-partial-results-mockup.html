@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Analysis — Kết quả một phần (mockup)</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --panel: #111111;
+      --panel2: #151515;
+      --border: #2a2a2a;
+      --gold: #ffb800;
+      --text: #e2e2e2;
+      --muted: #9a9a9a;
+      --ok: #34d399;
+      --run: #fbbf24;
+      --fail: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    h1 {
+      font-size: 15px;
+      color: var(--gold);
+      margin: 0 0 6px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .ticker {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+    }
+    .badge.run {
+      color: var(--run);
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .badge.partial {
+      color: #fcd34d;
+      border-color: rgba(252, 211, 77, 0.35);
+    }
+    .badge.model {
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      padding: 14px 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .bar {
+      height: 8px;
+      background: #2a2a2a;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 52%;
+      background: var(--gold);
+    }
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 320px;
+      overflow: auto;
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 12px 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      background: var(--gold);
+      opacity: 0.85;
+    }
+    .dot.done { background: var(--ok); }
+    .dot.active {
+      background: var(--run);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+    }
+    .time {
+      font-size: 11px;
+      color: #666;
+      margin-top: 2px;
+    }
+    .section {
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      background: var(--panel);
+    }
+    .section summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section summary::-webkit-details-marker { display: none; }
+    .section[open] summary {
+      border-bottom: 1px solid var(--border);
+      color: var(--gold);
+    }
+    .chev { color: var(--muted); font-weight: 400; font-size: 12px; }
+    .body {
+      padding: 12px;
+      font-size: 12.5px;
+      color: #d4d4d4;
+      white-space: pre-wrap;
+      max-height: 140px;
+      overflow: auto;
+      line-height: 1.5;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 2px 6px;
+      margin-left: 8px;
+    }
+    .tag.wait {
+      color: var(--muted);
+      border-color: var(--border);
+    }
+    .caption {
+      margin-top: 18px;
+      border: 1px dashed var(--border);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .caption strong { color: var(--text); }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+      font-size: 11px;
+    }
+    .flow span {
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      background: var(--panel);
+    }
+    .flow span.on {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--ok);
+    }
+    .flow span.live {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--run);
+    }
+    .flow i { color: #555; font-style: normal; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>✦ Phân tích AI cho cổ phiếu Việt Nam</h1>
+    <p class="ticker">FPT</p>
+    <p class="sub">Kết quả dựa trên dữ liệu CLAW và mô hình ngôn ngữ. Đây không phải khuyến nghị đầu tư cá nhân.</p>
+
+    <div class="badge-row">
+      <span class="badge run">● RUNNING</span>
+      <span class="badge partial">một phần — đang chạy</span>
+      <span class="badge model">DeepSeek V4 · LOW · ~52%</span>
+    </div>
+
+    <div class="flow">
+      <span class="on">Prefetch ✓</span><i>→</i>
+      <span class="on">Market ✓</span><i>→</i>
+      <span class="on">News ✓</span><i>→</i>
+      <span class="live">Fundamentals …</span><i>→</i>
+      <span>Brief</span><i>→</i>
+      <span>Debate</span><i>→</i>
+      <span>Final</span>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <div class="card">
+        <h2>Tiến trình phân tích</h2>
+        <div class="bar"><i></i></div>
+        <ul class="timeline">
+          <li>
+            <span class="dot done"></span>
+            <div>
+              <div>Đã xếp hàng</div>
+              <div class="time">15:40:01 · 5%</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot done"></span>
+            <div>
+              <div>Bắt đầu chạy</div>
+              <div class="time">15:40:02 · 10%</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot done"></span>
+            <div>
+              <div>Dữ liệu sẵn sàng (prefetch CLAW)</div>
+              <div class="time">15:40:08 · 18%</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot done"></span>
+            <div>
+              <div>Xong phân tích thị trường</div>
+              <div class="time">15:42:10 · 35%</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot done"></span>
+            <div>
+              <div>Xong phân tích tin tức</div>
+              <div class="time">15:43:40 · 50%</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot active"></span>
+            <div>
+              <div>Phân tích cơ bản (đang chạy…)</div>
+              <div class="time">15:43:41 · 52%</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot" style="opacity:0.25"></span>
+            <div style="opacity:0.45">
+              <div>Briefing / Debate / Quyết định</div>
+              <div class="time">chưa tới</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Kết quả · PENDING <span style="font-weight:500;color:#fcd34d;text-transform:none;letter-spacing:0">(một phần — đang chạy)</span></h2>
+
+        <details class="section" open>
+          <summary>
+            <span>Thị trường <span class="tag">đã có</span></span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="body">Xu hướng ngắn hạn tích cực: giá trên EMA10.
+Trung hạn: quanh SMA50, chưa xác nhận breakout.
+Hỗ trợ gần: 92.5 – 93.0 · Kháng cự: 96.0 – 97.5
+RSI trung tính · MACD histogram suy yếu giảm.
+
+→ Khuyến nghị kỹ thuật tạm thời: HOLD / quan sát breakout.</div>
+        </details>
+
+        <details class="section" open>
+          <summary>
+            <span>Tin tức <span class="tag">đã có</span></span>
+            <span class="chev">▾</span>
+          </summary>
+          <div class="body">Không có catalyst doanh nghiệp lớn trong 7 ngày.
+Tin ngành công nghệ / xuất khẩu phần mềm hỗ trợ nhẹ.
+Macro VN (pack): thanh khoản ổn định; theo dõi tỷ giá.
+
+→ Tin tức: trung tính, không đổi luận điểm HOLD.</div>
+        </details>
+
+        <details class="section">
+          <summary>
+            <span>Cơ bản <span class="tag wait">đang chờ</span></span>
+            <span class="chev">▸</span>
+          </summary>
+          <div class="body">Chưa có — agent Fundamentals đang chạy…</div>
+        </details>
+
+        <details class="section">
+          <summary>
+            <span>Briefing / Tranh luận / Final <span class="tag wait">chưa có</span></span>
+            <span class="chev">▸</span>
+          </summary>
+          <div class="body">Sẽ xuất hiện sau khi các phase tiếp theo hoàn tất.</div>
+        </details>
+      </div>
+    </div>
+
+    <div class="caption">
+      <strong>Cách hoạt động (hướng A):</strong>
+      Worker stream graph → mỗi phase xong ghi <code>report_sections</code> vào DB →
+      UI poll <code>GET /result/</code> mỗi ~4s → accordion cập nhật dần trong lúc status vẫn là RUNNING.
+      <br /><br />
+      <strong>Không phải</strong> stream từng token; bạn thấy báo cáo Market chỉ sau khi agent Market xong (có thể vài phút).
+    </div>
+  </div>
+</body>
+</html>

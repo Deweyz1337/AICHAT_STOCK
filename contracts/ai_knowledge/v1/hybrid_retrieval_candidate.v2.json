@@ -1,0 +1,115 @@
+{
+  "schema": "ai-knowledge-hybrid-retrieval/v1",
+  "candidate_id": "vn100-r2-vector-primary-lexical-agreement-20260721-v2",
+  "status": "holdout_v2_passed_pending_r2_5",
+  "frozen_at": "2026-07-21",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-pilot",
+  "embedding_index": {
+    "index_id": "vn100-bge-m3-20260721-staging-v1",
+    "manifest_sha256": "9595bc47098f3237fa962a4685bb6ee00f3859714e5a0c04af2de6bf5ce434cb",
+    "model_id": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dimension": 1024,
+    "distance_metric": "cosine",
+    "search_kind": "exact"
+  },
+  "retrieval": {
+    "metadata_filters_before_scoring": true,
+    "lexical_channel": "postgresql_simple_fts",
+    "vector_channel": "pgvector_exact_cosine",
+    "fusion": "vector_primary_bounded_lexical_agreement",
+    "formula": "vector_score=-vector_rank + lexical_agreement_bonus/sqrt(lexical_rank); lexical-only candidates follow the vector ceiling",
+    "lexical_agreement_bonus": 1.5,
+    "channel_limit": 30,
+    "result_limit": 30,
+    "stable_tie_breaker": "chunk_id",
+    "implementation_sha256": "6bbb6b3eeb2c675a12d9e4877774cd5bf9b7ac3a61f17a66fdd4cd93d443f534"
+  },
+  "selection_evidence": {
+    "split": "development",
+    "query_count": 20,
+    "dataset_sha256": "6631a7a1eabed301b8db23c2eae8ea086628c5d4b7d8f20059af8b1992bd220d",
+    "selection_order": ["hit_rate@10", "mrr@10", "ndcg@10", "smallest_bonus"],
+    "evaluated_bonuses": [0.5, 1.0, 1.25, 1.5, 2.0],
+    "metrics": {
+      "hit_rate_at_10": 0.85,
+      "recall_at_20": 0.9,
+      "recall_at_30": 1.0,
+      "mrr_at_10": 0.64125,
+      "ndcg_at_10": 0.674801
+    },
+    "vector_only_baseline": {
+      "hit_rate_at_10": 0.85,
+      "mrr_at_10": 0.61625,
+      "ndcg_at_10": 0.656348
+    },
+    "report": "output/ai_knowledge_eval/fusion_v2_development_20260721.json",
+    "report_sha256": "ab9078e31ce3347608b0da10de20388d09deb63f1448714ac41c3f679c6f2ada",
+    "reproduction_report": "output/ai_knowledge_eval/fusion_v2_development_repro_20260721.json",
+    "reproduction_report_sha256": "f1849dae38ae3975a89bf19da628808675c3b02bf7173901108b9f737be1d836",
+    "candidate_payloads_identical": true,
+    "holdout_v2_loaded": false
+  },
+  "holdout_v2": {
+    "reservation_id": "vn100-r2-retrieval-holdout-v2-20260721",
+    "reservation_sha256": "b611649a5d1d5a1fca37e68ae2b5738b0b4b7ff532da6446323ff97aa14bc2d3",
+    "judgments_sha256": "8be7318153839592d4c9875717ecda36c5abc185582df348c92aa2377922567d",
+    "source_fixture_registry": "contracts/ai_knowledge/v1/vn100_holdout_v2_fixtures.v1.json",
+    "source_fixture_registry_sha256": "0f63dd591be6aa87306f9c071c38d8e46f4e39298832061acf1c31efea5351fa",
+    "document_count": 3,
+    "query_count": 12,
+    "status": "consumed_once",
+    "result": {
+      "path": "output/ai_knowledge_eval/fusion_v2_holdout_v2_20260721.json",
+      "sha256": "d6b74e756356eb9b4dcc1765ad1aaa2815009c850249b562be8e312b90ec956f",
+      "opened_candidate_sha256": "bc17437c9b6d1542559e1cea88653dc98c723144cfee99183774fe3643255156",
+      "evaluation_run": 1,
+      "gate_passed": true,
+      "scope_violation_count": 0,
+      "hit_rate_at_10": 0.916667,
+      "recall_at_30": 1.0,
+      "mrr_at_10": 0.716667,
+      "ndcg_at_10": 0.745615,
+      "mrr_delta_vs_vector_only": 0.0,
+      "ndcg_delta_vs_vector_only": -0.003542,
+      "retrieval_latency_ms_p50": 103.627,
+      "retrieval_latency_ms_p95": 158.281
+    },
+    "embedding_index": {
+      "index_id": "vn100-bge-m3-holdout-v2-20260721-staging-v1",
+      "manifest_sha256": "5de88fb4e5e0051c68dc78f418ebf3e959174bdfd002c404abbef7b356e9dee5",
+      "status": "staged",
+      "embedded_chunk_count": 222
+    },
+    "configuration_mutation_after_open": false,
+    "source_substitution_after_freeze": {
+      "ticker": "VNM",
+      "from_period_end": "2025-12-31",
+      "to_period_end": "2024-12-31",
+      "reason": "Primary PDF availability gate",
+      "candidate_retuned": false,
+      "holdout_results_viewed": false
+    },
+    "acceptance_gate": {
+      "scope_violation_count": 0,
+      "minimum_hit_rate_at_10": 0.85,
+      "minimum_recall_at_30": 0.9,
+      "minimum_mrr_delta_vs_vector_only": -0.02,
+      "minimum_ndcg_delta_vs_vector_only": -0.02,
+      "runtime_error_count": 0,
+      "evaluation_runs_allowed": 1
+    }
+  },
+  "evidence_policy": {
+    "score_threshold_authorizes_publication": false,
+    "required_gate": "EvidenceSufficiencyDecision with auditable verifier_id",
+    "retrieval_scores_are_diagnostic_only": true
+  },
+  "publication": {
+    "active": false,
+    "chat_serving_enabled": false,
+    "promotion_allowed": false,
+    "next_required_action": "Begin R2.5 extractive claim-to-citation verification; keep serving disabled until citation, rights, ACL and full promotion gates pass."
+  }
+}

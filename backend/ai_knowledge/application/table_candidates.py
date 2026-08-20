@@ -1,0 +1,644 @@
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass
+
+from ai_knowledge.application.typed_query import (
+    FinancialOperation,
+    FinancialQueryPlanV2,
+    QueryConstraint,
+)
+from ai_knowledge.application.typed_tables import (
+    TypedFinancialCell,
+    TypedFinancialTable,
+    TypedValueStatus,
+)
+from ai_knowledge.domain.financial_vocabulary import fold_financial_text
+
+
+TABLE_CANDIDATE_BUILDER_VERSION = "hierarchical-table-candidates/v2"
+
+_INELIGIBLE_STATUSES = frozenset(
+    {
+        TypedValueStatus.MISSING,
+        TypedValueStatus.NOT_APPLICABLE,
+        TypedValueStatus.REFERENCE_ONLY,
+    }
+)
+_FAMILY_COMPATIBILITY = {
+    "cash_and_cash_equivalents": {
+        "customer_deposits",
+        "other_financial_note",
+    },
+    "inventory": {"other_financial_note"},
+    "segment_information": {"revenue", "other_financial_note"},
+    "securities_portfolio": {
+        "loans_and_credit_quality",
+        "other_financial_note",
+    },
+    "equity_and_eps": {"other_financial_note"},
+    "receivables": {"related_parties", "other_financial_note"},
+    "loans_and_credit_quality": {
+        "securities_portfolio",
+        "other_financial_note",
+    },
+    "tax": {"receivables", "other_financial_note"},
+}
+_CONSTRAINT_VALUE_SYNONYMS = {
+    "san pham do dang": (
+        "chi phi san xuat do dang",
+        "chi phi san xuat kinh doanh do dang",
+    ),
+    "hang hoa": ("goods",),
+    "san pham": ("products", "finished goods"),
+    "khac": ("others", "other"),
+    "total": (
+        "cong",
+        "tong",
+        "tong cong",
+        "total",
+    ),
+    "no xau da xu ly": ("no kho doi da xu ly",),
+    "von co phan uu dai": (
+        "von cp uu dai",
+        "co phieu uu dai",
+    ),
+    "tai san co dinh vo hinh khac": (
+        "tscd vo hinh khac",
+    ),
+    "chuyen tu xay dung co ban do dang": (
+        "chuyen tu sang chi phi xay dung co ban do dang",
+    ),
+}
+_MEASURE_COMPATIBILITY = {
+    "gross_amount": {"inventory_amount"},
+}
+
+
+def candidate_table_families(
+    requested: tuple[str, ...],
+) -> tuple[str, ...]:
+    return tuple(
+        dict.fromkeys(
+            family
+            for requested_family in requested
+            for family in (
+                requested_family,
+                *_FAMILY_COMPATIBILITY.get(requested_family, ()),
+            )
+        )
+    )
+
+
+_fold = fold_financial_text
+
+
+def _path_match_score(
+    path: tuple[str, ...],
+    constraints: tuple[QueryConstraint, ...],
+) -> tuple[float, bool, tuple[str, ...]]:
+    folded_path = tuple(
+        _fold(str(value).replace("%", " percentage "))
+        for value in path
+        if value
+    )
+    joined = " ".join(folded_path)
+    score = 0.0
+    matched = []
+    required_match = True
+    groups: dict[str, list[QueryConstraint]] = {}
+    for constraint in constraints:
+        groups.setdefault(constraint.dimension, []).append(constraint)
+    for dimension, group in groups.items():
+        hits = []
+        for constraint in group:
+            meaningful_values = tuple(
+                value
+                for value in folded_path
+                if any(
+                    token.isalpha() and len(token) >= 2
+                    for token in value.split()
+                )
+            )
+            constraint_hits = []
+            folded_constraint = _fold(
+                str(constraint.value).replace("%", " percentage ")
+            )
+            expected_values = (
+                folded_constraint,
+                *_CONSTRAINT_VALUE_SYNONYMS.get(
+                    folded_constraint,
+                    (),
+                ),
+            )
+            for expected in expected_values:
+                expected_tokens = set(expected.split())
+                if constraint.dimension in {
+                    "hierarchical_row",
+                    "hierarchical_column",
+                }:
+                    hit = bool(
+                        expected
+                        and joined
+                        and (
+                            expected == joined
+                            or expected in joined
+                            or joined in expected
+                        )
+                    )
+                else:
+                    hit = bool(
+                    expected
+                    and (
+                        (
+                            expected in joined
+                            and any(
+                                token.isalpha() and len(token) >= 2
+                                for token in joined.split()
+                            )
+                        )
+                        or any(
+                            value in expected
+                            for value in meaningful_values
+                            if value
+                        )
+                        or any(
+                            {
+                                token
+                                for token in value.split()
+                                if not token.isdigit()
+                            }
+                            <= expected_tokens
+                            for value in meaningful_values
+                            if value
+                            and {
+                                token
+                                for token in value.split()
+                                if not token.isdigit()
+                            }
+                        )
+                    )
+                    )
+                if hit:
+                    specificity = min(
+                        max(
+                            (len(value) for value in folded_path),
+                            default=0,
+                        )
+                        / 100,
+                        1.0,
+                    )
+                    constraint_hits.append(
+                        3.0
+                        if expected == joined
+                        else 2.0 + specificity
+                    )
+            if constraint_hits:
+                hits.append(max(constraint_hits))
+        if hits:
+            matched.append(dimension)
+            score += max(hits)
+        elif any(constraint.required for constraint in group):
+            required_match = False
+    return score, required_match, tuple(matched)
+
+
+def path_matches_constraint(
+    path: tuple[str, ...],
+    constraint: QueryConstraint,
+) -> bool:
+    score, _, _ = _path_match_score(path, (constraint,))
+    return score > 0
+
+
+@dataclass(frozen=True)
+class TableCandidate:
+    table: TypedFinancialTable
+    score: float
+    score_components: tuple[tuple[str, float], ...]
+
+
+@dataclass(frozen=True)
+class AxisCandidate:
+    path: tuple[str, ...]
+    score: float
+    matched_dimensions: tuple[str, ...]
+    measure: str = ""
+    position: str = ""
+
+
+@dataclass(frozen=True)
+class CellCandidate:
+    table: TypedFinancialTable
+    cell: TypedFinancialCell
+    table_score: float
+    row_match: AxisCandidate
+    column_match: AxisCandidate
+    score: float
+    matches_required_dimensions: bool
+    matches_measure: bool
+    matches_period: bool
+    matches_scope: bool
+    score_components: tuple[tuple[str, float], ...]
+
+
+@dataclass(frozen=True)
+class HierarchicalCandidateResult:
+    table_candidates: tuple[TableCandidate, ...]
+    cell_candidates: tuple[CellCandidate, ...]
+    builder_version: str = TABLE_CANDIDATE_BUILDER_VERSION
+
+
+class HierarchicalTableCandidateBuilder:
+    version = TABLE_CANDIDATE_BUILDER_VERSION
+    max_tables = 10
+    # Table summaries and multi-row operations must not lose a lower-ranked
+    # requested row merely because repeated comparative tables occupy the
+    # first 50 candidate slots. Candidate construction already scans all
+    # eligible cells, so this only raises the bounded result window.
+    max_cells = 250
+
+    def build(
+        self,
+        plan: FinancialQueryPlanV2,
+        tables: tuple[TypedFinancialTable, ...],
+    ) -> HierarchicalCandidateResult:
+        table_candidates = []
+        cell_candidates = []
+        for table in tables:
+            eligibility = self._table_eligibility(plan, table)
+            if eligibility is None:
+                continue
+            table_score, table_components = eligibility
+            table_candidate = TableCandidate(
+                table=table,
+                score=table_score,
+                score_components=table_components,
+            )
+            table_candidates.append(table_candidate)
+            for cell in table.cells:
+                if cell.status in _INELIGIBLE_STATUSES:
+                    continue
+                status_constraints = tuple(
+                    constraint
+                    for constraint in (
+                        *plan.row_dimensions,
+                        *plan.column_dimensions,
+                    )
+                    if constraint.dimension == "value_status"
+                )
+                matches_status = (
+                    not status_constraints
+                    or any(
+                        cell.status.value == constraint.value
+                        for constraint in status_constraints
+                    )
+                )
+                if (
+                    not matches_status
+                    and any(
+                        constraint.required
+                        for constraint in status_constraints
+                    )
+                ):
+                    continue
+                path_column_constraints = tuple(
+                    constraint
+                    for constraint in plan.column_dimensions
+                    if constraint.dimension
+                    not in {"position", "value_status"}
+                )
+                position_constraints = tuple(
+                    constraint
+                    for constraint in plan.column_dimensions
+                    if constraint.dimension == "position"
+                )
+                if plan.operation == FinancialOperation.MATRIX_LOOKUP:
+                    hierarchical_row_constraints = tuple(
+                        constraint
+                        for constraint in plan.row_dimensions
+                        if constraint.dimension == "hierarchical_row"
+                    )
+                    hierarchical_column_constraints = tuple(
+                        constraint
+                        for constraint in path_column_constraints
+                        if constraint.dimension == "hierarchical_column"
+                    )
+                    coordinate_constraints = {}
+                    for constraint in (
+                        *plan.row_dimensions,
+                        *path_column_constraints,
+                    ):
+                        if constraint.dimension in {
+                            "value_status",
+                            "hierarchical_row",
+                            "hierarchical_column",
+                        }:
+                            continue
+                        key = (constraint.dimension, constraint.value)
+                        coordinate_constraints[key] = QueryConstraint(
+                            constraint.dimension,
+                            constraint.value,
+                            (
+                                coordinate_constraints.get(
+                                    key,
+                                    constraint,
+                                ).required
+                                or constraint.required
+                            ),
+                        )
+                    (
+                        row_score,
+                        row_required,
+                        row_dimensions,
+                    ) = _path_match_score(
+                        (*cell.row_path, *cell.column_path),
+                        tuple(coordinate_constraints.values()),
+                    )
+                    (
+                        hierarchical_row_score,
+                        hierarchical_row_required,
+                        hierarchical_row_dimensions,
+                    ) = _path_match_score(
+                        cell.row_path,
+                        hierarchical_row_constraints,
+                    )
+                    (
+                        column_score,
+                        column_required,
+                        column_dimensions,
+                    ) = _path_match_score(
+                        cell.column_path,
+                        hierarchical_column_constraints,
+                    )
+                    row_score += hierarchical_row_score
+                    row_required = (
+                        row_required and hierarchical_row_required
+                    )
+                    row_dimensions += hierarchical_row_dimensions
+                else:
+                    table_context_constraints = tuple(
+                        constraint
+                        for constraint in plan.row_dimensions
+                        if constraint.dimension == "debt_item"
+                    )
+                    direct_row_constraints = tuple(
+                        constraint
+                        for constraint in plan.row_dimensions
+                        if constraint.dimension
+                        not in {"debt_item", "value_status"}
+                    )
+                    (
+                        row_score,
+                        row_required,
+                        row_dimensions,
+                    ) = _path_match_score(
+                        cell.row_path,
+                        direct_row_constraints,
+                    )
+                    if table_context_constraints:
+                        (
+                            context_score,
+                            context_required,
+                            context_dimensions,
+                        ) = _path_match_score(
+                            (
+                                table.note_title,
+                                table.table_title,
+                                *cell.row_path,
+                            ),
+                            table_context_constraints,
+                        )
+                        row_score += context_score
+                        row_required = (
+                            row_required and context_required
+                        )
+                        row_dimensions += context_dimensions
+                    (
+                        column_score,
+                        column_required,
+                        column_dimensions,
+                    ) = _path_match_score(
+                        cell.column_path,
+                        path_column_constraints,
+                    )
+                if position_constraints:
+                    position_values = {
+                        constraint.value for constraint in position_constraints
+                    }
+                    if cell.position in position_values:
+                        column_score += 2.0
+                        column_dimensions += ("position",)
+                    elif any(
+                        constraint.required
+                        for constraint in position_constraints
+                    ) and cell.position:
+                        column_required = False
+                matches_measure = (
+                    not plan.measure
+                    or cell.measure == plan.measure
+                    or cell.measure
+                    in _MEASURE_COMPATIBILITY.get(plan.measure, set())
+                    or cell.measure in {"", "value"}
+                )
+                matches_position = (
+                    not plan.position
+                    or not cell.position
+                    or cell.position == plan.position
+                )
+                matches_period = (
+                    not plan.periods
+                    or (
+                        plan.position == "opening"
+                        and cell.period in plan.periods
+                    )
+                    or (
+                        plan.operation
+                        in {
+                            FinancialOperation.ROW_LOOKUP,
+                            FinancialOperation.COLUMN_LOOKUP,
+                            FinancialOperation.COMPARISON,
+                            FinancialOperation.AGGREGATION,
+                            FinancialOperation.TABLE_SUMMARY,
+                            FinancialOperation.MULTI_TABLE_COMPOSITION,
+                        }
+                        and plan.position != "opening"
+                    )
+                    or cell.period in plan.periods
+                )
+                matches_scope = (
+                    plan.consolidated is None
+                    or table.consolidated == plan.consolidated
+                )
+                matches_unit_preference = (
+                    not plan.unit_preference
+                    or (
+                        plan.unit_preference == "monetary"
+                        and cell.unit != "%"
+                        and bool(cell.currency)
+                    )
+                    or (
+                        plan.unit_preference == "percentage"
+                        and cell.unit == "%"
+                    )
+                )
+                required = row_required and column_required
+                if not (
+                    required
+                    and matches_measure
+                    and matches_position
+                    and matches_period
+                    and matches_scope
+                    and matches_unit_preference
+                ):
+                    continue
+                measure_score = (
+                    3.0
+                    if plan.measure and cell.measure == plan.measure
+                    else 2.0
+                    if (
+                        plan.measure
+                        and cell.measure
+                        in _MEASURE_COMPATIBILITY.get(plan.measure, set())
+                    )
+                    else 1.0
+                    if plan.measure and cell.measure in {"", "value"}
+                    else 0.0
+                )
+                position_score = (
+                    2.0
+                    if plan.position
+                    else 0.5
+                    if (
+                        plan.periods
+                        and plan.operation != FinancialOperation.COMPARISON
+                        and cell.position == "closing"
+                    )
+                    else 0.0
+                )
+                period_score = 2.0 if plan.periods else 0.0
+                total = (
+                    table_score
+                    + row_score
+                    + column_score
+                    + measure_score
+                    + position_score
+                    + period_score
+                )
+                cell_candidates.append(
+                    CellCandidate(
+                        table=table,
+                        cell=cell,
+                        table_score=table_score,
+                        row_match=AxisCandidate(
+                            path=cell.row_path,
+                            score=row_score,
+                            matched_dimensions=row_dimensions,
+                        ),
+                        column_match=AxisCandidate(
+                            path=cell.column_path,
+                            score=(
+                                column_score
+                                + measure_score
+                                + position_score
+                            ),
+                            matched_dimensions=column_dimensions,
+                            measure=cell.measure,
+                            position=cell.position,
+                        ),
+                        score=total,
+                        matches_required_dimensions=required,
+                        matches_measure=matches_measure,
+                        matches_period=matches_period,
+                        matches_scope=matches_scope,
+                        score_components=(
+                            ("table", table_score),
+                            ("row", row_score),
+                            ("column", column_score),
+                            ("measure", measure_score),
+                            ("position", position_score),
+                        ("period", period_score),
+                        (
+                            "value_status",
+                            2.0 if status_constraints else 0.0,
+                        ),
+                    ),
+                )
+                )
+
+        table_candidates.sort(
+            key=lambda candidate: (-candidate.score, candidate.table.table_id)
+        )
+        cell_candidates.sort(
+            key=lambda candidate: (-candidate.score, candidate.cell.cell_id)
+        )
+        return HierarchicalCandidateResult(
+            table_candidates=tuple(table_candidates[: self.max_tables]),
+            cell_candidates=tuple(cell_candidates[: self.max_cells]),
+        )
+
+    @staticmethod
+    def _table_eligibility(
+        plan: FinancialQueryPlanV2,
+        table: TypedFinancialTable,
+    ) -> tuple[float, tuple[tuple[str, float], ...]] | None:
+        if not table.searchable:
+            return None
+        if plan.ticker and table.ticker.upper() != plan.ticker.upper():
+            return None
+        if plan.report_type and table.report_type != plan.report_type:
+            return None
+        if (
+            plan.consolidated is not None
+            and table.consolidated != plan.consolidated
+        ):
+            return None
+        exact_family = table.table_family in plan.table_families
+        compatible_families = {
+            compatible
+            for family in plan.table_families
+            for compatible in _FAMILY_COMPATIBILITY.get(family, ())
+        }
+        compatible_family = table.table_family in compatible_families
+        title = _fold(f"{table.note_title} {table.table_title}")
+        explicit_title_match = any(
+            _fold(term) and _fold(term) in title
+            for term in plan.explicit_table_title_terms
+        )
+        if plan.explicit_table_title_terms and not explicit_title_match:
+            return None
+        if (
+            plan.table_families
+            and not explicit_title_match
+            and not (exact_family or compatible_family)
+        ):
+            return None
+
+        family_score = (
+            0.0
+            if explicit_title_match
+            else 5.0
+            if exact_family
+            else 1.0
+            if compatible_family
+            else 0.0
+        )
+        title_score = float(
+            sum(
+                1
+                for term in plan.table_title_terms
+                if _fold(term) and _fold(term) in title
+            )
+        )
+        metadata_score = 0.0
+        metadata_score += 2.0 if plan.ticker else 0.0
+        metadata_score += 2.0 if plan.periods else 0.0
+        metadata_score += 1.0 if plan.report_type else 0.0
+        metadata_score += 1.0 if plan.consolidated is not None else 0.0
+        components = (
+            ("family", family_score),
+            ("title", title_score),
+            ("metadata", metadata_score),
+        )
+        return sum(value for _, value in components), components

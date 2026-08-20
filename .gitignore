@@ -1,0 +1,71 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Django
+media/
+staticfiles/
+
+# Env / secrets
+.env
+.env.prod
+.env.prod.local
+backend/.env
+frontend/.env
+
+
+# Node (sau này có React)
+node_modules/
+dist/
+build/
+
+# OS / Editor
+.vscode/
+.DS_Store
+
+# Docker volumes (nếu bạn map ra folder)
+pgdata/
+infra/certs/
+backups/
+
+# Documentation
+# docs/  <-- Commented out to track docs
+
+# Temp files
+# *.json <-- Commented out: unsafe, ignores package.json
+crawl_again.txt
+test_*.py
+!backend/vendor/tradingagents/tests/test_*.py
+!backend/config/test_sqlite_settings.py
+
+.agent/
+.local-run/
+.worktrees/
+.playwright-cli/
+
+# Disposable Chat v2 local runtime files (evaluation reports remain trackable)
+output/ai_chat_local_manual.sqlite3
+output/chat_local_stdout.log
+output/chat_local_stderr.log
+
+# Local translation artifacts
+output/event_title_i18n/
+# Evaluator runs are local/CI artifacts. Release evidence is force-added only
+# when a versioned spec explicitly references that exact file.
+output/ai_chat_eval/
+output/pdf/r2_fixture_audit_20260720/
+output/ai_knowledge_backup/
+output/ai_knowledge_eval/
+# AI Chat handoff carries these large, checksummed artifacts outside Git.
+data/ai_knowledge/vn100_markdown/
+output/ai_knowledge_release/
+# Generated backfill/PDF artifacts; regenerate from scripts and source reports.
+output/index_backfill/
+tmp/pdfs/
+scratch/

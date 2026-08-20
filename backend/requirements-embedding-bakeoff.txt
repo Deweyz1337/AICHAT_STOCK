@@ -1,0 +1,7 @@
+# Local/CI evaluation only. Do not install this profile in the Chat ASGI image.
+-r requirements-knowledge.txt
+sentence-transformers==5.2.2
+# GTE's pinned custom model code is not compatible with Transformers 5.x.
+# Keep this runtime pin as part of the reproducible embedding manifest.
+transformers==4.44.2
+psutil==7.2.2

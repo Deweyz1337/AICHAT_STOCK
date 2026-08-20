@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/governance_matrix.schema.json",
+  "title": "R1 Governance Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "approval_status", "public_launch_allowed", "data_authorities", "provider_policy", "tenant_acl", "retention", "correction", "incident"],
+  "properties": {
+    "version": {"const": "governance_matrix.v1"},
+    "approval_status": {"enum": ["pending", "approved", "rejected"]},
+    "public_launch_allowed": {"type": "boolean"},
+    "data_authorities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["owner", "authority", "classification", "license_status", "display_source", "cache_allowed", "embedding_allowed", "serving_status"],
+        "properties": {
+          "owner": {"type": "string", "minLength": 1},
+          "authority": {"type": "string", "minLength": 1},
+          "classification": {"enum": ["public", "tenant_private", "internal_confidential"]},
+          "license_status": {"enum": ["approved_internal", "approval_required", "not_applicable"]},
+          "display_source": {"type": "boolean"},
+          "cache_allowed": {"type": "boolean"},
+          "embedding_allowed": {"type": "boolean"},
+          "serving_status": {"enum": ["internal_only", "disabled", "gated"]}
+        }
+      }
+    },
+    "provider_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r1_structured_llm_calls", "approved_provider_profile", "dpa_status", "region_status", "no_training_required", "raw_payload_public", "prompt_logging"],
+      "properties": {
+        "r1_structured_llm_calls": {"const": 0},
+        "approved_provider_profile": {"type": ["string", "null"]},
+        "dpa_status": {"enum": ["approval_required", "approved"]},
+        "region_status": {"enum": ["approval_required", "approved"]},
+        "no_training_required": {"type": "boolean"},
+        "raw_payload_public": {"const": false},
+        "prompt_logging": {"const": false}
+      }
+    },
+    "tenant_acl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_predicates_required", "guest_binding", "cross_tenant_leak_tolerance", "private_knowledge_rls"],
+      "properties": {
+        "repository_predicates_required": {"const": true},
+        "guest_binding": {"const": "signed_http_only_cookie"},
+        "cross_tenant_leak_tolerance": {"const": 0},
+        "private_knowledge_rls": {"enum": ["required_before_r2", "enabled"]}
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "chat_history_days", "usage_ledger_days", "backup_expiry_days", "deletion_sla_days", "public_saved_history_enabled", "private_document_enabled"],
+      "properties": {
+        "status": {"enum": ["approval_required", "approved"]},
+        "chat_history_days": {"type": ["integer", "null"], "minimum": 0},
+        "usage_ledger_days": {"type": ["integer", "null"], "minimum": 0},
+        "backup_expiry_days": {"type": ["integer", "null"], "minimum": 0},
+        "deletion_sla_days": {"type": ["integer", "null"], "minimum": 0},
+        "public_saved_history_enabled": {"type": "boolean"},
+        "private_document_enabled": {"type": "boolean"}
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "workflow_status", "published_claim_retraction_supported"],
+      "properties": {
+        "owner": {"type": "string", "minLength": 1},
+        "workflow_status": {"enum": ["runbook_required", "approved"]},
+        "published_claim_retraction_supported": {"type": "boolean"}
+      }
+    },
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "sla_status", "kill_switch_test_required", "audit_log_required"],
+      "properties": {
+        "owner": {"type": "string", "minLength": 1},
+        "sla_status": {"enum": ["approval_required", "approved"]},
+        "kill_switch_test_required": {"const": true},
+        "audit_log_required": {"const": true}
+      }
+    }
+  }
+}

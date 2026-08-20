@@ -1,0 +1,27 @@
+﻿name_vi,name_cn,name_tw
+KẾT QUẢ KINH DOANH,经营业绩,經營業績
+Tên tiếng việt,越南语名称,越南語名稱
+1. Thu nhập lãi và các khoản thu nhập tương tự,1. 利息收入和类似收入,1. 利息收入及類似收入
+2. Chi phí lãi và các chi phí tương tự,2. 利息支出和类似支出,2. 利息支出和類似支出
+I. Thu nhập lãi thuần,I. 净利息收入,I. 淨利息收入
+3. Thu nhập từ hoạt động dịch vụ,3. 服务活动收入,3. 服務活動收入
+4. Chi phí hoạt động dịch vụ,4. 服务活动支出,4. 服務活動支出
+II. Lãi/lỗ thuần từ hoạt động dịch vụ,II. 净服务活动盈亏,II. 淨服務活動盈虧
+III. Lãi/lỗ thuần từ hoạt động kinh doanh ngoại hối và vàng,III. 净外汇及黄金交易盈亏,III. 淨外匯及黃金交易盈虧
+IV. Lãi/lỗ thuần từ mua bán chứng khoán kinh doanh,IV. 净交易证券买卖盈亏,IV. 淨交易證券買賣盈虧
+V. Lãi/lỗ thuần từ mua bán chứng khoán đầu tư,V. 净投资证券买卖盈亏,V. 投資證券淨買賣盈虧
+5. Thu nhập từ hoạt động khác,5. 其他活动收入,5. 其他活動收入
+6. Chi phí hoạt động khác,6. 其他活动支出,6. 其他活動支出
+VI. Lãi/lỗ thuần từ hoạt động khác,VI. 净其他活动盈亏,VI. 淨其他活動盈虧
+"VII. Thu nhập từ góp vốn, mua cổ phần",VII. 投资入股、购买股份所得收入,VII. 投資入股、購買股份所得收入
+VIII. Chi phí hoạt động,VIII. 营业费用,VIII. 營業費用
+IX. Lợi nhuận thuần từ hoạt động kinh doanh trước chi phí dự phòng rủi ro tín dụng (I+II+III+IV+V+VI+VII-VIII),IX. 计提信用风险准备金前之净营业利润 (I+II+III+IV+V+VI+VII-VIII),IX. 提列信用風險準備金前之淨營業利潤 (I+II+III+IV+V+VI+VII-VIII)
+X. Chi phí dự phòng rủi ro tín dụng,X. 信用风险准备金支出,X. 信用風險準備支出
+XI. Tổng lợi nhuận trước thuế (IX-X),XI. 税前总利润 (IX-X),XI. 稅前總利潤 (IX-X)
+7. Chi phí thuế TNDN hiện hành,7. 当期企业所得税费用,7. 當期企業所得稅費用
+8. Chi phí thuế TNDN hoãn lại,8. 递延企业所得税费用,8. 遞延企業所得稅費用
+XII. Chi phí thuế TNDN,XII. 企业所得税费用,XII. 企業所得稅費用
+XIII. Lợi nhuận sau thuế (XI-XII),XIII. 税后利润 (XI-XII),XIII. 稅後利潤 (XI-XII)
+XIV. Lợi ích của cổ đông thiểu số,XIV. 少数股东权益,XIV. 少數股東權益
+XV. Lợi nhuận sau thuế của cổ đông của Ngân hàng mẹ (XIII-XIV),XV. 银行母公司股东之税后利润 (XIII-XIV),XV. 銀行母公司股東之稅後盈餘 (XIII-XIV)
+Lãi cơ bản trên cổ phiếu (BCTC) (VNÐ),每股基本收益 (财务报表) (越南盾),每股基本收益 (財務報表) (越南盾)

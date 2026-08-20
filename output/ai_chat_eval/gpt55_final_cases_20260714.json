@@ -1,0 +1,102 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T12:07:56.483637+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "pass_rate": 0.5
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "news_fpt",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "news",
+        "freshness": "latest_news",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "FPT"
+        ],
+        "capability_requests": [
+          "news_research",
+          "industry_research"
+        ],
+        "reason_code": "latest_news_and_industry_catalysts_for_resolved_vietnam_listed_stock"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news"
+      ],
+      "output": "Dưới đây là các **tin/catalyst ngành mới nhất có thể ảnh hưởng FPT** theo dữ liệu đã được thu thập từ nguồn tin và báo cáo ngành/doanh nghiệp. Lưu ý: phần này là **fact/news lookup**, chưa bao gồm định giá đầy đủ, kỹ thuật giá hay khuyến nghị mua/bán.\n\n## 1) Thesis ngắn\n\nCác nguồn được thu thập cho thấy FPT đang gắn với câu chuyện **tăng trưởng CNTT, chuyển đổi số, AI và dịch vụ IT xuất khẩu**. Các catalyst tích cực nằm ở: tăng trưởng kết quả kinh doanh 4 tháng đầu 2026, kỳ vọng phục hồi IT toàn cầu từ 2026F trong một số báo cáo phân tích, và định hướng AI/large-scale transformation được FPT Software nêu. Tuy nhiên, rủi ro chính là **định giá/kỳ vọng cao, phụ thuộc nhu cầu IT toàn cầu, và khả năng biên lợi nhuận chịu áp lực khi đầu tư mạnh vào công nghệ/nhân lực**.\n\n---\n\n## 2) Tin và catalyst tích cực\n\n### a) Kết quả kinh doanh 4 tháng đầu 2026 vẫn tăng trưởng tốt  \nTheo công bố của FPT ngày **13/05/2026**, riêng tháng 4/2026, **doanh thu toàn tập đoàn tăng 20,0% YoY**, **lợi nhuận trước thuế tăng 21,3% YoY**. Mảng **dịch vụ CNTT nước ngoài** tăng doanh thu **20,5% YoY**, trong khi lợi nhuận trước thuế của mảng này cũng tăng so với cùng kỳ. Đây là dữ liệu quan trọng vì mảng IT toàn cầu thường được các báo cáo phân tích đề cập như một trụ cột tăng trưởng của FPT.  \n*Nguồn: FPT – “2026 First Four-Month Business Results”, 13/05/2026.*\n\n**Ý nghĩa:** tăng trưởng thực tế 4T2026 hỗ trợ luận điểm FPT còn duy trì đà tăng trưởng, nhưng vẫn cần theo dõi các quý tiếp theo để xác nhận xu hướng.\n\n### b) Kỳ vọng phục hồi IT toàn cầu từ 2026  \nMột số báo cáo/ngồn ngành cho rằng cổ phiếu CNTT có “đường băng tăng trưởng” trong 2026, nhờ nhu cầu chuyển đổi số, AI và outsourcing. Vietcap trong báo cáo cập nhật tháng **10/2025** cũng nêu kỳ vọng **phục hồi IT toàn cầu từ 2026F** là động lực tăng trưởng trung hạn của FPT.  \n*Nguồn: Vietcap FPT Update 22/10/2025; Diễn đàn Doanh nghiệp bản tiếng Anh 12/07/2026; MBS ICT Sector note 10/12/2025.*\n\n**Ý nghĩa:** nếu ngân sách IT toàn cầu phục hồi, FPT có thể hưởng lợi thông qua mảng dịch vụ IT nước ngoài. Đây vẫn là giả định ngành, không phải kết quả đã chắc chắn xảy ra.\n\n### c) AI-first và hợp đồng giá trị cao  \nFPT Software cho biết FPT đang đẩy nhanh chiến lược tăng trưởng toàn cầu năm 2026, tập trung vào **AI-driven engagements** và các dự án chuyển đổi quy mô lớn.  \n*Nguồn: FPT Software – “FPT: Driving Momentum in an Accelerating AI-First Era”, 2026.*\n\n**Ý nghĩa:** AI là catalyst định tính đáng chú ý. Tuy nhiên, cần kiểm chứng thêm bằng doanh thu, backlog, giá trị hợp đồng và biên lợi nhuận thực tế từ các dự án AI/chuyển đổi số.\n\n### d) Một số công ty chứng khoán duy trì quan điểm tích cực  \nMột số báo cáo cập nhật trong tháng 3/2026 duy trì đánh giá tích cực với FPT:  \n- MBS ngày **26/03/2026**: khuyến nghị **ADD**, giá mục tiêu **114.000 đồng**, kỳ vọng lợi nhuận ròng 2025 tăng **19,3% YoY**, và 1Q26 tiếp tục tăng trưởng.  \n- MASVN ngày **10/03/2026**: khởi tạo với khuyến nghị **Buy**, giá mục tiêu **98.730 đồng**, giá tham chiếu trong báo cáo **78.800 đồng**.  \n- ACBS ngày **18/03/2026**: cập nhật **BUY**, ghi nhận giá cổ phiếu đã giảm khoảng 19% từ báo cáo trước.  \n*Nguồn: MBS FPT Update 26/03/2026; MASVN Initiation 10/03/2026; ACBS Update 18/03/2026.*\n\n**Ý nghĩa:** một số bên bán cho rằng triển vọng FPT vẫn tích cực tại thời điểm báo cáo. Tuy nhiên đây là quan điểm phân tích và giá mục tiêu của từng công ty chứng khoán, không phải bảo đảm lợi nhuận.\n\n---\n\n## 3) Catalyst cần theo dõi trong ngành\n\n1. **Ngân sách IT toàn cầu 2026**: đặc biệt ở các thị trường xuất khẩu dịch vụ CNTT của FPT.  \n2. **Tốc độ ký hợp đồng AI/chuyển đổi số lớn**: quan trọng hơn số lượng tin tức AI là giá trị hợp đồng và biên lợi nhuận.  \n3. **Tăng trưởng mảng dịch vụ CNTT nước ngoài**: cần theo dõi liệu mức tăng trưởng trong công bố 4T2026 có được duy trì ở các kỳ tiếp theo hay không.  \n4. **Biên lợi nhuận khi đầu tư vào công nghệ/nhân sự**: các báo cáo và tin công ty đều nhấn mạnh định hướng tăng trưởng công nghệ, nên tác động lên chi phí cần được theo dõi.  \n5. **Quan điểm cập nhật từ các báo cáo phân tích**: hiện một số báo cáo tháng 3/2026 có đánh giá tích cực, nhưng cần cập nhật theo kết quả kinh doanh và mặt bằng giá mới.\n\n---\n\n## 4) Yếu tố trái chiều / rủi ro\n\n- **Kỳ vọng có thể cao:** nếu tăng trưởng thấp hơn kỳ vọng trong các báo cáo phân tích, giá cổ phiếu có thể phản ứng tiêu cực.  \n- **AI có thể là câu chuyện dài hạn nhưng cần kiểm chứng bằng số liệu:** doanh thu AI, backlog, giá trị hợp đồng lớn và margin cần được theo dõi.  \n- **Đầu tư mạnh vào công nghệ/nhân sự có thể gây áp lực ngắn hạn lên biên lợi nhuận.**  \n- **Chu kỳ IT toàn cầu chưa chắc phục hồi đồng đều:** nếu khách hàng doanh nghiệp thắt ngân sách, tăng trưởng dịch vụ xuất khẩu có thể chậm lại.  \n- **Tin/báo cáo hiện tại chủ yếu từ công ty và sell-side:** cần kết hợp thêm số liệu tài chính chính thức quý gần nhất và định giá thị trường hiện tại trước khi đưa ra kết luận đầu tư.\n\n---\n\n## 5) Kết luận điều kiện\n\nQuan điểm hợp lý dựa trên bằng chứng hiện có là: **FPT có một số catalyst ngành tích cực, đặc biệt từ AI, chuyển đổi số và kỳ vọng phục hồi IT toàn cầu; kết quả 4T2026 đang ủng hộ thesis tăng trưởng.** Tuy nhiên, để chuyển thành kết luận đầu tư, cần kiểm tra thêm: định giá hiện tại so với tăng trưởng EPS, biên lợi nhuận mảng IT nước ngoài, backlog/hợp đồng mới và kết quả kinh doanh các quý tiếp theo.\n\n**Điều kiện làm suy yếu thesis:** tăng trưởng doanh thu IT nước ngoài giảm rõ rệt dưới kỳ vọng, PBT tăng chậm lại, biên lợi nhuận bị co hẹp do chi phí đầu tư AI/nhân sự, hoặc kỳ vọng phục hồi IT toàn cầu không diễn ra như các báo cáo ngành dự phóng.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "comparison_ssi_vnd",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "UNEXPECTED_RUNTIME_OR_TRANSIENT_ERROR"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "comparison",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI",
+          "VND"
+        ],
+        "capability_requests": [
+          "valuation",
+          "factor_ic_stock"
+        ],
+        "reason_code": "compare_two_resolved_vn_equity_tickers_on_current_valuation_and_factor_ic"
+      },
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": "Phiên phân tích đã dừng sau giới hạn 240 giây trước khi hoàn tất toàn bộ kiểm chứng. Hệ thống không đưa ra thiên hướng mua/bán từ kết quả chưa hoàn chỉnh; vui lòng thử lại sau.\n\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

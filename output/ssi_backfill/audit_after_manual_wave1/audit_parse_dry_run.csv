@@ -1,0 +1,16 @@
+symbol,exright_date,action_id,old_action_type,new_action_type,old_parse_status,new_parse_status,old_parse_confidence,new_parse_confidence,classification,cash_amount_vnd,stock_ratio,rights_ratio,rights_issue_price_vnd,event_title
+BWS,2013-09-20,3335,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0,,BWS-Thực hiện quyền mua cổ phiếu tỷ lệ thực hiện 5%
+CNN,2016-12-07,4854,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.5454545454545454545454545455,,CNN-Phát hành cổ phiếu cho CĐHH tỷ lệ 11:6
+FMC,2017-06-08,8473,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.3,,FMC-Thực hiện quyền mua cổ phiếu phát hành cho cổ đông hiện hữu
+GLT,2016-03-24,9259,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,GLT-Trả cổ tức bằng tìền mặt
+HVN,2018-04-19,11983,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.155753,,HVN-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:15.5753
+IPA,2017-01-20,12559,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,IPA-Trả cố thưởng cho CĐHH tỷ lệ 2:1
+KDH,2017-09-19,12861,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.4,,KDH-Thực hiện quyền mua cổ phiếu phát hành thêm tỷ lệ 10:4
+LHG,2017-09-08,13888,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.87,,"LHG-Thực hiền quyền mua cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:0,87"
+MGG,2017-07-26,14773,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.115,,"MGG-Thực hiện quyền mua cổ phiếu tỷ lệ 1:0,115"
+MNB,2012-03-15,14984,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,MNB-Trả cổ tức năm 2011 bằng tiền
+PGV,2023-12-28,17699,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,"EVF - Niêm yết bổ sung 351,064,031 cổ phiếu"
+SAV,2017-06-20,20567,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.1,,SAV-Phát hành cổ phiếu từ nguồn vốn chủ sở hữu tỷ lệ 10%
+TDM,2017-06-22,23724,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.87,,TDM-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 100:87
+TPS,2017-09-05,25066,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,2.125,,"TPS-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2,125"
+VRC,2017-09-12,28662,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.7,,"VRC-Phát hành quyền mua cổ phiếu tỷ lệ 1:0,7"

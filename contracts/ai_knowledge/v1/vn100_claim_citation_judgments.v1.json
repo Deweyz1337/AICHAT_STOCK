@@ -1,0 +1,124 @@
+{
+  "schema": "ai-knowledge-claim-citation-judgments/v1",
+  "dataset_id": "vn100-r2-claim-citation-development-20260721-v1",
+  "split": "development",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-pilot",
+  "verifier_id": "exact-extract-claim-verifier/v1",
+  "policy": {
+    "positive_claims_are_raw_excerpts": true,
+    "negative_claims_are_deliberate_mutations": true,
+    "semantic_paraphrase_verification": false,
+    "llm_execution": false
+  },
+  "cases": [
+    {
+      "case_id": "cc-acb-01",
+      "ticker": "ACB",
+      "query": "Nợ cần chú ý của ACB tại ngày 31 tháng 3 năm 2026 là bao nhiêu?",
+      "claim_text": "| Nợ cần chú ý | 4.999.177 | 2.493.226 |",
+      "candidate_chunk_ids": ["c4091f84dd4254c7d4e9e9f5b1943004dc604f631f4e8a69b450af70f8362f5c"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["c4091f84dd4254c7d4e9e9f5b1943004dc604f631f4e8a69b450af70f8362f5c"]
+    },
+    {
+      "case_id": "cc-acb-02",
+      "ticker": "ACB",
+      "query": "ACB áp dụng tỷ lệ dự phòng chung cho các khoản cho vay khách hàng như thế nào?",
+      "claim_text": "Dự phòng chung được lập với mức bằng 0,75% tổng số dư tại ngày cuối tháng của các khoản cho vay khách hàng, không bao gồm các khoản cho vay khách hàng được phân loại vào nhóm nợ có khả năng mất vốn.",
+      "candidate_chunk_ids": ["0d28e674df5c3351b32249d85f7318d2123a1444a8e2ef149459a49c0257a62a"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["0d28e674df5c3351b32249d85f7318d2123a1444a8e2ef149459a49c0257a62a"]
+    },
+    {
+      "case_id": "cc-hpg-01",
+      "ticker": "HPG",
+      "query": "Doanh thu thuần năm 2025 của HPG là bao nhiêu?",
+      "claim_text": "| **3. Doanh thu thuần về bán hàng và cung cấp dịch vụ (10=01-02)** | **10** | | **156.116.094.618.482** | **138.855.122.131.387** |",
+      "candidate_chunk_ids": ["3bb4436ccb6676e1f56f5fd16503b944f23d636cec3f013a73878234ae608a67"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["3bb4436ccb6676e1f56f5fd16503b944f23d636cec3f013a73878234ae608a67"]
+    },
+    {
+      "case_id": "cc-hpg-02",
+      "ticker": "HPG",
+      "query": "Lợi nhuận sau thuế thu nhập doanh nghiệp năm 2025 của HPG là bao nhiêu?",
+      "claim_text": "| **17. Lợi nhuận sau thuế thu nhập doanh nghiệp (60=50-51-52)** | **60** | | **15.514.931.571.606** | **12.020.023.621.271** |",
+      "candidate_chunk_ids": ["3bb4436ccb6676e1f56f5fd16503b944f23d636cec3f013a73878234ae608a67"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["3bb4436ccb6676e1f56f5fd16503b944f23d636cec3f013a73878234ae608a67"]
+    },
+    {
+      "case_id": "cc-mwg-01",
+      "ticker": "MWG",
+      "query": "Doanh thu thuần năm 2025 của MWG là bao nhiêu?",
+      "claim_text": "| **Doanh thu thuần** | **155.928.145.619.367** | **134.341.152.848.802** |",
+      "candidate_chunk_ids": ["79d5932c341f79bf76834c07239ce645ca6dd50298abd5c88f0b787e5fe22e9a"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["79d5932c341f79bf76834c07239ce645ca6dd50298abd5c88f0b787e5fe22e9a"]
+    },
+    {
+      "case_id": "cc-mwg-02",
+      "ticker": "MWG",
+      "query": "Giá trị hàng tồn kho cuối năm 2025 của MWG là bao nhiêu?",
+      "claim_text": "| **140** | **IV. Hàng tồn kho** | **11** | **27.266.851.974.258** | **22.244.676.326.705** |",
+      "candidate_chunk_ids": ["1b9fd1bb9ab4294077b55c0a90224d1d943056390696547394093d25f718a6f0"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["1b9fd1bb9ab4294077b55c0a90224d1d943056390696547394093d25f718a6f0"]
+    },
+    {
+      "case_id": "cc-imp-01",
+      "ticker": "IMP",
+      "query": "Doanh thu thuần về bán hàng năm 2025 của IMP là bao nhiêu?",
+      "claim_text": "| **Doanh thu thuần về bán hàng (10 = 01 - 02)** | **10** | **25** | **2.441.085.482.086** | **2.205.119.938.413** |",
+      "candidate_chunk_ids": ["6466794100baf25a48837c73079fb58e0f4b5b766fc2fbd15acfb95291a22872"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["6466794100baf25a48837c73079fb58e0f4b5b766fc2fbd15acfb95291a22872"]
+    },
+    {
+      "case_id": "cc-ssi-01",
+      "ticker": "SSI",
+      "query": "Lợi nhuận sau thuế phân bổ cho chủ sở hữu năm 2025 của SSI là bao nhiêu?",
+      "claim_text": "| 201 | 1. Lợi nhuận sau thuế phân bổ cho chủ sở hữu | | 4.106.090.416.749 | 2.704.221.369.052 |",
+      "candidate_chunk_ids": ["9360528ee1bbd574212a0419ee6b1d214208762144717ec2f030669cc8a7e804"],
+      "expected_status": "verified",
+      "expected_supporting_chunk_ids": ["9360528ee1bbd574212a0419ee6b1d214208762144717ec2f030669cc8a7e804"]
+    },
+    {
+      "case_id": "cc-acb-neg-01",
+      "ticker": "ACB",
+      "query": "Nợ cần chú ý của ACB tại ngày 31 tháng 3 năm 2026 là bao nhiêu?",
+      "claim_text": "| Nợ cần chú ý | 4.999.178 | 2.493.226 |",
+      "candidate_chunk_ids": ["c4091f84dd4254c7d4e9e9f5b1943004dc604f631f4e8a69b450af70f8362f5c"],
+      "expected_status": "not_found",
+      "expected_supporting_chunk_ids": []
+    },
+    {
+      "case_id": "cc-hpg-neg-01",
+      "ticker": "HPG",
+      "query": "Doanh thu thuần năm 2025 của HPG là bao nhiêu?",
+      "claim_text": "| **3. Doanh thu thuần về bán hàng và cung cấp dịch vụ (10=01-02)** | **10** | | **156.116.094.618.483** | **138.855.122.131.387** |",
+      "candidate_chunk_ids": ["3bb4436ccb6676e1f56f5fd16503b944f23d636cec3f013a73878234ae608a67"],
+      "expected_status": "not_found",
+      "expected_supporting_chunk_ids": []
+    },
+    {
+      "case_id": "cc-mwg-neg-01",
+      "ticker": "MWG",
+      "query": "Giá trị hàng tồn kho cuối năm 2025 của MWG là bao nhiêu?",
+      "claim_text": "| **140** | **IV. Hàng tồn kho** | **11** | **27.266.851.974.259** | **22.244.676.326.705** |",
+      "candidate_chunk_ids": ["1b9fd1bb9ab4294077b55c0a90224d1d943056390696547394093d25f718a6f0"],
+      "expected_status": "not_found",
+      "expected_supporting_chunk_ids": []
+    },
+    {
+      "case_id": "cc-ssi-neg-01",
+      "ticker": "SSI",
+      "query": "Lợi nhuận sau thuế phân bổ cho chủ sở hữu năm 2025 của SSI là bao nhiêu?",
+      "claim_text": "| 201 | 1. Lợi nhuận sau thuế phân bổ cho chủ sở hữu | | 4.106.090.416.750 | 2.704.221.369.052 |",
+      "candidate_chunk_ids": ["9360528ee1bbd574212a0419ee6b1d214208762144717ec2f030669cc8a7e804"],
+      "expected_status": "not_found",
+      "expected_supporting_chunk_ids": []
+    }
+  ]
+}

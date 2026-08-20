@@ -1,0 +1,51 @@
+﻿name_vi,name_cn,name_tw,component_name,component_name_cn,component_name_tw
+Lưu chuyển tiền từ hoạt động kinh doanh,经营活动现金流量,營業活動現金流量,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+1. Thu nhập lãi và các khoản thu nhập tương tự nhận được,1. 收到的利息及类似收入,1. 收到的利息及類似收入,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+2. Chi phí lãi và các chi phí tương tự đã trả,2. 支付的利息及类似支出,2. 支付的利息及類似支出,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+3. Thu nhập từ hoạt động dịch vụ nhận được,3. 收到的服务活动收入,3. 收到的服務活動收入,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"4- Chênh lệch số tiền thực thu/thực chi từ hoạt động kinh doanh (ngoại tệ, vàng bạc, chứng khoán)",4. 业务活动实际收/支净额差异 (外币、黄金、证券),4. 業務活動實際收/支淨額差異 (外幣、黃金、證券),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+5. Thu nhập khác,5. 其他收入,5. 其他收入,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"6. Tiền thu các khoản nợ đã được xử lý xóa, bù đắp bằng nguồn rủi ro",6. 收回已核销呆账 (由风险准备金弥补),6. 收回已核銷呆帳 (由風險準備金彌補),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"7. Tiền chi trả cho nhân viên và hoạt động quản lý, công vụ",7. 支付给职工以及用于管理、公务活动的现金,7. 支付給職工以及用於管理、公務活動的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+8. Tiền thuế thu nhập thực nộp trong kỳ,8. 当期实际支付的所得税现金,8. 當期實際支付的所得稅現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+Lưu chuyển tiền thuần từ hoạt động kinh doanh trước những thay đổi về tài sản và vốn lưu động,营运资产及营运负债变动前的经营活动现金流量净额,營運資產及營運負債變動前的營業活動現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+Những thay đổi về tài sản hoạt động,营运资产变动,營運資產變動,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"9. (Tăng)/Giảm các khoản tiền, vàng gửi và cho vay các TCTD khác",9. (增加)/减少存放和拆放同业款项及黄金,9. (增加)/減少存放拆放同業款項及黃金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+10. (Tăng)/Giảm các khoản về kinh doanh chứng khoán,10. (增加)/减少交易性证券,10. (增加)/減少交易性證券,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+11. (Tăng)/Giảm các công cụ tài chính phái sinh và các công cụ tài chính khác,11. (增加)/减少金融衍生工具及其他金融工具,11. (增加)/減少金融衍生工具及其他金融工具,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+12. (Tăng)/Giảm các khoản cho vay khách hàng,12. (增加)/减少客户贷款,12. (增加)/減少客戶貸款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+13. Giảm nguồn dự phòng để bù đắp tổn thất các khoản,13. 减少的损失准备金 (用于弥补损失),13. 減少的損失準備金 (用於彌補損失),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+14. (Tăng)/Giảm khác về tài sản hoạt động,14. 其他营运资产的 (增加)/减少,14. 其他營運資產的 (增加)/減少,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+Những thay đổi về công nợ hoạt động,营运负债变动,營運負債變動,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+15. Tăng/(Giảm) các khoản nợ chính phủ và NHNN,15. 增加/(减少) 对政府和中央银行的负债,15. 增加/(減少) 對政府和中央銀行的負債,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"16. Tăng/(Giảm) các khoản tiền gửi, tiền vay các tổ chức tín dụng",16. 增加/(减少) 存放和拆借款项,16. 增加/(減少) 存放和拆借款項,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+17. Tăng/(Giảm) tiền gửi của khách hàng (bao gồm cả Kho bạc Nhà nước),17. 增加/(减少) 客户存款 (包括国库),17. 增加/(減少) 客戶存款 (包括國庫),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+18. Tăng/(Giảm) phát hành giấy tờ có giá (ngoại trừ giấy tờ có giá phát hành được tình vào hoạt động tài chính),18. 增加/(减少) 发行有价证券 (不包括归属于筹资活动的有价证券),18. 增加/(減少) 發行有價證券 (不包括歸屬於籌資活動的有價證券),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"19. Tăng/(Giảm) vốn tài trợ, ủy thác đầu tư, cho vay mà TCTD chịu rủi ro",19. 增加/(减少) 由金融机构承担风险的资金、委托投资和贷款,19. 增加/(減少) 由金融機構承擔風險的資金、委託投資和貸款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+20. Tăng/(Giảm) các công cụ tài chính phái sinh và các khoản nợ tài chính khác,20. 增加/(减少) 金融衍生工具及其他金融负债,20. 增加/(減少) 金融衍生性商品及其他金融負債,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+21. Tăng/(Giảm) khác về công nợ hoạt động,21. 其他营运负债的增加/(减少),21. 其他營運負債的增加/(減少),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+22. Chi từ các quỹ của TCTD,22. 支付的各项基金,22. 支付的各項基金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+I - Lưu chuyển tiền thuần từ hoạt động kinh doanh,I - 经营活动现金流量净额,I - 營業活動現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+Lưu chuyển tiền từ hoạt động đầu tư,投资活动现金流量,投資活動現金流量,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+1. Mua sắm tài sản cố định,1. 购建固定资产,1. 購建固定資產,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"2. Tiền thu từ thanh lý, nhượng bán TSCĐ",2. 处置固定资产收回的现金,2. 處分固定資產收回的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"3. Tiền chi từ thanh lý, nhượng bán TSCĐ",3. 处置固定资产支付的现金,3. 處分固定資產支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+4. Mua sắm bất động sản đầu tư,4. 购建投资性房地产,4. 購建投資性房地產,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"5. Tiền thu từ bán, thanh lý bất động sản đầu tư",5. 处置投资性房地产收回的现金,5. 處分投資性房地產收回的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"6. Tiền chi ra do bán, thanh lý bất động sản đầu tư",6. 处置投资性房地产支付的现金,6. 處分投資性房地產支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"7. Tiền chi đầu tư, góp vốn vào các đơn vị khác (mua công ty con, góp vốn liên doanh, liên kết, đầu tư dài hạn khác)",7. 投资于其他单位支付的现金 (购买子公司、联营合营、其他长期投资),7. 投資其他單位支付的現金 (購買子公司、聯營合營、其他長期投資),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"8. Tiền thu đầu tư, góp vốn vào các đơn vị khác (bán, thanh lý Công ty con, góp vốn liên doanh,  liên kết, đầu tư dài hạn khác)",8. 收回投资于其他单位的现金 (出售子公司、联营合营、其他长期投资),8. 收回投資於其他單位的現金 (出售子公司、聯營合營、其他長期投資),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"9. Tiền thu cổ tức và lợi nhuận được chia từ các khoản đầu tư, góp vốn dài hạn",9. 取得股利和利润的现金,9. 取得股息和利潤的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+II- Lưu chuyển tiền thuần từ hoạt động đầu tư,II - 投资活动现金流量净额,II - 投資活動現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+Lưu chuyển tiền từ hoạt động tài chính,筹资活动现金流量,籌資活動現金流量,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+1. Tăng vốn cổ phần từ góp vốn và/hoặc phát hành cổ phiếu,1. 吸收投资收到的现金 (股本增加和/或发行股票),1. 吸收投資收到的現金 (股本增加和/或發行股票),Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+2. Tiền thu từ phát hành giấy tờ có giá dài hạn có đủ điều kiện tính vào vốn tự có và các khoản vốn vay dài hạn khác,2. 发行长期具有计入自有资本条件的有价证券收到的现金及其他长期借款,2. 發行長期具有計入自有資本條件的有價證券收到的現金及其他長期借款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+3. Tiền chi thanh toán giấy tờ có giá dài hạn có đủ điều kiện tính vào vốn tự có và các khoản vốn vay dài hạn khác,3. 偿付长期具有计入自有资本条件的有价证券支付的现金及其他长期借款,3. 償付長期具有計入自有資本條件的有價證券支付的現金及其他長期借款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+"4. Cổ tức trả cho cổ đông, lợi nhuận đã chia",4. 分配股利、利润支付的现金,4. 分配股利、獲利支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+5. Tiền chi ra mua cổ phiếu quỹ,5. 支付的库存股购买款,5. 支付的庫存股購買款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+6. Tiền thu được do bán cổ phiếu quỹ,6. 出售库存股收回的现金,6. 出售庫存股收回的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+III- Lưu chuyển tiền thuần từ hoạt động tài chính,III - 筹资活动现金流量净额,III - 籌資活動現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+IV- Lưu chuyển tiền thuần trong kỳ,IV - 本期现金及现金等价物净增加额,IV - 本期現金及現金等價物淨增加額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+V- Tiền và các khoản tương đương tiền tại thời điểm đầu kỳ,V - 期初现金及现金等价物余额,V - 期初現金及現金等價物餘額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+VI- Điều chỉnh ảnh hưởng của thay đổi tỷ giá,VI - 汇率变动对现金及现金等价物的影响,VI - 匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量
+VII. Tiền và các khoản tương đương tiền tại thời điểm cuối kỳ,VII. 期末现金及现金等价物余额,VII. 期末現金及現金等價物餘額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量,直接法現金流量

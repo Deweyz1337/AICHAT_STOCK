@@ -1,0 +1,63 @@
+[
+  {
+    "symbol": "BSI",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/BSI_16042025225345.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "CTS",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/CTS_16042025230226.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "EVF",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/EVF_Baocaotaichinh_2024_Kiemtoan_27052025145514.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "PVD",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00034567901234567903ctcp-khoan-v-dch-v-khoan-du-kh-pv-drilling21032025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  }
+]

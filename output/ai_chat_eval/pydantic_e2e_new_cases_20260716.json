@@ -1,0 +1,201 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T13:36:39.455343+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5",
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 0,
+    "failed": 10,
+    "pass_rate": 0.0
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "technical_rsi_ma_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "moneyflow_foreign_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "screener_low_pb_hose",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "comparison_vcb_mbb_fundamentals",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "news_vietnam_banking_policy",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "technical_rsi_ma_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "moneyflow_foreign_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "screener_low_pb_hose",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "comparison_vcb_mbb_fundamentals",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "news_vietnam_banking_policy",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "output": ""
+    }
+  ]
+}

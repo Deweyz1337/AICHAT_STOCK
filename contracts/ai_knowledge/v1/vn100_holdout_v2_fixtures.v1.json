@@ -1,0 +1,53 @@
+{
+  "schema": "r2-pilot-fixture-registry/v1",
+  "registry_id": "vn100-r2-holdout-v2-source-verified-20260721",
+  "corpus_profile": "Sealed R2 retrieval holdout v2",
+  "minimum_sector_groups": 3,
+  "minimum_accepted_fixtures": 3,
+  "fixtures": [
+    {
+      "fixture_id": "holdout-v2-real-estate",
+      "sector": "real_estate",
+      "output_file": "KDH__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["project inventory", "debt notes", "real-estate statement taxonomy"],
+      "expected": {"ticker":"KDH","report_type":"annual_audited_financial_statement","consolidated":true,"period_end":"2025-12-31"},
+      "source_locator": {"kind":"filename","values":["KDH_BCTC_HN_2025_KT.pdf"]},
+      "source_pdf_sha256": "e0b961179b3a830a3b1b22a637c46fc07f7a93db72ac23e076077d3dbf95997d",
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "rendered cover, primary statements and inventory note; Markdown identity/page sequence/hash checked",
+      "verified_pages": [1,12,32]
+    },
+    {
+      "fixture_id": "holdout-v2-bank",
+      "sector": "bank",
+      "output_file": "TCB__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["loan quality", "customer deposits", "bank risk notes"],
+      "expected": {"ticker":"TCB","report_type":"annual_audited_financial_statement","consolidated":true,"period_end":"2025-12-31"},
+      "source_locator": {"kind":"filename","values":["TCB_BCTC_HN_2025_KT.pdf"]},
+      "source_pdf_sha256": "553195cdc772f58a5ea34cb118cfcf98f7ea7460efc802ecc4e95269665a8527",
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "rendered cover, primary statements and loan-quality note; Markdown identity/page sequence/hash checked",
+      "verified_pages": [1,14,51]
+    },
+    {
+      "fixture_id": "holdout-v2-consumer",
+      "sector": "consumer_staples",
+      "output_file": "VNM__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["consumer statement taxonomy", "inventory", "segment reporting"],
+      "expected": {"ticker":"VNM","report_type":"annual_audited_financial_statement","consolidated":true,"period_end":"2024-12-31"},
+      "source_locator": {"kind":"filename","values":["VNM_BCTC_HN_2024_KT.pdf"]},
+      "source_pdf_sha256": "a70f448abc8aa61f0b6d25a281a1af4bf0d46d7309083d18556129cc53620450",
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "rendered cover, primary statements and inventory note; Markdown identity/page sequence/hash checked",
+      "verified_pages": [1,10,39]
+    }
+  ],
+  "audit": {
+    "audited_on": "2026-07-21",
+    "retrieval_or_embedding_used": false,
+    "limitations": "Source verification is sampled at cover/core-statement/material-note pages; it is not a character-by-character certification of every page."
+  }
+}

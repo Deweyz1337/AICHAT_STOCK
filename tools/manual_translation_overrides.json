@@ -1,0 +1,1722 @@
+{
+  "bsa1": {
+    "en": "Current assets",
+    "zh_cn": "流动资产",
+    "zh_tw": "流動資產"
+  },
+  "bsa2": {
+    "en": "Cash, gold, silver and precious stones / Cash and cash equivalents",
+    "zh_cn": "现金、金银、珠宝 / 现金及现金等价物",
+    "zh_tw": "現金、金銀、珠寶 / 現金及現金等價物"
+  },
+  "bsa3": {
+    "en": "Cash on hand",
+    "zh_cn": "库存现金",
+    "zh_tw": "庫存現金"
+  },
+  "bsa4": {
+    "en": "Cash equivalents",
+    "zh_cn": "现金等价物",
+    "zh_tw": "現金等價物"
+  },
+  "bsa5": {
+    "en": "Short-term financial investments",
+    "zh_cn": "短期投资",
+    "zh_tw": "短期投資"
+  },
+  "bsa6": {
+    "en": "Financial assets at fair value through profit or loss (FVTPL) / Short-term investments",
+    "zh_cn": "以公允价值计量且其变动计入当期损益的金融资产 / 短期投资",
+    "zh_tw": "透過損益按公允價值衡量之金融資產 / 短期投資"
+  },
+  "bsa7": {
+    "en": "Allowance for impairment of trading securities",
+    "zh_cn": "交易性金融资产跌价准备",
+    "zh_tw": "交易性金融資產跌價準備"
+  },
+  "bsa8": {
+    "en": "Short-term receivables",
+    "zh_cn": "短期应收款项",
+    "zh_tw": "短期應收款項"
+  },
+  "bsa9": {
+    "en": "Trade receivables",
+    "zh_cn": "应收账款",
+    "zh_tw": "應收帳款"
+  },
+  "bsa10": {
+    "en": "Prepayments to suppliers",
+    "zh_cn": "预付款项",
+    "zh_tw": "預付款項"
+  },
+  "bsa11": {
+    "en": "Short-term intra-company receivables",
+    "zh_cn": "短期内部应收款",
+    "zh_tw": "短期內部應收款"
+  },
+  "bsa12": {
+    "en": "Receivables from capital construction projects",
+    "zh_cn": "应收基本建设款",
+    "zh_tw": "應收基本建設款"
+  },
+  "bsa13": {
+    "en": "Other short-term receivables",
+    "zh_cn": "其他应收款",
+    "zh_tw": "其他應收款"
+  },
+  "bsa14": {
+    "en": "Allowance for doubtful short-term receivables",
+    "zh_cn": "坏账准备",
+    "zh_tw": "備抵呆帳"
+  },
+  "bsa15": {
+    "en": "Net inventories",
+    "zh_cn": "存货净额",
+    "zh_tw": "存貨淨額"
+  },
+  "bsa16": {
+    "en": "Inventories at cost",
+    "zh_cn": "存货原值",
+    "zh_tw": "存貨原值"
+  },
+  "bsa17": {
+    "en": "Allowance for decline in inventories",
+    "zh_cn": "存货跌价准备",
+    "zh_tw": "存貨跌價準備"
+  },
+  "bsa18": {
+    "en": "Other current assets",
+    "zh_cn": "其他流动资产",
+    "zh_tw": "其他流動資產"
+  },
+  "bsa23": {
+    "en": "Non-current assets",
+    "zh_cn": "非流动资产",
+    "zh_tw": "非流動資產"
+  },
+  "bsa24": {
+    "en": "Long-term receivables",
+    "zh_cn": "长期应收款",
+    "zh_tw": "長期應收款"
+  },
+  "bsa27": {
+    "en": "Other long-term receivables",
+    "zh_cn": "其他长期应收款",
+    "zh_tw": "其他長期應收款"
+  },
+  "bsa29": {
+    "en": "Fixed assets",
+    "zh_cn": "固定资产",
+    "zh_tw": "固定資產"
+  },
+  "bsa30": {
+    "en": "Net book value of tangible fixed assets",
+    "zh_cn": "有形固定资产 - 账面价值",
+    "zh_tw": "有形固定資產 - 帳面價值"
+  },
+  "bsa31": {
+    "en": "Tangible fixed assets - cost",
+    "zh_cn": "固定资产原值",
+    "zh_tw": "固定資產 - 原值"
+  },
+  "bsa32": {
+    "en": "Tangible fixed assets - accumulated depreciation",
+    "zh_cn": "固定资产 - 累计折旧",
+    "zh_tw": "固定資產 - 累計折舊"
+  },
+  "bsa36": {
+    "en": "Net book value of intangible fixed assets",
+    "zh_cn": "无形资产 - 账面价值",
+    "zh_tw": "無形資產 - 帳面價值"
+  },
+  "bsa37": {
+    "en": "Intangible fixed assets - cost",
+    "zh_cn": "无形资产 - 原值",
+    "zh_tw": "無形資產 - 原值"
+  },
+  "bsa38": {
+    "en": "Intangible fixed assets - accumulated amortization",
+    "zh_cn": "无形资产 - 累计摊销",
+    "zh_tw": "無形資產 - 累計攤銷"
+  },
+  "bsa40": {
+    "en": "Investment property",
+    "zh_cn": "投资性房地产",
+    "zh_tw": "投資性不動產"
+  },
+  "bsa43": {
+    "en": "Long-term financial investments",
+    "zh_cn": "长期投资",
+    "zh_tw": "長期投資"
+  },
+  "bsa45": {
+    "en": "Investments in joint ventures and associates",
+    "zh_cn": "对联营企业和合营企业的投资",
+    "zh_tw": "投資聯營及合營企業"
+  },
+  "bsa46": {
+    "en": "Other long-term investments",
+    "zh_cn": "其他长期投资",
+    "zh_tw": "其他長期投資"
+  },
+  "bsa47": {
+    "en": "Allowance for impairment of long-term investments",
+    "zh_cn": "长期投资减值准备",
+    "zh_tw": "長期投資減值準備"
+  },
+  "bsa49": {
+    "en": "Other non-current assets",
+    "zh_cn": "其他非流动资产",
+    "zh_tw": "其他非流動資產"
+  },
+  "bsa50": {
+    "en": "Long-term prepaid expenses",
+    "zh_cn": "长期待摊费用",
+    "zh_tw": "長期待攤費用"
+  },
+  "bsa51": {
+    "en": "Deferred tax assets",
+    "zh_cn": "递延所得税资产",
+    "zh_tw": "遞延所得稅資產"
+  },
+  "bsa52": {
+    "en": "Other non-current assets - detailed",
+    "zh_cn": "其他非流动资产明细",
+    "zh_tw": "其他非流動資產明細"
+  },
+  "bsa165": {
+    "en": "Held-to-maturity investments",
+    "zh_cn": "持有至到期投资",
+    "zh_tw": "持有至到期投資"
+  },
+  "bsa209": {
+    "en": "Goodwill",
+    "zh_cn": "商誉",
+    "zh_tw": "商譽"
+  },
+  "ebit": {
+    "en": "Earnings before interest and taxes (EBIT)",
+    "zh_cn": "息税前利润 (EBIT)",
+    "zh_tw": "息稅前利潤 (EBIT)"
+  },
+  "ebitDa": {
+    "en": "Earnings before interest, taxes, depreciation, and amortization (EBITDA)",
+    "zh_cn": "息税折旧摊销前利润 (EBITDA)",
+    "zh_tw": "息稅折舊攤銷前利潤 (EBITDA)"
+  },
+  "isa1": {
+    "en": "Operating revenue / revenue from sales and services",
+    "zh_cn": "营业收入 / 销售商品和提供劳务收入",
+    "zh_tw": "營業收入 / 銷售商品與提供勞務收入"
+  },
+  "isa2": {
+    "en": "Revenue deductions",
+    "zh_cn": "销售扣减 / 营业收入扣减",
+    "zh_tw": "銷售扣減 / 營業收入扣減"
+  },
+  "isa3": {
+    "en": "Net operating revenue",
+    "zh_cn": "营业净收入",
+    "zh_tw": "營業淨收入"
+  },
+  "isa4": {
+    "en": "Operating expenses / cost of goods sold (COGS)",
+    "zh_cn": "营业成本 / 主营业务成本 (销货成本)",
+    "zh_tw": "營業成本 / 主營業務成本 (銷貨成本)"
+  },
+  "isa5": {
+    "en": "Gross profit",
+    "zh_cn": "毛利 / 营业毛利",
+    "zh_tw": "毛利 / 營業毛利"
+  },
+  "isa6": {
+    "en": "Financial income",
+    "zh_cn": "财务收入",
+    "zh_tw": "財務收入"
+  },
+  "isa7": {
+    "en": "Financial expenses",
+    "zh_cn": "财务费用",
+    "zh_tw": "財務費用"
+  },
+  "isa8": {
+    "en": "Interest expenses",
+    "zh_cn": "利息费用 / 利息支出",
+    "zh_tw": "利息費用 / 利息支出"
+  },
+  "isa9": {
+    "en": "Selling expenses",
+    "zh_cn": "销售费用",
+    "zh_tw": "銷售費用"
+  },
+  "isa10": {
+    "en": "General and administrative expenses (G&A)",
+    "zh_cn": "管理费用",
+    "zh_tw": "管理費用"
+  },
+  "isa11": {
+    "en": "Operating profit",
+    "zh_cn": "营业利润",
+    "zh_tw": "營業利潤"
+  },
+  "isa12": {
+    "en": "Other income",
+    "zh_cn": "营业外收入 / 其他收益",
+    "zh_tw": "營業外收入 / 其他收益"
+  },
+  "isa13": {
+    "en": "Other expenses",
+    "zh_cn": "营业外支出 / 其他费用",
+    "zh_tw": "營業外支出 / 其他費用"
+  },
+  "isa14": {
+    "en": "Net other income",
+    "zh_cn": "营业外净收支 / 其他净收益",
+    "zh_tw": "營業外淨收支 / 其他淨收益"
+  },
+  "isa15": {
+    "en": "Share of associates and joint ventures' result",
+    "zh_cn": "联营、合营企业损益份额",
+    "zh_tw": "聯營、合營企業損益份額"
+  },
+  "isa16": {
+    "en": "Profit before tax (PBT)",
+    "zh_cn": "利润总额 / 税前利润",
+    "zh_tw": "利潤總額 / 稅前利潤"
+  },
+  "isa17": {
+    "en": "Current corporate income tax expense",
+    "zh_cn": "当期所得税费用",
+    "zh_tw": "當期所得稅費用"
+  },
+  "isa18": {
+    "en": "Deferred corporate income tax expense",
+    "zh_cn": "递延所得税费用",
+    "zh_tw": "遞延所得稅費用"
+  },
+  "isa19": {
+    "en": "Total corporate income tax expense",
+    "zh_cn": "所得税费用",
+    "zh_tw": "所得稅費用"
+  },
+  "isa20": {
+    "en": "Net profit after tax",
+    "zh_cn": "净利润 / 税后利润",
+    "zh_tw": "淨利潤 / 稅後利潤"
+  },
+  "isa21": {
+    "en": "Non-controlling interests (NCI)",
+    "zh_cn": "少数股东损益",
+    "zh_tw": "少數股東損益"
+  },
+  "isa22": {
+    "en": "Net profit attributable to shareholders of the parent company",
+    "zh_cn": "归属于母公司所有者的净利润",
+    "zh_tw": "歸屬於母公司所有者的淨利潤"
+  },
+  "isa23": {
+    "en": "Basic earnings per share (Basic EPS)",
+    "zh_cn": "基本每股收益",
+    "zh_tw": "基本每股盈餘"
+  },
+  "isa24": {
+    "en": "Diluted earnings per share (Diluted EPS)",
+    "zh_cn": "稀释每股收益",
+    "zh_tw": "稀釋每股盈餘"
+  },
+  "isa102": {
+    "en": "Share of profit from associates and joint ventures",
+    "zh_cn": "联营、合营企业损益份额",
+    "zh_tw": "聯營、合營企業損益份額"
+  },
+  "isb25": {
+    "en": "Interest and similar income",
+    "zh_cn": "利息及类似收入",
+    "zh_tw": "利息及類似收入"
+  },
+  "isb26": {
+    "en": "Interest and similar expenses",
+    "zh_cn": "利息及类似支出",
+    "zh_tw": "利息及類似支出"
+  },
+  "isb27": {
+    "en": "Net interest income (NII)",
+    "zh_cn": "净利息收入",
+    "zh_tw": "淨利息收入"
+  },
+  "isb28": {
+    "en": "Fee and commission income",
+    "zh_cn": "手续费及佣金收入",
+    "zh_tw": "手續費及傭金收入"
+  },
+  "isb29": {
+    "en": "Fee and commission expenses",
+    "zh_cn": "手续费及佣金支出",
+    "zh_tw": "手續費及傭金支出"
+  },
+  "isb30": {
+    "en": "Net fee and commission income",
+    "zh_cn": "手续费及佣金净收入",
+    "zh_tw": "手續費及傭金淨收入"
+  },
+  "isb31": {
+    "en": "Net gain/loss from foreign exchange trading",
+    "zh_cn": "外汇交易净收益",
+    "zh_tw": "外匯交易淨收益"
+  },
+  "isb32": {
+    "en": "Net gain/loss from trading securities",
+    "zh_cn": "交易性金融资产净收益",
+    "zh_tw": "交易性金融資產淨收益"
+  },
+  "isb33": {
+    "en": "Net gain/loss from investment securities",
+    "zh_cn": "投资证券净收益",
+    "zh_tw": "投資證券淨收益"
+  },
+  "isb34": {
+    "en": "Other operating income",
+    "zh_cn": "其他营业收入",
+    "zh_tw": "其他營業收入"
+  },
+  "isb35": {
+    "en": "Other operating expenses",
+    "zh_cn": "其他营业支出",
+    "zh_tw": "其他營業支出"
+  },
+  "isb36": {
+    "en": "Net other operating income",
+    "zh_cn": "其他营业净收入 / 其他净收益",
+    "zh_tw": "其他營業淨收入 / 其他淨收益"
+  },
+  "isb37": {
+    "en": "Income from shareholdings",
+    "zh_cn": "股利及股权投资收益",
+    "zh_tw": "股利及股權投資收益"
+  },
+  "isb38": {
+    "en": "Total operating income (TOI)",
+    "zh_cn": "营业总收入",
+    "zh_tw": "營業總收入"
+  },
+  "isb39": {
+    "en": "Operating expenses",
+    "zh_cn": "营业费用 / 管理费用",
+    "zh_tw": "營業費用 / 管理費用"
+  },
+  "isb40": {
+    "en": "Net operating profit before provision for credit losses",
+    "zh_cn": "计提拨备前营业利润 / 拨备前利润",
+    "zh_tw": "計提撥備前營業利潤 / 撥備前利潤"
+  },
+  "isb41": {
+    "en": "Provision for credit losses",
+    "zh_cn": "信用减值损失 / 贷款拨备费用",
+    "zh_tw": "信用減值損失 / 貸款撥備費用"
+  },
+  "iss115": {
+    "en": "Gains from financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产收益",
+    "zh_tw": "FVTPL金融資產收益"
+  },
+  "iss116": {
+    "en": "Realized gains from disposal of financial assets",
+    "zh_cn": "处置金融资产已实现收益",
+    "zh_tw": "處置金融資產已實現收益"
+  },
+  "iss117": {
+    "en": "Gains from revaluation of financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产重估公允价值变动收益",
+    "zh_tw": "FVTPL金融資產重估公允價值變動收益"
+  },
+  "iss118": {
+    "en": "Dividends and interest income from FVTPL assets",
+    "zh_cn": "FVTPL金融资产的股利及利息收入",
+    "zh_tw": "FVTPL金融資產的股利及利息收入"
+  },
+  "iss119": {
+    "en": "Interest income from HTM investments",
+    "zh_cn": "持有至到期投资的利息收入 (HTM)",
+    "zh_tw": "持有至到期投資的利息收入 (HTM)"
+  },
+  "iss120": {
+    "en": "Interest income from loans and receivables",
+    "zh_cn": "贷款及应收款利息收入",
+    "zh_tw": "貸款及應收款利息收入"
+  },
+  "iss121": {
+    "en": "Gains from AFS financial assets",
+    "zh_cn": "可供出售金融资产收益 (AFS)",
+    "zh_tw": "可供出售金融資產收益 (AFS)"
+  },
+  "iss122": {
+    "en": "Gains from hedging derivatives",
+    "zh_cn": "套期保值衍生工具收益",
+    "zh_tw": "套期保值衍生工具收益"
+  },
+  "iss42": {
+    "en": "Securities brokerage revenue",
+    "zh_cn": "证券经纪业务收入",
+    "zh_tw": "證券經紀業務收入"
+  },
+  "iss44": {
+    "en": "Securities underwriting revenue",
+    "zh_cn": "证券承销业务收入",
+    "zh_tw": "證券承銷業務收入"
+  },
+  "iss46": {
+    "en": "Investment advisory fee income",
+    "zh_cn": "投资咨询业务收入",
+    "zh_tw": "投資諮詢業務收入"
+  },
+  "iss47": {
+    "en": "Custody service revenue",
+    "zh_cn": "托管业务收入",
+    "zh_tw": "託管業務收入"
+  },
+  "iss123": {
+    "en": "Financial advisory service revenue",
+    "zh_cn": "财务顾问业务收入",
+    "zh_tw": "財務顧問業務收入"
+  },
+  "iss50": {
+    "en": "Other operating revenue",
+    "zh_cn": "其他营业收入",
+    "zh_tw": "其他營業收入"
+  },
+  "iss124": {
+    "en": "Losses from financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产损失",
+    "zh_tw": "FVTPL金融資產損失"
+  },
+  "iss125": {
+    "en": "Realized losses from disposal of financial assets",
+    "zh_cn": "处置金融资产已实现损失",
+    "zh_tw": "處置金融資產已實現損失"
+  },
+  "iss126": {
+    "en": "Losses from revaluation of financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产重估公允价值变动损失",
+    "zh_tw": "FVTPL金融資產重估公允價值變動損失"
+  },
+  "iss127": {
+    "en": "Transaction costs for acquisition of FVTPL assets",
+    "zh_cn": "购买FVTPL金融资产交易费用",
+    "zh_tw": "購買FVTPL金融資產交易費用"
+  },
+  "iss132": {
+    "en": "Proprietary trading expenses",
+    "zh_cn": "自营业务费用",
+    "zh_tw": "自營業務費用"
+  },
+  "iss133": {
+    "en": "Brokerage expenses",
+    "zh_cn": "经纪业务费用",
+    "zh_tw": "經紀業務費用"
+  },
+  "iss134": {
+    "en": "Underwriting expenses",
+    "zh_cn": "承销业务费用",
+    "zh_tw": "承銷業務費用"
+  },
+  "iss135": {
+    "en": "Investment advisory expenses",
+    "zh_cn": "投资咨询业务费用",
+    "zh_tw": "投資諮詢業務費用"
+  },
+  "iss137": {
+    "en": "Custody expenses",
+    "zh_cn": "托管业务费用",
+    "zh_tw": "託管業務費用"
+  },
+  "iss138": {
+    "en": "Financial advisory expenses",
+    "zh_cn": "财务顾问业务费用",
+    "zh_tw": "財務顧問業務費用"
+  },
+  "iss139": {
+    "en": "Other service expenses",
+    "zh_cn": "其他服务费用",
+    "zh_tw": "其他服務費用"
+  },
+  "iss141": {
+    "en": "Financial income",
+    "zh_cn": "财务收入",
+    "zh_tw": "財務收入"
+  },
+  "iss142": {
+    "en": "Net gain from foreign exchange rate differences",
+    "zh_cn": "汇兑净收益",
+    "zh_tw": "匯兌淨收益"
+  },
+  "iss143": {
+    "en": "Dividends, shared profits and interest income from deposits",
+    "zh_cn": "股利、分红及存款利息收入",
+    "zh_tw": "股利、分紅及存款利息收入"
+  },
+  "iss145": {
+    "en": "Other investment income",
+    "zh_cn": "其他投资收益",
+    "zh_tw": "其他投資收益"
+  },
+  "iss146": {
+    "en": "Financial expenses",
+    "zh_cn": "财务费用",
+    "zh_tw": "財務費用"
+  },
+  "iss147": {
+    "en": "Net loss from foreign exchange rate differences",
+    "zh_cn": "汇兑净损失",
+    "zh_tw": "匯兌淨損失"
+  },
+  "iss148": {
+    "en": "Interest expenses",
+    "zh_cn": "利息费用",
+    "zh_tw": "利息費用"
+  },
+  "iss151": {
+    "en": "Other financial expenses",
+    "zh_cn": "其他财务费用",
+    "zh_tw": "其他財務費用"
+  },
+  "iss153": {
+    "en": "Realized profit",
+    "zh_cn": "已实现利润",
+    "zh_tw": "已實現利潤"
+  },
+  "iss154": {
+    "en": "Unrealized profit/loss",
+    "zh_cn": "未实现利润/损失",
+    "zh_tw": "未實現利潤/損失"
+  },
+  "iss155": {
+    "en": "Net profit after tax appropriated to funds",
+    "zh_cn": "提取各项基金后的税后利润",
+    "zh_tw": "提取各項基金後的稅後利潤"
+  },
+  "iss157": {
+    "en": "Gain/loss from revaluation of AFS assets",
+    "zh_cn": "可供出售金融资产重估损益",
+    "zh_tw": "可供出售金融資產重估損益"
+  },
+  "iss164": {
+    "en": "Other comprehensive income after tax (OCI)",
+    "zh_cn": "税后其他综合收益",
+    "zh_tw": "稅後其他綜合收益"
+  },
+  "iss165": {
+    "en": "Total comprehensive income attributable to owners",
+    "zh_cn": "归属于所有者的综合收益总额",
+    "zh_tw": "歸屬於所有者之綜合收益總額"
+  },
+  "iss168": {
+    "en": "Other comprehensive income (OCI) adjustments",
+    "zh_cn": "其他综合收益 (OCI) 调整",
+    "zh_tw": "其他綜合收益 (OCI) 調整"
+  },
+  "isi103": {
+    "en": "Gross written premiums",
+    "zh_cn": "保险费总收入",
+    "zh_tw": "保險費總收入"
+  },
+  "isi51": {
+    "en": "Gross written premiums",
+    "zh_cn": "保费收入",
+    "zh_tw": "保費收入"
+  },
+  "isi52": {
+    "en": "Reinsurance assumed premiums",
+    "zh_cn": "分保费收入 / 分入保费收入",
+    "zh_tw": "分保費收入 / 分入保費收入"
+  },
+  "isi53": {
+    "en": "Reinsurance ceded premiums",
+    "zh_cn": "分出保费",
+    "zh_tw": "分出保費"
+  },
+  "isi54": {
+    "en": "Total reinsurance ceded premiums",
+    "zh_cn": "分出保费合计",
+    "zh_tw": "分出保費合計"
+  },
+  "isi55": {
+    "en": "Change in provision for reinsurance ceded premiums",
+    "zh_cn": "分出保费准备金变动",
+    "zh_tw": "分出保費準備金變動"
+  },
+  "isi105": {
+    "en": "Net written premiums",
+    "zh_cn": "净保费收入",
+    "zh_tw": "淨保費收入"
+  },
+  "isi106": {
+    "en": "Commission from reinsurance ceded and other insurance business income",
+    "zh_cn": "分保佣金及其他保险业务收入",
+    "zh_tw": "分保傭金及其他保險業務收入"
+  },
+  "isi59": {
+    "en": "Reinsurance commission income",
+    "zh_cn": "分保佣金收入",
+    "zh_tw": "分保傭金收入"
+  },
+  "isi176": {
+    "en": "Net insurance benefits and claims paid",
+    "zh_cn": "净赔付支出",
+    "zh_tw": "淨賠付支出"
+  },
+  "isi177": {
+    "en": "Gross claims and benefits paid",
+    "zh_cn": "赔付支出总额",
+    "zh_tw": "賠付支出總額"
+  },
+  "isi65": {
+    "en": "Gross claims and benefits paid under direct contracts",
+    "zh_cn": "原保险合同赔付支出",
+    "zh_tw": "原保險合同賠付支出"
+  },
+  "isi66": {
+    "en": "Reinsurance assumed claims paid",
+    "zh_cn": "分保赔付支出",
+    "zh_tw": "分保賠付支出"
+  },
+  "isi67": {
+    "en": "Deductions from claim expenses",
+    "zh_cn": "赔付支出扣减项",
+    "zh_tw": "賠付支出扣減項"
+  },
+  "isi107": {
+    "en": "Claims recovered from reinsurance ceded",
+    "zh_cn": "摊回分保赔付支出",
+    "zh_tw": "攤回分保賠付支出"
+  },
+  "isi71": {
+    "en": "Net claims paid / Retained claims",
+    "zh_cn": "自留赔付支出",
+    "zh_tw": "自留賠付支出"
+  },
+  "isi108": {
+    "en": "Change in mathematical provision",
+    "zh_cn": "提取寿险责任准备金",
+    "zh_tw": "提取壽險責任準備金"
+  },
+  "isi109": {
+    "en": "Change in claim provision",
+    "zh_cn": "提取未决赔款准备金",
+    "zh_tw": "提取未決賠款準備金"
+  },
+  "isi111": {
+    "en": "Total claim expenses / Net claims incurred",
+    "zh_cn": "总赔付和保险金给付",
+    "zh_tw": "總賠付和保險金給付"
+  },
+  "isi75": {
+    "en": "Other expenses for insurance business",
+    "zh_cn": "其他保险业务支出",
+    "zh_tw": "其他保險業務支出"
+  },
+  "isi76": {
+    "en": "Direct insurance expenses",
+    "zh_cn": "原保险业务支出",
+    "zh_tw": "原保險業務支出"
+  },
+  "isi77": {
+    "en": "Direct insurance commissions",
+    "zh_cn": "分保手续费支出 / 原保费佣金支出",
+    "zh_tw": "分保手續費支出 / 原保費傭金支出"
+  },
+  "isi86": {
+    "en": "Total direct insurance expenses",
+    "zh_cn": "保费业务总支出",
+    "zh_tw": "保費業務總支出"
+  },
+  "isi87": {
+    "en": "Gross profit from insurance business",
+    "zh_cn": "保险业务毛利润",
+    "zh_tw": "保險業務毛利潤"
+  },
+  "isi64": {
+    "en": "Net revenue from insurance business",
+    "zh_cn": "保险业务净收入",
+    "zh_tw": "保險業務淨收入"
+  },
+  "isi100": {
+    "en": "Net financial income",
+    "zh_cn": "财务活动净收益 / 投资收益",
+    "zh_tw": "財務活動淨收益 / 投資收益"
+  },
+  "isi91": {
+    "en": "Other income",
+    "zh_cn": "其他收入",
+    "zh_tw": "其他收入"
+  },
+  "isi92": {
+    "en": "Other expenses",
+    "zh_cn": "其他支出",
+    "zh_tw": "其他支出"
+  },
+  "isi93": {
+    "en": "Net other income",
+    "zh_cn": "其他净收益",
+    "zh_tw": "其他淨收益"
+  },
+  "isi94": {
+    "en": "General and administrative expenses",
+    "zh_cn": "管理费用",
+    "zh_tw": "管理費用"
+  },
+  "isi97": {
+    "en": "Net profit from insurance business",
+    "zh_cn": "保险业务净利润",
+    "zh_tw": "保險業務淨利潤"
+  },
+  "isi99": {
+    "en": "Net income from other activities",
+    "zh_cn": "其他业务净收益",
+    "zh_tw": "其他業務淨收益"
+  },
+  "isi114": {
+    "en": "Net profit from insurance business (duplicate)",
+    "zh_cn": "保险业务净利润 (重复)",
+    "zh_tw": "保險業務淨利潤 (重複)"
+  },
+  "casa": {
+    "en": "CASA ratio",
+    "zh_cn": "CASA比率",
+    "zh_tw": "CASA比率"
+  },
+  "cashCycle": {
+    "en": "Cash conversion cycle (CCC)",
+    "zh_cn": "现金循环周期",
+    "zh_tw": "現金循環週期"
+  },
+  "rev": {
+    "en": "Revenue / Net interest income",
+    "zh_cn": "营业收入 / 利息净收入",
+    "zh_tw": "營業收入 / 利息淨收入"
+  },
+  "operating": {
+    "en": "Operating profit before working capital changes",
+    "zh_cn": "营运资金变动前经营利润",
+    "zh_tw": "營運資金變動前經營利潤"
+  },
+  "cfa1": {
+    "en": "Profit before tax",
+    "zh_cn": "税前利润",
+    "zh_tw": "稅前利潤"
+  },
+  "cfa2": {
+    "en": "Depreciation and amortization",
+    "zh_cn": "折旧和摊销",
+    "zh_tw": "折舊與攤銷"
+  },
+  "cfa3": {
+    "en": "Provisions",
+    "zh_cn": "各项准备",
+    "zh_tw": "各項準備"
+  },
+  "cfa4": {
+    "en": "Unrealized foreign exchange gain/loss",
+    "zh_cn": "未实现汇兑损益",
+    "zh_tw": "未實現匯兌損益"
+  },
+  "cfa6": {
+    "en": "Gain/loss from investing activities",
+    "zh_cn": "投资活动损益",
+    "zh_tw": "投資活動損益"
+  },
+  "cfa7": {
+    "en": "Interest expense add-back",
+    "zh_cn": "利息支出（加回）",
+    "zh_tw": "利息費用（加回）"
+  },
+  "cfa8": {
+    "en": "Other adjustments",
+    "zh_cn": "其他调整",
+    "zh_tw": "其他調整"
+  },
+  "cfa9": {
+    "en": "Operating profit before working capital changes",
+    "zh_cn": "营运资金变动前经营利润",
+    "zh_tw": "營運資金變動前經營利潤"
+  },
+  "cfa10": {
+    "en": "Increase/decrease in receivables",
+    "zh_cn": "应收款项的减少/增加",
+    "zh_tw": "應收款項之減少/增加"
+  },
+  "cfa11": {
+    "en": "Increase/decrease in inventories",
+    "zh_cn": "存货的减少/增加",
+    "zh_tw": "存貨之減少/增加"
+  },
+  "cfa12": {
+    "en": "Increase/decrease in payables",
+    "zh_cn": "应付款项的增加/减少",
+    "zh_tw": "應付款項之增加/減少"
+  },
+  "cfa13": {
+    "en": "Increase/decrease in prepaid expenses",
+    "zh_cn": "预付费用增加/减少",
+    "zh_tw": "預付費用增加/減少"
+  },
+  "cfa14": {
+    "en": "Interest received / Interest paid",
+    "zh_cn": "收到利息 / 支付利息",
+    "zh_tw": "收到利息 / 支付利息"
+  },
+  "cfa15": {
+    "en": "Corporate income tax paid",
+    "zh_cn": "已交企业所得税",
+    "zh_tw": "已交企業所得稅"
+  },
+  "cfa16": {
+    "en": "Other cash receipts from operating activities",
+    "zh_cn": "收到其他与经营活动有关的现金",
+    "zh_tw": "收到其他與經營活動有關的現金"
+  },
+  "cfa17": {
+    "en": "Other cash payments for operating activities",
+    "zh_cn": "支付其他与经营活动有关的现金",
+    "zh_tw": "支付其他與經營活動有關的現金"
+  },
+  "cfa18": {
+    "en": "Net cash flows from operating activities",
+    "zh_cn": "经营活动产生的现金流量净额",
+    "zh_tw": "經營活動產生的現金流量淨額"
+  },
+  "cfa19": {
+    "en": "Income tax paid",
+    "zh_cn": "已缴纳企业所得税",
+    "zh_tw": "已繳納企業所得稅"
+  },
+  "cfa20": {
+    "en": "Proceeds from disposals of fixed assets",
+    "zh_cn": "处置固定资产收回的现金净额",
+    "zh_tw": "處置固定資產收回的現金淨額"
+  },
+  "cfa21": {
+    "en": "Loans granted and purchase of debt instruments",
+    "zh_cn": "对外贷款和购买债务工具支付的现金",
+    "zh_tw": "對外貸款和購買債務工具支付的現金"
+  },
+  "cfa22": {
+    "en": "Proceeds from loan recovery",
+    "zh_cn": "收回贷款和出售债务工具收到的现金",
+    "zh_tw": "收回貸款和出售債務工具收到的現金"
+  },
+  "cfa23": {
+    "en": "Payments for purchase of fixed assets and other long-term assets / investments in other entities",
+    "zh_cn": "购建固定资产和其他长期资产支付的现金 / 对其他单位投资支付的现金",
+    "zh_tw": "購建固定資產和其他長期資產支付的現金 / 對其他單位投資支付的現金"
+  },
+  "cfa24": {
+    "en": "Proceeds from disposals of fixed assets / recovery of investments in other entities",
+    "zh_cn": "处置固定资产收到的现金 / 收回投资收到的现金",
+    "zh_tw": "處置固定資產收到的現金 / 收回投資收到的現金"
+  },
+  "cfa25": {
+    "en": "Interest, dividends and profits received",
+    "zh_cn": "取得投资收益收到的现金",
+    "zh_tw": "取得投資收益收到的現金"
+  },
+  "cfa26": {
+    "en": "Net cash flows from investing activities",
+    "zh_cn": "投资活动产生的现金流量净额",
+    "zh_tw": "投資活動產生的現金流量淨額"
+  },
+  "cfa27": {
+    "en": "Investments in other entities / Proceeds from share issuance and capital contributions",
+    "zh_cn": "对外投资支付的现金 / 吸收投资收到的现金",
+    "zh_tw": "對外投資支付的現金 / 吸收投資收到的現金"
+  },
+  "cfa29": {
+    "en": "Proceeds from borrowings",
+    "zh_cn": "取得借款收到的现金",
+    "zh_tw": "取得借款收到的現金"
+  },
+  "cfa30": {
+    "en": "Repayments of borrowings",
+    "zh_cn": "偿还债务支付的现金",
+    "zh_tw": "償還債務支付的現金"
+  },
+  "cfa31": {
+    "en": "Repayments of principal of finance lease liabilities",
+    "zh_cn": "偿还融资租赁本金",
+    "zh_tw": "償還融資租賃本金"
+  },
+  "cfa32": {
+    "en": "Dividends and profits paid to owners",
+    "zh_cn": "分配股利、利润支付的现金",
+    "zh_tw": "分配股利、利潤支付的現金"
+  },
+  "cfa34": {
+    "en": "Net cash flows from financing activities",
+    "zh_cn": "筹资活动产生的现金流量净额",
+    "zh_tw": "籌資活動產生的現金流量淨額"
+  },
+  "cfa35": {
+    "en": "Net increase/decrease in cash and cash equivalents",
+    "zh_cn": "现金及现金等价物净增加额",
+    "zh_tw": "現金及現金等價物淨增加額"
+  },
+  "cfa36": {
+    "en": "Cash and cash equivalents at beginning of period",
+    "zh_cn": "期初现金及现金等价物余额",
+    "zh_tw": "期初現金及現金等價物餘額"
+  },
+  "cfa37": {
+    "en": "Effect of foreign exchange rate changes",
+    "zh_cn": "汇率变动对现金及现金等价物的影响",
+    "zh_tw": "匯率變動對現金及現金等價物之影響"
+  },
+  "cfa38": {
+    "en": "Cash and cash equivalents at end of period",
+    "zh_cn": "期末现金及现金等价物余额",
+    "zh_tw": "期末現金及現金等價物餘額"
+  },
+  "cfa43": {
+    "en": "Corporate income tax paid",
+    "zh_cn": "已交企业所得税",
+    "zh_tw": "已交企業所得稅"
+  },
+  "cfa105": {
+    "en": "Increase/decrease in held-for-trading securities",
+    "zh_cn": "交易性金融资产增加/减少",
+    "zh_tw": "交易性金融資產增加/減少"
+  },
+  "cfb48": {
+    "en": "Deposits with the State Bank of Vietnam",
+    "zh_cn": "存放国家银行款项",
+    "zh_tw": "存放國家銀行款項"
+  },
+  "cfb49": {
+    "en": "Increase/decrease in deposits with other credit institutions",
+    "zh_cn": "在其他信用机构存放款项增加/减少",
+    "zh_tw": "在其他信用機構存放款項增加/減少"
+  },
+  "cfb50": {
+    "en": "Increase/decrease in held-for-trading securities",
+    "zh_cn": "交易性金融资产增加/减少",
+    "zh_tw": "交易性金融資產增加/減少"
+  },
+  "cfb51": {
+    "en": "Increase/decrease in derivative financial instruments",
+    "zh_cn": "衍生金融工具增加/减少",
+    "zh_tw": "衍生金融工具增加/減少"
+  },
+  "cfb52": {
+    "en": "Increase/decrease in loans to customers",
+    "zh_cn": "客户贷款增加/减少",
+    "zh_tw": "客戶貸款增加/減少"
+  },
+  "cfb54": {
+    "en": "Increase/decrease in allowances for credit losses",
+    "zh_cn": "减值准备增加/减少",
+    "zh_tw": "減值準備增加/減少"
+  },
+  "cfb55": {
+    "en": "Increase/decrease in deposits with and loans to other credit institutions",
+    "zh_cn": "存放和拆放同业及其他金融机构款项增加/减少",
+    "zh_tw": "存放和拆放同業及其他金融機構款項增加/減少"
+  },
+  "cfb56": {
+    "en": "Increase/decrease in borrowings from the Government and the State Bank of Vietnam",
+    "zh_cn": "向政府和国家银行借款增加/减少",
+    "zh_tw": "向政府和國家銀行借款增加/減少"
+  },
+  "cfb57": {
+    "en": "Increase/decrease in deposits and borrowings from other credit institutions",
+    "zh_cn": "同业存放和拆入款项增加/减少",
+    "zh_tw": "同業存放和拆入款項增加/減少"
+  },
+  "cfb58": {
+    "en": "Increase/decrease in deposits from customers",
+    "zh_cn": "客户存款增加/减少",
+    "zh_tw": "客戶存款增加/減少"
+  },
+  "cfb59": {
+    "en": "Increase/decrease in entrusted funds",
+    "zh_cn": "委托投资资金增加/减少",
+    "zh_tw": "委託投資資金增加/減少"
+  },
+  "cfb60": {
+    "en": "Increase/decrease in entrusted funds from the Government and other credit institutions",
+    "zh_cn": "政府及其他信用机构委托投资资金增加/减少",
+    "zh_tw": "政府及其他信用機構委託投資資金增加/減少"
+  },
+  "cfb61": {
+    "en": "Increase/decrease in valuable papers issued",
+    "zh_cn": "已发行有价证券增加/减少",
+    "zh_tw": "已發行有價證券增加/減少"
+  },
+  "cfb62": {
+    "en": "Increase/decrease in interest and fees payable",
+    "zh_cn": "应付利息及费用增加/减少",
+    "zh_tw": "應付利息及費用增加/減少"
+  },
+  "cfb63": {
+    "en": "Increase/decrease in interest and fees receivable",
+    "zh_cn": "应收利息及费用增加/减少",
+    "zh_tw": "應收利息及費用增加/減少"
+  },
+  "cfb64": {
+    "en": "Net cash flows from operating activities before corporate income tax",
+    "zh_cn": "所得税前经营活动产生的现金流量净额",
+    "zh_tw": "所得稅前經營活動產生的現金流量淨額"
+  },
+  "cfb67": {
+    "en": "Payments from funds of credit institutions",
+    "zh_cn": "信用机构基金支出",
+    "zh_tw": "信用機構基金支出"
+  },
+  "cfb71": {
+    "en": "Cash receipts from recovery of bad debts written off",
+    "zh_cn": "收回已核销坏账收到的现金",
+    "zh_tw": "收回已核銷壞帳收到的現金"
+  },
+  "cfb72": {
+    "en": "Payments to employees and suppliers",
+    "zh_cn": "支付给员工和供应商的现金",
+    "zh_tw": "支付給員工和供應商的現金"
+  },
+  "cfb75": {
+    "en": "Interest and similar income received",
+    "zh_cn": "收到的利息及类似收入",
+    "zh_tw": "收到的利息及類似收入"
+  },
+  "cfb76": {
+    "en": "Interest and similar expenses paid",
+    "zh_cn": "支付的利息及类似支出",
+    "zh_tw": "支付的利息及類似支出"
+  },
+  "cfb77": {
+    "en": "Net income from foreign currencies and gold trading",
+    "zh_cn": "外汇及黄金交易净收入",
+    "zh_tw": "外匯及黃金交易淨收入"
+  },
+  "cfb78": {
+    "en": "Net income from securities trading",
+    "zh_cn": "证券交易净收入",
+    "zh_tw": "證券交易淨收入"
+  },
+  "cfb79": {
+    "en": "Net fee and commission income received",
+    "zh_cn": "收到的手续费及佣金收入",
+    "zh_tw": "收到的手續費及傭金收入"
+  },
+  "cfb80": {
+    "en": "Other income",
+    "zh_cn": "其他收入",
+    "zh_tw": "其他收入"
+  },
+  "cfb81": {
+    "en": "Other changes in operating assets and liabilities",
+    "zh_cn": "经营活动资产及负债的其他变动",
+    "zh_tw": "經營活動資產及負債的其他變動"
+  },
+  "cfb106": {
+    "en": "Cash receipts from recovery of bad debts written off",
+    "zh_cn": "收回已核销坏账收到的现金",
+    "zh_tw": "收回已核銷壞帳收到的現金"
+  },
+  "nob65": {
+    "en": "Total deposits",
+    "zh_cn": "吸收存款",
+    "zh_tw": "吸收存款"
+  },
+  "nob66": {
+    "en": "Loans to customers",
+    "zh_cn": "发放贷款及垫款",
+    "zh_tw": "發放貸款及墊款"
+  },
+  "nob151": {
+    "en": "Capital adequacy ratio (CAR)",
+    "zh_cn": "资本充足率 (CAR)",
+    "zh_tw": "資本充足率 (CAR)"
+  },
+  "rqq72": {
+    "en": "Earnings before interest and tax (EBIT)",
+    "zh_cn": "息税前利润 (EBIT)",
+    "zh_tw": "息稅前利潤 (EBIT)"
+  },
+  "rtq29": {
+    "en": "Net profit margin",
+    "zh_cn": "净利润率",
+    "zh_tw": "淨利潤率"
+  },
+  "rtq50": {
+    "en": "Credit growth",
+    "zh_cn": "信贷增长",
+    "zh_tw": "信貸成長"
+  },
+  "rtq51": {
+    "en": "Deposit growth",
+    "zh_cn": "存款增长",
+    "zh_tw": "存款成長"
+  },
+  "ryd3": {
+    "en": "Shares outstanding",
+    "zh_cn": "发行在外股份",
+    "zh_tw": "發行在外股份"
+  },
+  "ryd7": {
+    "en": "Book value per share (BVPS)",
+    "zh_cn": "每股账面价值 (BVPS)",
+    "zh_tw": "每股賬面價值 (BVPS)"
+  },
+  "ryd11": {
+    "en": "Market capitalization",
+    "zh_cn": "总市值",
+    "zh_tw": "總市值"
+  },
+  "ryd14": {
+    "en": "Earnings per share (EPS)",
+    "zh_cn": "每股收益 (EPS)",
+    "zh_tw": "每股盈餘 (EPS)"
+  },
+  "ryd21": {
+    "en": "Price-to-earnings ratio (P/E)",
+    "zh_cn": "市盈率 (P/E)",
+    "zh_tw": "本益比 (P/E)"
+  },
+  "ryd25": {
+    "en": "Price-to-book ratio (P/B)",
+    "zh_cn": "市净率 (P/B)",
+    "zh_tw": "股價淨值比 (P/B)"
+  },
+  "ryd26": {
+    "en": "Price-to-sales ratio (P/S)",
+    "zh_cn": "市销率 (P/S)",
+    "zh_tw": "股價營收比 (P/S)"
+  },
+  "ryd28": {
+    "en": "PEG ratio",
+    "zh_cn": "PEG比率",
+    "zh_tw": "PEG比率"
+  },
+  "ryd30": {
+    "en": "Enterprise value to EBITDA (EV/EBITDA)",
+    "zh_cn": "企业价值/息税折旧摊销前利润 (EV/EBITDA)",
+    "zh_tw": "企業價值/息稅折舊攤銷前利潤 (EV/EBITDA)"
+  },
+  "ryq1": {
+    "en": "Cash ratio",
+    "zh_cn": "现金比率",
+    "zh_tw": "現金比率"
+  },
+  "ryq2": {
+    "en": "Quick ratio",
+    "zh_cn": "速动比率",
+    "zh_tw": "速動比率"
+  },
+  "ryq3": {
+    "en": "Current ratio",
+    "zh_cn": "流动比率",
+    "zh_tw": "流動比率"
+  },
+  "ryq6": {
+    "en": "Borrowings-to-equity ratio",
+    "zh_cn": "借款与所有者权益比率",
+    "zh_tw": "借款與所有者權益比率"
+  },
+  "ryq10": {
+    "en": "Debt-to-equity ratio (D/E)",
+    "zh_cn": "负债与所有者权益比率",
+    "zh_tw": "負債與所有者權益比率"
+  },
+  "ryq12": {
+    "en": "Return on equity (ROE)",
+    "zh_cn": "净资产收益率 (ROE)",
+    "zh_tw": "股東權益報酬率 (ROE)"
+  },
+  "ryq14": {
+    "en": "Return on assets (ROA)",
+    "zh_cn": "总资产收益率 (ROA)",
+    "zh_tw": "總資產報酬率 (ROA)"
+  },
+  "ryq16": {
+    "en": "Days sales outstanding (DSO)",
+    "zh_cn": "应收账款周转天数",
+    "zh_tw": "應收帳款週轉天數"
+  },
+  "ryq18": {
+    "en": "Days inventory outstanding (DIO)",
+    "zh_cn": "存货周转天数",
+    "zh_tw": "存貨週轉天數"
+  },
+  "ryq20": {
+    "en": "Days payable outstanding (DPO)",
+    "zh_cn": "应付账款周转天数",
+    "zh_tw": "應付帳款週轉天數"
+  },
+  "ryq25": {
+    "en": "Gross profit margin",
+    "zh_cn": "毛利率",
+    "zh_tw": "毛利率"
+  },
+  "ryq27": {
+    "en": "EBIT margin",
+    "zh_cn": "息税前利润率 (EBIT利润率)",
+    "zh_tw": "息稅前利潤率 (EBIT利潤率)"
+  },
+  "ryq29": {
+    "en": "Net profit margin",
+    "zh_cn": "净利润率",
+    "zh_tw": "淨利潤率"
+  },
+  "ryq31": {
+    "en": "Total asset turnover",
+    "zh_cn": "总资产周转率",
+    "zh_tw": "總資產週轉率"
+  },
+  "ryq34": {
+    "en": "Revenue growth YoY",
+    "zh_cn": "营业收入同比增长率",
+    "zh_tw": "營業收入同比增長率"
+  },
+  "ryq39": {
+    "en": "Net profit growth YoY",
+    "zh_cn": "净利润同比增长率",
+    "zh_tw": "淨利潤同比增長率"
+  },
+  "ryq44": {
+    "en": "Net interest margin (NIM)",
+    "zh_cn": "净利息收益率 (NIM)",
+    "zh_tw": "淨利息收益率 (NIM)"
+  },
+  "ryq45": {
+    "en": "Yield on earning assets (YOE)",
+    "zh_cn": "生息资产收益率",
+    "zh_tw": "生息資產收益率"
+  },
+  "ryq46": {
+    "en": "Cost of funds (COF)",
+    "zh_cn": "资金成本 (COF)",
+    "zh_tw": "資金成本 (COF)"
+  },
+  "ryq47": {
+    "en": "Non-interest income to interest income ratio",
+    "zh_cn": "非利息收入与利息收入比率",
+    "zh_tw": "非利息收入與利息收入比率"
+  },
+  "ryq48": {
+    "en": "Cost-to-income ratio (CIR)",
+    "zh_cn": "成本收入比 (CIR)",
+    "zh_tw": "成本收入比 (CIR)"
+  },
+  "ryq54": {
+    "en": "Unused provisions",
+    "zh_cn": "未动用准备金",
+    "zh_tw": "未動用準備金"
+  },
+  "ryq55": {
+    "en": "Unused provisions",
+    "zh_cn": "未动用准备金",
+    "zh_tw": "未動用準備金"
+  },
+  "ryq56": {
+    "en": "Net fee margin",
+    "zh_cn": "净手续费率",
+    "zh_tw": "淨手續費率"
+  },
+  "ryq57": {
+    "en": "Loan-to-deposit ratio (LDR)",
+    "zh_cn": "贷存比 (LDR)",
+    "zh_tw": "貸存比 (LDR)"
+  },
+  "ryq58": {
+    "en": "Non-performing loan ratio (NPL ratio)",
+    "zh_cn": "不良贷款率 (NPL比率)",
+    "zh_tw": "不良貸款率 (NPL比率)"
+  },
+  "ryq59": {
+    "en": "Bad debt coverage ratio",
+    "zh_cn": "拨备覆盖率",
+    "zh_tw": "撥備覆蓋率"
+  },
+  "ryq60": {
+    "en": "Allowances for credit losses to outstanding loans ratio",
+    "zh_cn": "贷款损失准备与贷款余额比率",
+    "zh_tw": "貸款損失準備與貸款餘額比率"
+  },
+  "ryq61": {
+    "en": "Provision expense to outstanding loans ratio",
+    "zh_cn": "拨备费用占贷款比率",
+    "zh_tw": "撥備費用占貸款比率"
+  },
+  "ryq67": {
+    "en": "Net interest income growth",
+    "zh_cn": "净利息收入增长",
+    "zh_tw": "淨利息收入成長"
+  },
+  "ryq71": {
+    "en": "Financial leverage",
+    "zh_cn": "财务杠杆",
+    "zh_tw": "財務槓桿"
+  },
+  "ryq76": {
+    "en": "Return on invested capital (ROIC)",
+    "zh_cn": "投入资本回报率 (ROIC)",
+    "zh_tw": "投入資本報酬率 (ROIC)"
+  },
+  "ryq77": {
+    "en": "Interest coverage",
+    "zh_cn": "利息保障倍数",
+    "zh_tw": "利息保障倍數"
+  },
+  "ryq91": {
+    "en": "Fixed asset turnover ratio",
+    "zh_cn": "固定资产周转率",
+    "zh_tw": "固定資產週轉率"
+  },
+  "bsa53": {
+    "en": "Total assets",
+    "zh_cn": "资产总计",
+    "zh_tw": "資產總計"
+  },
+  "bsa54": {
+    "en": "Total liabilities",
+    "zh_cn": "负债合计",
+    "zh_tw": "負債合計"
+  },
+  "bsa55": {
+    "en": "Current liabilities",
+    "zh_cn": "流动负债",
+    "zh_tw": "流動負債"
+  },
+  "bsa56": {
+    "en": "Short-term borrowings and finance lease liabilities",
+    "zh_cn": "短期借款及融资租赁负债",
+    "zh_tw": "短期借款及融資租賃負債"
+  },
+  "bsa57": {
+    "en": "Short-term trade payables",
+    "zh_cn": "应付账款",
+    "zh_tw": "应付账款"
+  },
+  "bsa58": {
+    "en": "Short-term advances from customers",
+    "zh_cn": "预收账款",
+    "zh_tw": "預收帳款"
+  },
+  "bsa59": {
+    "en": "Taxes and other payables to the State",
+    "zh_cn": "应交税费",
+    "zh_tw": "應交稅費"
+  },
+  "bsa60": {
+    "en": "Payables to employees",
+    "zh_cn": "应付职工薪酬",
+    "zh_tw": "應付職工薪酬"
+  },
+  "bsa61": {
+    "en": "Short-term accrued expenses",
+    "zh_cn": "短期预提费用",
+    "zh_tw": "短期預提費用"
+  },
+  "bsa64": {
+    "en": "Current portion of long-term payables",
+    "zh_cn": "一年内到期的长期应付款",
+    "zh_tw": "一年內到期的長期應付款"
+  },
+  "bsa66": {
+    "en": "Short-term unearned revenue",
+    "zh_cn": "短期递延收入",
+    "zh_tw": "短期遞延收入"
+  },
+  "bsa67": {
+    "en": "Non-current liabilities",
+    "zh_cn": "非流动负债",
+    "zh_tw": "非流動負債"
+  },
+  "bsa70": {
+    "en": "Other non-current liabilities",
+    "zh_cn": "其他非流动负债",
+    "zh_tw": "其他非流動負債"
+  },
+  "bsa72": {
+    "en": "Other long-term payables",
+    "zh_cn": "其他长期应付款",
+    "zh_tw": "其他長期應付款"
+  },
+  "bsa76": {
+    "en": "Bonus and welfare fund",
+    "zh_cn": "奖励及福利基金",
+    "zh_tw": "獎勵及福利基金"
+  },
+  "bsa78": {
+    "en": "Shareholders' equity",
+    "zh_cn": "所有者权益",
+    "zh_tw": "所有者權益"
+  },
+  "bsa79": {
+    "en": "Capital and reserves",
+    "zh_cn": "资本及公积",
+    "zh_tw": "資本及公積"
+  },
+  "bsa80": {
+    "en": "Contributed capital / capital of credit institutions",
+    "zh_cn": "所有者投入资本 / 信用机构资金",
+    "zh_tw": "所有者投入資本 / 信用機構資金"
+  },
+  "bsa81": {
+    "en": "Contributed capital / share premium",
+    "zh_cn": "投入资本 / 股本溢价",
+    "zh_tw": "投入資本 / 股本溢價"
+  },
+  "bsa82": {
+    "en": "Share premium",
+    "zh_cn": "股本溢价",
+    "zh_tw": "股本溢價"
+  },
+  "bsa85": {
+    "en": "Exchange differences on translation",
+    "zh_cn": "外币报表折算差额",
+    "zh_tw": "外幣報表折算差額"
+  },
+  "bsa86": {
+    "en": "Investment and development fund",
+    "zh_cn": "发展投资基金",
+    "zh_tw": "發展投資基金"
+  },
+  "bsa88": {
+    "en": "Compulsory reserves",
+    "zh_cn": "法定盈余公积",
+    "zh_tw": "法定盈餘公積"
+  },
+  "bsa89": {
+    "en": "Other reserves",
+    "zh_cn": "其他所有者权益基金",
+    "zh_tw": "其他所有者權益基金"
+  },
+  "bsa90": {
+    "en": "Retained earnings",
+    "zh_cn": "未分配利润",
+    "zh_tw": "未分配盈餘"
+  },
+  "bsa96": {
+    "en": "Total liabilities and owners' equity",
+    "zh_cn": "负债和所有者权益总计",
+    "zh_tw": "負債及所有者權益總計"
+  },
+  "bsa210": {
+    "en": "Non-controlling interests",
+    "zh_cn": "非控制性权益",
+    "zh_tw": "非控制性權益"
+  },
+  "bsb97": {
+    "en": "Balances with the State Bank of Vietnam",
+    "zh_cn": "存放中央银行款项",
+    "zh_tw": "存放中央銀行款項"
+  },
+  "bsb98": {
+    "en": "Placements with other credit institutions",
+    "zh_cn": "存放同业款项",
+    "zh_tw": "存放同業款項"
+  },
+  "bsb99": {
+    "en": "Trading securities - net",
+    "zh_cn": "交易性金融资产净额",
+    "zh_tw": "交易性金融資產淨額"
+  },
+  "bsb100": {
+    "en": "Trading securities - gross",
+    "zh_cn": "交易性金融资产总额",
+    "zh_tw": "交易性金融資產總額"
+  },
+  "bsb101": {
+    "en": "Provisions for diminution in value of trading securities",
+    "zh_cn": "交易性金融资产减值准备",
+    "zh_tw": "交易性金融資產減損準備"
+  },
+  "bsb102": {
+    "en": "Derivative financial instruments",
+    "zh_cn": "衍生金融工具",
+    "zh_tw": "衍生性金融工具"
+  },
+  "bsb103": {
+    "en": "Net loans to customers",
+    "zh_cn": "客户贷款及垫款净额",
+    "zh_tw": "客戶貸款及墊款淨額"
+  },
+  "bsb104": {
+    "en": "Gross loans to customers",
+    "zh_cn": "客户贷款及垫款总额",
+    "zh_tw": "客戶貸款及墊款總額"
+  },
+  "bsb105": {
+    "en": "Provisions for losses on loans to customers",
+    "zh_cn": "客户贷款及垫款减值准备",
+    "zh_tw": "客戶貸款及墊款減損準備"
+  },
+  "bsb106": {
+    "en": "Investment securities",
+    "zh_cn": "投资性证券",
+    "zh_tw": "投資性證券"
+  },
+  "bsb107": {
+    "en": "Available-for-sale securities",
+    "zh_cn": "可供出售金融资产",
+    "zh_tw": "可供出售金融資產"
+  },
+  "bsb108": {
+    "en": "Held-to-maturity securities",
+    "zh_cn": "持有至到期投资",
+    "zh_tw": "持有至到期投資"
+  },
+  "bsb109": {
+    "en": "Provisions for diminution in value of investment securities",
+    "zh_cn": "投资性证券减值准备",
+    "zh_tw": "投資性證券減損準備"
+  },
+  "bsb110": {
+    "en": "Other assets",
+    "zh_cn": "其他资产",
+    "zh_tw": "其他資產"
+  },
+  "bsb111": {
+    "en": "Due to the Government and borrowings from the State Bank of Vietnam",
+    "zh_cn": "对政府及中央银行负债",
+    "zh_tw": "對政府及中央銀行負債"
+  },
+  "bsb112": {
+    "en": "Deposits and borrowings from other credit institutions",
+    "zh_cn": "同业存放及借款",
+    "zh_tw": "同業存放及借款"
+  },
+  "bsb113": {
+    "en": "Customer deposits",
+    "zh_cn": "客户存款",
+    "zh_tw": "客戶存款"
+  },
+  "bsb115": {
+    "en": "Grants, entrusted funds and loans at credit institution's risk",
+    "zh_cn": "委托投资及支持资金",
+    "zh_tw": "委託投資及支持資金"
+  },
+  "bsb116": {
+    "en": "Valuable papers issued",
+    "zh_cn": "已发行债务证券",
+    "zh_tw": "已發行債務證券"
+  },
+  "bsb117": {
+    "en": "Other liabilities",
+    "zh_cn": "其他负债",
+    "zh_tw": "其他負債"
+  },
+  "bsb118": {
+    "en": "Reserves of credit institutions",
+    "zh_cn": "金融机构各项基金",
+    "zh_tw": "金融機構各項基金"
+  },
+  "bsb121": {
+    "en": "Reserves of credit institutions",
+    "zh_cn": "金融机构各项基金",
+    "zh_tw": "金融機構各項基金"
+  },
+  "bsa178": {
+    "en": "Undistributed profit after tax for the current period",
+    "zh_cn": "本期未分配利润",
+    "zh_tw": "本期未分配盈餘"
+  },
+  "bss135": {
+    "en": "Receivables from securities trading activities",
+    "zh_cn": "应收证券交易款",
+    "zh_tw": "應收證券交易款"
+  },
+  "bss189": {
+    "en": "Long-term securities investments",
+    "zh_cn": "长期证券投资",
+    "zh_tw": "長期證券投資"
+  },
+  "bss212": {
+    "en": "Payment to payment support fund",
+    "zh_cn": "支付结算 support fund",
+    "zh_tw": "支付結算支持基金"
+  },
+  "bss214": {
+    "en": "Short-term financial assets",
+    "zh_cn": "短期金融资产",
+    "zh_tw": "短期金融資產"
+  },
+  "bss215": {
+    "en": "Margin loans",
+    "zh_cn": "融资融券贷款",
+    "zh_tw": "融資融券貸款"
+  },
+  "bss216": {
+    "en": "Available-for-sale (AFS) financial assets",
+    "zh_cn": "可供出售金融资产",
+    "zh_tw": "可供出售金融資產"
+  },
+  "bss217": {
+    "en": "Receivables (since 2016)",
+    "zh_cn": "应收款项 (2016年起)",
+    "zh_tw": "應收款項 (自2016)"
+  },
+  "bss224": {
+    "en": "Receivables from services provided by securities company",
+    "zh_cn": "应收证券公司提供服务款",
+    "zh_tw": "應收證券公司提供服務款"
+  },
+  "bss226": {
+    "en": "Provisions for impairment of receivables",
+    "zh_cn": "应收款项坏账准备",
+    "zh_tw": "應收款項備抵呆帳"
+  },
+  "bss227": {
+    "en": "Receivables from construction in progress / Short-term loans",
+    "zh_cn": "应收在建工程款 / 短期贷款",
+    "zh_tw": "應收在建工程款 / 短期貸款"
+  },
+  "bss231": {
+    "en": "Long-term investments",
+    "zh_cn": "长期投资",
+    "zh_tw": "長期投資"
+  },
+  "bss236": {
+    "en": "Other non-current assets",
+    "zh_cn": "其他非流动资产",
+    "zh_tw": "其他非流動資產"
+  },
+  "bss238": {
+    "en": "Bank borrowings",
+    "zh_cn": "银行借款",
+    "zh_tw": "銀行借款"
+  },
+  "bss252": {
+    "en": "Owners' invested capital",
+    "zh_cn": "所有者投入资本",
+    "zh_tw": "所有者投入資本"
+  },
+  "bss253": {
+    "en": "Financial reserve and operational development fund",
+    "zh_cn": "一般风险准备及交易风险准备",
+    "zh_tw": "一般風險準備及交易風險準備"
+  },
+  "bss254": {
+    "en": "Realized profit",
+    "zh_cn": "已实现利润",
+    "zh_tw": "Reflected realized profit"
+  },
+  "bss255": {
+    "en": "Unrealized profit",
+    "zh_cn": "未实现利润",
+    "zh_tw": "未實現利潤"
+  },
+  "otherAssetBank": {
+    "en": "Other bank assets",
+    "zh_cn": "银行其他资产",
+    "zh_tw": "銀行其他資產"
+  },
+  "otherAssetNonBank": {
+    "en": "Other assets",
+    "zh_cn": "其他资产",
+    "zh_tw": "其他資產"
+  },
+  "otherLiabilties": {
+    "en": "Other liabilities",
+    "zh_cn": "其他负债",
+    "zh_tw": "其他負債"
+  }
+}

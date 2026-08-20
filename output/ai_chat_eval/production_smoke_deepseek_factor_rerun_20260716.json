@@ -1,0 +1,72 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T10:51:28.123562+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "factor_ic_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "factor_ic_stock"
+        ],
+        "reason_code": "FACTOR_IC_STOCK_FACT_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 5661,
+            "output_tokens": 3200
+          },
+          "quantitative": {
+            "input_tokens": 6106,
+            "output_tokens": 1600
+          },
+          "manager": {
+            "input_tokens": 7648,
+            "output_tokens": 4800
+          }
+        },
+        "input_tokens": 19415,
+        "output_tokens": 9600
+      },
+      "selected_tools": [
+        "get_factor_ic_stock_snapshot"
+      ],
+      "output": "Model không tạo được phần tổng hợp cuối; chưa đủ bằng chứng để đưa ra kết luận.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

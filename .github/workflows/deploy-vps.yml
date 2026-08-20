@@ -1,0 +1,19 @@
+name: Deprecated Deploy VPS
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deprecated:
+    name: Deprecated deploy path
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stop and explain
+        run: |
+          echo "This workflow is intentionally disabled."
+          echo "Use the 'Deploy Direct VPS' workflow (deploy-prod.yml), which rsyncs the checked-out repository to /opt/tradingweb before running scripts/deploy_direct.sh."
+          exit 1

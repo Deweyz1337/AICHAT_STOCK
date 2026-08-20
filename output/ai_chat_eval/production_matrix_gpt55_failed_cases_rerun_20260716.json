@@ -1,0 +1,137 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T10:41:27.356392+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "comparison_ssi_vnd",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "comparison",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI",
+          "VND"
+        ],
+        "capability_requests": [
+          "valuation",
+          "factor_ic_stock"
+        ],
+        "reason_code": "compare_two_resolved_vietnam_equity_tickers_on_current_valuation_and_factor_ic"
+      },
+      "answer_state": "conditional",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 742,
+            "output_tokens": 71
+          },
+          "manager": {
+            "input_tokens": 5865,
+            "output_tokens": 710
+          },
+          "verifier": {
+            "input_tokens": 9238,
+            "output_tokens": 1289
+          }
+        },
+        "input_tokens": 15845,
+        "output_tokens": 2070
+      },
+      "selected_tools": [
+        "get_fundamentals",
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_factor_ic_stock_snapshot"
+      ],
+      "output": "Đây là góc nhìn theo dõi có điều kiện; hệ thống chưa đưa ra thiên hướng mua/bán chắc chắn.\n\nTín hiệu đã kiểm chứng:\n- Cơ bản: Symmetric comparison evidence collected for SSI, VND\n- Định lượng: Symmetric comparison evidence collected for SSI, VND\n\nBằng chứng hiện tại mâu thuẫn hoặc đã cũ hơn chính sách tươi mới — chuyển sang trạng thái theo dõi (watchlist), chưa đủ để khẳng định thiên hướng. (SYNTHESIS_EVIDENCE_MISMATCH)\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "news_policy_vietnam_market",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "news",
+        "freshness": "latest_news",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "news_research",
+          "macro_context"
+        ],
+        "reason_code": "asks_for_latest_policy_news_affecting_vietnam_stock_market"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 599,
+            "output_tokens": 61
+          },
+          "market_macro": {
+            "input_tokens": 3604,
+            "output_tokens": 510
+          },
+          "news_industry": {
+            "input_tokens": 2405,
+            "output_tokens": 741
+          },
+          "manager": {
+            "input_tokens": 5153,
+            "output_tokens": 1070
+          }
+        },
+        "input_tokens": 11761,
+        "output_tokens": 2382
+      },
+      "selected_tools": [
+        "search_web_news",
+        "get_macro_series"
+      ],
+      "output": "VN_MACRO — 2026-05-01:\n- **USD Sell Rate Free Market:** 26,530 VND/USD\n- **USD Sell Rate VCB:** 26,389 VND/USD\n\nNguồn: core_macro.macro_observation_fact.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

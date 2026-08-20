@@ -1,0 +1,8 @@
+[
+ {"case":"en_company_name","locale":"en","text":"Which industry does FPT belong to?","expected_capability":"company_profile_comparison","allowed_states":["full"],"require_evidence":true,"required_text":"FPT Corporation"},
+ {"case":"en_event_title","locale":"en","text":"Dividend history of FPT","expected_capability":"corporate_action_history","allowed_states":["full"],"require_evidence":true,"required_text":"Cash dividend"},
+ {"case":"cn_company_name","locale":"zh-CN","text":"FPT 属于哪个行业？","expected_capability":"company_profile_comparison","allowed_states":["full"],"require_evidence":true,"required_text":"FPT 技术发展投资"},
+ {"case":"cn_event_title","locale":"zh-CN","text":"FPT 股息历史","expected_capability":"corporate_action_history","allowed_states":["full"],"require_evidence":true,"required_text":"现金股息"},
+ {"case":"tw_company_name","locale":"zh-TW","text":"FPT 屬於哪個產業？","expected_capability":"company_profile_comparison","allowed_states":["full"],"require_evidence":true,"required_text":"FPT 技術發展投資"},
+ {"case":"tw_event_title","locale":"zh-TW","text":"FPT 股利歷史","expected_capability":"corporate_action_history","allowed_states":["full"],"require_evidence":true,"required_text":"現金股息"}
+]

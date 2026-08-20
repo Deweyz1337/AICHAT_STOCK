@@ -1,0 +1,92 @@
+﻿name_vi,name_cn,name_tw
+name,名称,名稱
+I. DOANH THU HOẠT ĐỘNG,I. 营业收入,I. 營業收入
+1.1. Lãi từ các tài sản tài chính ghi nhận thông qua lãi/lỗ (FVTPL),1.1. 以公允价值计量且其变动计入当期损益的金融资产收益,1.1. 以公允價值計量且其變動計入當期損益的金融資產收益
+a. Lãi bán các tài sản tài chính,a. 出售金融资产收益,a. 出售金融資產收益
+b. Chênh lệch tăng đánh giá lại các TSTC thông qua lãi/lỗ,b. 以公允价值计量且其变动计入当期损益的金融资产重估增值,b. 以公允價值計量且其變動計入當期損益的金融資產重估增值
+"c. Cổ tức, tiền lãi phát sinh từ tài sản tài chính PVTPL",c. 以公允价值计量且其变动计入当期损益的金融资产产生的股息、利息,c. 以公允價值計量且其變動計入當期損益的金融資產所產生的股利、利息
+d. Chênh lệch giảm do đánh giá lại phải trả chứng quyền đang lưu hành,d. 因重估已发行权证负债而产生的估值减少,d. 因重估已發行權證負債而產生的估值減少
+1.2. Lãi từ các khoản đầu tư nắm giữ đến ngày đáo hạn (HTM),1.2. 持有至到期投资利息收益,1.2. 持有至到期投資利息收益
+1.3. Lãi từ các khoản cho vay và phải thu,1.3. 贷款及应收款项利息收益,1.3. 貸款及應收款項利息收益
+1.4. Lãi từ các tài sản tài chính sẵn sàng để bán (AFS),1.4. 可供出售金融资产收益,1.4. 可供出售金融資產收益
+1.5. Lãi từ các công cụ phái sinh phòng ngừa rủi ro,1.5. 套期保值衍生工具收益,1.5. 避險衍生工具收益
+1.6. Doanh thu môi giới chứng khoán,1.6. 证券经纪业务收入,1.6. 證券經紀業務收入
+"- Doanh thu hoạt động đầu tư chứng khoán, góp vốn",- 证券自营、投资业务收入,- 證券自營、投資業務收入
+"1.7. Doanh thu bảo lãnh phát hành, đại lý phát hành chứng khoán",1.7. 证券承销与保荐、证券代理发行收入,1.7. 證券承銷與保薦、證券代理發行收入
+- Doanh thu quản lý danh mục đầu tư cho  người uỷ thác đầu tư,- 受托投资管理业务收入,- 受託投資管理業務收入
+1.8. Doanh thu hoạt động tư vấn,1.8. 财务顾问业务收入,1.8. 財務顧問業務收入
+1.9. Doanh thu hoạt động ủy thác đấu giá,1.9. 拍卖、受托业务收入,1.9. 拍賣、受託業務收入
+1.10. Doanh thu lưu ký chứng khoán,1.10. 证券存管业务收入,1.10. 證券存管業務收入
+- Doanh thu cho thuê sử dụng tài sản,- 资产出租收入,- 資產出租收入
+1.11. Thu nhập hoạt động khác,1.11. 其他业务收入,1.11. 其他業務收入
+Các khoản giảm trừ doanh thu,营业收入扣减项,營業收入扣減項
+Cộng doanh thu hoạt động (01->11),营业收入合计 (01->11),營業收入合計 (01->11)
+Doanh thu thuần,营业收入净额,營業收入淨額
+II. CHI PHÍ HOẠT ĐỘNG,II. 营业支出,II. 營業支出
+2.1. Lỗ các tài sản tài chính ghi nhận thông qua lỗ (FVTPL),2.1. 以公允价值计量且其变动计入当期损益的金融资产损失,2.1. 以公允價值計量且其變動計入當期損益的金融資產損失
+a. Lỗ bán các tài sản tài chính,a. 出售金融资产损失,a. 出售金融資產損失
+b. Chênh lệch giảm đánh giá lại các TSTC thông qua lãi/lỗ,b. 以公允价值计量且其变动计入当期损益的金融资产重估减值,b. 以公允價值計量且其變動計入當期損益的金融資產重估減損
+c. Chi phí giao dịch mua các tài sản tài chính (FVTPL),c. 购买以公允价值计量且其变动计入当期损益的金融资产的交易费用,c. 購買以公允價值計量且其變動計入當期損益的金融資產的交易費用
+d. Chênh lệch tăng do đánh giá lại phải trả chứng quyền đang lưu hành,d. 因重估已发行权证负债而产生的估值增加,d. 因重估已發行權證負債而產生的估值增加
+2.2. Lỗ các khoản đầu tư năm giữ đến ngày đáo hạn (HTM),2.2. 持有至到期投资损失,2.2. 持有至到期投資損失
+"2.3. Chi phí lãi vay, lỗ từ các khoản cho vay và phải thu",2.3. 借款利息支出、贷款及应收款项损失,2.3. 借款利息支出、貸款及應收款項損失
+2.4 Lỗ bán các tài sản tài chính sẵn sàng để bán (AFS),2.4 出售可供出售金融资产损失,2.4 出售可供出售金融資產損失
+"Chi phí dự phòng TSTC, xử lý tổn thất các khoản phải thu khó đòi và lỗ suy giảm TSTC và chi phí đi vay của các khoản cho vay",金融资产减值准备、坏账核销损失、金融资产减值损失及贷款资金成本,金融資產減損準備、壞帳核銷損失、金融資產減損損失及貸款資金成本
+2.5. Lỗ từ các tài sản tài chính phái sinh phòng ngừa rủi ro,2.5. 套期保值衍生工具损失,2.5. 避險衍生工具損失
+2.6. Chi phí hoạt động tự doanh,2.6. 自营业务支出,2.6. 自營業務支出
+2.7. Chi phí môi giới chứng khoán,2.7. 证券经纪业务支出,2.7. 證券經紀業務支出
+"2.8. Chi phí hoạt động bảo lãnh, đại lý phát hành chứng  khoán",2.8. 证券承销与保荐、证券代理发行业务支出,2.8. 證券承銷與保薦、證券代理發行業務支出
+2.9. Chi phí tư vấn,2.9. 财务顾问业务支出,2.9. 財務顧問業務支出
+"2.10. Chi phí hoạt động đấu giá, ủy thác",2.10. 拍卖、受托业务支出,2.10. 拍賣、受託業務支出
+2.11. Chi phí lưu ký chứng khoán,2.11. 证券存管业务支出,2.11. 證券存管業務支出
+2.12. Chi phí khác,2.12. 其他业务支出,2.12. 其他業務支出
+"Trong đó: Chi phí sửa lỗi giao dịch chứng khoán, lỗi khác",其中：证券交易差错、其他差错支出,其中：證券交易錯誤、其他錯誤支出
+- Chi phí trực tiếp hoạt động kinh doanh chứng khoán,- 证券业务直接支出,- 證券業務直接支出
+- Chi phí dự phòng chứng khoán,- 证券业务准备金,- 證券業務準備金
+Cộng chi phí hoạt động (21->33),营业支出合计 (21->33),營業支出總計 (21->33)
+Lợi nhuận gộp của hoạt động kinh doanh,营业毛利,營業毛利
+III. DOANH THU HOẠT ĐỘNG TÀI CHÍNH,III. 财务收入,III. 財務收入
+3.1. Chênh lệch lãi tỷ giá hối đoái đã và chưa thực hiện,3.1. 已实现及未实现汇兑收益,3.1. 已實現及未實現匯兌收益
+"3.2. Doanh thu, dự thu cổ tức, lãi tiền gửi không cố định phát sinh trong kỳ",3.2. 本期应收及预收股息、非固定存款利息收入,3.2. 本期應收及預收股利、非固定存款利息收入
+"3.3. Lãi bán, thanh lý các khoản đầu tư vào công ty con, liên kết, liên doanh",3.3. 出售、清算对子公司、联营、合营企业投资收益,3.3. 出售、清算對子公司、聯營、合營企業投資收益
+3.4. Doanh thu khác về đầu tư,3.4. 其他投资收入,3.4. 其他投資收入
+Cộng doanh thu hoạt động tài chính (41->44),财务收入合计 (41->44),財務收入總計 (41->44)
+IV. CHÍ PHÍ TÀI CHÍNH,IV. 财务支出,IV. 財務支出
+4.1. Chênh lệch lỗ tỷ giá hối đoái đã và chưa thưc hiện,4.1. 已实现及未实现汇兑损失,4.1. 已實現及未實現匯兌損失
+4.2. Chi phí lãi vay,4.2. 借款利息支出,4.2. 借款利息支出
+"4.3. Lỗ bán, thanh lý các khoản đầu tư vào công ty con, liên kết, liên doanh",4.3. 出售、清算对子公司、联营、合营企业投资损失,4.3. 出售、清算對子公司、聯營、合營企業投資損失
+4.4. Chi phí đầu tư khác,4.4. 其他投资支出,4.4. 其他投資支出
+Cộng chi phí tài chính (51->54),财务支出合计 (51->54),財務支出總計 (51->54)
+V. CHI PHÍ BÁN HÀNG,V. 销售费用,V. 銷售費用
+VI. CHI PHÍ QUẢN LÝ CÔNG TY CHỨNG KHOÁN,VI. 证券公司管理费用,VI. 證券公司管理費用
+VII. KẾT QUẢ HOẠT ĐỘNG,VII. 营业利润（营业外收支前）,VII. 營業利潤（營業外收支前）
+VIII. THU NHẬP KHÁC VÀ CHI PHÍ KHÁC,VIII. 营业外收入与营业外支出,VIII. 營業外收入與營業外支出
+8.1. Thu nhập khác,8.1. 营业外收入,8.1. 營業外收入
+8.2. Chi phí khác,8.2. 营业外支出,8.2. 營業外支出
+Cộng kết quả hoạt động khác,营业外收支净额合计,營業外收支淨額合計
+"Lãi/lỗ từ công ty liên doanh, liên kết",联营、合营企业损益份额,聯營、合營企業損益份額
+IX. TỔNG LỢI NHUẬN KẾ TOÁN TRƯỚC THUẾ,IX. 会计利润总额（税前）,IX. 會計利潤總額（稅前）
+9.1. Lợi nhuận đã thực hiện,9.1. 已实现利润,9.1. 已實現利潤
+9.2. Lợi nhuận chưa thực hiện,9.2. 未实现利润,9.2. 未實現利潤
+X. CHI PHÍ THUẾ THU NHẬP DOANH NGHIỆP,X. 企业所得税费用,X. 企業所得稅費用
+10.1. Chi phí thuế TNDN hiện hành,10.1. 当期所得税费用,10.1. 當期所得稅費用
+10.2. Chi phí thuế TNDN hoãn lại,10.2. 递延所得税费用,10.2. 遞延所得稅費用
+XI.  LỢI NHUẬN KẾ TOÁN SAU THUẾ TNDN,XI. 企业所得税税后会计利润,XI. 企業所得稅稅後會計利潤
+11.1. Lợi nhuận sau thuế phân bổ cho chủ sở hữu,11.1. 分配给所有者的税后利润,11.1. 分配給所有者的稅後利潤
+"11.2. Lợi nhuận sau thuế trích các Quỹ (Quỹ dự trữ điều lệ, Quỹ Dự phòng tài chính và rủi ro nghề nghiệp theo quy định của Điều lệ Công ty là %)",11.2. 计提各项基金后的税后利润 (按公司章程规定计提法定储备基金、财务及职业风险准备基金 %),11.2. 提列各項基金後的稅後利潤 (依公司章程規定提列法定儲備基金、財務及職業風險準備基金 %)
+11.3.  Lợi nhuận thuần phân bổ cho  lợi ích cổ đông không kiểm soát,11.3. 分配给非控制性权益的净利润,11.3. 分配給非控制性權益的淨利潤
+XII. THU NHẬP (LỖ) TOÀN DIỆN KHÁC SAU THUẾ TNDN,XII. 企业所得税税后其他综合收益（损失）,XII. 企業所得稅稅後其他綜合收益（損失）
+12.1. Lãi/(Lỗ) từ đánh giá lại các khoản đầu tư giữ đến ngày đáo hạn,12.1. 持有至到期投资重估损益,12.1. 持有至到期投資重估損益
+12.2.Lãi/(Lỗ) từ đánh giá lại các tài sản tài chính sẵn sàng để bán,12.2. 可供出售金融资产重估损益,12.2. 可供出售金融資產重估損益
+"12.3. Lãi (lỗ) toàn diện khác được chia từ hoạt động đầu tư vào công ty con, đầu tư liên kết, liên doanh",12.3. 从对子公司、联营、合营企业投资活动中分得的其他综合收益（损失）,12.3. 從對子公司、聯營、合營企業投資活動中分得的其他綜合收益（損失）
+12.4. Lãi/(Lỗ) từ đánh giá lại các công cụ tài chính phái sinh,12.4. 金融衍生工具重估损益,12.4. 金融衍生性工具重估損益
+12.5. Lãi/(lỗ) chênh lệch tỷ giá của hoạt động tại nước ngoài,12.5. 境外经营汇兑差额损益,12.5. 境外經營匯兌差額損益
+"12.6. Lãi, lỗ từ các khoản đầu tư vào công ty con. Công ty liên kết, liên doanh chưa chia",12.6. 对子公司、联营、合营企业投资的未分配损益,12.6. 對子公司、聯營、合營企業投資的未分配損益
+"12.7. Lãi, lỗ đánh giá công cụ phái sinh",12.7. 衍生工具估值损益,12.7. 衍生性工具估值損益
+"12.8. Lãi, lỗ đánh giá lại tài sản cố định theo mô hình giá trị hợp lý",12.8. 按公允价值模式重估固定资产损益,12.8. 以公允價值模式重估固定資產損益
+Tổng thu nhập toàn diện,综合收益总额,綜合收益總額
+Thu nhập toàn diện phân bổ cho chủ sở hữu,归属于所有者的综合收益,歸屬於所有者的綜合收益
+Thu nhập toàn diện phân bổ cho cổ đông không nắm quyền kiểm soát,归属于非控制性权益的综合收益,歸屬於非控制性權益的綜合收益
+XIII. THU NHẬP THUẦN TRÊN CỔ PHIẾU PHỔ THÔNG,XIII. 普通股每股净收益,XIII. 普通股每股淨收益
+13.1.Lãi cơ bản trên cổ phiếu (Đồng/1 cổ phiếu) (VNÐ),13.1. 基本每股收益 (盾/股),13.1. 基本每股盈餘 (盾/股)
+13.2.Thu nhập pha loãng trên cổ phiếu (Đồng/1 cổ phiếu),13.2. 稀释每股收益 (盾/股),13.2. 稀釋每股盈餘 (盾/股)

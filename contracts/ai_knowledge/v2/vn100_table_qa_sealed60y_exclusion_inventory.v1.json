@@ -1,0 +1,3387 @@
+{
+  "schema": "r2-sealed60x-exclusion-inventory/v1",
+  "prior_catalogs": [
+    "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_golden.v1.json",
+    "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_fresh50.v1.json",
+    "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_postfix_fresh.v1.json",
+    "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_fresh60_sector_holdout.v1.json",
+    "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_sealed60x.v1.json"
+  ],
+  "normalized_question_count": 345,
+  "material_target_count": 245,
+  "cell_id_count": 149,
+  "normalized_questions": [
+    "ba dong tien cua acb",
+    "bat dong san hang hoa cua dxs tai ngay 31 12 2025 la bao nhieu",
+    "cac khoan gia tri con lai cuoi ky trong bang tai san co dinh anv",
+    "cac khoan phai thu ben lien quan cuoi ky cua dxg gom nhung gi",
+    "cap nhat giup toi nim cir ty le no xau va ty le bao phu no xau cua acb o ky cong bo moi nhat",
+    "chenh lech nguyen gia phuong tien van tai anv cuoi ky so voi dau ky",
+    "cho toi cac ma co loi suat co tuc tien mat lich su cao nhat de tu tim hieu them",
+    "cho toi cac so lieu cua phien giao dich gan day nhat vn index tang giam so ma tang giam va gia tri khop lenh",
+    "cho toi diem dong cua vn index so co phieu tang giam va thanh khoan cua phien vua qua",
+    "cho vay giao dich ky quy cua fts trong thuyet minh cac khoan cho vay va phai thu quy 1 2026 la bao nhieu",
+    "cho vay khac cua ctg tai ngay 31 12 2025 la bao nhieu theo thuyet minh cho vay khach hang",
+    "chung khoan kinh doanh da niem yet cua hdb trong thuyet minh quy 1 2026 la bao nhieu",
+    "co catalyst hoac rui ro tin tuc moi nao lien quan den fpt can theo doi",
+    "co chinh sach hoac quy dinh moi nao co the la catalyst hay rui ro cho nhom ngan hang niem yet viet nam",
+    "co thay doi chinh sach hoac catalyst nganh cong nghe nao gan day la rui ro hay co hoi dang theo doi doi voi fpt",
+    "co thay doi quy dinh hop dong lon hoac catalyst nao trong nganh cong nghe gan day dang theo doi doi voi fpt khong",
+    "co tin tuc hoac chinh sach moi nao cua nganh dien co the anh huong cac doanh nghiep niem yet viet nam",
+    "co tin tuc hoac chinh sach moi nao dang chu y voi nganh ngan hang niem yet viet nam khong",
+    "co tuc tien mat cao nhat hien tai la ma nao va toi can luu y gi truoc khi mua chi vi co tuc",
+    "cong cu dung cu cua dxs trong thuyet minh hang ton kho quy 1 2026 co gia tri bao nhieu",
+    "cong cu dung cu ton kho cua hdg tai ngay 31 03 2026 la bao nhieu",
+    "cong cu dung cu ton kho cua hhv tai ngay 31 03 2026 co gia tri bao nhieu",
+    "cong hai khoan co phieu chua niem yet va co phieu chua niem yet khac cua ssi tai so cuoi ky gia goc vnd trong bang 7 2 tai san tai chinh afs",
+    "cong nguyen lieu vat lieu voi hang hoa ton kho cua vnm tai 31 03 2026",
+    "dan nguon o nguyen gia cuoi ky phuong tien van tai anv",
+    "danh gia hpg theo huong mua giu hay chi theo doi dua tren co ban factor ic va ky thuat kem cac dieu kien phu dinh ket luan",
+    "danh gia trien vong ma abcd tren san viet nam dua tren co ban va ky thuat",
+    "dat acb canh tcb p b roe nim va cir o cung basis bao cao gan nhat khac nhau the nao",
+    "dat vnm canh hpg theo bien loi nhuan gop roe va p e cua ky du lieu gan nhat de toi tu danh gia",
+    "dau gach ngang o chung khoan kinh doanh hdb co phai bang 0 khong",
+    "dau gach o phuong tien van tai thuoc dong dau tu xay dung co ban hoan thanh cua mwg co dong nghia so 0 khong",
+    "dinh gia fpt hien tai",
+    "doanh thu bo phan cong nghe cua fpt quy 1 2026 la bao nhieu",
+    "doanh thu theo tung bo phan cua fpt quy 1 2026",
+    "doi chieu hang hoa ton kho vnm tu 01 01 2026 toi 31 03 2026 va cho biet muc chenh lech",
+    "doi chieu tai 3 10 phai tra cho cac hoat dong giao dich chung khoan cua hcm phai tra nha dau tu tien mua chung quyen co bao dam thay doi the nao tu tai ngay 31 12 2025 vnd sang tai ngay 31 03 2026 vnd",
+    "doi chieu tai 6 1 chung khoan no cua ssb trai phieu do cac to chuc kinh te trong nuoc phat hanh thay doi the nao tu 31 12 2025 trieu dong sang 31 03 2026 trieu dong",
+    "doi chieu tai 8 hang ton kho cua vre nguyen lieu vat lieu thay doi the nao tu tai 31 12 2025 gia goc sang tai 31 03 2026 gia goc",
+    "doi chieu tong ton kho sab dau nam 2026 va cuoi thang 3 2026",
+    "dong tien kinh doanh cua acb",
+    "du no cho vay nganh xay dung cua hdb cuoi quy 1 2026 la bao nhieu",
+    "du no cho vay nganh xay dung tai vpb ngay 31 03 2026 dat bao nhieu",
+    "du phong rui ro cho vay nhom 1 no du tieu chuan cua ssb trong thuyet minh quy 1 2026 la bao nhieu",
+    "du phong rui ro cho vay theo tung nhom no cua ssb",
+    "dua tren bang 20 doanh thu cho phan bo cua vre tong cong thay doi the nao tu tai 31 12 2025 sang tai 31 03 2026",
+    "dua tren bang i rui ro tin dung cua vcb tien gui thay doi the nao tu 31 12 2025 trieu vnd da kiem toan sang 31 3 2026 trieu vnd",
+    "dua tren du lieu lai suat va tang truong tin dung moi nhat cung cac chinh sach gan day trien vong loi nhuan nganh ngan hang niem yet viet nam trong 6 thang toi ra sao neu ro fact suy luan va rui ro",
+    "dua tren vn index breadth va thanh khoan moi nhat thi truong dang risk on risk off hay phan ky hay neu gioi han cua ket luan",
+    "dua vao diem so vn index breadth va gia tri giao dich moi nhat thi truong dang risk on risk off hay co phan ky",
+    "eps khac gi voi loi nhuan sau thue va nha dau tu moi nen dung chi tieu nao truoc",
+    "eps la gi va tai sao eps tang chua chac co phieu viet nam da dang mua hon",
+    "factor ic",
+    "factor ic cua ssi hien o nhom nao trong vn100 va toi nen dien giai no ra sao",
+    "factor ic hien co dang bao phu fpt the nao va cac tin hieu nao dang luu y",
+    "factor ic hien dang bao phu fpt the nao va cac factor nao dong gop dang chu y",
+    "gia co phieu acb",
+    "gia co phieu xxx",
+    "gia goc hang hoa ton kho cua ctr tai dau nam 2026 la bao nhieu",
+    "gia goc hang hoa ton kho cua dpm tai ngay 01 01 2026 la bao nhieu",
+    "gia goc thanh pham ton kho msn ngay 31 03 2026 la bao nhieu trieu dong",
+    "gia tri con lai cuoi ky cua nha cua anv",
+    "gia tri ton kho cua du an khu do thi phuc ninh tai ngay 31 12 2025 cua kbc la bao nhieu",
+    "gia tri trai phieu trong chung khoan kinh doanh cua bvh ngay 31 03 2026 dang de dau gach co the tra loi la 0 khong",
+    "giai thich p b cho nha dau tu moi",
+    "hang hoa khac trong ton kho mwg cuoi quy 1 2026 co gia tri bao nhieu",
+    "hang hoa ton kho cua baf tai ngay 31 03 2026 la bao nhieu",
+    "hang hoa ton kho cua dgw tang hay giam tu dau nam den cuoi quy 1 2026",
+    "hang hoa ton kho cua dxg tai ngay 31 12 2025 la bao nhieu",
+    "hang hoa ton kho cua gas tai ngay 01 01 2026 la bao nhieu",
+    "hang hoa ton kho cua gee tai dau nam 2026 co gia tri bao nhieu",
+    "hang hoa ton kho cua gex tai ngay 01 01 2026 la bao nhieu",
+    "hang hoa ton kho cua hdc tai ngay 31 03 2026 la bao nhieu",
+    "hang hoa ton kho cua kdc tai ngay 31 12 2025 la bao nhieu",
+    "hang hoa ton kho dau nam 2026 cua cmg la bao nhieu",
+    "hang hoa ton kho msn bien dong the nao giua dau nam va het quy 1 2026",
+    "hao mon luy ke dau ky cua tai san co dinh vo hinh khac tai evf la bao nhieu",
+    "hao mon luy ke do thanh ly phan mem vi tinh cua tcb trong quy 1 2026 la bao nhieu",
+    "hay phan tich kha nang sinh loi",
+    "hay tao danh sach tham khao co phieu hose co p e thap hon 10 va von hoa du lon de nghien cuu tiep",
+    "hay tinh tong vay ngan hang thuyet minh so 22 1 va vay ngan hang thuyet minh so 22 2 cua kdh tai ngay 31 thang 03 nam 2026 trong bang 22 vay",
+    "hay tom tat cac gia tri b dai han khac b dai han cong a ngan han khac trong 9 cac khoan phai thu khac cua vpl tai so dau nam trieu vnd",
+    "hay tom tat cac gia tri c phai nop cong b phai thu cong c phai nop khac trong 14 thue va cac khoan phai thu phai nop nha nuoc cua hsg tai tai ngay 30 9 2025 br vnd",
+    "hay tom tat cac gia tri chung chi quy bvpf chung chi quy khac chung chi quy bvbf trong 14 1 chung khoan kinh doanh cua bvh tai ngay 31 thang 12 nam 2024 gia goc",
+    "hay tom tat cac gia tri long term total short term total long term others trong 16 prepaid expenses cua dbc tai ending balance",
+    "hay tom tat cac gia tri nguyen gia so dau nam nguyen gia so cuoi ky nguyen gia tang trong ky trong 10 bat dong san dau tu cua scs tai cong",
+    "hom qua thi truong chung khoan viet nam tang hay giam va dieu do co y nghia gi",
+    "hpg ky gan nhat co ba dong tien tu hoat dong kinh doanh dau tu va tai chinh la bao nhieu neu thieu so nao hay noi ro",
+    "hpg ky gan nhat co dong tien tu hoat dong kinh doanh dau tu va tai chinh la bao nhieu neu thieu so nao hay noi ro",
+    "ket qua kinh doanh nam 2025 cua ssi the nao",
+    "khai niem dong tien tu hoat dong kinh doanh la gi",
+    "khoan giam khac cua co phieu quy cts trong bang bien dong von la dau gach co the coi bang 0 khong",
+    "khoan giam vay va no thue tai chinh cua bmp quy 1 2026 duoc ghi dau gach dau nay co phai so 0 khong",
+    "khoan phai thu cong ty co phan dau tu phat trien do thi a t binh duong cua dxg trong thuyet minh quy 1 2026 la bao nhieu",
+    "khoan phai thu cong ty tnhh tap doan dau tu hoa sen cua hsg trong thuyet minh nam 2025 la bao nhieu",
+    "khoan phai thu tap doan hoa sen thay doi the nao tu dau ky den cuoi ky",
+    "khoan thanh ly thiet bi van phong trong hao mon luy ke cua hag la dau gach co the ket luan bang 0 khong",
+    "khoan thue va cac khoan phai nop nha nuoc ngan han dau nam cua dbc la bao nhieu",
+    "khoan ton kho khac cua ctd tai ngay 30 06 2025 la bao nhieu",
+    "khoan ton kho khac cua dig tai dau ky 01 01 2026 la bao nhieu",
+    "khoi ngoai gan day dang mua ban rong the nao tren thi truong viet nam",
+    "khoi ngoai o phien gan nhat dang mua rong hay ban rong tren thi truong viet nam",
+    "khoi ngoai o phien gan nhat mua rong hay ban rong tren thi truong viet nam",
+    "lai suat va tang truong tin dung moi nhat trong database dang o muc nao chi neu du lieu va ky quan sat",
+    "lay chuoi cpi va usd vnd moi nhat trong co so du lieu ghi ro ky quan sat va nguon",
+    "lich su co tuc fpt",
+    "lnst cua acb",
+    "lnst cua fpt",
+    "loc co phieu",
+    "loc co phieu roe 15 va p e 12",
+    "loc co phieu roe 90",
+    "loc giup toi cac co phieu hose co p b duoi 1 5 de nghien cuu them",
+    "loc mot shortlist co phieu hose co p b duoi 1 2 de toi nghien cuu dinh gia tiep",
+    "loi nhuan trong nam phan bo vao quy khac thuoc von chu so huu cua bsr la dau gach co duoc hieu la 0 khong",
+    "ma nao dang co loi suat co tuc tien mat 12 thang cao nhat va vi sao khong nen mua chi vi con so do",
+    "may moc va thiet bi cua baf duoc ghi nhan the nao trong thuyet minh tai san co dinh huu hinh quy 1 2026",
+    "mbb khac vcb o chat luong sinh loi va dinh gia nhu the nao dung so lieu gan nhat giai thich cac khoang trong du lieu thay vi suy doan",
+    "mbb khac vcb o p b roe nim va cir cua ky gan nhat nhu the nao",
+    "mbb ky gan nhat co thu nhap lai thuan tang truong tin dung va chat luong tai san nhu the nao",
+    "mbb o ky gan nhat co thu nhap lai thuan du no khach hang tien gui khach hang va chi phi du phong tin dung la bao nhieu",
+    "nguoi moi nen hieu xu huong gia rsi va ma50 hien tai cua hpg nhu the nao",
+    "nguoi moi nen hieu xu huong gia va ky thuat hien tai cua hpg nhu the nao",
+    "nguyen gia cuoi ky phuong tien van tai anv la bao nhieu",
+    "nguyen gia dau ky cua nha cua anv",
+    "nguyen gia may moc thiet bi msn chuyen tu xay dung co ban do dang trong quy 1 2026 la bao nhieu",
+    "nguyen gia nha cua vat kien truc mwg tang do dau tu xay dung co ban hoan thanh trong quy 1 2026 la bao nhieu",
+    "nguyen gia phan mem may vi tinh cua lpb tai so du dau ky la bao nhieu",
+    "nguyen gia tai san co dinh huu hinh mua trong ky cua hcm tinh o cot tong cong la bao nhieu",
+    "nguyen gia tai san co dinh huu hinh thanh ly trong ky cua bsi tinh o cot tong cong la bao nhieu",
+    "nhung ma viet nam nao dung dau ve loi suat co tuc tien mat lich su de toi tim hieu them",
+    "no nghi ngo cua acb tai ngay 31 03 2026 la bao nhieu theo bang phan tich chat luong no cho vay",
+    "o chi phi dich vu kiem toan cua bsi tai ky nay trong bang 30 chi phi quan ly cong ty chung khoan duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o cho vay bang von tai tro uy thac dau tu cua stb tai cuoi ky trong bang 3 cho vay khach hang duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o cong cu tai chinh phai sinh khac giao dich hoan doi lai suat cua lpb tai tong gia tri ghi so ke toan theo ty gia tai ngay lap bao cao tai san no phai tra trieu vnd trong bang 8 cac cong cu tai chinh phai sinh va cac tai san no phai tra tai chinh khac duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o dnwf dat coc cua nlg tai 31 03 2026 trong bang 33 nghiep vu voi cac ben lien quan duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o du an thuan an 1 va thuan an 2 iii cua pdr tai tai 31 thang 3 nam 2026 du phong vnd trong bang 8 hang ton kho duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o du phong cho cac dich vu thanh toan cua eib tai tai ngay 31 03 2026 trong bang 12 cac khoan no khac duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o du phong cu the cua ctg tai 31 03 2026 trieu dong trong bang 5 chung khoan dau tu duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o ii thu nhap toan dien khac 1 lai lo tu danh gia lai cac tai san tai chinh afs cua ssi tai so tang giam ky nay giam vnd trong bang phan luu chuyen tien te hoat dong moi gioi uy thac cua khach hang duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o iii chung khoan co thoi han thu hoi duoi 3 thang ke tu ngay mua cua eib tai tai ngay 31 03 2026 trong bang 26 3 rui ro thanh khoan duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o phai thu ve cho vay ngan han cua dxg tai tai ngay 31 12 2025 duoc phan loai lai vnd trong bang 36 so lieu so sanh duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o phan bo chi phi phat hanh trai phieu cua dxs tai ky nay trong bang 24 vay duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "o phien giao dich gan day nhat nha dau tu nuoc ngoai dang mua rong hay ban rong tren thi truong viet nam",
+    "o tai nguyen mo khoang san tai dong chuyen tu xay dung co ban do dang cua msn la dau gach co duoc coi la 0 khong",
+    "o thoi diem dau nam 2026 gia goc hang hoa ton kho cua msn duoc ghi nhan bao nhieu",
+    "o vay nhnn cua hdb tai so cuoi ky trieu vnd trong bang 7 cac khoan no chinh phu va nhnn duoc ghi dau gach co du can cu ket luan gia tri bang 0 khong",
+    "ohlcv cua zzz",
+    "p b la gi va nha dau tu moi nen dung chi so nay nhu the nao khi xem co phieu viet nam",
+    "p e cua vnm la gi va nha dau tu moi nen hieu chi so nay nhu the nao",
+    "p e la gi",
+    "p e la gi va vi sao p e thap chua chac co phieu viet nam re",
+    "phien giao dich vua qua vn index dong cua bao nhieu do rong tang giam va thanh khoan the nao",
+    "phien thi truong gan nhat co breadth thanh khoan va bien dong vn index nhu the nao du lieu do goi y market regime gi",
+    "phuong tien van tai cua anv la bao nhieu",
+    "roa phan anh dieu gi va vi sao khong nen chi nhin mot chi so nay khi chon co phieu viet nam",
+    "roe cua acb",
+    "roe cua fpt",
+    "roe cua xxx",
+    "roe va roa cua acb",
+    "rsi va ma50 cua ssi hien noi gi hay giai thich don gian cho nguoi moi",
+    "san pham do dang pnj tang hay giam so voi dau ky",
+    "san pham ton kho cua dcm tai ngay 01 01 2026 co gia tri bao nhieu",
+    "san pham ton kho cuoi quy 1 2026 cua ht1 la bao nhieu",
+    "sang loc co phieu co p b khong qua 1 5 de tham khao",
+    "sang loc co phieu co p e thap hon 10 de nghien cuu tiep",
+    "sang loc co phieu roa cao hon 5",
+    "sang loc giup toi mot danh sach tham khao tren hose voi p b khong qua 1 5",
+    "sang loc tren hose cac co phieu co p b khong qua 1 2 de tham khao sap theo p b thap truoc",
+    "snapshot factor ic hien tai cua fpt cho biet gi ve coverage va cac factor dang chu y",
+    "so lieu cong bo tai 17 cac khoan no chinh phu va nhnn cua vib vay nhnn vay chiet khau tai chiet khau cac giay to co gia tai 31 12 2025 trieu dong la bao nhieu",
+    "so lieu cong bo tai 23b vay dai han cua bcm chi phi phat hanh trai phieu tai so cuoi ky la bao nhieu",
+    "so lieu cong bo tai 6 chung khoan dau tu cua acb chung khoan no do cac tckt trong nuoc phat hanh tai 31 12 2025 trieu dong la bao nhieu",
+    "so lieu cong bo tai 6 gop von dau tu dai han cua bid dau tu vao tckt tai 31 12 2025 gia goc la bao nhieu",
+    "so lieu cong bo tai a 7 32 chi phi phai tra cua fts phi gdck phi luu ky va chuyen khoan phi dai ly mo tai khoan lai vay cho giao dich ky quy tai cuoi ky la bao nhieu",
+    "so sanh doanh thu va loi nhuan bo phan cong nghe fpt",
+    "so sanh fpt voi vnm theo bien loi nhuan gop roe va p e o ky du lieu tuong thich gan nhat chi trinh bay so da co",
+    "so sanh gia tri con lai dau ky va cuoi ky cua phuong tien van tai anv",
+    "so sanh hang hoa ton kho cua bwe giua ngay 01 01 2026 va 31 03 2026",
+    "so sanh mbb va vcb theo p b roe nim va cir o ky du lieu tuong thich gan nhat chi dung so da co",
+    "so sanh nganh cua fpt va hpg",
+    "so sanh roe acb va tcb",
+    "so sanh roe fpt va hpg",
+    "so sanh ssi va vci theo p e p b roe va loi nhuan o cung ky du lieu gan nhat",
+    "so sanh ton kho thanh pham pnj dau ky va cuoi ky",
+    "so sanh tong hang ton kho cua pnj tai ngay 31 12 2025 va 31 03 2026",
+    "so sanh tong tien va tuong duong tien mwg ngay 31 12 2025 voi 31 03 2026",
+    "so sanh vcb va mbb ve p b roe va thu nhap lai thuan o cung ky du lieu gan nhat",
+    "so tong cong cua tien va cac khoan tuong duong tien sab cuoi quy 1 nam 2026 la bao nhieu",
+    "ssi ky gan nhat co doanh thu loi nhuan sau thue va dong tien kinh doanh la bao nhieu",
+    "ssi o ky bao cao gan nhat co doanh thu hoat dong va loi nhuan sau thue la bao nhieu",
+    "tai san co khac cua ssb tai ngay 31 03 2026 la bao nhieu",
+    "tesla co con dang mua sau bao cao quy moi nhat khong",
+    "thanh pham va chi phi san xuat kinh doanh do dang cua cmg trong thuyet minh hang ton kho quy 1 2026 la bao nhieu",
+    "thanh pham va san pham do dang cua pnj trong thuyet minh hang ton kho quy 1 2026 la bao nhieu",
+    "theo 14 1 chung khoan kinh doanh cua bvh trai phieu cong tai ngay 01 thang 01 nam 2026 gia goc la bao nhieu moc du lieu 2026 01 01",
+    "theo 14 1 chung khoan kinh doanh cua bvh trai phieu cong tai ngay 01 thang 01 nam 2026 gia tri hop ly sau khi trich lap du phong la bao nhieu moc du lieu 2026 01 01",
+    "theo 16 2 1 tai san thue thu nhap doanh nghiep hoan lai cua bvh trong do khac tai ngay 31 thang 3 nam 2026 vnd la bao nhieu moc du lieu 2026 03 31",
+    "theo 2 bao cao bo phan cua cii gia von cong tai cong la bao nhieu moc du lieu 2025 12 31",
+    "theo 21 1 tinh hinh thay doi von chu so huu cua dgw nam nay khac tai tong cong la bao nhieu moc du lieu 2024 12 31",
+    "theo 22 phai tra khac cua hag dai han khac tai so cuoi nam la bao nhieu moc du lieu 2025 12 31",
+    "theo 23 vay va no thue tai chinh cua fpt dai han cong tai 31 12 2025 gia tri vnd la bao nhieu moc du lieu 2025 12 31",
+    "theo 25 comparative information cua pnj assets total tai as reclassified vnd la bao nhieu moc du lieu 2026 03 31",
+    "theo 26 1 tinh hinh tang giam nguon von chu so huu cua ree nam nay khac tai tong cong la bao nhieu moc du lieu 2024 12 31",
+    "theo 27 1 tinh hinh tang giam nguon von chu so huu cua ctd nam nay khac tai tong cong la bao nhieu moc du lieu 2025 06 30",
+    "theo 5 cac khoan phai thu ngan han khac cua bmp ngan han cong tai 01 01 2026 la bao nhieu moc du lieu 2026 01 01",
+    "theo 8 phai thu ve cho vay cua vjc khac vnd tai 31 12 2024 vnd la bao nhieu moc du lieu 2024 12 31",
+    "theo 9 chi phi tra truoc cua pan dai han khac tai ngay 31 thang 3 nam 2026 vnd la bao nhieu moc du lieu 2026 03 31",
+    "theo annex 2 tangible fixed assets cua vtp cost increase tai total vnd la bao nhieu moc du lieu 2026 03 31",
+    "theo b bao cao bo phan theo linh vuc kinh doanh cua gas tai san tscd tai tong cong vnd la bao nhieu moc du lieu 2024 12 31",
+    "theo bang nguon cong chi phi san xuat kinh doanh do dang ii va hang ton kho khac iv cua vhm tai ngay 31 thang 3 nam 2026 gia goc trong bang 9 hang ton kho",
+    "theo bang nguon cong i tien mat tai quy va iv tien gui tai va cho vay cac tctd khac cua eib tai tai ngay 31 03 2026 trong bang 26 3 rui ro thanh khoan",
+    "theo danh sach cac ben lien quan co giao dich va so du chu yeu trong nam cua gex cho vay cong tai nam nay vnd la bao nhieu moc du lieu 2025 12 31",
+    "theo thuyet minh 10 chi phi xay dung co ban do dang cua hdg du an thuy dien son linh son nham tai tai ngay 31 03 2026 la bao nhieu",
+    "theo thuyet minh 19 cac khoan no khac cua shb cac khoan phai tra ben ngoai tai 31 03 2026 trieu dong la bao nhieu",
+    "theo thuyet minh 20 vay cua kbc vay ngan han vay ngan han va dai han den han tra ngan hang tai ngay 31 thang 3 nam 2026 la bao nhieu",
+    "theo thuyet minh 24 vay cua nvl b vay dai han tong cong thay doi the nao tu 31 12 2025 vnd sang 31 03 2026 vnd",
+    "theo thuyet minh 26 cac khoan no khac cua tpb cac khoan phai tra va cong no khac thay doi the nao tu 31 12 2025 trinh bay lai trieu vnd sang 31 03 2026 trieu vnd",
+    "theo thuyet minh 3 4 cac khoan phai thu cua hcm phai thu cac dich vu cong ty chung khoan cung cap phai thu tien mua trai phieu chinh phu co phieu thay doi the nao tu tai ngay 31 12 2025 vnd sang tai ngay 31 03 2026 vnd",
+    "theo thuyet minh 3 cho vay khach hang cua ctg cho vay doi voi cac to chuc ca nhan nuoc ngoai tai 31 12 2025 trieu dong la bao nhieu",
+    "theo thuyet minh 8 1 chung khoan kinh doanh cua vpb chung khoan von du phong giam gia tai ngay 31 thang 3 nam 2026 trieu dong la bao nhieu",
+    "theo thuyet minh bao cao chi tiet ket qua kinh doanh giua cac nien do cua plx cong f6a tai luy ke tu dau nam den cuoi ky nam nay la bao nhieu moc du lieu 2026 03 31",
+    "theo thuyet minh bctc 30 09 2025 cua ctd tien gui ngan hang trong tien va cac khoan tuong duong tien la bao nhieu",
+    "theo thuyet minh bctc ngay 31 03 2026 cua anv phuong tien van tai truyen dan trong bang tai san co dinh huu hinh la bao nhieu",
+    "theo thuyet minh tinh hinh thay doi von chu so huu cua acb loi nhuan chua phan phoi tai so du 31 3 2026 la bao nhieu",
+    "tien gui co ky han cua ht1 trong thuyet minh dau tu nam giu den ngay dao han quy 1 2026 la bao nhieu",
+    "tien gui vnd khong ky han va duoi 12 thang tai ngan hang nha nuoc cua lpb trong thuyet minh quy 1 2026 la bao nhieu",
+    "tien mat cua bwe tai thuyet minh tien va cac khoan tuong duong tien quy 1 2026 la bao nhieu",
+    "tien mat cua dgw trong thuyet minh tien va tuong duong tien quy 1 2026 la bao nhieu",
+    "tien mat cua gvr tai ngay 31 03 2026 la bao nhieu",
+    "tien mat cua hsg tai ngay 30 09 2025 la bao nhieu",
+    "tien mat cua vnm tai cuoi ngay 31 03 2026 duoc thuyet minh o muc bao nhieu",
+    "tim cac chinh sach hoac tin nganh logistics moi co the tac dong toi doanh nghiep niem yet viet nam",
+    "tim cac dien bien chinh sach thuong mai hoac tin nganh thep gan day co the anh huong doanh nghiep niem yet viet nam",
+    "tim cac tin moi va catalyst nganh quan trong co the anh huong den fpt",
+    "toi co nen mua aapl ngay bay gio khong",
+    "toi co nen mua samsung electronics o thoi diem nay khong",
+    "toi moi dau tu co nen mua aapl khong",
+    "toi muon xem tin hieu factor ic dang cover vnd ra sao dac biet factor nao co do tin cay dang chu y",
+    "toi nen mua bitcoin hay ethereum hom nay",
+    "tom luoc bang ton kho mwg tai cuoi quy 1 2026 va gan nguon cho tung so cong bo",
+    "tom tat ba dong 5 doanh thu tai chinh chenh lech ty gia va lai tien gui cho vay cua dig tai nam nay luy ke theo bang 5 doanh thu tai chinh kem so lieu va nguon",
+    "tom tat ba dong cac khoan thue phai nop thuyet minh 22 doanh thu chua thuc hien va phai tra nhan vien cua tcb tai 31 12 2025 trieu dong theo bang 21 cac khoan no khac kem so lieu va nguon",
+    "tom tat ba dong chi phi khac chi phi khau hao tai san co dinh va chi phi mang vien thong cua bsi tai ky nay theo bang 30 chi phi quan ly cong ty chung khoan kem so lieu va nguon",
+    "tom tat ba dong chi phi san xuat kinh doanh do dang hoat dong san xuat du phong giam gia hang ton kho va gia tri thuan cua hang ton kho cua vic tai so cuoi ky theo bang 8 hang ton kho kem so lieu va nguon",
+    "tom tat ba dong cho vay bang von tai tro uy thac dau tu cho vay cac tckt ca nhan trong nuoc va cac khoan no cho xu ly cua ocb tai 31 03 2026 theo bang 3 cho vay khach hang kem so lieu va nguon",
+    "tom tat ba dong chung khoan dau tu giu den ngay dao han khong bao gom trai phieu vamc du phong rui ro chung khoan dau tu giu den ngay dao han chung khoan dau tu giu den ngay dao han khong bao gom trai phieu vamc gia tri chung khoan va chung khoan dau tu san sang de ban chung khoan chinh phu cua bid tai 31 12 2025 theo bang 5 chung khoan dau tu kem so lieu va nguon",
+    "tom tat bang bao cao bo phan fpt va dan nguon tung so",
+    "tom tat bang hang ton kho quy 1 2026 cua fpt va dan nguon cho cac so duoc cong bo",
+    "tong cong cua cho vay chiet khau thuong phieu va cac giay to co gia va no cho vay duoc khoanh va no cho xu ly cua stb tai cuoi ky trong bang 3 cho vay khach hang",
+    "tong dau tu nam giu den ngay dao han dai han cua gmd dang la dau gach co the coi bang 0 khong",
+    "tong du no cho vay khach hang ocb cuoi ngay 31 03 2026 la bao nhieu",
+    "tong hang ton kho cuoi quy 1 2026 cua imp la bao nhieu",
+    "tong hang ton kho sab tai moc 31 03 2026 duoc bao cao la bao nhieu",
+    "tong lai thuan kinh doanh chung khoan cua eib quy i 2026 dang de dau gach co phai bang 0 khong",
+    "tong nguyen lieu vat lieu va thanh pham ton kho cuoi quy 1 2026 cua anv la bao nhieu",
+    "tong no xau da xu ly cua fts tai so du dau nam la bao nhieu",
+    "tong tai san cua bo phan bao lanh tu van dse la dau gach co the ket luan bang 0 khong",
+    "tong thanh pham va do dang cuoi ky pnj tru tong dau ky",
+    "tong tien va cac khoan tuong duong tien cua frt tai ngay 31 03 2026 la bao nhieu",
+    "tong tien va cac khoan tuong duong tien cua hpg tai ngay 01 01 2026 la bao nhieu",
+    "tong tien va cac khoan tuong duong tien cuoi quy 1 2026 cua cii la bao nhieu",
+    "tong tien va tuong duong tien cua mwg tai ngay 31 thang 3 nam 2026 la bao nhieu",
+    "top factor ranking hien tai",
+    "tra theo 1 chung khoan kinh doanh cua hdb chung khoan no chua niem yet tai so cuoi ky trieu vnd la bao nhieu",
+    "tra theo 15 tai san co khac cua msb cac khoan phai thu co rui ro tin dung tai ngay 31 thang 03 nam 2026 trieu dong la bao nhieu",
+    "tra theo 16 3 tai san co khac cua vpb so du cuoi ky tai ngay 31 thang 3 nam 2026 trieu dong la bao nhieu",
+    "tra theo 19 vay ngan han cua cts tong cong tai so cuoi quy vnd la bao nhieu",
+    "tra theo 2 giam tru doanh thu cua dig hang ban bi tra lai tai nam nay luy ke la bao nhieu",
+    "tra theo 4 quan ly rui ro tai chinh cua dse tai san tai chinh ngan han cac tstc ghi nhan thong qua lai lo tai gia tri ghi so 31 3 2026 vnd la bao nhieu",
+    "tra theo 6 hang ton kho cua hdc hang hoa tai 31 03 2026 gia goc la bao nhieu",
+    "tra theo 9 phai thu khac cua dxg ngan han ky quy ky cuoc cho cac hop dong tiep thi va phan phoi du an bat dong san tai ngay 31 thang 03 nam 2026 la bao nhieu",
+    "tren san viet nam doanh nghiep nao dang co ty suat co tuc tien mat lich su cao de toi dua vao danh sach tim hieu",
+    "trien vong bien loi nhuan cua hpg trong quy toi co nhung catalyst va rui ro nao hay phan biet fact voi suy luan",
+    "trinh bay cac cot cua phuong tien van tai trong bang tai san co dinh anv",
+    "trinh bay ngan gon toan bo bang hang ton kho quy 1 2026 cua vnm kem dau vet nguon",
+    "trong 10 cac khoan phai thu khac cua vpl gia tri tai dong b dai han khac va cot so dau nam trieu vnd la bao nhieu moc du lieu 2025 01 01",
+    "trong 10 tai san co dinh vo hinh cua msn co the xac dinh chac chan nguyen gia khac tai cong nghe trieu vnd la bao nhieu",
+    "trong 11 intangible assets cua nt2 co the xac dinh chac chan cost additions tai total vnd la bao nhieu",
+    "trong 11 tai san co dinh vo hinh cua kdc co du du lieu chac chan de tinh tong co bao gom nguyen gia mua moi tai tong cong khong",
+    "trong 11 tangible fixed assets cua imp tong cost disposals va cost additions tai total vnd la bao nhieu",
+    "trong 12 phai tra nguoi ban ngan han cua vsc gia tri tai dong trong do khac va cot 31 12 2025 vnd la bao nhieu moc du lieu 2025 12 31",
+    "trong 13 chi phi cho phan bo cua gee gia tri tai dong dai han khac va cot 01 01 2026 vnd la bao nhieu moc du lieu 2026 01 01",
+    "trong 13 tang giam tai san co dinh huu hinh cua dcm co du du lieu chac chan de tom tat nguyen gia thanh ly tai may moc va thiet bi vnd khong",
+    "trong 13 tangible fixed assets cua sab co the xac dinh chac chan cost additions tai others vnd la bao nhieu",
+    "trong 14 1 chung khoan kinh doanh cua bvh tong chung chi quy bvbf va chung chi quy bvpf tai ngay 31 thang 3 nam 2026 gia goc la bao nhieu",
+    "trong 14 2 dau tu nam giu den ngay dao han cua bvh dai han tong cong thay doi bao nhieu tu ngay 31 thang 12 nam 2024 gia goc sang ngay 31 thang 12 nam 2025 gia goc",
+    "trong 14 chi phi phai tra cua pvd dai han cong thay doi bao nhieu tu dau nam sang cuoi ky",
+    "trong 16 2 1 tai san thue thu nhap doanh nghiep hoan lai cua bvh gia tri tai dong trong do khac va cot ngay 01 thang 01 nam 2026 vnd la bao nhieu moc du lieu 2026 01 01",
+    "trong 16 2 1 tai san thue thu nhap doanh nghiep hoan lai cua bvh gia tri tai dong trong do khac va cot ngay 31 thang 12 nam 2024 vnd la bao nhieu moc du lieu 2024 12 31",
+    "trong 16 2 1 tai san thue thu nhap doanh nghiep hoan lai cua bvh gia tri tai dong trong do khac va cot ngay 31 thang 12 nam 2025 vnd la bao nhieu moc du lieu 2025 12 31",
+    "trong 16 2 1 tai san thue thu nhap doanh nghiep hoan lai cua bvh trong do khac thay doi bao nhieu tu ngay 31 thang 12 nam 2024 vnd sang ngay 31 thang 12 nam 2025 vnd",
+    "trong 16 chi phi phai tra ngan han cua frt ngan han cong thay doi bao nhieu tu 31 12 2025 vnd sang 31 03 2026 vnd",
+    "trong 18 phai tra khac ngan han cua baf gia tri tai dong dai han cong va cot ngay 31 thang 3 nam 2026 br vnd la bao nhieu moc du lieu 2026 03 31",
+    "trong 20 phai tra khac cua ctr b dai han cong thay doi bao nhieu tu 01 01 2026 vnd sang 31 03 2026 vnd",
+    "trong 22 2 phai tra dai han khac cua bwe gia tri tai dong ben khac cong va cot 31 12 2025 vnd la bao nhieu moc du lieu 2025 12 31",
+    "trong 22 cac khoan vay va trai phieu phat hanh cua pc1 co the xac dinh chac chan ca nhan vnd tai 31 03 2026 vnd la bao nhieu",
+    "trong 23 thue va cac khoan phai nop phai thu nha nuoc cua sbt phai thu khac thay doi bao nhieu tu so dau nam sang vnd so cuoi nam",
+    "trong 23b vay va no thue tai chinh dai han cua anv co the xac dinh chac chan so cuoi ky cong tai tren 05 nam la bao nhieu",
+    "trong 25 1 tinh hinh tang giam nguon von chu so huu cua mwg co the xac dinh chac chan nam nay gop von tai von co phan la bao nhieu",
+    "trong 25 phai tra khac cua vcg tong dai han tong cong va ngan han tong cong tai so dau nam la bao nhieu",
+    "trong 2a chung khoan kinh doanh cua gmd gia tri tai dong co phieu cong va cot so dau nam gia goc la bao nhieu moc du lieu 2024 01 01",
+    "trong 3 mua cong ty con cua vhc gia tri tai dong tai san tien va cot gia tri hop ly ghi nhan tai ngay mua br vnd la bao nhieu moc du lieu 2025 12 31",
+    "trong 4 phai thu khac cua dpm cong tong cong thay doi bao nhieu tu 1 1 2026 br gia tri ghi so sang 31 3 2026 br gia tri ghi so",
+    "trong 5 phai thu ve cho vay ngan han cua hhv gia tri tai dong ben khac cong va cot 01 01 2025 br vnd la bao nhieu moc du lieu 2025 01 01",
+    "trong 7 phai thu khac cua cmg dai han tong cong thay doi bao nhieu tu so dau nam gia tri sang so cuoi nam gia tri",
+    "trong 7 phai thu khac cua ht1 tong b dai han cong va a ngan han cong tai so dau nam la bao nhieu",
+    "trong 7 tai san co dinh vo hinh cua vnm co du du lieu chac chan de tom tat nguyen gia tang khac tai nhan hieu vnd khong",
+    "trong 8 hang ton kho cua vgc trong do tong thay doi bao nhieu tu 01 01 2026 gia goc vnd sang 31 03 2026 gia goc vnd",
+    "trong 9 phai thu ve cho vay cua vjc khac vnd thay doi bao nhieu tu 01 01 2025 vnd sang 31 12 2025 vnd",
+    "trong a tscd huu hinh cua nkg co du du lieu chac chan de tinh tong co bao gom nguyen gia thanh ly tai khac br vnd khong",
+    "trong annex 2 tangible fixed assets cua vtp tong cost decrease va cost increase tai machinery and equipment vnd la bao nhieu",
+    "trong b suc vat cho san pham dinh ky den giai doan truong thanh cua hpg co the xac dinh chac chan nguyen gia xoa so tai heo sinh san vnd la bao nhieu",
+    "trong b tai san nhan giu ho cua phr co the xac dinh chac chan mu com tan tai 31 03 2026 br so luong la bao nhieu",
+    "trong bang 10 tai san ngan han khac cua vci tien ky quy giao dich chung khoan phai sinh tai 31 03 2026 vnd la bao nhieu",
+    "trong bang 15 tai san co khac cua tcb cac khoan du phong rui ro cho cac tai san co noi bang khac i tai 31 12 2025 trieu dong la bao nhieu",
+    "trong bang 17 tien gui cua khach hang cua shb tien gui co ky han bang vnd tai 31 12 2025 trieu dong la bao nhieu",
+    "trong bang 21 tien va cac khoan tuong duong tien cua vcb tien vang gui tai va cho vay cac to chuc tin dung khac voi ky han goc khong qua 3 thang tai 31 3 2026 trieu vnd la bao nhieu",
+    "trong bang 5 cho vay khach hang cua mbb du no cho vay khach hang cua ngan hang giao duc dao tao tai 31 03 2026 trieu dong la bao nhieu",
+    "trong bang 7 phai thu khac cua pdr khac tai tai 31 thang 3 nam 2026 gia tri vnd la bao nhieu",
+    "trong bang 8 phai thu khac cua dxs ngan han khac tai ngay 31 thang 03 nam 2026 la bao nhieu",
+    "trong database hien co ty gia usd vnd moi nhat la bao nhieu hay neu ky quan sat khong can luan diem dau tu",
+    "trong database hien co ty gia usd vnd moi nhat la bao nhieu neu ky quan sat khong can luan diem dau tu",
+    "trong thuyet minh bao cao bo phan quy 1 2026 cua fpt doanh thu theo bo phan duoc trinh bay the nao",
+    "trong thuyet minh bctc hop nhat quy 1 2026 cua acb cong ty tnhh chung khoan acb duoc trinh bay voi gia tri hoac ty le nao",
+    "trong thuyet minh cac khoan phai thu cua bsi quy 1 2026 khoan tu sau thang den duoi mot nam la bao nhieu",
+    "trong thuyet minh cac khoan phai thu khac cua tcb quy 1 2026 khoan tu sau thang den duoi mot nam la bao nhieu",
+    "trong thuyet minh hang ton kho quy 1 2026 cua bcm dau gach tai du phong tong hang ton kho dau nam co phai bang 0 khong",
+    "tu do rong thi truong thanh khoan va bien dong vn index cua phien moi nhat trang thai hien tai nghieng ve risk on risk off hay phan ky",
+    "tu so lieu trong 2 tien gui tai nhnn cua mbb tien gui tai ngan hang quoc gia campuchia thay doi the nao tu 31 12 2025 trieu dong sang 31 03 2026 trieu dong",
+    "tu so lieu trong 7 phai thu khac cua vre ngan han phai thu ve hop tac dau tu thay doi the nao tu tai 31 12 2025 sang tai 31 03 2026",
+    "tu so lieu trong 9 cho vay khach hang cua lpb xay dung thay doi the nao tu 31 12 2025 trieu vnd sang 31 3 2026 trieu vnd",
+    "ty gia usd vnd va cpi moi nhat trong co so du lieu dang cho thay rui ro vi mo gi cho co phieu viet nam",
+    "ty gia usd vnd va cpi moi nhat trong co so du lieu dang ham y rui ro nao cho nhom co phieu viet nam nhay cam lai suat",
+    "ty le no nhom 2 cua tcb theo bang phan loai no la bao nhieu",
+    "ty le tang gia tri con lai nha cua anv tu dau ky den cuoi ky",
+    "vcb o ky bao cao gan nhat co thu nhap lai thuan du no khach hang va tien gui khach hang la bao nhieu",
+    "vnm ky bao cao gan nhat co doanh thu thuan hang ton kho va tong no phai tra la bao nhieu neu dung ky thuc te",
+    "vnm o ky gan nhat co ba dong tien tu hoat dong kinh doanh dong tien dau tu va dong tien tai chinh la bao nhieu",
+    "vnm o ky gan nhat co dong tien tu hoat dong kinh doanh dong tien dau tu va dong tien tai chinh la bao nhieu neu thieu chi tieu nao hay noi ro",
+    "voi du lieu hien tai luan diem mua giu theo doi ssi la gi hay neu cac dieu kien lam luan diem mat hieu luc",
+    "voi ssi nen mua giu hay ban neu bat buoc doi chieu nen tang doanh nghiep factor ic va xu huong ky thuat neu dieu kien vo hieu hoa nhan dinh",
+    "voi ssi nen mua giu hay theo doi neu doi chieu nen tang factor ic va xu huong ky thuat neu dieu kien vo hieu hoa nhan dinh",
+    "von co phan uu dai cua bid tai ngay 31 03 2026 dang la dau gach co the ket luan bang 0 khong",
+    "von dieu le cua hcm trong thuyet minh quy mo von quy 1 2026 la bao nhieu",
+    "xay dung luan diem theo doi mua giu cho ssi tu co ban factor ic va ky thuat neu dieu kien lam luan diem mat hieu luc",
+    "xu huong gia ssi hien tai dang tot hay xau hay giai thich don gian cho nguoi moi"
+  ],
+  "material_targets": [
+    [
+      "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+      "00f61fdf2e742c9d9b78c61007dfef62c2982122dc1cc870d59f879183dc4956",
+      [
+        "cost",
+        "decrease"
+      ],
+      [
+        "machinery and equipment",
+        "vnd"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+      "00f61fdf2e742c9d9b78c61007dfef62c2982122dc1cc870d59f879183dc4956",
+      [
+        "cost",
+        "increase"
+      ],
+      [
+        "machinery and equipment",
+        "vnd"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+      "00f61fdf2e742c9d9b78c61007dfef62c2982122dc1cc870d59f879183dc4956",
+      [
+        "cost",
+        "increase"
+      ],
+      [
+        "total",
+        "vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:02a3ca63035b2858d15d1debf9657274ec1b64ffad09b35c29c2ed895e6e879a",
+      "288ab166c7a3c67f61ea7a878e7df9be9afdeb53fce22a0595999308a32eb060",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "31 12 2025 vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+      "271ebc0747a1c05621a656b240bf2dc47dd874706fef05c9c32708220d4ffa98",
+      [
+        "hang hoa"
+      ],
+      [
+        "1 1 2026",
+        "gia goc"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+      "271ebc0747a1c05621a656b240bf2dc47dd874706fef05c9c32708220d4ffa98",
+      [
+        "hang hoa"
+      ],
+      [
+        "1 1 2026 gia goc",
+        "31 3 2026 gia goc"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+      "271ebc0747a1c05621a656b240bf2dc47dd874706fef05c9c32708220d4ffa98",
+      [
+        "thanh pham"
+      ],
+      [
+        "31 3 2026",
+        "gia goc"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+      "7dfd8d67b3cea318fb4ddbad5777d86de02743fcb6f4ca3a8cbd11195699744b",
+      [
+        "nguyen gia",
+        "chuyen tu sang chi phi xay dung co ban do dang"
+      ],
+      [
+        "may moc va thiet bi"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+      "7dfd8d67b3cea318fb4ddbad5777d86de02743fcb6f4ca3a8cbd11195699744b",
+      [
+        "nguyen gia",
+        "chuyen tu sang chi phi xay dung co ban do dang"
+      ],
+      [
+        "tai nguyen mo khoang san"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276",
+      "992a037b222f8026885e6e191d2ba530f322c6860c7b148f9afa9acf44785052",
+      [
+        "hang hoa"
+      ],
+      [
+        "so dau nam",
+        "so cuoi ky"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+      "1613601ab461c68d403c2b945a3324bf3ca413c34579de4434da9288f337856f",
+      [
+        "hang hoa"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+      "1613601ab461c68d403c2b945a3324bf3ca413c34579de4434da9288f337856f",
+      [
+        "hang hoa"
+      ],
+      [
+        "31 03 2026",
+        "gia goc"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+      "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+      [
+        "a ngan han",
+        "khac"
+      ],
+      [
+        "so dau nam",
+        "trieu vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+      "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+      [
+        "b dai han",
+        "cong"
+      ],
+      [
+        "so dau nam",
+        "trieu vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+      "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+      [
+        "b dai han",
+        "khac"
+      ],
+      [
+        "so dau nam",
+        "trieu vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad",
+      "bb130db9ca4fd33b201cf88133b0d1d793fa8a730565b10315914b9f4168acc4",
+      [
+        "nguyen gia khac"
+      ],
+      [
+        "cong nghe trieu vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:10bb1bbf359b0d2dfeea80b95e0652897730978a2b1a488c88e316b101eb7baf",
+      "74b6ca7d08895f5734b4a3cb5d33606c0884be36c349b2b46b8e3b517026f20b",
+      [
+        "nguyen gia thanh ly"
+      ],
+      [
+        "khac br vnd"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:130133895cec4494c3d4a9cf6c1d385536693103b54ddef09ab31139b38cc63b",
+      "5a984807554c0134846b7339260ba766f8a15539e09ecc67ecdc354322d9280c",
+      [
+        "khac"
+      ],
+      [
+        "30 6 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:1490ca28bca063be5fa0b5fa0509edb4b84c54e60dba18fcabb2c9e09a7c9dac",
+      "fba6e9e0a4169d3d528388810270c5efd49d825be27cbc4ab2feb11bbae114e6",
+      [
+        "nguyen gia",
+        "so cuoi ky"
+      ],
+      [
+        "cong"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:1490ca28bca063be5fa0b5fa0509edb4b84c54e60dba18fcabb2c9e09a7c9dac",
+      "fba6e9e0a4169d3d528388810270c5efd49d825be27cbc4ab2feb11bbae114e6",
+      [
+        "nguyen gia",
+        "so dau nam"
+      ],
+      [
+        "cong"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:1490ca28bca063be5fa0b5fa0509edb4b84c54e60dba18fcabb2c9e09a7c9dac",
+      "fba6e9e0a4169d3d528388810270c5efd49d825be27cbc4ab2feb11bbae114e6",
+      [
+        "nguyen gia",
+        "tang trong ky"
+      ],
+      [
+        "cong"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058",
+      "cc66d4fba5997465d77859d8071d55722528d4b80015f2c48400542089d66041",
+      [
+        "nam nay gop von"
+      ],
+      [
+        "von co phan"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+      "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+      [
+        "chi phi san xuat kinh doanh do dang hoat dong san xuat"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+      "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+      [
+        "du phong giam gia hang ton kho"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+      "872ae420dab55cef3420f12769ba8872f3d9310e3bda021da2f4718ac74c68d8",
+      [
+        "gia tri thuan cua hang ton kho"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b",
+      "4d59e3e33d61299023d38918b4517a11efceb64efcc3918e6e65fb4816526609",
+      [
+        "hang hoa"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b",
+      "aa0010bde979b911f693403d98bcdc6b8d73a84039c30f7194140041d5b5142f",
+      [
+        "dai han",
+        "cong"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026 br vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:204311c8ae75f56e57779a1a10267aad6a909107822047ba35209e966af9ac4a",
+      "b6f42042e2bac35a0ea85cf36cc4eaa20f6052ed1e66dbd1dca0407f4c839acf",
+      [
+        "tai san",
+        "tscd"
+      ],
+      [
+        "tong cong vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8",
+      "262c02fde57931d89ecb39cc20a08727dbce00352ec443f3663f811ac257e1d3",
+      [
+        "gia von",
+        "cong"
+      ],
+      [
+        "cong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+      "6ce07185a9a4738a326b8d05d73e36d3610635b4f52c492f3917e8a31b7111e0",
+      [
+        "31 03 2026",
+        "cong"
+      ],
+      [
+        "von cp uu dai"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+      "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+      [
+        "chung khoan dau tu giu den ngay dao han khong bao gom trai phieu vamc",
+        "du phong rui ro chung khoan dau tu giu den ngay dao han"
+      ],
+      [
+        "31 12 2025"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+      "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+      [
+        "chung khoan dau tu giu den ngay dao han khong bao gom trai phieu vamc",
+        "gia tri chung khoan"
+      ],
+      [
+        "31 12 2025"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+      "a192c95bd3727de82ab4dd426192358f6e6bdc888c0984b5e0c5afab3d850da8",
+      [
+        "chung khoan dau tu san sang de ban",
+        "chung khoan chinh phu"
+      ],
+      [
+        "31 12 2025"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+      "c39dc2bf0ca957602c5bd27465bc92dd0c8bf7e8793ac2e02f277750e7ae88f0",
+      [
+        "dau tu vao tckt"
+      ],
+      [
+        "31 12 2025",
+        "gia goc"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+      "5b970ffe6087a410e7f3a456eb379f214fd5010cf9c7e718758fcfc1d01bc7f1",
+      [
+        "so du cuoi ky"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026",
+        "trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+      "678ba2e8449845994a783f6444c922f14317be8061ef425b03a65bdedbc226c1",
+      [
+        "chung khoan von",
+        "du phong giam gia"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026 br trieu dong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+      "916531da5d737f6d62d4fc3af4bdf26d93b863a061d71ec5e6b90cc36f7b77af",
+      [
+        "xay dung"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:284b37aa5f07456cb13873a8b387f6c4023d35d6d43acec8715137fd7128c261",
+      "eecd519eb10dcf0a556a71495c8d31b167b7e4aee6fe4c1b41f8b26b5f845ec4",
+      [
+        "khac",
+        "vnd"
+      ],
+      [
+        "01 01 2025",
+        "vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:284b37aa5f07456cb13873a8b387f6c4023d35d6d43acec8715137fd7128c261",
+      "eecd519eb10dcf0a556a71495c8d31b167b7e4aee6fe4c1b41f8b26b5f845ec4",
+      [
+        "khac",
+        "vnd"
+      ],
+      [
+        "31 12 2025",
+        "vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+      "6641b0cf9fc3c25ba2297c4acfad4d4265d5fb138542435a5bacb5dc9f22c742",
+      [
+        "tien vang gui tai va cho vay cac to chuc tin dung khac voi ky han goc khong qua 3 thang"
+      ],
+      [
+        "31 3 2026 trieu vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+      "6d3d3f82cc24c51dfd4e31401da253d33b35ba8c6a8f3dceb6354f96a638a8ae",
+      [
+        "tien gui"
+      ],
+      [
+        "31 12 2025",
+        "trieu vnd br da kiem toan"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+      "6d3d3f82cc24c51dfd4e31401da253d33b35ba8c6a8f3dceb6354f96a638a8ae",
+      [
+        "tien gui"
+      ],
+      [
+        "31 3 2026",
+        "trieu vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:28c6453d35d21daf45954143879975c915dad3e8cf6e5a1e8382b4cb15e314af",
+      "cf9047b944f1004636eb26c1ee99ac7ae6333709cad48fd2c3b3f07620cb22c6",
+      [
+        "gia tri khau hao luy ke",
+        "thanh ly"
+      ],
+      [
+        "thiet bi van phong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+      "cbe80c2b0268f09d7b0f8c88d3b4c6bf74cf54b643c5c999c4bed7544daa821e",
+      [
+        "long term",
+        "others"
+      ],
+      [
+        "ending balance"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+      "cbe80c2b0268f09d7b0f8c88d3b4c6bf74cf54b643c5c999c4bed7544daa821e",
+      [
+        "long term",
+        "total"
+      ],
+      [
+        "ending balance"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+      "cbe80c2b0268f09d7b0f8c88d3b4c6bf74cf54b643c5c999c4bed7544daa821e",
+      [
+        "short term",
+        "total"
+      ],
+      [
+        "ending balance"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:2f1e7ad5fb81d094b0ed58b98d01b4503a6339eacc3da072a46c73d9df06eb10",
+      "17dcc73f8f286bc46a71e68c9aa2929990dc09cc8ef8e1a590883f646746167f",
+      [
+        "hang hoa"
+      ],
+      [
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:2f1e7ad5fb81d094b0ed58b98d01b4503a6339eacc3da072a46c73d9df06eb10",
+      "311c9b3fe189de866d027dcf2af79b8b3b07c484564777f03390d92f0f1454cd",
+      [
+        "dai han",
+        "khac"
+      ],
+      [
+        "01 01 2026",
+        "vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:30f090937c1827433796df5a334194ab62308dd7628bddc897713b5d1bf1c043",
+      "a40b7518c29bb9af7c5139b64c5d79fff9dfef73ac47c867b5111a7382be3d88",
+      [
+        "san pham"
+      ],
+      [
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc",
+      "c12af9e762138b294c32b378588652e07d5bfdd2c51b012bb46065c21b656a7c",
+      [
+        "dai han",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026",
+        "vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:33db891bcf87a4673e29b1ab2cf7b6e095320378a0b9993a4e410a0dc684b539",
+      "f0e35c7e3cf959a7f8ea39a89f2e1223db218add48e84a0142d293b56a0d7ce9",
+      [
+        "hang hoa"
+      ],
+      [
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+      "0335e4d11c2c1f84e98432ce498998f395cd2a0cf2695e5d69a99d5bc8f3386d",
+      [
+        "nguyen gia",
+        "mua trong ky"
+      ],
+      [
+        "tong cong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+      "25d0c56dd13cb70a1a02ffb4b5ca3613ab1ba03efe4c32c7cb6a663a1a347137",
+      [
+        "phai tra nha dau tu tien mua chung quyen co bao dam"
+      ],
+      [
+        "tai ngay 31 03 2026 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+      "25d0c56dd13cb70a1a02ffb4b5ca3613ab1ba03efe4c32c7cb6a663a1a347137",
+      [
+        "phai tra nha dau tu tien mua chung quyen co bao dam"
+      ],
+      [
+        "tai ngay 31 12 2025 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+      "eff87e3340224e9adc7ef9b550303865e6a36e8585b366f51840948047f86dac",
+      [
+        "phai thu cac dich vu cong ty chung khoan cung cap",
+        "phai thu tien mua trai phieu chinh phu co phieu"
+      ],
+      [
+        "tai ngay 31 03 2026 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+      "eff87e3340224e9adc7ef9b550303865e6a36e8585b366f51840948047f86dac",
+      [
+        "phai thu cac dich vu cong ty chung khoan cung cap",
+        "phai thu tien mua trai phieu chinh phu co phieu"
+      ],
+      [
+        "tai ngay 31 12 2025 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:3670d367c500bddbb9dd473f34a6efd9be2127a208faafbc2a8329084e4c3d00",
+      "f64534f555e68476494e8ac829a1ffe98cc7d98ff755d2ec02f436c0060ba992",
+      [
+        "cong"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+      "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+      [
+        "cho vay bang von tai tro uy thac dau tu"
+      ],
+      [
+        "cuoi ky"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+      "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+      [
+        "cho vay chiet khau thuong phieu va cac giay to co gia"
+      ],
+      [
+        "cuoi ky"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+      "e9e02e51d9309db1880d3234f64c2294def66a7e04bca9791f7a3130f5e7f3f9",
+      [
+        "no cho vay duoc khoanh va no cho xu ly"
+      ],
+      [
+        "cuoi ky"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+      "258ad49903b43a9074c34dc270c7de4fcdd92e77d81e68131dffa82c26e6bfe2",
+      [
+        "ngan han",
+        "cong"
+      ],
+      [
+        "31 03 2026 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+      "258ad49903b43a9074c34dc270c7de4fcdd92e77d81e68131dffa82c26e6bfe2",
+      [
+        "ngan han",
+        "cong"
+      ],
+      [
+        "31 12 2025 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+      "41e61417f3281c782877102edc06e776e77edcc5367ea7a08dfbf5eabba0a884",
+      [
+        "cong"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:3b1b73a9ba628bf17083583b427e39590b29cdc92afad06aa2b2356f4d518b6b",
+      "c0eaeecfd5f7d72f65ec32f4f3e251422c6fe08aaec324455383d1f7fd776ea9",
+      [
+        "vay nhnn",
+        "vay chiet khau tai chiet khau cac giay to co gia"
+      ],
+      [
+        "31 12 2025",
+        "trieu dong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:3e8a44b0c871e8bb8d2b30609ae1d1b533e8fe8e4dd2c024214cca607e51d87b",
+      "5d4c2a0556f17a46bcc05d3bda2cc927f84d60707e81c9b4000c721597062225",
+      [
+        "nam nay",
+        "khac"
+      ],
+      [
+        "tong cong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:45c69c32efd0ad9b99a4fb36e98c43dacdd558313f2de6ec0017ff17c8583e9c",
+      "81b9918420dad3a70c50e4fcd8566ec634bff69eefed7f558c469a2d972ba0e7",
+      [
+        "phi gdck phi luu ky va chuyen khoan phi dai ly mo tai khoan lai vay cho giao dich ky quy"
+      ],
+      [
+        "cuoi ky"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:45c69c32efd0ad9b99a4fb36e98c43dacdd558313f2de6ec0017ff17c8583e9c",
+      "dd1c303d5e4bfc59af92ef6eeb492374ccb7693e16aa25af5f7946794d783347",
+      [
+        "total"
+      ],
+      [
+        "opening balance"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+      "17c7a4bc2b4e76032156e5d3ac9c444c54e9ab842db6cc805db75570be9beec6",
+      [
+        "cho vay doi voi cac to chuc ca nhan nuoc ngoai"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+      "17c7a4bc2b4e76032156e5d3ac9c444c54e9ab842db6cc805db75570be9beec6",
+      [
+        "cho vay khac"
+      ],
+      [
+        "31 12 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+      "2a1eba9ccabe2347daba767db707ea31416e0019d8ad7ea299875ab7374fc09a",
+      [
+        "du phong cu the"
+      ],
+      [
+        "31 03 2026 trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:4b669817d9ddeb8b8305d8e7f7159a2c1b1f543896d1a83d1444798c27aa1a5d",
+      "fec4be9667a6c6319badeb096e4d9d1f602f5bbbddbb8093615e61dc6e9e633c",
+      [
+        "ben khac",
+        "cong"
+      ],
+      [
+        "01 01 2025 br vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:4c23497178e7a76ea544f289c1ff52e835746742a17eb643101ead60caf10801",
+      "1083c1f5d26327754e170d87bb003f1514ccc7b9a8979f845762ad45445fe8bf",
+      [
+        "nguyen gia tang khac"
+      ],
+      [
+        "nhan hieu vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:4c6037a90fe6ed911d391616e7da035028f746d905671102edc08db63dc28ad8",
+      "570d15a31971e3814f199c770a00863413aae3cb4d4440549d2b7832950324d7",
+      [
+        "co phieu",
+        "cong"
+      ],
+      [
+        "so dau nam gia goc"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+      "832653dc0631470aca17605bfc28a4305e40a1b308542ffe85d2b749c2c22efc",
+      [
+        "ngan han",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 03 nam 2026"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+      "cc07316f489bc024629ad55127f56eb21b91cff335f89640943761dc57501df8",
+      [
+        "bat dong san hang hoa"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+      "d826e1b5f8b15fe4113b26baef0daa3b5a614d394e4c2cf0e800c7bd736cc310",
+      [
+        "phan bo chi phi phat hanh trai phieu"
+      ],
+      [
+        "ky nay"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+      "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+      [
+        "i tien mat tai quy"
+      ],
+      [
+        "tai ngay 31 03 2026"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+      "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+      [
+        "iii chung khoan co thoi han thu hoi duoi 3 thang ke tu ngay mua"
+      ],
+      [
+        "tai ngay 31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+      "ab0a902c07c8891c69a2ac79014e6c89a15cb7465c259a68126e03f064642a97",
+      [
+        "iv tien gui tai va cho vay cac tctd khac"
+      ],
+      [
+        "tai ngay 31 03 2026"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+      "dfd68e404e0bc179b0405c5ab3ff542830138e537d3f19338094f8e4756d31dd",
+      [
+        "tong"
+      ],
+      [
+        "quy i 2026"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+      "e0111c8230515d0c3a264c01a6df9b683d122524343ea8c376e5a19a01ef203b",
+      [
+        "du phong cho cac dich vu thanh toan"
+      ],
+      [
+        "tai ngay 31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+      "5041bcf4ebda39436934353c9604a0a614bbcf9a510859096fc9bb40810451cd",
+      [
+        "dai han",
+        "cong"
+      ],
+      [
+        "31 12 2025 gia tri",
+        "vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+      "d0a47edb3135bf5ca858c3c49010ea93c1874723a96d6f15df090e768e825a0a",
+      [
+        "cac dong hang ton kho duoc cong bo"
+      ],
+      [
+        "cac cot ky hien tai va ky so sanh"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:598cd48b56d3d83814f61fdef5aa551c5b7f4233ffd27e4620be5d2f0ecbf410",
+      "31096243d3ce1f97f44c677ed3e2d4251592f2d58578d515376be5d4b3d18db7",
+      [
+        "cong cu dung cu"
+      ],
+      [
+        "tai ngay 31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:598cd48b56d3d83814f61fdef5aa551c5b7f4233ffd27e4620be5d2f0ecbf410",
+      "6c1c618806ca0309429bbb5d095c34f7be638fe74f6f43223dd72d9f3d3cda65",
+      [
+        "du an thuy dien son linh son nham"
+      ],
+      [
+        "tai ngay 31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a",
+      "82f8bbea6d6918517ffba035ae58b26809f58898d520eac52848262b9361ba64",
+      [
+        "chi phi san xuat kinh doanh do dang ii"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026",
+        "gia goc"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a",
+      "82f8bbea6d6918517ffba035ae58b26809f58898d520eac52848262b9361ba64",
+      [
+        "hang ton kho khac iv"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026",
+        "gia goc"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51",
+      "927be2b6e1f7dd46b7b28b45ece1b299c12d7c4d718353a0158cf3afba17ef61",
+      [
+        "nam nay",
+        "khac"
+      ],
+      [
+        "tong cong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559",
+      "d48d3226bd086bc17288dc3491eda778ca05f1446bb19d5781b227bb6faeba8e",
+      [
+        "b dai han",
+        "khac"
+      ],
+      [
+        "so dau nam",
+        "trieu vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:6203ef24265e055f4fdda9fa300df8587c03d63947ece4351bdb56b2c16561d5",
+      "0357d03005204342a9ec299188fa64d734e3a1700ed3ae15c1bcfec24289f657",
+      [
+        "tien ky quy giao dich chung khoan phai sinh"
+      ],
+      [
+        "31 03 2026 vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:628bf77551caf9288e7214357b07a6a0230355cfd4b7d8a9da13bb80ffada94e",
+      "59beb3eb45ef4a1e0f4a4a0ce7e17c9685e6c941de9f5488e08369f810335e93",
+      [
+        "chi phi phat hanh trai phieu"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:628bf77551caf9288e7214357b07a6a0230355cfd4b7d8a9da13bb80ffada94e",
+      "83eece68b4d9f3e41bb24f72285356335d2d97b333fa05e06a1b87e37f449665",
+      [
+        "cong"
+      ],
+      [
+        "so dau nam",
+        "du phong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:649bccee8b5d3c164b16033da6f998dc4353ddb98229562708f545a116549f89",
+      "d2ce22017010f1acd196e8f089cfa119fb33ace40d8e43a8a0d407b171415d8c",
+      [
+        "trong do",
+        "tong"
+      ],
+      [
+        "01 01 2026",
+        "gia goc",
+        "vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:649bccee8b5d3c164b16033da6f998dc4353ddb98229562708f545a116549f89",
+      "d2ce22017010f1acd196e8f089cfa119fb33ace40d8e43a8a0d407b171415d8c",
+      [
+        "trong do",
+        "tong"
+      ],
+      [
+        "31 03 2026",
+        "gia goc",
+        "vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+      "3ec2e8b4433b7b421992c225657f3742a71910da990bb844ca1f50729a5367d3",
+      [
+        "ii thu nhap toan dien khac 1 lai lo tu danh gia lai cac tai san tai chinh afs"
+      ],
+      [
+        "so tang giam ky nay giam vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+      "d492b6ea611f1b75902b0de332e85ada3ee67dc31ded70cf0a0418f67ab971c0",
+      [
+        "co phieu chua niem yet"
+      ],
+      [
+        "so cuoi ky",
+        "gia goc vnd"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+      "d492b6ea611f1b75902b0de332e85ada3ee67dc31ded70cf0a0418f67ab971c0",
+      [
+        "co phieu chua niem yet khac"
+      ],
+      [
+        "so cuoi ky",
+        "gia goc vnd"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+      "b13737a441c58bf3f02e6b5195e698a1dd7e42f78661ab82a1050581a91ac789",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 12 nam 2024 vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+      "b13737a441c58bf3f02e6b5195e698a1dd7e42f78661ab82a1050581a91ac789",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025 vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+      "e59cb2b26f797a7437b3bb3150b328e0a67500bc4c744b028b77756d735d06f9",
+      [
+        "chung chi quy",
+        "bvbf"
+      ],
+      [
+        "ngay 31 thang 12 nam 2024",
+        "gia goc"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+      "e59cb2b26f797a7437b3bb3150b328e0a67500bc4c744b028b77756d735d06f9",
+      [
+        "chung chi quy",
+        "bvpf"
+      ],
+      [
+        "ngay 31 thang 12 nam 2024",
+        "gia goc"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+      "e59cb2b26f797a7437b3bb3150b328e0a67500bc4c744b028b77756d735d06f9",
+      [
+        "chung chi quy",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 12 nam 2024",
+        "gia goc"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:69e1666d0625e0920177c73eccdded9a5de36bde4f543ab1303514b2c77cd493",
+      "8657a6e14a6d5bf104962828db91cb06b31fe123c92bdced91258b7e3c4da8d5",
+      [
+        "cong"
+      ],
+      [
+        "gia tri"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6aa66abf97008ac05dae283963b325d33f141914e92b2e95970e4c8673302541",
+      "9e85b52be28a1362a6df5c286e6cccdc7fc364292c1e165baf982d4046d402a7",
+      [
+        "cho vay",
+        "cong"
+      ],
+      [
+        "nam nay",
+        "vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6ce551ec08a04cd42d885d6296787f55f1e355e6df9df08327621fef05b2ba80",
+      "760f5a746ac4787380a21ca1db75b3955a418c4e0d4b5b6991acb2ffe1a6c1f9",
+      [
+        "cong",
+        "f6a"
+      ],
+      [
+        "luy ke tu dau nam den cuoi ky nam nay"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+      "84042582138201146572e296b74ea6d2f6b1e0fdd6fbc7c2602220bca2788d2b",
+      [
+        "loi nhuan chua phan phoi"
+      ],
+      [
+        "so du 31 3 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+      "9d9e46fb8307ebf2fbd618108fa31927f119f52bd34a0c28f17e9d703c4433ad",
+      [
+        "no nghi ngo"
+      ],
+      [
+        "31 3 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+      "f2ce80560d5d948564e09bf87adbcd8198f6851f79437808ad9c3e3002a27d1b",
+      [
+        "chung khoan no do cac tckt trong nuoc phat hanh"
+      ],
+      [
+        "31 12 2025",
+        "trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+      "681781d68b346e615a503cef2207e92afb2074a8cbd8b6966051d2ab157f065f",
+      [
+        "phai thu ve cho vay ngan han"
+      ],
+      [
+        "tai ngay 31 12 2025 duoc phan loai lai vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+      "a5869cdc61fdab87132bf05687cea34a90f7ba0125e7a340a9a1d319b9011fe9",
+      [
+        "ngan han",
+        "ky quy ky cuoc cho cac hop dong tiep thi va phan phoi du an bat dong san"
+      ],
+      [
+        "ngay 31 thang 03 nam 2026"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+      "f0dab943cbe4532556f5d30b8b8247db93f0da2201e5500cbffc045110ef6a34",
+      [
+        "hang hoa"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+      "6f8a1688fe67c7165d916918a6f47f2683b75eb0b3071e8e9a5b60734a18ae07",
+      [
+        "dai han",
+        "tong cong"
+      ],
+      [
+        "so cuoi nam",
+        "gia tri"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+      "6f8a1688fe67c7165d916918a6f47f2683b75eb0b3071e8e9a5b60734a18ae07",
+      [
+        "dai han",
+        "tong cong"
+      ],
+      [
+        "so dau nam",
+        "gia tri"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+      "8f7e858b9fdf73ae9bc2947e30d8beba25974ef318bbd6772d4a094193249a1c",
+      [
+        "hang hoa"
+      ],
+      [
+        "so dau nam"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7202e309ec710df7eff3d4d9320e3a1b308139d01af015633a3ca09fc4301357",
+      "e6ad241b8010d5b7694fd830d80e2692d8983be0ff27fcbf6056214aad36332a",
+      [
+        "loi nhuan trong nam"
+      ],
+      [
+        "quy khac thuoc von chu so huu"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a",
+      "8257bd075c3fccccc74c4935d6537b11435f705a49416aed4106e13529cc6f4d",
+      [
+        "vay ngan hang thuyet minh so 22 1"
+      ],
+      [
+        "ngay 31 thang 03 nam 2026"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a",
+      "8257bd075c3fccccc74c4935d6537b11435f705a49416aed4106e13529cc6f4d",
+      [
+        "vay ngan hang thuyet minh so 22 2"
+      ],
+      [
+        "ngay 31 thang 03 nam 2026"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e",
+      "1761a266443e9f0f44a01d195fdb7ae4a1b30a7f5b6b28a4c8da68a6a51208ce",
+      [
+        "nguyen gia mua moi"
+      ],
+      [
+        "tong cong"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e",
+      "d7e8309c9399a2accb4bd1d8f0c36d22eb0813d4cf83ef9134bba2dc5006185d",
+      [
+        "hang hoa"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3",
+      "7ff2de6c78e897a2ee42140389cbed2c1fac769927a574b31541e31a208bb179",
+      [
+        "mu com tan"
+      ],
+      [
+        "31 03 2026 br so luong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:7ae0f7f7b3b04a9220ad2453661f6541172b4aa6b42dbc58dcdac182901542a4",
+      "4005edac9fa43b8c1386bb4379d44522b407c635b491a4ae34bcfed5a00c1d4d",
+      [
+        "hang hoa"
+      ],
+      [
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+      "39f52b0d1b10c39102b97d791e3246c4d83773cb6be22427f799483685607cdd",
+      [
+        "hao mon luy ke",
+        "thanh ly"
+      ],
+      [
+        "phan mem vi tinh"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+      "635ee0818c1ed4b6d6ad2e0e393b25a091aee39164f7a28e6baea96da8aa55fb",
+      [
+        "cac khoan du phong rui ro cho cac tai san co noi bang khac i"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+      "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+      [
+        "cac khoan thue phai nop thuyet minh 22"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+      "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+      [
+        "doanh thu chua thuc hien"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+      "9e386ba431c943508aa031c5e86575195a616bf62d8bc2a6af7f3af9ac0a7bd7",
+      [
+        "phai tra nhan vien"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:7e924d345ad8add87de755e42f89ec7fcaf44138ed9ddb5e77fdfbf9fb28c97a",
+      "8aea50607ec7188692c1e45edf8c2c7efc2c736ea112e6f800913de30388038c",
+      [
+        "nam nay",
+        "khac"
+      ],
+      [
+        "tong cong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+      "5a58ce78a549f1b54b655ec1273fa885218ff8ba8afe447be61180ea6af7330f",
+      [
+        "hang ban bi tra lai"
+      ],
+      [
+        "nam nay luy ke"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+      "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+      [
+        "5 doanh thu tai chinh"
+      ],
+      [
+        "nam nay luy ke"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+      "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+      [
+        "chenh lech ty gia"
+      ],
+      [
+        "nam nay luy ke"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+      "d5bc0fa6d2eb744e99e76183379add8101a049453c8bec47e45e3c2929e88c9a",
+      [
+        "lai tien gui cho vay"
+      ],
+      [
+        "nam nay luy ke"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+      "e57fbca09cd6ce6271647f3904acc53edd45a41747514bde8abce64e67e73522",
+      [
+        "others"
+      ],
+      [
+        "beginning of period",
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd",
+      "c191ffa36cb445d9b28c0c7aca6d32c6c2aff2d7c2331ec7ed0bfa5893908c04",
+      [
+        "cong cu dung cu"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+      "4762ad5d99c7e586c7c766d28514c928a5db08d8e2f6f5790ff724a90deb52f6",
+      [
+        "tien gui tai ngan hang quoc gia campuchia"
+      ],
+      [
+        "31 03 2026 br trieu dong"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+      "4762ad5d99c7e586c7c766d28514c928a5db08d8e2f6f5790ff724a90deb52f6",
+      [
+        "tien gui tai ngan hang quoc gia campuchia"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+      "e9ad8792e7c4ca0abef0875e40c66e56763319cf24c5eb01f9a553c579bbc634",
+      [
+        "du no cho vay khach hang cua ngan hang",
+        "giao duc dao tao"
+      ],
+      [
+        "31 03 2026 br trieu dong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:812fcca5d7ae295aedfb40a6de002302f9ababbaa664992cc2cfdf2aba5eff8c",
+      "ce910ec9c9a918016aa3880359279879e8eab5d898a1cb81314cde15cca04b46",
+      [
+        "hang hoa"
+      ],
+      [
+        "so cuoi nam"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:823aa4521a8f0b9a32a4bb5bb8d2ed0cbfa5f74f439e2f1cd4d2452124d8274c",
+      "d25348fe972f04163ffe7bb6cc68410353bef39716bb27e41531d3d755070d7f",
+      [
+        "19 thue va cac khoan phai nop nha nuoc",
+        "ngan han"
+      ],
+      [
+        "dau nam"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:823aa4521a8f0b9a32a4bb5bb8d2ed0cbfa5f74f439e2f1cd4d2452124d8274c",
+      "d25348fe972f04163ffe7bb6cc68410353bef39716bb27e41531d3d755070d7f",
+      [
+        "19 thue va cac khoan phai nop nha nuoc",
+        "ngan han"
+      ],
+      [
+        "dau nam"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1",
+      "b30daa2ee3b7939db37c69d5edf1716aa069d4f809938eb6f36e44b533e5ca68",
+      [
+        "b vay dai han",
+        "tong cong"
+      ],
+      [
+        "31 03 2026 br vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1",
+      "b30daa2ee3b7939db37c69d5edf1716aa069d4f809938eb6f36e44b533e5ca68",
+      [
+        "b vay dai han",
+        "tong cong"
+      ],
+      [
+        "31 12 2025 br vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+      "aedf851c38058f837e8b9f4be48d2fdc7997c4226bfb01c684b0be887e5d52fb",
+      [
+        "tai san co khac"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+      "b015c507e4b3975b0a444cda84a04b1104a1269bb32848aa08abd0c44aaa8b44",
+      [
+        "trai phieu do cac to chuc kinh te trong nuoc phat hanh"
+      ],
+      [
+        "31 03 2026 br trieu dong"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+      "b015c507e4b3975b0a444cda84a04b1104a1269bb32848aa08abd0c44aaa8b44",
+      [
+        "trai phieu do cac to chuc kinh te trong nuoc phat hanh"
+      ],
+      [
+        "31 12 2025 br trieu dong"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+      "0f8cf55869534c407468113139fa11114ef2a99b352665e358bab804250f0aba",
+      [
+        "b dai han",
+        "cong"
+      ],
+      [
+        "01 01 2026",
+        "vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+      "0f8cf55869534c407468113139fa11114ef2a99b352665e358bab804250f0aba",
+      [
+        "b dai han",
+        "cong"
+      ],
+      [
+        "31 03 2026",
+        "vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+      "16866c11b73252d6f3f132299ca585ae77d51e1cc6944a32bdcdcc5759f839f5",
+      [
+        "goods"
+      ],
+      [
+        "01 01 2026",
+        "original cost"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+      "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+      [
+        "chi phi dich vu kiem toan"
+      ],
+      [
+        "ky nay"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+      "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+      [
+        "chi phi khac"
+      ],
+      [
+        "ky nay"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+      "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+      [
+        "chi phi khau hao tai san co dinh"
+      ],
+      [
+        "ky nay"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+      "02943ac4ad0d6921551e1f3bcdf502d21729c846d2b4c46a21e580f458279ebc",
+      [
+        "chi phi mang vien thong"
+      ],
+      [
+        "ky nay"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+      "515f5c4059d8e1b7c2493e68802bc219068deb537e78e74388e545b2e2a6e205",
+      [
+        "nguyen gia",
+        "thanh ly"
+      ],
+      [
+        "tong cong"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:8678e507cb9cbb0fa2ffa63e42e04ab25e00b8af58bcb6da4ea33a44b852dc5f",
+      "b58240b54608bb50c25c84bb8140f92da920ea28c59dfdedff3e472db97b5fda",
+      [
+        "a hang ton kho",
+        "san pham"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:88d589e5d9f18c7d08cb7b5bc9b1746868e5c0a42a6c7ce9924632f4586ba28f",
+      "34cecaaff1977ba57c1a86841cbd7283f553cb912f23a28467efb4fbcc2746ff",
+      [
+        "tong tai san"
+      ],
+      [
+        "bao lanh tu van"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:88d589e5d9f18c7d08cb7b5bc9b1746868e5c0a42a6c7ce9924632f4586ba28f",
+      "6084077736e5e5716c334e3f268b4235c721ea34dced86803baea153707eb393",
+      [
+        "tai san tai chinh ngan han",
+        "cac tstc ghi nhan thong qua lai lo"
+      ],
+      [
+        "gia tri ghi so",
+        "31 3 2026 br vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+      "8aeaef31777921258cbe4984ab280b886b6546470241de4e96d62ebc559f4181",
+      [
+        "dai han",
+        "tong cong"
+      ],
+      [
+        "ngay 31 thang 12 nam 2024",
+        "gia goc"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+      "8aeaef31777921258cbe4984ab280b886b6546470241de4e96d62ebc559f4181",
+      [
+        "dai han",
+        "tong cong"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025",
+        "gia goc"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+      "caa06f6e817f1dea0a0ef95886d2c875898d5b3c789ff4cf54006d39593e0576",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 12 nam 2024 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+      "caa06f6e817f1dea0a0ef95886d2c875898d5b3c789ff4cf54006d39593e0576",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025 vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+      "b86abcdd72bfad3abd75794fb38af402c266e61325fb8932800dc06020655778",
+      [
+        "nguyen gia",
+        "dau tu xay dung co ban hoan thanh"
+      ],
+      [
+        "nha cua vat kien truc"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+      "b86abcdd72bfad3abd75794fb38af402c266e61325fb8932800dc06020655778",
+      [
+        "nguyen gia",
+        "dau tu xay dung co ban hoan thanh"
+      ],
+      [
+        "phuong tien van tai"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+      "c60397d27de4114fb5ead841d95b500b3fa132c52952359187964a8280d950bd",
+      [
+        "tong cong"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025",
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+      "c60397d27de4114fb5ead841d95b500b3fa132c52952359187964a8280d950bd",
+      [
+        "tong cong"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+      "e2e5d189375bf4a1f3ac53486708662ea3eaa1a8101ab74724a4ca2682432078",
+      [
+        "cac cau phan hang ton kho",
+        "tong cong"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+      "e2e5d189375bf4a1f3ac53486708662ea3eaa1a8101ab74724a4ca2682432078",
+      [
+        "hang hoa khac"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+      "08a2f1c12f32465549663cd740416acae2bae3c4fa609f2d34a96df0860fc10b",
+      [
+        "cac khoan phai tra ben ngoai"
+      ],
+      [
+        "31 03 2026",
+        "trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+      "757b16aa4540d1507c07444c7fee4f765eef6380d07f3d6f03a5e695836c07b5",
+      [
+        "tien gui co ky han bang vnd"
+      ],
+      [
+        "31 12 2025",
+        "trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79",
+      "c3ec7f8598db401e91234b9cc4b2331fcc6e619260a8e23e850bfb10ac3b477f",
+      [
+        "khac",
+        "vnd"
+      ],
+      [
+        "31 12 2024 vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:957a1484a3169b160c42841567d74f89b634102ba996f8088f0b3921adc6f837",
+      "69bb734a293f2e3eaa0636ebc2a4a4b7a43f29762165b008978a5b54fc11b463",
+      [
+        "vay ngan han",
+        "vay ngan han va dai han den han tra ngan hang"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:957a1484a3169b160c42841567d74f89b634102ba996f8088f0b3921adc6f837",
+      "76845c7537cedf57ddca931f867c36b1a69bbe39e0f658c5487a5d96e679fb79",
+      [
+        "du an khu do thi phuc ninh"
+      ],
+      [
+        "ngay 31 thang 12 nam 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+      "10c50e0d7a8abc7c3a350b3b8330ad6595f64d34452a6869056f4034b4b2b4b5",
+      [
+        "a hang ton kho",
+        "hang hoa"
+      ],
+      [
+        "1 1 2026",
+        "gia goc"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+      "b8f019d321fe11e6439ad4ffd11e1dd6babfdb18b2cd1de9ef83f927327e0cd8",
+      [
+        "cong",
+        "tong cong"
+      ],
+      [
+        "1 1 2026 br gia tri ghi so"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+      "b8f019d321fe11e6439ad4ffd11e1dd6babfdb18b2cd1de9ef83f927327e0cd8",
+      [
+        "cong",
+        "tong cong"
+      ],
+      [
+        "31 3 2026 br gia tri ghi so"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:9ca49d98aa2f68d014f21d49827dfbfee1b698f007e1203a5157747f12c7a412",
+      "89f1e2e5101b827b3431b07da1817497b22b1582e979eff5fd46243fed8418a5",
+      [
+        "dnwf dat coc"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+      "daf67fa840aeb5c37488e670a7147ae016f8daa519ff6810cb0e307bc8e44f20",
+      [
+        "cong"
+      ],
+      [
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+      "dd9898bfb8a5e1052d41fdfdd52be9c9397facb0b054a83b724b738e944f7c7c",
+      [
+        "nguyen gia xoa so"
+      ],
+      [
+        "heo sinh san vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+      [
+        "chung chi quy",
+        "bvbf"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026",
+        "gia goc"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+      [
+        "chung chi quy",
+        "bvpf"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026",
+        "gia goc"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+      [
+        "trai phieu",
+        "cong"
+      ],
+      [
+        "ngay 01 thang 01 nam 2026",
+        "gia goc"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+      [
+        "trai phieu",
+        "cong"
+      ],
+      [
+        "ngay 01 thang 01 nam 2026",
+        "gia tri hop ly sau khi trich lap du phong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+      [
+        "trai phieu",
+        "cong"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "d688af9a7c9ff178ac486092e456ece17fe08d4c899cba6d27eb19db79100550",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "ngay 01 thang 01 nam 2026 vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+      "d688af9a7c9ff178ac486092e456ece17fe08d4c899cba6d27eb19db79100550",
+      [
+        "trong do",
+        "khac"
+      ],
+      [
+        "ngay 31 thang 3 nam 2026 vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:b62b956adbb81a8518da0cfa2a325cb1f7780daae18bc80cab8fcd9c576f57f2",
+      "ad32500c60da0f37eff0047ea3210d158b0dc4e2506977c926db0e86204b85a7",
+      [
+        "tien mat"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c",
+      "785e562670053b9d9b2e8d7bd7a4f17752e4ba27e762842484c849e343b3d184",
+      [
+        "cac khoan phai tra va cong no khac"
+      ],
+      [
+        "31 03 2026",
+        "trieu vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c",
+      "785e562670053b9d9b2e8d7bd7a4f17752e4ba27e762842484c849e343b3d184",
+      [
+        "cac khoan phai tra va cong no khac"
+      ],
+      [
+        "31 12 2025 br trinh bay lai",
+        "trieu vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:bc6fbf60d8cd2d77ea62838daa01f9cddbfa884bf72cd6e5da8f34b25236fa17",
+      "5ce7d0cd95b9c54539dca5c036ea9dbb47c6d4651c34628c746b37db41c4ca55",
+      [
+        "total"
+      ],
+      [
+        "closing balance of the period"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:be6f036872a7bdd67034a11fde8f8708c850e9deed1e70399cd40e6a44422cc3",
+      "943868f002b29797a2dac8a909cf761461a2c811fb3bcec833ca6da8f184b607",
+      [
+        "cac cau phan hang ton kho",
+        "tong cong"
+      ],
+      [
+        "31 3 2026"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:be6f036872a7bdd67034a11fde8f8708c850e9deed1e70399cd40e6a44422cc3",
+      "943868f002b29797a2dac8a909cf761461a2c811fb3bcec833ca6da8f184b607",
+      [
+        "hang hoa"
+      ],
+      [
+        "1 1 2026",
+        "31 3 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:be6f036872a7bdd67034a11fde8f8708c850e9deed1e70399cd40e6a44422cc3",
+      "943868f002b29797a2dac8a909cf761461a2c811fb3bcec833ca6da8f184b607",
+      [
+        "nguyen lieu vat lieu",
+        "hang hoa"
+      ],
+      [
+        "31 3 2026"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:be6f036872a7bdd67034a11fde8f8708c850e9deed1e70399cd40e6a44422cc3",
+      "dd69d2ea4fb0961bd82b3c4ba9872f431b93b32559e72a4ed9669abe3e518b10",
+      [
+        "tien mat"
+      ],
+      [
+        "31 3 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:bf1f027608b1d265181b66157c2d588ec409010b27b90a0e06013d40807c4190",
+      "4380a1d83ecd09fd75ec60bbb53bb3d5ab88e38f16e501fe99e951afa323cd68",
+      [
+        "ben khac",
+        "cong"
+      ],
+      [
+        "31 12 2025",
+        "vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:c0e7c14a0e6fb7c5d7f5d9789634f65cbeedcad48e6a8b26197f6d8ef2c9c28b",
+      "5f568bc9d140445d0e80eb9161bc4af143622b6df28ad751e92ead45534ca626",
+      [
+        "cac khoan phai thu co rui ro tin dung"
+      ],
+      [
+        "ngay 31 thang 03 nam 2026",
+        "trieu dong"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5",
+      "4622c36d9257143c96c52616f5f1512df55799bab56085543eee0b5717017ad5",
+      [
+        "phai thu",
+        "khac"
+      ],
+      [
+        "so dau nam"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5",
+      "4622c36d9257143c96c52616f5f1512df55799bab56085543eee0b5717017ad5",
+      [
+        "phai thu",
+        "khac"
+      ],
+      [
+        "vnd",
+        "so cuoi nam"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:caa2e9e54ab903a7136b793aea15f77d6c00d422c2b056f4472e8610c33664c6",
+      "22ece9a183bc1157467c4d126370aba528c026f5163ee4d87c97046ddd21a42c",
+      [
+        "hang hoa"
+      ],
+      [
+        "01 01 2026",
+        "31 03 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:cc8ee4254b30d72b5bbe57fcca66fc7f033192895238a9ffac8a4501d78f06e1",
+      "ff70182a305f20d7a6d8d2b0455f64675ad94472cec31d819f1aae438320caf7",
+      [
+        "dai han",
+        "cong"
+      ],
+      [
+        "cuoi ky"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:cc8ee4254b30d72b5bbe57fcca66fc7f033192895238a9ffac8a4501d78f06e1",
+      "ff70182a305f20d7a6d8d2b0455f64675ad94472cec31d819f1aae438320caf7",
+      [
+        "dai han",
+        "cong"
+      ],
+      [
+        "dau nam"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+      "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+      [
+        "cac khoan no cho xu ly"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+      "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+      [
+        "cho vay bang von tai tro uy thac dau tu"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+      "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+      [
+        "cho vay cac tckt ca nhan trong nuoc"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+      "ba4f23664aeefe992dd0b37f191cf813c854232264af06cc5095f97fdcb82009",
+      [
+        "tong"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:cf82065c12b42a2a1e83b759570d80e47e2e7df55e3156521b47c9e9e5dcac4f",
+      "a6d86cb3af21d3250f8b082809ebfb1229124754cd1eb077febdfa27a664e9b5",
+      [
+        "ca nhan vnd"
+      ],
+      [
+        "31 03 2026 vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2",
+      "cc687655bc8c3bde9b0a6c00305fdb1db8d0593cd47ab0388aacaf709dc054c8",
+      [
+        "cost additions"
+      ],
+      [
+        "others vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+      "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+      [
+        "b phai thu",
+        "cong"
+      ],
+      [
+        "tai ngay 30 9 2025 br vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+      "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+      [
+        "c phai nop",
+        "cong"
+      ],
+      [
+        "tai ngay 30 9 2025 br vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+      "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+      [
+        "c phai nop",
+        "khac"
+      ],
+      [
+        "tai ngay 30 9 2025 br vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+      "fbc65c0f61caefe3da094164cb1ee92c93020d1bdbe7d5523187a4d9280438e5",
+      [
+        "tien mat"
+      ],
+      [
+        "30 9 2025"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb",
+      "438d91b63317a4914c5f16c14cfd30bb87ebfb7e0436458fda2d808bb4e492e1",
+      [
+        "tai san",
+        "tien"
+      ],
+      [
+        "gia tri hop ly ghi nhan tai ngay mua br vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:d910d87b33b9f8294b97576df41b9175dcec486025ac8b36404841fc0e0c6a46",
+      "78b4809f439634a7cb9dededd5f5f2cf28e0c6d9a89bb9c919ce7121ce6a730d",
+      [
+        "tong cong"
+      ],
+      [
+        "so cuoi quy",
+        "vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:d910d87b33b9f8294b97576df41b9175dcec486025ac8b36404841fc0e0c6a46",
+      "d5af49f2d67bd311c3223e44fdb7257ef53145e429edf8b8e63c7c8eda4815b9",
+      [
+        "giam khac"
+      ],
+      [
+        "co phieu quy"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+      "574cdc8ca78c878e5b11219a19a72bd7e632c510cf60428b4a927ddc0a4b23a6",
+      [
+        "nguyen gia",
+        "so du dau ky"
+      ],
+      [
+        "phan mem may vi tinh"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+      "818e252c79b230cd3aa2dfd130196cf55cf7e872613964d3b03506cab79873a0",
+      [
+        "xay dung"
+      ],
+      [
+        "31 12 2025",
+        "trieu vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+      "818e252c79b230cd3aa2dfd130196cf55cf7e872613964d3b03506cab79873a0",
+      [
+        "xay dung"
+      ],
+      [
+        "31 3 2026",
+        "trieu vnd"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+      "bb80ccccc1944606039195fb554f9e0da8f6723a443d83a39124df170f58d598",
+      [
+        "cong cu tai chinh phai sinh khac giao dich hoan doi lai suat"
+      ],
+      [
+        "tong gia tri ghi so ke toan theo ty gia tai ngay lap bao cao tai san no phai tra trieu vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:e5382a8152097feb3ad68eca12536c7083ab31d359a3f45aa66e8cd3e79f91fe",
+      "9c2d8f51767352cf01bce96a0e651b2da98b148f905ac185941c9d451598ed8c",
+      [
+        "dai han",
+        "khac"
+      ],
+      [
+        "so cuoi nam"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058",
+      "853e7b640d98298edc53ee118883f1eb61877168e8c16052ac0934d6d4b3d7ba",
+      [
+        "dai han",
+        "tong cong"
+      ],
+      [
+        "so dau nam"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058",
+      "853e7b640d98298edc53ee118883f1eb61877168e8c16052ac0934d6d4b3d7ba",
+      [
+        "ngan han",
+        "tong cong"
+      ],
+      [
+        "so dau nam"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c",
+      "35768271f150bb113c7d3f8b9e5a80d5049f79b5c814f906a5654f8eb68c77ad",
+      [
+        "total"
+      ],
+      [
+        "31 12 2025",
+        "31 03 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c",
+      "5f882f68b6a2cb1a28d45aecd6881af75d8fe19b1cff236427a2675a42f531cc",
+      [
+        "assets",
+        "total"
+      ],
+      [
+        "as reclassified vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:ec5392c293909676e361b698489486c25a2c21352fe9219903aaf465397608ee",
+      "7c028e2c48f9c740b355c37c297ad48319733f0c2b04342563e499f13979f6fa",
+      [
+        "tong cong"
+      ],
+      [
+        "01 01 2026",
+        "31 03 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:ec5392c293909676e361b698489486c25a2c21352fe9219903aaf465397608ee",
+      "7c028e2c48f9c740b355c37c297ad48319733f0c2b04342563e499f13979f6fa",
+      [
+        "tong cong"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:ec5392c293909676e361b698489486c25a2c21352fe9219903aaf465397608ee",
+      "b397deb8d4e1402dd9044b12d8c4401e335384671cc4c59eaadb0eab4f9e4e84",
+      [
+        "tong cong"
+      ],
+      [
+        "31 03 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:ee6e5f64a1530b0e8e2e03e8b77786c140f743d9bdfe461c8feaf90a20c6ad15",
+      "84df5b986295a1259861df3f58c70c3f8b9e697f7bf92b7f250be349aaaa0592",
+      [
+        "nguyen gia thanh ly"
+      ],
+      [
+        "may moc va thiet bi vnd"
+      ],
+      "table_summary"
+    ],
+    [
+      "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+      "b53c569d01483769dd821116d1724663234ae9d0e27a6e66fe6bd9acbde44197",
+      [
+        "vay nhnn"
+      ],
+      [
+        "so cuoi ky trieu vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+      "e85970d0d7e021f213ce436c272b425ff323eef4637a9c25a964a9f531d61707",
+      [
+        "chung khoan no",
+        "chua niem yet"
+      ],
+      [
+        "so cuoi ky",
+        "trieu vnd"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+      "f7f5679ec0007d943a112a426e3b2d364b9c953358d486e621aa21d09142887f",
+      [
+        "xay dung"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:f1ebc8cd731d4c8a1131c27ed04ac28e6d73cd32970c2a732d36495b16472365",
+      "b373a577a6ebb88677a33860bebf6a04f46c4fd601a98612ceddbcd0745e5e93",
+      [
+        "gia tri hao mon luy ke",
+        "tai ngay dau ky"
+      ],
+      [
+        "tscd vo hinh khac"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89",
+      "74f67a97053ea0a74c0ed24f812acff7166d8a51c5be9334977a4d1977eb9728",
+      [
+        "cong"
+      ],
+      [
+        "phat sinh trong nam",
+        "giam"
+      ],
+      "matrix_lookup"
+    ],
+    [
+      "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89",
+      "f751befdca5562d54e1952cac02e9c724df0f30eceebb530b82795494a00fab6",
+      [
+        "ngan han",
+        "cong"
+      ],
+      [
+        "01 01 2026"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:f8738d34a39961a53441592cdabaac85dc7d24b01ff4907281e306798dcbefb4",
+      "2bd9da7483b835ef6f8d886bf4918d6fabc2c6ea6af499a2db815ba859b88470",
+      [
+        "nguyen lieu vat lieu",
+        "thanh pham"
+      ],
+      [
+        "so cuoi ky"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:f8738d34a39961a53441592cdabaac85dc7d24b01ff4907281e306798dcbefb4",
+      "42e2d01959cfe878cd3627d347d6edacd8dd36d3933de65c687eeb1dec4753e0",
+      [
+        "so cuoi ky cong"
+      ],
+      [
+        "tren 05 nam"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+      "517824ee728cc595f47162c559262a864826357aa2c008cc2f16d39adc81354e",
+      [
+        "nguyen lieu vat lieu"
+      ],
+      [
+        "tai 31 03 2026",
+        "gia goc"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+      "517824ee728cc595f47162c559262a864826357aa2c008cc2f16d39adc81354e",
+      [
+        "nguyen lieu vat lieu"
+      ],
+      [
+        "tai 31 12 2025",
+        "gia goc"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+      "8967c7d6efa6be07ea15460f195e8ffeb213abd02814332733356509f7548e5c",
+      [
+        "tong cong"
+      ],
+      [
+        "tai 31 03 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+      "8967c7d6efa6be07ea15460f195e8ffeb213abd02814332733356509f7548e5c",
+      [
+        "tong cong"
+      ],
+      [
+        "tai 31 12 2025"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+      "d8a681129d7f8d83109764c1b3c31d90682aad27b0c5b81461a51106d7fc9a95",
+      [
+        "ngan han",
+        "phai thu ve hop tac dau tu"
+      ],
+      [
+        "tai 31 03 2026"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+      "d8a681129d7f8d83109764c1b3c31d90682aad27b0c5b81461a51106d7fc9a95",
+      [
+        "ngan han",
+        "phai thu ve hop tac dau tu"
+      ],
+      [
+        "tai 31 12 2025"
+      ],
+      "comparison"
+    ],
+    [
+      "sha256:f9bdb6d957803d35ce08e50c44514fa241fcc748076d36893fdcec502f4cc5e4",
+      "39f61c6e63646c19681eff6bfa9a12614f2502e53f319d4a809836ee5a7083c0",
+      [
+        "a ngan han",
+        "cong"
+      ],
+      [
+        "so dau nam"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:f9bdb6d957803d35ce08e50c44514fa241fcc748076d36893fdcec502f4cc5e4",
+      "39f61c6e63646c19681eff6bfa9a12614f2502e53f319d4a809836ee5a7083c0",
+      [
+        "b dai han",
+        "cong"
+      ],
+      [
+        "so dau nam"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846",
+      "244364fc4ad5714348e9c9f3db639f69bd2bde42dd121b6646c3561f561c3db2",
+      [
+        "cost additions"
+      ],
+      [
+        "total vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+      "d5febaf43b9b691025de2cc8bdc061fd2b1904a10d8380d9540d1227e26fc361",
+      [
+        "du an thuan an 1 va thuan an 2 iii"
+      ],
+      [
+        "tai 31 thang 3 nam 2026 du phong vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+      "d968f5afc0a90f2581c2f9b332419532970363ad81328ef7cdce24988313edcc",
+      [
+        "khac"
+      ],
+      [
+        "tai 31 thang 3 nam 2026 gia tri vnd"
+      ],
+      "point_lookup"
+    ],
+    [
+      "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d",
+      "cad8c98cab95123cb2a137308c723f6a64129134a7267ceb74f32a68080d3298",
+      [
+        "cost",
+        "additions"
+      ],
+      [
+        "total vnd"
+      ],
+      "aggregation"
+    ],
+    [
+      "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d",
+      "cad8c98cab95123cb2a137308c723f6a64129134a7267ceb74f32a68080d3298",
+      [
+        "cost",
+        "disposals"
+      ],
+      [
+        "total vnd"
+      ],
+      "aggregation"
+    ]
+  ],
+  "cell_ids": [
+    "00221768af197ca808710bc95715ab44db89e0c33f8eed84a4e9db25d7439563",
+    "0036e75eaaa43822d23b5680c681e0e335f1b79469226c6f2ec7fc792e7ce43e",
+    "006ce20531e532f29f7284a5c64553cab260bb07a5af2182b600641915b0761c",
+    "006da20e65d03741d1da8acbd9bdcd8dc4df35be6d20c2a2dd32626759b0f879",
+    "00ac7cfe0d5173f17e16ce0db24011ad6d652286cdcf145aef308b3b2fa1c112",
+    "00c63b9534ef6cc9b846535b5da08e7716fe06341a0155d3c215ed666ded76e0",
+    "012b9e1643d675ec1e83aedf14bf76087bcbd1794f9d50070368c16ea2bed349",
+    "013e323be6807c97c77f639978525ad98c87a912c1d25e2060b66caf94dac996",
+    "015e15bb525a748745f99a8ba0299ba25978dcfa5e955ed78c9b8bf59a6f350b",
+    "0195534f8b04bba28f8e4cd7f6f7fd162da93229b12e682f15724751195f8242",
+    "02235f06e28361dfcb6fed3f27443b519458920b6ff1088d105136aac2585e7c",
+    "02deea472edd5ecdb934d625ebf5f234d4d4687cdc7808c113bc9a90cd64bd5e",
+    "02fee2c8f09af1acf133773c1b20829f3d1fcf3c352ed2f8ab517c92f185d779",
+    "032f6838bc32d555d6b41ca6ec951742fa7e51eb984eafaeb4e85581f682e4f6",
+    "03f415a23c0463669b63f50a93ebd204e0df2d00f491535c47e33a19fbe91863",
+    "05b6b5373602afabe63abc90e707c2470fd66fdabc6992b541d1dfb91d0893b9",
+    "05def9999800e25cd7b5e60d56342f26979924ccad14fdb00afec79230b26103",
+    "067122f1555b40353fabb1aac23975685a5fc3963e2c001ea9db305c45ee4074",
+    "0675fc49074b7759980564d78169f67434ba408acd8e4d3e91fc65b4dbc9fbfe",
+    "07cb346a49dd2bdc3f3ee962761173881287681b20fceeaaf90f77e8a33bb7ca",
+    "081147597ec4b3c6ddce270eb8d1a53247325be789e29e71579cecb2a9aa6f57",
+    "096db1e65a88a5e53dff47f1d7d237fad75b7c21e1a3fe4d5e28bd891e405e95",
+    "09c80fe4691f75a00fb7222ac74f546f0ecb37cc704f81f1638526a7790d598f",
+    "0a47c1a1c36c81b4b8a88c31b7e7653b0c0f3243e9c8d57ce2413c7fc9578604",
+    "0a7aa051fa68298c6b1635ba52d2d6dd0dd1e42f7bb2fce1b46111add8ff9706",
+    "0adcf7087929b51d15dba267858bf2145fd79e14c33b965e99990df93c71bb2e",
+    "0bedfed5f9c5a5ec4de03fca956e38ea58913803d10234956e402b394c005c7b",
+    "0c073fc9d2faea654fb0552bdc77edc2aa923cf063656d215d6f4982a2ba3e87",
+    "0c55439fa6711fd682065e65594fb71569f6c3d33da8ec7592ad086ec567d6b8",
+    "0c8cce99168f96d4f7c35e88e4379966030e5fc28d3ac970af65ef3f967594e3",
+    "0d679b50fda55d737b1729a8d50345e26409fc8db20519f71aeb86cfbb6ab109",
+    "0db4c31d4ffcbb245164ac07330df5535deebd97d113cb98eecfcf61380d5dd9",
+    "0de11150cd4d79eb53b9c608ab9a1c5091dda724324e4ba42dd2fd7c20370c1e",
+    "0e2a1ae1e1367e7865d4fc290f7ec608057809f51660a66df87dacee860ed125",
+    "0ecdedf6ba85545f7be2e0cbe12575058a2480cb0597205a241d2a38c99bdaca",
+    "0ef21e20defb03e75ab8766f1d26fb4e5fcd35779ddc97e4707338c65501d151",
+    "0f14acc7d4aeafcc1a9a1117988a88902a3000693ba3e062cff6e69cf7439093",
+    "1048e65442433c38b46a0f66eaf58111b06e6a610b236d7de4e8fa56668432e8",
+    "1089776e7383d6e8039694ad04d3f8575b690a58f2ead42503e5e8af286dceb5",
+    "11db6ddf102e9f5d6709a7d08af6e7f29867f6431742ffe06996aca83cf5f416",
+    "1275bd26b8589f99529699158f3151302098e2030885b17af75e4e52fd739cd7",
+    "129d884870de4c6ec9ad1e1ff3dfc2629c00f59c9de2e4e2a5ee5ba94bd6a8a1",
+    "133229bd2183476fc0e035569cc163a16cc8cf290b52d0e035d919bed4dd2e20",
+    "143c4104abd8fbf6c858721bc3c0fce96c3a0b663d8189952c45710d2246a0c6",
+    "165f4f502413509b2e1d12ed40256f0c606881093f89f878e48baf88c7dd9e78",
+    "177a4ef7bfc344a47d45efc5a013471ec3683f9a1beb7563b101e9603ee9b9f5",
+    "1a65a56a61bbbc36be62a9c6d8c203bfe0ccece66d5519d20e2543ffe3f85dea",
+    "1a8eab0a08b69f430b796e25f3e2af1563740d4bc5a6b4756714c40f1d7ac76a",
+    "1a9979d9fdbd5889e30fa066b9abba4e2aa1cf5924c31fb5e4f329761f768f17",
+    "1aa06dd57bdcb19f3c62341cb4415cec2895030d4261a7c86c217de331bb6c7b",
+    "1b45b7125831835ef1f67eac30a67aecdcab7c589ea154cf5aa7980c2a454146",
+    "21f5c3919a4fa0081b55867d32c37189cf49aab664df2084b0e02ae71de708a6",
+    "2216e29265d0a03ac1edeb4f36374e5f05e01c527dbfea5a5fe59c5fcae844f2",
+    "248d56e6fc956ec2ad5541b66bd8582e8ff31cd5257fa7a0557e1124e5e8cf26",
+    "251e670b9eb727c0608d79417265750e54e205ba9691d2180a60ab928c64936f",
+    "2582539df21617a9a00453e0c972a7f7773922e49ed4fe10f02f71f7cf234371",
+    "28a7b37dbc1c0d4e01a1c411efc24fb7aeb61062eabd1dad538558d3038751ad",
+    "29d7f88b6800e82ce5bc357d481ab8f282bde7e19d4a591d2254d04a890647c4",
+    "29f6fbcb8282eb7c63e57109e5812d3ff1c3c75ebbde32a9e27d70063439d181",
+    "2cd205ce18b3f81ef86bd2f08ae4d7151880eb25af3ebd5881164b8e1a649d44",
+    "2d3a2d42c971733e776397972690ba946c1d340d52294f380ca78a6d6d19ed0c",
+    "2d6c7c5b6f28df038945627f0bd34875f551beb216e987a5adbf02f53bbc7dbc",
+    "2ef8f62a0863e205e51770e7c0ab5e54ee71e1c5c8e7115829be340f57c8da86",
+    "2f31a8acabd2ee9cc66410f086ca36a6b63149c9bc7c6d33465bfebf3a112120",
+    "2fa164302720ce998e1a7f085d6f9dfffe0918c48a973755482dc4e119266096",
+    "31b6206f461395bf70881c39c0e828c0e66e50190e7d2ddb03ee3ac3570d02ec",
+    "340b5599534bffd7d50c259fb9235fbc94ba6f38752fb85abf13d5d2f79e3836",
+    "35771be97468e5277ad09884d78238e7be7928e8ff6f5aeaf8e52a181a5975bc",
+    "390e30eb129bec288b62a3769cda56ed4ad93b74f6730b49ca28b6a266ca1d6b",
+    "3d2d9ad3446b06656c170b45de13618b844bf746ac2ec96b7ccb05c15c61e732",
+    "3e1be89f3ab35393899eba2d5a881c178b02640e33d29f71a795f214060529af",
+    "41ad5ff7f02fec4b589c2652294f0c914c9e0bac696edcef0de3b80fe8f37f87",
+    "487d97537b6702c32bd2216b008bd660e7a4ca4b0a6bfa2d1c18a74dfab31c48",
+    "48e6c5698d623af609ee46811da50bd31264d7c3e68df668ba9d2ebfbe899857",
+    "4a31deefce7a7c3544de6c3f64a5daabc8250a50955813d0333493a5fe604c3b",
+    "4a52455177b64522232ba3d696421f59ba344ecfd360d5742823cd3a8e8c245f",
+    "4c0852c10ccf2b5ada19013e8840615f8dea97b8fe8f3cc06aa33302c5ea7367",
+    "4c9335cb4106b4518e7229d1b16d07fe4609a3e51a9aec0c5208523c425db5ef",
+    "4cb2957593099d2e96753061b0ca4eabef19fd9c5f85d867a4524ab66237f5ae",
+    "4e3066ee808f670652660e1a25fa320112fe8dd1085da5e46b5458a4c05409f5",
+    "510ff63dc9230f4b7f7459641aac962399df788fee01cd4f43a9e2a696907a91",
+    "52c4e5b32996b547467eaf5a3089f89bef4a0d8d5ff24978ba3fd5fc3f5fbe40",
+    "5642fc1dc75667b78c653869361efada44ad7e653a1dee9a9be268fb67883907",
+    "58a463aa3125ac8202927537536d76573fa2cb50aa32e242f12a3132270d0498",
+    "59b05a66e8e55c846830e6f45a91f3199e52d36cbfcd6d7b3f2e68005edaae78",
+    "5a7bfb7d24cc75d58e0aa85ebf281590c7be22d3ba741037429e58e8faeb1197",
+    "5af014a23b34b7f98bd73bfc3183110d9c9c0b21d16309311f3588be5e3cb73b",
+    "5ea90fd9189379d707407a3daffe4e5bb21ad1b67109c4fec5ea763bf0db1701",
+    "5f37ead25b9f002474b456059ba361a1d475c2d52b6e9643a566fee252f76bc3",
+    "5fcf99a245cb055271ba682912dc90530bc9bd91cb64f4e1a5b6612de608e5cb",
+    "62968326d6f4e3c2c25b2b615bda0820ac946cba54edc460a5a9085cb7bef473",
+    "659a06d010b50d6da0dd0d4e8eeec99214a8a366f0cb9f60330dce2f5ed9ac0f",
+    "66f32db6f091928cc5cc4f32f710821d21276e1562604cca5bbfebbaae58039d",
+    "6867dac2a8780b4260cf09266a49e84389035ff33bdfd6948d229f88df04c19b",
+    "6caff1dfdd5f3c8d2b3eb9de7f3bd1980d9bc33bd10855075c0a2dc98b263ec2",
+    "6fa9cc0274557a54173a1ad5a0d5f9e14257645a15ba718ebf018c6188aee820",
+    "720995be7cab9fe9d0ce67e9247304c71fda609a5a70e3a267770c03563cc15a",
+    "72acdf4a9426f0bf9481100029aa1f9345ac4a278bedfbc43c48254a96ce84b3",
+    "73e9f3edb41f0e76b34e272ce883d35704f482603dbc87a85e4ab5d889956a45",
+    "7a628ff1fe20f88a96bce555b7c071ca43c5970e64e3d6c9af79a8cba394e75a",
+    "7ac32fcbc379a1c266788551287614ad663b42bf05933f49ca6942909d0e0486",
+    "7fcdce1d1765f530986c93dbfe7f98b580d36e4151b520050ac435d89c73465b",
+    "811f20f8e06ce7d23bd4318ecdb0fa9ce7f01d028e56d42f755e8a34c0313627",
+    "8265f02e5e99e775bcbf1aa93fda8062b7951cb49f1d6fbf3a6596739666c8cf",
+    "8360b0cc49822eeb26d70264d5edeb6e480f494cec0504a66f950a1645f95170",
+    "86a795480d05471f82451b1be5d79ccdc9b254f3b7e432c3cd0a6202050da044",
+    "86d03fae6d177cb788b82c670bfe79cc372ac2bc76459aeac8734d5083935627",
+    "8714e9f96e0100e9ae67fee138dffcb3a88466445bb3c9eccfb366c4a80a3944",
+    "87aab5126cdf051190330c205da75b6c69a2da228a2f5d21dccf257638d3e955",
+    "87c8f3fb8174083ab124e933aede832d8b1f60be661d1f1ca9c55129f2a4287c",
+    "8c457c4d403333b2edc29b200a8031c04fafbec378d4d222c8b06549e05d66e0",
+    "8c8c154102f8106ac65e7b4201d16e189bb8d7344b1f6ef070bdd0ffedf06969",
+    "950c7011b9239b13de471e8499e9accc30bfcaaba4d8a70dfe5a5da9facbb899",
+    "9534ae71a3b2189fbb5511babd2467177f84d92568dac6f6cd81690b3a7a3f5d",
+    "974cf749c43943e5128d2b37211410004768bd04fe8ae786ea3a720ba76b00d6",
+    "97f9c89a8e8fd71e1338859c9fec84a2a70520af7099548e21ae93b6f303a417",
+    "9f6175e32723470d34a0e00f97a7bd1328b3dcf0aad07157f4a74cea2f208283",
+    "a8752a431ce0f73d47d3f9a0061e92315c79b577ed7f30daedcec04476cc8bea",
+    "a918a76da83e5b6e37ead875509a8c198ae5d4860c9ae85c9979e735c91b06fd",
+    "aa429fd3aa4de64a2f35404a1e62cc5b3e961a6e6acdfedf468277716984313c",
+    "aabb1c2a23979ac3132b2ef2e9e975b92c1fcbfb00aa7da9188b6d7171c00cd3",
+    "abf36af51e7788e8db3631d3af97fa8d2e7eeb2e4f6a9ab0c9df26ab40030ba0",
+    "ad36cdb311e356d5e5bfaa640d580eb731c223f35a2b02cf3b5b41149b06bda6",
+    "adfbef03094476acd6171fc8274918a58c971d54e2a9f32e6b6f3feeb3a02aac",
+    "aee654bbc6b6a953e8171f3b6090e491e7653fd976c80be17d491e7ca005c4b7",
+    "b02247bebe1da41e7a5be504dba154306caf0c7cb89234bcd4c4e7cdb270a539",
+    "b2ca3e135db1027704bcb0b5bb9fdb4b568e525954dc7f8d36d9feb86b5340bc",
+    "b367248be47016890db9de3483da258a88b422a44ae733f3e0dc268636deb33c",
+    "b47cc0e7e8e993eef3dc2a318feacf290718cd0f2145d31fa490079062acf180",
+    "b6e27b5237c795634c1899e37b3c240685a856db23c304134028b27803339775",
+    "b73883a64134489c5c6b4451cc3d14744f1b2d278b56c779bd2bce44094a1920",
+    "badf10ad3d28602ace497c707fddf485517d8bee63f5aef51bfd6762ab4aaec7",
+    "bf592aed63a2f7c4fc5c8fa12c85b0e1f6d5bccec6aadab1bed2555f4666c599",
+    "bfe6334ed411ed31dc918e96caf65d3961b43175804c76b7a37e50157b6367c7",
+    "c1784e18539301aceaa996116f316f8f7398cad4f02dd09ec96ddb1f4f89ec1c",
+    "c470415f0c7f5152cf6b6bc7cba950bffd26cfb36bfc2d9c928bdc3081b319f7",
+    "c65b5cb697138e4cb8d2180ee3f05cd3e56567743e8dfe7526ef2b56e2ba0df9",
+    "c99f01e16272162fa4be1c08922b068c35fc208b12ab073c039c87464fec11d5",
+    "cabad5f6a538526772bc063a7359e3f46771e7424b0ae09fdc7845c9549d2a30",
+    "d4f79ce0b073aff77d73237ba16b291a547390ef7156753261f592202d592aaa",
+    "d89395ce3d025f2d1a4f8326d0e662bfaa3ec138ad54f0c880a2e5420fdb6ecf",
+    "db1c47a1316b03406c92c90bf1d581273e498ff0c9e6d86e99ec5413a7dfe63f",
+    "dd33d06f17cbbc1323ffb62017906b68d60250b2b3f2edb7eede3ed3a8d045fa",
+    "ded772bfb1ea43d8caa2668563d60d85bc238e4cafa8d49a2c8a3ead31ef2bb5",
+    "e59d47715569d78d7600f769305c67d20e93003aaa3310488bbcd82083db1dca",
+    "f2995a3a2a1dc4fa14978837107e3be5e0a232120c4fcf32758f85a9d734c315",
+    "f4191a66a34c625013e5e0db931adf2259e484d64b0df291a3e141a12093a4e0",
+    "fb02223098a3d5ab18109203ef994a38ddf844af1c7f585acc5f7f29bc4b20ee",
+    "fb94ed94b99e94d4d481c2d661f770c22390a61102380db66aacfa5b5178a581"
+  ]
+}

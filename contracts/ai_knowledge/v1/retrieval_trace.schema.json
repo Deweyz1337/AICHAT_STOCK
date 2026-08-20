@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/retrieval-trace/v1",
+  "title": "AI Knowledge Retrieval Trace v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "trace_id",
+    "query_sha256",
+    "index_id",
+    "elapsed_ms",
+    "coverage_decision",
+    "evidence_decision",
+    "retrieval_config",
+    "retrieval_summary",
+    "candidates"
+  ],
+  "properties": {
+    "schema": {"const": "ai-knowledge-retrieval-trace/v1"},
+    "trace_id": {"type": "string", "format": "uuid"},
+    "query_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "index_id": {"type": "string", "minLength": 1},
+    "elapsed_ms": {"type": "number", "minimum": 0},
+    "coverage_decision": {"$ref": "https://tradingweb.local/contracts/ai-knowledge/answerability-decision/v1"},
+    "evidence_decision": {"$ref": "https://tradingweb.local/contracts/ai-knowledge/evidence-sufficiency-decision/v1"},
+    "retrieval_config": {"type": "object"},
+    "retrieval_summary": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lexical_count",
+            "vector_count",
+            "max_lexical_score",
+            "max_vector_similarity",
+            "legacy_score_gate_diagnostic"
+          ],
+          "properties": {
+            "lexical_count": {"type": "integer", "minimum": 0},
+            "vector_count": {"type": "integer", "minimum": 0},
+            "max_lexical_score": {"type": ["number", "null"]},
+            "max_vector_similarity": {"type": ["number", "null"]},
+            "legacy_score_gate_diagnostic": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "candidates": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chunk_id",
+          "document_version_id",
+          "ticker",
+          "period_end",
+          "report_type",
+          "consolidated",
+          "page_start",
+          "page_end",
+          "section_path",
+          "section_type",
+          "fusion_score",
+          "lexical_rank",
+          "vector_rank",
+          "vector_similarity"
+        ],
+        "properties": {
+          "chunk_id": {"type": "string", "minLength": 1},
+          "document_version_id": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "ticker": {"type": "string", "minLength": 1},
+          "period_end": {"type": "string", "format": "date"},
+          "report_type": {"type": "string", "minLength": 1},
+          "consolidated": {"type": "boolean"},
+          "page_start": {"type": ["integer", "null"], "minimum": 1},
+          "page_end": {"type": ["integer", "null"], "minimum": 1},
+          "section_path": {"type": "string"},
+          "section_type": {"type": "string"},
+          "fusion_score": {"type": "number"},
+          "lexical_rank": {"type": ["integer", "null"], "minimum": 1},
+          "vector_rank": {"type": ["integer", "null"], "minimum": 1},
+          "vector_similarity": {"type": ["number", "null"]}
+        }
+      }
+    }
+  }
+}

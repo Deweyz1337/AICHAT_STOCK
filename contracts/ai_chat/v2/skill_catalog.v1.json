@@ -1,0 +1,7 @@
+{
+  "version": "skill_catalog.v1",
+  "skills": [
+    {"skill_id":"company_financial_health","version":"v1","title":"Sức khỏe tài chính doanh nghiệp","status":"gated","execution_mode":"sync","allowed_capabilities":["financial_fact","financial_ratio","cash_flow","financial_performance_summary"],"max_steps":3,"max_llm_calls":0,"owner":"product"},
+    {"skill_id":"vn_public_thesis_review_lite","version":"v1","title":"Rà soát luận điểm đầu tư công khai (lite)","status":"gated","execution_mode":"sync","allowed_capabilities":["financial_fact","financial_ratio","market_technical"],"max_steps":4,"max_llm_calls":1,"owner":"product"}
+  ]
+}

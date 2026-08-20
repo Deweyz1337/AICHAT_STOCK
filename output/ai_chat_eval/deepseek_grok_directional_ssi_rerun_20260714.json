@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T10:45:32.753095+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1",
+    "premium-grok-4-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "directional analysis for SSI based on current market conditions"
+        ],
+        "reason_code": "User explicitly asks for a buy recommendation on a specific Vietnam-listed stock (SSI), indicating a directional task with current market data needed."
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_ohlcv_summary"
+      ],
+      "output": "I'll gather the missing quantitative and technical evidence before giving my view.\n\n**get_factor_ic_stock_snapshot** for SSI  \n**get_ohlcv_summary** for SSI\n\nScenarios: bear: risks=Negative industry or company catalysts,Factor IC / quant reliability deteriorates; base: risks=Stale data,Unresolved specialist disagreement; bull: risks=Over-extrapolating Factor IC rank as return\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [],
+        "reason_code": "directional_buy_query_named_equity"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_ohlcv_summary"
+      ],
+      "output": "SSI (as-of ~2026-07-13/14): chưa đủ để kết luận hướng đầu tư chắc chắn vì fundamental còn thiếu BCTC chi tiết.\n\nĐiều kiện xảy ra: chưa có mô hình xác suất được hiệu chỉnh.\n\nKỹ thuật: xu hướng giảm rõ — close 25.65 dưới EMA10 (~26.69), SMA50 (~27.25), SMA200 (~27.42); MACD/MACDH âm, RSI ~34.3 (gần quá bán), volume phiên gần ~35,1 triệu; momentum yếu, chưa xác nhận đảo chiều. Phía ngược: RSI gần oversold có thể gợi ý theo dõi phục hồi nhưng chưa đủ entry.\n\nCơ bản: chỉ có nhận diện ngành Dịch vụ tài chính, chuỗi kỳ và một phần market cap; thiếu LNST, doanh thu, ROE/ROA, PE/PB, bảng cân đối và dòng tiền — không đánh giá được chất lượng lợi nhuận hay định giá so peers/lịch sử.\n\nTóm lại: quant trung tính, kỹ thuật nghiêng tiêu cực ngắn hạn; thiếu fundamental (và chưa có macro/news trong báo cáo) nên không khuyến nghị mua/bán.\n\nScenarios: bear: risks=Negative industry or company catalysts,Factor IC / quant reliability deteriorates; base: risks=Stale data,Unresolved specialist disagreement; bull: risks=Over-extrapolating Factor IC rank as return\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

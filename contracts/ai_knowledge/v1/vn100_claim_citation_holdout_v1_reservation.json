@@ -1,0 +1,71 @@
+{
+  "schema": "ai-knowledge-claim-citation-holdout-reservation/v1",
+  "reservation_id": "vn100-r2-claim-citation-holdout-v1-20260721",
+  "reserved_at": "2026-07-21",
+  "purpose": "Untouched document-level evaluation for exact-extract retrieval-to-citation R2.5.",
+  "source_corpus": "D:/Q126_25Y_24Y_vn100 audited",
+  "split_policy": {
+    "kind": "document_level",
+    "reserved_tickers": ["CTG", "FRT", "DPM"],
+    "disjoint_from_claim_citation_development": ["ACB", "HPG", "IMP", "MWG", "SSI"],
+    "disjoint_from_retrieval_holdout_v1": ["ANV", "BVH", "VJC"],
+    "disjoint_from_retrieval_holdout_v2": ["KDH", "TCB", "VNM"],
+    "sector_coverage": ["banking", "retail", "fertilizer_and_chemicals"]
+  },
+  "documents": {
+    "CTG": {
+      "source_filename": "CTG__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "version_id": "sha256:4ed8e08eed2d1af714be2557463029704d80629cfec11bb0ee86a511c3f8187f",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 88
+    },
+    "FRT": {
+      "source_filename": "FRT__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "version_id": "sha256:788c80ae395c6c5a3933e7af9e3ff88bf37bd67683761015cf832abec95aafe1",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 46
+    },
+    "DPM": {
+      "source_filename": "DPM__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "version_id": "sha256:7bf1fd88749cdb555c94bd9cea8a3aad12d3e8b14ba624db527c977066174df8",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 50
+    }
+  },
+  "seal": {
+    "status": "sealed_not_consumed",
+    "source_audit_completed": true,
+    "source_fixture_registry": "contracts/ai_knowledge/v1/vn100_claim_citation_holdout_v1_fixtures.json",
+    "labels_created": true,
+    "labels_contract": "contracts/ai_knowledge/v1/vn100_claim_citation_holdout_v1_judgments.json",
+    "embedding_executed": true,
+    "embedding_index": {
+      "index_id": "vn100-bge-m3-claim-citation-holdout-v1-20260721-staging-v1",
+      "manifest_sha256": "70006cea328c4855b3ddebdf50237f0d73c04403a0b73d8b819f8d5328b72eec",
+      "status": "staged",
+      "expected_chunk_count": 184,
+      "embedded_chunk_count": 184,
+      "model_id": "BAAI/bge-m3",
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024,
+      "encode_seconds": 1023.059,
+      "chunks_per_second": 0.18
+    },
+    "retrieval_executed": false,
+    "results_viewed": false,
+    "matching_rule_frozen": "exact-extract-claim-verifier/v1",
+    "retrieval_candidate_frozen": "vn100-r2-vector-primary-lexical-agreement-20260721-v2",
+    "forbidden_before_open": [
+      "matching-rule changes based on holdout documents",
+      "fusion parameter changes based on holdout documents",
+      "retrieval evaluation before labels are sealed",
+      "more than one evaluation run"
+    ]
+  }
+}

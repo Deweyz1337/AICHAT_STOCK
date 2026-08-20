@@ -1,0 +1,317 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T10:47:21.233412+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "pass_rate": 0.8333
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "education_pe",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [
+        "MISSING_EXPECTED_TERM:p/e"
+      ],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "R1: user asks about P/E definition in Vietnam market education"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2722,
+            "output_tokens": 347
+          },
+          "manager": {
+            "input_tokens": 2793,
+            "output_tokens": 2400
+          }
+        },
+        "input_tokens": 5515,
+        "output_tokens": 2747
+      },
+      "selected_tools": [],
+      "output": "Model không tạo được phần tổng hợp cuối; chưa đủ bằng chứng để đưa ra kết luận.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "factor_ic_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:unsupported!=live_fact"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "unsupported",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "ROUTE_PARSE_FAILURE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 5661,
+            "output_tokens": 4800
+          }
+        },
+        "input_tokens": 5661,
+        "output_tokens": 4800
+      },
+      "selected_tools": [],
+      "output": "Tôi chưa xác định đủ rõ phạm vi hoặc doanh nghiệp cần phân tích. Bạn hãy nêu mã/tên công ty hoặc câu hỏi về thị trường Việt Nam cụ thể hơn.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "market_daily_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_daily_summary"
+        ],
+        "reason_code": "MARKET_DAILY_SUMMARY_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2723,
+            "output_tokens": 856
+          },
+          "market_macro": {
+            "input_tokens": 5753,
+            "output_tokens": 1600
+          }
+        },
+        "input_tokens": 8476,
+        "output_tokens": 2456
+      },
+      "selected_tools": [
+        "get_market_daily_summary"
+      ],
+      "output": "VNINDEX — 2026-07-15:\n- **VN-Index đóng cửa:** 1,782.12 điểm\n- **VN-Index thay đổi:** -1.36%\n- **Số mã tăng:** 209 mã\n- **Số mã giảm:** 461 mã\n- **Giá trị giao dịch:** 16,745 tỷ VND\n- **Giá trị mua/bán ròng khối ngoại:** -981 tỷ VND\n\nNguồn: market_daily.price_history,equity_trading_stats.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "cash_dividend_ranking",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "screening",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [],
+        "capability_requests": [
+          "stock_screening",
+          "cash_dividend_ranking"
+        ],
+        "reason_code": "CASH_DIVIDEND_RANKING_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2714,
+            "output_tokens": 469
+          },
+          "quantitative": {
+            "input_tokens": 6132,
+            "output_tokens": 1600
+          },
+          "manager": {
+            "input_tokens": 7513,
+            "output_tokens": 1948
+          }
+        },
+        "input_tokens": 16359,
+        "output_tokens": 4017
+      },
+      "selected_tools": [
+        "rank_cash_dividend_yield"
+      ],
+      "output": "| Chỉ tiêu | BTH | TJC | VEF | CAT | NHT | VDN | BDG | BTU | PDB | CCA |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Lợi suất cổ tức tiền mặt 12 tháng | 113.64% | 101.12% | 42.86% | 30.41% | 26.09% | 24.69% | 23.58% | 23.40% | 19.90% | 18.08% |\n\nLợi suất trên là cổ tức tiền mặt lịch sử 12 tháng theo giá tham chiếu; có thể bị chi phối bởi cổ tức đặc biệt và không phải dự báo.\n\nNguồn: tradingweb_events.cash_dividend_yield.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "macro_precise_fact",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "USD/VND"
+        ],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2850,
+            "output_tokens": 1537
+          },
+          "market_macro": {
+            "input_tokens": 5920,
+            "output_tokens": 1600
+          },
+          "manager": {
+            "input_tokens": 7646,
+            "output_tokens": 4055
+          }
+        },
+        "input_tokens": 16416,
+        "output_tokens": 7192
+      },
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "output": "VN_MACRO — 2026-05-01:\n- **USD Sell Rate Free Market:** 26,530 VND/USD\n- **USD Sell Rate VCB:** 26,389 VND/USD\n\nNguồn: core_macro.macro_observation_fact.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "financial_generic_metrics_vnm",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "VNM"
+        ],
+        "capability_requests": [
+          "financial_fact_lookup"
+        ],
+        "reason_code": "direct_financial_metric_query"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2797,
+            "output_tokens": 938
+          },
+          "fundamental": {
+            "input_tokens": 6065,
+            "output_tokens": 1600
+          },
+          "manager": {
+            "input_tokens": 7702,
+            "output_tokens": 3184
+          }
+        },
+        "input_tokens": 16564,
+        "output_tokens": 5722
+      },
+      "selected_tools": [
+        "get_financial_facts"
+      ],
+      "output": "VNM — Q1:\n- **Doanh thu thuần:** 16,149 tỷ VND\n- **Tổng nợ phải trả:** 18,741 tỷ VND\n\nNguồn: equity_core.stock_statements.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

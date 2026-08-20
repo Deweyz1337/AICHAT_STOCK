@@ -1,0 +1,139 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:55:28.610629+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 1,
+    "failed": 2,
+    "pass_rate": 0.3333
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "company_fundamentals",
+          "valuation",
+          "company_health",
+          "technical_trend",
+          "market_regime",
+          "macro_context",
+          "news_research"
+        ],
+        "reason_code": "directional_buy_question_on_ticker"
+      },
+      "answer_state": "conditional",
+      "selected_tools": [
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_ohlcv_summary"
+      ],
+      "output": "Đây là góc nhìn theo dõi có điều kiện; hệ thống chưa đưa ra thiên hướng mua/bán chắc chắn.\n\nTín hiệu đã kiểm chứng:\n- Cơ bản: Authoritative tools returned usable data for this pillar. Use the attached evidence ledger; the prior no-data claim was discarded.\n- Định lượng: Chỉ số factor IC của SSI ở mức trung bình (rank 46/100, quintile 3), điểm IC dương nhẹ (+0.057) nhưng top factor có contribution âm (-0.048) và z-score thấp (-0.63). Xu hướng rank gần đây cải thiện từ 62 lên 46.\n- Kỹ thuật: Authoritative tools returned usable data for this pillar. Use the attached evidence ledger; the prior no-data claim was discarded.\n\nBằng chứng hiện tại mâu thuẫn hoặc đã cũ hơn chính sách tươi mới — chuyển sang trạng thái theo dõi (watchlist), chưa đủ để khẳng định thiên hướng. (SYNTHESIS_DRAFT_UNUSABLE)\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro, news_industry.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "screening_market",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_SCOPE:vn_equity!=vn_market"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "screening",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "stock_screening"
+        ],
+        "reason_code": "User asks which stocks to consider buying, a screening task for Vietnam equities."
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_factor_ic_market",
+        "screen_stocks"
+      ],
+      "output": "Screener đã tạo shortlist sơ bộ theo dữ liệu đến 2026-07-14: A32, AAA, AAH. Đây chưa phải khuyến nghị MUA; cần kiểm tra Factor IC từng mã, cơ bản và kỹ thuật trước khi kết luận.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "history_explicit_reference",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:live_fact!=outlook"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "previous",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "technical_trend"
+        ],
+        "reason_code": "User requests technical analysis of previously mentioned stock SSI."
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_ohlcv_summary"
+      ],
+      "output": "Model không tạo được phần tổng hợp cuối; chưa đủ bằng chứng để đưa ra kết luận.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

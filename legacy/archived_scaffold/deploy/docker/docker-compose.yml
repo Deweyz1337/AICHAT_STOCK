@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:18.1
+    container_name: vnengine-db
+    command:
+      - postgres
+      - -c
+      - shared_buffers=384MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=96MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - max_connections=60
+      - -c
+      - max_worker_processes=2
+      - -c
+      - max_parallel_workers=1
+      - -c
+      - max_parallel_workers_per_gather=0
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vnengine}
+      POSTGRES_USER: ${POSTGRES_USER:-dwuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dwpass}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - vnengine_pgdata:/var/lib/postgresql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dwuser} -d ${POSTGRES_DB:-vnengine}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vnengine_pgdata:

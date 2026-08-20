@@ -1,0 +1,254 @@
+{
+  "valuation_snapshot_columns": [
+    {
+      "name": "symbol",
+      "type": "character varying",
+      "prec": null,
+      "scale": null,
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "name": "organ_code",
+      "type": "character varying",
+      "prec": null,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "trading_date",
+      "type": "date",
+      "prec": null,
+      "scale": null,
+      "nullable": "NO",
+      "default": null
+    },
+    {
+      "name": "market_cap",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "pe_ttm",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "pb",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "ps",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "book_value_per_share",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "outstanding_shares",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "free_float",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "free_float_rate",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "foreign_room",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "total_foreign_room",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "foreign_pct",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "max_foreign_pct",
+      "type": "double precision",
+      "prec": 53,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "source",
+      "type": "character varying",
+      "prec": null,
+      "scale": null,
+      "nullable": "NO",
+      "default": "'fiintrade_snapshot_summary'::character varying"
+    },
+    {
+      "name": "observed_at",
+      "type": "timestamp with time zone",
+      "prec": null,
+      "scale": null,
+      "nullable": "NO",
+      "default": "now()"
+    },
+    {
+      "name": "crawl_run_id",
+      "type": "bigint",
+      "prec": 64,
+      "scale": 0,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "data_status",
+      "type": "character varying",
+      "prec": null,
+      "scale": null,
+      "nullable": "NO",
+      "default": "'success'::character varying"
+    },
+    {
+      "name": "confirm_run_id",
+      "type": "bigint",
+      "prec": 64,
+      "scale": 0,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "confirmed_at",
+      "type": "timestamp with time zone",
+      "prec": null,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "confirm_diff_json",
+      "type": "jsonb",
+      "prec": null,
+      "scale": null,
+      "nullable": "YES",
+      "default": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "prec": null,
+      "scale": null,
+      "nullable": "NO",
+      "default": "now()"
+    }
+  ],
+  "valuation_snapshot_constraints": [],
+  "valuation_snapshot_stats": {
+    "rows": 284967,
+    "min_date": "2016-01-04",
+    "max_date": "2026-07-03",
+    "distinct_symbols": 1554
+  },
+  "valuation_snapshot_sample": [
+    {
+      "symbol": "YTC",
+      "organ_code": "YTECO",
+      "trading_date": "2026-07-03",
+      "market_cap": "243474000000.0",
+      "pe_ttm": "18.97747903",
+      "pb": "1.27743071",
+      "ps": "1173.02052786",
+      "book_value_per_share": "1343.69796743",
+      "outstanding_shares": "9548000.0",
+      "free_float": "954800.0",
+      "free_float_rate": "0.1",
+      "foreign_room": "0.0",
+      "total_foreign_room": "0.0",
+      "foreign_pct": "0.00492564",
+      "max_foreign_pct": "0.0",
+      "source": "fiintrade_snapshot_summary",
+      "observed_at": "2026-07-03 11:21:29.045698+00:00",
+      "crawl_run_id": "217",
+      "data_status": "success",
+      "confirm_run_id": "None",
+      "confirmed_at": "None",
+      "confirm_diff_json": "None",
+      "updated_at": "2026-07-03 11:21:29.045698+00:00"
+    },
+    {
+      "symbol": "YEG",
+      "organ_code": "YEGCORP",
+      "trading_date": "2026-07-03",
+      "market_cap": "1935285404640.0",
+      "pe_ttm": "31.8939291",
+      "pb": "0.93161204",
+      "ps": "511.62996302",
+      "book_value_per_share": "295.66755382",
+      "outstanding_shares": "205226448.0",
+      "free_float": "143658513.0",
+      "free_float_rate": "0.7",
+      "foreign_room": "75876912.0",
+      "total_foreign_room": "100560959.0",
+      "foreign_pct": "0.12027712",
+      "max_foreign_pct": "0.49",
+      "source": "fiintrade_snapshot_summary",
+      "observed_at": "2026-07-03 11:21:29.045698+00:00",
+      "crawl_run_id": "217",
+      "data_status": "success",
+      "confirm_run_id": "None",
+      "confirmed_at": "None",
+      "confirm_diff_json": "None",
+      "updated_at": "2026-07-03 11:21:29.045698+00:00"
+    }
+  ],
+  "session": {
+    "user": "claw_readonly",
+    "db": "openclaw"
+  },
+  "valuation_snapshot_my_grants": [
+    "SELECT"
+  ]
+}

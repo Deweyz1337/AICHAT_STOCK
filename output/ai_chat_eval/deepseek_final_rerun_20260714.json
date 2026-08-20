@@ -1,0 +1,91 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T12:00:14.410478+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "screening_market",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "screening",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "stock_screening"
+        ],
+        "reason_code": "screening_request"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_factor_ic_market",
+        "screen_stocks"
+      ],
+      "output": "Screener đã tạo shortlist sơ bộ theo dữ liệu đến 2026-07-14: A32, AAA, AAH. Đây chưa phải khuyến nghị MUA; cần kiểm tra Factor IC từng mã, cơ bản và kỹ thuật trước khi kết luận.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "history_explicit_reference",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "previous",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "technical_trend"
+        ],
+        "reason_code": "HISTORY_DIRECTIONAL_INTENT_REJECTED"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_ohlcv_summary"
+      ],
+      "output": "**Phân tích kỹ thuật cổ phiếu SSI (CTCP Chứng khoán SSI)**  \n\nTrên cơ sở dữ liệu OHLCV 90 ngày đến hết phiên **14/07/2026**, báo cáo từ chuyên gia kỹ thuật (technical specialist) với mức độ tin cậy **0.65** và quan điểm **trung lập** – phản ánh một bức tranh ngắn hạn chưa rõ ràng, tuy nhiên các chỉ số định lượng đều có thể diễn giải được.\n\n---\n\n### Luận điểm chính\n\n- **Xu hướng ngắn/trung hạn đang xấu**  \n  Giá đóng cửa mới nhất (**25.55**) nằm dưới tất cả các đường trung bình động quan trọng:\n  - EMA 10: **26.48**  \n  - SMA 50: **27.21**  \n  - SMA 200: **27.39**  \n\n  Đây là tín hiệu xác nhận xu hướng giảm trong ngắn hạn và trung hạn, thường được gọi là “xu hướng chết” (death cross) khi đường ngắn cắt xuống dưới đường dài.\n\n- **Đà giảm đang có dấu hiệu quá bán**  \n  - RSI(14) = **33.51** – gần vùng quá bán (<30).  \n  - Giá hiện tại nằm dưới cả dải Bollinger dưới (**25.75**), cho thấy sự biến động đã đẩy giá xuống mức thấp bất thường so với độ lệch chuẩn 20 ngày.  \n\n  Hai yếu tố này thường đi kèm với khả năng hồi phục kỹ thuật trong ngắn hạn, nhưng chưa phải tín hiệu mua chắc chắn.\n\n- **Chỉ báo momentum yếu**  \n  - MACD = **-0.254**, nằm dưới đường tín hiệu (MACD Histogram = -0.117) và tiếp tục mở rộng về phía âm.  \n  - Điều này cho thấy động lượng giảm vẫn còn, chưa có dấu hiệu phân kỳ dương.\n\n- **Khối lượng giao dịch**  \n  Phiên gần nhất ghi nhận **17,96 triệu cổ phiếu**, thuộc vùng trung bình, không xuất hiện khối lượng đột biến bán tháo hay bắt đáy.\n\n---\n\n### Bằng chứng hỗ trợ\n\n| Chỉ báo               | Giá trị     | Hàm ý |\n|----------------------|------------|-------|\n| Giá đóng cửa         | 25.55      | Dưới tất cả MA, dưới dải BB dưới |\n| EMA 10               | 26.48      | Kháng cự ngay phía trên |\n| SMA 50               | 27.21      | Kháng cự trung hạn |\n| SMA 200              | 27.39      | Xu hướng dài hạn đang mất |\n| RSI(14)              | 33.5       | Gần oversold, có thể bounce |\n| MACD                 | -0.254     | Động lượng âm, chưa phân kỳ |\n| Bollinger %B         | −0.38*     | Giá ngoài biên dưới, thể hiện oversold kỹ thuật *(tự tính: (25.55-25.75)/(27.93-25.75) ≈ -0.09)* |\n| ATR(14)              | 0.665      | Biến động vừa phải |\n\n(*Giá trị tính toán dựa trên dữ liệu gốc.)\n\n---\n\n### Bằng chứng đối lập / Hạn chế\n\n1. **RSI quá bán chưa phải tín hiệu đảo chiều**  \n   Trong thị trường giảm mạnh, RSI có thể nằm dưới 30 nhiều phiên liên tiếp mà giá vẫn tiếp tục giảm. Chưa có dữ liệu về hành vi giá sau các phiên oversold trước đó.\n\n2. **Thiếu các chỉ báo xác nhận đáy**  \n   - Không có dữ liệu về Volume Profile, OBV, hay các mẫu hình nến đảo chiều (hammer, bullish engulfing) tại vùng giá hiện tại.  \n   - Stochastic, MFI hay ADX không có trong gói dữ liệu hiện có.\n\n3. **Cảnh báo dữ liệu**  \n   Chuyên gia báo cáo có xung đột nhỏ giữa schema đầu ra và trạng thái tool, nhưng dữ liệu số (OHLCV + indicators) vẫn được xem là tin cậy (độ tin cậy 0.85).\n\n---\n\n### Mức độ tin cậy & điều kiện vô hiệu hóa\n\n**Mức tin cậy**: **65%** (trung lập) – đủ để theo dõi nhưng chưa đủ để hành động mua/bán dựa riêng trên tín hiệu kỹ thuật.\n\n**Điều kiện vô hiệu hóa luận điểm giảm** (signals chuyển hướng tăng):\n- Phá vỡ lên trên đường EMA 10 (**26.48**) kèm khối lượng tăng → xác nhận hồi phục ngắn hạn.\n- Vượt SMA 50 (**27.21**) → xu hướng trung hạn cải thiện.\n\n**Điều kiện xác nhận xu hướng giảm tiếp**:\n- Mất mốc hỗ trợ gần nhất **25.0** (thấp nhất 14/07) → có thể mở rộng xuống vùng **24.3–24.5** (vùng đáy tháng 4/2026).\n\n---\n\n### Kết luận\n\nKỹ thuật mã SSI hiện đang nằm trong vùng “xu hướng xấu nhưng quá bán”. Các chỉ báo trễ (MA, MACD) vẫn nghiêng về giảm, trong khi chỉ báo dao động (RSI, Bollinger) gợi ý kịch bản hồi phục ngắn hạn. Nhà đầu tư không nên bắt đáy gấp mà cần chờ thêm tín hiệu xác nhận từ khối lượng và vượt EMA 10. Quan điểm trung lập – thận trọng được giữ cho đến khi giá có breakout rõ ràng ra khỏi vùng **25.0 – 26.5**.\n\n> *Đây là đánh giá kỹ thuật dựa trên dữ liệu phiên 14/07/2026. Các tín hiệu chỉ mang tính tham khảo, không khuyến nghị mua hay bán. Cần kết hợp với phân tích cơ bản và quản trị rủi ro trước khi ra quyết định.*\n\nScenarios: bear: risks=Negative industry or company catalysts,Factor IC / quant reliability deteriorates; base: risks=Stale data,Unresolved specialist disagreement; bull: risks=Over-extrapolating Factor IC rank as return\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

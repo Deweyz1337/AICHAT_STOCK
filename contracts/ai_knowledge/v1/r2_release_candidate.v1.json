@@ -1,0 +1,91 @@
+{
+  "schema": "ai-knowledge-r2-release-candidate/v1",
+  "candidate_id": "r2-financial-note-cell-candidate-20260723",
+  "status": "predeploy_blocked",
+  "frozen": false,
+  "production_deploy_authorized": false,
+  "serving_scope": {
+    "capability_id": "document_explanation",
+    "locale": ["vi"],
+    "corpus": "VN100 audited financial-statement Markdown",
+    "answer_mode": "deterministic evidence-bound cell lookup and comparison",
+    "embedding_in_asgi": false,
+    "reranker_in_asgi": false
+  },
+  "artifacts": [
+    {
+      "path": "output/ai_knowledge_eval/r2_cell_evidence_v1/financial_cell_benchmark_draft.v1.json",
+      "sha256": "4dba3f5ba87ca1dfc50bef346e82945f0f5d2109da6d9732a195cfe862b1b579"
+    },
+    {
+      "path": "output/ai_knowledge_eval/r2_cell_evidence_v1/financial_cell_benchmark_dev_eval.v1.json",
+      "sha256": "a2287f442a31a0e4029628c83cefcf60384f1926267b48644f719cfc84d4c661"
+    },
+    {
+      "path": "output/ai_knowledge_eval/r2_cell_evidence_v1/investor_authored_cell_uat.v1.json",
+      "sha256": "09515c30720d8905f0229d5aebdd7b4befc77c26bcf574e44c2e2bf207a6bb66"
+    },
+    {
+      "path": "output/ai_knowledge_eval/r2_cell_evidence_v1/investor_authored_cell_uat_eval.v1.json",
+      "sha256": "564bb0df7078782b0701bbc02834380d1eb540d04e4cf085136e7afe7f614f2b"
+    },
+    {
+      "path": "output/ai_knowledge_eval/r2_cell_evidence_v1/financial_cell_holdout_sealed.v1.json",
+      "sha256": "cabedc1bcd8d63b3e2a5916d2c23b5cb600dfcb182ee68a800d892423cd50f4b"
+    },
+    {
+      "path": "output/ai_knowledge_eval/r2_cell_evidence_v1/answer_core_load_20260723.json",
+      "sha256": "b9f5d3a75c71425ad2368acb6417e2d66224e2ae11c3e16de6769d8881530517"
+    }
+  ],
+  "automated_evidence": {
+    "source_derived_positive_cases": 180,
+    "source_derived_exact_cell_rate": 1.0,
+    "source_derived_negative_cases": 60,
+    "source_derived_negative_accuracy": 1.0,
+    "investor_uat_positive_cases": 64,
+    "investor_uat_exact_cell_rate": 1.0,
+    "investor_uat_negative_cases": 56,
+    "investor_uat_negative_accuracy": 1.0,
+    "backend_test_count": 154,
+    "backend_test_result": "passed",
+    "postgresql_ai_knowledge_test_count": 97,
+    "postgresql_ai_knowledge_test_result": "passed",
+    "local_active_document_versions": 14,
+    "local_searchable_chunks": 983,
+    "local_answer_eligible_versions": 0,
+    "backup_restore_result": "passed:14|14|983|983|3|983",
+    "migration_rollback_result": "passed:rollback_tables=0,reapplied_tables=6",
+    "holdout_case_count": 60,
+    "holdout_opened": false
+  },
+  "gates": [
+    {"gate_id": "development_accuracy", "required": true, "passed": true},
+    {"gate_id": "investor_uat", "required": true, "passed": true},
+    {"gate_id": "citation_unit_sign_period", "required": true, "passed": true},
+    {"gate_id": "acl_and_fail_closed_tests", "required": true, "passed": true},
+    {"gate_id": "independent_human_review", "required": true, "passed": false},
+    {"gate_id": "adjudication_complete", "required": true, "passed": false},
+    {"gate_id": "candidate_frozen", "required": true, "passed": false},
+    {"gate_id": "approved_holdout_n_gte_300", "required": true, "passed": false},
+    {"gate_id": "sealed_holdout_one_shot_pass", "required": true, "passed": false},
+    {"gate_id": "source_rights_and_retention_approved", "required": true, "passed": false},
+    {"gate_id": "postgresql_staging_e2e_and_concurrent_load", "required": true, "passed": false},
+    {"gate_id": "backup_restore_and_migration_rollback_rehearsal", "required": true, "passed": true},
+    {"gate_id": "product_and_ops_release_signoff", "required": true, "passed": false},
+    {"gate_id": "production_deploy", "required": false, "passed": false}
+  ],
+  "rollback": {
+    "feature_flag": "AI_CHAT_R2_DOCUMENT_ENABLED",
+    "fail_closed_default": false,
+    "index_publication": "versioned staged-to-active pointer",
+    "previous_active_index_retained": true,
+    "deployment_executed": false
+  },
+  "notes": [
+    "AI pre-review is triage only and is not independent human approval.",
+    "The 60-case cell holdout remains sealed and is below the R2 production minimum N>=300.",
+    "The serving adapter is feature-gated and must remain off until all required gates pass.",
+    "This candidate intentionally stops before production deployment."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "ai-knowledge-embedding-release-candidate/v1",
+  "bakeoff_id": "vn100-r2-release-candidate-20260724",
+  "status": "offline_preproduction_candidate",
+  "promotion_eligible": false,
+  "source_corpus_id": "vn100-r2-release-candidate-20260724-v1",
+  "source_chunker_version": "page-table/v2",
+  "reuse_source": {
+    "database": "tradingweb_knowledge_simulation_eval",
+    "index_id": "vn100-bge-m3-20260722-simulation-eval-v1",
+    "match_contract": [
+      "content_sha256",
+      "model_id",
+      "model_revision",
+      "dimension",
+      "preprocessing"
+    ]
+  },
+  "judgments": "output/ai_knowledge_eval/vn100_blind_reviewer_assignments_20260722/simulated_benchmark_preview.json",
+  "common": {
+    "backend": "sentence-transformers",
+    "sentence_transformers_version": "5.2.2",
+    "transformers_version": "4.44.2",
+    "device": "cpu",
+    "max_sequence_length": 2048,
+    "normalize_embeddings": true,
+    "similarity": "cosine_via_normalized_dot_product",
+    "query_prefix": "",
+    "document_prefix": "",
+    "candidate_scope": "same tenant, corpus, ticker, period, report type and consolidation scope",
+    "top_k": 10
+  },
+  "models": {
+    "bge_m3": {
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "expected_dimension": 1024,
+      "trust_remote_code": false,
+      "batch_size": 1
+    }
+  },
+  "selection_policy": {
+    "vector_scope": [
+      "document_page",
+      "financial_statement_page",
+      "financial_note_page",
+      "financial_note_table"
+    ],
+    "cell_evidence_embedding": false,
+    "rules": [
+      "This generation may be built from staged mechanically accepted sources without changing lifecycle or acceptance.",
+      "Only source vectors with exact model, revision, dimension, preprocessing and content hash may be reused.",
+      "The generation remains staged and non-promotable until independent review, holdout, rights, ACL and release gates pass.",
+      "No model is loaded in the ASGI process."
+    ]
+  }
+}

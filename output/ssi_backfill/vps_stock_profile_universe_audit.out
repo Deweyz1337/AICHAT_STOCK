@@ -1,0 +1,90 @@
+Output format is aligned.
+Pager usage is off.
+## stock_profile grouped by market/com_type/organ_type
+ com_group_code | com_type | organ_type_code | rows 
+----------------+----------+-----------------+------
+ HNXIndex       | CT       | DN              |  285
+ HNXIndex       | CK       | DN              |    8
+ HNXIndex       | CK       | OTHER           |    3
+ HNXIndex       | NH       | DN              |    2
+ HNXIndex       | BH       | DN              |    2
+ HNXIndex       | BH       | OTHER           |    2
+ UpcomIndex     | CT       | DN              |  816
+ UpcomIndex     | CK       | DN              |   10
+ UpcomIndex     | NH       | DN              |    6
+ UpcomIndex     | BH       | OTHER           |    2
+ UpcomIndex     | BH       | DN              |    2
+ UpcomIndex     | CT       | OTHER           |    2
+ VNINDEX        | CT       | DN              |  356
+ VNINDEX        | QU       | OTHER           |   22
+ VNINDEX        | NH       | DN              |   21
+ VNINDEX        | CK       | DN              |   19
+ VNINDEX        | BH       | DN              |    5
+ VNINDEX        | CK       | OTHER           |    1
+(18 rows)
+
+## sample by market
+ symbol |   organ_code   | com_group_code | com_type | organ_type_code |     control_status      
+--------+----------------+----------------+----------+-----------------+-------------------------
+ AAV    | AAV            | HNXIndex       | CT       | DN              | Thuộc diện bị kiểm soát
+ ADC    | ADC            | HNXIndex       | CT       | DN              | 
+ ALT    | ALT            | HNXIndex       | CT       | DN              | 
+ AMC    | AMC            | HNXIndex       | CT       | DN              | 
+ AME    | AME            | HNXIndex       | CT       | DN              | 
+ AMV    | AMV            | HNXIndex       | CT       | DN              | 
+ API    | API            | HNXIndex       | CT       | DN              | 
+ APS    | APS            | HNXIndex       | CK       | DN              | 
+ ARM    | ARM            | HNXIndex       | CT       | DN              | 
+ ATS    | ATS            | HNXIndex       | CT       | DN              | 
+ BAB    | NASB           | HNXIndex       | NH       | DN              | 
+ BAX    | TNC1           | HNXIndex       | CT       | DN              | 
+ BBS    | BBS            | HNXIndex       | CT       | DN              | 
+ BCC    | BCC            | HNXIndex       | CT       | DN              | 
+ BCF    | TPBC           | HNXIndex       | CT       | DN              | 
+ BED    | BED            | HNXIndex       | CT       | DN              | 
+ BKC    | BKC            | HNXIndex       | CT       | DN              | 
+ BNA    | BAONGOCCORP    | HNXIndex       | CT       | DN              | 
+ BPC    | BPC            | HNXIndex       | CT       | DN              | 
+ BTS    | BTS            | HNXIndex       | CT       | DN              | 
+ BTW    | BTW            | HNXIndex       | CT       | DN              | 
+ BVS    | BVS            | HNXIndex       | CK       | DN              | 
+ BXH    | BXH            | HNXIndex       | CT       | DN              | 
+ C69    | C1369          | HNXIndex       | CT       | DN              | 
+ CAG    | AGPORT         | HNXIndex       | CT       | DN              | 
+ CAN    | CAN            | HNXIndex       | CT       | DN              | 
+ CAP    | CAP            | HNXIndex       | CT       | DN              | 
+ CAR    | 12464          | HNXIndex       | CT       | DN              | 
+ CCR    | CCR            | HNXIndex       | CT       | DN              | 
+ CDN    | DNPORT         | HNXIndex       | CT       | DN              | 
+ CEO    | CEO            | HNXIndex       | CT       | DN              | 
+ CET    | TECHVINA       | HNXIndex       | CT       | DN              | 
+ CIA    | CRAC           | HNXIndex       | CT       | DN              | 
+ CJC    | CJC            | HNXIndex       | CT       | DN              | 
+ CKV    | CKV            | HNXIndex       | CT       | DN              | 
+ CLH    | VVMI           | HNXIndex       | CT       | DN              | 
+ CLM    | VCIE           | HNXIndex       | CT       | DN              | 
+ CMC    | CMC            | HNXIndex       | CT       | DN              | 
+ CMS    | CMS            | HNXIndex       | CT       | DN              | 
+ CPC    | CPC            | HNXIndex       | CT       | DN              | 
+ CSC    | CSC            | HNXIndex       | CT       | DN              | 
+ CST    | 10669          | HNXIndex       | CT       | DN              | 
+ CTB    | CTB            | HNXIndex       | CT       | DN              | 
+ CTP    | CTP            | HNXIndex       | CT       | DN              | 
+ CTT    | CTT            | HNXIndex       | CT       | DN              | 
+ CX8    | CX8            | HNXIndex       | CT       | DN              | 
+ D11    | D11            | HNXIndex       | CT       | DN              | 
+ DAD    | DAD            | HNXIndex       | CT       | DN              | 
+ DAE    | DAE            | HNXIndex       | CT       | DN              | 
+ DC2    | DC2            | HNXIndex       | CT       | DN              | 
+ DDG    | INDOCHINEINMEX | HNXIndex       | CT       | DN              | 
+ DHP    | DHP            | HNXIndex       | CT       | DN              | 
+ DHT    | DHT            | HNXIndex       | CT       | DN              | 
+ DIH    | DIH            | HNXIndex       | CT       | DN              | 
+ DL1    | DL1            | HNXIndex       | CT       | DN              | 
+ DNC    | DNC            | HNXIndex       | CT       | DN              | 
+ DNP    | DNP            | HNXIndex       | CT       | DN              | 
+ DP3    | FORIP          | HNXIndex       | CT       | DN              | 
+ DS3    | RIMACO3        | HNXIndex       | CT       | DN              | 
+ DST    | DST            | HNXIndex       | CT       | DN              | 
+(60 rows)
+

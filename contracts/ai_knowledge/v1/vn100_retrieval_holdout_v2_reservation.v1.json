@@ -1,0 +1,74 @@
+{
+  "schema": "ai-knowledge-retrieval-holdout-reservation/v1",
+  "reservation_id": "vn100-r2-retrieval-holdout-v2-20260721",
+  "reserved_at": "2026-07-21",
+  "purpose": "Untouched document-level evaluation for the frozen R2 fusion candidate v2.",
+  "source_corpus": "D:/Q126_25Y_24Y_vn100 audited",
+  "split_policy": {
+    "kind": "document_level",
+    "reserved_tickers": ["KDH", "TCB", "VNM"],
+    "disjoint_from_existing_development": ["ACB", "HPG", "IMP", "MWG", "SSI"],
+    "disjoint_from_consumed_holdout_v1": ["ANV", "BVH", "VJC"],
+    "sector_coverage": ["real_estate", "banking", "consumer_staples"]
+  },
+  "documents": {
+    "KDH": {
+      "source_filename": "KDH__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "version_id": "sha256:786797b149b021e5be2e75525390b32f1a9413e60e089ad0460725073dd614b2",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true
+    },
+    "TCB": {
+      "source_filename": "TCB__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "version_id": "sha256:e99fac6295436e880f0a6735a1419c133c53728c6a6d298c6d26fc05b40a018e",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true
+    },
+    "VNM": {
+      "source_filename": "VNM__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "version_id": "sha256:d9ea34425bcbada36065a5c623cd7a604125717d929d1afe867bd0eaaa919016",
+      "period_end": "2024-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true
+    }
+  },
+  "seal": {
+    "labels_status": "sealed_source_audited",
+    "labels_contract": "contracts/ai_knowledge/v1/vn100_retrieval_holdout_v2_judgments.v1.json",
+    "retrieval_executed": false,
+    "embedding_executed": true,
+    "candidate_results_viewed": false,
+    "embedding_index": {
+      "index_id": "vn100-bge-m3-holdout-v2-20260721-staging-v1",
+      "manifest_sha256": "5de88fb4e5e0051c68dc78f418ebf3e959174bdfd002c404abbef7b356e9dee5",
+      "status": "staged",
+      "expected_chunk_count": 222,
+      "embedded_chunk_count": 222,
+      "model_id": "BAAI/bge-m3",
+      "model_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024,
+      "encode_seconds": 1170.985,
+      "chunks_per_second": 0.19
+    },
+    "source_substitution_after_candidate_freeze": {
+      "ticker": "VNM",
+      "from_period_end": "2025-12-31",
+      "to_period_end": "2024-12-31",
+      "reason": "The declared VNM 2025 source PDF was unavailable; VNM 2024 has a local primary PDF.",
+      "candidate_retuned": false,
+      "holdout_results_viewed": false
+    },
+    "allowed_before_candidate_freeze": [
+      "mechanical source validation",
+      "human page-level relevance annotation stored separately from tuning output"
+    ],
+    "forbidden_before_candidate_freeze": [
+      "retrieval evaluation",
+      "embedding quality evaluation",
+      "fusion parameter selection",
+      "reranker evaluation"
+    ]
+  }
+}

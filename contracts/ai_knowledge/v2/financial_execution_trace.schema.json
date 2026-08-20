@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "financial_execution_trace.schema.json",
+  "title": "Financial Execution Trace V2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "trace_id",
+    "operation",
+    "input_table_ids",
+    "input_cell_ids",
+    "steps",
+    "output_value_ids",
+    "status",
+    "failure_reason",
+    "executor_version"
+  ],
+  "properties": {
+    "trace_id": {"type": "string", "minLength": 1},
+    "operation": {
+      "enum": [
+        "point_lookup",
+        "row_lookup",
+        "column_lookup",
+        "matrix_lookup",
+        "comparison",
+        "aggregation",
+        "table_summary",
+        "multi_table_composition",
+        "source_trace"
+      ]
+    },
+    "input_table_ids": {"type": "array", "items": {"type": "string"}},
+    "input_cell_ids": {"type": "array", "items": {"type": "string"}},
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operator", "input_ids", "output_ids", "detail"],
+        "properties": {
+          "operator": {"type": "string"},
+          "input_ids": {"type": "array", "items": {"type": "string"}},
+          "output_ids": {"type": "array", "items": {"type": "string"}},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "output_value_ids": {"type": "array", "items": {"type": "string"}},
+    "status": {
+      "enum": [
+        "ready",
+        "clarification_required",
+        "insufficient_evidence",
+        "review_required",
+        "unsupported_operation",
+        "execution_failed"
+      ]
+    },
+    "failure_reason": {"type": "string"},
+    "executor_version": {"const": "financial-table-executor/v2"}
+  }
+}

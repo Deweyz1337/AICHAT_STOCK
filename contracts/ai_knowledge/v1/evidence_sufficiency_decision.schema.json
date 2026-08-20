@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/evidence-sufficiency-decision/v1",
+  "title": "AI Knowledge Evidence Sufficiency Decision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "reason_codes",
+    "verifier_status",
+    "verifier_id",
+    "supporting_chunk_ids",
+    "candidate_count",
+    "scope_violation_count"
+  ],
+  "properties": {
+    "status": {"enum": ["sufficient", "insufficient_evidence", "review_required"]},
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "coverage_denied",
+          "no_candidates",
+          "retrieval_scope_violation",
+          "verifier_not_run",
+          "verifier_identity_required",
+          "verified_support_present",
+          "verified_support_not_retrieved",
+          "verified_support_not_found"
+        ]
+      }
+    },
+    "verifier_status": {"enum": ["not_run", "verified", "not_found"]},
+    "verifier_id": {"type": ["string", "null"], "minLength": 1, "maxLength": 160},
+    "supporting_chunk_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "candidate_count": {"type": "integer", "minimum": 0, "maximum": 50},
+    "scope_violation_count": {"type": "integer", "minimum": 0, "maximum": 50}
+  }
+}

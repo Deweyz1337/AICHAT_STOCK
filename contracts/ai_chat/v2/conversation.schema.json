@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/conversation.schema.json",
+  "title": "R1 Chat Conversation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["conversation_id", "status", "title", "locale", "turn_count", "created_at", "updated_at"],
+  "properties": {
+    "conversation_id": {"type": "string", "format": "uuid"},
+    "status": {"enum": ["active", "archived"]},
+    "title": {"type": "string", "maxLength": 200},
+    "locale": {"type": "string", "maxLength": 12},
+    "turn_count": {"type": "integer", "minimum": 0},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

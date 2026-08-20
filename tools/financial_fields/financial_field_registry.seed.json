@@ -1,0 +1,2390 @@
+{
+  "bsa1": {
+    "vi": "Tài sản ngắn hạn",
+    "en": "Current assets",
+    "zh_cn": "流动资产",
+    "zh_tw": "流動資產"
+  },
+  "bsa2": {
+    "vi": "Tiền mặt, vàng bạc, đá quý / tiền và tương đương tiền",
+    "en": "Cash, gold, silver and precious stones / Cash and cash equivalents",
+    "zh_cn": "现金、金银、珠宝 / 现金及现金等价物",
+    "zh_tw": "現金、金銀、珠寶 / 現金及現金等價物"
+  },
+  "bsa3": {
+    "vi": "Tiền mặt",
+    "en": "Cash on hand",
+    "zh_cn": "库存现金",
+    "zh_tw": "庫存現金"
+  },
+  "bsa4": {
+    "vi": "Các khoản tương đương tiền",
+    "en": "Cash equivalents",
+    "zh_cn": "现金等价物",
+    "zh_tw": "現金等價物"
+  },
+  "bsa5": {
+    "vi": "Đầu tư tài chính ngắn hạn",
+    "en": "Short-term financial investments",
+    "zh_cn": "短期投资",
+    "zh_tw": "短期投資"
+  },
+  "bsa6": {
+    "vi": "Tài sản tài chính ghi nhận theo giá trị hợp lý thông qua lãi/lỗ / đầu tư ngắn hạn",
+    "en": "Financial assets at fair value through profit or loss (FVTPL) / Short-term investments",
+    "zh_cn": "以公允价值计量且其变动计入当期损益的金融资产 / 短期投资",
+    "zh_tw": "透過損益按公允價值衡量之金融資產 / 短期投資"
+  },
+  "bsa7": {
+    "vi": "Dự phòng giảm giá chứng khoán kinh doanh",
+    "en": "Allowance for impairment of trading securities",
+    "zh_cn": "交易性金融资产跌价准备",
+    "zh_tw": "交易性金融資產跌價準備"
+  },
+  "bsa8": {
+    "vi": "Các khoản phải thu ngắn hạn",
+    "en": "Short-term receivables",
+    "zh_cn": "短期应收款项",
+    "zh_tw": "短期應收款項"
+  },
+  "bsa9": {
+    "vi": "Phải thu khách hàng",
+    "en": "Trade receivables",
+    "zh_cn": "应收账款",
+    "zh_tw": "應收帳款"
+  },
+  "bsa10": {
+    "vi": "Trả trước cho người bán",
+    "en": "Prepayments to suppliers",
+    "zh_cn": "预付款项",
+    "zh_tw": "預付款項"
+  },
+  "bsa11": {
+    "vi": "Phải thu nội bộ ngắn hạn",
+    "en": "Short-term intra-company receivables",
+    "zh_cn": "短期内部应收款",
+    "zh_tw": "短期內部應收款"
+  },
+  "bsa12": {
+    "vi": "Phải thu về xây dựng cơ bản",
+    "en": "Receivables from capital construction projects",
+    "zh_cn": "应收基本建设款",
+    "zh_tw": "應收基本建設款"
+  },
+  "bsa13": {
+    "vi": "Phải thu ngắn hạn khác",
+    "en": "Other short-term receivables",
+    "zh_cn": "其他应收款",
+    "zh_tw": "其他應收款"
+  },
+  "bsa14": {
+    "vi": "Dự phòng phải thu ngắn hạn khó đòi",
+    "en": "Allowance for doubtful short-term receivables",
+    "zh_cn": "坏账准备",
+    "zh_tw": "備抵呆帳"
+  },
+  "bsa15": {
+    "vi": "Hàng tồn kho thuần",
+    "en": "Net inventories",
+    "zh_cn": "存货净额",
+    "zh_tw": "存貨淨額"
+  },
+  "bsa16": {
+    "vi": "Hàng tồn kho theo giá gốc",
+    "en": "Inventories at cost",
+    "zh_cn": "存货原值",
+    "zh_tw": "存貨原值"
+  },
+  "bsa17": {
+    "vi": "Dự phòng giảm giá hàng tồn kho",
+    "en": "Allowance for decline in inventories",
+    "zh_cn": "存货跌价准备",
+    "zh_tw": "存貨跌價準備"
+  },
+  "bsa18": {
+    "vi": "Tài sản ngắn hạn khác",
+    "en": "Other current assets",
+    "zh_cn": "其他流动资产",
+    "zh_tw": "其他流動資產"
+  },
+  "bsa23": {
+    "vi": "Tài sản dài hạn",
+    "en": "Non-current assets",
+    "zh_cn": "非流动资产",
+    "zh_tw": "非流動資產"
+  },
+  "bsa24": {
+    "vi": "Các khoản phải thu dài hạn",
+    "en": "Long-term receivables",
+    "zh_cn": "长期应收款",
+    "zh_tw": "長期應收款"
+  },
+  "bsa27": {
+    "vi": "Phải thu dài hạn khác",
+    "en": "Other long-term receivables",
+    "zh_cn": "其他长期应收款",
+    "zh_tw": "其他長期應收款"
+  },
+  "bsa29": {
+    "vi": "Tài sản cố định",
+    "en": "Fixed assets",
+    "zh_cn": "固定资产",
+    "zh_tw": "固定資產"
+  },
+  "bsa30": {
+    "vi": "Giá trị còn lại của tài sản cố định hữu hình",
+    "en": "Net book value of tangible fixed assets",
+    "zh_cn": "有形固定资产 - 账面价值",
+    "zh_tw": "有形固定資產 - 帳面價值"
+  },
+  "bsa31": {
+    "vi": "Nguyên giá tài sản cố định hữu hình",
+    "en": "Tangible fixed assets - cost",
+    "zh_cn": "固定资产原值",
+    "zh_tw": "固定資產 - 原值"
+  },
+  "bsa32": {
+    "vi": "Hao mòn lũy kế tài sản cố định hữu hình",
+    "en": "Tangible fixed assets - accumulated depreciation",
+    "zh_cn": "固定资产 - 累计折旧",
+    "zh_tw": "固定資產 - 累計折舊"
+  },
+  "bsa36": {
+    "vi": "Giá trị còn lại của tài sản cố định vô hình",
+    "en": "Net book value of intangible fixed assets",
+    "zh_cn": "无形资产 - 账面价值",
+    "zh_tw": "無形資產 - 帳面價值"
+  },
+  "bsa37": {
+    "vi": "Nguyên giá tài sản cố định vô hình",
+    "en": "Intangible fixed assets - cost",
+    "zh_cn": "无形资产 - 原值",
+    "zh_tw": "無形資產 - 原值"
+  },
+  "bsa38": {
+    "vi": "Hao mòn lũy kế tài sản cố định vô hình",
+    "en": "Intangible fixed assets - accumulated amortization",
+    "zh_cn": "无形资产 - 累计摊销",
+    "zh_tw": "無形資產 - 累計攤銷"
+  },
+  "bsa40": {
+    "vi": "Bất động sản đầu tư",
+    "en": "Investment property",
+    "zh_cn": "投资性房地产",
+    "zh_tw": "投資性不動產"
+  },
+  "bsa43": {
+    "vi": "Góp vốn, đầu tư dài hạn",
+    "en": "Long-term financial investments",
+    "zh_cn": "长期投资",
+    "zh_tw": "長期投資"
+  },
+  "bsa45": {
+    "vi": "Đầu tư vào công ty liên doanh, liên kết",
+    "en": "Investments in joint ventures and associates",
+    "zh_cn": "对联营企业和合营企业的投资",
+    "zh_tw": "投資聯營及合營企業"
+  },
+  "bsa46": {
+    "vi": "Đầu tư dài hạn khác",
+    "en": "Other long-term investments",
+    "zh_cn": "其他长期投资",
+    "zh_tw": "其他長期投資"
+  },
+  "bsa47": {
+    "vi": "Dự phòng giảm giá đầu tư dài hạn",
+    "en": "Allowance for impairment of long-term investments",
+    "zh_cn": "长期投资减值准备",
+    "zh_tw": "長期投資減值準備"
+  },
+  "bsa49": {
+    "vi": "Tài sản dài hạn khác",
+    "en": "Other non-current assets",
+    "zh_cn": "其他非流动资产",
+    "zh_tw": "其他非流動資產"
+  },
+  "bsa50": {
+    "vi": "Chi phí trả trước dài hạn",
+    "en": "Long-term prepaid expenses",
+    "zh_cn": "长期待摊费用",
+    "zh_tw": "長期待攤費用"
+  },
+  "bsa51": {
+    "vi": "Tài sản thuế thu nhập hoãn lại",
+    "en": "Deferred tax assets",
+    "zh_cn": "递延所得税资产",
+    "zh_tw": "遞延所得稅資產"
+  },
+  "bsa52": {
+    "vi": "Tài sản dài hạn khác chi tiết",
+    "en": "Other non-current assets - detailed",
+    "zh_cn": "其他非流动资产明细",
+    "zh_tw": "其他非流動資產明細"
+  },
+  "bsa53": {
+    "vi": "Tổng tài sản",
+    "en": "Total assets",
+    "zh_cn": "资产总计",
+    "zh_tw": "資產總計"
+  },
+  "bsa54": {
+    "vi": "Tổng nợ phải trả",
+    "en": "Total liabilities",
+    "zh_cn": "负债合计",
+    "zh_tw": "負債合計"
+  },
+  "bsa55": {
+    "vi": "Nợ ngắn hạn",
+    "en": "Current liabilities",
+    "zh_cn": "流动负债",
+    "zh_tw": "流動負債"
+  },
+  "bsa56": {
+    "vi": "Vay và nợ thuê tài chính ngắn hạn",
+    "en": "Short-term borrowings and finance lease liabilities",
+    "zh_cn": "短期借款及融资租赁负债",
+    "zh_tw": "短期借款及融資租賃負債"
+  },
+  "bsa57": {
+    "vi": "Phải trả người bán ngắn hạn",
+    "en": "Short-term trade payables",
+    "zh_cn": "应付账款",
+    "zh_tw": "应付账款"
+  },
+  "bsa58": {
+    "vi": "Người mua trả tiền trước ngắn hạn",
+    "en": "Short-term advances from customers",
+    "zh_cn": "预收账款",
+    "zh_tw": "預收帳款"
+  },
+  "bsa59": {
+    "vi": "Thuế và các khoản phải nộp Nhà nước",
+    "en": "Taxes and other payables to the State",
+    "zh_cn": "应交税费",
+    "zh_tw": "應交稅費"
+  },
+  "bsa60": {
+    "vi": "Phải trả người lao động",
+    "en": "Payables to employees",
+    "zh_cn": "应付职工薪酬",
+    "zh_tw": "應付職工薪酬"
+  },
+  "bsa61": {
+    "vi": "Chi phí phải trả",
+    "en": "Short-term accrued expenses",
+    "zh_cn": "短期预提费用",
+    "zh_tw": "短期預提費用"
+  },
+  "bsa64": {
+    "vi": "Phải trả dài hạn đến hạn trả",
+    "en": "Current portion of long-term payables",
+    "zh_cn": "一年内到期的长期应付款",
+    "zh_tw": "一年內到期的長期應付款"
+  },
+  "bsa66": {
+    "vi": "Doanh thu chưa thực hiện ngắn hạn",
+    "en": "Short-term unearned revenue",
+    "zh_cn": "短期递延收入",
+    "zh_tw": "短期遞延收入"
+  },
+  "bsa67": {
+    "vi": "Nợ dài hạn",
+    "en": "Non-current liabilities",
+    "zh_cn": "非流动负债",
+    "zh_tw": "非流動負債"
+  },
+  "bsa70": {
+    "vi": "Nợ dài hạn khác",
+    "en": "Other non-current liabilities",
+    "zh_cn": "其他非流动负债",
+    "zh_tw": "其他非流動負債"
+  },
+  "bsa72": {
+    "vi": "Phải trả dài hạn khác",
+    "en": "Other long-term payables",
+    "zh_cn": "其他长期应付款",
+    "zh_tw": "其他長期應付款"
+  },
+  "bsa76": {
+    "vi": "Quỹ khen thưởng, phúc lợi",
+    "en": "Bonus and welfare fund",
+    "zh_cn": "奖励及福利基金",
+    "zh_tw": "獎勵及福利基金"
+  },
+  "bsa78": {
+    "vi": "Vốn chủ sở hữu",
+    "en": "Shareholders' equity",
+    "zh_cn": "所有者权益",
+    "zh_tw": "所有者權益"
+  },
+  "bsa79": {
+    "vi": "Vốn và quỹ",
+    "en": "Capital and reserves",
+    "zh_cn": "资本及公积",
+    "zh_tw": "資本及公積"
+  },
+  "bsa80": {
+    "vi": "Vốn góp của chủ sở hữu / vốn của tổ chức tín dụng",
+    "en": "Contributed capital / capital of credit institutions",
+    "zh_cn": "所有者投入资本 / 信用机构资金",
+    "zh_tw": "所有者投入資本 / 信用機構資金"
+  },
+  "bsa81": {
+    "vi": "Vốn đầu tư của chủ sở hữu / thặng dư vốn cổ phần",
+    "en": "Contributed capital / share premium",
+    "zh_cn": "投入资本 / 股本溢价",
+    "zh_tw": "投入資本 / 股本溢價"
+  },
+  "bsa82": {
+    "vi": "Thặng dư vốn cổ phần",
+    "en": "Share premium",
+    "zh_cn": "股本溢价",
+    "zh_tw": "股本溢價"
+  },
+  "bsa85": {
+    "vi": "Chênh lệch tỷ giá hối đoái",
+    "en": "Exchange differences on translation",
+    "zh_cn": "外币报表折算差额",
+    "zh_tw": "外幣報表折算差額"
+  },
+  "bsa86": {
+    "vi": "Quỹ đầu tư phát triển",
+    "en": "Investment and development fund",
+    "zh_cn": "发展投资基金",
+    "zh_tw": "發展投資基金"
+  },
+  "bsa88": {
+    "vi": "Quỹ dự trữ bắt buộc",
+    "en": "Compulsory reserves",
+    "zh_cn": "法定盈余公积",
+    "zh_tw": "法定盈餘公積"
+  },
+  "bsa89": {
+    "vi": "Quỹ khác thuộc vốn chủ sở hữu",
+    "en": "Other reserves",
+    "zh_cn": "其他所有者权益基金",
+    "zh_tw": "其他所有者權益基金"
+  },
+  "bsa90": {
+    "vi": "Lợi nhuận chưa phân phối",
+    "en": "Retained earnings",
+    "zh_cn": "未分配利润",
+    "zh_tw": "未分配盈餘"
+  },
+  "bsa96": {
+    "vi": "Tổng nợ phải trả và vốn chủ sở hữu",
+    "en": "Total liabilities and owners' equity",
+    "zh_cn": "负债和所有者权益总计",
+    "zh_tw": "負債及所有者權益總計"
+  },
+  "bsa165": {
+    "vi": "Đầu tư nắm giữ đến ngày đáo hạn",
+    "en": "Held-to-maturity investments",
+    "zh_cn": "持有至到期投资",
+    "zh_tw": "持有至到期投資"
+  },
+  "bsa178": {
+    "vi": "Lợi nhuận sau thuế chưa phân phối kỳ này",
+    "en": "Undistributed profit after tax for the current period",
+    "zh_cn": "本期未分配利润",
+    "zh_tw": "本期未分配盈餘"
+  },
+  "bsa209": {
+    "vi": "Lợi thế thương mại",
+    "en": "Goodwill",
+    "zh_cn": "商誉",
+    "zh_tw": "商譽"
+  },
+  "bsa210": {
+    "vi": "Lợi ích cổ đông không kiểm soát",
+    "en": "Non-controlling interests",
+    "zh_cn": "非控制性权益",
+    "zh_tw": "非控制性權益"
+  },
+  "bsb97": {
+    "vi": "Tiền gửi tại Ngân hàng Nhà nước",
+    "en": "Balances with the State Bank of Vietnam",
+    "zh_cn": "存放中央银行款项",
+    "zh_tw": "存放中央銀行款項"
+  },
+  "bsb98": {
+    "vi": "Tiền gửi tại các tổ chức tín dụng khác",
+    "en": "Placements with other credit institutions",
+    "zh_cn": "存放同业款项",
+    "zh_tw": "存放同業款項"
+  },
+  "bsb99": {
+    "vi": "Chứng khoán kinh doanh ròng",
+    "en": "Trading securities - net",
+    "zh_cn": "交易性金融资产净额",
+    "zh_tw": "交易性金融資產淨額"
+  },
+  "bsb100": {
+    "vi": "Chứng khoán kinh doanh gộp",
+    "en": "Trading securities - gross",
+    "zh_cn": "交易性金融资产总额",
+    "zh_tw": "交易性金融資產總額"
+  },
+  "bsb101": {
+    "vi": "Dự phòng giảm giá chứng khoán kinh doanh",
+    "en": "Provisions for diminution in value of trading securities",
+    "zh_cn": "交易性金融资产减值准备",
+    "zh_tw": "交易性金融資產減損準備"
+  },
+  "bsb102": {
+    "vi": "Các công cụ tài chính phái sinh",
+    "en": "Derivative financial instruments",
+    "zh_cn": "衍生金融工具",
+    "zh_tw": "衍生性金融工具"
+  },
+  "bsb103": {
+    "vi": "Cho vay khách hàng ròng",
+    "en": "Net loans to customers",
+    "zh_cn": "客户贷款及垫款净额",
+    "zh_tw": "客戶貸款及墊款淨額"
+  },
+  "bsb104": {
+    "vi": "Cho vay khách hàng gộp",
+    "en": "Gross loans to customers",
+    "zh_cn": "客户贷款及垫款总额",
+    "zh_tw": "客戶貸款及墊款總額"
+  },
+  "bsb105": {
+    "vi": "Dự phòng rủi ro cho vay khách hàng",
+    "en": "Provisions for losses on loans to customers",
+    "zh_cn": "客户贷款及垫款减值准备",
+    "zh_tw": "客戶貸款及墊款減損準備"
+  },
+  "bsb106": {
+    "vi": "Chứng khoán đầu tư",
+    "en": "Investment securities",
+    "zh_cn": "投资性证券",
+    "zh_tw": "投資性證券"
+  },
+  "bsb107": {
+    "vi": "Chứng khoán đầu tư sẵn sàng để bán",
+    "en": "Available-for-sale securities",
+    "zh_cn": "可供出售金融资产",
+    "zh_tw": "可供出售金融資產"
+  },
+  "bsb108": {
+    "vi": "Chứng khoán đầu tư giữ đến ngày đáo hạn",
+    "en": "Held-to-maturity securities",
+    "zh_cn": "持有至到期投资",
+    "zh_tw": "持有至到期投資"
+  },
+  "bsb109": {
+    "vi": "Dự phòng giảm giá chứng khoán đầu tư",
+    "en": "Provisions for diminution in value of investment securities",
+    "zh_cn": "投资性证券减值准备",
+    "zh_tw": "投資性證券減損準備"
+  },
+  "bsb110": {
+    "vi": "Tài sản Có khác",
+    "en": "Other assets",
+    "zh_cn": "其他资产",
+    "zh_tw": "其他資產"
+  },
+  "bsb111": {
+    "vi": "Nợ Chính phủ và Ngân hàng Nhà nước",
+    "en": "Due to the Government and borrowings from the State Bank of Vietnam",
+    "zh_cn": "对政府及中央银行负债",
+    "zh_tw": "對政府及中央銀行負債"
+  },
+  "bsb112": {
+    "vi": "Tiền gửi và vay các tổ chức tín dụng khác",
+    "en": "Deposits and borrowings from other credit institutions",
+    "zh_cn": "同业存放及借款",
+    "zh_tw": "同業存放及借款"
+  },
+  "bsb113": {
+    "vi": "Tiền gửi của khách hàng",
+    "en": "Customer deposits",
+    "zh_cn": "客户存款",
+    "zh_tw": "客戶存款"
+  },
+  "bsb115": {
+    "vi": "Vốn tài trợ, ủy thác đầu tư",
+    "en": "Grants, entrusted funds and loans at credit institution's risk",
+    "zh_cn": "委托投资及支持资金",
+    "zh_tw": "委託投資及支持資金"
+  },
+  "bsb116": {
+    "vi": "Phát hành giấy tờ có giá",
+    "en": "Valuable papers issued",
+    "zh_cn": "已发行债务证券",
+    "zh_tw": "已發行債務證券"
+  },
+  "bsb117": {
+    "vi": "Các khoản nợ khác",
+    "en": "Other liabilities",
+    "zh_cn": "其他负债",
+    "zh_tw": "其他負債"
+  },
+  "bsb118": {
+    "vi": "Quỹ của tổ chức tín dụng",
+    "en": "Reserves of credit institutions",
+    "zh_cn": "金融机构各项基金",
+    "zh_tw": "金融機構各項基金"
+  },
+  "bsb121": {
+    "vi": "Alias của bsb118",
+    "en": "Reserves of credit institutions",
+    "zh_cn": "金融机构各项基金",
+    "zh_tw": "金融機構各項基金"
+  },
+  "bss135": {
+    "vi": "PT HĐ Giao Dịch CK",
+    "en": "Receivables from securities trading activities",
+    "zh_cn": "应收证券交易款",
+    "zh_tw": "應收證券交易款"
+  },
+  "bss189": {
+    "vi": "ĐT CK Dài Hạn",
+    "en": "Long-term securities investments",
+    "zh_cn": "长期证券投资",
+    "zh_tw": "長期證券投資"
+  },
+  "bss212": {
+    "vi": "Tiền Chi Nộp Quỹ HTTT",
+    "en": "Payment to payment support fund",
+    "zh_cn": "支付结算 support fund",
+    "zh_tw": "支付結算支持基金"
+  },
+  "bss214": {
+    "vi": "TS TC Ngắn Hạn",
+    "en": "Short-term financial assets",
+    "zh_cn": "短期金融资产",
+    "zh_tw": "短期金融資產"
+  },
+  "bss215": {
+    "vi": "Các Khoản Cho Vay (margin)",
+    "en": "Margin loans",
+    "zh_cn": "融资融券贷款",
+    "zh_tw": "融資融券貸款"
+  },
+  "bss216": {
+    "vi": "AFS",
+    "en": "Available-for-sale (AFS) financial assets",
+    "zh_cn": "可供出售金融资产",
+    "zh_tw": "可供出售金融資產"
+  },
+  "bss217": {
+    "vi": "Các Khoản PT (Từ 2016)",
+    "en": "Receivables (since 2016)",
+    "zh_cn": "应收款项 (2016年起)",
+    "zh_tw": "應收款項 (自2016)"
+  },
+  "bss224": {
+    "vi": "PT Các DV CTCK Cung Cấp",
+    "en": "Receivables from services provided by securities company",
+    "zh_cn": "应收证券公司提供服务款",
+    "zh_tw": "應收證券公司提供服務款"
+  },
+  "bss226": {
+    "vi": "DP Suy Giảm GT Các Khoản PT",
+    "en": "Provisions for impairment of receivables",
+    "zh_cn": "应收款项坏账准备",
+    "zh_tw": "應收款項備抵呆帳"
+  },
+  "bss227": {
+    "vi": "PT Về XDCB / Cho Vay NH",
+    "en": "Receivables from construction in progress / Short-term loans",
+    "zh_cn": "应收在建工程款 / 短期贷款",
+    "zh_tw": "應收在建工程款 / 短期貸款"
+  },
+  "bss231": {
+    "vi": "ĐT DH (= bsa43)",
+    "en": "Long-term investments",
+    "zh_cn": "长期投资",
+    "zh_tw": "長期投資"
+  },
+  "bss236": {
+    "vi": "TS DH Khác (sub)",
+    "en": "Other non-current assets",
+    "zh_cn": "其他非流动资产",
+    "zh_tw": "其他非流動資產"
+  },
+  "bss238": {
+    "vi": "Vay NH (= bsa56)",
+    "en": "Bank borrowings",
+    "zh_cn": "银行借款",
+    "zh_tw": "銀行借款"
+  },
+  "bss252": {
+    "vi": "Vốn ĐT Của CSH (subtotal)",
+    "en": "Owners' invested capital",
+    "zh_cn": "所有者投入资本",
+    "zh_tw": "所有者投入資本"
+  },
+  "bss253": {
+    "vi": "Quỹ DTĐL",
+    "en": "Financial reserve and operational development fund",
+    "zh_cn": "一般风险准备及交易风险准备",
+    "zh_tw": "一般風險準備及交易風險準備"
+  },
+  "bss254": {
+    "vi": "LN Đã Thực Hiện",
+    "en": "Realized profit",
+    "zh_cn": "已实现利润",
+    "zh_tw": "Reflected realized profit"
+  },
+  "bss255": {
+    "vi": "LN Chưa Thực Hiện",
+    "en": "Unrealized profit",
+    "zh_cn": "未实现利润",
+    "zh_tw": "未實現利潤"
+  },
+  "casa": {
+    "vi": "Tỷ lệ tiền gửi không kỳ hạn (CASA)",
+    "en": "CASA ratio",
+    "zh_cn": "CASA比率",
+    "zh_tw": "CASA比率"
+  },
+  "cashcycle": {
+    "vi": "Chu kỳ chuyển đổi tiền mặt",
+    "en": "Cash conversion cycle (CCC)",
+    "zh_cn": "现金循环周期",
+    "zh_tw": "現金循環週期"
+  },
+  "cfa1": {
+    "vi": "Lợi nhuận trước thuế",
+    "en": "Profit before tax",
+    "zh_cn": "税前利润",
+    "zh_tw": "稅前利潤"
+  },
+  "cfa2": {
+    "vi": "Khấu hao",
+    "en": "Depreciation and amortization",
+    "zh_cn": "折旧和摊销",
+    "zh_tw": "折舊與攤銷"
+  },
+  "cfa3": {
+    "vi": "Các khoản dự phòng",
+    "en": "Provisions",
+    "zh_cn": "各项准备",
+    "zh_tw": "各項準備"
+  },
+  "cfa4": {
+    "vi": "Lãi/lỗ chênh lệch tỷ giá chưa thực hiện",
+    "en": "Unrealized foreign exchange gain/loss",
+    "zh_cn": "未实现汇兑损益",
+    "zh_tw": "未實現匯兌損益"
+  },
+  "cfa6": {
+    "vi": "Lãi/lỗ từ hoạt động đầu tư",
+    "en": "Gain/loss from investing activities",
+    "zh_cn": "投资活动损益",
+    "zh_tw": "投資活動損益"
+  },
+  "cfa7": {
+    "vi": "Chi phí lãi vay được cộng lại",
+    "en": "Interest expense add-back",
+    "zh_cn": "利息支出（加回）",
+    "zh_tw": "利息費用（加回）"
+  },
+  "cfa8": {
+    "vi": "Điều chỉnh khác",
+    "en": "Other adjustments",
+    "zh_cn": "其他调整",
+    "zh_tw": "其他調整"
+  },
+  "cfa9": {
+    "vi": "Lãi/lỗ trước thay đổi vốn lưu động",
+    "en": "Operating profit before working capital changes",
+    "zh_cn": "营运资金变动前经营利润",
+    "zh_tw": "營運資金變動前經營利潤"
+  },
+  "cfa10": {
+    "vi": "Tăng/giảm các khoản phải thu / thay đổi vốn lưu động",
+    "en": "Increase/decrease in receivables",
+    "zh_cn": "应收款项的减少/增加",
+    "zh_tw": "應收款項之減少/增加"
+  },
+  "cfa11": {
+    "vi": "Tăng/giảm hàng tồn kho",
+    "en": "Increase/decrease in inventories",
+    "zh_cn": "存货的减少/增加",
+    "zh_tw": "存貨之減少/增加"
+  },
+  "cfa12": {
+    "vi": "Tăng/giảm các khoản phải trả",
+    "en": "Increase/decrease in payables",
+    "zh_cn": "应付款项的增加/减少",
+    "zh_tw": "應付款項之增加/減少"
+  },
+  "cfa13": {
+    "vi": "Tăng/giảm chi phí trả trước",
+    "en": "Increase/decrease in prepaid expenses",
+    "zh_cn": "预付费用增加/减少",
+    "zh_tw": "預付費用增加/減少"
+  },
+  "cfa14": {
+    "vi": "Tiền lãi thu được / tiền lãi vay đã trả",
+    "en": "Interest received / Interest paid",
+    "zh_cn": "收到利息 / 支付利息",
+    "zh_tw": "收到利息 / 支付利息"
+  },
+  "cfa15": {
+    "vi": "Thuế thu nhập doanh nghiệp đã trả",
+    "en": "Corporate income tax paid",
+    "zh_cn": "已交企业所得税",
+    "zh_tw": "已交企業所得稅"
+  },
+  "cfa16": {
+    "vi": "Tiền thu khác từ hoạt động kinh doanh",
+    "en": "Other cash receipts from operating activities",
+    "zh_cn": "收到其他与经营活动有关的现金",
+    "zh_tw": "收到其他與經營活動有關的現金"
+  },
+  "cfa17": {
+    "vi": "Tiền chi khác cho hoạt động kinh doanh",
+    "en": "Other cash payments for operating activities",
+    "zh_cn": "支付其他与经营活动有关的现金",
+    "zh_tw": "支付其他與經營活動有關的現金"
+  },
+  "cfa18": {
+    "vi": "Lưu chuyển tiền thuần từ hoạt động kinh doanh",
+    "en": "Net cash flows from operating activities",
+    "zh_cn": "经营活动产生的现金流量净额",
+    "zh_tw": "經營活動產生的現金流量淨額"
+  },
+  "cfa19": {
+    "vi": "Thuế thu nhập doanh nghiệp đã nộp",
+    "en": "Income tax paid",
+    "zh_cn": "已缴纳企业所得税",
+    "zh_tw": "已繳納企業所得稅"
+  },
+  "cfa20": {
+    "vi": "Tiền thu từ thanh lý tài sản cố định",
+    "en": "Proceeds from disposals of fixed assets",
+    "zh_cn": "处置固定资产收回的现金净额",
+    "zh_tw": "處置固定資產收回的現金淨額"
+  },
+  "cfa21": {
+    "vi": "Tiền cho vay, mua công cụ nợ",
+    "en": "Loans granted and purchase of debt instruments",
+    "zh_cn": "对外贷款和购买债务工具支付的现金",
+    "zh_tw": "對外貸款和購買債務工具支付的現金"
+  },
+  "cfa22": {
+    "vi": "Tiền thu hồi cho vay",
+    "en": "Proceeds from loan recovery",
+    "zh_cn": "收回贷款和出售债务工具收到的现金",
+    "zh_tw": "收回貸款和出售債務工具收到的現金"
+  },
+  "cfa23": {
+    "vi": "Tiền chi mua tài sản cố định, tài sản dài hạn khác / chi đầu tư vào đơn vị khác",
+    "en": "Payments for purchase of fixed assets and other long-term assets / investments in other entities",
+    "zh_cn": "购建固定资产和其他长期资产支付的现金 / 对其他单位投资支付的现金",
+    "zh_tw": "購建固定資產和其他長期資產支付的現金 / 對其他單位投資支付的現金"
+  },
+  "cfa24": {
+    "vi": "Tiền thu từ thanh lý tài sản cố định / thu hồi đầu tư vào đơn vị khác",
+    "en": "Proceeds from disposals of fixed assets / recovery of investments in other entities",
+    "zh_cn": "处置固定资产收到的现金 / 收回投资收到的现金",
+    "zh_tw": "處置固定資產收到的現金 / 收回投資收到的現金"
+  },
+  "cfa25": {
+    "vi": "Tiền thu lãi, cổ tức và lợi nhuận được chia",
+    "en": "Interest, dividends and profits received",
+    "zh_cn": "取得投资收益收到的现金",
+    "zh_tw": "取得投資收益收到的現金"
+  },
+  "cfa26": {
+    "vi": "Lưu chuyển tiền thuần từ hoạt động đầu tư",
+    "en": "Net cash flows from investing activities",
+    "zh_cn": "投资活动产生的现金流量净额",
+    "zh_tw": "投資活動產生的現金流量淨額"
+  },
+  "cfa27": {
+    "vi": "Đầu tư vào doanh nghiệp khác / tiền thu từ phát hành cổ phiếu, nhận vốn góp",
+    "en": "Investments in other entities / Proceeds from share issuance and capital contributions",
+    "zh_cn": "对外投资支付的现金 / 吸收投资收到的现金",
+    "zh_tw": "對外投資支付的現金 / 吸收投資收到的現金"
+  },
+  "cfa29": {
+    "vi": "Tiền vay ngắn hạn và dài hạn nhận được",
+    "en": "Proceeds from borrowings",
+    "zh_cn": "取得借款收到的现金",
+    "zh_tw": "取得借款收到的現金"
+  },
+  "cfa30": {
+    "vi": "Tiền chi trả nợ gốc vay",
+    "en": "Repayments of borrowings",
+    "zh_cn": "偿还债务支付的现金",
+    "zh_tw": "償還債務支付的現金"
+  },
+  "cfa31": {
+    "vi": "Thanh toán vốn gốc thuê tài chính",
+    "en": "Repayments of principal of finance lease liabilities",
+    "zh_cn": "偿还融资租赁本金",
+    "zh_tw": "償還融資租賃本金"
+  },
+  "cfa32": {
+    "vi": "Cổ tức, lợi nhuận đã trả cho chủ sở hữu",
+    "en": "Dividends and profits paid to owners",
+    "zh_cn": "分配股利、利润支付的现金",
+    "zh_tw": "分配股利、利潤支付的現金"
+  },
+  "cfa34": {
+    "vi": "Lưu chuyển tiền thuần từ hoạt động tài chính",
+    "en": "Net cash flows from financing activities",
+    "zh_cn": "筹资活动产生的现金流量净额",
+    "zh_tw": "籌資活動產生的現金流量淨額"
+  },
+  "cfa35": {
+    "vi": "Lưu chuyển tiền thuần trong kỳ",
+    "en": "Net increase/decrease in cash and cash equivalents",
+    "zh_cn": "现金及现金等价物净增加额",
+    "zh_tw": "現金及現金等價物淨增加額"
+  },
+  "cfa36": {
+    "vi": "Tiền và tương đương tiền đầu kỳ",
+    "en": "Cash and cash equivalents at beginning of period",
+    "zh_cn": "期初现金及现金等价物余额",
+    "zh_tw": "期初現金及現金等價物餘額"
+  },
+  "cfa37": {
+    "vi": "Ảnh hưởng của chênh lệch tỷ giá hối đoái",
+    "en": "Effect of foreign exchange rate changes",
+    "zh_cn": "汇率变动对现金及现金等价物的影响",
+    "zh_tw": "匯率變動對現金及現金等價物之影響"
+  },
+  "cfa38": {
+    "vi": "Tiền và tương đương tiền cuối kỳ",
+    "en": "Cash and cash equivalents at end of period",
+    "zh_cn": "期末现金及现金等价物余额",
+    "zh_tw": "期末現金及現金等價物餘額"
+  },
+  "cfa43": {
+    "vi": "Thuế thu nhập doanh nghiệp đã trả",
+    "en": "Corporate income tax paid",
+    "zh_cn": "已交企业所得税",
+    "zh_tw": "已交企業所得稅"
+  },
+  "cfa105": {
+    "vi": "Tăng/giảm chứng khoán kinh doanh",
+    "en": "Increase/decrease in held-for-trading securities",
+    "zh_cn": "交易性金融资产增加/减少",
+    "zh_tw": "交易性金融資產增加/減少"
+  },
+  "cfb48": {
+    "vi": "Tiền gửi tại Ngân hàng Nhà nước",
+    "en": "Deposits with the State Bank of Vietnam",
+    "zh_cn": "存放国家银行款项",
+    "zh_tw": "存放國家銀行款項"
+  },
+  "cfb49": {
+    "vi": "Tăng/giảm tiền gửi tại các tổ chức tín dụng khác",
+    "en": "Increase/decrease in deposits with other credit institutions",
+    "zh_cn": "在其他信用机构存放款项增加/减少",
+    "zh_tw": "在其他信用機構存放款項增加/減少"
+  },
+  "cfb50": {
+    "vi": "Tăng/giảm chứng khoán kinh doanh",
+    "en": "Increase/decrease in held-for-trading securities",
+    "zh_cn": "交易性金融资产增加/减少",
+    "zh_tw": "交易性金融資產增加/減少"
+  },
+  "cfb51": {
+    "vi": "Tăng/giảm các công cụ tài chính phái sinh",
+    "en": "Increase/decrease in derivative financial instruments",
+    "zh_cn": "衍生金融工具增加/减少",
+    "zh_tw": "衍生金融工具增加/減少"
+  },
+  "cfb52": {
+    "vi": "Tăng/giảm các khoản cho vay khách hàng",
+    "en": "Increase/decrease in loans to customers",
+    "zh_cn": "客户贷款增加/减少",
+    "zh_tw": "客戶貸款增加/減少"
+  },
+  "cfb54": {
+    "vi": "Tăng/giảm nguồn dự phòng bù đắp tổn thất",
+    "en": "Increase/decrease in allowances for credit losses",
+    "zh_cn": "减值准备增加/减少",
+    "zh_tw": "減值準備增加/減少"
+  },
+  "cfb55": {
+    "vi": "Tăng/giảm các khoản tiền gửi và cho vay các tổ chức tín dụng",
+    "en": "Increase/decrease in deposits with and loans to other credit institutions",
+    "zh_cn": "存放和拆放同业及其他金融机构款项增加/减少",
+    "zh_tw": "存放和拆放同業及其他金融機構款項增加/減少"
+  },
+  "cfb56": {
+    "vi": "Tăng/giảm các khoản nợ Chính phủ và Ngân hàng Nhà nước",
+    "en": "Increase/decrease in borrowings from the Government and the State Bank of Vietnam",
+    "zh_cn": "向政府和国家银行借款增加/减少",
+    "zh_tw": "向政府和國家銀行借款增加/減少"
+  },
+  "cfb57": {
+    "vi": "Tăng/giảm tiền gửi và vay các tổ chức tín dụng khác",
+    "en": "Increase/decrease in deposits and borrowings from other credit institutions",
+    "zh_cn": "同业存放和拆入款项增加/减少",
+    "zh_tw": "同業存放和拆入款項增加/減少"
+  },
+  "cfb58": {
+    "vi": "Tăng/giảm tiền gửi của khách hàng",
+    "en": "Increase/decrease in deposits from customers",
+    "zh_cn": "客户存款增加/减少",
+    "zh_tw": "客戶存款增加/減少"
+  },
+  "cfb59": {
+    "vi": "Tăng/giảm vốn tài trợ, ủy thác đầu tư",
+    "en": "Increase/decrease in entrusted funds",
+    "zh_cn": "委托投资资金增加/减少",
+    "zh_tw": "委託投資資金增加/減少"
+  },
+  "cfb60": {
+    "vi": "Tăng/giảm vốn tài trợ, ủy thác đầu tư của Chính phủ và các tổ chức tín dụng khác",
+    "en": "Increase/decrease in entrusted funds from the Government and other credit institutions",
+    "zh_cn": "政府及其他信用机构委托投资资金增加/减少",
+    "zh_tw": "政府及其他信用機構委託投資資金增加/減少"
+  },
+  "cfb61": {
+    "vi": "Tăng/giảm phát hành giấy tờ có giá",
+    "en": "Increase/decrease in valuable papers issued",
+    "zh_cn": "已发行有价证券增加/减少",
+    "zh_tw": "已發行有價證券增加/減少"
+  },
+  "cfb62": {
+    "vi": "Tăng/giảm lãi, phí phải trả",
+    "en": "Increase/decrease in interest and fees payable",
+    "zh_cn": "应付利息及费用增加/减少",
+    "zh_tw": "應付利息及費用增加/減少"
+  },
+  "cfb63": {
+    "vi": "Tăng/giảm lãi, phí phải thu",
+    "en": "Increase/decrease in interest and fees receivable",
+    "zh_cn": "应收利息及费用增加/减少",
+    "zh_tw": "應收利息及費用增加/減少"
+  },
+  "cfb64": {
+    "vi": "Lưu chuyển tiền thuần từ hoạt động kinh doanh trước thuế thu nhập doanh nghiệp",
+    "en": "Net cash flows from operating activities before corporate income tax",
+    "zh_cn": "所得税前经营活动产生的现金流量净额",
+    "zh_tw": "所得稅前經營活動產生的現金流量淨額"
+  },
+  "cfb67": {
+    "vi": "Chi từ các quỹ của tổ chức tín dụng",
+    "en": "Payments from funds of credit institutions",
+    "zh_cn": "信用机构基金支出",
+    "zh_tw": "信用機構基金支出"
+  },
+  "cfb71": {
+    "vi": "Tiền thu nợ đã xử lý, xóa, bù đắp bằng nguồn rủi ro",
+    "en": "Cash receipts from recovery of bad debts written off",
+    "zh_cn": "收回已核销坏账收到的现金",
+    "zh_tw": "收回已核銷壞帳收到的現金"
+  },
+  "cfb72": {
+    "vi": "Thanh toán cho nhân viên và nhà cung cấp",
+    "en": "Payments to employees and suppliers",
+    "zh_cn": "支付给员工和供应商的现金",
+    "zh_tw": "支付給員工和供應商的現金"
+  },
+  "cfb75": {
+    "vi": "Thu nhập lãi và các khoản tương đương nhận được",
+    "en": "Interest and similar income received",
+    "zh_cn": "收到的利息及类似收入",
+    "zh_tw": "收到的利息及類似收入"
+  },
+  "cfb76": {
+    "vi": "Chi phí lãi và các khoản tương đương đã trả",
+    "en": "Interest and similar expenses paid",
+    "zh_cn": "支付的利息及类似支出",
+    "zh_tw": "支付的利息及類似支出"
+  },
+  "cfb77": {
+    "vi": "Thu nhập thuần từ hoạt động kinh doanh ngoại hối và vàng",
+    "en": "Net income from foreign currencies and gold trading",
+    "zh_cn": "外汇及黄金交易净收入",
+    "zh_tw": "外匯及黃金交易淨收入"
+  },
+  "cfb78": {
+    "vi": "Thu nhập từ hoạt động kinh doanh chứng khoán",
+    "en": "Net income from securities trading",
+    "zh_cn": "证券交易净收入",
+    "zh_tw": "證券交易淨收入"
+  },
+  "cfb79": {
+    "vi": "Thu nhập từ hoạt động dịch vụ nhận được",
+    "en": "Net fee and commission income received",
+    "zh_cn": "收到的手续费及佣金收入",
+    "zh_tw": "收到的手續費及傭金收入"
+  },
+  "cfb80": {
+    "vi": "Thu nhập khác",
+    "en": "Other income",
+    "zh_cn": "其他收入",
+    "zh_tw": "其他收入"
+  },
+  "cfb81": {
+    "vi": "Tăng/giảm khác về công nợ hoạt động",
+    "en": "Other changes in operating assets and liabilities",
+    "zh_cn": "经营活动资产及负债的其他变动",
+    "zh_tw": "經營活動資產及負債的其他變動"
+  },
+  "cfb106": {
+    "vi": "Tiền thu các khoản nợ đã xử lý, bù đắp rủi ro",
+    "en": "Cash receipts from recovery of bad debts written off",
+    "zh_cn": "收回已核销坏账收到的现金",
+    "zh_tw": "收回已核銷壞帳收到的現金"
+  },
+  "ebit": {
+    "vi": "Lợi nhuận trước lãi vay và thuế (EBIT)",
+    "en": "Earnings before interest and tax (EBIT)",
+    "zh_cn": "息税前利润 (EBIT)",
+    "zh_tw": "息稅前利潤 (EBIT)"
+  },
+  "ebitda": {
+    "vi": "Lợi nhuận trước lãi vay, thuế, khấu hao và phân bổ (EBITDA)",
+    "en": "Earnings before interest, taxes, depreciation, and amortization (EBITDA)",
+    "zh_cn": "息税折旧摊销前利润 (EBITDA)",
+    "zh_tw": "息稅折舊攤銷前利潤 (EBITDA)"
+  },
+  "isa1": {
+    "vi": "Doanh thu hoạt động / doanh thu bán hàng và cung cấp dịch vụ",
+    "en": "Operating revenue / revenue from sales and services",
+    "zh_cn": "营业收入 / 销售商品和提供劳务收入",
+    "zh_tw": "營業收入 / 銷售商品與提供勞務收入"
+  },
+  "isa2": {
+    "vi": "Các khoản giảm trừ doanh thu",
+    "en": "Revenue deductions",
+    "zh_cn": "销售扣减 / 营业收入扣减",
+    "zh_tw": "銷售扣減 / 營業收入扣減"
+  },
+  "isa3": {
+    "vi": "Doanh thu thuần về hoạt động kinh doanh",
+    "en": "Net operating revenue",
+    "zh_cn": "营业净收入",
+    "zh_tw": "營業淨收入"
+  },
+  "isa4": {
+    "vi": "Chi phí hoạt động kinh doanh / giá vốn hàng bán",
+    "en": "Operating expenses / cost of goods sold (COGS)",
+    "zh_cn": "营业成本 / 主营业务成本 (销货成本)",
+    "zh_tw": "營業成本 / 主營業務成本 (銷貨成本)"
+  },
+  "isa5": {
+    "vi": "Lợi nhuận gộp",
+    "en": "Gross profit",
+    "zh_cn": "毛利 / 营业毛利",
+    "zh_tw": "毛利 / 營業毛利"
+  },
+  "isa6": {
+    "vi": "Thu nhập tài chính",
+    "en": "Financial income",
+    "zh_cn": "财务收入",
+    "zh_tw": "財務收入"
+  },
+  "isa7": {
+    "vi": "Chi phí tài chính",
+    "en": "Financial expenses",
+    "zh_cn": "财务费用",
+    "zh_tw": "財務費用"
+  },
+  "isa8": {
+    "vi": "Chi phí lãi vay",
+    "en": "Interest expenses",
+    "zh_cn": "利息费用 / 利息支出",
+    "zh_tw": "利息費用 / 利息支出"
+  },
+  "isa9": {
+    "vi": "Chi phí bán hàng",
+    "en": "Selling expenses",
+    "zh_cn": "销售费用",
+    "zh_tw": "銷售費用"
+  },
+  "isa10": {
+    "vi": "Chi phí quản lý công ty chứng khoán / chi phí quản lý doanh nghiệp",
+    "en": "General and administrative expenses (G&A)",
+    "zh_cn": "管理费用",
+    "zh_tw": "管理費用"
+  },
+  "isa11": {
+    "vi": "Lợi nhuận từ hoạt động kinh doanh",
+    "en": "Operating profit",
+    "zh_cn": "营业利润",
+    "zh_tw": "營業利潤"
+  },
+  "isa12": {
+    "vi": "Thu nhập khác",
+    "en": "Other income",
+    "zh_cn": "营业外收入 / 其他收益",
+    "zh_tw": "營業外收入 / 其他收益"
+  },
+  "isa13": {
+    "vi": "Chi phí khác",
+    "en": "Other expenses",
+    "zh_cn": "营业外支出 / 其他费用",
+    "zh_tw": "營業外支出 / 其他費用"
+  },
+  "isa14": {
+    "vi": "Thu nhập khác ròng",
+    "en": "Net other income",
+    "zh_cn": "营业外净收支 / 其他净收益",
+    "zh_tw": "營業外淨收支 / 其他淨收益"
+  },
+  "isa15": {
+    "vi": "Lãi/lỗ từ công ty liên doanh, liên kết",
+    "en": "Share of associates and joint ventures' result",
+    "zh_cn": "联营、合营企业损益份额",
+    "zh_tw": "聯營、合營企業損益份額"
+  },
+  "isa16": {
+    "vi": "Tổng lợi nhuận kế toán trước thuế",
+    "en": "Profit before tax (PBT)",
+    "zh_cn": "利润总额 / 税前利润",
+    "zh_tw": "利潤總額 / 稅前利潤"
+  },
+  "isa17": {
+    "vi": "Chi phí thuế thu nhập hiện hành",
+    "en": "Current corporate income tax expense",
+    "zh_cn": "当期所得税费用",
+    "zh_tw": "當期所得稅費用"
+  },
+  "isa18": {
+    "vi": "Chi phí thuế thu nhập hoãn lại",
+    "en": "Deferred corporate income tax expense",
+    "zh_cn": "递延所得税费用",
+    "zh_tw": "遞延所得稅費用"
+  },
+  "isa19": {
+    "vi": "Tổng chi phí thuế thu nhập doanh nghiệp",
+    "en": "Total corporate income tax expense",
+    "zh_cn": "所得税费用",
+    "zh_tw": "所得稅費用"
+  },
+  "isa20": {
+    "vi": "Lợi nhuận sau thuế",
+    "en": "Net profit after tax",
+    "zh_cn": "净利润 / 税后利润",
+    "zh_tw": "淨利潤 / 稅後利潤"
+  },
+  "isa21": {
+    "vi": "Lợi ích cổ đông không kiểm soát",
+    "en": "Non-controlling interests (NCI)",
+    "zh_cn": "少数股东损益",
+    "zh_tw": "少數股東損益"
+  },
+  "isa22": {
+    "vi": "Lợi nhuận sau thuế của cổ đông công ty mẹ",
+    "en": "Net profit attributable to shareholders of the parent company",
+    "zh_cn": "归属于母公司所有者的净利润",
+    "zh_tw": "歸屬於母公司所有者的淨利潤"
+  },
+  "isa23": {
+    "vi": "Lãi cơ bản trên cổ phiếu",
+    "en": "Basic earnings per share (Basic EPS)",
+    "zh_cn": "基本每股收益",
+    "zh_tw": "基本每股盈餘"
+  },
+  "isa24": {
+    "vi": "Lãi suy giảm trên cổ phiếu",
+    "en": "Diluted earnings per share (Diluted EPS)",
+    "zh_cn": "稀释每股收益",
+    "zh_tw": "稀釋每股盈餘"
+  },
+  "isa102": {
+    "vi": "Lợi nhuận từ công ty liên doanh, liên kết",
+    "en": "Share of profit from associates and joint ventures",
+    "zh_cn": "联营、合营企业损益份额",
+    "zh_tw": "聯營、合營企業損益份額"
+  },
+  "isb25": {
+    "vi": "Thu nhập lãi và các khoản thu nhập tương tự",
+    "en": "Interest and similar income",
+    "zh_cn": "利息及类似收入",
+    "zh_tw": "利息及類似收入"
+  },
+  "isb26": {
+    "vi": "Chi phí lãi và các chi phí tương tự",
+    "en": "Interest and similar expenses",
+    "zh_cn": "利息及类似支出",
+    "zh_tw": "利息及類似支出"
+  },
+  "isb27": {
+    "vi": "Thu nhập lãi thuần",
+    "en": "Net interest income (NII)",
+    "zh_cn": "净利息收入",
+    "zh_tw": "淨利息收入"
+  },
+  "isb28": {
+    "vi": "Thu nhập từ hoạt động dịch vụ",
+    "en": "Fee and commission income",
+    "zh_cn": "手续费及佣金收入",
+    "zh_tw": "手續費及傭金收入"
+  },
+  "isb29": {
+    "vi": "Chi phí hoạt động dịch vụ",
+    "en": "Fee and commission expenses",
+    "zh_cn": "手续费及佣金支出",
+    "zh_tw": "手續費及傭金支出"
+  },
+  "isb30": {
+    "vi": "Lãi thuần từ hoạt động dịch vụ",
+    "en": "Net fee and commission income",
+    "zh_cn": "手续费及佣金净收入",
+    "zh_tw": "手續費及傭金淨收入"
+  },
+  "isb31": {
+    "vi": "Lãi/lỗ thuần từ hoạt động kinh doanh",
+    "en": "Net gain/loss from foreign exchange trading",
+    "zh_cn": "外汇交易净收益",
+    "zh_tw": "外匯交易淨收益"
+  },
+  "isb32": {
+    "vi": "Lãi/lỗ thuần từ mua bán chứng khoán kinh doanh",
+    "en": "Net gain/loss from trading securities",
+    "zh_cn": "交易性金融资产净收益",
+    "zh_tw": "交易性金融資產淨收益"
+  },
+  "isb33": {
+    "vi": "Lãi/lỗ thuần từ mua bán chứng khoán đầu tư",
+    "en": "Net gain/loss from investment securities",
+    "zh_cn": "投资证券净收益",
+    "zh_tw": "投資證券淨收益"
+  },
+  "isb34": {
+    "vi": "Thu nhập khác",
+    "en": "Other operating income",
+    "zh_cn": "其他营业收入",
+    "zh_tw": "其他營業收入"
+  },
+  "isb35": {
+    "vi": "Chi phí khác",
+    "en": "Other operating expenses",
+    "zh_cn": "其他营业支出",
+    "zh_tw": "其他營業支出"
+  },
+  "isb36": {
+    "vi": "Thu nhập khác ròng",
+    "en": "Net other operating income",
+    "zh_cn": "其他营业净收入 / 其他净收益",
+    "zh_tw": "其他營業淨收入 / 其他淨收益"
+  },
+  "isb37": {
+    "vi": "Thu nhập từ góp vốn, mua cổ phần",
+    "en": "Income from shareholdings",
+    "zh_cn": "股利及股权投资收益",
+    "zh_tw": "股利及股權投資收益"
+  },
+  "isb38": {
+    "vi": "Tổng thu nhập hoạt động",
+    "en": "Total operating income (TOI)",
+    "zh_cn": "营业总收入",
+    "zh_tw": "營業總收入"
+  },
+  "isb39": {
+    "vi": "Chi phí quản lý doanh nghiệp",
+    "en": "Operating expenses",
+    "zh_cn": "营业费用 / 管理费用",
+    "zh_tw": "營業費用 / 管理費用"
+  },
+  "isb40": {
+    "vi": "Lợi nhuận thuần từ hoạt động kinh doanh",
+    "en": "Net operating profit before provision for credit losses",
+    "zh_cn": "计提拨备前营业利润 / 拨备前利润",
+    "zh_tw": "計提撥備前營業利潤 / 撥備前利潤"
+  },
+  "isb41": {
+    "vi": "Chi phí dự phòng rủi ro tín dụng",
+    "en": "Provision for credit losses",
+    "zh_cn": "信用减值损失 / 贷款拨备费用",
+    "zh_tw": "信用減值損失 / 貸款撥備費用"
+  },
+  "isi51": {
+    "vi": "Thu Phí Bảo Hiểm",
+    "en": "Gross written premiums",
+    "zh_cn": "保费收入",
+    "zh_tw": "保費收入"
+  },
+  "isi52": {
+    "vi": "Thu Phí Nhận TBH",
+    "en": "Reinsurance assumed premiums",
+    "zh_cn": "分保费收入 / 分入保费收入",
+    "zh_tw": "分保費收入 / 分入保費收入"
+  },
+  "isi53": {
+    "vi": "Phí Nhượng TBH",
+    "en": "Reinsurance ceded premiums",
+    "zh_cn": "分出保费",
+    "zh_tw": "分出保費"
+  },
+  "isi54": {
+    "vi": "Tổng Phí Nhượng TBH",
+    "en": "Total reinsurance ceded premiums",
+    "zh_cn": "分出保费合计",
+    "zh_tw": "分出保費合計"
+  },
+  "isi55": {
+    "vi": "Tăng/Giảm DP Phí Nhượng BH",
+    "en": "Change in provision for reinsurance ceded premiums",
+    "zh_cn": "分出保费准备金变动",
+    "zh_tw": "分出保費準備金變動"
+  },
+  "isi59": {
+    "vi": "Thu Hoa Hồng Nhượng TBH",
+    "en": "Reinsurance commission income",
+    "zh_cn": "分保佣金收入",
+    "zh_tw": "分保傭金收入"
+  },
+  "isi64": {
+    "vi": "DT Thuần Từ HĐKD BH",
+    "en": "Net revenue from insurance business",
+    "zh_cn": "保险业务净收入",
+    "zh_tw": "保險業務淨收入"
+  },
+  "isi65": {
+    "vi": "Chi BT BH Gốc Và Chi Trả BH",
+    "en": "Gross claims and benefits paid under direct contracts",
+    "zh_cn": "原保险合同赔付支出",
+    "zh_tw": "原保險合同賠付支出"
+  },
+  "isi66": {
+    "vi": "Chi BT Nhận TBH",
+    "en": "Reinsurance assumed claims paid",
+    "zh_cn": "分保赔付支出",
+    "zh_tw": "分保賠付支出"
+  },
+  "isi67": {
+    "vi": "Các Khoản Giảm Từ CP",
+    "en": "Deductions from claim expenses",
+    "zh_cn": "赔付支出扣减项",
+    "zh_tw": "賠付支出扣減項"
+  },
+  "isi71": {
+    "vi": "BT Thuộc Trách Nhiệm Giữ Lại",
+    "en": "Net claims paid / Retained claims",
+    "zh_cn": "自留赔付支出",
+    "zh_tw": "自留賠付支出"
+  },
+  "isi75": {
+    "vi": "Chi Khác HĐKD BH",
+    "en": "Other expenses for insurance business",
+    "zh_cn": "其他保险业务支出",
+    "zh_tw": "其他保險業務支出"
+  },
+  "isi76": {
+    "vi": "Chi HĐ KD BH Gốc",
+    "en": "Direct insurance expenses",
+    "zh_cn": "原保险业务支出",
+    "zh_tw": "原保險業務支出"
+  },
+  "isi77": {
+    "vi": "Chi Hoa Hồng BH Gốc",
+    "en": "Direct insurance commissions",
+    "zh_cn": "分保手续费支出 / 原保费佣金支出",
+    "zh_tw": "分保手續費支出 / 原保費傭金支出"
+  },
+  "isi86": {
+    "vi": "Tổng Chi Trực Tiếp HĐKD BH",
+    "en": "Total direct insurance expenses",
+    "zh_cn": "保费业务总支出",
+    "zh_tw": "保費業務總支出"
+  },
+  "isi87": {
+    "vi": "LN Gộp HĐKD BH",
+    "en": "Gross profit from insurance business",
+    "zh_cn": "保险业务毛利润",
+    "zh_tw": "保險業務毛利潤"
+  },
+  "isi91": {
+    "vi": "Thu Nhập HĐ Khác",
+    "en": "Other income",
+    "zh_cn": "其他收入",
+    "zh_tw": "其他收入"
+  },
+  "isi92": {
+    "vi": "Chi Phí HĐ Khác",
+    "en": "Other expenses",
+    "zh_cn": "其他支出",
+    "zh_tw": "其他支出"
+  },
+  "isi93": {
+    "vi": "TN Khác Ròng (= isi91+isi92)",
+    "en": "Net other income",
+    "zh_cn": "其他净收益",
+    "zh_tw": "其他淨收益"
+  },
+  "isi94": {
+    "vi": "CP QLDN (= isa10)",
+    "en": "General and administrative expenses",
+    "zh_cn": "管理费用",
+    "zh_tw": "管理費用"
+  },
+  "isi97": {
+    "vi": "LN Thuần HĐKD BH (= ebit)",
+    "en": "Net profit from insurance business",
+    "zh_cn": "保险业务净利润",
+    "zh_tw": "保險業務淨利潤"
+  },
+  "isi99": {
+    "vi": "TN Thuần Từ HĐ Khác",
+    "en": "Net income from other activities",
+    "zh_cn": "其他业务净收益",
+    "zh_tw": "其他業務淨收益"
+  },
+  "isi100": {
+    "vi": "LN HĐ Tài Chính",
+    "en": "Net financial income",
+    "zh_cn": "财务活动净收益 / 投资收益",
+    "zh_tw": "財務活動淨收益 / 投資收益"
+  },
+  "isi103": {
+    "vi": "DT Phí Bảo Hiểm (gross)",
+    "en": "Gross written premiums",
+    "zh_cn": "保险费总收入",
+    "zh_tw": "保險費總收入"
+  },
+  "isi105": {
+    "vi": "DT Thu Phí BH Thuần",
+    "en": "Net written premiums",
+    "zh_cn": "净保费收入",
+    "zh_tw": "淨保費收入"
+  },
+  "isi106": {
+    "vi": "Hoa Hồng Nhượng TBH & DT HĐKD BH",
+    "en": "Commission from reinsurance ceded and other insurance business income",
+    "zh_cn": "分保佣金及其他保险业务收入",
+    "zh_tw": "分保傭金及其他保險業務收入"
+  },
+  "isi107": {
+    "vi": "Thu BT Nhượng TBH",
+    "en": "Claims recovered from reinsurance ceded",
+    "zh_cn": "摊回分保赔付支出",
+    "zh_tw": "攤回分保賠付支出"
+  },
+  "isi108": {
+    "vi": "Tăng/Giảm DP Toán Học",
+    "en": "Change in mathematical provision",
+    "zh_cn": "提取寿险责任准备金",
+    "zh_tw": "提取壽險責任準備金"
+  },
+  "isi109": {
+    "vi": "Tăng/Giảm DP BT",
+    "en": "Change in claim provision",
+    "zh_cn": "提取未决赔款准备金",
+    "zh_tw": "提取未決賠款準備金"
+  },
+  "isi111": {
+    "vi": "Tổng Chi BT Bảo Hiểm",
+    "en": "Total claim expenses / Net claims incurred",
+    "zh_cn": "总赔付和保险金给付",
+    "zh_tw": "總賠付和保險金給付"
+  },
+  "isi114": {
+    "vi": "isi97 (duplicate?)",
+    "en": "Net profit from insurance business (duplicate)",
+    "zh_cn": "保险业务净利润 (重复)",
+    "zh_tw": "保險業務淨利潤 (重複)"
+  },
+  "isi176": {
+    "vi": "Chi Bồi Thường",
+    "en": "Net insurance benefits and claims paid",
+    "zh_cn": "净赔付支出",
+    "zh_tw": "淨賠付支出"
+  },
+  "isi177": {
+    "vi": "Tổng Chi Bồi Thường",
+    "en": "Gross claims and benefits paid",
+    "zh_cn": "赔付支出总额",
+    "zh_tw": "賠付支出總額"
+  },
+  "iss42": {
+    "vi": "DT Môi Giới CK",
+    "en": "Securities brokerage revenue",
+    "zh_cn": "证券经纪业务收入",
+    "zh_tw": "證券經紀業務收入"
+  },
+  "iss44": {
+    "vi": "DT Bảo Lãnh PH CK",
+    "en": "Securities underwriting revenue",
+    "zh_cn": "证券承销业务收入",
+    "zh_tw": "證券承銷業務收入"
+  },
+  "iss46": {
+    "vi": "DT HĐ TV ĐT CK",
+    "en": "Investment advisory fee income",
+    "zh_cn": "投资咨询业务收入",
+    "zh_tw": "投資諮詢業務收入"
+  },
+  "iss47": {
+    "vi": "DT Lưu Ký CK",
+    "en": "Custody service revenue",
+    "zh_cn": "托管业务收入",
+    "zh_tw": "託管業務收入"
+  },
+  "iss50": {
+    "vi": "DT Khác",
+    "en": "Other operating revenue",
+    "zh_cn": "其他营业收入",
+    "zh_tw": "其他營業收入"
+  },
+  "iss115": {
+    "vi": "Lãi Từ TSTC FVTPL",
+    "en": "Gains from financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产收益",
+    "zh_tw": "FVTPL金融資產收益"
+  },
+  "iss116": {
+    "vi": "Lãi Bán Các TSTC",
+    "en": "Realized gains from disposal of financial assets",
+    "zh_cn": "处置金融资产已实现收益",
+    "zh_tw": "處置金融資產已實現收益"
+  },
+  "iss117": {
+    "vi": "CL Tăng ĐGLC TSTC FVTPL",
+    "en": "Gains from revaluation of financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产重估公允价值变动收益",
+    "zh_tw": "FVTPL金融資產重估公允價值變動收益"
+  },
+  "iss118": {
+    "vi": "Cổ Tức, Lãi PS Từ TSTC FVTPL",
+    "en": "Dividends and interest income from FVTPL assets",
+    "zh_cn": "FVTPL金融资产的股利及利息收入",
+    "zh_tw": "FVTPL金融資產的股利及利息收入"
+  },
+  "iss119": {
+    "vi": "Lãi Từ HTM",
+    "en": "Interest income from HTM investments",
+    "zh_cn": "持有至到期投资的利息收入 (HTM)",
+    "zh_tw": "持有至到期投資的利息收入 (HTM)"
+  },
+  "iss120": {
+    "vi": "Lãi Từ Cho Vay & Phải Thu",
+    "en": "Interest income from loans and receivables",
+    "zh_cn": "贷款及应收款利息收入",
+    "zh_tw": "貸款及應收款利息收入"
+  },
+  "iss121": {
+    "vi": "Lãi Từ AFS",
+    "en": "Gains from AFS financial assets",
+    "zh_cn": "可供出售金融资产收益 (AFS)",
+    "zh_tw": "可供出售金融資產收益 (AFS)"
+  },
+  "iss122": {
+    "vi": "Lãi Từ CCPS PNRR",
+    "en": "Gains from hedging derivatives",
+    "zh_cn": "套期保值衍生工具收益",
+    "zh_tw": "套期保值衍生工具收益"
+  },
+  "iss123": {
+    "vi": "DT HĐ TV Tài Chính",
+    "en": "Financial advisory service revenue",
+    "zh_cn": "财务顾问业务收入",
+    "zh_tw": "財務顧問業務收入"
+  },
+  "iss124": {
+    "vi": "Lỗ Các TSTC FVTPL",
+    "en": "Losses from financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产损失",
+    "zh_tw": "FVTPL金融資產損失"
+  },
+  "iss125": {
+    "vi": "Lỗ Bán Các TSTC",
+    "en": "Realized losses from disposal of financial assets",
+    "zh_cn": "处置金融资产已实现损失",
+    "zh_tw": "處置金融資產已實現損失"
+  },
+  "iss126": {
+    "vi": "CL Giảm ĐGLC TSTC FVTPL",
+    "en": "Losses from revaluation of financial assets at FVTPL",
+    "zh_cn": "FVTPL金融资产重估公允价值变动损失",
+    "zh_tw": "FVTPL金融資產重估公允價值變動損失"
+  },
+  "iss127": {
+    "vi": "CP GD Mua TSTC FVTPL",
+    "en": "Transaction costs for acquisition of FVTPL assets",
+    "zh_cn": "购买FVTPL金融资产交易费用",
+    "zh_tw": "購買FVTPL金融資產交易費用"
+  },
+  "iss132": {
+    "vi": "CP HĐ Tự Doanh",
+    "en": "Proprietary trading expenses",
+    "zh_cn": "自营业务费用",
+    "zh_tw": "自營業務費用"
+  },
+  "iss133": {
+    "vi": "CP Môi Giới CK",
+    "en": "Brokerage expenses",
+    "zh_cn": "经纪业务费用",
+    "zh_tw": "經紀業務費用"
+  },
+  "iss134": {
+    "vi": "CP BL, ĐL PH CK",
+    "en": "Underwriting expenses",
+    "zh_cn": "承销业务费用",
+    "zh_tw": "承銷業務費用"
+  },
+  "iss135": {
+    "vi": "CP TV ĐT CK",
+    "en": "Investment advisory expenses",
+    "zh_cn": "投资咨询业务费用",
+    "zh_tw": "投資諮詢業務費用"
+  },
+  "iss137": {
+    "vi": "CP Lưu Ký CK",
+    "en": "Custody expenses",
+    "zh_cn": "托管业务费用",
+    "zh_tw": "託管業務費用"
+  },
+  "iss138": {
+    "vi": "CP TV Tài Chính",
+    "en": "Financial advisory expenses",
+    "zh_cn": "财务顾问业务费用",
+    "zh_tw": "財務顧問業務費用"
+  },
+  "iss139": {
+    "vi": "CP Các DV Khác",
+    "en": "Other service expenses",
+    "zh_cn": "其他服务费用",
+    "zh_tw": "其他服務費用"
+  },
+  "iss141": {
+    "vi": "DT HĐ Tài Chính",
+    "en": "Financial income",
+    "zh_cn": "财务收入",
+    "zh_tw": "財務收入"
+  },
+  "iss142": {
+    "vi": "CL Lãi Tỷ Giá",
+    "en": "Net gain from foreign exchange rate differences",
+    "zh_cn": "汇兑净收益",
+    "zh_tw": "匯兌淨收益"
+  },
+  "iss143": {
+    "vi": "Cổ tức, lãi tiền gửi",
+    "en": "Dividends, shared profits and interest income from deposits",
+    "zh_cn": "股利、分红及存款利息收入",
+    "zh_tw": "股利、分紅及存款利息收入"
+  },
+  "iss145": {
+    "vi": "DT Khác Về ĐT",
+    "en": "Other investment income",
+    "zh_cn": "其他投资收益",
+    "zh_tw": "其他投資收益"
+  },
+  "iss146": {
+    "vi": "CP Tài Chính",
+    "en": "Financial expenses",
+    "zh_cn": "财务费用",
+    "zh_tw": "財務費用"
+  },
+  "iss147": {
+    "vi": "CL Lỗ Tỷ Giá",
+    "en": "Net loss from foreign exchange rate differences",
+    "zh_cn": "汇兑净损失",
+    "zh_tw": "匯兌淨損失"
+  },
+  "iss148": {
+    "vi": "CP Lãi Vay",
+    "en": "Interest expenses",
+    "zh_cn": "利息费用",
+    "zh_tw": "利息費用"
+  },
+  "iss151": {
+    "vi": "CP TC Khác",
+    "en": "Other financial expenses",
+    "zh_cn": "其他财务费用",
+    "zh_tw": "其他財務費用"
+  },
+  "iss153": {
+    "vi": "LN Đã Thực Hiện (trước thuế)",
+    "en": "Realized profit",
+    "zh_cn": "已实现利润",
+    "zh_tw": "已實現利潤"
+  },
+  "iss154": {
+    "vi": "LN Chưa Thực Hiện",
+    "en": "Unrealized profit/loss",
+    "zh_cn": "未实现利润/损失",
+    "zh_tw": "未實現利潤/損失"
+  },
+  "iss155": {
+    "vi": "LNST Trích Các Quỹ",
+    "en": "Net profit after tax appropriated to funds",
+    "zh_cn": "提取各项基金后的税后利润",
+    "zh_tw": "提取各項基金後的稅後利潤"
+  },
+  "iss157": {
+    "vi": "Lãi/Lỗ ĐGLC TSTC AFS",
+    "en": "Gain/loss from revaluation of AFS assets",
+    "zh_cn": "可供出售金融资产重估损益",
+    "zh_tw": "可供出售金融資產重估損益"
+  },
+  "iss164": {
+    "vi": "Thu Nhập Toàn Diện Khác Sau Thuế",
+    "en": "Other comprehensive income after tax (OCI)",
+    "zh_cn": "税后其他综合收益",
+    "zh_tw": "稅後其他綜合收益"
+  },
+  "iss165": {
+    "vi": "TNTD PB Cho CSH",
+    "en": "Total comprehensive income attributable to owners",
+    "zh_cn": "归属于所有者的综合收益总额",
+    "zh_tw": "歸屬於所有者之綜合收益總額"
+  },
+  "iss168": {
+    "vi": "? (OCI adjustment)",
+    "en": "Other comprehensive income (OCI) adjustments",
+    "zh_cn": "其他综合收益 (OCI) 调整",
+    "zh_tw": "其他綜合收益 (OCI) 調整"
+  },
+  "nob65": {
+    "vi": "Huy động vốn",
+    "en": "Total deposits",
+    "zh_cn": "吸收存款",
+    "zh_tw": "吸收存款"
+  },
+  "nob66": {
+    "vi": "Dư nợ cho vay",
+    "en": "Loans to customers",
+    "zh_cn": "发放贷款及垫款",
+    "zh_tw": "發放貸款及墊款"
+  },
+  "nob151": {
+    "vi": "Tỷ lệ an toàn vốn (CAR)",
+    "en": "Capital adequacy ratio (CAR)",
+    "zh_cn": "资本充足率 (CAR)",
+    "zh_tw": "資本充足率 (CAR)"
+  },
+  "operating": {
+    "vi": "Lợi nhuận từ hoạt động kinh doanh trước thay đổi vốn lưu động",
+    "en": "Operating profit before working capital changes",
+    "zh_cn": "营运资金变动前经营利润",
+    "zh_tw": "營運資金變動前經營利潤"
+  },
+  "otherassetbank": {
+    "vi": "Tài sản khác của ngân hàng",
+    "en": "Other bank assets",
+    "zh_cn": "银行其他资产",
+    "zh_tw": "銀行其他資產"
+  },
+  "otherassetnonbank": {
+    "vi": "Tài sản khác",
+    "en": "Other assets",
+    "zh_cn": "其他资产",
+    "zh_tw": "其他資產"
+  },
+  "otherliabilties": {
+    "vi": "Nợ khác",
+    "en": "Other liabilities",
+    "zh_cn": "其他负债",
+    "zh_tw": "其他負債"
+  },
+  "rev": {
+    "vi": "Doanh thu / thu nhập lãi thuần",
+    "en": "Revenue / Net interest income",
+    "zh_cn": "营业收入 / 利息净收入",
+    "zh_tw": "營業收入 / 利息淨收入"
+  },
+  "rqq72": {
+    "vi": "Lợi nhuận trước lãi vay và thuế (EBIT)",
+    "en": "Earnings before interest and tax (EBIT)",
+    "zh_cn": "息税前利润 (EBIT)",
+    "zh_tw": "息稅前利潤 (EBIT)"
+  },
+  "rtq29": {
+    "vi": "Biên lợi nhuận ròng",
+    "en": "Net profit margin",
+    "zh_cn": "净利润率",
+    "zh_tw": "淨利潤率"
+  },
+  "rtq50": {
+    "vi": "Tăng trưởng tín dụng",
+    "en": "Credit growth",
+    "zh_cn": "信贷增长",
+    "zh_tw": "信貸成長"
+  },
+  "rtq51": {
+    "vi": "Tăng trưởng tiền gửi",
+    "en": "Deposit growth",
+    "zh_cn": "存款增长",
+    "zh_tw": "存款成長"
+  },
+  "ryd3": {
+    "vi": "Cổ phiếu đang lưu hành",
+    "en": "Shares outstanding",
+    "zh_cn": "发行在外股份",
+    "zh_tw": "發行在外股份"
+  },
+  "ryd7": {
+    "vi": "Giá trị sổ sách trên mỗi cổ phiếu",
+    "en": "Book value per share (BVPS)",
+    "zh_cn": "每股账面价值 (BVPS)",
+    "zh_tw": "每股賬面價值 (BVPS)"
+  },
+  "ryd11": {
+    "vi": "Vốn hóa thị trường",
+    "en": "Market capitalization",
+    "zh_cn": "总市值",
+    "zh_tw": "總市值"
+  },
+  "ryd14": {
+    "vi": "Lãi cơ bản trên cổ phiếu",
+    "en": "Earnings per share (EPS)",
+    "zh_cn": "每股收益 (EPS)",
+    "zh_tw": "每股盈餘 (EPS)"
+  },
+  "ryd21": {
+    "vi": "Hệ số giá trên lợi nhuận (P/E)",
+    "en": "Price-to-earnings ratio (P/E)",
+    "zh_cn": "市盈率 (P/E)",
+    "zh_tw": "本益比 (P/E)"
+  },
+  "ryd25": {
+    "vi": "Hệ số giá trên giá trị sổ sách (P/B)",
+    "en": "Price-to-book ratio (P/B)",
+    "zh_cn": "市净率 (P/B)",
+    "zh_tw": "股價淨值比 (P/B)"
+  },
+  "ryd26": {
+    "vi": "Hệ số giá trên doanh thu (P/S)",
+    "en": "Price-to-sales ratio (P/S)",
+    "zh_cn": "市销率 (P/S)",
+    "zh_tw": "股價營收比 (P/S)"
+  },
+  "ryd28": {
+    "vi": "Hệ số PEG",
+    "en": "PEG ratio",
+    "zh_cn": "PEG比率",
+    "zh_tw": "PEG比率"
+  },
+  "ryd30": {
+    "vi": "Giá trị doanh nghiệp trên EBITDA (EV/EBITDA)",
+    "en": "Enterprise value to EBITDA (EV/EBITDA)",
+    "zh_cn": "企业价值/息税折旧摊销前利润 (EV/EBITDA)",
+    "zh_tw": "企業價值/息稅折舊攤銷前利潤 (EV/EBITDA)"
+  },
+  "ryq1": {
+    "vi": "Hệ số thanh toán tiền mặt",
+    "en": "Cash ratio",
+    "zh_cn": "现金比率",
+    "zh_tw": "現金比率"
+  },
+  "ryq2": {
+    "vi": "Hệ số thanh toán nhanh",
+    "en": "Quick ratio",
+    "zh_cn": "速动比率",
+    "zh_tw": "速動比率"
+  },
+  "ryq3": {
+    "vi": "Hệ số thanh toán hiện hành",
+    "en": "Current ratio",
+    "zh_cn": "流动比率",
+    "zh_tw": "流動比率"
+  },
+  "ryq6": {
+    "vi": "Vay ngắn hạn và dài hạn trên vốn chủ sở hữu",
+    "en": "Borrowings-to-equity ratio",
+    "zh_cn": "借款与所有者权益比率",
+    "zh_tw": "借款與所有者權益比率"
+  },
+  "ryq10": {
+    "vi": "Nợ trên vốn chủ sở hữu",
+    "en": "Debt-to-equity ratio (D/E)",
+    "zh_cn": "负债与所有者权益比率",
+    "zh_tw": "負債與所有者權益比率"
+  },
+  "ryq12": {
+    "vi": "Tỷ suất sinh lời trên vốn chủ sở hữu (ROE)",
+    "en": "Return on equity (ROE)",
+    "zh_cn": "净资产收益率 (ROE)",
+    "zh_tw": "股東權益報酬率 (ROE)"
+  },
+  "ryq14": {
+    "vi": "Tỷ suất sinh lời trên tổng tài sản (ROA)",
+    "en": "Return on assets (ROA)",
+    "zh_cn": "总资产收益率 (ROA)",
+    "zh_tw": "總資產報酬率 (ROA)"
+  },
+  "ryq16": {
+    "vi": "Số ngày thu tiền bình quân",
+    "en": "Days sales outstanding (DSO)",
+    "zh_cn": "应收账款周转天数",
+    "zh_tw": "應收帳款週轉天數"
+  },
+  "ryq18": {
+    "vi": "Số ngày tồn kho bình quân",
+    "en": "Days inventory outstanding (DIO)",
+    "zh_cn": "存货周转天数",
+    "zh_tw": "存貨週轉天數"
+  },
+  "ryq20": {
+    "vi": "Số ngày thanh toán bình quân",
+    "en": "Days payable outstanding (DPO)",
+    "zh_cn": "应付账款周转天数",
+    "zh_tw": "應付帳款週轉天數"
+  },
+  "ryq25": {
+    "vi": "Biên lợi nhuận gộp",
+    "en": "Gross profit margin",
+    "zh_cn": "毛利率",
+    "zh_tw": "毛利率"
+  },
+  "ryq27": {
+    "vi": "Biên lợi nhuận trước lãi vay và thuế (biên EBIT)",
+    "en": "EBIT margin",
+    "zh_cn": "息税前利润率 (EBIT利润率)",
+    "zh_tw": "息稅前利潤率 (EBIT利潤率)"
+  },
+  "ryq29": {
+    "vi": "Biên lợi nhuận ròng",
+    "en": "Net profit margin",
+    "zh_cn": "净利润率",
+    "zh_tw": "淨利潤率"
+  },
+  "ryq31": {
+    "vi": "Vòng quay tổng tài sản",
+    "en": "Total asset turnover",
+    "zh_cn": "总资产周转率",
+    "zh_tw": "總資產週轉率"
+  },
+  "ryq34": {
+    "vi": "Tăng trưởng doanh thu cùng kỳ",
+    "en": "Revenue growth YoY",
+    "zh_cn": "营业收入同比增长率",
+    "zh_tw": "營業收入同比增長率"
+  },
+  "ryq39": {
+    "vi": "Tăng trưởng lợi nhuận cùng kỳ",
+    "en": "Net profit growth YoY",
+    "zh_cn": "净利润同比增长率",
+    "zh_tw": "淨利潤同比增長率"
+  },
+  "ryq44": {
+    "vi": "Biên lãi ròng (NIM)",
+    "en": "Net interest margin (NIM)",
+    "zh_cn": "净利息收益率 (NIM)",
+    "zh_tw": "淨利息收益率 (NIM)"
+  },
+  "ryq45": {
+    "vi": "Tỷ suất sinh lời tài sản có sinh lãi",
+    "en": "Yield on earning assets (YOE)",
+    "zh_cn": "生息资产收益率",
+    "zh_tw": "生息資產收益率"
+  },
+  "ryq46": {
+    "vi": "Chi phí vốn (COF)",
+    "en": "Cost of funds (COF)",
+    "zh_cn": "资金成本 (COF)",
+    "zh_tw": "資金成本 (COF)"
+  },
+  "ryq47": {
+    "vi": "Thu nhập ngoài lãi trên thu nhập từ lãi",
+    "en": "Non-interest income to interest income ratio",
+    "zh_cn": "非利息收入与利息收入比率",
+    "zh_tw": "非利息收入與利息收入比率"
+  },
+  "ryq48": {
+    "vi": "Tỷ lệ chi phí trên thu nhập",
+    "en": "Cost-to-income ratio (CIR)",
+    "zh_cn": "成本收入比 (CIR)",
+    "zh_tw": "成本收入比 (CIR)"
+  },
+  "ryq54": {
+    "vi": "Chỉ tiêu dự phòng chưa sử dụng",
+    "en": "Unused provisions",
+    "zh_cn": "未动用准备金",
+    "zh_tw": "未動用準備金"
+  },
+  "ryq55": {
+    "vi": "Chỉ tiêu dự phòng chưa sử dụng",
+    "en": "Unused provisions",
+    "zh_cn": "未动用准备金",
+    "zh_tw": "未動用準備金"
+  },
+  "ryq56": {
+    "vi": "Biên phí ròng",
+    "en": "Net fee margin",
+    "zh_cn": "净手续费率",
+    "zh_tw": "淨手續費率"
+  },
+  "ryq57": {
+    "vi": "Tỷ lệ cho vay trên huy động",
+    "en": "Loan-to-deposit ratio (LDR)",
+    "zh_cn": "贷存比 (LDR)",
+    "zh_tw": "貸存比 (LDR)"
+  },
+  "ryq58": {
+    "vi": "Tỷ lệ nợ xấu (NPL)",
+    "en": "Non-performing loan ratio (NPL ratio)",
+    "zh_cn": "不良贷款率 (NPL比率)",
+    "zh_tw": "不良貸款率 (NPL比率)"
+  },
+  "ryq59": {
+    "vi": "Tỷ lệ bao phủ nợ xấu",
+    "en": "Bad debt coverage ratio",
+    "zh_cn": "拨备覆盖率",
+    "zh_tw": "撥備覆蓋率"
+  },
+  "ryq60": {
+    "vi": "Dự phòng rủi ro tín dụng trên dư nợ cho vay",
+    "en": "Allowances for credit losses to outstanding loans ratio",
+    "zh_cn": "贷款损失准备与贷款余额比率",
+    "zh_tw": "貸款損失準備與貸款餘額比率"
+  },
+  "ryq61": {
+    "vi": "Chi phí dự phòng trên dư nợ cho vay",
+    "en": "Provision expense to outstanding loans ratio",
+    "zh_cn": "拨备费用占贷款比率",
+    "zh_tw": "撥備費用占貸款比率"
+  },
+  "ryq67": {
+    "vi": "Tăng trưởng thu nhập lãi thuần",
+    "en": "Net interest income growth",
+    "zh_cn": "净利息收入增长",
+    "zh_tw": "淨利息收入成長"
+  },
+  "ryq71": {
+    "vi": "Đòn bẩy tài chính",
+    "en": "Financial leverage",
+    "zh_cn": "财务杠杆",
+    "zh_tw": "財務槓桿"
+  },
+  "ryq76": {
+    "vi": "Tỷ suất sinh lời trên vốn đầu tư (ROIC)",
+    "en": "Return on invested capital (ROIC)",
+    "zh_cn": "投入资本回报率 (ROIC)",
+    "zh_tw": "投入資本報酬率 (ROIC)"
+  },
+  "ryq77": {
+    "vi": "Khả năng thanh toán lãi vay",
+    "en": "Interest coverage",
+    "zh_cn": "利息保障倍数",
+    "zh_tw": "利息保障倍數"
+  },
+  "ryq91": {
+    "vi": "Vòng quay tài sản cố định",
+    "en": "Fixed asset turnover ratio",
+    "zh_cn": "固定资产周转率",
+    "zh_tw": "固定資產週轉率"
+  },
+  "revenue": {
+    "vi": "Doanh thu / thu nhập lãi thuần",
+    "en": "Revenue / Net interest income",
+    "zh_cn": "营业收入 / 利息净收入",
+    "zh_tw": "營業收入 / 利息淨收入"
+  },
+  "net_income": {
+    "vi": "Lợi nhuận sau thuế của cổ đông công ty mẹ",
+    "en": "Net profit attributable to shareholders of the parent company",
+    "zh_cn": "归属于母公司所有者的净利润",
+    "zh_tw": "歸屬於母公司所有者的淨利潤"
+  },
+  "roe": {
+    "vi": "Tỷ suất sinh lời trên vốn chủ sở hữu (ROE)",
+    "en": "Return on equity (ROE)",
+    "zh_cn": "净资产收益率 (ROE)",
+    "zh_tw": "股東權益報酬率 (ROE)"
+  },
+  "roa": {
+    "vi": "Tỷ suất sinh lời trên tổng tài sản (ROA)",
+    "en": "Return on assets (ROA)",
+    "zh_cn": "总资产收益率 (ROA)",
+    "zh_tw": "總資產報酬率 (ROA)"
+  },
+  "profit_growth": {
+    "vi": "Tăng trưởng lợi nhuận cùng kỳ",
+    "en": "Net profit growth YoY",
+    "zh_cn": "净利润同比增长率",
+    "zh_tw": "淨利潤同比增長率"
+  },
+  "pe": {
+    "vi": "Hệ số giá trên lợi nhuận (P/E)",
+    "en": "Price-to-earnings ratio (P/E)",
+    "zh_cn": "市盈率 (P/E)",
+    "zh_tw": "本益比 (P/E)"
+  },
+  "pb": {
+    "vi": "Hệ số giá trên giá trị sổ sách (P/B)",
+    "en": "Price-to-book ratio (P/B)",
+    "zh_cn": "市净率 (P/B)",
+    "zh_tw": "股價淨值比 (P/B)"
+  },
+  "bvps": {
+    "vi": "Giá trị sổ sách trên mỗi cổ phiếu",
+    "en": "Book value per share (BVPS)",
+    "zh_cn": "每股账面价值 (BVPS)",
+    "zh_tw": "每股賬面價值 (BVPS)"
+  },
+  "eps": {
+    "vi": "Lãi cơ bản trên cổ phiếu",
+    "en": "Earnings per share (EPS)",
+    "zh_cn": "每股收益 (EPS)",
+    "zh_tw": "每股盈餘 (EPS)"
+  },
+  "market_cap": {
+    "vi": "Vốn hóa thị trường",
+    "en": "Market capitalization",
+    "zh_cn": "总市值",
+    "zh_tw": "總市值"
+  },
+  "shares_out": {
+    "vi": "Cổ phiếu đang lưu hành",
+    "en": "Shares outstanding",
+    "zh_cn": "发行在外股份",
+    "zh_tw": "發行在外股份"
+  },
+  "nim": {
+    "vi": "Biên lãi ròng (NIM)",
+    "en": "Net interest margin (NIM)",
+    "zh_cn": "净利息收益率 (NIM)",
+    "zh_tw": "淨利息收益率 (NIM)"
+  },
+  "cost_to_income": {
+    "vi": "Tỷ lệ chi phí trên thu nhập",
+    "en": "Cost-to-income ratio (CIR)",
+    "zh_cn": "成本收入比 (CIR)",
+    "zh_tw": "成本收入比 (CIR)"
+  },
+  "non_interest_ratio": {
+    "vi": "Thu nhập ngoài lãi trên thu nhập từ lãi",
+    "en": "Non-interest income to interest income ratio",
+    "zh_cn": "非利息收入与利息收入比率",
+    "zh_tw": "非利息收入與利息收入比率"
+  },
+  "credit_growth": {
+    "vi": "Tăng trưởng tín dụng",
+    "en": "Credit growth",
+    "zh_cn": "信贷增长",
+    "zh_tw": "信貸成長"
+  },
+  "deposit_growth": {
+    "vi": "Tăng trưởng tiền gửi",
+    "en": "Deposit growth",
+    "zh_cn": "存款增长",
+    "zh_tw": "存款成長"
+  },
+  "nii_growth": {
+    "vi": "Tăng trưởng thu nhập lãi thuần",
+    "en": "Net interest income growth",
+    "zh_cn": "净利息收入增长",
+    "zh_tw": "淨利息收入成長"
+  },
+  "npl_ratio": {
+    "vi": "Tỷ lệ nợ xấu (NPL)",
+    "en": "Non-performing loan ratio (NPL ratio)",
+    "zh_cn": "不良贷款率 (NPL比率)",
+    "zh_tw": "不良貸款率 (NPL比率)"
+  },
+  "coverage_ratio": {
+    "vi": "Tỷ lệ bao phủ nợ xấu",
+    "en": "Bad debt coverage ratio",
+    "zh_cn": "拨备覆盖率",
+    "zh_tw": "撥備覆蓋率"
+  },
+  "loan_deposit": {
+    "vi": "Tỷ lệ cho vay trên huy động",
+    "en": "Loan-to-deposit ratio (LDR)",
+    "zh_cn": "贷存比 (LDR)",
+    "zh_tw": "貸存比 (LDR)"
+  },
+  "provision_loan_ratio": {
+    "vi": "Dự phòng rủi ro tín dụng trên dư nợ cho vay",
+    "en": "Allowances for credit losses to outstanding loans ratio",
+    "zh_cn": "贷款损失准备与贷款余额比率",
+    "zh_tw": "貸款損失準備與貸款餘額比率"
+  },
+  "provision_expense_ratio": {
+    "vi": "Chi phí dự phòng trên dư nợ cho vay",
+    "en": "Provision expense to outstanding loans ratio",
+    "zh_cn": "拨备费用占贷款比率",
+    "zh_tw": "撥備費用占貸款比率"
+  },
+  "car": {
+    "vi": "Tỷ lệ an toàn vốn (CAR)",
+    "en": "Capital adequacy ratio (CAR)",
+    "zh_cn": "资本充足率 (CAR)",
+    "zh_tw": "資本充足率 (CAR)"
+  },
+  "yield_earn_asset": {
+    "vi": "Tỷ suất sinh lời tài sản có sinh lãi",
+    "en": "Yield on earning assets (YOE)",
+    "zh_cn": "生息资产收益率",
+    "zh_tw": "生息資產收益率"
+  },
+  "cost_of_fund": {
+    "vi": "Chi phí vốn (COF)",
+    "en": "Cost of funds (COF)",
+    "zh_cn": "资金成本 (COF)",
+    "zh_tw": "資金成本 (COF)"
+  },
+  "net_fee_margin": {
+    "vi": "Biên phí ròng",
+    "en": "Net fee margin",
+    "zh_cn": "净手续费率",
+    "zh_tw": "淨手續費率"
+  },
+  "total_loans": {
+    "vi": "Dư nợ cho vay",
+    "en": "Loans to customers",
+    "zh_cn": "发放贷款及垫款",
+    "zh_tw": "發放貸款及墊款"
+  },
+  "total_deposits": {
+    "vi": "Huy động vốn",
+    "en": "Total deposits",
+    "zh_cn": "吸收存款",
+    "zh_tw": "吸收存款"
+  },
+  "current_ratio": {
+    "vi": "Hệ số thanh toán hiện hành",
+    "en": "Current ratio",
+    "zh_cn": "流动比率",
+    "zh_tw": "流動比率"
+  },
+  "cash_ratio": {
+    "vi": "Hệ số thanh toán tiền mặt",
+    "en": "Cash ratio",
+    "zh_cn": "现金比率",
+    "zh_tw": "現金比率"
+  },
+  "quick_ratio": {
+    "vi": "Hệ số thanh toán nhanh",
+    "en": "Quick ratio",
+    "zh_cn": "速动比率",
+    "zh_tw": "速動比率"
+  },
+  "debt_equity": {
+    "vi": "Nợ trên vốn chủ sở hữu",
+    "en": "Debt-to-equity ratio (D/E)",
+    "zh_cn": "负债与所有者权益比率",
+    "zh_tw": "負債與所有者權益比率"
+  },
+  "borrowing_equity": {
+    "vi": "Vay ngắn hạn và dài hạn trên vốn chủ sở hữu",
+    "en": "Borrowings-to-equity ratio",
+    "zh_cn": "借款与所有者权益比率",
+    "zh_tw": "借款與所有者權益比率"
+  },
+  "financial_leverage": {
+    "vi": "Đòn bẩy tài chính",
+    "en": "Financial leverage",
+    "zh_cn": "财务杠杆",
+    "zh_tw": "財務槓桿"
+  },
+  "interest_coverage": {
+    "vi": "Khả năng thanh toán lãi vay",
+    "en": "Interest coverage",
+    "zh_cn": "利息保障倍数",
+    "zh_tw": "利息保障倍數"
+  },
+  "gross_margin": {
+    "vi": "Biên lợi nhuận gộp",
+    "en": "Gross profit margin",
+    "zh_cn": "毛利率",
+    "zh_tw": "毛利率"
+  },
+  "ebit_margin": {
+    "vi": "Biên lợi nhuận trước lãi vay và thuế (biên EBIT)",
+    "en": "EBIT margin",
+    "zh_cn": "息税前利润率 (EBIT利润率)",
+    "zh_tw": "息稅前利潤率 (EBIT利潤率)"
+  },
+  "net_margin": {
+    "vi": "Biên lợi nhuận ròng",
+    "en": "Net profit margin",
+    "zh_cn": "净利润率",
+    "zh_tw": "淨利潤率"
+  },
+  "roic": {
+    "vi": "Tỷ suất sinh lời trên vốn đầu tư (ROIC)",
+    "en": "Return on invested capital (ROIC)",
+    "zh_cn": "投入资本回报率 (ROIC)",
+    "zh_tw": "投入資本報酬率 (ROIC)"
+  },
+  "revenue_growth": {
+    "vi": "Tăng trưởng doanh thu cùng kỳ",
+    "en": "Revenue growth YoY",
+    "zh_cn": "营业收入同比增长率",
+    "zh_tw": "營業收入同比增長率"
+  },
+  "asset_turnover": {
+    "vi": "Vòng quay tổng tài sản",
+    "en": "Total asset turnover",
+    "zh_cn": "总资产周转率",
+    "zh_tw": "總資產週轉率"
+  },
+  "fa_turnover": {
+    "vi": "Vòng quay tài sản cố định",
+    "en": "Fixed asset turnover ratio",
+    "zh_cn": "固定资产周转率",
+    "zh_tw": "固定資產週轉率"
+  },
+  "receivables_days": {
+    "vi": "Số ngày thu tiền bình quân",
+    "en": "Days sales outstanding (DSO)",
+    "zh_cn": "应收账款周转天数",
+    "zh_tw": "應收帳款週轉天數"
+  },
+  "inventory_days": {
+    "vi": "Số ngày tồn kho bình quân",
+    "en": "Days inventory outstanding (DIO)",
+    "zh_cn": "存货周转天数",
+    "zh_tw": "存貨週轉天數"
+  },
+  "payables_days": {
+    "vi": "Số ngày thanh toán bình quân",
+    "en": "Days payable outstanding (DPO)",
+    "zh_cn": "应付账款周转天数",
+    "zh_tw": "應付帳款週轉天數"
+  },
+  "ps": {
+    "vi": "Hệ số giá trên doanh thu (P/S)",
+    "en": "Price-to-sales ratio (P/S)",
+    "zh_cn": "市销率 (P/S)",
+    "zh_tw": "股價營收比 (P/S)"
+  },
+  "ev_ebitda": {
+    "vi": "Giá trị doanh nghiệp trên EBITDA (EV/EBITDA)",
+    "en": "Enterprise value to EBITDA (EV/EBITDA)",
+    "zh_cn": "企业价值/息税折旧摊销前利润 (EV/EBITDA)",
+    "zh_tw": "企業價值/息稅折舊攤銷前利潤 (EV/EBITDA)"
+  },
+  "peg": {
+    "vi": "Hệ số PEG",
+    "en": "PEG ratio",
+    "zh_cn": "PEG比率",
+    "zh_tw": "PEG比率"
+  },
+  "cash_cycle": {
+    "vi": "Chu kỳ chuyển đổi tiền mặt",
+    "en": "Cash conversion cycle (CCC)",
+    "zh_cn": "现金循环周期",
+    "zh_tw": "現金循環週期"
+  },
+  "total_assets": {
+    "vi": "Tổng tài sản",
+    "en": "Total assets",
+    "zh_cn": "资产总计",
+    "zh_tw": "資產總計"
+  },
+  "total_liab": {
+    "vi": "Tổng nợ phải trả",
+    "en": "Total liabilities",
+    "zh_cn": "负债合计",
+    "zh_tw": "負債合計"
+  },
+  "equity": {
+    "vi": "Vốn chủ sở hữu",
+    "en": "Shareholders' equity",
+    "zh_cn": "所有者权益",
+    "zh_tw": "所有者權益"
+  },
+  "cf_lending_out": {
+    "vi": "Tiền cho vay, mua công cụ nợ",
+    "en": "Loans granted and purchase of debt instruments",
+    "zh_cn": "对外贷款和购买债务工具支付的现金",
+    "zh_tw": "對外貸款和購買債務工具支付的現金"
+  },
+  "cf_lending_in": {
+    "vi": "Tiền thu hồi cho vay",
+    "en": "Proceeds from loan recovery",
+    "zh_cn": "收回贷款和出售债务工具收到的现金",
+    "zh_tw": "收回貸款和出售債務工具收到的現金"
+  }
+}

@@ -1,0 +1,75 @@
+﻿name_vi,name_cn,name_tw,component_name,component_name_cn,component_name_tw
+Thu nhập trên mỗi cổ phần của 4 quý gần nhất (EPS),最近四个季度每股收益(EPS),最近四個季度每股盈餘(EPS),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Giá trị sổ sách của cổ phiếu (BVPS),每股净资产(BVPS),每股淨資產(BVPS),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Chỉ số giá thị trường trên thu nhập (P/E),市盈率(P/E),本益比(P/E),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Chỉ số giá thị trường trên giá trị sổ sách (P/B),市净率(P/B),市淨率(P/B),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Chỉ số giá thị trường trên doanh thu thuần (P/S),市销率(P/S),市銷率(P/S),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Tỷ suất cổ tức,股息率,股息率,Nhóm chỉ số Định giá,估值指标组,估值指標組
+Beta,贝塔系数(β),貝塔係數(β),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Giá trị doanh nghiệp trên lợi nhuận trước thuế và lãi vay (EV/EBIT),企业价值倍数(EV/EBIT),企業價值倍數(EV/EBIT),Nhóm chỉ số Định giá,估值指标组,估值指標組
+"Giá trị doanh nghiệp trên lợi nhuận trước thuế, khấu hao và lãi vay (EV/EBITDA)",企业价值倍数(EV/EBITDA),企業價值倍數(EV/EBITDA),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Tỷ suất lợi nhuận gộp biên,毛利率,毛利率,Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ lệ lãi EBIT,息税前利润率,息稅前利潤率,Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ lệ lãi EBITDA,息税折旧摊销前利润率,息稅折舊攤提前利潤率,Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ suất sinh lợi trên doanh thu thuần,净利率,淨利率,Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ suất lợi nhuận trên vốn chủ sở hữu bình quân (ROEA),平均净资产收益率(ROEA),平均淨資產收益率(ROEA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ suất sinh lợi trên vốn dài hạn bình quân (ROCE),平均投入资本回报率(ROCE),平均投入資本報酬率(ROCE),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ suất sinh lợi trên tổng tài sản bình quân (ROAA),平均总资产收益率(ROAA),平均總資產收益率(ROAA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+ROE bình quân 4 quý gần nhất,最近四个季度平均净资产收益率(ROE),最近四個季度平均淨資產收益率(ROE),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+ROA bình quân 4 quý gần nhất,最近四个季度平均总资产收益率(ROA),最近四個季度平均總資產收益率(ROA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tăng trưởng  doanh thu thuần,营业收入增长率,營業收入成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng  lợi nhuận gộp,毛利润增长率,毛利成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng lợi nhuận trước thuế,税前利润增长率,稅前利潤成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng lợi nhuận sau thuế của CĐ công ty mẹ,母公司股东净利润增长率,母公司股東淨利成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng tổng tài sản,总资产增长率,總資產成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng nợ dài hạn,长期负债增长率,長期負債成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng nợ phải trả,总负债增长率,總負債成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng vốn chủ sở hữu,所有者权益增长率,所有者權益成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tăng trưởng vốn điều lệ,注册资本增长率,註冊資本成長率,Nhóm chỉ số Tăng trưởng,成长能力指标组,成長能力指標組
+Tỷ số thanh toán bằng tiền mặt,现金比率,現金比率,Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Tỷ số thanh toán nhanh,速动比率,速動比率,Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+"Tỷ số thanh toán nhanh  (Đã loại trừ HTK, Phải thu ngắn hạn - Tham khảo)",速动比率(保守算法，剔除存货及短期应收款项),速動比率(保守演算法，剔除存貨及短期應收款項),Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Tỷ số thanh toán hiện hành (ngắn hạn),流动比率,流動比率,Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Khả năng thanh toán lãi vay,利息保障倍数,利息保障倍數,Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Vòng quay phải thu khách hàng,应收账款周转率,應收帳款週轉率,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Thời gian thu tiền khách hàng bình quân,平均收账期,平均收帳期間,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Vòng quay hàng tồn kho,存货周转率,存貨週轉率,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Thời gian tồn kho bình quân,平均存货周转天数,平均存貨週轉天數,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Vòng quay phải trả nhà cung cấp,应付账款周转率,應付帳款週轉率,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Thời gian trả tiền khách hàng bình quân,平均付款期,平均付款期,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Vòng quay tài sản cố định (Hiệu suất sử dụng tài sản cố định),固定资产周转率(固定资产使用效率),固定資產週轉率(固定資產使用效率),Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Vòng quay tổng tài sản (Hiệu suất sử dụng toàn bộ tài sản),总资产周转率(总资产使用效率),總資產週轉率(總資產使用效率),Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Vòng quay vốn chủ sở hữu,所有者权益周转率,所有者權益週轉率,Nhóm chỉ số Hiệu quả hoạt động,营运效率指标组,營運效率指標組
+Tỷ số Nợ ngắn hạn trên Tổng nợ phải trả,短期负债占总负债比率,短期負債佔總負債比率,Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số Nợ vay trên Tổng tài sản,有息负债占总资产比率,有息負債佔總資產比率,Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số Nợ trên Tổng tài sản,资产负债率,資產負債比率,Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số Vốn chủ sở hữu trên Tổng tài sản,权益乘数(或所有者权益比率),權益乘數(或所有者權益比率),Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số Nợ ngắn hạn trên Vốn chủ sở hữu,短期负债与所有者权益比率,短期負債與所有者權益比率,Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số Nợ vay trên Vốn chủ sở hữu,有息负债与所有者权益比率,有息負債與所有者權益比率,Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số Nợ trên Vốn chủ sở hữu,负债与所有者权益比率(权益乘数),負債與所有者權益比率(權益乘數),Nhóm chỉ số Đòn bẩy tài chính,财务杠杆指标组,財務槓桿指標組
+Tỷ số dòng tiền HĐKD trên doanh thu thuần,经营活动现金流量/营业收入比率,經營活動現金流量/營業收入比率,Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Khả năng chi trả nợ ngắn hạn từ dòng tiền HĐKD,经营活动现金流短期债务保障倍数,經營活動現金流短期債務保障倍數,Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Khả năng chi trả nợ ngắn hạn từ lưu chuyển tiền thuần trong kỳ,本期现金净流量短期债务保障倍数,本期現金淨流量短期債務保障倍數,Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Tỷ lệ dồn tích (Phương pháp Cân đối kế toán),应计比率(资产负债表法),應計比率(資產負債表法),Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Tỷ lệ dồn tích (Phương pháp Dòng tiền),应计比率(现金流量法),應計比率(現金流量法),Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Dòng tiền từ HĐKD trên Tổng tài sản,经营活动现金流/总资产比率,營業活動現金流量/總資產比率,Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Dòng tiền từ HĐKD trên Vốn chủ sở hữu,经营活动现金流/所有者权益比率,經營活動現金流量/所有者權益比率,Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Dòng tiền từ HĐKD trên Lợi nhuận thuần từ HĐKD,经营活动现金流/营业利润比率(现金流保障倍数),營業活動現金流量/營業利潤比率(現金流量保障倍數),Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Khả năng thanh toán nợ từ dòng tiền HĐKD,经营活动现金流债务保障倍数,經營活動現金流債務保障倍數,Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Dòng tiền từ HĐKD trên mỗi cổ phần (CPS),每股经营活动现金流量(CPS),每股經營活動現金流量(CPS),Nhóm chỉ số Dòng tiền,现金流量指标组,現金流量指標組
+Giá vốn hàng bán/Doanh thu thuần,营业成本率,營業成本率,Cơ cấu Chi phí,成本结构,成本結構
+Chi phí bán hàng/Doanh thu thuần,销售费用率,銷售費用率,Cơ cấu Chi phí,成本结构,成本結構
+Chi phí quản lý doanh nghiệp/Doanh thu thuần,管理费用率,管理費用率,Cơ cấu Chi phí,成本结构,成本結構
+Chi phí lãi vay/Doanh thu thuần,利息费用率,利息費用率,Cơ cấu Chi phí,成本结构,成本結構
+Tài sản ngắn hạn/Tổng tài sản,流动资产占总资产比率,流動資產佔總資產比率,Cơ cấu Tài sản ngắn hạn,流动资产结构,流動資產結構
+Tiền/Tài sản ngắn hạn,现金资产比率(现金/流动资产),現金資產比率(現金/流動資產),Cơ cấu Tài sản ngắn hạn,流动资产结构,流動資產結構
+Đầu tư tài chính ngắn hạn/Tài sản ngắn hạn,短期金融投资/流动资产比率,短期金融投資/流動資產比率,Cơ cấu Tài sản ngắn hạn,流动资产结构,流動資產結構
+Phải thu ngắn hạn/Tài sản ngắn hạn,短期应收款项/流动资产比率,短期應收款項/流動資產比率,Cơ cấu Tài sản ngắn hạn,流动资产结构,流動資產結構
+Hàng tồn kho/Tài sản ngắn hạn,存货/流动资产比率,存貨/流動資產比率,Cơ cấu Tài sản ngắn hạn,流动资产结构,流動資產結構
+Tài sản ngắn hạn khác/Tài sản ngắn hạn,其他流动资产/流动资产比率,其他流動資產/流動資產比率,Cơ cấu Tài sản ngắn hạn,流动资产结构,流動資產結構
+Tài sản dài hạn/Tổng tài sản,非流动资产占总资产比率,非流動資產佔總資產比率,Cơ cấu Tài sản dài hạn,非流动资产结构,非流動資產結構
+Tài sản cố định/Tổng tài sản,固定资产占总资产比率,固定資產佔總資產比率,Cơ cấu Tài sản dài hạn,非流动资产结构,非流動資產結構
+Tài sản cố định hữu hình/Tài sản cố định,有形固定资产占固定资产比率,有形固定資產佔固定資產比率,Cơ cấu Tài sản dài hạn,非流动资产结构,非流動資產結構
+Tài sản thuê tài chính/Tài sản cố định,融资租入固定资产占固定资产比率,融資租入固定資產佔固定資產比率,Cơ cấu Tài sản dài hạn,非流动资产结构,非流動資產結構
+Tài sản vô hình/Tài sản cố định,无形资产占固定资产比率,無形資產佔固定資產比率,Cơ cấu Tài sản dài hạn,非流动资产结构,非流動資產結構
+XDCBDD/Tài sản cố định,在建工程占固定资产比率,在建工程佔固定資產比率,Cơ cấu Tài sản dài hạn,非流动资产结构,非流動資產結構

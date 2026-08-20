@@ -1,0 +1,50 @@
+{
+  "schema": "ai-knowledge-embedding-bakeoff/v1",
+  "bakeoff_id": "vn100-r2-dense-20260721",
+  "judgments": "contracts/ai_knowledge/v1/vn100_retrieval_judgments.v1.json",
+  "common": {
+    "backend": "sentence-transformers",
+    "sentence_transformers_version": "5.2.2",
+    "transformers_version": "4.44.2",
+    "device": "cpu",
+    "max_sequence_length": 2048,
+    "normalize_embeddings": true,
+    "similarity": "cosine_via_normalized_dot_product",
+    "query_prefix": "",
+    "document_prefix": "",
+    "candidate_scope": "same tenant, corpus, ticker, period, report type and consolidation scope",
+    "top_k": 10
+  },
+  "models": {
+    "bge_m3": {
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "expected_dimension": 1024,
+      "trust_remote_code": false,
+      "batch_size": 1
+    },
+    "gte_multilingual_base": {
+      "model_id": "Alibaba-NLP/gte-multilingual-base",
+      "revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+      "expected_dimension": 768,
+      "trust_remote_code": true,
+      "resolved_remote_code_dependency": {
+        "model_id": "Alibaba-NLP/new-impl",
+        "revision_observed_during_bakeoff": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+        "production_status": "requires_vendor_or_independent_revision_lock_and_code_review"
+      },
+      "batch_size": 2
+    }
+  },
+  "selection_policy": {
+    "tuning_split": "development",
+    "final_split": "holdout",
+    "primary_quality_metrics": ["hit_rate@5", "hit_rate@10", "mrr@10", "ndcg@10"],
+    "operational_metrics": ["load_seconds", "document_encode_seconds", "query_encode_seconds", "peak_rss_mb", "embedding_bytes"],
+    "rules": [
+      "Do not change a candidate configuration after viewing holdout results.",
+      "A model/revision/preprocessing change creates a new manifest and requires full re-embedding.",
+      "No vector index is published by this bake-off."
+    ]
+  }
+}

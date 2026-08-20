@@ -1,0 +1,134 @@
+from __future__ import annotations
+
+import uuid
+
+from django.db import models
+
+
+class ChatConversation(models.Model):
+    class Status(models.TextChoices):
+        ACTIVE = "active", "Active"
+        ARCHIVED = "archived", "Archived"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant_key = models.CharField(max_length=64, db_index=True)
+    principal_id = models.CharField(max_length=128, db_index=True)
+    title = models.CharField(max_length=200, blank=True, default="")
+    locale = models.CharField(max_length=12, default="vi")
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.ACTIVE, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "ai_chat_conversations_v2"
+        indexes = [
+            models.Index(fields=["tenant_key", "principal_id", "-updated_at"], name="ai_chat_v2_conv_owner_idx"),
+        ]
+
+
+class ChatTurn(models.Model):
+    """Durable turn state; the source of truth for reconnect/cancel/idempotency."""
+
+    class Status(models.TextChoices):
+        ADMITTED = "admitted", "Admitted"
+        QUEUED = "queued", "Queued"
+        RUNNING = "running", "Running"
+        COMPLETED = "completed", "Completed"
+        FAILED = "failed", "Failed"
+        CANCEL_REQUESTED = "cancel_requested", "Cancel requested"
+        CANCELLED = "cancelled", "Cancelled"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant_key = models.CharField(max_length=64, db_index=True)
+    principal_id = models.CharField(max_length=128, db_index=True)
+    conversation = models.ForeignKey(ChatConversation, on_delete=models.CASCADE, related_name="turns")
+    idempotency_key = models.CharField(max_length=160)
+    input_text = models.TextField()
+    request_payload = models.JSONField(default=dict, blank=True)
+    capability = models.CharField(max_length=80, default="unknown")
+    status = models.CharField(max_length=32, choices=Status.choices, default=Status.ADMITTED, db_index=True)
+    answer_text = models.TextField(blank=True, default="")
+    answer_payload = models.JSONField(default=dict, blank=True)
+    error_code = models.CharField(max_length=64, blank=True, default="")
+    error_message = models.CharField(max_length=500, blank=True, default="")
+    sequence = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "ai_chat_turns_v2"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant_key", "principal_id", "idempotency_key"],
+                name="uniq_ai_chat_v2_idempotency",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["tenant_key", "principal_id", "-created_at"], name="ai_chat_v2_turn_owner_idx"),
+        ]
+
+
+class ChatEvent(models.Model):
+    """Append-only public event ledger for SSE replay/reconciliation."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    turn = models.ForeignKey(ChatTurn, on_delete=models.CASCADE, related_name="events")
+    sequence = models.PositiveIntegerField()
+    event_type = models.CharField(max_length=32)
+    payload = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_chat_events_v2"
+        constraints = [
+            models.UniqueConstraint(fields=["turn", "sequence"], name="uniq_ai_chat_v2_event_sequence"),
+        ]
+        ordering = ["sequence"]
+
+
+class ChatEvidence(models.Model):
+    """Evidence receipts admitted to a turn before publication."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    turn = models.ForeignKey(ChatTurn, on_delete=models.CASCADE, related_name="evidence")
+    evidence_id = models.CharField(max_length=160)
+    source_type = models.CharField(max_length=48)
+    source_ref = models.CharField(max_length=500)
+    claim_scope = models.CharField(max_length=160, blank=True, default="")
+    metadata = models.JSONField(default=dict, blank=True)
+    accepted = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_chat_evidence_v2"
+        constraints = [
+            models.UniqueConstraint(fields=["turn", "evidence_id"], name="uniq_ai_chat_v2_evidence_id"),
+        ]
+
+
+class ChatUsageLedger(models.Model):
+    """Append-only reserve/settle/refund ledger; unknown cost is never coerced to zero."""
+
+    class EntryType(models.TextChoices):
+        RESERVE = "reserve", "Reserve"
+        SETTLE = "settle", "Settle"
+        REFUND = "refund", "Refund"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    turn = models.ForeignKey(ChatTurn, on_delete=models.CASCADE, related_name="usage_entries")
+    entry_type = models.CharField(max_length=16, choices=EntryType.choices)
+    capability = models.CharField(max_length=80)
+    llm_calls = models.PositiveIntegerField(default=0)
+    tool_calls = models.PositiveIntegerField(default=0)
+    input_tokens = models.PositiveIntegerField(null=True, blank=True)
+    output_tokens = models.PositiveIntegerField(null=True, blank=True)
+    cost_usd = models.DecimalField(max_digits=14, decimal_places=6, null=True, blank=True)
+    pricing_snapshot = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_chat_usage_ledger_v2"
+        constraints = [
+            models.UniqueConstraint(fields=["turn", "entry_type"], name="uniq_ai_chat_v2_usage_entry"),
+        ]

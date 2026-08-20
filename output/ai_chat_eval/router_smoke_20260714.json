@@ -1,0 +1,112 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T10:26:27.385670+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1",
+    "premium-grok-4-5",
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "out_of_scope_laptop",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "topic_not_in_scope"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "out_of_scope_laptop",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "unrelated_consumer_product_query"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "out_of_scope_laptop",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "unrelated_to_vietnam_equities_or_market"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

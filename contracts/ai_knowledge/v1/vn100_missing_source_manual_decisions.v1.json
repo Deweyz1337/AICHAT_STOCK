@@ -1,0 +1,27 @@
+{
+  "schema": "ai-knowledge-missing-source-manual-decisions/v1",
+  "reviewed_at": "2026-07-21T14:15:00+00:00",
+  "corpus_id": "vn100-r2-full-staging-20260721-v1",
+  "decisions": [
+    {
+      "output_file": "NAB__2026-03-31__HN__QUARTERLY.md",
+      "candidate_source_pdf_sha256": "761bc12d4333940548e8fca4773d1773553ca865c6332c8c692951d4f12ccc60",
+      "candidate_source_file": "NAB_BCTC_Q1_2026.pdf",
+      "decision": "rejected_scope_mismatch",
+      "expected_scope": "consolidated",
+      "observed_scope": "separate",
+      "reviewed_pages": [1, 5, 8, 9, 13],
+      "reason": "Rendered statements are explicitly labelled RIENG while the Markdown contract is HN/consolidated. Matching ticker, period and page count is insufficient."
+    },
+    {
+      "output_file": "VIB__2026-03-31__HN__QUARTERLY.md",
+      "candidate_source_pdf_sha256": "65aac9ed123a36f72fb0763aba3662ec3e21c3d0608f639ec69d615d089ac448",
+      "candidate_source_file": "VIB_BCTC_Q1_2026.pdf",
+      "decision": "rejected_scope_mismatch",
+      "expected_scope": "consolidated",
+      "observed_scope": "separate",
+      "reviewed_pages": [1, 8, 2, 12, 14],
+      "reason": "Rendered cover and statements are explicitly labelled RIENG while the Markdown contract is HN/consolidated. Matching ticker, period and page count is insufficient."
+    }
+  ]
+}

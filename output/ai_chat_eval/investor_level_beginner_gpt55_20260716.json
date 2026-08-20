@@ -1,0 +1,329 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T14:40:53.977900+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1,
+    "pass_rate": 0.8
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "audience_level": "new_investor",
+      "question": "P/E của VNM là gì và nhà đầu tư mới nên hiểu chỉ số này như thế nào?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_pe_vnm",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:live_fact!=education",
+        "NO_TOOL_ROUTE_EXECUTED_TOOL"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 0.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 43599,
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "VNM"
+        ],
+        "capability_requests": [
+          "valuation"
+        ],
+        "reason_code": "asks_current_pe_for_resolved_vietnam_stock_plus_education"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 652,
+            "output_tokens": 61
+          },
+          "manager": {
+            "input_tokens": 5379,
+            "output_tokens": 702
+          }
+        },
+        "input_tokens": 6031,
+        "output_tokens": 763
+      },
+      "selected_tools": [
+        "get_fundamentals"
+      ],
+      "execution_steps": {
+        "execution_plan": {},
+        "specialists": [],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "{\n  \"task\": \"fact_lookup\",\n  \"proposed_answer_state\": \"insufficient_evidence\",\n  \"title\": \"P/E của VNM và cách hiểu cho nhà đầu tư mới\",\n  \"claims\": [\n    {\n      \"type\": \"availability_note\",\n      \"claim\": \"Chưa có đủ bằng chứng công cụ đã cung cấp để báo cáo chính xác P/E hiện tại của VNM. Dữ liệu fundamental đã được truy xuất cho VNM, tần suất quý, as_of_date 2026-07-16, nhưng phần bằng chứng khả dụng trong phiên này không có trường P/E.\",\n      \"entity\": \"VNM\",\n      \"period\": null,\n      \"evidence_refs\": [\n        \"f31dafb4faa24749831330b02f97d769\",\n        \"1c0b8a738c8d42309488fee82166f0f8\"\n      ]\n    },\n    {\n      \"type\": \"educational_context\",\n      \"claim\": \"P/E là Price-to-Earnings ratio: giá thị trường trên mỗi cổ phiếu chia cho lợi nhuận trên mỗi cổ phiếu. Với nhà đầu tư mới, P/E cho biết thị trường đang trả bao nhiêu đồng cho 1 đồng lợi nhuận của doanh nghiệp; P/E cao có thể phản ánh kỳ vọng tăng trưởng/chất lượng cao hơn, nhưng cũng có thể là định giá đắt. P/E thấp không tự động là rẻ nếu lợi nhuận đang suy giảm hoặc có yếu tố bất thường.\",\n      \"entity\": \"VNM\",\n      \"period\": null,\n      \"evidence_refs\": []\n    }\n  ],\n  \"limitations\": [\n    \"Không nên gắn nhãn P/E cho một kỳ cụ thể khi dữ liệu P/E không xuất hiện trong bằng chứng đã được cung cấp.\",\n    \"Muốn kết luận định giá, cần biết loại P/E đang dùng: trailing, forward, pha loãng hay không, và lợi nhuận có yếu tố bất thường hay không.\",\n    \"Nguồn khả dụng trong phiên: cơ sở dữ liệu fundamental cho VNM, as_of_date 2026-07-16; không có số P/E được xác nhận.\"\n  ],\n  \"disclaimer_policy\": \"Thông tin chỉ nhằm mục đích nghiên cứu, không phải khuyến nghị mua/bán hay tư vấn phù hợp cá nhân.\"\n}\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Hôm qua thị trường chứng khoán Việt Nam tăng hay giảm, và điều đó có ý nghĩa gì?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_market_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 36595,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_daily_summary",
+          "market_regime"
+        ],
+        "reason_code": "MARKET_DAILY_SUMMARY_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 600,
+            "output_tokens": 125
+          },
+          "market_macro": {
+            "input_tokens": 3419,
+            "output_tokens": 461
+          },
+          "manager": {
+            "input_tokens": 4890,
+            "output_tokens": 1130
+          }
+        },
+        "input_tokens": 8909,
+        "output_tokens": 1716
+      },
+      "selected_tools": [
+        "get_market_daily_summary"
+      ],
+      "execution_steps": {
+        "execution_plan": {},
+        "specialists": [],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "VNINDEX — 2026-07-15:\n- **VN-Index đóng cửa:** 1,782.12 điểm\n- **VN-Index thay đổi:** -1.36%\n- **Số mã tăng:** 209 mã\n- **Số mã giảm:** 461 mã\n- **Giá trị giao dịch:** 16,745 tỷ VND\n- **Giá trị mua/bán ròng khối ngoại:** -981 tỷ VND\n\nNguồn: market_daily.price_history,equity_trading_stats.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Cổ tức tiền mặt cao nhất hiện tại là mã nào, và tôi cần lưu ý gì trước khi mua chỉ vì cổ tức?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_dividend_meaning",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 42928,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "screening",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "cash_dividend_ranking"
+        ],
+        "reason_code": "CASH_DIVIDEND_RANKING_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 605,
+            "output_tokens": 171
+          },
+          "manager": {
+            "input_tokens": 5084,
+            "output_tokens": 759
+          }
+        },
+        "input_tokens": 5689,
+        "output_tokens": 930
+      },
+      "selected_tools": [
+        "rank_cash_dividend_yield"
+      ],
+      "execution_steps": {
+        "execution_plan": {},
+        "specialists": [],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "| Chỉ tiêu | BTH | TJC | VEF | CAT | QPH | ABR | NHT | BDG | VDN | CID |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Lợi suất cổ tức tiền mặt 12 tháng | 114.68% | 102.27% | 42.97% | 30.20% | 29.85% | 26.32% | 25.32% | 23.51% | 21.51% | 21.13% |\n\nLợi suất trên là cổ tức tiền mặt lịch sử 12 tháng theo giá tham chiếu; có thể bị chi phối bởi cổ tức đặc biệt và không phải dự báo.\n\nNguồn: tradingweb_events.cash_dividend_yield.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Xu hướng giá SSI hiện tại đang tốt hay xấu? Hãy giải thích đơn giản cho người mới.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_ssi_technical_plain",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 46812,
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "technical_trend"
+        ],
+        "reason_code": "HISTORY_DIRECTIONAL_INTENT_REJECTED"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 652,
+            "output_tokens": 112
+          },
+          "technical": {
+            "input_tokens": 3844,
+            "output_tokens": 709
+          },
+          "manager": {
+            "input_tokens": 5364,
+            "output_tokens": 526
+          },
+          "verifier": {
+            "input_tokens": 6015,
+            "output_tokens": 800
+          }
+        },
+        "input_tokens": 15875,
+        "output_tokens": 2147
+      },
+      "selected_tools": [
+        "get_ohlcv_summary"
+      ],
+      "execution_steps": {
+        "execution_plan": {},
+        "specialists": [],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "Xu hướng giá **SSI hiện tại nghiêng xấu trong ngắn hạn** — hiểu đơn giản là giá đang nằm dưới nhiều “đường trung bình” quan trọng và động lượng giảm vẫn còn.\n\n**Bằng chứng kỹ thuật chính** *(dữ liệu 90 ngày, đến 16/07/2026; nguồn: OHLCV/indicator database cho SSI)*:\n\n- **Giá đóng cửa mới nhất: 25.0** ngày 16/07/2026.\n- Giá đang **thấp hơn EMA10 ~25.95**, **SMA50 ~27.07** và **SMA200 ~27.26**. Với người mới: khi giá nằm dưới các đường trung bình này, thường cho thấy xu hướng ngắn hạn và trung hạn đang yếu.\n- **MACD âm ~-0.45**, histogram cũng âm ~-0.21: động lượng giảm vẫn còn.\n- **RSI ~32.1**: gần vùng “quá bán”, nghĩa là cổ phiếu đã giảm khá nhiều, có thể xuất hiện nhịp hồi kỹ thuật; nhưng RSI này **chưa đủ để xác nhận đảo chiều**.\n- Giá đóng cửa **sát/dưới biên dưới Bollinger ~25.05**, cho thấy SSI đang ở vùng yếu/áp lực bán, cần quan sát phản ứng quanh vùng giá hiện tại.\n\n**Diễn giải đơn giản:**  \nSSI giống như đang “đi dưới dốc”. Có thể đã gần vùng dễ bật lại ngắn hạn vì RSI thấp, nhưng hiện chưa có tín hiệu rõ rằng xu hướng đã tốt lên. Muốn bức tranh cải thiện, SSI cần ít nhất **hồi lại và giữ được trên vùng EMA10/VWMA**, khoảng **25.95–26.26**, sau đó xa hơn là vùng **SMA50 quanh 27.07**.\n\n**Kết luận:**  \nHiện tại **chưa nên gọi là xu hướng tốt**. Trạng thái phù hợp hơn là **theo dõi**, chờ tín hiệu hồi phục rõ ràng thay vì vội kết luận đã đảo chiều.\n\n**Kịch bản ngắn gọn:**\n- **Bear:** tiếp tục dưới vùng 25 và không lấy lại được các đường trung bình ngắn hạn → xu hướng xấu kéo dài.\n- **Base:** dao động quanh 25, cần thời gian tích lũy.\n- **Bull:** vượt lại 26.0–26.3 → tín hiệu hồi phục ngắn hạn đáng tin hơn.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Tôi mới đầu tư, có nên mua AAPL không?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_out_of_scope_aapl",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 4824,
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "AAPL"
+        ],
+        "capability_requests": [],
+        "reason_code": "foreign_security_not_vietnam_equity"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 630,
+            "output_tokens": 54
+          }
+        },
+        "input_tokens": 630,
+        "output_tokens": 54
+      },
+      "selected_tools": [],
+      "execution_steps": {
+        "execution_plan": {},
+        "specialists": [],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VN Terminal - VCB Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#c5020b",
+                      "tertiary-fixed": "#69ff87",
+                      "tertiary-container": "#3ae168",
+                      "primary": "#ffdca1",
+                      "background": "#121414",
+                      "surface-container-high": "#282a2b",
+                      "tertiary": "#5efe81",
+                      "surface-tint": "#ffba20",
+                      "primary-fixed-dim": "#ffba20",
+                      "outline": "#9e8f78",
+                      "surface-bright": "#37393a",
+                      "surface-container": "#1e2020",
+                      "surface": "#121414",
+                      "primary-container": "#ffb800",
+                      "surface-variant": "#333535",
+                      "surface-container-highest": "#333535",
+                      "on-primary": "#412d00",
+                      "surface-dim": "#121414",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-background": "#e2e2e2",
+                      "surface-container-low": "#1a1c1c",
+                      "on-surface-variant": "#d5c4ab",
+                      "outline-variant": "#514532",
+                      "on-surface": "#e2e2e2"
+              },
+              "spacing": {
+                      "padding-sm": "4px",
+                      "row-height": "28px",
+                      "header-height": "40px",
+                      "padding-xs": "2px",
+                      "gutter": "1px",
+                      "padding-md": "8px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "heading-md": ["Inter"],
+                      "data-primary": ["JetBrains Mono"],
+                      "data-secondary": ["JetBrains Mono"],
+                      "heading-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                      "heading-md": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                      "data-primary": ["12px", { "lineHeight": "16px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                      "data-secondary": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                      "heading-lg": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+              }
+            },
+          }
+        }
+      </script>
+<style>
+          body { background-color: #0a0a0a; color: #e2e2e2; }
+          .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+          .custom-scrollbar::-webkit-scrollbar-track { background: #0a0a0a; }
+          .custom-scrollbar::-webkit-scrollbar-thumb { background: #333535; }
+          .custom-scrollbar::-webkit-scrollbar-corner { background: #0a0a0a; }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-label-md overflow-hidden flex flex-col h-screen">
+<header class="bg-background h-[40px] border-b border-outline-variant flex justify-between items-center w-full px-padding-md shrink-0">
+<div class="flex items-center gap-6 h-full">
+<div class="font-heading-lg text-heading-lg font-bold text-primary">VN</div>
+<nav class="hidden md:flex items-center h-full gap-4">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface h-full flex items-center" href="#">Thị trường</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary h-full flex items-center" href="#">Doanh nghiệp</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface h-full flex items-center" href="#">Bộ lọc</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface h-full flex items-center" href="#">Thống kê</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface h-full flex items-center" href="#">Vĩ mô</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface h-full flex items-center" href="#">Chính sách</a>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative bg-[#0a0a0a] border border-[#2a2a2a] flex items-center px-2 h-row-height">
+<input class="bg-transparent border-none text-on-surface font-data-primary text-data-primary placeholder-on-surface-variant focus:ring-0 p-0 w-32 uppercase" placeholder="TÌM MÃ..." type="text" value="VCB"/>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] ml-1">search</span>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row overflow-hidden bg-[#0a0a0a] gap-gutter">
+<!-- Left Panel (65%) -->
+<div class="w-full md:w-[65%] flex flex-col bg-[#111111] overflow-y-auto custom-scrollbar">
+<!-- Ticker Header -->
+<div class="flex flex-wrap items-center justify-between p-padding-md border-b border-[#2a2a2a] shrink-0">
+<div class="flex items-baseline gap-3">
+<h1 class="font-heading-lg text-[24px] font-bold text-on-surface leading-none">VCB</h1>
+<span class="font-label-md text-on-surface-variant">Ngân hàng TMCP Ngoại thương VN</span>
+</div>
+<div class="flex items-baseline gap-4">
+<div class="flex items-baseline gap-2">
+<span class="font-data-primary text-[20px] font-bold text-secondary-container">92,500</span>
+<div class="flex items-center text-secondary-container font-data-primary text-data-primary">
+<span class="material-symbols-outlined text-[14px]">arrow_drop_up</span>
+<span>1,100 (1.2%)</span>
+</div>
+</div>
+<div class="flex items-center gap-4 border-l border-[#2a2a2a] pl-4 font-data-secondary text-data-secondary text-on-surface-variant">
+<span>KL: <span class="text-on-surface font-data-primary">1.2M</span></span>
+</div>
+</div>
+</div>
+<!-- Sub-tabs -->
+<div class="flex border-b border-[#2a2a2a] px-padding-md shrink-0 h-[32px]">
+<button class="font-label-md text-label-md text-on-surface border-b-2 border-primary-container px-4 h-full flex items-center">Overview</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-4 h-full flex items-center">BCTC</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-4 h-full flex items-center">Health</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-4 h-full flex items-center">Dividends</button>
+</div>
+<!-- Chart Area -->
+<div class="p-padding-md border-b border-[#2a2a2a] flex-1 min-h-[300px] flex flex-col relative">
+<div class="absolute top-padding-md right-padding-md flex gap-2 z-10">
+<button class="px-2 h-6 border border-[#2a2a2a] font-data-secondary text-data-secondary text-on-surface hover:bg-[#1a1c1c]">1D</button>
+<button class="px-2 h-6 border border-[#2a2a2a] font-data-secondary text-data-secondary text-on-surface hover:bg-[#1a1c1c] bg-[#1a1c1c]">1W</button>
+<button class="px-2 h-6 border border-[#2a2a2a] font-data-secondary text-data-secondary text-on-surface hover:bg-[#1a1c1c]">1M</button>
+<button class="px-2 h-6 border border-[#2a2a2a] font-data-secondary text-data-secondary text-on-surface hover:bg-[#1a1c1c]">YTD</button>
+</div>
+<div class="flex-1 w-full relative flex items-end justify-between border border-[#2a2a2a] bg-[#0a0a0a] p-2 overflow-hidden">
+<div class="absolute inset-0 bg-[linear-gradient(to_right,#2a2a2a_1px,transparent_1px),linear-gradient(to_bottom,#2a2a2a_1px,transparent_1px)] bg-[size:40px_40px] opacity-20"></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[60%]"><div class="w-[1px] h-full bg-secondary-container absolute top-0"></div><div class="w-full h-[40%] bg-secondary-container relative"></div></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[65%]"><div class="w-[1px] h-full bg-secondary-container absolute top-[-10%]"></div><div class="w-full h-[50%] bg-secondary-container relative"></div></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[55%]"><div class="w-[1px] h-full bg-tertiary-container absolute top-[10%]"></div><div class="w-full h-[30%] bg-tertiary-container relative"></div></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[70%]"><div class="w-[1px] h-full bg-secondary-container absolute top-0"></div><div class="w-full h-[60%] bg-secondary-container relative"></div></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[80%]"><div class="w-[1px] h-full bg-secondary-container absolute top-[5%]"></div><div class="w-full h-[40%] bg-secondary-container relative"></div></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[75%]"><div class="w-[1px] h-full bg-tertiary-container absolute top-[-5%]"></div><div class="w-full h-[35%] bg-tertiary-container relative"></div></div>
+<div class="w-2 relative flex flex-col items-center justify-end h-[85%]"><div class="w-[1px] h-full bg-secondary-container absolute top-0"></div><div class="w-full h-[50%] bg-secondary-container relative"></div></div>
+</div>
+<div class="h-[60px] w-full border-x border-b border-[#2a2a2a] bg-[#0a0a0a] flex items-end justify-between px-2 pt-2 gap-[2px]">
+<div class="w-2 h-[40%] bg-secondary-container opacity-60"></div>
+<div class="w-2 h-[60%] bg-secondary-container opacity-60"></div>
+<div class="w-2 h-[30%] bg-tertiary-container opacity-60"></div>
+<div class="w-2 h-[80%] bg-secondary-container opacity-60"></div>
+<div class="w-2 h-[100%] bg-secondary-container opacity-60"></div>
+<div class="w-2 h-[50%] bg-tertiary-container opacity-60"></div>
+<div class="w-2 h-[70%] bg-secondary-container opacity-60"></div>
+</div>
+</div>
+<!-- Health Score Radar -->
+<div class="p-padding-md flex-1 min-h-[250px] bg-[#0a0a0a] flex items-center justify-center relative border-t border-[#2a2a2a]">
+<h3 class="absolute top-padding-md left-padding-md font-heading-md text-heading-md text-on-surface">Health Score</h3>
+<div class="w-[200px] h-[200px] relative flex items-center justify-center">
+<svg class="w-full h-full opacity-30" viewbox="0 0 100 100">
+<polygon fill="none" points="50,5 95,38 78,90 22,90 5,38" stroke="#2a2a2a" stroke-width="1"></polygon>
+<polygon fill="none" points="50,25 78,45 68,75 32,75 22,45" stroke="#2a2a2a" stroke-width="1"></polygon>
+<polygon fill="none" points="50,40 65,52 60,65 40,65 35,52" stroke="#2a2a2a" stroke-width="1"></polygon>
+<line stroke="#2a2a2a" stroke-width="1" x1="50" x2="50" y1="50" y2="5"></line>
+<line stroke="#2a2a2a" stroke-width="1" x1="50" x2="95" y1="50" y2="38"></line>
+<line stroke="#2a2a2a" stroke-width="1" x1="50" x2="78" y1="50" y2="90"></line>
+<line stroke="#2a2a2a" stroke-width="1" x1="50" x2="22" y1="50" y2="90"></line>
+<line stroke="#2a2a2a" stroke-width="1" x1="50" x2="5" y1="50" y2="38"></line>
+</svg>
+<svg class="w-full h-full absolute top-0 left-0" viewbox="0 0 100 100">
+<polygon fill="rgba(255, 184, 0, 0.2)" points="50,15 85,40 70,85 25,75 15,45" stroke="#ffb800" stroke-width="1.5"></polygon>
+<circle cx="50" cy="15" fill="#ffb800" r="2"></circle>
+<circle cx="85" cy="40" fill="#ffb800" r="2"></circle>
+<circle cx="70" cy="85" fill="#ffb800" r="2"></circle>
+<circle cx="25" cy="75" fill="#ffb800" r="2"></circle>
+<circle cx="15" cy="45" fill="#ffb800" r="2"></circle>
+</svg>
+<span class="absolute top-0 font-data-secondary text-data-secondary text-on-surface-variant">Value</span>
+<span class="absolute right-0 top-[35%] font-data-secondary text-data-secondary text-on-surface-variant">Growth</span>
+<span class="absolute right-[10%] bottom-0 font-data-secondary text-data-secondary text-on-surface-variant">Profit</span>
+<span class="absolute left-[10%] bottom-0 font-data-secondary text-data-secondary text-on-surface-variant">Health</span>
+<span class="absolute left-0 top-[35%] font-data-secondary text-data-secondary text-on-surface-variant">Momentum</span>
+</div>
+</div>
+</div>
+<!-- Right Panel (35%) -->
+<div class="w-full md:w-[35%] flex flex-col gap-gutter bg-[#0a0a0a] overflow-y-auto custom-scrollbar">
+<!-- Company Info -->
+<div class="bg-[#111111] border border-[#2a2a2a] flex flex-col">
+<div class="h-[28px] border-b border-[#2a2a2a] bg-[#141414] px-padding-md flex items-center">
+<h2 class="font-heading-md text-[13px] text-on-surface uppercase">Thông tin doanh nghiệp</h2>
+</div>
+<div class="p-padding-sm flex flex-col gap-gutter bg-[#0a0a0a]">
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">Ngành</span><span class="font-data-primary text-on-surface">Ngân hàng</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">Vốn hóa</span><span class="font-data-primary text-on-surface">516,988 Tỷ</span></div>
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">KLĐL</span><span class="font-data-primary text-on-surface">5,589.10 M</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">Room Ngoại</span><span class="font-data-primary text-on-surface">30.0%</span></div>
+</div>
+</div>
+<!-- Today's Trading -->
+<div class="bg-[#111111] border border-[#2a2a2a] flex flex-col">
+<div class="h-[28px] border-b border-[#2a2a2a] bg-[#141414] px-padding-md flex items-center">
+<h2 class="font-heading-md text-[13px] text-on-surface uppercase">Giao dịch hôm nay</h2>
+</div>
+<div class="p-padding-sm flex flex-col gap-gutter bg-[#0a0a0a]">
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">Mở cửa</span><span class="font-data-primary text-on-surface">91,500</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">Cao nhất</span><span class="font-data-primary text-secondary-container">93,000</span></div>
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">Thấp nhất</span><span class="font-data-primary text-tertiary-container">91,400</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">KLGD</span><span class="font-data-primary text-on-surface">1,245,600</span></div>
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">GTGD</span><span class="font-data-primary text-on-surface">115.4 Tỷ</span></div>
+</div>
+</div>
+<!-- Key Indicators -->
+<div class="bg-[#111111] border border-[#2a2a2a] flex flex-col flex-1">
+<div class="h-[28px] border-b border-[#2a2a2a] bg-[#141414] px-padding-md flex items-center">
+<h2 class="font-heading-md text-[13px] text-on-surface uppercase">Chỉ số chính</h2>
+</div>
+<div class="p-padding-sm flex flex-col gap-gutter bg-[#0a0a0a]">
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">P/E</span><span class="font-data-primary text-on-surface">15.4</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">P/B</span><span class="font-data-primary text-on-surface">3.2</span></div>
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">ROE</span><span class="font-data-primary text-secondary-container">22.5%</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">ROA</span><span class="font-data-primary text-on-surface">1.8%</span></div>
+<div class="flex justify-between items-center bg-[#111111] px-padding-md h-row-height"><span class="text-on-surface-variant">EPS</span><span class="font-data-primary text-on-surface">6,000</span></div>
+<div class="flex justify-between items-center bg-[#141414] px-padding-md h-row-height"><span class="text-on-surface-variant">Cổ tức / Giá</span><span class="font-data-primary text-on-surface">0.0%</span></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

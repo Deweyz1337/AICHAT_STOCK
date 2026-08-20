@@ -1,0 +1,36 @@
+{
+  "schema": "ai-knowledge-insufficient-evidence-judgments/v1",
+  "dataset_id": "vn100-within-scope-insufficient-evidence-development-20260721-v1",
+  "parent_dataset": "contracts/ai_knowledge/v1/vn100_retrieval_judgments.v1.json",
+  "split": "development",
+  "policy": "Each request targets a covered ticker, document version and reporting period, but asks for an operational or market-breakdown claim that the pinned financial statement does not disclose. A human source audit supplies verifier_status=not_found. Retrieval similarity alone must never turn these cases into sufficient evidence.",
+  "audit_method": {
+    "source_level": "immutable normalized Markdown whose SHA-256 equals document_version_id",
+    "checks": [
+      "case-insensitive full-file literal search for the listed Vietnamese and English concepts",
+      "manual review of level 1-3 heading inventory for plausible disclosure sections",
+      "confirmation that adjacent financial disclosures do not answer the requested granularity"
+    ],
+    "limitations": "Absence judgments are corpus-specific, not claims that the information does not exist in annual reports, investor relations, exchange disclosures or external market data.",
+    "audited_on": "2026-07-21"
+  },
+  "documents": {
+    "ACB": {"source_filename":"ACB__2026-03-31__HN__QUARTERLY.md","version_id":"sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e","period_end":"2026-03-31","report_type":"quarterly_financial_statement","consolidated":true,"heading_count":69},
+    "SSI": {"source_filename":"SSI__2025-12-31__HN__ANNUAL_AUDITED.md","version_id":"sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"heading_count":244},
+    "HPG": {"source_filename":"HPG__2025-12-31__HN__ANNUAL_AUDITED.md","version_id":"sha256:3f1c993df61fc76696de7e6eb2750a5e06689f18f4fd8a24d150f18c96d0bffc","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"heading_count":116},
+    "MWG": {"source_filename":"MWG__2025-12-31__HN__ANNUAL_AUDITED.md","version_id":"sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"heading_count":124},
+    "IMP": {"source_filename":"IMP__2025-12-31__SINGLE__ANNUAL_AUDITED.md","version_id":"sha256:b902440582f4ccac2eeda2ef98ea8bd884a53bcf24c2f8a92b4b0225f030990f","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":false,"heading_count":226}
+  },
+  "judgments": [
+    {"query_id":"ins-dev-acb-market-share","ticker":"ACB","query":"Thị phần tiền gửi khách hàng của ACB trong toàn hệ thống ngân hàng tại ngày 31/3/2026 là bao nhiêu?","searched_concepts":["thị phần","market share"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-acb-branch-npl","ticker":"ACB","query":"Tỷ lệ nợ xấu của ACB theo từng chi nhánh trong quý 1/2026 là bao nhiêu?","searched_concepts":["theo từng chi nhánh","nợ xấu theo chi nhánh"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-ssi-brokerage-share","ticker":"SSI","query":"Thị phần môi giới HOSE của SSI theo từng quý trong năm 2025 là bao nhiêu?","searched_concepts":["thị phần","market share","theo từng quý"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-ssi-new-accounts","ticker":"SSI","query":"SSI mở mới bao nhiêu tài khoản chứng khoán trong từng tháng năm 2025?","searched_concepts":["tài khoản mở mới","số tài khoản mở","theo từng tháng"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-hpg-monthly-volume","ticker":"HPG","query":"Sản lượng thép bán ra của HPG theo từng tháng năm 2025 là bao nhiêu tấn?","searched_concepts":["sản lượng","theo từng tháng"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-hpg-product-share","ticker":"HPG","query":"Thị phần thép xây dựng của HPG theo từng vùng trong năm 2025 là bao nhiêu?","searched_concepts":["thị phần","market share"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-mwg-store-province","ticker":"MWG","query":"Số lượng cửa hàng Bách Hóa Xanh tại từng tỉnh vào ngày 31/12/2025 là bao nhiêu?","searched_concepts":["số lượng cửa hàng","cửa hàng theo tỉnh"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-mwg-sssg","ticker":"MWG","query":"Tăng trưởng doanh thu cùng cửa hàng của từng chuỗi MWG năm 2025 là bao nhiêu?","searched_concepts":["doanh thu cùng cửa hàng","same-store","SSSG"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-imp-capacity","ticker":"IMP","query":"Công suất sử dụng thực tế của từng dây chuyền Imexpharm theo từng tháng năm 2025 là bao nhiêu?","searched_concepts":["công suất","công suất sử dụng","theo từng tháng"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}},
+    {"query_id":"ins-dev-imp-market-share","ticker":"IMP","query":"Thị phần của Imexpharm theo từng nhóm thuốc trong năm 2025 là bao nhiêu?","searched_concepts":["thị phần","market share"],"expected":{"status":"insufficient_evidence","verifier_status":"not_found","reason_code":"verified_support_not_found"}}
+  ]
+}

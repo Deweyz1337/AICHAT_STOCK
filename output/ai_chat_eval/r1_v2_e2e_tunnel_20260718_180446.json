@@ -1,0 +1,767 @@
+{
+  "schema_version": "r1_v2_e2e",
+  "generated_at": "2026-07-18T11:04:38.863988+00:00",
+  "surface": "ai_chat_v2_http_sse",
+  "run_id": "r1-v2-e2e-27dcc0810d",
+  "transport": {
+    "base_url": "http://127.0.0.1:18001",
+    "postgres_host": "127.0.0.1",
+    "postgres_port": 15432,
+    "tunnel": true
+  },
+  "database": {
+    "name": "openclaw",
+    "schema": "tradingweb_app",
+    "before_counts": {
+      "ai_chat_conversations_v2": 0,
+      "ai_chat_turns_v2": 0,
+      "ai_chat_events_v2": 0,
+      "ai_chat_evidence_v2": 0,
+      "ai_chat_usage_ledger_v2": 0
+    },
+    "counts_before_cleanup": {
+      "ai_chat_conversations_v2": 5,
+      "ai_chat_turns_v2": 5,
+      "ai_chat_events_v2": 13,
+      "ai_chat_evidence_v2": 4,
+      "ai_chat_usage_ledger_v2": 4
+    },
+    "cleanup": {
+      "deleted_turns": 5,
+      "deleted_conversations": 5,
+      "after_cleanup_counts": {
+        "ai_chat_conversations_v2": 0,
+        "ai_chat_turns_v2": 0,
+        "ai_chat_events_v2": 0,
+        "ai_chat_evidence_v2": 0,
+        "ai_chat_usage_ledger_v2": 0
+      },
+      "status": "pass"
+    }
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "release_gate_passed": true
+  },
+  "results": [
+    {
+      "case": "bootstrap_capabilities",
+      "passed": true,
+      "status_code": 200,
+      "elapsed_ms": 22,
+      "expected_status": 200,
+      "failures": [],
+      "response": {
+        "version": "capability_catalog.v1",
+        "capabilities": [
+          {
+            "capability_id": "stable_education",
+            "version": "v1",
+            "title": "Giải thích kiến thức nền",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "curated",
+            "owner": "product",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "financial_fact",
+            "version": "v1",
+            "title": "Tra cứu số liệu tài chính",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "comparison",
+            "version": "v1",
+            "title": "So sánh doanh nghiệp",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 4,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "financial_ratio",
+            "version": "v1",
+            "title": "Tra cứu chỉ số tài chính",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "cash_flow",
+            "version": "v1",
+            "title": "Tra cứu dòng tiền",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "market_technical",
+            "version": "v1",
+            "title": "Snapshot và kỹ thuật định lượng",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "screener",
+            "version": "v1",
+            "title": "Bộ lọc cổ phiếu",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 2,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "factor_ic",
+            "version": "v1",
+            "title": "Factor IC",
+            "status": "enabled",
+            "execution_mode": "sync",
+            "source_class": "structured",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "document_explanation",
+            "version": "v1",
+            "title": "Giải thích tài liệu",
+            "status": "disabled",
+            "execution_mode": "sync",
+            "source_class": "document",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "current_news",
+            "version": "v1",
+            "title": "Tin tức hiện tại",
+            "status": "disabled",
+            "execution_mode": "sync",
+            "source_class": "web",
+            "owner": "data",
+            "max_steps": 1,
+            "max_llm_calls": 0
+          },
+          {
+            "capability_id": "directional_outlook",
+            "version": "v1",
+            "title": "Triển vọng định hướng",
+            "status": "gated",
+            "execution_mode": "async",
+            "source_class": "research",
+            "owner": "product",
+            "max_steps": 8,
+            "max_llm_calls": 1
+          }
+        ]
+      },
+      "cookies": [
+        "csrftoken",
+        "tw_chat_session"
+      ]
+    },
+    {
+      "case": "education_http_sse",
+      "passed": true,
+      "status_code": 202,
+      "elapsed_ms": 315,
+      "expected_status": 202,
+      "failures": [],
+      "response": {
+        "turn_id": "b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf",
+        "conversation_id": "b9508a2e-6025-477d-8b0a-c0e27b472ae9",
+        "status": "admitted",
+        "sequence": 0,
+        "capability_id": "unknown",
+        "answer": null,
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf/events"
+      },
+      "events_response": {
+        "status_code": 200,
+        "elapsed_ms": 576,
+        "json": null,
+        "text": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"stable_education\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n"
+      },
+      "turn_detail_response": {
+        "status_code": 200,
+        "elapsed_ms": 188,
+        "json": {
+          "turn_id": "b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf",
+          "conversation_id": "b9508a2e-6025-477d-8b0a-c0e27b472ae9",
+          "status": "completed",
+          "sequence": 3,
+          "capability_id": "stable_education",
+          "answer": {
+            "state": "full",
+            "claims": [],
+            "degradation": null,
+            "capability_id": "stable_education",
+            "text": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."
+          },
+          "error": null,
+          "evidence": [],
+          "events_url": "/api/v2/ai/chat/turns/b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf/events"
+        },
+        "text": "{\"turn_id\": \"b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf\", \"conversation_id\": \"b9508a2e-6025-477d-8b0a-c0e27b472ae9\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"stable_education\", \"answer\": {\"state\": \"full\", \"claims\": [], \"degradation\": null, \"capability_id\": \"stable_education\", \"text\": \"T\\u00f4i ch\\u1ec9 tr\\u1ea3 l\\u1eddi ki\\u1ebfn th\\u1ee9c n\\u1ec1n \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c s\\u1ea3n ph\\u1ea9m ki\\u1ec3m duy\\u1ec7t. B\\u1ea1n c\\u00f3 th\\u1ec3 h\\u1ecfi v\\u1ec1 P/E, P/B, ROE, d\\u00f2ng ti\\u1ec1n ho\\u1eb7c c\\u00e1ch \\u0111\\u1ecdc b\\u00e1o c\\u00e1o t\\u00e0i ch\\u00ednh.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf/events\"}"
+      },
+      "sse_events": [
+        {
+          "id": "1",
+          "event": "meta",
+          "data": {
+            "state": "full",
+            "capability_id": "stable_education"
+          }
+        },
+        {
+          "id": "2",
+          "event": "token",
+          "data": {
+            "text": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."
+          }
+        },
+        {
+          "id": "3",
+          "event": "done",
+          "data": {
+            "state": "full",
+            "sequence": 3
+          }
+        }
+      ],
+      "terminal": {
+        "turn_id": "b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf",
+        "conversation_id": "b9508a2e-6025-477d-8b0a-c0e27b472ae9",
+        "status": "completed",
+        "sequence": 3,
+        "capability_id": "stable_education",
+        "answer": {
+          "state": "full",
+          "claims": [],
+          "degradation": null,
+          "capability_id": "stable_education",
+          "text": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."
+        },
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf/events"
+      }
+    },
+    {
+      "case": "financial_fact_real_claw",
+      "passed": true,
+      "status_code": 202,
+      "elapsed_ms": 291,
+      "expected_status": 202,
+      "failures": [],
+      "response": {
+        "turn_id": "707f9a97-6c51-43d5-819e-b419a09f5a3b",
+        "conversation_id": "145078a8-5417-4904-bd1b-60f4aaaaded1",
+        "status": "admitted",
+        "sequence": 0,
+        "capability_id": "unknown",
+        "answer": null,
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/707f9a97-6c51-43d5-819e-b419a09f5a3b/events"
+      },
+      "turn_detail_response": {
+        "status_code": 200,
+        "elapsed_ms": 182,
+        "json": {
+          "turn_id": "707f9a97-6c51-43d5-819e-b419a09f5a3b",
+          "conversation_id": "145078a8-5417-4904-bd1b-60f4aaaaded1",
+          "status": "completed",
+          "sequence": 3,
+          "capability_id": "financial_ratio",
+          "answer": {
+            "state": "full",
+            "claims": [
+              {
+                "unit": "%",
+                "year": 2026,
+                "label": "ROE",
+                "value": "17.496054",
+                "metric": "roe",
+                "period": "Q1"
+              }
+            ],
+            "degradation": null,
+            "capability_id": "financial_ratio",
+            "text": "Dữ liệu structured gần nhất của ACB:\n- ROE: 17.496054 % (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố."
+          },
+          "error": null,
+          "evidence": [
+            {
+              "evidence_id": "structured:ACB:roe:2026:Q1",
+              "source_type": "structured_financial",
+              "source_ref": "equity_ratios.stock_ratios",
+              "claim_scope": "ACB roe Q1 2026",
+              "metadata": {
+                "unit": "%",
+                "year": 2026,
+                "period": "Q1",
+                "ticker": "ACB"
+              }
+            }
+          ],
+          "events_url": "/api/v2/ai/chat/turns/707f9a97-6c51-43d5-819e-b419a09f5a3b/events"
+        },
+        "text": "{\"turn_id\": \"707f9a97-6c51-43d5-819e-b419a09f5a3b\", \"conversation_id\": \"145078a8-5417-4904-bd1b-60f4aaaaded1\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_ratio\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"%\", \"year\": 2026, \"label\": \"ROE\", \"value\": \"17.496054\", \"metric\": \"roe\", \"period\": \"Q1\"}], \"degradation\": null, \"capability_id\": \"financial_ratio\", \"text\": \"D\\u1eef li\\u1ec7u structured g\\u1ea7n nh\\u1ea5t c\\u1ee7a ACB:\\n- ROE: 17.496054 % (Q1 2026)\\nL\\u01b0u \\u00fd: m\\u1ed9t ho\\u1eb7c nhi\\u1ec1u ch\\u1ec9 ti\\u00eau \\u0111\\u01b0\\u1ee3c l\\u1ea5y t\\u1eeb k\\u1ef3 g\\u1ea7n nh\\u1ea5t kh\\u00f4ng v\\u01b0\\u1ee3t qu\\u00e1 k\\u1ef3 y\\u00eau c\\u1ea7u; kh\\u00f4ng coi \\u0111\\u00e2y l\\u00e0 d\\u1eef li\\u1ec7u c\\u1ee7a k\\u1ef3 ch\\u01b0a c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"structured:ACB:roe:2026:Q1\", \"source_type\": \"structured_financial\", \"source_ref\": \"equity_ratios.stock_ratios\", \"claim_scope\": \"ACB roe Q1 2026\", \"metadata\": {\"unit\": \"%\", \"year\": 2026, \"period\": \"Q1\", \"ticker\": \"ACB\"}}], \"events_url\": \"/api/v2/ai/chat/turns/707f9a97-6c51-43d5-819e-b419a09f5a3b/events\"}"
+      },
+      "sse_events": [
+        {
+          "id": "1",
+          "event": "meta",
+          "data": {
+            "state": "full",
+            "capability_id": "financial_ratio"
+          }
+        },
+        {
+          "id": "2",
+          "event": "token",
+          "data": {
+            "text": "Dữ liệu structured gần nhất của ACB:\n- ROE: 17.496054 % (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố."
+          }
+        },
+        {
+          "id": "3",
+          "event": "done",
+          "data": {
+            "state": "full",
+            "sequence": 3
+          }
+        }
+      ],
+      "terminal": {
+        "turn_id": "707f9a97-6c51-43d5-819e-b419a09f5a3b",
+        "conversation_id": "145078a8-5417-4904-bd1b-60f4aaaaded1",
+        "status": "completed",
+        "sequence": 3,
+        "capability_id": "financial_ratio",
+        "answer": {
+          "state": "full",
+          "claims": [
+            {
+              "unit": "%",
+              "year": 2026,
+              "label": "ROE",
+              "value": "17.496054",
+              "metric": "roe",
+              "period": "Q1"
+            }
+          ],
+          "degradation": null,
+          "capability_id": "financial_ratio",
+          "text": "Dữ liệu structured gần nhất của ACB:\n- ROE: 17.496054 % (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố."
+        },
+        "error": null,
+        "evidence": [
+          {
+            "evidence_id": "structured:ACB:roe:2026:Q1",
+            "source_type": "structured_financial",
+            "source_ref": "equity_ratios.stock_ratios",
+            "claim_scope": "ACB roe Q1 2026",
+            "metadata": {
+              "unit": "%",
+              "year": 2026,
+              "period": "Q1",
+              "ticker": "ACB"
+            }
+          }
+        ],
+        "events_url": "/api/v2/ai/chat/turns/707f9a97-6c51-43d5-819e-b419a09f5a3b/events"
+      }
+    },
+    {
+      "case": "comparison_real_claw",
+      "passed": true,
+      "status_code": 202,
+      "elapsed_ms": 314,
+      "expected_status": 202,
+      "failures": [],
+      "response": {
+        "turn_id": "07bce3e7-3008-4dd2-a277-447639b6dd54",
+        "conversation_id": "d0662597-cfc5-4a3d-b896-1da1dee5a9eb",
+        "status": "admitted",
+        "sequence": 0,
+        "capability_id": "unknown",
+        "answer": null,
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/07bce3e7-3008-4dd2-a277-447639b6dd54/events"
+      },
+      "turn_detail_response": {
+        "status_code": 200,
+        "elapsed_ms": 205,
+        "json": {
+          "turn_id": "07bce3e7-3008-4dd2-a277-447639b6dd54",
+          "conversation_id": "d0662597-cfc5-4a3d-b896-1da1dee5a9eb",
+          "status": "completed",
+          "sequence": 3,
+          "capability_id": "comparison",
+          "answer": {
+            "state": "full",
+            "claims": [
+              {
+                "unit": "%",
+                "year": 2026,
+                "label": "ROE",
+                "value": "17.496054",
+                "metric": "roe",
+                "period": "Q1",
+                "ticker": "ACB"
+              },
+              {
+                "unit": "%",
+                "year": 2026,
+                "label": "ROE",
+                "value": "15.563175000000001",
+                "metric": "roe",
+                "period": "Q1",
+                "ticker": "TCB"
+              }
+            ],
+            "degradation": null,
+            "capability_id": "comparison",
+            "text": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 17.496054 % (Q1 2026)\n- TCB — ROE: 15.563175000000001 % (Q1 2026)"
+          },
+          "error": null,
+          "evidence": [
+            {
+              "evidence_id": "structured:ACB:roe:2026:Q1",
+              "source_type": "structured_financial",
+              "source_ref": "equity_ratios.stock_ratios",
+              "claim_scope": "ACB roe Q1 2026",
+              "metadata": {}
+            },
+            {
+              "evidence_id": "structured:TCB:roe:2026:Q1",
+              "source_type": "structured_financial",
+              "source_ref": "equity_ratios.stock_ratios",
+              "claim_scope": "TCB roe Q1 2026",
+              "metadata": {}
+            }
+          ],
+          "events_url": "/api/v2/ai/chat/turns/07bce3e7-3008-4dd2-a277-447639b6dd54/events"
+        },
+        "text": "{\"turn_id\": \"07bce3e7-3008-4dd2-a277-447639b6dd54\", \"conversation_id\": \"d0662597-cfc5-4a3d-b896-1da1dee5a9eb\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"comparison\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"%\", \"year\": 2026, \"label\": \"ROE\", \"value\": \"17.496054\", \"metric\": \"roe\", \"period\": \"Q1\", \"ticker\": \"ACB\"}, {\"unit\": \"%\", \"year\": 2026, \"label\": \"ROE\", \"value\": \"15.563175000000001\", \"metric\": \"roe\", \"period\": \"Q1\", \"ticker\": \"TCB\"}], \"degradation\": null, \"capability_id\": \"comparison\", \"text\": \"So s\\u00e1nh deterministic theo \\u0111\\u00fang k\\u1ef3 th\\u1ef1c t\\u1ebf c\\u1ee7a t\\u1eebng d\\u1eef li\\u1ec7u:\\n- ACB \\u2014 ROE: 17.496054 % (Q1 2026)\\n- TCB \\u2014 ROE: 15.563175000000001 % (Q1 2026)\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"structured:ACB:roe:2026:Q1\", \"source_type\": \"structured_financial\", \"source_ref\": \"equity_ratios.stock_ratios\", \"claim_scope\": \"ACB roe Q1 2026\", \"metadata\": {}}, {\"evidence_id\": \"structured:TCB:roe:2026:Q1\", \"source_type\": \"structured_financial\", \"source_ref\": \"equity_ratios.stock_ratios\", \"claim_scope\": \"TCB roe Q1 2026\", \"metadata\": {}}], \"events_url\": \"/api/v2/ai/chat/turns/07bce3e7-3008-4dd2-a277-447639b6dd54/events\"}"
+      },
+      "sse_events": [
+        {
+          "id": "1",
+          "event": "meta",
+          "data": {
+            "state": "full",
+            "capability_id": "comparison"
+          }
+        },
+        {
+          "id": "2",
+          "event": "token",
+          "data": {
+            "text": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 17.496054 % (Q1 2026)\n- TCB — ROE: 15.563175000000001 % (Q1 2026)"
+          }
+        },
+        {
+          "id": "3",
+          "event": "done",
+          "data": {
+            "state": "full",
+            "sequence": 3
+          }
+        }
+      ],
+      "terminal": {
+        "turn_id": "07bce3e7-3008-4dd2-a277-447639b6dd54",
+        "conversation_id": "d0662597-cfc5-4a3d-b896-1da1dee5a9eb",
+        "status": "completed",
+        "sequence": 3,
+        "capability_id": "comparison",
+        "answer": {
+          "state": "full",
+          "claims": [
+            {
+              "unit": "%",
+              "year": 2026,
+              "label": "ROE",
+              "value": "17.496054",
+              "metric": "roe",
+              "period": "Q1",
+              "ticker": "ACB"
+            },
+            {
+              "unit": "%",
+              "year": 2026,
+              "label": "ROE",
+              "value": "15.563175000000001",
+              "metric": "roe",
+              "period": "Q1",
+              "ticker": "TCB"
+            }
+          ],
+          "degradation": null,
+          "capability_id": "comparison",
+          "text": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 17.496054 % (Q1 2026)\n- TCB — ROE: 15.563175000000001 % (Q1 2026)"
+        },
+        "error": null,
+        "evidence": [
+          {
+            "evidence_id": "structured:ACB:roe:2026:Q1",
+            "source_type": "structured_financial",
+            "source_ref": "equity_ratios.stock_ratios",
+            "claim_scope": "ACB roe Q1 2026",
+            "metadata": {}
+          },
+          {
+            "evidence_id": "structured:TCB:roe:2026:Q1",
+            "source_type": "structured_financial",
+            "source_ref": "equity_ratios.stock_ratios",
+            "claim_scope": "TCB roe Q1 2026",
+            "metadata": {}
+          }
+        ],
+        "events_url": "/api/v2/ai/chat/turns/07bce3e7-3008-4dd2-a277-447639b6dd54/events"
+      }
+    },
+    {
+      "case": "market_snapshot_real_claw",
+      "passed": true,
+      "status_code": 202,
+      "elapsed_ms": 333,
+      "expected_status": 202,
+      "failures": [],
+      "response": {
+        "turn_id": "245f1951-ee33-4ed1-ac33-7378a88c0e0d",
+        "conversation_id": "76a1ff56-b5e1-437d-8015-cff147950b74",
+        "status": "admitted",
+        "sequence": 0,
+        "capability_id": "unknown",
+        "answer": null,
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/245f1951-ee33-4ed1-ac33-7378a88c0e0d/events"
+      },
+      "turn_detail_response": {
+        "status_code": 200,
+        "elapsed_ms": 187,
+        "json": {
+          "turn_id": "245f1951-ee33-4ed1-ac33-7378a88c0e0d",
+          "conversation_id": "76a1ff56-b5e1-437d-8015-cff147950b74",
+          "status": "completed",
+          "sequence": 3,
+          "capability_id": "market_technical",
+          "answer": {
+            "state": "full",
+            "claims": [
+              {
+                "close": "23.55",
+                "ticker": "ACB",
+                "change_pct": "-0.84",
+                "trading_date": "2026-07-17"
+              }
+            ],
+            "degradation": null,
+            "capability_id": "market_technical",
+            "text": "ACB: giá đóng cửa gần nhất 23.55 (2026-07-17). Thay đổi so với phiên trước: -0.84%."
+          },
+          "error": null,
+          "evidence": [
+            {
+              "evidence_id": "ohlcv:ACB:2026-07-17",
+              "source_type": "structured_ohlcv",
+              "source_ref": "market_daily.price_history",
+              "claim_scope": "ACB OHLCV",
+              "metadata": {}
+            }
+          ],
+          "events_url": "/api/v2/ai/chat/turns/245f1951-ee33-4ed1-ac33-7378a88c0e0d/events"
+        },
+        "text": "{\"turn_id\": \"245f1951-ee33-4ed1-ac33-7378a88c0e0d\", \"conversation_id\": \"76a1ff56-b5e1-437d-8015-cff147950b74\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"market_technical\", \"answer\": {\"state\": \"full\", \"claims\": [{\"close\": \"23.55\", \"ticker\": \"ACB\", \"change_pct\": \"-0.84\", \"trading_date\": \"2026-07-17\"}], \"degradation\": null, \"capability_id\": \"market_technical\", \"text\": \"ACB: gi\\u00e1 \\u0111\\u00f3ng c\\u1eeda g\\u1ea7n nh\\u1ea5t 23.55 (2026-07-17). Thay \\u0111\\u1ed5i so v\\u1edbi phi\\u00ean tr\\u01b0\\u1edbc: -0.84%.\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"ohlcv:ACB:2026-07-17\", \"source_type\": \"structured_ohlcv\", \"source_ref\": \"market_daily.price_history\", \"claim_scope\": \"ACB OHLCV\", \"metadata\": {}}], \"events_url\": \"/api/v2/ai/chat/turns/245f1951-ee33-4ed1-ac33-7378a88c0e0d/events\"}"
+      },
+      "sse_events": [
+        {
+          "id": "1",
+          "event": "meta",
+          "data": {
+            "state": "full",
+            "capability_id": "market_technical"
+          }
+        },
+        {
+          "id": "2",
+          "event": "token",
+          "data": {
+            "text": "ACB: giá đóng cửa gần nhất 23.55 (2026-07-17). Thay đổi so với phiên trước: -0.84%."
+          }
+        },
+        {
+          "id": "3",
+          "event": "done",
+          "data": {
+            "state": "full",
+            "sequence": 3
+          }
+        }
+      ],
+      "terminal": {
+        "turn_id": "245f1951-ee33-4ed1-ac33-7378a88c0e0d",
+        "conversation_id": "76a1ff56-b5e1-437d-8015-cff147950b74",
+        "status": "completed",
+        "sequence": 3,
+        "capability_id": "market_technical",
+        "answer": {
+          "state": "full",
+          "claims": [
+            {
+              "close": "23.55",
+              "ticker": "ACB",
+              "change_pct": "-0.84",
+              "trading_date": "2026-07-17"
+            }
+          ],
+          "degradation": null,
+          "capability_id": "market_technical",
+          "text": "ACB: giá đóng cửa gần nhất 23.55 (2026-07-17). Thay đổi so với phiên trước: -0.84%."
+        },
+        "error": null,
+        "evidence": [
+          {
+            "evidence_id": "ohlcv:ACB:2026-07-17",
+            "source_type": "structured_ohlcv",
+            "source_ref": "market_daily.price_history",
+            "claim_scope": "ACB OHLCV",
+            "metadata": {}
+          }
+        ],
+        "events_url": "/api/v2/ai/chat/turns/245f1951-ee33-4ed1-ac33-7378a88c0e0d/events"
+      }
+    },
+    {
+      "case": "idempotency_replay",
+      "passed": true,
+      "status_code": 200,
+      "elapsed_ms": 205,
+      "expected_status": 200,
+      "failures": [],
+      "response": {
+        "turn_id": "b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf",
+        "conversation_id": "b9508a2e-6025-477d-8b0a-c0e27b472ae9",
+        "status": "completed",
+        "sequence": 3,
+        "capability_id": "stable_education",
+        "answer": {
+          "state": "full",
+          "claims": [],
+          "degradation": null,
+          "capability_id": "stable_education",
+          "text": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."
+        },
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/b45c2aed-4b1d-4cd8-bc05-2f1fcf8028cf/events"
+      }
+    },
+    {
+      "case": "idempotency_conflict",
+      "passed": true,
+      "status_code": 409,
+      "elapsed_ms": 222,
+      "expected_status": 409,
+      "failures": [],
+      "response": {
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "retryable": false
+        }
+      }
+    },
+    {
+      "case": "cancel_before_execution",
+      "passed": true,
+      "status_code": 200,
+      "elapsed_ms": 336,
+      "expected_status": 200,
+      "failures": [],
+      "response": {
+        "turn_id": "e544c22c-0145-4b53-8139-020758c9169e",
+        "conversation_id": "f23ee1a9-ef94-4025-97c9-04663f888642",
+        "status": "cancelled",
+        "sequence": 1,
+        "capability_id": "unknown",
+        "answer": null,
+        "error": null,
+        "evidence": [],
+        "events_url": "/api/v2/ai/chat/turns/e544c22c-0145-4b53-8139-020758c9169e/events"
+      }
+    },
+    {
+      "case": "disabled_document_capability",
+      "passed": true,
+      "status_code": 404,
+      "elapsed_ms": 9,
+      "expected_status": 404,
+      "failures": [],
+      "response": {
+        "error": {
+          "code": "CAPABILITY_DISABLED",
+          "message": "Capability is not enabled for R1."
+        }
+      }
+    },
+    {
+      "case": "missing_guest_binding",
+      "passed": true,
+      "status_code": 401,
+      "elapsed_ms": 15,
+      "expected_status": 401,
+      "failures": [],
+      "response": {
+        "error": {
+          "code": "UNAUTHENTICATED"
+        }
+      }
+    },
+    {
+      "case": "cross_guest_turn_isolation",
+      "passed": true,
+      "status_code": 404,
+      "elapsed_ms": 221,
+      "expected_status": 404,
+      "failures": [],
+      "response": {
+        "error": {
+          "code": "NOT_FOUND"
+        }
+      }
+    }
+  ]
+}

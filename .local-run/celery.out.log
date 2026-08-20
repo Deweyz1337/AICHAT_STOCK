@@ -1,0 +1,19 @@
+ 
+ -------------- celery@DESKTOP-94PGARL v5.6.3 (recovery)
+--- ***** ----- 
+-- ******* ---- Windows-11-10.0.26200-SP0 2026-07-14 09:25:36
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         tradingweb:0x28946c3f1d0
+- ** ---------- .> transport:   redis://127.0.0.1:6379/0
+- ** ---------- .> results:     redis://127.0.0.1:6379/0
+- *** --- * --- .> concurrency: 12 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> aiagents         exchange=aiagents(direct) key=aiagents
+                
+
+[tasks]
+  . aiagents.tasks.run_analysis_task
+

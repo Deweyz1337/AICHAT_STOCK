@@ -1,0 +1,22 @@
+[
+  {"case":"fresh_performance_fpt","topic":"stock","text":"Tổng quan tài chính FPT năm 2025","expected_capability":"financial_performance_summary","allowed_states":["full","conditional","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_performance_hpg","topic":"stock","text":"KQKD HPG năm 2025 ra sao?","expected_capability":"financial_performance_summary","allowed_states":["full","conditional","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_valuation_vnm","topic":"stock","text":"Snapshot định giá VNM hiện tại","expected_capability":"valuation_snapshot","allowed_states":["full","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_valuation_acb","topic":"stock","text":"Định giá ACB theo dữ liệu gần nhất","expected_capability":"valuation_snapshot","allowed_states":["full","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_profile_fpt","topic":"stock","text":"FPT thuộc ngành nào?","expected_capability":"company_profile_comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+  {"case":"fresh_profile_compare","topic":"stock","text":"So sánh ngành của VNM và HPG","expected_capability":"company_profile_comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+  {"case":"fresh_actions_vnm","topic":"stock","text":"Lịch sử cổ tức VNM","expected_capability":"corporate_action_history","allowed_states":["full","insufficient"],"require_evidence":true},
+  {"case":"fresh_actions_fpt","topic":"stock","text":"Corporate action của FPT trước đây","expected_capability":"corporate_action_history","allowed_states":["full","insufficient"],"require_evidence":true},
+  {"case":"fresh_factor_rank_top","topic":"market","text":"Top factor của thị trường hiện tại","expected_capability":"factor_ranking","allowed_states":["full","insufficient"],"require_evidence":true},
+  {"case":"fresh_factor_rank_full","topic":"market","text":"Xếp hạng cổ phiếu theo factor mới nhất","expected_capability":"factor_ranking","allowed_states":["full","insufficient"],"require_evidence":true},
+  {"case":"fresh_macro_pmi","topic":"macro","text":"PMI Việt Nam gần nhất là bao nhiêu?","expected_capability":"macro_series","allowed_states":["full","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_market_foreign","topic":"market","text":"Khối ngoại giao dịch ròng thế nào trong phiên gần nhất?","expected_capability":"market_snapshot","allowed_states":["full","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_ratio_tcb","topic":"stock","text":"CIR của TCB quý gần nhất","expected_capability":"financial_ratio","allowed_states":["full","conditional","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_fact_fpt","topic":"stock","text":"LNST FPT năm 2025","expected_capability":"financial_fact","allowed_states":["full","conditional","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_compare_roa","topic":"stock","text":"So sánh ROA của FPT và VNM","expected_capability":"comparison","allowed_states":["full","conditional","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_cashflow_hpg","topic":"stock","text":"Dòng tiền từ hoạt động kinh doanh của HPG gần nhất","expected_capability":"cash_flow","allowed_states":["full","conditional","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_technical_fpt","topic":"market","text":"OHLCV FPT trong phiên gần nhất","expected_capability":"market_technical","allowed_states":["full","insufficient"],"require_claims":true,"require_evidence":true},
+  {"case":"fresh_screener","topic":"market","text":"Sàng lọc cổ phiếu ROE > 12 và P/B < 2","expected_capability":"screener","allowed_states":["full","insufficient"],"require_evidence":true},
+  {"case":"fresh_factor_ic","topic":"market","text":"Cho tôi bảng Factor IC đã publish","expected_capability":"factor_ic","allowed_states":["full","insufficient"],"require_evidence":true},
+  {"case":"fresh_education_pb","topic":"education","text":"P/B là gì?","expected_capability":"stable_education","allowed_states":["full"]}
+]

@@ -1,0 +1,1234 @@
+[
+  {
+    "symbol": "ACB",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260422_-_ACB_-_BCTC_Hop_nhat_Quy_1_nam_2026_1776932823.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "ACB",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260227_-_ACB_-_BCTC_HOP_NHAT_NAM_2025_VN_1776242604.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "ACB",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/ACB_Baocaotaichinh_2024_Kiemtoan_Hopnhat_14042025105511.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "BAF",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260429_-_BAF_-_Bao_cao_tai_chinh_hop_nhat_Quy_1_nam_2026_kem_giai_trinh_1777459536.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "BAF",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/BAF_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026151623.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "BAF",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/BAF_Baocaotaichinh_2024_Kiemtoan_Hopnhat_29042025154402.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "BID",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260424_-_BID_-_CBTT_BCTC_HN_giua_nien_do_Q1_1777032270.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "BID",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_BID_-_CBTT_BCTC_HN_2025_1776242988.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "BID",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0004609053497942387ngn-hng-tmcp-u-t-v-pht-trin-vit-nam29032025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "DCM",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260424_-_DCM_-_BCTC-hop-nhat-quy1-2026_1777352496.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "DCM",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/DCM_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026114415.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "DCM",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/DCM_Baocaotaichinh_2024_Kiemtoan_Hopnhat_13032025150748.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "FPT",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260424_-_FPT_-_BCTC_hop_nhat_Quy_1_nam_2026_1777344030.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "FPT",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260319_-_FPT_-_BCTC_hop_nhat_nam_2025_da_kiem_toan_1773994300.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "FPT",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/FPT_Baocaotaichinh_2024_Kiemtoan_Hopnhat_18032025152340.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "FTS",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260417_-_FTS_-_BCTC_Quy_1.2026_1777018115.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "FTS",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/FTS_FTS_20260617103608.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "FTS",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/FTS_Baocaotaichinh_2024_Kiemtoan nn_27052025143618.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "GAS",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260424_-_GAS_-_CBTT_BCTC_Hop_nhat_Quy_1_2026_1777028240.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "GAS",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/GAS_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026110305.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "GAS",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/GAS_Baocaotaichinh_2024_Kiemtoan_Hopnhat_13032025150943.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "GVR",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260428_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_quy_I_nam_2026_kem_Giai_trinh_tieng_Viet_Anh__1777448628.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "GVR",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_nam_2025_kem_Giai_trinh_tieng_Viet_Anh__1774927152.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "GVR",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00001234567901234568tp-on-cng-nghip-cao-su-vit-nam-ctcp01042025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "HHV",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260429_-_HHV_-_Bao_cao_tai_chinh_hop_nhat_tu_lap_Quy_1_nam_2026_1777860856.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "HHV",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/HHV_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026104005.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "HHV",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/000016460905349794237cng-ty-c-phn-u-t-h-tng-giao-thng-o-c29032025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "HSG",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260130_-_HSG_-_BCTC_HN_Quy_1_NDTC_2025-2026_signed_1770006396.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "HSG",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/HSG_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026161243.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "HSG",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/HSG_Baocaotaichinh_2024_Kiemtoan_Hopnhat_27022025133915.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "MSN",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260424_-_MSN_-_Bao_cao_tai_chinh_hop_nhat_Q1.2026_-_signed_1777343687.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "MSN",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260313_-_MSN_-_Bao_cao_tai_chinh_hop_nhat_kiem_toan_2025_-_signed_1773633470.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "MSN",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/MSN_Baocaotaichinh_2024_Kiemtoan_Hopnhat_13032025151742.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "NAB",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NAB_11062026102844.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "NAB",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NAB_Baocaotaichinh_2025_Kiemtoan_Hopnhat_1780023595.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "NAB",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/000016460905349794237ngn-hng-tmcp-nam-06032025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "NT2",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260420_-_NT2_-_CBTT_BC_Quy_1_nam_2026_kem_giai_trinh_chenh_lech_KQKD_so_voi_cung_ky_nam_truoc_VN-EN_1776656743.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "NT2",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NT2_Baocaotaichinh_2025_Kiemtoan_21042026092158.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "NT2",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NT2_Baocaotaichinh_2024_Kiemtoan_28032025161402.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "OCB",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260422_-_OCB_-_BCTC_hop_nhat_Quy_1_2026_1776854955.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "OCB",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260318_-_OCB_-_BCTC_SAU_KIEM_TOAN_N2025_HOP_NHAT_1774002040.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "OCB",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/000016460905349794237ngn-hng-tmcp-phng-ng20032025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PAN",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260428_-_PAN_-_BCTC_Hop_nhat_Q1_2026_kem_giai_trinh_LNST_signed__1777369449.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PAN",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260331_-_PAN_-_BCTC_Hop_nhat_2025_da_kiem_toan_-_signed_1776244583.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PAN",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0004609053497942387ctcp-tp-on-pan31032025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PHR",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260428_-_PHR_-_BCTC_HN_Q1.26_1777446224.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PHR",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PHR_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026090132.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PHR",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PHR_Baocaotaichinh_2024_Kiemtoan_Hopnhat_16052025134823.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PNJ",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260429_-_PNJ_-_BCTC_quy_1_nam_2026_Hop_nhat_VN-EN_Signed_1777455789.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PNJ",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260319_-_PNJ_-_BCTC_kiem_toan_nam_2025_Hop_nhat_File_nhe_Signed_1773996935.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "PNJ",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00001234567901234568ctcp-vng-bc-qu-ph-nhun01042025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "POW",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260429_-_POW_-_BCTC_Hop_nhat_Quy_1.2026_1777461607.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "POW",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260320_-_POW_-_Bao_cao_tai_chinh_hop_nhat_nam_2025_sau_kiem_toan_1774341601.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "POW",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/POW_Baocaotaichinh_2024_Kiemtoan_Hopnhat_09042025111256.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SCS",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260417_-_SCS_-_CBTT_Bao_cao_tai_chinh_quy_1_nam_2026_VN-EN__1776423244.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "SCS",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SCS_Baocaotaichinh_2025_Kiemtoan_20042026153622.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "SCS",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SCS_Baocaotaichinh_2024_Kiemtoan_18032025153433.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "SJS",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260421_-_SJS_-_BCTC_Hop_nhat_Quy_1_nam_2026_tieng_Viet__1776773094.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SJS",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SJS_Baocaotaichinh_2025_Kiemtoan_Hopnhat_20042026151214.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SJS",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SJS_Baocaotaichinh_2024_Kiemtoan_Hopnhat_18032025153853.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SSI",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260423_-_SSI_-_Bao_cao_tai_chinh_hop_nhat_Quy_1_nam_2026_signed_1777018100.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SSI",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SSI_HNKT_1778145132.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SSI",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SSI_Baocaotaichinh_2024_Kiemtoan_Hopnhat_16042025235659.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SZC",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SZC  BCTC Hop nhat Quy I_24042026162128.2026",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SZC",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260318_-_SZC_-_BCTC_Hop_nhat_2025_da_kiem_toan_1773889740.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "SZC",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SZC_Baocaotaichinh_2024_Kiemtoan_18032025154310.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "VHM",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260428_-_VHM_-_BCTC_HN_Q1_nam_2026_Giai_trinh_Viet_Anh__1777430570.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VHM",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260323_-_VHM_-_BCTC_HN_Kiem_toan_nam_2025_Giai_trinh_Viet_Anh__1774580211.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VHM",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/VHM_Baocaotaichinh_2024_Kiemtoan_Hopnhat_22042025092126.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VIB",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/vib_29042026144404.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VIB",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260302_-_VIB_-_BCTC_hop_nhat_kiem_toan_2025_1772443477.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VIB",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0012345679012345678ngn-hng-tmcp-quc-t-vit-nam25022025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VIX",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260417_-_VIX_-_BAO_CAO_TAI_CHINH_QUY_I-2026_kem_CV_giai_trinh__1777018205.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "VIX",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260323_-_VIX-_Baocaotaichinh-_Nam_2025_kiem_toan_kem_CV_giai_trinh__1774433499.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "VIX",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "standard"
+    ],
+    "selected_scope": "standard",
+    "selection_reason": "single_scope_available",
+    "cafef_name": "Báo cáo tài chính năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/VIXX_17042025002912.pdf",
+    "action": "download_missing_single_scope",
+    "api_error": ""
+  },
+  {
+    "symbol": "VNM",
+    "report_key": "Q1_2026",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất quý 1 năm 2026",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260429_-_VNM_-_BCTC_DA_SOAT_XET_Q1.2026-_HOP_NHAT_VN_1777462060.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VNM",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/VNM_Baocaotaichinh_2025_Kiemtoan_Hopnhat_20042026142451.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  },
+  {
+    "symbol": "VNM",
+    "report_key": "CN_2024_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0012345679012345678cng-ty-c-phn-sa-vit-nam28022025-000000bo-co-ti-chnh-hp-nht-nm.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  }
+]

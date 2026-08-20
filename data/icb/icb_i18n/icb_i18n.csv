@@ -1,0 +1,178 @@
+﻿icb_code,icb_level,parent_icb_code,name_vi,name_en,name_zh_cn,name_zh_tw,icb_code_path,icb_name_path,translation_status
+0001,1,0,Dầu khí,Oil and Gas,石油和天然气,石油和天然氣,0001,Dầu khí,manual_verified
+1000,1,0,Nguyên vật liệu,Basic Materials,原材料,原料,1000,Nguyên vật liệu,manual_verified
+2000,1,0,Công nghiệp,Industrials,工业,工業,2000,Công nghiệp,manual_verified
+3000,1,0,Hàng Tiêu dùng,Consumer Goods,消费品,消費品,3000,Hàng Tiêu dùng,manual_verified
+4000,1,0,Dược phẩm và Y tế,Health Care,医疗保健,醫療保健,4000,Dược phẩm và Y tế,manual_verified
+5000,1,0,Dịch vụ Tiêu dùng,Consumer Services,消费者服务,消費者服務,5000,Dịch vụ Tiêu dùng,manual_verified
+6000,1,0,Viễn thông,Telecommunications,电信,電信,6000,Viễn thông,manual_verified
+7000,1,0,Tiện ích Cộng đồng,Utilities,公用事业,公用事業,7000,Tiện ích Cộng đồng,manual_verified
+8000,1,0,Tài chính,Financials,金融,金融,8000,Tài chính,manual_verified
+8301,1,0,Ngân hàng,Banks,银行,銀行,8301,Ngân hàng,manual_verified
+9000,1,0,Công nghệ Thông tin,Information Technology,科技,科技,9000,Công nghệ Thông tin,manual_verified
+0500,2,0001,Dầu khí,Oil and Gas,石油和天然气,石油和天然氣,0001/0500,Dầu khí /Dầu khí,manual_verified
+1300,2,1000,Hóa chất,Chemicals,化学制品,化學製品,1000/1300,Nguyên vật liệu/Hóa chất,manual_verified
+1700,2,1000,Tài nguyên Cơ bản,Basic Resources,基础资源,基礎資源,1000/1700,Nguyên vật liệu/Tài nguyên Cơ bản,manual_verified
+2300,2,2000,Xây dựng và Vật liệu,Construction and Materials,建筑与材料,建築與材料,2000/2300,Công nghiệp/Xây dựng và Vật liệu,manual_verified
+2700,2,2000,Hàng & Dịch vụ Công nghiệp,Industrial Goods and Services,工业产品与服务,工業產品與服務,2000/2700,Công nghiệp/Hàng & Dịch vụ Công nghiệp,manual_verified
+3300,2,3000,Ô tô và phụ tùng,Automobiles and Parts,汽车与零部件,汽車與零件,3000/3300,Hàng Tiêu dùng/Ô tô và phụ tùng,manual_verified
+3500,2,3000,Thực phẩm và đồ uống,Food and Beverage,食品与饮料,食品與飲料,3000/3500,Hàng Tiêu dùng/Thực phẩm và đồ uống,manual_verified
+3700,2,3000,Hàng cá nhân & Gia dụng,Personal and Household Goods,个人与家庭用品,個人與家庭用品,3000/3700,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng,manual_verified
+4500,2,4000,Y tế,Health Care,医疗保健,醫療保健,4000/4500,Dược phẩm và Y tế/Y tế,manual_verified
+5300,2,5000,Bán lẻ,Retail,零售,零售,5000/5300,Dịch vụ Tiêu dùng/Bán lẻ,manual_verified
+5500,2,5000,Truyền thông,Media,媒体,媒體,5000/5500,Dịch vụ Tiêu dùng/Truyền thông,manual_verified
+5700,2,5000,Du lịch và Giải trí,Travel and Leisure,旅游与休闲,旅遊與休閒,5000/5700,Dịch vụ Tiêu dùng/Du lịch và Giải trí,manual_verified
+6500,2,6000,Viễn thông,Telecommunications,电信,電信,6000/6500,Viễn thông/Viễn thông,manual_verified
+7500,2,7000,"Điện, nước & xăng dầu khí đốt","Electricity, Water and Gas Utilities",电力、水务与燃气,電力、水務與燃氣,7000/7500,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt",manual_verified
+8300,2,8301,Ngân hàng,Banks,银行,銀行,8301/8300,Ngân hàng/Ngân hàng,manual_verified
+8500,2,8000,Bảo hiểm,Insurance,保险,保險,8000/8500,Tài chính/Bảo hiểm,manual_verified
+8600,2,8000,Bất động sản,Real Estate,房地产,房地產,8000/8600,Tài chính/Bất động sản,manual_verified
+8700,2,8000,Dịch vụ tài chính,Financial Services,金融服务,金融服務,8000/8700,Tài chính/Dịch vụ tài chính,manual_verified
+9500,2,9000,Công nghệ Thông tin,Information Technology,科技,科技,9000/9500,Công nghệ Thông tin/Công nghệ Thông tin,manual_verified
+0530,3,0500,Sản xuất Dầu khí,Oil Production,石油和天然气生产商,石油和天然氣生產商,0001/0500/0530,Dầu khí /Dầu khí/Sản xuất Dầu khí,manual_verified
+0570,3,0500,"Thiết bị, Dịch vụ và Phân phối Dầu khí","Oil Equipment, Services and Distribution",石油和天然气设备、服务与分销,石油和天然氣設備、服務與分銷,0001/0500/0570,"Dầu khí /Dầu khí/Thiết bị, Dịch vụ và Phân phối Dầu khí",manual_verified
+0580,3,0500,Năng lượng thay thế,Alternative Energy,替代能源,替代能源,"0001/0500/0580
+",Dầu khí /Dầu khí/Năng lượng thay thế,manual_verified
+1350,3,1300,Hóa chất,Chemicals,化学制品,化學製品,1000/1300/1350,Nguyên vật liệu/Hóa chất/Hóa chất,manual_verified
+1730,3,1700,Lâm nghiệp và Giấy,Forestry and Paper,林业与纸业,林業與紙業,1000/1700/1730,Nguyên vật liệu/Tài nguyên Cơ bản/Lâm nghiệp và Giấy,manual_verified
+1750,3,1700,Kim loại,Metals,金属,金屬,1000/1700/1750,Nguyên vật liệu/Tài nguyên Cơ bản/Kim loại,manual_verified
+1770,3,1700,Khai khoáng,Mining,矿业,礦業,1000/1700/1770,Nguyên vật liệu/Tài nguyên Cơ bản/Khai khoáng,manual_verified
+2350,3,2300,Xây dựng và Vật liệu,Construction and Materials,建筑与材料,建築與材料,2000/2300/2350,Công nghiệp/Xây dựng và Vật liệu/Xây dựng và Vật liệu,manual_verified
+2710,3,2700,Hàng không & Quốc phòng,Aerospace and Defense,航空航天与国防,航空航太與國防,2000/2700/2710,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Hàng không & Quốc phòng,manual_verified
+2720,3,2700,Hàng công nghiệp,Industrial Goods,工业用品,工業用品,2000/2700/2720,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Hàng công nghiệp,manual_verified
+2730,3,2700,Điện tử & Thiết bị điện,Electronic and Electrical Equipment,电子与电器设备,電子與電器設備,2000/2700/2730,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Điện tử & Thiết bị điện,manual_verified
+2750,3,2700,Công nghiệp nặng,Heavy Construction,重型建筑业,重型建築業,2000/2700/2750,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Công nghiệp nặng,manual_verified
+2770,3,2700,Vận tải,Transportation,运输,運輸,2000/2700/2770,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Vận tải,manual_verified
+2790,3,2700,Tư vấn & Hỗ trợ Kinh doanh,Business Support Services,商业支持服务,商業支援服務,2000/2700/2790,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Tư vấn & Hỗ trợ Kinh doanh,manual_verified
+3350,3,3300,Ô tô và phụ tùng,Automobiles and Parts,汽车与零部件,汽車與零件,3000/3300/3350,Hàng Tiêu dùng/Ô tô và phụ tùng/Ô tô và phụ tùng,manual_verified
+3530,3,3500,Bia và đồ uống,Beverages,啤酒与饮料,啤酒與飲料,3000/3500/3530,Hàng Tiêu dùng/Thực phẩm và đồ uống/Bia và đồ uống,manual_verified
+3570,3,3500,Sản xuất thực phẩm,Food Producers,食品生产商,食品生產商,3000/3500/3570,Hàng Tiêu dùng/Thực phẩm và đồ uống/Sản xuất thực phẩm,manual_verified
+3720,3,3700,Hàng gia dụng,Household Goods,家庭用品,家庭用品,3000/3700/3720,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng gia dụng,manual_verified
+3740,3,3700,Hàng hóa giải trí,Recreational Products,休闲用品,休閒用品,3000/3700/3740,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng hóa giải trí,manual_verified
+3760,3,3700,Hàng cá nhân,Personal Goods,个人用品,個人用品,3000/3700/3760,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng cá nhân,manual_verified
+3780,3,3700,Thuốc lá,Tobacco,烟草,菸草,3000/3700/3780,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Thuốc lá,manual_verified
+4530,3,4500,Thiết bị và Dịch vụ Y tế,Medical Equipment and Services,医疗设备与服务,醫療設備與服務,4000/4500/4530,Dược phẩm và Y tế/Y tế/Thiết bị và Dịch vụ Y tế,manual_verified
+4570,3,4500,Dược phẩm,Pharmaceuticals,药品,藥品,4000/4500/4570,Dược phẩm và Y tế/Y tế/Dược phẩm,manual_verified
+5330,3,5300,Phân phối thực phẩm & dược phẩm,Food and Drug Retailers,食品与药品分销商,食品與藥品分銷商,5000/5300/5330,Dịch vụ Tiêu dùng/Bán lẻ/Phân phối thực phẩm & dược phẩm,manual_verified
+5370,3,5300,Bán lẻ,Retail,零售,零售,5000/5300/5370,Dịch vụ Tiêu dùng/Bán lẻ/Bán lẻ,manual_verified
+5550,3,5500,Truyền thông,Media,媒体,媒體,5000/5500/5550,Dịch vụ Tiêu dùng/Truyền thông/Truyền thông,manual_verified
+5750,3,5700,Du lịch & Giải trí,Travel and Leisure,旅游与休闲,旅遊與休閒,5000/5700/5750,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí,manual_verified
+6530,3,6500,Viễn thông cố định,Fixed Line Telecommunications,固定电信,固定電信,6000/6500/6530,Viễn thông/Viễn thông/Viễn thông cố định,manual_verified
+6570,3,6500,Viễn thông di động,Mobile Telecommunications,移动电信,移動電信,6000/6500/6570,Viễn thông/Viễn thông/Viễn thông di động,manual_verified
+7530,3,7500,Sản xuất & Phân phối Điện,Electricity Generation and Distribution,电力生产与分销,電力生產與分銷,7000/7500/7530,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt/Sản xuất & Phân phối Điện",manual_verified
+7570,3,7500,Nước & Khí đốt,Water and Gas Utilities,水务与燃气,水務與燃氣,7000/7500/7570,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt/Nước & Khí đốt",manual_verified
+8350,3,8300,Ngân hàng,Banks,银行,銀行,8301/8300/8350,Ngân hàng/Ngân hàng/Ngân hàng,manual_verified
+8530,3,8500,Bảo hiểm phi nhân thọ,Non-life Insurance,非人寿保险,非人壽保險,8000/8500/8530,Tài chính/Bảo hiểm/Bảo hiểm phi nhân thọ,manual_verified
+8570,3,8500,Bảo hiểm nhân thọ,Life Insurance,人寿保险,人壽保險,8000/8500/8570,Tài chính/Bảo hiểm/Bảo hiểm nhân thọ,manual_verified
+8630,3,8600,Bất động sản,Real Estate,房地产,房地產,8000/8600/8630,Tài chính/Bất động sản/Bất động sản,manual_verified
+8670,3,8600,Quỹ ủy thác BĐS,Real Estate Investment Trusts,房地产投资信托基金,房地產投資信託基金,8000/8600/8670,Tài chính/Bất động sản/Quỹ ủy thác BĐS,manual_verified
+8770,3,8700,Dịch vụ tài chính,Financial Services,金融服务,金融服務,8000/8700/8770,Tài chính/Dịch vụ tài chính/Dịch vụ tài chính,manual_verified
+8980,3,8700,Quỹ đầu tư,Investment Funds,投资基金,投資基金,8000/8700/8980,Tài chính/Dịch vụ tài chính/Quỹ đầu tư,manual_verified
+9530,3,9500,Phần mềm & Dịch vụ Máy tính,Software and Computer Services,软件与计算机服务,軟體與電腦服務,9000/9500/9530,Công nghệ Thông tin/Công nghệ Thông tin/Phần mềm & Dịch vụ Máy tính,manual_verified
+9570,3,9500,Thiết bị và Phần cứng,Technology Hardware and Equipment,科技硬件与设备,科技硬體與設備,9000/9500/9570,Công nghệ Thông tin/Công nghệ Thông tin/Thiết bị và Phần cứng,manual_verified
+0533,4,0530,Sản xuất và Khai thác dầu khí,Oil and Gas Producers,石油天然气开采与生产,石油天然氣開採與生產,0001/0500/0530/0533,Dầu khí /Dầu khí/Sản xuất Dầu khí/Sản xuất và Khai thác dầu khí,manual_verified
+0537,4,0530,Tổ hợp Dầu khí,Integrated Oil and Gas,综合石油天然气,綜合石油天然氣,0001/0500/0530/0537,Dầu khí /Dầu khí/Sản xuất Dầu khí/Tổ hợp Dầu khí,manual_verified
+0573,4,0570,Thiết bị và Dịch vụ Dầu khí,Oil Equipment and Services,石油设备与服务,石油設備與服務,0001/0500/0570/0573,"Dầu khí /Dầu khí/Thiết bị, Dịch vụ và Phân phối Dầu khí/Thiết bị và Dịch vụ Dầu khí",manual_verified
+0577,4,0570,Ống dẫn Dầu,Pipelines,输油管道,輸油管道,0001/0500/0570/0577,"Dầu khí /Dầu khí/Thiết bị, Dịch vụ và Phân phối Dầu khí/Ống dẫn Dầu",manual_verified
+0583,4,0580,Thiết bị năng lượng tái chế,Renewable Energy Equipment,可再生能源设备,再生能源設備,0001/0500/0580/0583,Dầu khí /Dầu khí/Năng lượng thay thế/Thiết bị năng lượng tái chế,manual_verified
+0587,4,0580,Nhiên liệu thay thế,Alternative Fuels,替代燃料,替代燃料,0001/0500/0580/0587,Dầu khí /Dầu khí/Năng lượng thay thế/Nhiên liệu thay thế,manual_verified
+1353,4,1350,"Nhựa, cao su & sợi","Plastics, Rubber and Fibers",塑料、橡胶与纤维,塑膠、橡膠與纖維,1000/1300/1350/1353,"Nguyên vật liệu/Hóa chất/Hóa chất/Nhựa, cao su & sợi",manual_verified
+1357,4,1350,"Sản phẩm hóa dầu, Nông dược & Hóa chất khác",Commodity Chemicals,石化产品、农药及其他化学品,石化產品、農藥及其他化學品,1000/1300/1350/1357,"Nguyên vật liệu/Hóa chất/Hóa chất/Sản phẩm hóa dầu, Nông dược & Hóa chất khác",manual_verified
+1733,4,1730,Lâm sản và Chế biến gỗ,Forestry Products and Wood Processing,林产品与木材加工,林產品與木材加工,1000/1700/1730/1733,Nguyên vật liệu/Tài nguyên Cơ bản/Lâm nghiệp và Giấy/Lâm sản và Chế biến gỗ,manual_verified
+1737,4,1730,Sản xuất giấy,Paper Producers,造纸,造紙,1000/1700/1730/1737,Nguyên vật liệu/Tài nguyên Cơ bản/Lâm nghiệp và Giấy/Sản xuất giấy,manual_verified
+1753,4,1750,Nhôm,Aluminum,铝,鋁,1000/1700/1750/1753,Nguyên vật liệu/Tài nguyên Cơ bản/Kim loại/Nhôm,manual_verified
+1755,4,1750,Kim Loại màu,Nonferrous Metals,有色金属,有色金屬,1000/1700/1750/1755,Nguyên vật liệu/Tài nguyên Cơ bản/Kim loại/Kim Loại màu,manual_verified
+1757,4,1750,Thép và sản phẩm thép,Iron and Steel,钢铁及钢制品,鋼鐵及鋼製品,1000/1700/1750/1757,Nguyên vật liệu/Tài nguyên Cơ bản/Kim loại/Thép và sản phẩm thép,manual_verified
+1771,4,1770,Khai thác Than,Coal Mining,煤炭开采,煤炭開採,1000/1700/1770/1771,Nguyên vật liệu/Tài nguyên Cơ bản/Khai khoáng/Khai thác Than,manual_verified
+1773,4,1770,Đá quý và Kim cương,Gemstones and Diamonds,宝石与钻石,寶石與鑽石,1000/1700/1770/1773,Nguyên vật liệu/Tài nguyên Cơ bản/Khai khoáng/Đá quý và Kim cương,manual_verified
+1775,4,1770,Khai khoáng,Mining,矿业,礦業,1000/1700/1770/1775,Nguyên vật liệu/Tài nguyên Cơ bản/Khai khoáng/Khai khoáng,manual_verified
+1777,4,1770,Khai thác vàng,Gold Mining,黄金开采,黃金開採,1000/1700/1770/1777,Nguyên vật liệu/Tài nguyên Cơ bản/Khai khoáng/Khai thác vàng,manual_verified
+1779,4,1770,Bạch kim & Kim loại quý khác,Platinum and Other Precious Metals,铂金及其他贵金属,鉑金及其他貴金屬,1000/1700/1770/1779,Nguyên vật liệu/Tài nguyên Cơ bản/Khai khoáng/Bạch kim & Kim loại quý khác,manual_verified
+2353,4,2350,Vật liệu xây dựng & Nội thất,Building Materials and Fixtures,建筑材料与家居装饰,建築材料與家居裝飾,2000/2300/2350/2353,Công nghiệp/Xây dựng và Vật liệu/Xây dựng và Vật liệu/Vật liệu xây dựng & Nội thất,manual_verified
+2357,4,2350,Xây dựng,Construction,建筑施工,建築施工,2000/2300/2350/2357,Công nghiệp/Xây dựng và Vật liệu/Xây dựng và Vật liệu/Xây dựng,manual_verified
+2713,4,2710,Công nghiệp hàng không,Aerospace,航空航天,航空航太,2000/2700/2710/2713,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Hàng không & Quốc phòng/Hàng không,manual_verified
+2717,4,2710,Quốc phòng,Defense,国防,國防,2000/2700/2710/2717,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Hàng không & Quốc phòng/Quốc phòng,manual_verified
+2723,4,2720,Containers & Đóng gói,Containers and Packaging,容器与包装,容器與包裝,2000/2700/2720/2723,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Hàng công nghiệp/Containers & Đóng gói,manual_verified
+2727,4,2720,Công nghiệp phức hợp,Industrial Conglomerates,多元化工业,多元化工業,2000/2700/2720/2727,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Hàng công nghiệp/Công nghiệp phức hợp,manual_verified
+2733,4,2730,Hàng điện & điện tử,Electrical and Electronic Products,电子与电气设备,電子與電氣設備,2000/2700/2730/2733,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Điện tử & Thiết bị điện/Hàng điện & điện tử,manual_verified
+2737,4,2730,Thiết bị điện,Electrical Equipment,电气设备,電氣設備,2000/2700/2730/2737,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Điện tử & Thiết bị điện/Thiết bị điện,manual_verified
+2753,4,2750,Xe tải & Đóng tàu,Trucks and Shipbuilding,卡车与造船,卡車與造船,2000/2700/2750/2753,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Công nghiệp nặng/Xe tải & Đóng tàu,manual_verified
+2757,4,2750,Máy công nghiệp,Industrial Machinery,工业机械,工業機械,2000/2700/2750/2757,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Công nghiệp nặng/Máy công nghiệp,manual_verified
+2771,4,2770,Chuyển phát nhanh,Delivery Services,快递服务,快遞服務,2000/2700/2770/2771,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Vận tải/Chuyển phát nhanh,manual_verified
+2773,4,2770,Vận tải Thủy,Marine Transportation,水上运输,水上運輸,2000/2700/2770/2773,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Vận tải/Vận tải Thủy,manual_verified
+2775,4,2770,Đường sắt,Railroads,铁路运输,鐵路運輸,2000/2700/2770/2775,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Vận tải/Đường sắt,manual_verified
+2777,4,2770,"Kho bãi, hậu cần và bảo dưỡng","Warehousing, Logistics and Maintenance",仓储、物流与维护服务,倉儲、物流與維修服務,2000/2700/2770/2777,"Công nghiệp/Hàng & Dịch vụ Công nghiệp/Vận tải/Kho bãi, hậu cần và bảo dưỡng",manual_verified
+2779,4,2770,Dịch vụ vận tải,Transportation Services,运输服务,運輸服務,2000/2700/2770/2779,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Vận tải/Dịch vụ vận tải,manual_verified
+2791,4,2790,Tư vấn & Hỗ trợ KD,Business Support Services,商业咨询与业务支持服务,商業諮詢與業務支援服務,2000/2700/2790/2791,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Tư vấn & Hỗ trợ Kinh doanh/Tư vấn & Hỗ trợ KD,manual_verified
+2793,4,2790,Đào tạo & Việc làm,Education and Employment Services,培训与就业服务,培訓與就業服務,2000/2700/2790/2793,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Tư vấn & Hỗ trợ Kinh doanh/Đào tạo & Việc làm,manual_verified
+2795,4,2790,Quản lý Tài chính,Financial Administration,财务管理,財務管理,2000/2700/2790/2795,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Tư vấn & Hỗ trợ Kinh doanh/Quản lý Tài chính,manual_verified
+2797,4,2790,Nhà cung cấp thiết bị,Industrial Suppliers,工业用品供应商,工業用品供應商,2000/2700/2790/2797,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Tư vấn & Hỗ trợ Kinh doanh/Nhà cung cấp thiết bị,manual_verified
+2799,4,2790,Chất thải & Môi trường,Waste and Environmental Services,废弃物处理与环保,廢棄物處理與環保,2000/2700/2790/2799,Công nghiệp/Hàng & Dịch vụ Công nghiệp/Tư vấn & Hỗ trợ Kinh doanh/Chất thải & Môi trường,manual_verified
+3353,4,3350,Sản xuất ô tô,Automobiles,汽车制造,汽車製造,3000/3300/3350/3353,Hàng Tiêu dùng/Ô tô và phụ tùng/Ô tô và phụ tùng/Sản xuất ô tô,manual_verified
+3355,4,3350,Phụ tùng ô tô,Auto Parts,汽车零部件,汽車零件,3000/3300/3350/3355,Hàng Tiêu dùng/Ô tô và phụ tùng/Ô tô và phụ tùng/Phụ tùng ô tô,manual_verified
+3357,4,3350,Lốp xe,Tires,轮胎,輪胎,3000/3300/3350/3357,Hàng Tiêu dùng/Ô tô và phụ tùng/Ô tô và phụ tùng/Lốp xe,manual_verified
+3533,4,3530,Sản xuất bia,Brewers,啤酒酿造,啤酒釀造,3000/3500/3530/3533,Hàng Tiêu dùng/Thực phẩm và đồ uống/Bia và đồ uống/Sản xuất bia,manual_verified
+3535,4,3530,Vang & Rượu mạnh,Distillers and Vintners,烈酒与葡萄酒,烈酒與葡萄酒,3000/3500/3530/3535,Hàng Tiêu dùng/Thực phẩm và đồ uống/Bia và đồ uống/Vang & Rượu mạnh,manual_verified
+3537,4,3530,Đồ uống & giải khát,Soft Drinks,软饮料,軟性飲料,3000/3500/3530/3537,Hàng Tiêu dùng/Thực phẩm và đồ uống/Bia và đồ uống/Đồ uống & giải khát,manual_verified
+3573,4,3570,Nuôi trồng nông & hải sản,"Farming, Fishing and Plantations",农牧渔业与种植园,農牧漁業與種植園,3000/3500/3570/3573,Hàng Tiêu dùng/Thực phẩm và đồ uống/Sản xuất thực phẩm/Nuôi trồng nông & hải sản,manual_verified
+3577,4,3570,Thực phẩm,Food Products,食品,食品,3000/3500/3570/3577,Hàng Tiêu dùng/Thực phẩm và đồ uống/Sản xuất thực phẩm/Thực phẩm,manual_verified
+3722,4,3720,Đồ gia dụng lâu bền,Durable Household Products,耐用家居用品,耐用家居用品,3000/3700/3720/3722,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng gia dụng/Đồ gia dụng lâu bền,manual_verified
+3724,4,3720,Đồ gia dụng một lần,Nondurable Household Products,非耐用家庭用品,非耐用家庭用品,3000/3700/3720/3724,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng gia dụng/Đồ gia dụng một lần,manual_verified
+3726,4,3720,Thiết bị gia dụng,Household Appliances,家用电器,家用電器,3000/3700/3720/3726,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng gia dụng/Thiết bị gia dụng,manual_verified
+3728,4,3720,Xây nhà,Home Construction,住宅建筑,住宅建築,3000/3700/3720/3728,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng gia dụng/Xây nhà,manual_verified
+3743,4,3740,Điện tử tiêu dùng,Consumer Electronics,消费电子,消費性電子,3000/3700/3740/3743,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng hóa giải trí/Điện tử tiêu dùng,manual_verified
+3745,4,3740,Sản phẩm nghệ thuật,Artwork and Collectibles,艺术品与收藏品,藝術品與收藏品,3000/3700/3740/3745,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng hóa giải trí/Sản phẩm nghệ thuật,manual_verified
+3747,4,3740,Đồ chơi,Toys,玩具,玩具,3000/3700/3740/3747,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng hóa giải trí/Đồ chơi,manual_verified
+3763,4,3760,Hàng May mặc,Clothing and Accessories,服装及配饰,服飾及配件,3000/3700/3760/3763,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng cá nhân/Hàng May mặc,manual_verified
+3765,4,3760,Giầy dép,Footwear,鞋类,鞋類,3000/3700/3760/3765,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng cá nhân/Giầy dép,manual_verified
+3767,4,3760,Hàng cá nhân,Personal Goods,个人用品,個人用品,3000/3700/3760/3767,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Hàng cá nhân/Hàng cá nhân,manual_verified
+3785,4,3780,Thuốc lá,Tobacco,烟草,菸草,3000/3700/3780/3785,Hàng Tiêu dùng/Hàng cá nhân & Gia dụng/Thuốc lá/Thuốc lá,manual_verified
+4533,4,4530,Chăm sóc y tế,Health Care,医疗保健,醫療保健,4000/4500/4530/4533,Dược phẩm và Y tế/Y tế/Thiết bị và Dịch vụ Y tế/Chăm sóc y tế,manual_verified
+4535,4,4530,Thiết bị y tế,Medical Equipment,医疗设备,醫療設備,4000/4500/4530/4535,Dược phẩm và Y tế/Y tế/Thiết bị và Dịch vụ Y tế/Thiết bị y tế,manual_verified
+4537,4,4530,Dụng cụ y tế,Medical Supplies,医疗用品（耗材）,醫療用品（耗材）,4000/4500/4530/4537,Dược phẩm và Y tế/Y tế/Thiết bị và Dịch vụ Y tế/Dụng cụ y tế,manual_verified
+4573,4,4570,Công nghệ sinh học,Biotechnology,生物技术,生物技術,4000/4500/4570/4573,Dược phẩm và Y tế/Y tế/Dược phẩm/Công nghệ sinh học,manual_verified
+4577,4,4570,Dược phẩm,Pharmaceuticals,药品,藥品,4000/4500/4570/4577,Dược phẩm và Y tế/Y tế/Dược phẩm/Dược phẩm,manual_verified
+5333,4,5330,Phân phối dược phẩm,Drug Retailers and Distributors,药品零售与分销,藥品零售與分銷,5000/5300/5330/5333,Dịch vụ Tiêu dùng/Bán lẻ/Phân phối thực phẩm & dược phẩm/Phân phối dược phẩm,manual_verified
+5337,4,5330,Phân phối thực phẩm,Food Distributors,食品分销,食品分銷,5000/5300/5330/5337,Dịch vụ Tiêu dùng/Bán lẻ/Phân phối thực phẩm & dược phẩm/Phân phối thực phẩm,manual_verified
+5371,4,5370,Bán lẻ hàng may mặc,Apparel Retailers,服装零售,服裝零售,5000/5300/5370/5371,Dịch vụ Tiêu dùng/Bán lẻ/Bán lẻ/Bán lẻ hàng may mặc,manual_verified
+5373,4,5370,Bán lẻ phức hợp,Broadline Retailers,综合零售,綜合零售,5000/5300/5370/5373,Dịch vụ Tiêu dùng/Bán lẻ/Bán lẻ/Bán lẻ phức hợp,manual_verified
+5375,4,5370,Phân phối nội thất,Home Improvement Retailers,家居装修零售,家居裝修零售,5000/5300/5370/5375,Dịch vụ Tiêu dùng/Bán lẻ/Bán lẻ/Phân phối nội thất,manual_verified
+5377,4,5370,Dịch vụ tiêu dùng chuyên ngành,Specialized Consumer Services,专业消费服务,專業消費服務,5000/5300/5370/5377,Dịch vụ Tiêu dùng/Bán lẻ/Bán lẻ/Dịch vụ tiêu dùng chuyên ngành,manual_verified
+5379,4,5370,Phân phối hàng chuyên dụng,Specialty Distributors,专业分销,專業分銷,5000/5300/5370/5379,Dịch vụ Tiêu dùng/Bán lẻ/Bán lẻ/Phân phối hàng chuyên dụng,manual_verified
+5553,4,5550,Giải trí & Truyền thông,Entertainment and Media,娱乐与传媒,娛樂與傳媒,5000/5500/5550/5553,Dịch vụ Tiêu dùng/Truyền thông/Truyền thông/Giải trí & Truyền thông,manual_verified
+5555,4,5550,Dịch vụ truyền thông,Media Agencies,媒体代理服务,媒體代理服務,5000/5500/5550/5555,Dịch vụ Tiêu dùng/Truyền thông/Truyền thông/Dịch vụ truyền thông,manual_verified
+5557,4,5550,"Sách, ấn bản & sản phẩm văn hóa","Books, Publications and Cultural Products",出版（图书、刊物与文化产品）,出版（圖書、刊物與文化產品）,5000/5500/5550/5557,"Dịch vụ Tiêu dùng/Truyền thông/Truyền thông/Sách, ấn bản & sản phẩm văn hóa",manual_verified
+5751,4,5750,Dịch vụ hàng không,Airport Services,航空服务,航空服務,5000/5700/5750/5751,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí/Hàng không,manual_verified
+5752,4,5750,Gambling,Gambling,博彩,博彩,5000/5700/5750/5752,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí/Gambling,manual_verified
+5753,4,5750,Khách sạn,Hotels,酒店,飯店,5000/5700/5750/5753,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí/Khách sạn,manual_verified
+5755,4,5750,Dịch vụ giải trí,Recreational Services,休闲娱乐服务,休閒娛樂服務,5000/5700/5750/5755,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí/Dịch vụ giải trí,manual_verified
+5757,4,5750,Nhà hàng và quán bar,Restaurants and Bars,餐厅与酒吧,餐廳與酒吧,5000/5700/5750/5757,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí/Nhà hàng và quán bar,manual_verified
+5759,4,5750,Vận tải hành khách & Du lịch,Passenger Transportation and Travel,客运与旅游,客運與旅遊,5000/5700/5750/5759,Dịch vụ Tiêu dùng/Du lịch và Giải trí/Du lịch & Giải trí/Vận tải hành khách & Du lịch,manual_verified
+6535,4,6530,Viễn thông cố định,Fixed Line Telecommunications,固定电信,固定電信,6000/6500/6530/6535,Viễn thông/Viễn thông/Viễn thông cố định/Viễn thông cố định,manual_verified
+6575,4,6570,Viễn thông di động,Mobile Telecommunications,移动电信,移動電信,6000/6500/6570/6575,Viễn thông/Viễn thông/Viễn thông di động/Viễn thông di động,manual_verified
+7535,4,7530,Sản xuất & Phân phối Điện,Electricity Generation and Distribution,电力生产与分销,電力生產與分銷,7000/7500/7530/7535,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt/Sản xuất & Phân phối Điện/Sản xuất & Phân phối Điện",manual_verified
+7573,4,7570,Phân phối xăng dầu & khí đốt,Oil and Gas Distribution,成品油与天然气分销,成品油與天然氣經銷,7000/7500/7570/7573,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt/Nước & Khí đốt/Phân phối xăng dầu & khí đốt",manual_verified
+7575,4,7570,Tiện ích khác,Other Utilities,其他公用事业,其他公用事業,7000/7500/7570/7575,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt/Nước & Khí đốt/Tiện ích khác",manual_verified
+7577,4,7570,Nước,Water,供水,供水,7000/7500/7570/7577,"Tiện ích Cộng đồng/Điện, nước & xăng dầu khí đốt/Nước & Khí đốt/Nước",manual_verified
+8355,4,8350,Ngân hàng,Banks,银行,銀行,8301/8300/8350/8355,Ngân hàng/Ngân hàng/Ngân hàng/Ngân hàng,manual_verified
+8532,4,8530,Bảo hiểm phức hợp,Full Line Insurance,综合保险,綜合保險,8000/8500/8530/8532,Tài chính/Bảo hiểm/Bảo hiểm phi nhân thọ/Bảo hiểm phức hợp,manual_verified
+8534,4,8530,Môi giới bảo hiểm,Insurance Brokers,保险经纪,保險經紀,8000/8500/8530/8534,Tài chính/Bảo hiểm/Bảo hiểm phi nhân thọ/Môi giới bảo hiểm,manual_verified
+8536,4,8530,Bảo hiểm phi nhân thọ,Non-life Insurance,非人寿保险,非人壽保險,8000/8500/8530/8536,Tài chính/Bảo hiểm/Bảo hiểm phi nhân thọ/Bảo hiểm phi nhân thọ,manual_verified
+8538,4,8530,Tái bảo hiểm,Reinsurance,再保险,再保險,8000/8500/8530/8538,Tài chính/Bảo hiểm/Bảo hiểm phi nhân thọ/Tái bảo hiểm,manual_verified
+8575,4,8570,Bảo hiểm nhân thọ,Life Insurance,人寿保险,人壽保險,8000/8500/8570/8575,Tài chính/Bảo hiểm/Bảo hiểm nhân thọ/Bảo hiểm nhân thọ,manual_verified
+8633,4,8630,Bất động sản,Real Estate,房地产,房地產,8000/8600/8630/8633,Tài chính/Bất động sản/Bất động sản/Bất động sản,manual_verified
+8637,4,8630,"Tư Vấn, Định giá, Môi giới Bất động sản",Real Estate Services,房地产咨询、估价与经纪,房地產諮詢、估價與經紀,8000/8600/8630/8637,"Tài chính/Bất động sản/Bất động sản/Tư Vấn, Định giá, Môi giới Bất động sản",manual_verified
+8677,4,8670,Quỹ ủy thác BĐS,Real Estate Investment Trusts,房地产投资信托基金,房地產投資信託基金,8000/8600/8670/8677,Tài chính/Bất động sản/Quỹ ủy thác BĐS/Quỹ ủy thác BĐS,manual_verified
+8771,4,8770,Quản lý tài sản,Asset Managers,资产管理,資產管理,8000/8700/8770/8771,Tài chính/Dịch vụ tài chính/Dịch vụ tài chính/Quản lý tài sản,manual_verified
+8773,4,8770,Tài chính cá nhân,Consumer Finance,个人金融（消费金融）,個人金融（消費金融）,8000/8700/8770/8773,Tài chính/Dịch vụ tài chính/Dịch vụ tài chính/Tài chính cá nhân,manual_verified
+8775,4,8770,Tài chính đặc biệt,Specialty Finance,专业金融,專業金融,8000/8700/8770/8775,Tài chính/Dịch vụ tài chính/Dịch vụ tài chính/Tài chính đặc biệt,manual_verified
+8777,4,8770,Môi giới chứng khoán,Securities Brokers,证券经纪,證券經紀,8000/8700/8770/8777,Tài chính/Dịch vụ tài chính/Dịch vụ tài chính/Môi giới chứng khoán,manual_verified
+8779,4,8770,Cầm cố,Mortgage Finance,抵押融资,抵押融資,8000/8700/8770/8779,Tài chính/Dịch vụ tài chính/Dịch vụ tài chính/Cầm cố,manual_verified
+8985,4,8980,Quỹ đầu tư,Investment Funds,投资基金,投資基金,8000/8700/8980/8985,Tài chính/Dịch vụ tài chính/Quỹ đầu tư/Quỹ đầu tư,manual_verified
+9533,4,9530,Dịch vụ Máy tính,Computer Services,计算机服务,電腦服務,9000/9500/9530/9533,Công nghệ Thông tin/Công nghệ Thông tin/Phần mềm & Dịch vụ Máy tính/Dịch vụ Máy tính,manual_verified
+9535,4,9530,Internet,Internet,互联网,網際網路,9000/9500/9530/9535,Công nghệ Thông tin/Công nghệ Thông tin/Phần mềm & Dịch vụ Máy tính/Internet,manual_verified
+9537,4,9530,Phần mềm,Software,软件,軟體,9000/9500/9530/9537,Công nghệ Thông tin/Công nghệ Thông tin/Phần mềm & Dịch vụ Máy tính/Phần mềm,manual_verified
+9572,4,9570,Phần cứng,Hardware,计算机硬件,電腦硬體,9000/9500/9570/9572,Công nghệ Thông tin/Công nghệ Thông tin/Thiết bị và Phần cứng/Phần cứng,manual_verified
+9574,4,9570,Thiết bị văn phòng,Office Equipment,办公设备,辦公室設備,9000/9500/9570/9574,Công nghệ Thông tin/Công nghệ Thông tin/Thiết bị và Phần cứng/Thiết bị văn phòng,manual_verified
+9576,4,9570,Bán dẫn,Semiconductors,半导体,半導體,9000/9500/9570/9576,Công nghệ Thông tin/Công nghệ Thông tin/Thiết bị và Phần cứng/Bán dẫn,manual_verified
+9578,4,9570,Thiết bị viễn thông,Telecommunications Equipment,电信设备,電信設備,9000/9500/9570/9578,Công nghệ Thông tin/Công nghệ Thông tin/Thiết bị và Phần cứng/Thiết bị viễn thông,manual_verified

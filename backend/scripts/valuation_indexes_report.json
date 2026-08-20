@@ -1,0 +1,306 @@
+{
+  "valuation_snapshot_indexes": [
+    {
+      "name": "valuation_snapshot_pkey",
+      "def": "CREATE UNIQUE INDEX valuation_snapshot_pkey ON market_daily.valuation_snapshot USING btree (symbol, trading_date)"
+    },
+    {
+      "name": "idx_valuation_snapshot_date",
+      "def": "CREATE INDEX idx_valuation_snapshot_date ON market_daily.valuation_snapshot USING btree (trading_date)"
+    }
+  ],
+  "market_daily_tables": [
+    "eod_crawl_log",
+    "equity_trading_stats",
+    "equity_trading_stats_intraday_snapshot",
+    "price_history",
+    "proprietary_trading_daily",
+    "proprietary_trading_top_daily",
+    "valuation_snapshot"
+  ],
+  "equity_trading_stats_columns": [
+    {
+      "name": "symbol",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "organ_code",
+      "type": "character varying",
+      "nullable": "YES"
+    },
+    {
+      "name": "trading_date",
+      "type": "date",
+      "nullable": "NO"
+    },
+    {
+      "name": "average_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "total_match_volume",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "total_match_value",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "total_deal_volume",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "total_deal_value",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "total_volume",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "total_value",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "reference_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "ceiling_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "floor_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "price_change",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "pct_price_change",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "foreign_buy_volume",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "foreign_buy_value",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "foreign_sell_volume",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "foreign_sell_value",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "source",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO"
+    },
+    {
+      "name": "crawl_run_id",
+      "type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "name": "data_status",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "confirm_run_id",
+      "type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "name": "confirmed_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES"
+    },
+    {
+      "name": "confirm_diff_json",
+      "type": "jsonb",
+      "nullable": "YES"
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO"
+    }
+  ],
+  "equity_trading_stats_unique_indexes": [
+    "CREATE UNIQUE INDEX equity_trading_stats_pkey ON market_daily.equity_trading_stats USING btree (symbol, trading_date)"
+  ],
+  "price_history_columns": [
+    {
+      "name": "symbol",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "instrument_type",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "organ_code",
+      "type": "character varying",
+      "nullable": "YES"
+    },
+    {
+      "name": "trading_date",
+      "type": "date",
+      "nullable": "NO"
+    },
+    {
+      "name": "open_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "high_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "low_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "close_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "volume",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "com_group_code",
+      "type": "character varying",
+      "nullable": "YES"
+    },
+    {
+      "name": "source",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "observed_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO"
+    },
+    {
+      "name": "crawl_run_id",
+      "type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "name": "data_status",
+      "type": "character varying",
+      "nullable": "NO"
+    },
+    {
+      "name": "confirm_run_id",
+      "type": "bigint",
+      "nullable": "YES"
+    },
+    {
+      "name": "confirmed_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES"
+    },
+    {
+      "name": "confirm_diff_json",
+      "type": "jsonb",
+      "nullable": "YES"
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "nullable": "NO"
+    },
+    {
+      "name": "unadjusted_open_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "unadjusted_high_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "unadjusted_low_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "unadjusted_close_price",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "adjustment_factor",
+      "type": "double precision",
+      "nullable": "YES"
+    },
+    {
+      "name": "adjustment_factor_source",
+      "type": "character varying",
+      "nullable": "YES"
+    },
+    {
+      "name": "adjustment_policy",
+      "type": "character varying",
+      "nullable": "YES"
+    },
+    {
+      "name": "adjustment_quality",
+      "type": "character varying",
+      "nullable": "YES"
+    },
+    {
+      "name": "adjustment_computed_at",
+      "type": "timestamp with time zone",
+      "nullable": "YES"
+    },
+    {
+      "name": "adjustment_version",
+      "type": "character varying",
+      "nullable": "YES"
+    }
+  ],
+  "price_history_unique_indexes": [
+    "CREATE UNIQUE INDEX price_history_pkey ON market_daily.price_history USING btree (symbol, trading_date, instrument_type)"
+  ]
+}

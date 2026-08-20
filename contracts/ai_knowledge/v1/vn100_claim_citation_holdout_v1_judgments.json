@@ -1,0 +1,143 @@
+{
+  "schema": "ai-knowledge-claim-citation-holdout-judgments/v1",
+  "dataset_id": "vn100-r2-claim-citation-holdout-v1-20260721",
+  "reservation_id": "vn100-r2-claim-citation-holdout-v1-20260721",
+  "status": "sealed_not_consumed",
+  "split": "holdout",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-claim-citation-holdout-v1",
+  "verifier_id": "exact-extract-claim-verifier/v1",
+  "documents": {
+    "CTG": {
+      "version_id": "sha256:4ed8e08eed2d1af714be2557463029704d80629cfec11bb0ee86a511c3f8187f",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 88
+    },
+    "FRT": {
+      "version_id": "sha256:788c80ae395c6c5a3933e7af9e3ff88bf37bd67683761015cf832abec95aafe1",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 46
+    },
+    "DPM": {
+      "version_id": "sha256:7bf1fd88749cdb555c94bd9cea8a3aad12d3e8b14ba624db527c977066174df8",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 50
+    }
+  },
+  "cases": [
+    {
+      "case_id": "cch-ctg-01",
+      "ticker": "CTG",
+      "query_type": "financial_statement_table",
+      "query": "Thu nhập lãi thuần năm 2025 của CTG là bao nhiêu?",
+      "claim_text": "| I Thu nhập lãi thuần | | 66.453.245 | 62.402.794 |",
+      "expected_status": "verified",
+      "expected_pages": [14]
+    },
+    {
+      "case_id": "cch-ctg-02",
+      "ticker": "CTG",
+      "query_type": "financial_statement_table",
+      "query": "Lợi nhuận sau thuế năm 2025 của CTG là bao nhiêu?",
+      "claim_text": "| XIII Lợi nhuận sau thuế | | 34.871.266 | 25.482.567 |",
+      "expected_status": "verified",
+      "expected_pages": [14]
+    },
+    {
+      "case_id": "cch-ctg-03",
+      "ticker": "CTG",
+      "query_type": "note_table",
+      "query": "Thu nhập lãi cho vay năm 2025 của CTG là bao nhiêu?",
+      "claim_text": "| Thu nhập lãi cho vay | 120.450.631 | 107.967.839 |",
+      "expected_status": "verified",
+      "expected_pages": [60]
+    },
+    {
+      "case_id": "cch-ctg-neg-01",
+      "ticker": "CTG",
+      "query_type": "mutated_numeric_negative",
+      "query": "Lợi nhuận sau thuế năm 2025 của CTG là bao nhiêu?",
+      "claim_text": "| XIII Lợi nhuận sau thuế | | 34.871.267 | 25.482.567 |",
+      "expected_status": "not_found",
+      "expected_pages": []
+    },
+    {
+      "case_id": "cch-frt-01",
+      "ticker": "FRT",
+      "query_type": "financial_statement_table",
+      "query": "Doanh thu thuần năm 2025 của FRT là bao nhiêu?",
+      "claim_text": "| **10** | **Doanh thu thuần về bán hàng và cung cấp dịch vụ (10 = 01 - 02)** | **22** | **51.082.868.444.768** | **40.104.492.531.184** |",
+      "expected_status": "verified",
+      "expected_pages": [11]
+    },
+    {
+      "case_id": "cch-frt-02",
+      "ticker": "FRT",
+      "query_type": "financial_statement_table",
+      "query": "Lợi nhuận sau thuế năm 2025 của FRT là bao nhiêu?",
+      "claim_text": "| **60** | **Lợi nhuận sau thuế TNDN (60 = 50 - 51 - 52)** | | **984.239.727.074** | **408.413.632.278** |",
+      "expected_status": "verified",
+      "expected_pages": [11]
+    },
+    {
+      "case_id": "cch-frt-03",
+      "ticker": "FRT",
+      "query_type": "continued_note_table",
+      "query": "Giá trị thư bảo lãnh của FRT tại Ngân hàng TMCP Kỹ thương Việt Nam cuối năm 2025 là bao nhiêu?",
+      "claim_text": "| Ngân hàng TMCP Kỹ thương Việt Nam | 330.215.358.540 | 140.490.443.500 |",
+      "expected_status": "verified",
+      "expected_pages": [37]
+    },
+    {
+      "case_id": "cch-frt-neg-01",
+      "ticker": "FRT",
+      "query_type": "mutated_numeric_negative",
+      "query": "Lợi nhuận sau thuế năm 2025 của FRT là bao nhiêu?",
+      "claim_text": "| **60** | **Lợi nhuận sau thuế TNDN (60 = 50 - 51 - 52)** | | **984.239.727.075** | **408.413.632.278** |",
+      "expected_status": "not_found",
+      "expected_pages": []
+    },
+    {
+      "case_id": "cch-dpm-01",
+      "ticker": "DPM",
+      "query_type": "financial_statement_table",
+      "query": "Doanh thu thuần năm 2025 của DPM là bao nhiêu?",
+      "claim_text": "| **3. Doanh thu thuần về bán hàng và cung cấp dịch vụ (10=01-02)** | **10** | **29** | **16.564.377.832.011** | **13.496.142.223.703** |",
+      "expected_status": "verified",
+      "expected_pages": [11]
+    },
+    {
+      "case_id": "cch-dpm-02",
+      "ticker": "DPM",
+      "query_type": "financial_statement_table",
+      "query": "Lợi nhuận sau thuế năm 2025 của DPM là bao nhiêu?",
+      "claim_text": "| **18. Lợi nhuận sau thuế thu nhập doanh nghiệp (60=50-51-52)** | **60** | | **1.095.006.518.479** | **554.266.541.498** |",
+      "expected_status": "verified",
+      "expected_pages": [11]
+    },
+    {
+      "case_id": "cch-dpm-03",
+      "ticker": "DPM",
+      "query_type": "note_table_with_unit_header",
+      "query": "Giá gốc nguyên liệu vật liệu cuối năm 2025 của DPM là bao nhiêu?",
+      "claim_text": "| Nguyên liệu, vật liệu | 863.220.978.143 | (3.610.185) | 450.744.860.815 | (4.211.883) |",
+      "expected_status": "verified",
+      "expected_pages": [26]
+    },
+    {
+      "case_id": "cch-dpm-neg-01",
+      "ticker": "DPM",
+      "query_type": "mutated_numeric_negative",
+      "query": "Giá gốc nguyên liệu vật liệu cuối năm 2025 của DPM là bao nhiêu?",
+      "claim_text": "| Nguyên liệu, vật liệu | 863.220.978.144 | (3.610.185) | 450.744.860.815 | (4.211.883) |",
+      "expected_status": "not_found",
+      "expected_pages": []
+    }
+  ]
+}

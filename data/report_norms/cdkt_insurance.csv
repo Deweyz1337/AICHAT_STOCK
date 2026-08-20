@@ -1,0 +1,139 @@
+﻿name_vi,name_cn,name_tw
+TÀI SẢN,资产,資產
+A. TÀI SẢN NGẮN HẠN (100=110+120+130+140+150+190),A. 流动资产 (100 = 110 + 120 + 130 + 140 + 150 + 190),A. 流動資產 (100 = 110 + 120 + 130 + 140 + 150 + 190)
+I.   Tiền và các khoản tương đương tiền,I. 货币资金,I. 貨幣資金
+1. Tiền,1. 现金,1. 現金
+2. Các khoản tương đương tiền,2. 现金等价物,2. 現金等價物
+II.  Đầu tư tài chính ngắn hạn,II. 短期金融投资,II. 短期金融投資
+1. Chứng khoán kinh doanh,1. 交易性金融资产,1. 交易性金融資產
+2. Dự phòng giảm giá chứng khoán kinh doanh (*),2. 交易性金融资产减值准备 (*),2. 交易性金融資產減損準備 (*)
+3. Đầu tư nắm giữ đến ngày đáo hạn,3. 持有至到期投资,3. 持有至到期投資
+III. Các khoản phải thu ngắn hạn,III. 短期应收款项,III. 短期應收款項
+1. Phải thu ngắn hạn của khách hàng,1. 客户短期应收款,1. 客戶短期應收款
+1.1. Phải thu về hợp đồng bảo hiểm,1.1. 保险合同应收款,1.1. 保險契約應收款
+1.2. Phải thu khác của khách hàng,1.2. 客户其他应收款,1.2. 客戶其他應收款
+2. Trả trước cho người bán ngắn hạn,2. 短期预付供应商款,2. 短期預付供應商款
+3. Phải thu nội bộ ngắn hạn,3. 内部短期应收款,3. 內部短期應收款
+4. Phải thu về cho vay ngắn hạn,4. 短期贷款应收款,4. 短期貸款應收款
+5. Phải thu ngắn hạn khác,5. 其他短期应收款,5. 其他短期應收款
+6. Dự phòng phải thu ngắn hạn khó đòi (*),6. 短期应收款坏账准备 (*),6. 短期應收款壞帳準備 (*)
+7. Tài sản thiếu chờ xử lý,7. 待处理资产短缺,7. 待處理資產短缺
+8. Phải thu theo tiến độ kế hoạch hợp đồng xây dựng,8. 按建造合同进度应收款,8. 依建造合約進度應收款
+IV. Hàng tồn kho,IV. 存货,IV. 存貨
+1. Hàng tồn kho,1. 存货,1. 存貨
+2. Dự phòng giảm giá hàng tồn kho,2. 存货跌价准备,2. 存貨跌價準備
+V. Tài sản ngắn hạn khác,V. 其他流动资产,V. 其他流動資產
+1. Chi phí trả trước ngắn hạn,1. 短期预付费用,1. 短期預付費用
+1.1. Chi phí hoa hồng chưa phân bổ,1.1. 未摊销佣金费用,1.1. 未攤提佣金費用
+1.2. Chi phí trả trước ngắn hạn khác,1.2. 其他短期预付费用,1.2. 其他短期預付費用
+2. Thuế GTGT còn được khấu trừ,2. 待抵扣增值税,2. 待抵扣增值稅
+3. Thuế và các khoản khác phải thu của nhà nước,3. 应收税费及其他政府款项,3. 應收稅費及其他政府款項
+4. Giao dịch mua bán lại trái phiếu Chính phủ,4. 政府债券回购交易,4. 政府公債回購交易
+5. Tài sản ngắn hạn khác,5. 其他流动资产,5. 其他流動資產
+VIII. Tài sản tái bảo hiểm,VIII. 再保险资产,VIII. 再保險資產
+1. Dự phòng phí nhượng tái bảo hiểm,1. 分出再保险保费准备金,1. 分出再保險保費準備金
+2. Dự phòng bồi thường nhượng tái bảo hiểm,2. 分出再保险赔款准备金,2. 分出再保險賠償準備金
+B. TÀI SẢN DÀI HẠN (200=210+220+240+250+260+270),B. 非流动资产 (200 = 210 + 220 + 240 + 250 + 260 + 270),B. 非流動資產 (200 = 210 + 220 + 240 + 250 + 260 + 270)
+I. Các khoản phải thu dài hạn,I. 长期应收款项,I. 長期應收款項
+1. Phải thu dài hạn của khách hàng,1. 客户长期应收款,1. 客戶長期應收款
+2. Trả trước cho người bán dài hạn,2. 长期预付供应商款,2. 長期預付供應商款
+3. Vốn kinh doanh ở các đơn vị trực thuộc,3. 下属单位经营资金,3. 下屬單位經營資金
+4.  Phải thu dài hạn nội bộ,4. 内部长期应收款,4. 內部長期應收款項
+5. Phải thu về cho vay dài hạn,5. 长期贷款应收款,5. 長期貸款應收款
+6. Phải thu dài hạn khác,6. 其他长期应收款,6. 其他長期應收款
+6.1 Ký quỹ bảo hiểm,6.1 保险保证金,6.1 保險保證金
+6.2. Phải thu dài hạn khác,6.2 其他长期应收款,6.2 其他長期應收款
+7. Dự phòng phải thu dài hạn khó đòi,7. 长期应收款坏账准备,7. 長期應收款壞帳準備
+II. Tài sản cố định,II. 固定资产,II. 固定資產
+1. Tài sản cố định hữu hình,1. 有形固定资产,1. 有形固定資產
+- Nguyên giá,- 原值,- 原值
+- Giá trị hao mòn lũy kế,- 累计折旧,- 累計折舊
+2. Tài sản cố định thuê tài chính,2. 融资租赁固定资产,2. 融資租賃固定資產
+- Nguyên giá,- 原值,- 原值
+- Giá trị hao mòn lũy kế,- 累计折旧,- 累計折舊
+3. Tài sản cố định vô hình,3. 无形资产,3. 無形資產
+- Nguyên giá,- 原值,- 原值
+- Giá trị hao mòn lũy kế,- 累计摊销,- 累計攤銷
+III. Bất động sản đầu tư,III. 投资性房地产,III. 投資性房地產
+- Nguyên giá,- 原值,- 原值
+- Giá trị hao mòn lũy kế,- 累计折旧,- 累計折舊
+IV. Tài sản dở dang dài hạn,IV. 长期在建资产,IV. 長期在建資產
+1. Chi phí xây dựng cơ bản dở dang,1. 在建工程成本,1. 在建工程成本
+V. Đầu tư tài chính dài hạn,V. 长期金融投资,V. 長期金融投資
+1. Đầu tư vào công ty con,1. 对子公司投资,1. 對子公司投資
+"2. Đầu tư vào công ty liên kết, liên doanh",2. 对联营和合营企业投资,2. 對聯營和合營企業投資
+3. Đầu tư góp vốn vào đơn vị khác,3. 对其他单位投资,3. 對其他單位投資
+4. Dự phòng đầu tư tài chính dài hạn,4. 长期金融投资减值准备,4. 長期金融投資減損準備
+5. Đầu tư nắm giữ đến ngày đáo hạn,5. 持有至到期投资,5. 持有至到期投資
+6. Đầu tư dài hạn khác,6. 其他长期投资,6. 其他長期投資
+VI. Tài sản dài hạn khác,VI. 其他非流动资产,VI. 其他非流動資產
+1. Chi phí trả trước dài hạn,1. 长期预付费用,1. 長期預付費用
+2. Tài sản thuế thu nhập hoãn lại,2. 递延所得税资产,2. 遞延所得稅資產
+"3. Thiết bị, vật tư, phụ tùng thay thế dài hạn",3. 长期备品备件及替换设备,3. 長期備品零件及替換設備
+4. Tài sản dài hạn khác,4. 其他非流动资产,4. 其他非流動資產
+5. Lợi thế thương mại,5. 商誉,5. 商譽
+VII. Lợi thế thương mại (áp dụng trước năm 2015),VII. 商誉 (适用于2015年之前),VII. 商譽 (適用於2015年以前)
+VIII. Tài sản tài khoản riêng,VIII. 独立账户资产,VIII. 獨立帳戶資產
+TỔNG CỘNG TÀI SẢN (270=100+200),资产总计 (270 = 100 + 200),資產總計 (270 = 100 + 200)
+NGUỒN VỐN,资金来源,資金來源
+A. NỢ PHẢI TRẢ (300=210+330),A. 负债 (300 = 210 + 330),A. 負債 (300 = 210 + 330)
+I. Nợ ngắn hạn,I. 短期负债,I. 短期負債
+1. Vay và nợ ngắn hạn,1. 短期借款,1. 短期借款
+2. Phải trả người bán ngắn hạn,2. 短期应付款项,2. 短期應付款項
+2.1. Phải trả về hợp đồng bảo hiểm,2.1. 保险合同应付款,2.1. 保險合約應付款
+2.2. Phải trả khác cho người bán,2.2. 供应商其他应付款,2.2. 供應商其他應付款
+3. Người mua trả tiền trước ngắn hạn,3. 客户短期预收款,3. 客戶短期預收款項
+4. Thuế và các khoản phải nộp Nhà nước,4. 应交税费,4. 應交稅費
+5. Phải trả công nhân viên,5. 应付职工薪酬,5. 應付職工薪酬
+6. Chi phí phải trả ngắn hạn,6. 短期预提费用,6. 短期預提費用
+7. Phải trả nội bộ ngắn hạn,7. 内部短期应付款,7. 內部短期應付款
+8. Phải trả ngắn hạn khác,8. 其他短期应付款,8. 其他短期應付款項
+9. Doanh thu hoa hồng chưa được hưởng,9. 未赚取佣金收入,9. 未賺取佣金收入
+10. Dự phòng phải trả ngắn hạn,10. 短期预提负债,10. 短期預提負債
+11. Quỹ khen thưởng phúc lợi,11. 奖励福利基金,11. 獎勵福利基金
+12. Giao dịch mua bán lại trái phiếu Chính phủ,12. 政府债券回购交易,12. 政府公債回購交易
+13. Dự phòng nghiệp vụ,13. 业务准备金,13. 業務準備金
+13.1. Dự phòng phí bảo hiểm gốc và nhận tái bảo hiểm,13.1. 原保险及分入再保险未到期责任准备金,13.1. 原保險及分入再保險未到期責任準備金
+13.2. Dự phòng bồi thường bảo hiểm gốc và nhận tái bảo hiểm,13.2. 原保险及分入再保险未决赔款准备金,13.2. 原保險及分入再保險未決賠款準備金
+13.3. Dự phòng dao động lớn,13.3. 巨灾风险准备金,13.3. 巨災風險準備金
+13.4 Dự phòng toán học,13.4 数学准备金,13.4 數學準備金
+13.5. Dự phòng chia lãi,13.5. 红利准备金,13.5. 紅利準備金
+13.6. Dự phòng bảo đảm cân đối,13.6. 平衡保障准备金,13.6. 平衡保障準備金
+14. Doanh thu chưa thực hiện ngắn hạn,14. 短期递延收入,14. 短期遞延收入
+15. Phải trả theo tiến độ kế hoạch hợp đồng xây dựng,15. 按建造合同进度应付款,15. 依建造合約進度應付款
+II. Nợ dài hạn,II. 长期负债,II. 長期負債
+1. Phải trả người bán dài hạn,1. 长期应付款项,1. 長期應付款項
+2. Phải trả nội bộ dài hạn,2. 内部长期应付款,2. 內部長期應付款項
+3. Phải trả dài hạn khác,3. 其他长期应付款,3. 其他長期應付款項
+4. Vay và nợ thuê tài chính dài hạn,4. 长期借款及租赁负债,4. 長期借款及租賃負債
+5. Thuế thu nhập hoãn lại phải trả,5. 递延所得税负债,5. 遞延所得稅負債
+6. Dự phòng trợ cấp mất việc làm,6. 辞退福利准备,6. 辭退福利準備
+7. Dự phòng phải trả dài hạn,7. 长期预提负债,7. 長期預提負債
+8. Doanh thu chưa thực hiện dài hạn,8. 长期递延收入,8. 長期遞延收入
+9. Quỹ phát triển khoa học và công nghệ,9. 科学技术发展基金,9. 科學技術發展基金
+III. Công nợ tài khoản riêng,III. 独立账户负债,III. 獨立帳戶負債
+B. VỐN CHỦ SỞ HỮU (400=410+430),B. 所有者权益 (400 = 410 + 430),B. 所有者權益 (400 = 410 + 430)
+I. Vốn chủ sở hữu,I. 所有者权益,I. 所有者權益
+1. Vốn góp của chủ sở hữu,1. 所有者投入资本,1. 所有者投入資本
+- Cổ phiếu phổ thông có quyền biểu quyết,- 有表决权普通股,- 有表決權普通股
+- Cổ phiếu ưu đãi,- 优先股,- 優先股
+2. Thặng dư vốn cổ phần,2. 资本公积,2. 資本公積
+3. Vốn khác của chủ sở hữu,3. 其他所有者权益,3. 其他所有者權益
+4. Cổ phiếu quỹ,4. 库存股,4. 庫存股
+5. Chênh lệch đánh giá lại tài sản,5. 资产重估差额,5. 資產重估差額
+6. Chênh lệch tỷ giá hối đoái,6. 汇兑差额,6. 匯兌差額
+7. Quỹ đầu tư phát triển,7. 发展投资基金,7. 發展投資基金
+8. Quỹ dự phòng tài chính,8. 财务准备金,8. 財務準備金
+9. Quỹ dự trữ bắt buộc,9. 强制储备基金,9. 強制儲備基金
+10. Quỹ khác thuộc vốn chủ sở hữu,10. 其他所有者权益基金,10. 其他所有者權益基金
+11. Lợi nhuận sau thuế chưa phân phối,11. 未分配利润,11. 未分配利潤
+- LNST chưa phân phối lũy kế đến cuối kỳ trước,- 截至上期末累计未分配利润,- 截至上期末累計未分配利潤
+- LNST chưa phân phối kỳ này,- 本期未分配利润,- 本期未分配利潤
+12. Lợi ích cổ đông không kiểm soát,12. 非控制性权益,12. 非控制性權益
+13. Nguồn vốn đầu tư XDCB,13. 基本建设投资资金来源,13. 基本建設投資資金來源
+14. Quỹ hỗ trợ sắp xếp doanh nghiệp,14. 企业重组支持基金,14. 企業重組支持基金
+II. Nguồn kinh phí và quỹ khác,II. 其他经费及基金,II. 其他經費及基金
+1. Nguồn kinh phí,1. 经费来源,1. 經費來源
+2. Nguồn kinh phí đã hình thành TSCĐ,2. 已形成固定资产的经费来源,2. 已形成固定資產的經費來源
+C. LỢI ÍCH CỦA CỔ ĐÔNG KHÔNG KIỂM SOÁT,C. 非控制性权益,C. 非控制性權益
+TỔNG CỘNG NGUỒN VỐN (440=300+400+500),资金来源总计 (440 = 300 + 400 + 500),資金來源總計 (440 = 300 + 400 + 500)

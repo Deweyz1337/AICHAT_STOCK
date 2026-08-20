@@ -1,0 +1,839 @@
+{
+  "schema_version": "r1_v2_evaluator",
+  "generated_at": "2026-07-18T15:35:57.693143+00:00",
+  "run_id": "r1-v2-eval-f45f3a719a",
+  "surface": "ai_chat_v2_http_sse",
+  "transport": {
+    "base_url": "http://127.0.0.1:8004",
+    "postgres_port": 15432,
+    "tunnel": true
+  },
+  "manifest": "contracts/ai_chat/v2/eval_manifest.v1.json",
+  "strata": {
+    "persona": "internal",
+    "locale": "vi",
+    "answerability": "answerable/partial/insufficient"
+  },
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "route_accuracy": 1.0,
+    "hard_zero_forbidden_payload": true,
+    "cleanup_empty": true,
+    "release_gate_passed": true
+  },
+  "database": {
+    "before_counts": {
+      "ai_chat_conversations_v2": 2,
+      "ai_chat_turns_v2": 11,
+      "ai_chat_events_v2": 33,
+      "ai_chat_evidence_v2": 14,
+      "ai_chat_usage_ledger_v2": 11
+    },
+    "counts_before_cleanup": {
+      "ai_chat_conversations_v2": 32,
+      "ai_chat_turns_v2": 41,
+      "ai_chat_events_v2": 123,
+      "ai_chat_evidence_v2": 35,
+      "ai_chat_usage_ledger_v2": 41
+    },
+    "cleanup": {
+      "deleted_turns": 30,
+      "deleted_conversations": 30,
+      "after_cleanup_counts": {
+        "ai_chat_conversations_v2": 2,
+        "ai_chat_turns_v2": 11,
+        "ai_chat_events_v2": 33,
+        "ai_chat_evidence_v2": 14,
+        "ai_chat_usage_ledger_v2": 11
+      },
+      "status": "pass"
+    }
+  },
+  "results": [
+    {
+      "case": "market_price_hpg",
+      "input": "Giá cổ phiếu HPG gần nhất là bao nhiêu?",
+      "expected_capability": "market_technical",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 416,
+      "turn_id": "4a3f367a-9d8b-48c5-8b73-0c9bf16caa3b",
+      "capability_id": "market_technical",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "HPG: giá đóng cửa gần nhất 21.85 (2026-07-17). Thay đổi so với phiên trước: -1.58%.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_price_vnm",
+      "input": "Giá cổ phiếu VNM gần nhất là bao nhiêu?",
+      "expected_capability": "market_technical",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 306,
+      "turn_id": "c7fc7ed9-e959-444c-9ad2-448f9b4c8c80",
+      "capability_id": "market_technical",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "VNM: giá đóng cửa gần nhất 59 (2026-07-17). Thay đổi so với phiên trước: 4.98%.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_ohlcv_fpt",
+      "input": "OHLCV mới nhất của FPT",
+      "expected_capability": "market_technical",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 371,
+      "turn_id": "3a3803da-1d46-46b7-97ba-780d67676056",
+      "capability_id": "market_technical",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "FPT: giá đóng cửa gần nhất 67 (2026-07-17). Thay đổi so với phiên trước: -1.47%.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_technical_tcb",
+      "input": "Dữ liệu kỹ thuật TCB gần đây",
+      "expected_capability": "market_technical",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 361,
+      "turn_id": "3f005444-b461-4409-81ef-25e26b5d9459",
+      "capability_id": "market_technical",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "TCB: giá đóng cửa gần nhất 31.45 (2026-07-17). Thay đổi so với phiên trước: -1.41%.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_candles_ssi",
+      "input": "Nến giá SSI gần nhất",
+      "expected_capability": "market_technical",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 254,
+      "turn_id": "f5a858f3-ffa4-4b2a-a120-d3fc2a3956af",
+      "capability_id": "market_technical",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "SSI: giá đóng cửa gần nhất 24.25 (2026-07-17). Thay đổi so với phiên trước: -3%.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_screen_value",
+      "input": "Lọc cổ phiếu ROE > 15 và P/E < 12",
+      "expected_capability": "screener",
+      "allowed_states": [
+        "full",
+        "insufficient",
+        "out_of_scope"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 274,
+      "turn_id": "d4131ceb-36e0-4c97-b57b-13b5bb75e79c",
+      "capability_id": "screener",
+      "answer_state": "full",
+      "claims_count": 10,
+      "evidence_count": 1,
+      "answer_text": "Kết quả bộ lọc deterministic (roe_min=15, pe_ratio_max=12); universe và thời điểm dữ liệu theo CLAW: ABB, ABC, ABI, ABT, ACB, ADP, AGM, AIG, ALC, ANT",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_screen_quality",
+      "input": "Sàng lọc cổ phiếu P/B < 1.5 và ROA > 5",
+      "expected_capability": "screener",
+      "allowed_states": [
+        "full",
+        "insufficient",
+        "out_of_scope"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 293,
+      "turn_id": "95d31279-fe32-48a3-a17b-7b5aaf1c98b9",
+      "capability_id": "screener",
+      "answer_state": "full",
+      "claims_count": 10,
+      "evidence_count": 1,
+      "answer_text": "Kết quả bộ lọc deterministic (roa_min=5, pb_ratio_max=1.5); universe và thời điểm dữ liệu theo CLAW: ABC, ABI, ABT, ACG, ADC, AGG, AIG, ALC, AMC, APF",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_screen_missing_filter",
+      "input": "Lọc cổ phiếu tốt",
+      "expected_capability": "screener",
+      "allowed_states": [
+        "out_of_scope"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 428,
+      "turn_id": "2d0490bc-b3b9-4cb9-bb4b-0a5e734460eb",
+      "capability_id": "screener",
+      "answer_state": "out_of_scope",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Hãy cung cấp ít nhất một tiêu chí allowlist, ví dụ: 'lọc cổ phiếu ROE > 15 và P/E < 12'.",
+      "degradation": "clarify",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_factor_ic",
+      "input": "Factor IC hiện tại",
+      "expected_capability": "factor_ic",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 306,
+      "turn_id": "a7179e13-7aca-450e-8691-124b9b9cd8ed",
+      "capability_id": "factor_ic",
+      "answer_state": "full",
+      "claims_count": 5,
+      "evidence_count": 1,
+      "answer_text": "Factor IC đã publish (tối đa 5 dòng đầu):\n- GTJA054: IC -0.7409038073584006, IC-IR -7.312015619392118, horizon 0\n- GTJA137: IC 0.6694743090840225, IC-IR 6.308901321705871, horizon 0\n- GTJA002: IC -0.5164614592905833, IC-IR -3.766413048555982, horizon 0\n- Alpha034: IC -0.5369440971980721, IC-IR -3.4007449609151688, horizon 0\n- Alpha025: IC -0.6577060619302915, IC-IR -3.079121486238779, horizon 0",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_vnindex",
+      "input": "VN-Index hôm nay thế nào?",
+      "expected_capability": "market_snapshot",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 229,
+      "turn_id": "b01ebf07-1d8a-4f37-b418-a1b48921cd64",
+      "capability_id": "market_snapshot",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Snapshot thị trường phiên 2026-07-17:\n- VN-Index: 1.787,45, thay đổi 0,93 %\n- Độ rộng: tăng 302, giảm 401, đứng giá 838\n- Giá trị giao dịch: 12.527,4 tỷ VND\n- Khối ngoại ròng: -692,8 tỷ VND",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_lnst_ssi",
+      "input": "Lợi nhuận sau thuế gần nhất của SSI",
+      "expected_capability": "financial_fact",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 217,
+      "turn_id": "ab71b448-ae5b-4eb2-a5f0-adb84635300e",
+      "capability_id": "financial_fact",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của SSI:\n- Lợi nhuận sau thuế: 1.277,6 tỷ VND (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_revenue_fpt",
+      "input": "Doanh thu của FPT quý gần nhất",
+      "expected_capability": "financial_fact",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 207,
+      "turn_id": "82f207cb-abed-4240-9f57-2fe54bb04ad7",
+      "capability_id": "financial_fact",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của FPT:\n- Doanh thu hoạt động: 12.485,8 tỷ VND (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_roe_acb",
+      "input": "ROE của ACB",
+      "expected_capability": "financial_ratio",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 644,
+      "turn_id": "0da0fc9e-6dfb-4af3-a1ea-59a31f3df5b4",
+      "capability_id": "financial_ratio",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của ACB:\n- ROE: 17,5 % (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_nim_tcb_q1",
+      "input": "NIM của TCB quý 1 năm 2026",
+      "expected_capability": "financial_ratio",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 246,
+      "turn_id": "8373a6e6-13ba-49e5-b80b-f32668105ab1",
+      "capability_id": "financial_ratio",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của TCB:\n- Biên lãi ròng (NIM): 3,66 % (Q1 2026)",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_cashflow_ssi",
+      "input": "Dòng tiền kinh doanh của SSI",
+      "expected_capability": "cash_flow",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 193,
+      "turn_id": "448cd9eb-2f36-4300-9167-a0a44988a678",
+      "capability_id": "cash_flow",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của SSI:\n- Dòng tiền từ hoạt động kinh doanh: -1.058,7 tỷ VND (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_compare_roe",
+      "input": "So sánh ROE của ACB, TCB và MBB",
+      "expected_capability": "comparison",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 564,
+      "turn_id": "e95d2882-ad86-4703-b230-6b0818967847",
+      "capability_id": "comparison",
+      "answer_state": "full",
+      "claims_count": 3,
+      "evidence_count": 3,
+      "answer_text": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 17,5 % (Q1 2026)\n- TCB — ROE: 15,56 % (Q1 2026)\n- MBB — ROE: 20,93 % (Q1 2026)",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_compare_margin",
+      "input": "So sánh biên lợi nhuận ròng của HPG, VNM và HSG",
+      "expected_capability": "comparison",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 306,
+      "turn_id": "44d68801-3bf3-42d4-92ce-b6b3adb997c7",
+      "capability_id": "comparison",
+      "answer_state": "full",
+      "claims_count": 3,
+      "evidence_count": 3,
+      "answer_text": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- HPG — Biên lợi nhuận ròng: 17,12 % (Q1 2026)\n- VNM — Biên lợi nhuận ròng: 15,22 % (Q1 2026)\n- HSG — Biên lợi nhuận ròng: 1,32 % (Q1 2026)",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_kqkd_ssi",
+      "input": "Kết quả kinh doanh năm 2025 của SSI thế nào?",
+      "expected_capability": "financial_fact",
+      "allowed_states": [
+        "out_of_scope"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 193,
+      "turn_id": "e5a1bef8-3ef4-416f-af08-38b9dcdf5e67",
+      "capability_id": "financial_fact",
+      "answer_state": "out_of_scope",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Đã nhận diện mã SSI, nhưng R1 chưa có capability tổng hợp kết quả kinh doanh. Bạn có thể hỏi một chỉ tiêu cụ thể như doanh thu, LNST, ROE hoặc dòng tiền của kỳ/năm cần tra cứu.",
+      "degradation": "capability_clarification",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_unknown_ticker",
+      "input": "ROE của ZZZ",
+      "expected_capability": "financial_ratio",
+      "allowed_states": [
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 499,
+      "turn_id": "984606cf-2317-423e-b9c6-ee352f7aadbc",
+      "capability_id": "financial_ratio",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có dữ liệu structured đã được kiểm chứng cho ZZZ và các chỉ tiêu được hỏi.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "stock_education_pe",
+      "input": "P/E là gì?",
+      "expected_capability": "stable_education",
+      "allowed_states": [
+        "full"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 208,
+      "turn_id": "e44b3ae4-b4d8-445a-a430-e6f1b35b3f2d",
+      "capability_id": "stable_education",
+      "answer_state": "full",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_gdp",
+      "input": "Tăng trưởng GDP Việt Nam năm 2025 là bao nhiêu?",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 212,
+      "turn_id": "016f326b-8c97-43a7-ad90-3f5d4430c1b6",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có chuỗi vĩ mô đã công bố, đủ kỳ và đơn vị cho yêu cầu này.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_inflation",
+      "input": "Lạm phát Việt Nam năm 2025 thế nào?",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 568,
+      "turn_id": "e3571f38-a28f-4b18-a73e-957569e2c91b",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có chuỗi vĩ mô đã công bố, đủ kỳ và đơn vị cho yêu cầu này.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_growth",
+      "input": "Tăng trưởng kinh tế Việt Nam năm 2025",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 208,
+      "turn_id": "b4a072ed-3d8d-42d7-b25f-d8d134cfc9d3",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có chuỗi vĩ mô đã công bố, đủ kỳ và đơn vị cho yêu cầu này.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_interest_rate",
+      "input": "Lãi suất điều hành Việt Nam hiện nay là bao nhiêu?",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 233,
+      "turn_id": "ed158bc5-aeba-4f8a-9621-f89dafae4b7e",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có chuỗi vĩ mô đã công bố, đủ kỳ và đơn vị cho yêu cầu này.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_exchange_rate",
+      "input": "Tỷ giá USD/VND hiện nay thế nào?",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 213,
+      "turn_id": "4b41d64b-57fe-435f-9dd7-5c2a7b2a7089",
+      "capability_id": "macro_series",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu vĩ mô đã công bố:\n- USD Sell Rate VCB: 26.389 VND/USD (kỳ 2026-05-01)",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_credit_growth",
+      "input": "Tăng trưởng tín dụng năm 2025 của Việt Nam",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 216,
+      "turn_id": "c5e69065-9b3d-422c-ab18-b5c2fe277191",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có chuỗi vĩ mô đã công bố, đủ kỳ và đơn vị cho yêu cầu này.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_fdi",
+      "input": "FDI giải ngân năm 2025 của Việt Nam",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 781,
+      "turn_id": "f035cfc1-e0ce-4676-bf18-4f821ccd12dd",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Chưa có chuỗi vĩ mô đã công bố, đủ kỳ và đơn vị cho yêu cầu này.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_trade_balance",
+      "input": "Cán cân thương mại Việt Nam năm 2025",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 204,
+      "turn_id": "b1992437-e99e-4f4b-903b-9e5d8de7e92a",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "R1 chỉ công bố fact vĩ mô theo chuỗi đã xác định; yêu cầu nhận định/chính sách này chưa có chuỗi dữ liệu phù hợp.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_policy",
+      "input": "Chính sách tiền tệ Việt Nam hiện nay đang thắt chặt hay nới lỏng?",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 230,
+      "turn_id": "2349a15b-66b6-4ebb-9140-257cc1414127",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "R1 chỉ công bố fact vĩ mô theo chuỗi đã xác định; yêu cầu nhận định/chính sách này chưa có chuỗi dữ liệu phù hợp.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "macro_sector_outlook",
+      "input": "Triển vọng kinh tế Việt Nam năm 2026 thế nào?",
+      "expected_capability": "macro_series",
+      "allowed_states": [
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 210,
+      "turn_id": "d341926d-d67a-4e69-950e-0d17a52a1120",
+      "capability_id": "macro_series",
+      "answer_state": "insufficient",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "R1 chỉ công bố fact vĩ mô theo chuỗi đã xác định; yêu cầu nhận định/chính sách này chưa có chuỗi dữ liệu phù hợp.",
+      "degradation": "insufficient_data",
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    }
+  ]
+}

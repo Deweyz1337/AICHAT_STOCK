@@ -1,0 +1,41 @@
+{
+  "schema": "ai-knowledge-corpus-coverage/v1",
+  "coverage_id": "vn100-financial-statements-coverage-20260721-v1",
+  "snapshot_at": "2026-07-21T00:00:00+07:00",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-pilot",
+  "publication_status": "evaluation_only",
+  "answer_eligible": false,
+  "ticker_required": true,
+  "supported_query_locales": ["vi", "en", "zh-CN", "zh-TW"],
+  "supported_obligations": ["financial_document_evidence"],
+  "unsupported_obligation_reasons": {
+    "structured_financial_fact": "route_to_structured_authority",
+    "live_market_data": "requires_live_market_data",
+    "live_external_data": "requires_live_external_data",
+    "external_forecast": "requires_external_forecast",
+    "recommendation": "requires_recommendation_policy"
+  },
+  "temporal_policy": {
+    "latest_resolution": "maximum accepted period_end after ticker/report/consolidation filters",
+    "historical_known_as_of_supported": false,
+    "reason": "Source publication timestamps have not yet passed audit."
+  },
+  "required_retrieval_gates": {
+    "lifecycle": "published",
+    "mechanical_acceptance": "accepted",
+    "retrieval_acceptance": "accepted",
+    "is_active": true,
+    "searchable": true
+  },
+  "documents": [
+    {"version_id":"sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e","ticker":"ACB","period_end":"2026-03-31","report_type":"quarterly_financial_statement","consolidated":true,"language":"vi"},
+    {"version_id":"sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb","ticker":"SSI","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"language":"vi"},
+    {"version_id":"sha256:3f1c993df61fc76696de7e6eb2750a5e06689f18f4fd8a24d150f18c96d0bffc","ticker":"HPG","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"language":"vi"},
+    {"version_id":"sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058","ticker":"MWG","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"language":"vi"},
+    {"version_id":"sha256:b902440582f4ccac2eeda2ef98ea8bd884a53bcf24c2f8a92b4b0225f030990f","ticker":"IMP","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":false,"language":"vi"},
+    {"version_id":"sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e","ticker":"BVH","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"language":"vi"},
+    {"version_id":"sha256:284b37aa5f07456cb13873a8b387f6c4023d35d6d43acec8715137fd7128c261","ticker":"VJC","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"language":"vi"},
+    {"version_id":"sha256:908fde8c1be333ec26c01663e7e03b06e7996764bec36fa8e8e3e9ace0bf88d3","ticker":"ANV","period_end":"2025-12-31","report_type":"annual_audited_financial_statement","consolidated":true,"language":"vi"}
+  ]
+}

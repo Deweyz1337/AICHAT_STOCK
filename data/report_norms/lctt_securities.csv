@@ -1,0 +1,268 @@
+﻿name_vi,name_cn,name_tw,component_name,component_name_cn,component_name_tw
+I. LƯU CHUYỂN TIỀN TỪ HOẠT ĐỘNG KINH DOANH CHỨNG KHOÁN,I. 证券经营活动产生的现金流量,I. 證券經營活動所產生的現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+1. Lợi nhuận trước thuế,1. 税前利润,1. 稅前利潤,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+2. Điều chỉnh cho các khoản,2. 调整项目,2. 調整項目,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Khấu hao tài sản cố định,- 固定资产折旧,- 固定資產折舊,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Các khoản lập dự phòng,- 各项准备金计提,- 各項準備金計提,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"- Lãi, lỗ chênh lệch tỷ giá hối đoái chưa thực hiện",- 未实现汇兑损益,- 未實現匯兌損益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"- Chi phí phải trả, chi phí trả trước",- 应付费用、预付费用,- 應付費用、預付費用,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"- Lãi, lỗ từ hoạt động đầu tư (đầu tư công ty con, liên doanh, liên kết)",- 投资活动损益（对子公司、合营、联营企业投资）,- 投資活動損益（對子公司、合營、聯營企業投資）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Chi phí lãi vay,- 利息支出,- 利息支出,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"- Lãi, lỗ do thanh lý TSCĐ",- 固定资产清理损益,- 固定資產清理損益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Thu nhập lãi vay và cổ tức,- 利息收入及股息收入,- 利息收入及股利收入,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Phân bổ lợi thế thương mại,- 商誉摊销,- 商譽攤銷,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Dự thu tiền lãi,- 应收利息,- 應收利息,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Điều chỉnh cho các khoản khác,- 其他调整项目,- 其他調整項目,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3. Tăng các chi phí phi tiền tệ,3. 非现金费用增加,3. 非現金費用增加,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ đánh giá giá trị các tài sản tài chính ghi nhận thông qua kết quả kinh doanh,- 以公允价值计量且其变动计入当期损益的金融资产估值损失,- 以公允價值計量且其變動計入當期損益的金融資產估價損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ đánh giá giá trị các công nợ tài chính ghi nhận thông qua kết quả kinh doanh,- 以公允价值计量且其变动计入当期损益的金融负债估值损失,- 以公允價值計量且其變動計入當期損益的金融負債估價損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ suy giảm giá trị Các khoản đầu tư nắm giữ đến ngày đáo hạn (HTM),- 持有至到期投资减值损失,- 持有至到期投資減損損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ suy giảm giá trị Các khoản cho vay,- 贷款减值损失,- 貸款減損損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ đánh giá giá trị các công cụ tài chính phái sinh,- 金融衍生工具估值损失,- 金融衍生性商品估價損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ từ thanh lý các tài sản tài chính sẵn sàng để bán,- 处置可供出售金融资产损失,- 處分可供出售金融資產損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ về ghi nhận chênh lệch đánh giá theo giá trị hợp lý TSTC sẵn sàng để bán AFS khi phân loại lại,- 可供出售金融资产重分类时公允价值变动确认的损失,- 可供出售金融資產重分類時公允價值變動確認的損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ đánh giá giá trị các công cụ tài chính phái sinh cho mục đích phòng ngừa rủi ro,- 用于风险对冲目的的金融衍生工具估值损失,- 用於風險對沖目的的金融衍生性商品估價損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ từ thanh lý tài sản cố định,- 固定资产清理损失,- 固定資產清理損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Suy giảm giá trị của các tài sản cố định,- 固定资产减值,- 固定資產減損,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"- Lỗ từ thanh lý các khoản đầu tư vào công ty con và công ty liên doanh, liên kết",- 处置对子公司及合营、联营企业投资损失,- 處分對子公司及合營、聯營企業投資損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Chi phí dự phòng suy giảm giá trị các khoản đầu tư tài chính dài hạn,- 长期金融投资减值准备计提,- 長期金融投資減損準備提列,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lỗ khác,- 其他损失,- 其他損失,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4. Giảm các doanh thu phi tiền tệ,4. 非现金收入减少,4. 非現金收入減少,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lãi đánh giá giá trị các tài sản tài chính ghi nhận thông qua kết quả kinh doanh,- 以公允价值计量且其变动计入当期损益的金融资产估值收益,- 以公允價值計量且其變動計入當期損益的金融資產估價收益,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Lãi đánh giá giá trị các công nợ tài chính thông qua kết quả kinh doanh,- 以公允价值计量且其变动计入当期损益的金融负债估值收益,- 以公允價值計量且其變動計入當期損益的金融負債估價收益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lãi từ thanh lý các tài sản tài chính sẵn sàng để bán,- 处置可供出售金融资产收益,- 處分可供出售金融資產收益,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Lãi về ghi nhận chênh lệch đánh giá theo giá trị hợp lý TSTC sẵn sàng để bán AFS khi phân loại lại,- 可供出售金融资产重分类时公允价值变动确认的收益,- 可供出售金融資產重分類時公允價值變動確認的收益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lãi đánh giá giá trị các công cụ tài chính phái sinh cho mục đích phòng ngừa,- 用于风险对冲目的的金融衍生工具估值收益,- 用於風險對沖目的的金融衍生工具估值收益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lãi từ thanh lý các khoản cho vay và phải thu,- 处置贷款及应收款项收益,- 處分貸款及應收款項收益,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Hoàn nhập chi phí dự phòng,- 准备金转回,- 準備金轉回,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"- Lãi từ thanh lý tài sản cố định, BĐSĐT",- 固定资产、投资性房地产清理收益,- 固定資產、投資性房地產清理收益,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"- Lãi từ thanh lý các khoản đầu tư vào công ty con và công ty liên doanh, liên kết",- 处置对子公司及合营、联营企业投资收益,- 處分對子公司及合營、聯營企業投資收益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Lãi khác,- 其他收益,- 其他收益,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+5. Thay đổi tài sản và nợ phải trả hoạt động,5. 营运资产和负债变动,5. 營運資產負債變動,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) tài sản tài chính ghi nhận thông qua lãi lỗ,- 以公允价值计量且其变动计入当期损益的金融资产增加（减少）,- 以公允價值計量且其變動計入當期損益的金融資產增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) các khoản đầu tư giữ đến ngày đáo hạn,- 持有至到期投资增加（减少）,- 持有至到期投資增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"- Tăng, giảm các khoản cho vay khách hàng",- 客户贷款增加/减少,- 客戶貸款增加/減少,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) tài sản tài chính sẵn sàng để bán,- 可供出售金融资产增加（减少）,- 可供出售金融資產增加（減少）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tăng (giảm) các khoản phải thu,- 应收款项增加（减少）,- 應收款項增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) vay và nợ thuê tài sản tài chính,- 金融资产借款及租赁负债增加（减少）,- 金融資產借款及租賃負債增加（減少）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tăng (giảm) vay tài sản tài chính,- 金融资产借款增加（减少）,- 金融資產借款增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) Trái phiếu chuyển đổi - Cấu phần nợ,- 可转换债券-负债成分增加（减少）,- 可轉換債券-負債成分增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) Trái phiếu phát hành,- 发行债券增加（减少）,- 發行債券增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) vay Quỹ Hỗ trợ thanh toán,- 支付支持基金借款增加（减少）,- 支付支持基金借款增加（減少）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+6. Lợi nhuận từ hoạt động kinh doanh trước thay đổi vốn lưu động,6. 营运资本变动前的经营活动利润,6. 營運資本變動前的經營活動利潤,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(-) Tăng, (+) giảm phải thu bán các tài sản tài chính","(-) 增加, (+) 减少 出售金融资产应收款","(-) 增加, (+) 減少 出售金融資產應收款",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(-) Tăng, (+) giảm phải thu tiền lãi các tài sản tài chính","(-) 增加, (+) 减少 金融资产利息应收款","(-) 增加, (+) 減少 金融資產利息應收款",Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"(-) Tăng, (+) giảm các khoản phải thu các dịch vụ CTCK cung cấp","(-) 增加, (+) 减少 证券公司提供服务的应收款项","(-) 增加, (+) 減少 證券公司提供服務的應收款項",Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"(-) Tăng, (+) giảm các khoản phải thu về lỗi giao dịch chứng khoán","(-) 增加, (+) 减少 证券交易差错应收款","(-) 增加, (+) 減少 證券交易差錯應收款",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(-) Tăng, (+) giảm các khoản phải thu khác","(-) 增加, (+) 减少 其他应收款项","(-) 增加, (+) 減少 其他應收款項",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng (giảm) các tài sản khác,- 其他资产增加（减少）,- 其他資產增加（減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"- Tăng, giảm các khoản phải trả (Không kể lãi vay phải trả, thuế thu nhập doanh nghiệp phải nộp)",- 应付款项增加/减少（不含应付利息、应交企业所得税）,- 應付款項增加/減少（不含應付利息、應繳企業所得稅）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"- Tăng, giảm chi phí trả trước",- 预付费用增加/减少,- 預付費用增加/減少,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Thuế thu nhập doanh nghiệp đã nộp,- 已缴纳企业所得税,- 已繳交企業所得稅,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền lãi vay đã trả,- 已付利息,- 已付利息,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"(+) Tăng, (-) giảm phải trả cho người bán","(+) 增加, (-) 减少 应付供应商款","(+) 增加, (-) 減少 應付供應商款",Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"(+) Tăng, (-) giảm phải trả Tổ chức phát hành chứng khoán","(+) 增加, (-) 减少 应付证券发行机构款项","(+) 增加, (-) 減少 應付證券發行機構款項",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(+) Tăng, (-) giảm các khoản trích nộp phúc lợi nhân viên","(+) 增加, (-) 减少 应付职工福利费","(+) 增加, (-) 減少 應付職工福利費",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(+) Tăng, (-) giảm thuế và các khoản phải nộp Nhà nước","(+) 增加, (-) 减少 应交税费","(+) 增加, (-) 減少 應繳稅費",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(+) Tăng, (-) giảm phải trả người lao động","(+) 增加, (-) 减少 应付职工薪酬","(+) 增加, (-) 減少 應付職工薪酬",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tăng/ giảm các khoản phải trả về lỗi giao dịch các TSTC,- 金融资产交易差错应付款项增加/减少,- 金融資產交易錯誤應付款項增加/減少,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(+) Tăng, (-) giảm phải trả, phải nộp khác","(+) 增加, (-) 减少 其他应付应缴款项","(+) 增加, (-) 減少 其他應付應繳款項",Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"(+) Tăng, (-) giảm Thuế TNDN CTCK đã nộp","(+) 增加, (-) 减少 已缴纳证券公司企业所得税","(+) 增加, (-) 減少 已繳納證券公司企業所得稅",Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"- Tăng, giảm hàng tồn kho (Tăng/giảm chứng khoán tự doanh)",- 存货增加/减少（自营证券增加/减少）,- 存貨增加/減少（自營證券增加/減少）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tiền thu khác từ hoạt động kinh doanh,- 经营活动收到的其他现金,- 經營活動收到的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền chi khác cho hoạt động kinh doanh,- 经营活动支付的其他现金,- 經營活動支付的其他現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Lưu chuyển tiền thuần từ hoạt động kinh doanh chứng khoán,证券经营活动产生的现金流量净额,證券經營活動產生的現金流量淨額,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+II. LƯU CHUYỂN TIỀN TỪ HOẠT ĐỘNG ĐẦU TƯ,II. 投资活动产生的现金流量,II. 投資活動產生的現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"1. Tiền chi để mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác",1. 购建固定资产和其他长期资产支付的现金,1. 購建固定資產及其他長期資產支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"2. Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác",2. 处置固定资产和其他长期资产收回的现金,2. 處分固定資產及其他長期資產收回的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"3. Tiền chi cho vay, mua các công cụ nợ của đơn vị khác",3. 对外提供贷款、购买其他单位债务工具支付的现金,3. 對外提供貸款、購買其他單位債務工具所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"4. Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác",4. 收回对外贷款、出售其他单位债务工具收到的现金,4. 收回對外貸款、出售其他單位債務工具所收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"5. Tiền chi đầu tư vốn vào công ty con, công ty liên doanh, liên kết và đầu tư khác",5. 投资支付现金（对子公司、合营、联营企业及其他投资）,5. 投資支付現金（對子公司、合營、聯營企業及其他投資）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"6. Tiền thu thanh lý các khoản đầu tư vào công ty con, công ty liên doanh, liên kết và đầu tư khác",6. 处置对子公司、合营、联营企业及其他投资收回的现金,6. 處分對子公司、合營、聯營企業及其他投資收回的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+7. Tiền thu về cổ tức và lợi nhuận được chia,7. 收到股利和利润分成,7. 收到股利和利潤分成,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+8. Mua lại khoản góp vốn của cổ đông thiểu số trong công ty con,8. 购买子公司少数股权支付的现金,8. 購買子公司少數股權所支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+9. Tiền thu khác từ hoạt động đầu tư,9. 投资活动收到的其他现金,9. 投資活動收到的其他現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+10. Tiền chi khác từ hoạt động đầu tư,10. 投资活动支付的其他现金,10. 投資活動支付的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Lưu chuyển tiền thuần từ hoạt động đầu tư,投资活动产生的现金流量净额,投資活動產生的現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+III. LƯU CHUYỂN TIỀN TỪ HOẠT ĐỘNG TÀI CHÍNH,III. 筹资活动产生的现金流量,III. 籌資活動所產生的現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"1. Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu",1. 吸收所有者投资收到的现金（发行股票）,1. 吸收所有者投資收到的現金（發行股票）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"2. Tiền chi trả vốn góp cho các chủ sở hữu, mua lại cổ phiếu quỹ",2. 向所有者支付投资款、回购库存股支付的现金,2. 向所有者支付投資款、回購庫存股支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3. Tiền vay gốc,3. 取得借款收到的现金,3. 取得借款收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3.1. Tiền vay Quỹ Hỗ trợ thanh toán,3.1. 取得支付支持基金借款收到的现金,3.1. 取得支付支持基金借款收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+3.2. Tiền vay khác,3.2. 取得其他借款收到的现金,3.2. 取得其他借款收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4. Tiền chi trả nợ gốc vay,4. 偿还借款本金支付的现金,4. 償還借款本金所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+4.1. Tiền chi trả gốc vay Quỹ Hỗ trợ thanh toán,4.1. 偿还支付支持基金借款本金支付的现金,4.1. 償還支付支持基金借款本金所支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4.2. Tiền chi trả nợ gốc vay tài sản tài chính,4.2. 偿还金融资产借款本金支付的现金,4.2. 償還金融資產借款本金所支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4.3. Tiền chi trả gốc nợ vay khác,4.3. 偿还其他借款本金支付的现金,4.3. 償還其他借款本金所支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+5. Tiền chi trả nợ thuê tài chính,5. 偿还租赁负债支付的现金,5. 償還租賃負債所支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"6. Cổ tức, lợi nhuận đã trả cho chủ sở hữu",6. 向所有者分配股利、利润支付的现金,6. 分配股利、利潤支付給所有者的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+7. Tiền thu khác từ hoạt động tài chính,7. 筹资活动收到的其他现金,7. 籌資活動收到的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+8. Tiền chi khác từ hoạt động tài chính,8. 筹资活动支付的其他现金,8. 籌資活動支付的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Lưu chuyển tiền thuần từ hoạt động tài chính,筹资活动产生的现金流量净额,籌資活動產生的現金流量淨額,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+IV. Lưu chuyển tiền thuần trong kỳ,IV. 本期现金及现金等价物净增加额,IV. 本期現金及現金等價物淨增加額,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+V. Tiền và tương đương tiền đầu kỳ,V. 期初现金及现金等价物,V. 期初現金及現金等價物,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Tiền gửi ngân hàng đầu kỳ:,期初银行存款：,期初銀行存款：,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tiền gửi ngân hàng cho hoạt động CTCK,- 证券公司业务银行存款,- 證券公司業務銀行存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Các khoản tương đương tiền,- 现金等价物,- 現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ (đầu kỳ),- 汇率变动对现金及现金等价物的影响（期初）,- 匯率變動對現金及現金等價物的影響（期初）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,汇率变动对现金及现金等价物的影响,匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Tiền và tương đương tiền cuối kỳ,期末现金及现金等价物,期末現金及現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tiền gửi ngân hàng cuối kỳ:,期末银行存款：,期末銀行存款：,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Tiền gửi ngân hàng cho hoạt động CTCK,- 证券公司业务银行存款,- 證券公司業務銀行存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Các khoản tương đương tiền,- 现金等价物,- 現金等價物,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+- Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ (cuối kỳ),- 汇率变动对现金及现金等价物的影响（期末）,- 匯率變動對現金及現金等價物的影響（期末）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"PHẦN LƯU CHUYỂN TIỀN TỆ HOẠT ĐỘNG MÔI GIỚI, ỦY THÁC CỦA KHÁCH HÀNG",客户经纪、委托业务现金流量部分,客戶經紀、委託業務現金流量部分,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"I. Lưu chuyển tiền hoạt động môi giới, ủy thác của khách hàng",I. 客户经纪、委托业务现金流量,I. 客戶經紀、委託業務現金流量,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+1. Tiền thu bán chứng khoán môi giới cho khách hàng,1. 代客户卖出证券收到的现金,1. 代客戶賣出證券收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+2. Tiền chi mua chứng khoán môi giới cho khách hàng,2. 代客户买入证券支付的现金,2. 代客戶買進證券支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+3. Tiền thu bán chứng khoán ủy thác của khách hàng,3. 卖出客户委托证券收到的现金,3. 賣出客戶委託證券收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+4. Tiền chi bán chứng khoán ủy thác của khách hàng,4. 卖出客户委托证券支付的现金,4. 賣出客戶委託證券支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+5. Thu tiền từ tài khoản vãng lai của khách hàng,5. 从客户往来账户收到的现金,5. 從客戶往來帳戶收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+6. Chi tiền từ tài khoản vãng lai của khách hàng,6. 从客户往来账户支付的现金,6. 從客戶往來帳戶支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+7. Thu vay Quỹ Hỗ trợ thanh toán,7. 收到支付支持基金借款,7. 收到支付支持基金借款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+8. Chi trả vay Quỹ Hỗ trợ thanh toán,8. 偿还支付支持基金借款,8. 償還支付支持基金借款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+9. Nhận tiền gửi để thanh toán giao dịch chứng khoán của khách hàng,9. 收到客户用于证券交易结算的存款,9. 收到客戶用於證券交易結算的存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+10. Tiền gửi ký quỹ của NĐT tại VSD,10. 投资者在越南证券存管公司的保证金存款,10. 投資者在越南證券存管公司的保證金存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+11. Chi trả thanh toán giao dịch chứng khoán của khách hàng,11. 支付客户证券交易结算款,11. 支付客戶證券交易結算款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+12. Nhận tiền gửi của Nhà đầu tư cho hoạt động ủy thác đầu tư của khách hàng,12. 收到投资者用于客户委托投资活动的存款,12. 收到投資者用於客戶委託投資活動的存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+13. Chi trả cho hoạt động ủy thác đầu tư của khách hàng,13. 支付客户委托投资活动款项,13. 支付客戶委託投資活動款項,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+14. Chi trả phí lưu ký chứng khoán của khách hàng,14. 支付客户证券托管费,14. 支付客戶證券託管費,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+15. Thu lỗi giao dịch chứng khoán,15. 收到证券交易差错款,15. 收到證券交易錯誤款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+16. Chi lỗi giao dịch chứng khoán,16. 支付证券交易差错款,16. 支付證券交易差錯款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+17. Tiền thu của Tổ chức phát hành chứng khoán,17. 收到证券发行机构款项,17. 收到證券發行機構款項,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+18. Tiền chi trả Tổ chức phát hành chứng khoán,18. 支付证券发行机构款项,18. 支付證券發行機構款項,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"19. Tiền thu khác từ hoạt động môi giới, ủy thác của khách hàng",19. 客户经纪、委托业务收到的其他现金,19. 客戶經紀、委託業務收到的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"20. Tiền chi khác từ hoạt động môi giới, ủy thác của khách hàng",20. 客户经纪、委托业务支付的其他现金,20. 客戶經紀、委託業務支付的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tăng/giảm tiền thuần trong kỳ,本期现金净增加/减少额,本期現金淨增加/減少額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+II. Tiền và các khoản tương đương tiền đầu kỳ của khách hàng,II. 客户期初现金及现金等价物,II. 客戶期初現金及現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tiền gửi ngân hàng đầu kỳ:,期初银行存款：,期初銀行存款：,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+-Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức CTCK quản lý,- 证券公司管理模式下投资者证券交易存款,- 證券公司管理模式下投資者證券交易存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý,- 商业银行管理模式下投资者证券交易存款,- 商業銀行管理模式下投資者證券交易存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi tổng hợp giao dịch chứng khoán cho khách hàng,- 客户证券交易汇总存款,- 客戶證券交易總計存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi bù trừ và thanh toán giao dịch chứng khoán,- 证券交易清算及结算存款,- 證券交易清算結算存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi của tổ chức phát hành,- 发行机构存款,- 發行機構存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Các khoản tương đương tiền,现金等价物,現金等價物,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,汇率变动对现金及现金等价物的影响,匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+III. Tiền và các khoản tương đương tiền cuối kỳ của khách hàng,III. 客户期末现金及现金等价物,III. 客戶期末現金及現金等價物,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Tiền gửi ngân hàng cuối kỳ:,期末银行存款：,期末銀行存款：,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức CTCK quản lý,- 证券公司管理模式下投资者证券交易存款,- 證券公司管理模式下投資者證券交易存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý,- 商业银行管理模式下投资者证券交易存款,- 商業銀行管理模式下投資者證券交易存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi tổng hợp giao dịch chứng khoán cho khách hàng,- 客户证券交易汇总存款,- 客戶證券交易總計存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi bù trừ và thanh toán giao dịch chứng khoán,- 证券交易清算及结算存款,- 證券交易清算結算存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+-Tiền gửi của tổ chức phát hành,- 发行机构存款,- 發行機構存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Các khoản tương đương tiền,现金等价物,現金等價物,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,汇率变动对现金及现金等价物的影响,匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+I. Lưu chuyển tiền từ hoạt động kinh doanh,I. 经营活动产生的现金流量,I. 經營活動產生的現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+1. Tiền đã chi mua các tài sản tài chính,1. 购买金融资产已付现金,1. 購買金融資產已付現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+2. Tiền đã thu từ bán các tài sản tài chính,2. 出售金融资产已收现金,2. 出售金融資產已收現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3. Tiền thu từ hoạt động kinh doanh,3. 经营活动收到的现金,3. 經營活動收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4. Tiền chi hoạt động kinh doanh,4. 经营活动支付的现金,4. 經營活動支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+5. Tiền chi nộp Quỹ hỗ trợ thanh toán,5. 缴纳支付支持基金支付的现金,5. 繳納支付支持基金支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+6. Cổ tức đã nhận,6. 已收股利,6. 已收股利,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+7. Tiền lãi đã thu,7. 已收利息,7. 已收利息,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+8. Tiền thu giao dịch chứng khoán khách hàng,8. 客户证券交易收到的现金,8. 客戶證券交易收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+9. Tiền chi trả giao dịch chứng khoán khách hàng,9. 客户证券交易支付的现金,9. 客戶證券交易支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+10. Tiền thu bán chứng khoán phát hành,10. 出售发行证券收到的现金,10. 出售發行證券收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+11. Tiền chi trả tổ chức phát hành chứng khoán,11. 支付证券发行机构款项,11. 支付證券發行機構款項,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+12. Tiền chi trả cho người cung cấp hàng hóa và dịch vụ,12. 支付给商品和服务供应商的现金,12. 支付給商品和服務供應商的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+13. Tiền chi trả lãi vay cho hoạt động của CTCK,13. 支付证券公司业务借款利息,13. 支付證券公司業務借款利息,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+14. Tiền chi trả Tổ chức cung cấp dịch vụ cho CTCK,14. 支付给为证券公司提供服务的机构的款项,14. 支付給為證券公司提供服務的機構的款項,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+15. Tiền chi trả cho người lao động,15. 支付给职工的现金,15. 支付給職工的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+16. Tiền chi nộp thuế liên quan đến hoạt động CTCK,16. 缴纳与证券公司业务相关税费,16. 繳納與證券公司業務相關稅費,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"17. Tiền chi thanh toán các chi phí cho hoạt động mua, bán các tài sản tài chính (chi phí giao dịch, phí chuyển tiền)",17. 支付买卖金融资产相关费用（交易费用、转账费）,17. 支付買賣金融資產相關費用（交易費用、轉帳費）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+18. Tiền chi nộp thuế thu nhập doanh nghiệp,18. 缴纳企业所得税,18. 繳納企業所得稅,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+19. Tiền thu khác từ hoạt động kinh doanh,19. 经营活动收到的其他现金,19. 經營活動收到的其他現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+20. Tiền chi khác cho hoạt động kinh doanh,20. 经营活动支付的其他现金,20. 經營活動支付的其他現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+21. Điều chỉnh khác,21. 其他调整,21. 其他調整,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Lưu chuyển tiền thuần từ hoạt động kinh doanh chứng khoán,证券经营活动产生的现金流量净额,證券經營活動產生的現金流量淨額,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+II. Lưu chuyển tiền từ hoạt động đầu tư,II. 投资活动产生的现金流量,II. 投資活動產生的現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"1. Tiền chi để mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác",1. 购建固定资产和其他长期资产支付的现金,1. 購建固定資產及其他長期資產支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"2. Tiền thu từ thanh lý, nhượng bán TSCĐ và các tài sản dài hạn khác",2. 处置固定资产和其他长期资产收回的现金,2. 處分固定資產及其他長期資產收回的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"3. Tiền chi cho vay, mua các công cụ nợ của đơn vị khác",3. 对外提供贷款、购买其他单位债务工具支付的现金,3. 對外提供貸款、購買其他單位債務工具所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"4. Tiền thu hồi cho vay, bán lại các công cụ nợ của đơn vị khác",4. 收回对外贷款、出售其他单位债务工具收到的现金,4. 收回對外貸款、出售其他單位債務工具所收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+5. Tiền chi đầu tư góp vốn vào đơn vị khác,5. 投资支付现金（向其他单位出资）,5. 投資支付現金（向其他單位出資）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+6. Tiền thu hồi đầu tư góp vốn vào đơn vị khác,6. 收回投资收到的现金（从其他单位收回出资）,6. 收回投資收到的現金（從其他單位收回出資）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"7. Tiền thu lãi cho vay, cổ tức và lợi nhuận được chia",7. 收到贷款利息、股利和利润分成,7. 收到貸款利息、股利和利潤分成,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+8. Tiền thu khác từ hoạt động đầu tư,8. 投资活动收到的其他现金,8. 投資活動收到的其他現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+9. Tiền chi khác từ hoạt động đầu tư,9. 投资活动支付的其他现金,9. 投資活動支付的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Lưu chuyển tiền thuần từ hoạt động đầu tư,投资活动产生的现金流量净额,投資活動產生的現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+III. Lưu chuyển tiền từ hoạt động tài chính,III. 筹资活动产生的现金流量,III. 籌資活動所產生的現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"1. Tiền thu từ phát hành cổ phiếu, nhận vốn góp của chủ sở hữu",1. 吸收所有者投资收到的现金（发行股票）,1. 吸收所有者投資收到的現金（發行股票）,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+"2. Tiền chi trả vốn góp cho các chủ sở hữu, mua cổ phiếu quỹ",2. 向所有者支付投资款、购买库存股支付的现金,2. 向所有者支付投資款、購買庫存股支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3. Tiền vay gốc,3. 取得借款收到的现金,3. 取得借款收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+3.1. Tiền vay Quỹ Hỗ trợ thanh toán,3.1. 取得支付支持基金借款收到的现金,3.1. 取得支付支持基金借款收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3.2. Tiền vay khác,3.2. 取得其他借款收到的现金,3.2. 取得其他借款收到的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4. Tiền chi trả nợ gốc vay,4. 偿还借款本金支付的现金,4. 償還借款本金所支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+4.1. Tiền chi trả gốc vay Quỹ Hỗ trợ thanh toán,4.1. 偿还支付支持基金借款本金支付的现金,4.1. 償還支付支持基金借款本金所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+4.2. Tiền chi trả nợ gốc vay tài sản tài chính,4.2. 偿还金融资产借款本金支付的现金,4.2. 償還金融資產借款本金所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+4.3. Tiền chi trả gốc nợ vay khác,4.3. 偿还其他借款本金支付的现金,4.3. 償還其他借款本金所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+5. Tiền chi trả nợ thuê tài chính,5. 偿还租赁负债支付的现金,5. 償還租賃負債所支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"6. Cổ tức, lợi nhuận đã trả cho chủ sở hữu",6. 向所有者分配股利、利润支付的现金,6. 分配股利、利潤支付給所有者的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+7. Tiền thu khác từ hoạt động tài chính,7. 筹资活动收到的其他现金,7. 籌資活動收到的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+8. Tiền chi khác từ hoạt động tài chính,8. 筹资活动支付的其他现金,8. 籌資活動支付的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Lưu chuyển tiền thuần từ hoạt động tài chính,筹资活动产生的现金流量净额,籌資活動產生的現金流量淨額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+IV. Tăng/giảm tiền thuần trong kỳ,IV. 本期现金净增加/减少额,IV. 本期現金淨增加/減少額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+V. Tiền và các khoản tương đương tiền tồn đầu kỳ,V. 期初现金及现金等价物余额,V. 期初現金及現金等價物餘額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tiền gửi ngân hàng đầu kỳ:,期初银行存款：,期初銀行存款：,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+-   Tiền gửi ngân hàng cho hoạt động CTCK,- 证券公司业务银行存款,- 證券公司業務銀行存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Các khoản tương đương tiền,现金等价物,現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ (đầu kỳ),汇率变动对现金及现金等价物的影响（期初）,匯率變動對現金及現金等價物的影響（期初）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,汇率变动对现金及现金等价物的影响,匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+VI. Tiền và các khoản tương đương tiền cuối kỳ,VI. 期末现金及现金等价物,VI. 期末現金及現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tiền gửi ngân hàng cuối kỳ:,期末银行存款：,期末銀行存款：,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+-   Tiền gửi ngân hàng cho hoạt động CTCK,- 证券公司业务银行存款,- 證券公司業務銀行存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Các khoản tương đương tiền,现金等价物,現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ (cuối kỳ),汇率变动对现金及现金等价物的影响（期末）,匯率變動對現金及現金等價物的影響（期末）,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"PHẦN LƯU CHUYỂN TIỀN TỆ HOẠT ĐỘNG MÔI GIỚI, ỦY THÁC CỦA KHÁCH HÀNG",客户经纪、委托业务现金流量部分,客戶經紀、委託業務現金流量部分,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"I. Lưu chuyển tiền hoạt động môi giới, ủy thác của khách hàng",I. 客户经纪、委托业务现金流量,I. 客戶經紀、委託業務現金流量,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+1. Tiền thu bán chứng khoán môi giới cho khách hàng,1. 代客户卖出证券收到的现金,1. 代客戶賣出證券收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+2. Tiền chi mua chứng khoán môi giới cho khách hàng,2. 代客户买入证券支付的现金,2. 代客戶買進證券支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+3. Tiền thu bán chứng khoán ủy thác của khách hàng,3. 卖出客户委托证券收到的现金,3. 賣出客戶委託證券收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+4. Tiền cho bán chứng khoán ủy thác của khách hàng,4. 卖出客户委托证券支付的现金,4. 賣出客戶委託證券支付的現金,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+5. Thu tiền từ tài khoản vãng lai của khách hàng,5. 从客户往来账户收到的现金,5. 從客戶往來帳戶收到的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+6. Chi tiền từ tài khoản vãng lai của khách hàng,6. 从客户往来账户支付的现金,6. 從客戶往來帳戶支付的現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+7. Thu vay Quỹ Hỗ trợ thanh toán,7. 收到支付支持基金借款,7. 收到支付支持基金借款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+8. Chi trả vay Quỹ Hỗ trợ thanh toán,8. 偿还支付支持基金借款,8. 償還支付支持基金借款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+9. Nhận tiền gửi để thanh toán giao dịch chứng khoán của khách hàng,9. 收到客户用于证券交易结算的存款,9. 收到客戶用於證券交易結算的存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+10. Tiền gửi ký quỹ của NĐT tại VSD,10. 投资者在越南证券存管公司的保证金存款,10. 投資者在越南證券存管公司的保證金存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+11. Chi trả thanh toán giao dịch chứng khoán của khách hàng,11. 支付客户证券交易结算款,11. 支付客戶證券交易結算款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+12. Nhận tiền gửi của Nhà đầu tư cho hoạt động ủy thác đầu tư của khách hàng,12. 收到投资者用于客户委托投资活动的存款,12. 收到投資者用於客戶委託投資活動的存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+13. Chi trả cho hoạt động ủy thác đầu tư của khách hàng,13. 支付客户委托投资活动款项,13. 支付客戶委託投資活動款項,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+14. Chi trả phí lưu ký chứng khoán của khách hàng,14. 支付客户证券托管费,14. 支付客戶證券託管費,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+15. Thu lỗi giao dịch chứng khoán,15. 收到证券交易差错款,15. 收到證券交易錯誤款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+16. Chi lỗi giao dịch chứng khoán,16. 支付证券交易差错款,16. 支付證券交易差錯款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+17. Tiền thu của Tổ chức phát hành chứng khoán,17. 收到证券发行机构款项,17. 收到證券發行機構款項,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+18. Tiền chi trả Tổ chức phát hành chứng khoán,18. 支付证券发行机构款项,18. 支付證券發行機構款項,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"19. Tiền thu khác từ hoạt động môi giới, ủy thác của khách hàng",19. 客户经纪、委托业务收到的其他现金,19. 客戶經紀、委託業務收到的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+"20. Tiền chi khác từ hoạt động môi giới, ủy thác của khách hàng",20. 客户经纪、委托业务支付的其他现金,20. 客戶經紀、委託業務支付的其他現金,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tăng/giảm tiền thuần trong kỳ,本期现金净增加/减少额,本期現金淨增加/減少額,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+II. Tiền và các khoản tương đương tiền đầu kỳ của khách hàng,II. 客户期初现金及现金等价物,II. 客戶期初現金及現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tiền gửi ngân hàng đầu kỳ:,期初银行存款：,期初銀行存款：,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức CTCK quản lý,- 证券公司管理模式下投资者证券交易存款,- 證券公司管理模式下投資者證券交易存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý,- 商业银行管理模式下投资者证券交易存款,- 商業銀行管理模式下投資者證券交易存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi bù trừ và thanh toán giao dịch chứng khoán,- 证券交易清算及结算存款,- 證券交易清算結算存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi tổng hợp giao dịch chứng khoán cho khách hàng,- 客户证券交易汇总存款,- 客戶證券交易總計存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi của tổ chức phát hành,- 发行机构存款,- 發行機構存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Các khoản tương đương tiền,现金等价物,現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,汇率变动对现金及现金等价物的影响,匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+III. Tiền và các khoản tương đương tiền cuối kỳ của khách hàng,III. 客户期末现金及现金等价物,III. 客戶期末現金及現金等價物,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Tiền gửi ngân hàng cuối kỳ:,期末银行存款：,期末銀行存款：,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức CTCK quản lý,- 证券公司管理模式下投资者证券交易存款,- 證券公司管理模式下投資者證券交易存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý,- 商业银行管理模式下投资者证券交易存款,- 商業銀行管理模式下投資者證券交易存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi tổng hợp giao dịch chứng khoán cho khách hàng,- 客户证券交易汇总存款,- 客戶證券交易總計存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi bù trừ và thanh toán giao dịch chứng khoán,- 证券交易清算及结算存款,- 證券交易清算結算存款,Lưu chuyển tiền tệ trực tiếp,直接法现金流量表,直接法現金流量表
+- Tiền gửi của tổ chức phát hành,- 发行机构存款,- 發行機構存款,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Trong đó có kỳ hạn,其中有期限,其中有期限,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Các khoản tương đương tiền,现金等价物,現金等價物,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表
+Ảnh hưởng của thay đổi tỷ giá hối đoái quy đổi ngoại tệ,汇率变动对现金及现金等价物的影响,匯率變動對現金及現金等價物的影響,Lưu chuyển tiền tệ gián tiếp,间接法现金流量表,間接法現金流量表

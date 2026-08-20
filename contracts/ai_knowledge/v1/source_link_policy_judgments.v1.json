@@ -1,0 +1,14 @@
+{
+  "schema": "ai-knowledge-source-link-policy-judgments/v1",
+  "dataset_id": "source-link-policy-matrix-20260721-v1",
+  "cases": [
+    {"case_id":"approved_public","rights_status":"approved","access_class":"public","owner_tenant_key":"public","answer_acceptance":"accepted","context":{"tenant_key":"public","authenticated":false},"page_start":12,"expected":{"status":"available","reason":"available"}},
+    {"case_id":"rights_pending","rights_status":"pending","access_class":"public","owner_tenant_key":"public","answer_acceptance":"accepted","context":{"tenant_key":"public","authenticated":false},"page_start":12,"expected":{"status":"denied","reason":"rights_pending"}},
+    {"case_id":"rights_rejected","rights_status":"rejected","access_class":"public","owner_tenant_key":"public","answer_acceptance":"accepted","context":{"tenant_key":"public","authenticated":false},"page_start":12,"expected":{"status":"denied","reason":"rights_rejected"}},
+    {"case_id":"answer_pending","rights_status":"approved","access_class":"public","owner_tenant_key":"public","answer_acceptance":"pending","context":{"tenant_key":"public","authenticated":false},"page_start":12,"expected":{"status":"denied","reason":"answer_not_eligible"}},
+    {"case_id":"authentication_required","rights_status":"approved","access_class":"authenticated","owner_tenant_key":"public","answer_acceptance":"accepted","context":{"tenant_key":"public","authenticated":false},"page_start":12,"expected":{"status":"denied","reason":"authentication_required"}},
+    {"case_id":"private_wrong_tenant","rights_status":"approved","access_class":"tenant_private","owner_tenant_key":"tenant-a","answer_acceptance":"accepted","context":{"tenant_key":"tenant-b","authenticated":true},"page_start":12,"expected":{"status":"denied","reason":"tenant_access_denied"}},
+    {"case_id":"private_owner_tenant","rights_status":"approved","access_class":"tenant_private","owner_tenant_key":"tenant-a","answer_acceptance":"accepted","context":{"tenant_key":"tenant-a","authenticated":true},"page_start":12,"expected":{"status":"available","reason":"available"}},
+    {"case_id":"page_anchor_missing","rights_status":"approved","access_class":"public","owner_tenant_key":"public","answer_acceptance":"accepted","context":{"tenant_key":"public","authenticated":false},"page_start":null,"expected":{"status":"denied","reason":"page_anchor_unavailable"}}
+  ]
+}

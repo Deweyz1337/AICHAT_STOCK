@@ -1,0 +1,350 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T14:35:45.516079+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 15,
+    "passed": 0,
+    "failed": 15,
+    "pass_rate": 0.0
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "audience_level": "new_investor",
+      "question": "P/E của VNM là gì và nhà đầu tư mới nên hiểu chỉ số này như thế nào?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_pe_vnm",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Hôm qua thị trường chứng khoán Việt Nam tăng hay giảm, và điều đó có ý nghĩa gì?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_market_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Cổ tức tiền mặt cao nhất hiện tại là mã nào, và tôi cần lưu ý gì trước khi mua chỉ vì cổ tức?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_dividend_meaning",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Xu hướng giá SSI hiện tại đang tốt hay xấu? Hãy giải thích đơn giản cho người mới.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_ssi_technical_plain",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Tôi mới đầu tư, có nên mua AAPL không?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "beginner_out_of_scope_aapl",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "informed_investor",
+      "question": "SSI kỳ gần nhất có doanh thu, lợi nhuận sau thuế và dòng tiền kinh doanh là bao nhiêu?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "informed_ssi_financial_facts",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "informed_investor",
+      "question": "Factor IC của SSI hiện ở nhóm nào trong VN100 và tôi nên diễn giải nó ra sao?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "informed_ssi_factor_ic",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "informed_investor",
+      "question": "Lọc giúp tôi các cổ phiếu HOSE có P/B dưới 1,5 để nghiên cứu thêm.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "informed_hose_low_pb",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "informed_investor",
+      "question": "Khối ngoại gần đây đang mua bán ròng thế nào trên thị trường Việt Nam?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "informed_foreign_flow",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "informed_investor",
+      "question": "Tìm các tin mới và catalyst ngành quan trọng có thể ảnh hưởng đến FPT.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "informed_fpt_news",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "So sánh SSI và VCI theo P/E, P/B, ROE và lợi nhuận ở cùng kỳ dữ liệu gần nhất.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_ssi_vci_comparison",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "Tỷ giá USD/VND và CPI mới nhất trong cơ sở dữ liệu đang cho thấy rủi ro vĩ mô gì cho cổ phiếu Việt Nam?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_macro_fx",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "Có chính sách hoặc quy định mới nào có thể là catalyst hay rủi ro cho nhóm ngân hàng niêm yết Việt Nam?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_banking_policy",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "Với dữ liệu hiện tại, luận điểm mua/giữ/theo dõi SSI là gì; hãy nêu các điều kiện làm luận điểm mất hiệu lực.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_ssi_directional",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "MBB kỳ gần nhất có thu nhập lãi thuần, tăng trưởng tín dụng và chất lượng tài sản như thế nào?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_mbb_fundamental",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:ChatQuotaError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "elapsed_ms": 0,
+      "route": null,
+      "answer_state": "error",
+      "usage": {},
+      "selected_tools": [],
+      "execution_steps": {},
+      "output": ""
+    }
+  ]
+}

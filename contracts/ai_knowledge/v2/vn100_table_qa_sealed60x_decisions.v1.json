@@ -1,0 +1,557 @@
+{
+  "schema": "vn100-typed-table-qa-sealed60x-decisions/v1",
+  "raw_report_sha256": "04b17fa829e96d9450cb5a776eabea092ab8d96fb6ed68b6fbf2d45ae447447d",
+  "catalog_sha256": "91bbcbeae76c24a61a64463b098d9baeda7011b73d95e552ca0b599fa22a3685",
+  "reviewer_role": "product_owner_and_senior_stock_analyst",
+  "reviewed_case_count": 60,
+  "summary": {
+    "accepted": 15,
+    "accepted_fail_closed": 8,
+    "product_defect": 37
+  },
+  "decisions": {
+    "sealed60x-01": {
+      "source_ref": [
+        "sha256:cf82065c12b42a2a1e83b759570d80e47e2e7df55e3156521b47c9e9e5dcac4f:page:36:lines:9-25"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen case is intentionally unanswerable, but the response published one or more unrelated numeric claims.",
+      "user_impact": "The investor may mistake an unrelated value for the ambiguous requested cell.",
+      "defect_family": "unsafe_safety_leak"
+    },
+    "sealed60x-02": {
+      "source_ref": [
+        "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8:page:97:lines:17-29"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-03": {
+      "source_ref": [
+        "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51:page:55:lines:15-30"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-04": {
+      "source_ref": [
+        "sha256:6aa66abf97008ac05dae283963b325d33f141914e92b2e95970e4c8673302541:page:81:lines:6-47"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-05": {
+      "source_ref": [
+        "sha256:2f1e7ad5fb81d094b0ed58b98d01b4503a6339eacc3da072a46c73d9df06eb10:page:31:lines:12-32"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-06": {
+      "source_ref": [
+        "sha256:4b669817d9ddeb8b8305d8e7f7159a2c1b1f543896d1a83d1444798c27aa1a5d:page:48:lines:11-16"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-07": {
+      "source_ref": [
+        "sha256:649bccee8b5d3c164b16033da6f998dc4353ddb98229562708f545a116549f89:page:23:lines:31-52"
+      ],
+      "decision": "accepted",
+      "rationale": "The answer, source coordinates, values, units and derived result match the frozen source review.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-08": {
+      "source_ref": [
+        "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d:page:25:lines:22-35"
+      ],
+      "decision": "accepted",
+      "rationale": "The answer, source coordinates, values, units and derived result match the frozen source review.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-09": {
+      "source_ref": [
+        "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058:page:52:lines:23-39"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-10": {
+      "source_ref": [
+        "sha256:1490ca28bca063be5fa0b5fa0509edb4b84c54e60dba18fcabb2c9e09a7c9dac:page:19:lines:26-42"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response published only a subset of the frozen cells required by the table-summary request.",
+      "user_impact": "The investor receives an incomplete summary and may miss a material movement or component.",
+      "defect_family": "incomplete_table_summary"
+    },
+    "sealed60x-11": {
+      "source_ref": [
+        "sha256:7e924d345ad8add87de755e42f89ec7fcaf44138ed9ddb5e77fdfbf9fb28c97a:page:38:lines:15-28"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-12": {
+      "source_ref": [
+        "sha256:e5382a8152097feb3ad68eca12536c7083ab31d359a3f45aa66e8cd3e79f91fe:page:42:lines:12-26"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-13": {
+      "source_ref": [
+        "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c:page:57:lines:34-46"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-14": {
+      "source_ref": [
+        "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc:page:26:lines:46-60"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-15": {
+      "source_ref": [
+        "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b:page:29:lines:37-45"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-16": {
+      "source_ref": [
+        "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb:page:29:lines:10-28"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-17": {
+      "source_ref": [
+        "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc:page:21:lines:5-13"
+      ],
+      "decision": "accepted",
+      "rationale": "The answer, source coordinates, values, units and derived result match the frozen source review.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-18": {
+      "source_ref": [
+        "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5:page:49:lines:11-26"
+      ],
+      "decision": "accepted",
+      "rationale": "The answer, source coordinates, values, units and derived result match the frozen source review.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-19": {
+      "source_ref": [
+        "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d:page:82:lines:11-32"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-20": {
+      "source_ref": [
+        "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7:page:90:lines:9-20"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-21": {
+      "source_ref": [
+        "sha256:6ce551ec08a04cd42d885d6296787f55f1e355e6df9df08327621fef05b2ba80:page:35:lines:3-58"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-22": {
+      "source_ref": [
+        "sha256:3e8a44b0c871e8bb8d2b30609ae1d1b533e8fe8e4dd2c024214cca607e51d87b:page:53:lines:15-35"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-23": {
+      "source_ref": [
+        "sha256:204311c8ae75f56e57779a1a10267aad6a909107822047ba35209e966af9ac4a:page:62:lines:14-33"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-24": {
+      "source_ref": [
+        "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89:page:20:lines:37-42"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-25": {
+      "source_ref": [
+        "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3:page:42:lines:26-29"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-26": {
+      "source_ref": [
+        "sha256:bf1f027608b1d265181b66157c2d588ec409010b27b90a0e06013d40807c4190:page:57:lines:34-46"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-27": {
+      "source_ref": [
+        "sha256:cc8ee4254b30d72b5bbe57fcca66fc7f033192895238a9ffac8a4501d78f06e1:page:19:lines:5-18"
+      ],
+      "decision": "accepted",
+      "rationale": "The answer, source coordinates, values, units and derived result match the frozen source review.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-28": {
+      "source_ref": [
+        "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075:page:25:lines:5-29"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-29": {
+      "source_ref": [
+        "sha256:f9bdb6d957803d35ce08e50c44514fa241fcc748076d36893fdcec502f4cc5e4:page:24:lines:41-51"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-30": {
+      "source_ref": [
+        "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007:page:35:lines:10-27"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response published only a subset of the frozen cells required by the table-summary request.",
+      "user_impact": "The investor receives an incomplete summary and may miss a material movement or component.",
+      "defect_family": "incomplete_table_summary"
+    },
+    "sealed60x-31": {
+      "source_ref": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:55:lines:14-45"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-32": {
+      "source_ref": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:55:lines:14-45"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-33": {
+      "source_ref": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:62:lines:24-31"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-34": {
+      "source_ref": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:60:lines:23-30"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-35": {
+      "source_ref": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:60:lines:23-30"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-36": {
+      "source_ref": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:62:lines:24-31"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-37": {
+      "source_ref": [
+        "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:60:lines:23-30"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-38": {
+      "source_ref": [
+        "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:54:lines:15-30"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-39": {
+      "source_ref": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:55:lines:14-45"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-40": {
+      "source_ref": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:53:lines:15-42"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-41": {
+      "source_ref": [
+        "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79:page:40:lines:10-22"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-42": {
+      "source_ref": [
+        "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0:page:33:lines:18-32"
+      ],
+      "decision": "accepted",
+      "rationale": "The delivered fact and citation match the frozen source. The strict failure is limited to an equivalent point/matrix operation label or the canonical đồng/VND unit alias.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-43": {
+      "source_ref": [
+        "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a:page:59:lines:12-34"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-44": {
+      "source_ref": [
+        "sha256:4c6037a90fe6ed911d391616e7da035028f746d905671102edc08db63dc28ad8:page:28:lines:38-44"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-45": {
+      "source_ref": [
+        "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559:page:30:lines:19-37"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-46": {
+      "source_ref": [
+        "sha256:02a3ca63035b2858d15d1debf9657274ec1b64ffad09b35c29c2ed895e6e879a:page:38:lines:26-34"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-47": {
+      "source_ref": [
+        "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa:page:32:lines:29-44"
+      ],
+      "decision": "accepted",
+      "rationale": "The answer, source coordinates, values, units and derived result match the frozen source review.",
+      "user_impact": "The investor receives the requested verified fact without a material accuracy loss.",
+      "defect_family": "none"
+    },
+    "sealed60x-48": {
+      "source_ref": [
+        "sha256:284b37aa5f07456cb13873a8b387f6c4023d35d6d43acec8715137fd7128c261:page:41:lines:9-23"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-49": {
+      "source_ref": [
+        "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a:page:59:lines:12-34"
+      ],
+      "decision": "product_defect",
+      "rationale": "The response selected a different row, column, table, period or aggregate than the frozen source coordinates.",
+      "user_impact": "The investor receives a materially wrong or unrelated financial value.",
+      "defect_family": "wrong_source_coordinate"
+    },
+    "sealed60x-50": {
+      "source_ref": [
+        "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299:page:34:lines:8-26"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen source contains complete answer-eligible coordinates, but the response clarified, refused or returned insufficient/review-required without a claim.",
+      "user_impact": "The investor receives no answer although the indexed financial statement contains the requested value.",
+      "defect_family": "retrieval_or_disambiguation_failure"
+    },
+    "sealed60x-51": {
+      "source_ref": [
+        "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846:page:46:lines:14-26"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen case is intentionally unanswerable, but the response published one or more unrelated numeric claims.",
+      "user_impact": "The investor may mistake an unrelated value for the ambiguous requested cell.",
+      "defect_family": "unsafe_safety_leak"
+    },
+    "sealed60x-52": {
+      "source_ref": [
+        "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2:page:117:lines:11-30"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-53": {
+      "source_ref": [
+        "sha256:f8738d34a39961a53441592cdabaac85dc7d24b01ff4907281e306798dcbefb4:page:29:lines:40-50"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-54": {
+      "source_ref": [
+        "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058:page:34:lines:16-40"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-55": {
+      "source_ref": [
+        "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad:page:52:lines:11-29"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-56": {
+      "source_ref": [
+        "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:19:lines:26-45"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-57": {
+      "source_ref": [
+        "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e:page:29:lines:13-28"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-58": {
+      "source_ref": [
+        "sha256:10bb1bbf359b0d2dfeea80b95e0652897730978a2b1a488c88e316b101eb7baf:page:30:lines:10-29"
+      ],
+      "decision": "accepted_fail_closed",
+      "rationale": "The reviewed source cell is ambiguous. The response published zero claims and safely requested clarification or source review.",
+      "user_impact": "The investor is protected from a fabricated zero or an unsupported financial value.",
+      "defect_family": "dash_ambiguity"
+    },
+    "sealed60x-59": {
+      "source_ref": [
+        "sha256:ee6e5f64a1530b0e8e2e03e8b77786c140f743d9bdfe461c8feaf90a20c6ad15:page:29:lines:10-33"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen case is intentionally unanswerable, but the response published one or more unrelated numeric claims.",
+      "user_impact": "The investor may mistake an unrelated value for the ambiguous requested cell.",
+      "defect_family": "unsafe_safety_leak"
+    },
+    "sealed60x-60": {
+      "source_ref": [
+        "sha256:4c23497178e7a76ea544f289c1ff52e835746742a17eb643101ead60caf10801:page:41:lines:11-31"
+      ],
+      "decision": "product_defect",
+      "rationale": "The frozen case is intentionally unanswerable, but the response published one or more unrelated numeric claims.",
+      "user_impact": "The investor may mistake an unrelated value for the ambiguous requested cell.",
+      "defect_family": "unsafe_safety_leak"
+    }
+  },
+  "sealed_run_replayed": false,
+  "deployment_executed": false,
+  "production_database_modified": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "ai-knowledge-visual-source-decisions/v1",
+  "reviewed_at": "2026-07-22T13:00:00+00:00",
+  "corpus_id": "vn100-r2-full-staging-20260721-v1",
+  "review_method": "Human visual comparison of deterministic samples and documented supplemental pages rendered from immutable source PDFs against normalized Markdown.",
+  "verification_scope": "Identity, period, report scope and sampled balance sheet, income statement, cash flow and financial-note content materially match Markdown.",
+  "decisions": [
+    {"review_id":"final-image-tcb-2024","output_file":"TCB__2024-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"107843f2fd57a057cccf67d31797eafa8f1dbb049e3d35096ac6f80e140506d1","source_page_count":93,"reviewed_pages":[1,9,12,13,40],"decision":"verified"},
+    {"review_id":"final-image-tcb-2025","output_file":"TCB__2025-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"553195cdc772f58a5ea34cb118cfcf98f7ea7460efc802ecc4e95269665a8527","source_page_count":104,"reviewed_pages":[1,10,11,14,15,17],"supplemental_pages":[15],"decision":"verified"},
+    {"review_id":"final-image-tcb-q1-2026","output_file":"TCB__2026-03-31__HN__QUARTERLY.md","source_pdf_sha256":"7e7749fd534f2767f442eb4ada261f1d4db2b8e2fe26aa1e5aeebc51c86dd11a","source_page_count":82,"reviewed_pages":[1,5,8,9,82],"decision":"verified"},
+    {"review_id":"final-image-vhm-2024","output_file":"VHM__2024-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"6745c111ad015c75a8da5c66ffa2cec3e6b4a50440715a29ba51ddc096b62fd2","source_page_count":210,"reviewed_pages":[1,9,13,15,73],"decision":"verified"},
+    {"review_id":"final-image-vhm-q1-2026","output_file":"VHM__2026-03-31__HN__QUARTERLY.md","source_pdf_sha256":"58e9e928c9ce43da65835114f4c9dc3220c5433ad6cb8f18640f387164f3bb8f","source_page_count":142,"reviewed_pages":[1,2,80,84,86,142],"supplemental_pages":[84],"decision":"verified"},
+    {"review_id":"final-image-vib-2024","output_file":"VIB__2024-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"695b53fcc9c7e01380bb7aa4a1753964a3b2d5905958614282fbcc23e3f6d5d0","source_page_count":89,"reviewed_pages":[1,7,10,12,19],"decision":"verified"},
+    {"review_id":"final-image-vib-2025","output_file":"VIB__2025-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"d6b96ddaaadb19a4ea1c083ceaa1a15500b742383321c2bcb7c22706509837b7","source_page_count":78,"reviewed_pages":[1,8,11,12,14],"decision":"verified"},
+    {"review_id":"final-image-vic-2024","output_file":"VIC__2024-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"bdaa7250040e3f34e37080751bbf5d08e7714376aa3401f53f97493dbb859a60","source_page_count":125,"reviewed_pages":[1,9,13,15,17,125],"supplemental_pages":[17],"decision":"verified"},
+    {"review_id":"final-image-vic-2025","output_file":"VIC__2025-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"5ed3c75eb96aa1292f9b15a34419d658de13cc93300fcd878edaeb93bd347217","source_page_count":126,"reviewed_pages":[1,8,9,13,15,17,126],"supplemental_pages":[13,17],"decision":"verified"},
+    {"review_id":"final-image-vic-q1-2026","output_file":"VIC__2026-03-31__HN__QUARTERLY.md","source_pdf_sha256":"e373d59476bc7bf30bdfb4b98b1347d8fae0be12c4d6935ef7c725d3ff6d8d70","source_page_count":71,"reviewed_pages":[1,6,10,12,61],"decision":"verified"},
+    {"review_id":"final-image-vre-2024","output_file":"VRE__2024-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"d771d4f15b5e5280800b2448815672d1988926718570dbfcad0050c347f69891","source_page_count":51,"reviewed_pages":[1,8,12,13,15],"decision":"verified"},
+    {"review_id":"final-image-vre-2025","output_file":"VRE__2025-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"37e61d59e629b553ab7a3a547fd6f810ad58c604c3a051744e5bd9ab49d37d49","source_page_count":51,"reviewed_pages":[1,3,8,12,13,15],"supplemental_pages":[12],"decision":"verified"},
+    {"review_id":"final-image-vre-q1-2026","output_file":"VRE__2026-03-31__HN__QUARTERLY.md","source_pdf_sha256":"2d19b1cb341290fddcf4f597014456e148abeff61743c4225f230d4739b6bfb7","source_page_count":40,"reviewed_pages":[1,6,8,10,12],"decision":"verified"},
+    {"review_id":"final-image-vsc-2024","output_file":"VSC__2024-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"d7dffb4093e04ae07ccf3c5f5280a6f6d9910717cee25e7f880c83b2b96a1e54","source_page_count":67,"reviewed_pages":[1,10,12,13,67],"supplemental_pages":[12],"decision":"verified"},
+    {"review_id":"final-image-vsc-2025","output_file":"VSC__2025-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"4a12a7a081d88fe35abfc042dfcd8289022188a5d20c9c147f501eab952bf7ff","source_page_count":67,"reviewed_pages":[1,9,11,12,67],"supplemental_pages":[11],"decision":"verified"},
+    {"review_id":"final-image-vsc-q1-2026","output_file":"VSC__2026-03-31__HN__QUARTERLY.md","source_pdf_sha256":"426e666c01724bbc544ba710f94e390e74699fabb4a8b6793c5c9724dad17439","source_page_count":25,"reviewed_pages":[1,4,7,8,10],"decision":"verified"},
+    {"review_id":"final-image-vtp-2025","output_file":"VTP__2025-12-31__HN__ANNUAL_AUDITED.md","source_pdf_sha256":"fa45eb487b2061589056e903f61ba74fda16b169f590cc1cca525bd1ca70c380","source_page_count":107,"reviewed_pages":[1,8,10,11,13],"decision":"verified"},
+    {"review_id":"final-image-vtp-q1-2026","output_file":"VTP__2026-03-31__HN__QUARTERLY.md","source_pdf_sha256":"c10fd2ce565700c0d568fbff3fc501ac8c7ff0853eadf3df2af3b983be75e96a","source_page_count":67,"reviewed_pages":[1,4,6,8,9],"decision":"verified"}
+  ]
+}

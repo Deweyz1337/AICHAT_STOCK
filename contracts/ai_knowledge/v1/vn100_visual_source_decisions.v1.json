@@ -1,0 +1,134 @@
+{
+  "schema": "ai-knowledge-visual-source-decisions/v1",
+  "reviewed_at": "2026-07-21T15:00:00+00:00",
+  "corpus_id": "vn100-r2-full-staging-20260721-v1",
+  "review_method": "Human visual comparison of the deterministic five-page sample rendered from each immutable source PDF against the corresponding normalized Markdown pages.",
+  "decisions": [
+    {
+      "review_id": "batch-01-anv-2024",
+      "output_file": "ANV__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "869f6dd2e73865618e4f59170b8713e0465e9743bb58e2893aea48714287f53d",
+      "source_page_count": 50,
+      "reviewed_pages": [1, 7, 11, 12, 14],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope, balance sheet, income statement, cash flow and financial-note samples are legible and materially consistent with Markdown."
+    },
+    {
+      "review_id": "batch-01-anv-q1-2026",
+      "output_file": "ANV__2026-03-31__HN__QUARTERLY.md",
+      "source_pdf_sha256": "f9d301f8add86cbd8d6bae11a44b7a028a4fa3617b8ab2421edbd06061709c65",
+      "source_page_count": 36,
+      "reviewed_pages": [1, 2, 5, 6, 7],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and all four core statement/note categories match the rendered source samples."
+    },
+    {
+      "review_id": "batch-01-baf-2024",
+      "output_file": "BAF__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "5f08a184b6c7ec828355fa191ce40ab966f40364a8c18d50418a6497fccdc07f",
+      "source_page_count": 62,
+      "reviewed_pages": [1, 8, 7, 12, 14],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and sampled financial statement/note pages are legible and materially consistent with Markdown."
+    },
+    {
+      "review_id": "batch-01-baf-q1-2026",
+      "output_file": "BAF__2026-03-31__HN__QUARTERLY.md",
+      "source_pdf_sha256": "364ebddc93e060bc4dee09cb6dff0302c34430f92f245352f12aa291469cec86",
+      "source_page_count": 38,
+      "reviewed_pages": [1, 3, 6, 7, 9],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and all four core statement/note categories match the rendered source samples."
+    },
+    {
+      "review_id": "batch-01-bid-2024",
+      "output_file": "BID__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "edbd421c9aa7a9d69b526230a6c14db3ad1018ff7ff4ddeae29f822330d15af1",
+      "source_page_count": 90,
+      "reviewed_pages": [1, 9, 12, 13, 15],
+      "decision": "verified",
+      "verification_scope": "Bank identity, period, consolidated scope and sampled financial statement/note pages are legible and materially consistent with Markdown."
+    },
+    {
+      "review_id": "batch-01-bmp-2024",
+      "output_file": "BMP__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "16c295c81e82d4d1c487e7c93edb334f8c2b447343bd2d5404620a3b5d60142b",
+      "source_page_count": 52,
+      "reviewed_pages": [1, 7, 4, 12, 14],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and sampled financial statement/note pages are legible and materially consistent with Markdown."
+    },
+    {
+      "review_id": "batch-01-bmp-2025",
+      "output_file": "BMP__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "c83846f5bb41149e6631f74945d35ea7e741779120efbd17a68fab7457c35cc9",
+      "source_page_count": 49,
+      "reviewed_pages": [1, 7, 4, 12, 14],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and sampled financial statement/note pages are legible and materially consistent with Markdown."
+    },
+    {
+      "review_id": "batch-01-bmp-q1-2026",
+      "output_file": "BMP__2026-03-31__HN__QUARTERLY.md",
+      "source_pdf_sha256": "8677915ef4d5f61b5b5809db688866b8279c50cea467b7b4581e7903a1e8cc72",
+      "source_page_count": 37,
+      "reviewed_pages": [1, 4, 8, 9, 11],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and all four core statement/note categories match the rendered source samples."
+    },
+    {
+      "review_id": "batch-01-bsi-2025-single",
+      "output_file": "BSI__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "00e4e7a3eeddef7749eb5736bca8c2a4209eba05b5469b778a0f5bad48193eeb",
+      "source_page_count": 81,
+      "reviewed_pages": [1, 12, 17, 20, 70],
+      "decision": "verified",
+      "verification_scope": "Identity, period, separate-company scope and sampled securities-company statement/note pages match Markdown."
+    },
+    {
+      "review_id": "batch-01-bsi-q1-2026-single",
+      "output_file": "BSI__2026-03-31__SINGLE__QUARTERLY.md",
+      "source_pdf_sha256": "adaad3438f44481abb711b88d4e2d64746e8f442ec2dab52b1d21421890da9d4",
+      "source_page_count": 72,
+      "reviewed_pages": [1, 5, 10, 14, 72],
+      "decision": "verified",
+      "verification_scope": "Identity, period, separate-company scope and sampled securities-company statement/note pages match Markdown."
+    },
+    {
+      "review_id": "batch-01-bvh-2024",
+      "output_file": "BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "9853549757af0f371d89e58f737a7bdb52bfd621d8a907f6aab5c4794f5f8647",
+      "source_page_count": 124,
+      "reviewed_pages": [1, 8, 12, 15, 17],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated insurance-group scope and sampled financial statement/note pages match Markdown."
+    },
+    {
+      "review_id": "batch-01-bvh-q1-2026",
+      "output_file": "BVH__2026-03-31__HN__QUARTERLY.md",
+      "source_pdf_sha256": "d0ba7d3963026bc12adee4c49feb3a4618bf6a0c903a2010f867fe5e158aa8af",
+      "source_page_count": 101,
+      "reviewed_pages": [1, 11, 3, 18, 20],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated insurance-group scope and sampled financial statement/note pages match Markdown."
+    },
+    {
+      "review_id": "batch-01-bwe-2025",
+      "output_file": "BWE__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "source_pdf_sha256": "9e028ec5b6e612767068d0ba25c83c1350a86e55753a61fda7625fae26c4dcf9",
+      "source_page_count": 73,
+      "reviewed_pages": [1, 10, 2, 13, 15],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and sampled financial statement/note pages are legible and materially consistent with Markdown."
+    },
+    {
+      "review_id": "batch-01-bwe-q1-2026",
+      "output_file": "BWE__2026-03-31__HN__QUARTERLY.md",
+      "source_pdf_sha256": "560928e3685d2b6e770fe54f5fb42f1a2467c3da13b590dc2388561f499728f7",
+      "source_page_count": 78,
+      "reviewed_pages": [1, 8, 2, 12, 14],
+      "decision": "verified",
+      "verification_scope": "Identity, period, consolidated scope and all four core statement/note categories match the rendered source samples."
+    }
+  ]
+}

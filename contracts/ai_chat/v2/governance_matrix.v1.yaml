@@ -1,0 +1,85 @@
+version: governance_matrix.v1
+approval_status: pending
+public_launch_allowed: false
+
+data_authorities:
+  curated:
+    owner: product
+    authority: product.curated.education.v1
+    classification: public
+    license_status: approved_internal
+    display_source: false
+    cache_allowed: true
+    embedding_allowed: false
+    serving_status: internal_only
+  structured:
+    owner: data
+    authority: clawdata governed read-only repositories
+    classification: public
+    license_status: approval_required
+    display_source: true
+    cache_allowed: false
+    embedding_allowed: false
+    serving_status: internal_only
+  document:
+    owner: data
+    authority: published knowledge repository after R2 corpus audit
+    classification: public
+    license_status: approval_required
+    display_source: true
+    cache_allowed: false
+    embedding_allowed: false
+    serving_status: disabled
+  web:
+    owner: data
+    authority: trusted search adapter after source and licensing gate
+    classification: public
+    license_status: approval_required
+    display_source: true
+    cache_allowed: false
+    embedding_allowed: false
+    serving_status: disabled
+  research:
+    owner: product
+    authority: bounded evidence pack after R4 gate
+    classification: public
+    license_status: approval_required
+    display_source: true
+    cache_allowed: false
+    embedding_allowed: false
+    serving_status: gated
+
+provider_policy:
+  r1_structured_llm_calls: 0
+  approved_provider_profile: null
+  dpa_status: approval_required
+  region_status: approval_required
+  no_training_required: true
+  raw_payload_public: false
+  prompt_logging: false
+
+tenant_acl:
+  repository_predicates_required: true
+  guest_binding: signed_http_only_cookie
+  cross_tenant_leak_tolerance: 0
+  private_knowledge_rls: required_before_r2
+
+retention:
+  status: approval_required
+  chat_history_days: null
+  usage_ledger_days: null
+  backup_expiry_days: null
+  deletion_sla_days: null
+  public_saved_history_enabled: false
+  private_document_enabled: false
+
+correction:
+  owner: product_and_data
+  workflow_status: runbook_required
+  published_claim_retraction_supported: false
+
+incident:
+  owner: tech_lead_and_ops
+  sla_status: approval_required
+  kill_switch_test_required: true
+  audit_log_required: true

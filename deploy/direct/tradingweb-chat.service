@@ -1,0 +1,45 @@
+[Unit]
+Description=TRADINGWEB R1 Chat ASGI service (Uvicorn)
+Documentation=https://trading.panvnstock.com
+After=network.target postgresql.service redis-server.service
+Wants=postgresql.service redis-server.service
+
+# R1 dedicated ASGI process for /api/v2/ai/chat/*.
+# Main API: tradingweb-backend.service → 127.0.0.1:8000
+# Chat:     this unit                 → 127.0.0.1:8001
+# Nginx: location ^~ /api/v2/ai/chat/ → 127.0.0.1:8001 (proxy_buffering off)
+
+[Service]
+Type=simple
+User=tradingweb
+Group=www-data
+WorkingDirectory=/opt/tradingweb/backend
+EnvironmentFile=/etc/tradingweb/backend.env
+
+# Dedicated v2 composition root; AI_CHAT_V2_ENABLED must remain false until
+# the approved cohort/cutover release explicitly enables it in backend.env.
+ExecStart=/opt/tradingweb/.venv/bin/uvicorn config.asgi_chat:application \
+    --host 127.0.0.1 \
+    --port 8001 \
+    --workers ${UVICORN_CHAT_WORKERS} \
+    --limit-concurrency ${UVICORN_CHAT_LIMIT_CONCURRENCY} \
+    --backlog ${UVICORN_CHAT_BACKLOG} \
+    --timeout-graceful-shutdown 45 \
+    --proxy-headers \
+    --forwarded-allow-ips 127.0.0.1
+
+Restart=always
+RestartSec=5
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingweb-chat
+
+# Hardening
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tradingweb/backend/media /opt/tradingweb/backend/staticfiles
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

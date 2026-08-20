@@ -1,0 +1,30 @@
+{
+  "schema": "r2-sealed60x-catalog-freeze/v1",
+  "status": "frozen_pending_sealed_run",
+  "artifacts": {
+    "catalog": {
+      "sha256": "2e1b492daeff1f415a5d5f3b28e40933f7e612ccba2b50ed3e668ed5e0517ab1",
+      "path": "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_sealed60y.v1.json"
+    },
+    "source_review": {
+      "sha256": "8eb56dc94ee8de144ec2f6c6a0a5529c8744b4318c75f38775d3f3b1bb253dfd",
+      "path": "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_sealed60y_source_review.v1.json"
+    },
+    "exclusion_inventory": {
+      "sha256": "1a7bc117ecb044a0a63ebe9ecb0d8f25f3d6d4877b5347a469a04d96fcb0b997",
+      "path": "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_sealed60y_exclusion_inventory.v1.json"
+    },
+    "direct_source_audit": {
+      "sha256": "3d08a2769045f1e8dd081d3fa991454a093a87c7560277a05272944789ec78dc",
+      "path": "C:\\Users\\WE\\Projects\\TRADINGWEB\\contracts\\ai_knowledge\\v2\\vn100_table_qa_sealed60y_direct_source_audit.v1.json"
+    }
+  },
+  "case_count": 60,
+  "case_prefix": "sealed60y",
+  "answerable_count": 48,
+  "fail_closed_count": 12,
+  "chatbot_output_consulted_during_construction": false,
+  "sealed_run_executed": false,
+  "deployment_executed": false,
+  "production_database_modified": false
+}

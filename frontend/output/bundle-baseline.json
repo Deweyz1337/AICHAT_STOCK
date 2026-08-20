@@ -1,0 +1,212 @@
+{
+  "createdAt": "2026-07-03T14:20:59.226Z",
+  "buildCommand": "npm run build",
+  "assets": [
+    {
+      "file": "assets/AboutMePage-DTZWuGjL.js",
+      "bytes": 8539,
+      "gzipBytes": 3599
+    },
+    {
+      "file": "assets/BigSnapshotPage-CO-Dr_hT.js",
+      "bytes": 42162,
+      "gzipBytes": 8020
+    },
+    {
+      "file": "assets/ChangePassword-CIScYFM0.js",
+      "bytes": 3659,
+      "gzipBytes": 1471
+    },
+    {
+      "file": "assets/CompanyDetail-JbYJsCB2.js",
+      "bytes": 155941,
+      "gzipBytes": 42510
+    },
+    {
+      "file": "assets/FactorICTab-DpTg5j0f.js",
+      "bytes": 20651,
+      "gzipBytes": 6605
+    },
+    {
+      "file": "assets/FootprintTab-Dyp0G-8c.js",
+      "bytes": 16858,
+      "gzipBytes": 5698
+    },
+    {
+      "file": "assets/ForgotPassword-CBIjOgnx.js",
+      "bytes": 6431,
+      "gzipBytes": 1928
+    },
+    {
+      "file": "assets/ICBFilterDropdown-iF-RYADj.js",
+      "bytes": 33768,
+      "gzipBytes": 11602
+    },
+    {
+      "file": "assets/Login-fMsUdmdY.js",
+      "bytes": 5773,
+      "gzipBytes": 2014
+    },
+    {
+      "file": "assets/MacroPage-BP0PaY3_.js",
+      "bytes": 10127,
+      "gzipBytes": 3630
+    },
+    {
+      "file": "assets/MarketPage-BCWA6Niy.js",
+      "bytes": 12532,
+      "gzipBytes": 3810
+    },
+    {
+      "file": "assets/OTPModal-CXp_XmPy.js",
+      "bytes": 4911,
+      "gzipBytes": 2228
+    },
+    {
+      "file": "assets/PolicyPage-Dl5S9OcD.js",
+      "bytes": 13302,
+      "gzipBytes": 3902
+    },
+    {
+      "file": "assets/Profile-CdF5LbcR.js",
+      "bytes": 14806,
+      "gzipBytes": 4155
+    },
+    {
+      "file": "assets/Register-DGLnlssC.js",
+      "bytes": 6479,
+      "gzipBytes": 2246
+    },
+    {
+      "file": "assets/Screener-C-aKryZe.js",
+      "bytes": 28444,
+      "gzipBytes": 7316
+    },
+    {
+      "file": "assets/StatisticsPage-7WK52uVb.js",
+      "bytes": 45038,
+      "gzipBytes": 11715
+    },
+    {
+      "file": "assets/StatusPage-CEL6SoR5.js",
+      "bytes": 5384,
+      "gzipBytes": 1742
+    },
+    {
+      "file": "assets/activity-BwUm9MYl.js",
+      "bytes": 235,
+      "gzipBytes": 201
+    },
+    {
+      "file": "assets/arrow-left-CLECSeVc.js",
+      "bytes": 166,
+      "gzipBytes": 163
+    },
+    {
+      "file": "assets/calendar-1yK4LznY.js",
+      "bytes": 258,
+      "gzipBytes": 203
+    },
+    {
+      "file": "assets/chevron-down-DVvlQg0u.js",
+      "bytes": 129,
+      "gzipBytes": 140
+    },
+    {
+      "file": "assets/chevron-left-DRs_z0NL.js",
+      "bytes": 131,
+      "gzipBytes": 144
+    },
+    {
+      "file": "assets/chevron-right-CG7clKRP.js",
+      "bytes": 131,
+      "gzipBytes": 141
+    },
+    {
+      "file": "assets/dollar-sign-m1YJWpht.js",
+      "bytes": 220,
+      "gzipBytes": 188
+    },
+    {
+      "file": "assets/eye-D35vTz5W.js",
+      "bytes": 639,
+      "gzipBytes": 344
+    },
+    {
+      "file": "assets/index-Drv3WXqc.js",
+      "bytes": 325308,
+      "gzipBytes": 103806
+    },
+    {
+      "file": "assets/key-round-CzrYVXcj.js",
+      "bytes": 351,
+      "gzipBytes": 257
+    },
+    {
+      "file": "assets/loader-circle-Dh0hswTt.js",
+      "bytes": 140,
+      "gzipBytes": 152
+    },
+    {
+      "file": "assets/mail-B-BHjt9y.js",
+      "bytes": 214,
+      "gzipBytes": 201
+    },
+    {
+      "file": "assets/phone-Cr-OB64f.js",
+      "bytes": 323,
+      "gzipBytes": 228
+    },
+    {
+      "file": "assets/scale-CTBK4XOf.js",
+      "bytes": 333,
+      "gzipBytes": 222
+    },
+    {
+      "file": "assets/shield-check-D7rW1PNy.js",
+      "bytes": 316,
+      "gzipBytes": 248
+    },
+    {
+      "file": "assets/triangle-alert-DsxINLUx.js",
+      "bytes": 266,
+      "gzipBytes": 215
+    },
+    {
+      "file": "assets/useIsMobile-DEGnS73N.js",
+      "bytes": 771,
+      "gzipBytes": 412
+    },
+    {
+      "file": "assets/utils-DBQsMyna.js",
+      "bytes": 29303,
+      "gzipBytes": 9432
+    },
+    {
+      "file": "assets/utils-DDsoS_fb.js",
+      "bytes": 1720,
+      "gzipBytes": 666
+    },
+    {
+      "file": "assets/vendor-charts-BU3LumvG.js",
+      "bytes": 582414,
+      "gzipBytes": 172102
+    },
+    {
+      "file": "assets/vendor-data-6btkepYu.js",
+      "bytes": 75050,
+      "gzipBytes": 26066
+    },
+    {
+      "file": "assets/vendor-radix-D2cRdMcm.js",
+      "bytes": 84415,
+      "gzipBytes": 28798
+    },
+    {
+      "file": "assets/vendor-react-HQ71Qp_Z.js",
+      "bytes": 47994,
+      "gzipBytes": 17067
+    }
+  ],
+  "totalJsGzipBytes": 485587
+}

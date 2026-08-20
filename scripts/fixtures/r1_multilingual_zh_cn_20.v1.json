@@ -1,0 +1,22 @@
+[
+ {"case":"cn_performance_fpt","locale":"zh-CN","text":"FPT 2025年业绩如何？","expected_capability":"financial_performance_summary","allowed_states":["full","conditional","insufficient"],"require_evidence":true,"required_text":"结构化财务数据"},
+ {"case":"cn_performance_hpg","locale":"zh-CN","text":"请给我 HPG 的财务概览","expected_capability":"financial_performance_summary","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_valuation_vnm","locale":"zh-CN","text":"VNM 最新估值快照","expected_capability":"valuation_snapshot","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"估值快照"},
+ {"case":"cn_profile_fpt","locale":"zh-CN","text":"FPT 属于哪个行业？","expected_capability":"company_profile_comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_profile_compare","locale":"zh-CN","text":"比较 VNM 和 HPG 的行业","expected_capability":"company_profile_comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_actions_fpt","locale":"zh-CN","text":"FPT 公司行动历史","expected_capability":"corporate_action_history","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"不含未来事件"},
+ {"case":"cn_dividend_vnm","locale":"zh-CN","text":"VNM 股息历史","expected_capability":"corporate_action_history","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_factor_rank","locale":"zh-CN","text":"最新因子排名","expected_capability":"factor_ranking","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"不代表收益预测"},
+ {"case":"cn_top_factor","locale":"zh-CN","text":"显示因子排行最高的股票","expected_capability":"factor_ranking","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_macro_gdp","locale":"zh-CN","text":"越南 2025年 GDP 增长是多少？","expected_capability":"macro_series","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_macro_pmi","locale":"zh-CN","text":"越南最新 PMI 是多少？","expected_capability":"macro_series","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_market","locale":"zh-CN","text":"今日市场表现如何？","expected_capability":"market_snapshot","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"市场快照"},
+ {"case":"cn_foreign","locale":"zh-CN","text":"外资在最近交易日的净买卖情况如何？","expected_capability":"market_snapshot","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_roe","locale":"zh-CN","text":"ACB 最新 ROE","expected_capability":"financial_ratio","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_profit","locale":"zh-CN","text":"FPT 2025年净利润","expected_capability":"financial_fact","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_compare","locale":"zh-CN","text":"比较 FPT 和 VNM 的 ROA","expected_capability":"comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_cashflow","locale":"zh-CN","text":"HPG 最新经营活动现金流","expected_capability":"cash_flow","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"cn_technical","locale":"zh-CN","text":"FPT 最新 OHLCV 技术数据","expected_capability":"market_technical","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_screen","locale":"zh-CN","text":"筛选股票 ROE > 12 且 P/B < 2","expected_capability":"screener","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"cn_education","locale":"zh-CN","text":"什么是 P/B？","expected_capability":"stable_education","allowed_states":["full"],"required_text":"基础金融知识"}
+]

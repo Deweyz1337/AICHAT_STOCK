@@ -1,0 +1,61 @@
+{
+  "schema": "ai-knowledge-retrieval-judgments/v1",
+  "dataset_id": "vn100-financial-statements-retrieval-holdout-v2-20260721",
+  "reservation_id": "vn100-r2-retrieval-holdout-v2-20260721",
+  "status": "sealed_not_consumed",
+  "tenant_key": "public",
+  "corpus_id": "vn100-r2-holdout-v2",
+  "locale": "vi",
+  "documents": {
+    "KDH": {
+      "version_id": "sha256:786797b149b021e5be2e75525390b32f1a9413e60e089ad0460725073dd614b2",
+      "source_file": "KDH__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 55,
+      "split": "holdout_v2"
+    },
+    "TCB": {
+      "version_id": "sha256:e99fac6295436e880f0a6735a1419c133c53728c6a6d298c6d26fc05b40a018e",
+      "source_file": "TCB__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 104,
+      "split": "holdout_v2"
+    },
+    "VNM": {
+      "version_id": "sha256:d9ea34425bcbada36065a5c623cd7a604125717d929d1afe867bd0eaaa919016",
+      "source_file": "VNM__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "period_end": "2024-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "page_count": 63,
+      "split": "holdout_v2"
+    }
+  },
+  "judgments": [
+    {"query_id":"h2-kdh-01","ticker":"KDH","query":"Báo cáo kết quả hoạt động kinh doanh hợp nhất năm 2025 của Khang Điền","relevant_pages":[12],"query_type":"exact_heading"},
+    {"query_id":"h2-kdh-02","ticker":"KDH","query":"Chi tiết hàng tồn kho bất động sản của KDH cuối năm 2025","relevant_pages":[32],"query_type":"lexical_paraphrase"},
+    {"query_id":"h2-kdh-03","ticker":"KDH","query":"KDH vay ngân hàng ngắn hạn và dài hạn như thế nào?","relevant_pages":[38,39,40,41,42],"query_type":"semantic_paraphrase"},
+    {"query_id":"h2-kdh-04","ticker":"KDH","query":"Doanh thu thuần bán hàng và cung cấp dịch vụ của KDH năm 2025","relevant_pages":[49],"query_type":"lexical_paraphrase"},
+
+    {"query_id":"h2-tcb-01","ticker":"TCB","query":"Báo cáo kết quả hoạt động hợp nhất năm 2025 của Techcombank","relevant_pages":[14],"query_type":"exact_heading"},
+    {"query_id":"h2-tcb-02","ticker":"TCB","query":"Phân tích chất lượng nợ cho vay khách hàng của TCB","relevant_pages":[51],"query_type":"exact_heading"},
+    {"query_id":"h2-tcb-03","ticker":"TCB","query":"Tiền gửi khách hàng của Techcombank được phân loại như thế nào?","relevant_pages":[64],"query_type":"lexical_paraphrase"},
+    {"query_id":"h2-tcb-04","ticker":"TCB","query":"Techcombank quản lý rủi ro không đáp ứng nghĩa vụ đến hạn ra sao?","relevant_pages":[97,98],"query_type":"semantic_paraphrase"},
+
+    {"query_id":"h2-vnm-01","ticker":"VNM","query":"Kết quả hoạt động kinh doanh hợp nhất năm 2024 của Vinamilk","relevant_pages":[10,11],"query_type":"lexical_paraphrase"},
+    {"query_id":"h2-vnm-02","ticker":"VNM","query":"Thuyết minh hàng tồn kho của VNM cuối năm 2024","relevant_pages":[39],"query_type":"exact_heading"},
+    {"query_id":"h2-vnm-03","ticker":"VNM","query":"Doanh thu bán hàng và cung cấp dịch vụ của Vinamilk năm 2024","relevant_pages":[55],"query_type":"lexical_paraphrase"},
+    {"query_id":"h2-vnm-04","ticker":"VNM","query":"Doanh thu và kết quả của Vinamilk theo lĩnh vực và khu vực địa lý","relevant_pages":[63],"query_type":"semantic_paraphrase"}
+  ],
+  "provenance_policy": {
+    "judgment_unit": "source page",
+    "source_chain": "query -> relevant page -> immutable document version -> source file",
+    "mechanical_checks": ["SHA-256 match", "frontmatter identity match", "contiguous page markers", "zero replacement characters"],
+    "review_basis": "Direct inspection of source headings and page content; no retrieval, embedding, fusion or reranker output was viewed.",
+    "consumption_policy": "Do not load this dataset in candidate selection. Open once only after candidate v2 manifest is frozen and a separate holdout index is ready."
+  }
+}

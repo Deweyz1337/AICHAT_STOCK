@@ -1,0 +1,43 @@
+﻿name_vi,name_cn,name_tw
+1. Doanh thu bán hàng và cung cấp dịch vụ,1. 营业收入,1. 營業收入
+2. Các khoản giảm trừ doanh thu,2. 营业减项,2. 營業減項
+3. Doanh thu thuần về bán hàng và cung cấp dịch vụ,3. 营业净收入,3. 營業淨收入
+4. Giá vốn hàng bán,4. 营业成本,4. 營業成本
+5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ,5. 营业毛利润,5. 營業毛利
+6.Doanh thu hoạt động tài chính,6. 财务活动收入,6. 財務活動收入
+7. Chi phí tài chính,7. 财务费用,7. 財務費用
+Trong đó :Chi phí lãi vay,其中：利息支出,其中：利息支出
+"8. Phần lãi/lỗ trong công ty liên doanh, liên kết",8. 联营及合营企业损益份额,8. 聯營及合營企業損益份額
+9. Chi phí bán hàng,9. 销售费用,9. 銷售費用
+10. Chi phí quản lý doanh nghiệp,10. 管理费用,10. 管理費用
+11. Lợi nhuận thuần từ hoạt động kinh doanh,11. 营业利润,11. 營業利潤
+12. Thu nhập khác,12. 其他收入,12. 其他收入
+13. Chi phí khác,13. 其他支出,13. 其他支出
+14. Lợi nhuận khác,14. 其他净损益,14. 其他淨損益
+Phần lợi nhuận/lỗ từ công ty liên kết liên doanh,联营及合营企业利润/亏损份额,聯營及合營企業利潤/虧損份額
+15. Tổng lợi nhuận kế toán trước thuế,15. 税前利润总额,15. 稅前利潤總額
+16. Chi phí thuế TNDN hiện hành,16. 当期所得税费用,16. 當期所得稅費用
+17. Chi phí thuế TNDN hoãn lại,17. 递延所得税费用,17. 遞延所得稅費用
+18. Lợi nhuận sau thuế thu nhập doanh nghiệp,18. 税后净利润,18. 稅後淨利潤
+Lợi ích của cổ đông thiểu số,少数股东损益,少數股東損益
+Lợi nhuận sau thuế của cổ đông của Công ty mẹ,母公司股东应占净利润,母公司股東應佔淨利潤
+19. Lãi cơ bản trên cổ phiếu (*) (VNÐ),19. 基本每股收益 (*) (越南盾),19. 基本每股盈餘 (*) (越南盾)
+20. Lãi suy giảm trên cổ phiếu (*),20. 稀释每股收益 (*),20. 稀釋每股盈餘 (*)
+"1,Doanh thu",1. 总收入,1. 總收入
+"2, Các khoản giảm trừ doanh thu",2. 总收入减项,2. 總收入減項
+"3, Doanh thu thuần về hoạt động kinh doanh(10=01-02)",3. 经营活动净收入(10=01-02),3. 營業活動淨收入(10=01-02)
+"4, Chi phí hoạt động kinh doanh",4. 经营活动成本,4. 經營活動成本
+"5, Lợi nhuận gộp từ hoạt động kinh doanh (20=10-11)",5. 经营毛利润 (20=10-11),5. 經營毛利 (20=10-11)
+"6,Doanh thu hoạt động tài chính",6. 财务活动收入,6. 財務活動收入
+"7, Chi phí tài chính",7. 财务费用,7. 財務費用
+Trong đó :Chi phí lãi vay,其中：利息支出,其中：利息支出
+"8, Chi phí quản lý doanh nghiệp",8. 管理费用,8. 管理費用
+"9, Lợi nhuận thuần từ hoạt động kinh doanh {30=20+(21-22)-(24+25)}",9. 经营净利润 {30=20+(21-22)-(24+25)},9. 營業淨利 {30=20+(21-22)-(24+25)}
+"10, Thu nhập khác",10. 其他收入,10. 其他收入
+"11, Chi phí khác",11. 其他费用,11. 其他費用
+"12, Lợi nhuận khác (40=31-32)",12. 其他利润（40 = 31 − 32）,12. 其他利潤（40 = 31 − 32）
+"13, Tổng lợi nhuận kế toán trước thuế (50=30+40+41)",13. 利润总额（税前）（50 = 30 + 40 + 41）,13. 利潤總額（稅前）（50 = 30 + 40 + 41）
+"14, Chi phí thuế TNDN hiện hành",14. 当期企业所得税费用,14. 當期企業所得稅費用
+"15, Chi phí thuế TNDN hoãn lại",15. 递延企业所得税费用,15. 遞延企業所得稅費用
+"16, Lợi nhuận sau thuế thu nhập doanh nghiệp (60=50-51-52)",16. 净利润（60 = 50 − 51 − 52）,16. 淨利（60 = 50 − 51 − 52）
+Lãi cơ bản trên cổ phiếu (Báo cáo tài chính),.每股基本收益（财务报表）,.每股基本收益（財務報表）

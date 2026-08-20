@@ -1,0 +1,54 @@
+Pager usage is off.
+          section           | symbol | com_group_code |                        organ_name                        
+----------------------------+--------+----------------+----------------------------------------------------------
+ symbols_without_price_rows | ANI    | UpcomIndex     | Công ty Cổ phần ANI
+ symbols_without_price_rows | CMP    | UpcomIndex     | Công ty Cổ phần Cảng Chân Mây
+ symbols_without_price_rows | CNA    | UpcomIndex     | Công ty Cổ phần Tổng công ty Chè Nghệ An
+ symbols_without_price_rows | CPH    | UpcomIndex     | Công ty Cổ phần Phục vụ Mai táng Hải Phòng
+ symbols_without_price_rows | EGL    | UpcomIndex     | Công ty Cổ phần Môi Trường Đô Thị Gia Lâm
+ symbols_without_price_rows | MBN    | UpcomIndex     | Công ty Cổ phần Môi trường và Công trình đô thị Bắc Ninh
+ symbols_without_price_rows | MES    | UpcomIndex     | Công ty Cổ phần Cơ điện Công trình
+ symbols_without_price_rows | PQN    | UpcomIndex     | Công ty Cổ phần Dịch vụ Dầu khí Quảng Ngãi PTSC
+ symbols_without_price_rows | TBW    | UpcomIndex     | Công ty cổ phần Nước sạch Thái Bình
+ symbols_without_price_rows | TQW    | UpcomIndex     | Công ty Cổ phần Cấp thoát nước Tuyên Quang
+ symbols_without_price_rows | UTT    | UpcomIndex     | Công ty Cổ phần Môi trường Đô thị Thanh Trì
+ symbols_without_price_rows | VDB    | UpcomIndex     | Công ty Cổ phần Vận tải và Chế biến Than Đông Bắc
+ symbols_without_price_rows | VTM    | UpcomIndex     | Công ty Cổ phần Vận tải và Đưa đón thợ mỏ - Vinacomin
+(13 rows)
+
+                check_name                 | failing_rows 
+-------------------------------------------+--------------
+ adjusted_rows_invalid_null_or_nonpositive |            0
+(1 row)
+
+        check_name         | rows  
+---------------------------+-------
+ adjusted_rows_factor_gt_1 | 21236
+(1 row)
+
+           check_name           | rows 
+--------------------------------+------
+ apply_eligible_factor_outliers |    7
+(1 row)
+
+ symbol | exright_date | prev_trading_date | prev_adjusted_close_vnd | cash_amount_vnd | stock_ratio  | rights_ratio  | rights_issue_price_vnd |  single_event_factor  | cumulative_factor_after_event |  audit_status   
+--------+--------------+-------------------+-------------------------+-----------------+--------------+---------------+------------------------+-----------------------+-------------------------------+-----------------
+ BIG    | 2026-02-04   | 2026-02-03        |               4760.0000 |          0.0000 | 0.0000000000 |  0.9434104067 |             10000.0000 |     5.030500611914269 |            4.4281171127873415 | sample_verified
+ PDV    | 2018-11-16   | 2018-11-08        |               2290.0000 |          0.0000 | 0.0000000000 |  0.1500000000 |             10000.0000 |     2.643088941875901 |            3.1137164856201234 | sample_verified
+ PDV    | 2019-07-02   | 2019-06-19        |               3150.0000 |          0.0000 | 0.0000000000 |  0.7894736842 |             10000.0000 |     2.208767044264798 |            1.1780596696114964 | sample_verified
+ MSB    | 2021-01-28   | 2021-01-27        |               6600.0000 |          0.0000 | 0.0000000000 | 76.8019801980 |             11500.0000 |   0.03697848655582522 |          0.014026129022843734 | sample_verified
+ VNX    | 2026-04-13   | 2026-01-28        |                300.0000 |      13000.0000 | 0.0000000000 |  0.0000000000 |                        |  0.022556390977443608 |          0.022556390977443608 | sample_verified
+ TA6    | 2019-09-23   | 2019-09-20        |               5920.0000 |    1073437.0000 | 0.0000000000 |  0.0000000000 |                        |  0.006846155939831818 |         0.0054772387730590575 | sample_verified
+ HWS    | 2020-06-05   | 2020-06-04        |              11310.0000 |    8027766.0000 | 0.0000000000 |  0.0000000000 |                        | 0.0019499134726532258 |         0.0014061130429840994 | sample_verified
+(7 rows)
+
+               check_name               | failing_rows 
+----------------------------------------+--------------
+ pure_timeline_only_groups_with_factors |            0
+(1 row)
+
+                  check_name                  | rows 
+----------------------------------------------+------
+ groups_with_timeline_and_price_adjusting_mix |  754
+(1 row)
+

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/route_economics.schema.json",
+  "title": "R1 Route Economics Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "approval_status", "public_launch_allowed", "currency", "pricing_snapshot", "billing", "service_plan_caps", "routes"],
+  "properties": {
+    "version": {"const": "route_economics.v1"},
+    "approval_status": {"enum": ["pending", "approved", "rejected"]},
+    "public_launch_allowed": {"type": "boolean"},
+    "currency": {"const": "USD"},
+    "pricing_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "as_of", "source"],
+      "properties": {
+        "status": {"enum": ["measured", "measurement_required"]},
+        "as_of": {"type": ["string", "null"], "format": "date"},
+        "source": {"type": "string", "minLength": 1}
+      }
+    },
+    "billing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "reserve", "settle", "refund", "unknown_usage_policy"],
+      "properties": {
+        "mode": {"enum": ["manual_entitlement", "credits", "subscription"]},
+        "reserve": {"type": "boolean"},
+        "settle": {"type": "boolean"},
+        "refund": {"type": "boolean"},
+        "unknown_usage_policy": {"const": "fail_closed_no_zero_cost_assumption"}
+      }
+    },
+    "service_plan_caps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["service_plan", "status", "monthly_turn_cap", "max_concurrency", "public_sale_allowed"],
+        "properties": {
+          "service_plan": {"enum": ["internal", "guest", "free", "premium", "enterprise"]},
+          "status": {"enum": ["internal_only", "disabled", "candidate"]},
+          "monthly_turn_cap": {"type": ["integer", "null"], "minimum": 0},
+          "max_concurrency": {"type": ["integer", "null"], "minimum": 0},
+          "public_sale_allowed": {"type": "boolean"}
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability_id", "status", "credit_weight", "limits", "variable_cost_ceiling_usd", "worst_case_cogs_usd", "cost_measurement_status", "charge_on"],
+        "properties": {
+          "capability_id": {"type": "string"},
+          "status": {"enum": ["internal_only", "disabled", "gated"]},
+          "credit_weight": {"type": "integer", "minimum": 0},
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_llm_calls", "max_search_calls", "max_input_tokens", "max_output_tokens", "hard_timeout_seconds"],
+            "properties": {
+              "max_llm_calls": {"type": "integer", "minimum": 0},
+              "max_search_calls": {"type": "integer", "minimum": 0},
+              "max_input_tokens": {"type": "integer", "minimum": 0},
+              "max_output_tokens": {"type": "integer", "minimum": 0},
+              "hard_timeout_seconds": {"type": "integer", "minimum": 1}
+            }
+          },
+          "variable_cost_ceiling_usd": {"type": ["number", "null"], "minimum": 0},
+          "worst_case_cogs_usd": {"type": ["number", "null"], "minimum": 0},
+          "cost_measurement_status": {"enum": ["measured", "measurement_required", "not_applicable"]},
+          "charge_on": {"type": "array", "uniqueItems": true, "items": {"enum": ["full", "conditional", "partial", "insufficient", "failed", "cancelled"]}}
+        }
+      }
+    }
+  }
+}

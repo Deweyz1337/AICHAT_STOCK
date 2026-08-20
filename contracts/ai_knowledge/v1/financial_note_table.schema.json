@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_knowledge/v1/financial_note_table.schema.json",
+  "title": "Financial Note Table v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "table_id",
+    "table_group_key",
+    "document_version_id",
+    "parent_page_chunk_id",
+    "page_start",
+    "page_end",
+    "note_number",
+    "note_title",
+    "table_title",
+    "raw_markdown",
+    "source_line_start",
+    "source_line_end",
+    "row_count",
+    "column_count",
+    "table_family",
+    "table_family_version",
+    "reporting_profile",
+    "unit",
+    "unit_source",
+    "extractor_version"
+  ],
+  "properties": {
+    "table_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "table_group_key": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "document_version_id": {"type": "string", "minLength": 1},
+    "parent_page_chunk_id": {"type": "string", "minLength": 1},
+    "page_start": {"type": "integer", "minimum": 1},
+    "page_end": {"type": "integer", "minimum": 1},
+    "note_number": {"type": "string"},
+    "note_title": {"type": "string"},
+    "table_title": {"type": "string"},
+    "raw_markdown": {"type": "string", "minLength": 1},
+    "source_line_start": {"type": "integer", "minimum": 1},
+    "source_line_end": {"type": "integer", "minimum": 1},
+    "row_count": {"type": "integer", "minimum": 0},
+    "column_count": {"type": "integer", "minimum": 1},
+    "column_labels": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "row_labels": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "table_family": {"type": "string", "minLength": 1},
+    "table_family_version": {"const": "financial-note-table-family/v1"},
+    "reporting_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "industry_family",
+        "base_regime",
+        "consolidation_regime",
+        "form_code",
+        "declared_references",
+        "profile_version"
+      ],
+      "properties": {
+        "industry_family": {
+          "enum": ["general_enterprise", "credit_institution", "securities_company", "insurance"]
+        },
+        "base_regime": {"type": "string", "minLength": 1},
+        "consolidation_regime": {"type": "string", "minLength": 1},
+        "form_code": {"type": "string"},
+        "declared_references": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "profile_version": {"const": "vn-financial-reporting-profile/v1"}
+      }
+    },
+    "unit": {"type": "string"},
+    "unit_source": {
+      "enum": ["explicit_near_table", "explicit_context", "header_inferred", "unknown"]
+    },
+    "extractor_version": {"const": "financial-note-table-extractor/v1"}
+  }
+}

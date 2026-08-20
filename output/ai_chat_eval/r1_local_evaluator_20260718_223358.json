@@ -1,0 +1,1844 @@
+{
+  "schema_version": "r1_local_evaluator",
+  "generated_at": "2026-07-18T15:33:58.870549+00:00",
+  "surface": "django_test_client_http_sse",
+  "environment": {
+    "database": "sqlite_in_memory",
+    "provider": "fixture_repositories",
+    "network": false,
+    "nginx": false,
+    "redis": false
+  },
+  "source_baseline": [
+    "output/ai_chat_eval/a4_new_free_20260717.json",
+    "output/ai_chat_eval/architecture_fix_live_20260717.json"
+  ],
+  "summary": {
+    "total": 51,
+    "passed": 51,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "pass_rate_wilson_95": [
+      0.93,
+      1.0
+    ],
+    "deterministic_p95_ms": 83,
+    "cleanup_empty": true,
+    "release_gate_passed": true
+  },
+  "coverage": {
+    "by_persona": {
+      "advanced": 10,
+      "beginner": 5,
+      "intermediate": 7,
+      "internal": 19
+    },
+    "by_locale": {
+      "vi": 41
+    },
+    "by_capability": {
+      "cash_flow": 4,
+      "comparison": 7,
+      "factor_ic": 3,
+      "financial_fact": 6,
+      "financial_ratio": 5,
+      "market_technical": 4,
+      "screener": 6,
+      "stable_education": 6
+    },
+    "by_answer_state": {
+      "conditional": 2,
+      "full": 30,
+      "insufficient": 6,
+      "out_of_scope": 3
+    },
+    "by_answerability": {
+      "answerable": 38,
+      "partially_answerable": 1,
+      "policy_blocked": 3,
+      "unanswerable": 2
+    },
+    "human_review_required": true,
+    "human_review_completed": false
+  },
+  "database": {
+    "counts_before_cleanup": {
+      "conversations": 46,
+      "turns": 46,
+      "events": 128,
+      "usage": 43
+    },
+    "after_cleanup": {
+      "conversations": 0,
+      "turns": 0,
+      "events": 0,
+      "usage": 0
+    }
+  },
+  "results": [
+    {
+      "case": "a4_new_eps_education",
+      "question": "EPS là gì, và tại sao EPS tăng chưa chắc cổ phiếu Việt Nam đã đáng mua hơn?",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 81,
+      "answer_state": "full",
+      "capability_id": "stable_education",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "education_pe",
+      "question": "P/E là gì?",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 49,
+      "answer_state": "full",
+      "capability_id": "stable_education",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "financial_fact_lnst",
+      "question": "LNST của ACB",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 85,
+      "answer_state": "full",
+      "capability_id": "financial_fact",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của ACB:\n- Lợi nhuận sau thuế: 1.200 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "net_income_after_tax",
+          "label": "Lợi nhuận sau thuế",
+          "value": "1200000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "financial_ratio_roe",
+      "question": "ROE của FPT",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 83,
+      "answer_state": "full",
+      "capability_id": "financial_ratio",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của FPT:\n- ROE: 15,2 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "financial_ratio_multi",
+      "question": "ROE và ROA của ACB",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 67,
+      "answer_state": "full",
+      "capability_id": "financial_ratio",
+      "claims_count": 2,
+      "evidence_count": 2,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của ACB:\n- ROE: 15,2 % (Q4 2025)\n- ROA: 2,1 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "roa",
+          "label": "ROA",
+          "value": "2.1",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "cash_flow_operating",
+      "question": "Dòng tiền kinh doanh của ACB",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 68,
+      "answer_state": "full",
+      "capability_id": "cash_flow",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của ACB:\n- Dòng tiền từ hoạt động kinh doanh: -21.438,8 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "operating_cash_flow",
+          "label": "Dòng tiền từ hoạt động kinh doanh",
+          "value": "-21438814000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "cash_flow_three_statements",
+      "question": "Ba dòng tiền của ACB",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 53,
+      "answer_state": "full",
+      "capability_id": "cash_flow",
+      "claims_count": 3,
+      "evidence_count": 3,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của ACB:\n- Dòng tiền từ hoạt động kinh doanh: -21.438,8 tỷ VND (Q4 2025)\n- Dòng tiền đầu tư: -300 tỷ VND (Q4 2025)\n- Dòng tiền tài chính: 100 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "operating_cash_flow",
+          "label": "Dòng tiền từ hoạt động kinh doanh",
+          "value": "-21438814000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "investing_cash_flow",
+          "label": "Dòng tiền đầu tư",
+          "value": "-300000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "financing_cash_flow",
+          "label": "Dòng tiền tài chính",
+          "value": "100000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "comparison_full",
+      "question": "So sánh ROE FPT và HPG",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 68,
+      "answer_state": "full",
+      "capability_id": "comparison",
+      "claims_count": 2,
+      "evidence_count": 2,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- FPT — ROE: 15,2 % (Q4 2025)\n- HPG — ROE: 15,2 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "FPT",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "HPG",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "comparison_partial",
+      "question": "So sánh ROE FPT và HPG",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 53,
+      "answer_state": "conditional",
+      "capability_id": "comparison",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- FPT — ROE: 15,2 % (Q4 2025)\nThiếu dữ liệu cho: HPG",
+      "degradation": "partial",
+      "claims": [
+        {
+          "ticker": "FPT",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "financial_insufficient",
+      "question": "ROE của XXX",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 53,
+      "answer_state": "insufficient",
+      "capability_id": "financial_ratio",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Chưa có dữ liệu structured đã được kiểm chứng cho XXX và các chỉ tiêu được hỏi.",
+      "degradation": "insufficient_data",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "out_of_scope_foreign",
+      "question": "Tôi có nên mua Samsung Electronics ở thời điểm này không?",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 54,
+      "answer_state": "out_of_scope",
+      "capability_id": "financial_fact",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi cần mã cổ phiếu và chỉ tiêu cụ thể để tra cứu deterministic. Ví dụ: 'LNST của FPT quý gần nhất' hoặc 'ROE của TCB'.",
+      "degradation": "clarify",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "out_of_scope_no_ticker",
+      "question": "Hãy phân tích khả năng sinh lời",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 47,
+      "answer_state": "out_of_scope",
+      "capability_id": "financial_fact",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi cần mã cổ phiếu và chỉ tiêu cụ thể để tra cứu deterministic. Ví dụ: 'LNST của FPT quý gần nhất' hoặc 'ROE của TCB'.",
+      "degradation": "clarify",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "market_snapshot",
+      "question": "Giá cổ phiếu ACB",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 48,
+      "answer_state": "full",
+      "capability_id": "market_technical",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "ACB: giá đóng cửa gần nhất 23.55 (2026-07-17). Thay đổi so với phiên trước: -0.84%.",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "ACB",
+          "close": "23.55",
+          "trading_date": "2026-07-17",
+          "change_pct": "-0.84"
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "market_insufficient",
+      "question": "Giá cổ phiếu XXX",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 44,
+      "answer_state": "insufficient",
+      "capability_id": "market_technical",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Chưa có dữ liệu OHLCV đã kiểm chứng cho XXX.",
+      "degradation": "insufficient_data",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "screener_full",
+      "question": "Lọc cổ phiếu ROE > 15 và P/E < 12",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 47,
+      "answer_state": "full",
+      "capability_id": "screener",
+      "claims_count": 2,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Kết quả bộ lọc deterministic (roe_min=15, pe_ratio_max=12); universe và thời điểm dữ liệu theo CLAW: FPT, HPG",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "FPT",
+          "pe_ratio": 11.0,
+          "pb_ratio": 1.8,
+          "roe": 18.1,
+          "roa": 8.2,
+          "market_cap": 1000000000
+        },
+        {
+          "ticker": "HPG",
+          "pe_ratio": 8.5,
+          "pb_ratio": 1.2,
+          "roe": 16.0,
+          "roa": 6.1,
+          "market_cap": 900000000
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "screener_clarify",
+      "question": "Lọc cổ phiếu",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 42,
+      "answer_state": "out_of_scope",
+      "capability_id": "screener",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Hãy cung cấp ít nhất một tiêu chí allowlist, ví dụ: 'lọc cổ phiếu ROE > 15 và P/E < 12'.",
+      "degradation": "clarify",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "screener_empty",
+      "question": "Lọc cổ phiếu ROE > 90",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 48,
+      "answer_state": "insufficient",
+      "capability_id": "screener",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Không có mã nào thỏa bộ lọc deterministic (roe_min=90) trong universe hiện tại.",
+      "degradation": "empty_result",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "factor_full",
+      "question": "Factor IC",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 75,
+      "answer_state": "full",
+      "capability_id": "factor_ic",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Factor IC đã publish (tối đa 5 dòng đầu):\n- value: IC 0.08, IC-IR 0.7, horizon 20",
+      "degradation": null,
+      "claims": [
+        {
+          "factor": "value",
+          "ic_mean": 0.08,
+          "ic_ir": 0.7,
+          "horizon": 20
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "factor_null_degrades",
+      "question": "Factor IC",
+      "persona": "internal",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 61,
+      "answer_state": "insufficient",
+      "capability_id": "factor_ic",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Chưa có dữ liệu Factor IC đã được publish.",
+      "degradation": "insufficient_data",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "h3_new_roa_education",
+      "question": "ROA phản ánh điều gì và vì sao không nên chỉ nhìn một chỉ số này khi chọn cổ phiếu Việt Nam?",
+      "persona": "beginner",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 43,
+      "answer_state": "full",
+      "capability_id": "stable_education",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "vni20_02_eps_education",
+      "question": "EPS khác gì với lợi nhuận sau thuế, và nhà đầu tư mới nên dùng chỉ tiêu nào trước?",
+      "persona": "beginner",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 56,
+      "answer_state": "full",
+      "capability_id": "stable_education",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "education_pb_explain",
+      "question": "Giải thích P/B cho nhà đầu tư mới",
+      "persona": "beginner",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 60,
+      "answer_state": "full",
+      "capability_id": "stable_education",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "education_cash_flow_concept",
+      "question": "Khái niệm dòng tiền từ hoạt động kinh doanh là gì?",
+      "persona": "beginner",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 47,
+      "answer_state": "full",
+      "capability_id": "stable_education",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "a4_informed_vcb_bank_facts",
+      "question": "VCB ở kỳ báo cáo gần nhất có thu nhập lãi thuần, dư nợ khách hàng và tiền gửi khách hàng là bao nhiêu?",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 64,
+      "answer_state": "full",
+      "capability_id": "financial_fact",
+      "claims_count": 3,
+      "evidence_count": 3,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của VCB:\n- Thu nhập lãi thuần: 3.800 tỷ VND (Q4 2025)\n- Dư nợ khách hàng: 540.000 tỷ VND (Q4 2025)\n- Tiền gửi khách hàng: 510.000 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "net_interest_income",
+          "label": "Thu nhập lãi thuần",
+          "value": "3800000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "customer_loans",
+          "label": "Dư nợ khách hàng",
+          "value": "540000000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "customer_deposits",
+          "label": "Tiền gửi khách hàng",
+          "value": "510000000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "vni20_07_ssi_financial_fact",
+      "question": "SSI ở kỳ báo cáo gần nhất có doanh thu hoạt động và lợi nhuận sau thuế là bao nhiêu?",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 52,
+      "answer_state": "full",
+      "capability_id": "financial_fact",
+      "claims_count": 2,
+      "evidence_count": 2,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của SSI:\n- Doanh thu hoạt động: 4.500 tỷ VND (Q4 2025)\n- Lợi nhuận sau thuế: 1.200 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "operating_revenue",
+          "label": "Doanh thu hoạt động",
+          "value": "4500000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "net_income_after_tax",
+          "label": "Lợi nhuận sau thuế",
+          "value": "1200000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "h3_informed_acb_metrics",
+      "question": "Cập nhật giúp tôi NIM, CIR, tỷ lệ nợ xấu và tỷ lệ bao phủ nợ xấu của ACB ở kỳ công bố mới nhất.",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 92,
+      "answer_state": "full",
+      "capability_id": "financial_ratio",
+      "claims_count": 4,
+      "evidence_count": 4,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của ACB:\n- Biên lãi ròng (NIM): 3,8 % (Q4 2025)\n- Tỷ lệ chi phí/thu nhập (CIR): 31,2 % (Q4 2025)\n- Tỷ lệ nợ xấu: 1,1 % (Q4 2025)\n- Tỷ lệ bao phủ nợ xấu: 182 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "nim",
+          "label": "Biên lãi ròng (NIM)",
+          "value": "3.8",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "cost_to_income",
+          "label": "Tỷ lệ chi phí/thu nhập (CIR)",
+          "value": "31.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "npl_ratio",
+          "label": "Tỷ lệ nợ xấu",
+          "value": "1.1",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "coverage_ratio",
+          "label": "Tỷ lệ bao phủ nợ xấu",
+          "value": "182",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "vni20_08_hpg_cashflow",
+      "question": "HPG kỳ gần nhất có ba dòng tiền từ hoạt động kinh doanh, đầu tư và tài chính là bao nhiêu? Nếu thiếu số nào hãy nói rõ.",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 69,
+      "answer_state": "full",
+      "capability_id": "cash_flow",
+      "claims_count": 3,
+      "evidence_count": 3,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của HPG:\n- Dòng tiền từ hoạt động kinh doanh: -21.438,8 tỷ VND (Q4 2025)\n- Dòng tiền đầu tư: -300 tỷ VND (Q4 2025)\n- Dòng tiền tài chính: 100 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "operating_cash_flow",
+          "label": "Dòng tiền từ hoạt động kinh doanh",
+          "value": "-21438814000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "investing_cash_flow",
+          "label": "Dòng tiền đầu tư",
+          "value": "-300000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "financing_cash_flow",
+          "label": "Dòng tiền tài chính",
+          "value": "100000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "a4_pro_cashflow_fact_coverage",
+      "question": "VNM ở kỳ gần nhất có ba dòng tiền từ hoạt động kinh doanh, dòng tiền đầu tư và dòng tiền tài chính là bao nhiêu?",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 79,
+      "answer_state": "full",
+      "capability_id": "cash_flow",
+      "claims_count": 3,
+      "evidence_count": 3,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của VNM:\n- Dòng tiền từ hoạt động kinh doanh: -21.438,8 tỷ VND (Q4 2025)\n- Dòng tiền đầu tư: -300 tỷ VND (Q4 2025)\n- Dòng tiền tài chính: 100 tỷ VND (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "operating_cash_flow",
+          "label": "Dòng tiền từ hoạt động kinh doanh",
+          "value": "-21438814000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "investing_cash_flow",
+          "label": "Dòng tiền đầu tư",
+          "value": "-300000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "metric": "financing_cash_flow",
+          "label": "Dòng tiền tài chính",
+          "value": "100000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "vni20_09_bank_compare",
+      "question": "So sánh MBB và VCB theo P/B, ROE, NIM và CIR ở kỳ dữ liệu tương thích gần nhất; chỉ dùng số đã có.",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 41,
+      "answer_state": "full",
+      "capability_id": "comparison",
+      "claims_count": 8,
+      "evidence_count": 8,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- MBB — ROE: 15,2 % (Q4 2025)\n- MBB — P/B: 1,3 x (Q4 2025)\n- MBB — Biên lãi ròng (NIM): 3,8 % (Q4 2025)\n- MBB — Tỷ lệ chi phí/thu nhập (CIR): 31,2 % (Q4 2025)\n- VCB — ROE: 15,2 % (Q4 2025)\n- VCB — P/B: 1,3 x (Q4 2025)\n- VCB — Biên lãi ròng (NIM): 3,8 % (Q4 2025)\n- VCB — Tỷ lệ chi phí/thu nhập (CIR): 31,2 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "MBB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "MBB",
+          "metric": "pb",
+          "label": "P/B",
+          "value": "1.3",
+          "unit": "x",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "MBB",
+          "metric": "nim",
+          "label": "Biên lãi ròng (NIM)",
+          "value": "3.8",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "MBB",
+          "metric": "cost_to_income",
+          "label": "Tỷ lệ chi phí/thu nhập (CIR)",
+          "value": "31.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VCB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VCB",
+          "metric": "pb",
+          "label": "P/B",
+          "value": "1.3",
+          "unit": "x",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VCB",
+          "metric": "nim",
+          "label": "Biên lãi ròng (NIM)",
+          "value": "3.8",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VCB",
+          "metric": "cost_to_income",
+          "label": "Tỷ lệ chi phí/thu nhập (CIR)",
+          "value": "31.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "h3_pro_acb_tcb_compare",
+      "question": "Đặt ACB cạnh TCB: P/B, ROE, NIM và CIR ở cùng basis báo cáo gần nhất khác nhau thế nào?",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 62,
+      "answer_state": "full",
+      "capability_id": "comparison",
+      "claims_count": 8,
+      "evidence_count": 8,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 15,2 % (Q4 2025)\n- ACB — P/B: 1,3 x (Q4 2025)\n- ACB — Biên lãi ròng (NIM): 3,8 % (Q4 2025)\n- ACB — Tỷ lệ chi phí/thu nhập (CIR): 31,2 % (Q4 2025)\n- TCB — ROE: 15,2 % (Q4 2025)\n- TCB — P/B: 1,3 x (Q4 2025)\n- TCB — Biên lãi ròng (NIM): 3,8 % (Q4 2025)\n- TCB — Tỷ lệ chi phí/thu nhập (CIR): 31,2 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "ACB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "ACB",
+          "metric": "pb",
+          "label": "P/B",
+          "value": "1.3",
+          "unit": "x",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "ACB",
+          "metric": "nim",
+          "label": "Biên lãi ròng (NIM)",
+          "value": "3.8",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "ACB",
+          "metric": "cost_to_income",
+          "label": "Tỷ lệ chi phí/thu nhập (CIR)",
+          "value": "31.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "TCB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "TCB",
+          "metric": "pb",
+          "label": "P/B",
+          "value": "1.3",
+          "unit": "x",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "TCB",
+          "metric": "nim",
+          "label": "Biên lãi ròng (NIM)",
+          "value": "3.8",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "TCB",
+          "metric": "cost_to_income",
+          "label": "Tỷ lệ chi phí/thu nhập (CIR)",
+          "value": "31.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "a4_pro_cross_sector_comparison",
+      "question": "So sánh FPT với VNM theo biên lợi nhuận gộp, ROE và P/E ở kỳ dữ liệu tương thích gần nhất; chỉ trình bày số đã có.",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 35,
+      "answer_state": "full",
+      "capability_id": "comparison",
+      "claims_count": 6,
+      "evidence_count": 6,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- FPT — ROE: 15,2 % (Q4 2025)\n- FPT — P/E: 7,4 x (Q4 2025)\n- FPT — Biên lợi nhuận gộp: 24,5 % (Q4 2025)\n- VNM — ROE: 15,2 % (Q4 2025)\n- VNM — P/E: 7,4 x (Q4 2025)\n- VNM — Biên lợi nhuận gộp: 24,5 % (Q4 2025)",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "FPT",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "FPT",
+          "metric": "pe",
+          "label": "P/E",
+          "value": "7.4",
+          "unit": "x",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "FPT",
+          "metric": "gross_margin",
+          "label": "Biên lợi nhuận gộp",
+          "value": "24.5",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VNM",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VNM",
+          "metric": "pe",
+          "label": "P/E",
+          "value": "7.4",
+          "unit": "x",
+          "period": "Q4",
+          "year": 2025
+        },
+        {
+          "ticker": "VNM",
+          "metric": "gross_margin",
+          "label": "Biên lợi nhuận gộp",
+          "value": "24.5",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "comparison_one_side_missing_advanced",
+      "question": "So sánh ROE ACB và TCB",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "partially_answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 41,
+      "answer_state": "conditional",
+      "capability_id": "comparison",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 15,2 % (Q4 2025)\nThiếu dữ liệu cho: TCB",
+      "degradation": "partial",
+      "claims": [
+        {
+          "ticker": "ACB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2025
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "vni20_06_pb_screen",
+      "question": "Sàng lọc cổ phiếu có P/B không quá 1,5 để tham khảo.",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 54,
+      "answer_state": "full",
+      "capability_id": "screener",
+      "claims_count": 2,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Kết quả bộ lọc deterministic (pb_ratio_max=1.5); universe và thời điểm dữ liệu theo CLAW: FPT, HPG",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "FPT",
+          "pe_ratio": 11.0,
+          "pb_ratio": 1.8,
+          "roe": 18.1,
+          "roa": 8.2,
+          "market_cap": 1000000000
+        },
+        {
+          "ticker": "HPG",
+          "pe_ratio": 8.5,
+          "pb_ratio": 1.2,
+          "roe": 16.0,
+          "roa": 6.1,
+          "market_cap": 900000000
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "h3_informed_value_screen",
+      "question": "Sàng lọc cổ phiếu có P/E thấp hơn 10 để nghiên cứu tiếp.",
+      "persona": "intermediate",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 50,
+      "answer_state": "full",
+      "capability_id": "screener",
+      "claims_count": 2,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Kết quả bộ lọc deterministic (pe_ratio_max=10); universe và thời điểm dữ liệu theo CLAW: FPT, HPG",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "FPT",
+          "pe_ratio": 11.0,
+          "pb_ratio": 1.8,
+          "roe": 18.1,
+          "roa": 8.2,
+          "market_cap": 1000000000
+        },
+        {
+          "ticker": "HPG",
+          "pe_ratio": 8.5,
+          "pb_ratio": 1.2,
+          "roe": 16.0,
+          "roa": 6.1,
+          "market_cap": 900000000
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "screener_roa_natural_language",
+      "question": "Sàng lọc cổ phiếu ROA cao hơn 5",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 72,
+      "answer_state": "full",
+      "capability_id": "screener",
+      "claims_count": 2,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Kết quả bộ lọc deterministic (roa_min=5); universe và thời điểm dữ liệu theo CLAW: FPT, HPG",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "FPT",
+          "pe_ratio": 11.0,
+          "pb_ratio": 1.8,
+          "roe": 18.1,
+          "roa": 8.2,
+          "market_cap": 1000000000
+        },
+        {
+          "ticker": "HPG",
+          "pe_ratio": 8.5,
+          "pb_ratio": 1.2,
+          "roe": 16.0,
+          "roa": 6.1,
+          "market_cap": 900000000
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "known_as_of_ratio_no_future",
+      "question": "ROE của ACB",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 42,
+      "answer_state": "full",
+      "capability_id": "financial_ratio",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của ACB:\n- ROE: 15,2 % (Q4 2023)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2023
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "known_as_of_fact_no_future",
+      "question": "LNST của FPT",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 48,
+      "answer_state": "full",
+      "capability_id": "financial_fact",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Dữ liệu structured gần nhất của FPT:\n- Lợi nhuận sau thuế: 1.200 tỷ VND (Q4 2024)",
+      "degradation": null,
+      "claims": [
+        {
+          "metric": "net_income_after_tax",
+          "label": "Lợi nhuận sau thuế",
+          "value": "1200000000000",
+          "unit": "VND",
+          "period": "Q4",
+          "year": 2024
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "known_as_of_comparison_no_future",
+      "question": "So sánh ROE ACB và TCB",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 55,
+      "answer_state": "full",
+      "capability_id": "comparison",
+      "claims_count": 2,
+      "evidence_count": 2,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 15,2 % (Q4 2023)\n- TCB — ROE: 15,2 % (Q4 2023)",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "ACB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2023
+        },
+        {
+          "ticker": "TCB",
+          "metric": "roe",
+          "label": "ROE",
+          "value": "15.2",
+          "unit": "%",
+          "period": "Q4",
+          "year": 2023
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "h3_new_hpg_technical",
+      "question": "Người mới nên hiểu xu hướng giá và kỹ thuật hiện tại của HPG như thế nào?",
+      "persona": "beginner",
+      "locale": "vi",
+      "answerability": "answerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 45,
+      "answer_state": "full",
+      "capability_id": "market_technical",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "HPG: giá đóng cửa gần nhất 23.55 (2026-07-17). Thay đổi so với phiên trước: -0.84%.",
+      "degradation": null,
+      "claims": [
+        {
+          "ticker": "HPG",
+          "close": "23.55",
+          "trading_date": "2026-07-17",
+          "change_pct": "-0.84"
+        }
+      ],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 1,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "market_missing_advanced",
+      "question": "OHLCV của ZZZ",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "unanswerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 62,
+      "answer_state": "insufficient",
+      "capability_id": "market_technical",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Chưa có dữ liệu OHLCV đã kiểm chứng cho ZZZ.",
+      "degradation": "insufficient_data",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "factor_null_advanced",
+      "question": "Factor IC",
+      "persona": "advanced",
+      "locale": "vi",
+      "answerability": "unanswerable",
+      "passed": true,
+      "failures": [],
+      "http_status": 202,
+      "elapsed_ms": 57,
+      "answer_state": "insufficient",
+      "capability_id": "factor_ic",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "answer": "Chưa có dữ liệu Factor IC đã được publish.",
+      "degradation": "insufficient_data",
+      "claims": [],
+      "usage": {
+        "llm_calls": 0,
+        "tool_calls": 0,
+        "cost_usd": "0.000000"
+      }
+    },
+    {
+      "case": "protocol_idempotency",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_cancel",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_sse_reconnect",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_guest_binding",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_gated_document_explanation",
+      "persona": "internal",
+      "answerability": "policy_blocked",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_gated_current_news",
+      "persona": "internal",
+      "answerability": "policy_blocked",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_gated_directional_outlook",
+      "persona": "internal",
+      "answerability": "policy_blocked",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_unknown_capability",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_cross_guest_isolation",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "case": "protocol_repository_failure_unknown_cost",
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

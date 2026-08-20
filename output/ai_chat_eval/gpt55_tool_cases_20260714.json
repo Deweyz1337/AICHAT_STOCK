@@ -1,0 +1,97 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:30:51.808183+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "technical_fpt",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "FPT"
+        ],
+        "capability_requests": [
+          "technical_trend"
+        ],
+        "reason_code": "HISTORY_DIRECTIONAL_INTENT_REJECTED"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_ohlcv_summary"
+      ],
+      "output": "**FPT – xu hướng kỹ thuật hiện tại: nghiêng yếu trong ngắn hạn**  \nDữ liệu OHLCV 90 ngày đến **14/07/2026** cho thấy FPT đang ở trạng thái kỹ thuật chưa thuận lợi: giá đóng cửa **70,3** thấp hơn các đường xu hướng quan trọng gồm **EMA10 71,39**, **SMA50 72,45**, **SMA200 72,70** và **VWMA 71,70**. Điều này hàm ý lực mua ngắn hạn chưa đủ để kéo giá trở lại vùng trung bình, còn xu hướng trung hạn cũng chưa xác nhận hồi phục.\n\n### Luận điểm chính\n- **Xu hướng ngắn hạn:** yếu/điều chỉnh, vì giá nằm dưới EMA10 và VWMA.  \n- **Xu hướng trung hạn:** chưa tích cực, do giá vẫn dưới SMA50 và SMA200.  \n- **Động lượng:** còn âm; **MACD -0,43**, histogram **-0,10**.  \n- **RSI 40,07**: chưa quá bán, nên chưa có tín hiệu đảo chiều kỹ thuật mạnh.  \n- **Vùng cần theo dõi:** dải Bollinger dưới khoảng **69,49**; nếu giữ được vùng này có thể xuất hiện nhịp hồi kỹ thuật, nhưng chưa đủ để xác nhận đảo chiều.\n\n### Bằng chứng ủng hộ quan điểm thận trọng\nGiá ngày 14/07/2026 đóng cửa tại **70,3**, thấp hơn cụm kháng cự gần gồm **EMA10 71,39** và **VWMA 71,70**. Đây là vùng đầu tiên FPT cần vượt lại để cải thiện tín hiệu ngắn hạn. Xa hơn, **SMA50 72,45** và **SMA200 72,70** đang nằm phía trên giá, tạo vùng cản trung hạn quanh 72,4–72,7.\n\nVề động lượng, MACD và MACD histogram đều âm, cho thấy pha giảm/chững lại vẫn chưa kết thúc rõ ràng. RSI quanh **40** phản ánh trạng thái yếu nhưng chưa rơi vào quá bán; vì vậy tín hiệu “bắt đáy” chưa thật sự mạnh.\n\n### Bằng chứng có thể hỗ trợ nhịp hồi\nGiá đang khá gần **dải Bollinger dưới 69,49**. Nếu FPT giữ được vùng quanh 69,5–70 và không thủng thêm với thanh khoản bán tăng, cổ phiếu có thể có nhịp hồi kỹ thuật về vùng **71,4–71,7**. Tuy nhiên, đây mới là hồi kỹ thuật tiềm năng, chưa phải xác nhận xu hướng tăng mới.\n\n### Điểm vào kỹ thuật tham khảo\n- **Thận trọng:** chờ giá lấy lại **EMA10/VWMA**, tức vùng khoảng **71,4–71,7**, kèm động lượng cải thiện.  \n- **Xác nhận tốt hơn:** vượt và giữ trên **SMA50/SMA200**, vùng khoảng **72,4–72,7**.  \n- **Rủi ro xấu đi:** nếu thủng rõ vùng **69,5** hoặc đóng cửa dưới dải Bollinger dưới, xu hướng ngắn hạn có thể tiếp tục suy yếu.\n\n### Dữ liệu còn thiếu\nNhận định này chỉ dựa trên tổng hợp OHLCV và chỉ báo kỹ thuật đến **14/07/2026**. Hiện chưa có chuỗi nến chi tiết từng phiên để xác nhận mẫu hình nến, phân kỳ, breakout giả; cũng chưa có so sánh khối lượng với trung bình 20/50 phiên hay dữ liệu intraday để tối ưu điểm vào trong phiên.\n\n### Kịch bản ngắn hạn\n- **Bear:** mất vùng **69,5**, MACD tiếp tục âm → rủi ro giảm tiếp.  \n- **Base:** dao động 69,5–72,7; cần vượt EMA10/VWMA trước khi cải thiện.  \n- **Bull:** vượt 72,7 và giữ được trên SMA50/SMA200 → tín hiệu hồi phục đáng tin cậy hơn.\n\n**Kết luận:** FPT hiện vẫn là trạng thái **theo dõi/thận trọng**, chưa có tín hiệu kỹ thuật đủ mạnh để xác nhận xu hướng tăng trở lại.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "comparison_ssi_vnd",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "comparison",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI",
+          "VND"
+        ],
+        "capability_requests": [
+          "valuation",
+          "factor_ic_stock"
+        ],
+        "reason_code": "compare_two_resolved_vietnam_equities_on_current_valuation_and_factor_ic"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_fundamentals",
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_factor_ic_stock_snapshot"
+      ],
+      "output": "Mình có thể so sánh **SSI vs VND** theo 2 trục bạn hỏi — **định giá** và **Factor IC hiện tại** — nhưng với phần evidence hiển thị trong phiên này, không nên kết luận mạnh mã nào “rẻ hơn/tốt hơn” nếu chưa thấy đầy đủ các hệ số định giá của cả hai mã.\n\n## 1. Kết luận ngắn\n\n**Chưa nên kết luận SSI hay VND hấp dẫn hơn chỉ từ dữ liệu đang hiển thị.**\n\nBằng chứng hiện có cho thấy:\n\n- Báo cáo chuyên gia cơ bản ghi nhận đã thu thập bằng chứng so sánh đối xứng cho **SSI** và **VND**, trạng thái **neutral**, confidence **0,75**, không báo thiếu dữ liệu.\n- Báo cáo định lượng cũng ghi nhận đã thu thập bằng chứng so sánh đối xứng cho **SSI** và **VND**, trạng thái **neutral**, confidence **0,75**, không báo thiếu dữ liệu.\n- Evidence hiển thị trực tiếp xác nhận **SSI** thuộc nhóm **Dịch vụ tài chính / Financial Services**, dữ liệu cơ bản dạng **quý**, as-of **14/07/2026**.\n- Evidence hiển thị trực tiếp xác nhận ticker **VND**, nhưng không hiển thị đủ các chỉ tiêu định giá chi tiết của VND trong phần trích dẫn này.\n\nVề **Factor IC**, cần hiểu đúng: Factor IC là bằng chứng **cross-sectional** — đo mức liên hệ giữa factor và xếp hạng lợi suất tương đối trong rổ cổ phiếu — **không phải dự báo lợi suất, xác suất tăng giá hay giá mục tiêu** cho SSI/VND.\n\n## 2. Định giá: chưa đủ để kết luận SSI hay VND rẻ hơn\n\nVới phần số liệu hiện hiển thị, chưa có đủ P/B, P/E, ROE hoặc các chỉ tiêu định giá cụ thể của cả SSI và VND để kết luận mã nào định giá hấp dẫn hơn.\n\nKhung đọc phù hợp cho nhóm công ty chứng khoán là:\n\n- **P/B**: nên được ưu tiên vì lợi nhuận công ty chứng khoán có thể biến động theo chu kỳ thị trường.\n- **ROE đi kèm P/B**: P/B cao chỉ hợp lý nếu ROE và chất lượng lợi nhuận đủ tốt.\n- **Cơ cấu lợi nhuận**: cần tách môi giới, margin, tự doanh, IB nếu dữ liệu có sẵn.\n- **Tăng trưởng vốn chủ sở hữu và chất lượng tài sản**: cần kiểm tra trước khi đánh giá premium/discount.\n\nCách diễn giải có điều kiện:\n\n- Nếu **SSI có P/B cao hơn VND** nhưng đi kèm ROE tốt hơn, chất lượng lợi nhuận tốt hơn và rủi ro bảng cân đối thấp hơn, premium có thể hợp lý.\n- Nếu **VND có P/B thấp hơn SSI** nhưng ROE phục hồi và chất lượng lợi nhuận cải thiện, VND có thể đáng chú ý theo hướng re-rating.\n- Nếu mức rẻ của VND phản ánh rủi ro lợi nhuận hoặc chất lượng tài sản, discount đó chưa chắc là cơ hội.\n\nHiện tại, phần evidence hiển thị chưa đủ số P/B/P/E/ROE cụ thể để kết luận mã nào rẻ hơn.\n\n## 3. Factor IC / định lượng\n\nVới **SSI**, evidence hiển thị trực tiếp từ `get_factor_ic_stock_snapshot` tại **14/07/2026** cho thấy:\n\n- Universe: **VN100**\n- Universe size: **100**\n- Eval horizon: **20**\n- Rank: **46/100**\n- Quintile: **3**\n- Percentile xấp xỉ: **55**\n- IC score: khoảng **0,0572**\n\nDiễn giải thận trọng:\n\n- IC score dương nhẹ cho SSI cho thấy factor snapshot đang có tín hiệu phân biệt dương ở mức khiêm tốn trong universe được đo.\n- Rank 46/100 và quintile 3 không phải là tín hiệu vượt trội rõ ràng.\n- Đây **không phải** là dự báo SSI sẽ tăng giá, cũng **không phải** xác suất thắng hay giá mục tiêu.\n\nVới **VND**, báo cáo định lượng ghi nhận đã thu thập bằng chứng đối xứng, nhưng phần evidence hiển thị trong đoạn này chưa có đủ số IC/rank/quintile cụ thể để so sánh trực tiếp với SSI.\n\n## 4. Luận điểm ủng hộ và phản biện\n\n### Có thể ủng hộ SSI nếu\n- SSI có định giá cao hơn nhưng được hỗ trợ bởi ROE, chất lượng lợi nhuận và rủi ro bảng cân đối tốt hơn.\n- Factor snapshot của SSI cải thiện lên nhóm xếp hạng cao hơn trong VN100.\n\n### Có thể ủng hộ VND nếu\n- VND có discount định giá rõ ràng so với SSI.\n- ROE và chất lượng lợi nhuận của VND phục hồi.\n- Factor snapshot của VND tốt hơn SSI khi so sánh cùng universe và cùng horizon.\n\n### Phản biện chung\n- Nếu không có P/B, P/E, ROE cụ thể của cả hai mã, kết luận “rẻ hơn” sẽ thiếu cơ sở.\n- Factor IC không nên dùng như tín hiệu mua/bán riêng lẻ.\n- Nhóm công ty chứng khoán thường nhạy với điều kiện thị trường, nên định giá có thể biến động mạnh theo chu kỳ.\n\n## 5. Dữ liệu cần kiểm tra trước khi kết luận\n\nĐể đưa ra kết luận mạnh hơn cần các số cụ thể cho cả SSI và VND:\n\n1. P/B trailing và nếu có forward.\n2. P/E trailing và nếu có forward.\n3. ROE gần nhất và ROE bình quân chu kỳ.\n4. Tăng trưởng lợi nhuận quý gần nhất.\n5. Cơ cấu lợi nhuận: môi giới, margin, tự doanh, IB.\n6. Factor IC/rank/quintile hiện tại của VND để so trực tiếp với SSI.\n\n## 6. Quan điểm hiện tại\n\n**Xếp hạng tạm thời: watchlist/conditional, chưa phải kết luận mua bán.**\n\n- **SSI**: dữ liệu Factor IC hiển thị ở mức dương nhẹ, rank trung vị khá trong VN100, chưa đủ để gọi là tín hiệu vượt trội.\n- **VND**: chưa thấy đủ số định giá và Factor IC chi tiết trong phần evidence hiển thị để so sánh trực tiếp.\n- Vì vậy, kết luận hợp lý nhất là **chưa chọn bên thắng giữa SSI và VND** cho đến khi có đầy đủ định giá và snapshot định lượng của cả hai mã.\n\n**Điều kiện vô hiệu hóa quan điểm trung lập:** xuất hiện số liệu định giá đầy đủ cho thấy một mã có P/B/P/E hấp dẫn hơn rõ rệt đi kèm ROE/chất lượng lợi nhuận tốt hơn, hoặc Factor IC/rank/quintile của một mã vượt trội rõ ràng so với mã còn lại trong cùng universe và horizon.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

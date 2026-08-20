@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap');
+
+@import "tailwindcss";
+@import './styles/theme.css';
+
+/* =============================================
+   Terminal Utility Classes
+   ============================================= */
+
+/* Full-viewport root so the app shell never floats above a black body gap */
+html,
+body,
+#root {
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+@layer utilities {
+  .min-h-app-dvh {
+    min-height: 100dvh;
+  }
+
+  .h-app-dvh {
+    height: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /**
+   * Routed page roots fill the shell main cell.
+   * Prefer flex-1/min-h-0 chains over percentage height alone.
+   *
+   * IMPORTANT: only fill-mode pages (Market/Screener/Statistics/Chart) become
+   * flex columns. Document pages ([data-page-scroll]) stay block flow — forcing
+   * flex column collapses Recharts ResponsiveContainer and scroll tables to 0 height.
+   */
+  .app-shell-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .app-shell-main > * {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Desktop app panels: lock fill pages into the grid cell. */
+  @media (min-width: 768px) {
+    .app-shell-main {
+      overflow: hidden;
+    }
+
+    /* Fill-mode dashboards only */
+    .app-shell-main > *:not([data-page-scroll="true"]) {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Document pages: normal block layout + internal scroll */
+    .app-shell-main > [data-page-scroll="true"] {
+      flex: 1 1 0;
+      display: block;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .mobile-touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mobile-touch-target-primary {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .mobile-sheet-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 9999px;
+  }
+
+  .text-mobile-data-primary {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .text-mobile-data-secondary {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 14px;
+  }
+
+  .text-mobile-label {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .text-mobile-heading {
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+  }
+
+  .text-mobile-tab {
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  /**
+   * Mobile bottom nav chrome: 64px bar + device safe-area.
+   * Use for TerminalLayout main padding so content is not covered.
+   */
+  .pb-mobile-nav {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Mobile: bottom tabs are in the grid auto-row (not fixed overlay) — no main pb needed. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Data fonts — JetBrains Mono for numeric/data display */
+.font-data-primary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.font-data-secondary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
+/* Label fonts — Inter for UI labels */
+.font-label-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.font-heading-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.font-heading-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Heatmap cell classes */
+.heatmap-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.heatmap-up {
+  background-color: var(--term-up-bg);
+  color: #ffffff;
+}
+
+.heatmap-down {
+  background-color: var(--term-down-bg);
+  color: #000000;
+}
+
+.heatmap-flat {
+  background-color: var(--accent);
+  color: var(--on-surface);
+}
+
+/* Terminal table cell utility */
+.terminal-cell {
+  height: 28px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  border-right: 1px solid var(--grid-line);
+  border-bottom: 1px solid var(--grid-line);
+}
+
+/* Info panel styles */
+.info-panel {
+  background-color: var(--row-light);
+  border: 1px solid var(--grid-line);
+}
+
+.info-panel-header {
+  height: 28px;
+  background-color: #141414;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.info-panel-row {
+  height: 28px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.info-panel-row:nth-child(odd) {
+  background-color: var(--row-light);
+}
+
+.info-panel-row:nth-child(even) {
+  background-color: #141414;
+}
+
+/* Table grid utility classes matching concept files */
+.table-cell {
+  border-right: 1px solid #2a2a2a;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.table-header {
+  background-color: #1a1c1c;
+  font-weight: bold;
+  border-top: 1px solid #2a2a2a;
+}
+
+.row-even {
+  background-color: #0a0a0a;
+}
+
+.row-odd {
+  background-color: #111111;
+}
+
+.frozen-col {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  border-right: 1px solid #2a2a2a !important;
+}
+
+.row-even .frozen-col {
+  background-color: #0a0a0a;
+}
+
+.row-odd .frozen-col {
+  background-color: #111111;
+}
+
+.table-header .frozen-col {
+  background-color: #1a1c1c;
+}
+
+/* Heatmap table styling */
+.hm-table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #0a0a0a;
+}
+
+.hm-table th, .hm-table td {
+  border: 1px solid #2a2a2a;
+  padding: 0 8px;
+  height: 28px;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.hm-table th {
+  background: #1a1c1c;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #d5c4ab;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.hm-table td {
+  text-align: right;
+  background: #0a0a0a;
+  color: #d5c4ab;
+}
+
+.hm-table td:first-child {
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e2e2;
+  background: #111111;
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  min-width: 280px;
+  max-width: 280px;
+}
+
+.hm-table th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 30;
+  min-width: 280px;
+}
+
+.hm-table tbody tr:hover td {
+  background-color: #151515;
+}
+
+.hm-table tbody tr:hover td:first-child {
+  background: #1a1a1a;
+}
+
+/* Dark-adapted Heatmap Color Tokens */
+.hm-n, .hm-table td.hm-n  { background: #111111; color: #666666; }  /* no data */
+.hm-r3, .hm-table td.hm-r3 { background: #071d0f; color: #00c853; } /* strong bad */
+.hm-r2, .hm-table td.hm-r2 { background: #0a1910; color: #37d466; } /* moderate bad */
+.hm-r1, .hm-table td.hm-r1 { background: #0d1510; color: #7bd88f; } /* slight bad */
+.hm-0, .hm-table td.hm-0  { background: #111111; color: #e2e2e2; } /* neutral */
+.hm-g1, .hm-table td.hm-g1 { background: #141111; color: #d99a92; } /* slight good */
+.hm-g2, .hm-table td.hm-g2 { background: #181010; color: #ff6b60; } /* moderate good */
+.hm-g3, .hm-table td.hm-g3 { background: #1d0d0d; color: #ff3b30; } /* strong good */
+.hm-a1, .hm-table td.hm-a1 { background: #15130d; color: #d5c4ab; } /* slight amber */
+.hm-a2, .hm-table td.hm-a2 { background: #181407; color: #ffcf66; } /* moderate amber */
+.hm-a3, .hm-table td.hm-a3 { background: #201800; color: #ffb800; } /* strong amber */
+
+.hm-group-sep td {
+  border-top: 1px solid #514532 !important;
+}
+
+/* =============================================
+   Factor IC — Category Chips & Accordion
+   ============================================= */
+
+.fic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #d5c4ab;
+  background: #1a1c1c;
+  border: 1px solid #2a2a2a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.fic-chip:hover {
+  background: #222;
+  border-color: #444;
+}
+
+.fic-chip--active {
+  background: #ffb800/15;
+  border-color: #ffb800;
+  color: #ffb800;
+  background: rgba(255, 184, 0, 0.12);
+}
+
+.fic-accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #111111;
+  border-bottom: 1px solid #2a2a2a;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.fic-accordion-header:hover {
+  background: #161616;
+}
+
+.fic-accordion-header .fic-cat-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.fic-accordion-header .fic-cat-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e2e2;
+}
+
+.fic-accordion-header .fic-cat-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: #888;
+}
+
+.fic-accordion-header .fic-cat-metric {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fic-accordion-header .fic-chevron {
+  color: #666;
+  transition: transform 0.2s ease;
+  margin-left: 4px;
+}
+
+.fic-accordion-header[data-state="open"] .fic-chevron {
+  transform: rotate(180deg);
+}
+
+/* DIRECTION_FLIP warning */
+.fic-flip-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #ff9800;
+  font-weight: 700;
+}
+
+.fic-flip-icon {
+  font-size: 12px;
+  animation: fic-pulse 2s ease-in-out infinite;
+}
+
+@keyframes fic-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* IC Time-Series — date range quick filter */
+.fic-range-btn {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: #888;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fic-range-btn:hover {
+  color: #d5c4ab;
+  border-color: #333;
+}
+
+.fic-range-btn--active {
+  color: #ffb800;
+  border-color: #ffb800;
+  background: rgba(255, 184, 0, 0.08);
+}
+
+.fic-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: #888;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fic-nav-btn:hover:not(:disabled) {
+  color: #d5c4ab;
+  border-color: #555;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fic-nav-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+

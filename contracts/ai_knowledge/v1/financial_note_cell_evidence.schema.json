@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_knowledge/v1/financial_note_cell_evidence.schema.json",
+  "title": "Financial Note Cell Evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "document_version_id",
+    "table_id",
+    "table_group_key",
+    "page",
+    "source_line",
+    "note_title",
+    "table_title",
+    "row_index",
+    "column_index",
+    "row_path",
+    "column_path",
+    "period_label",
+    "period_end",
+    "value_raw",
+    "value_normalized",
+    "value_scaled",
+    "value_status",
+    "sign",
+    "unit",
+    "unit_source",
+    "citation_text",
+    "parser_version",
+    "evidence_version"
+  ],
+  "properties": {
+    "evidence_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "document_version_id": {"type": "string", "minLength": 1},
+    "table_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "table_group_key": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "page": {"type": "integer", "minimum": 1},
+    "source_line": {"type": "integer", "minimum": 1},
+    "note_title": {"type": "string"},
+    "table_title": {"type": "string"},
+    "row_index": {"type": "integer", "minimum": 0},
+    "column_index": {"type": "integer", "minimum": 1},
+    "row_path": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "column_path": {"type": "array", "items": {"type": "string"}},
+    "period_label": {"type": "string"},
+    "period_end": {"type": "string"},
+    "value_raw": {"type": "string"},
+    "value_normalized": {"type": "string"},
+    "value_scaled": {"type": "string"},
+    "value_status": {
+      "enum": ["numeric", "zero", "missing", "text", "review_required"]
+    },
+    "sign": {"type": ["integer", "null"], "enum": [-1, 0, 1, null]},
+    "unit": {"type": "string"},
+    "unit_source": {
+      "enum": [
+        "explicit_near_table",
+        "explicit_context",
+        "header_inferred",
+        "explicit_row",
+        "explicit_column",
+        "header_semantic",
+        "unknown"
+      ]
+    },
+    "citation_text": {"type": "string", "minLength": 1},
+    "parser_version": {"const": "financial-note-table-grid/v1"},
+    "evidence_version": {"const": "financial-note-cell-evidence/v1"}
+  }
+}

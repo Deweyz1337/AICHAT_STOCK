@@ -1,0 +1,2 @@
+# Isolated ai_knowledge database/runtime only.
+pgvector==0.5.0

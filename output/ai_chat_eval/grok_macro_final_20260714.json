@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:50:47.574235+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-grok-4-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "macro_vnindex",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "VN-Index"
+        ],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "LIVE_CAPABILITY_OVERRIDES_EDUCATION"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_market_context"
+      ],
+      "output": "## Luận điểm\n\nLãi suất Fed tác động tới **VN-Index** chủ yếu qua các kênh **dòng vốn/portfolio**, **tỷ giá–USD**, **khẩu vị rủi ro toàn cầu** và **chiết khấu định giá**, chứ không phải qua “lãi suất doanh nghiệp Việt Nam” một cách trực tiếp.  \n\nVới dữ liệu thị trường **as-of 2026-07-14**, kênh **dòng vốn ngoại** đang hiện rõ ở trạng thái **ròng bán liên tục**; còn **mức lãi suất Fed, đường cong lợi suất, lạm phát và chế độ FX** **không có trong payload** bắt buộc, nên phần “hiện Fed đang ở đâu / đang nới hay thắt” **không được khẳng định bằng số liệu hệ thống**.\n\n---\n\n## Các kênh truyền dẫn chính (khung ổn định)\n\n### 1) Dòng vốn ngoại / FPI (kênh quan sát được nhất trên TTCK)\n- Khi lãi suất USD cao hơn / kỳ vọng Fed “higher for longer”, chi phí cơ hội nắm giữ tài sản EM tăng → nhà đầu tư nước ngoài có xu hướng **rút vốn / giảm risk**, bán ròng cổ phiếu.\n- **Bằng chứng thị trường (fact, as-of 2026-07-14):**\n  - Ngoại **mua ~1.811 tỷ**, **bán ~1.970 tỷ**, **ròng ~−158,7 tỷ** [e53066928f5e41a1b54d49ad0ccce90a; 9027cae40ee24dd5b672fdee8c166f3f; 71c94f6a5ec64730b8199af92d88709c].\n  - Chỉ **173/1.545** mã được ngoại mua ròng [3cf3a7a79d70456e80d8a8fceddcf55c; 06683e8024724ef6aabd79324faed282].\n  - Chuỗi `foreign_net` nhiều điểm trend **đều âm** (khoảng **−19,5 tỷ đến −109,1 tỷ**) [82f46533030e4e2a8df0adfbac0a9075; 97a470d8b2e4436a9e6c44bde7b0de70; và các điểm trend khác].\n- Đây là **dòng tiền thị trường (foreign/wolf)**, **không** phải dòng tiền doanh nghiệp [cảnh báo specialist].\n\n### 2) USD / tỷ giá VND và điều kiện thanh khoản nội địa\n- Fed thắt / USD mạnh thường tạo áp lực **VND**, buộc NHNN cân bằng giữa **ổn định tỷ giá** và **thanh khoản nội địa**.\n- Kênh này ảnh hưởng: chi phí vốn VND, room tín dụng, tâm lý “risk-off” với cổ phiếu nhạy lãi suất (ngân hàng, BĐS, chứng khoán).\n- **Thiếu bằng chứng hiện tại:** `policy_rates_and_yield_curve`, `inflation_and_fx_regime`, `liquidity_or_credit_conditions` (missing_evidence).\n\n### 3) Khẩu vị rủi ro toàn cầu (risk-on / risk-off)\n- Kỳ vọng Fed ảnh hưởng định giá tài sản rủi ro toàn cầu → beta EM, hệ số P/E thị trường, độ rộng dòng tiền.\n- **Quan sát kèm theo:** nhóm “Wolf” cũng **bán ròng nhẹ ~−35,8 tỷ** cùng phiên KPI [1d7811314842450e9a86121212ddd981] — gợi ý áp lực không chỉ từ ngoại, nhưng **không đủ** để quy nhân quả 1-1 cho Fed.\n\n### 4) Chiết khấu định giá (discount rate)\n- Lãi suất USD / lợi suất trái phiếu Mỹ cao hơn → chiết khấu dòng tiền tương lai tăng → định giá cổ phiếu (đặc biệt growth / duration dài) chịu áp lực.\n- Đây là **cơ chế định giá**, không phải tín hiệu giao dịch ngày; **không có** số liệu yield Mỹ/VN trong báo cáo hiện tại.\n\n### 5) Kênh thực (thương mại / hàng hóa) — gián tiếp hơn\n- Fed ảnh hưởng tăng trưởng Mỹ → xuất khẩu, FDI, giá hàng hóa (dầu, nguyên liệu).\n- Tác động lên VN-Index **chậm và phân hóa ngành**; **không** được đo trực tiếp trong gói moneyflow hiện có.\n\n---\n\n## Bằng chứng ủng hộ / đối lập (ngắn hạn)\n\n**Ủng hộ luận điểm “áp lực qua dòng vốn”**\n- Ngoại bán ròng mạnh và **lan tỏa hẹp** (ít mã được mua ròng) [e53066928f5e41a1b54d49ad0ccce90a; 3cf3a7a79d70456e80d8a8fceddcf55c].\n- Chuỗi foreign_net nhiều phiên/điểm trend **âm liên tiếp** [các evidence trend foreign_net].\n- Specialist market_macro: outlook dòng tiền **thận trọng/tiêu cực ngắn hạn**, stance **negative**, confidence **0,85**.\n\n**Đối lập / làm mềm kết luận**\n- VN-Index vẫn **dao động hẹp ~557,9–574,6** (các điểm trend vn_index) — chưa thấy sụp đổ thanh khoản chỉ số, chỉ thấy **sideway + áp lực ngoại**.\n- Không có chuỗi lãi suất Fed / đường cong / FX trong payload → **không thể** khẳng định “Fed vừa tăng/giảm X bp đang là nguyên nhân chính của phiên này”.\n- Dòng tiền wolf chỉ âm nhẹ; nội địa có thể đang cân bằng một phần áp lực ngoại (suy luận mô hình, không phải fact dòng tiền nội chi tiết).\n\n---\n\n## Dữ liệu còn thiếu (quan trọng)\n\n| Hạng mục | Trạng thái |\n|---|---|\n| Mức Fed funds / path kỳ vọng | **Thiếu** |\n| Lợi suất US Treasury / curve | **Thiếu** |\n| USDVND, dự trữ FX, thanh khoản NH | **Thiếu** |\n| Lãi suất điều hành / OMO SBV | **Thiếu** |\n| Factor IC / regime định lượng | **Không được router cấp** (quantitative omitted) |\n| Ngày cụ thể từng điểm trend | **Thiếu nhãn multi-session dates** |\n\n→ Kết luận hiện tại là **điều kiện / watchlist về dòng tiền**, **không** phải forecast Fed-driven chắc chắn.\n\n---\n\n## Độ tin cậy & điều kiện vô hiệu\n\n- **Độ tin cậy kênh dòng vốn ngoại (ngắn hạn):** khá cao trên dữ liệu moneyflow as-of **2026-07-14** (confidence specialist ~0,85).\n- **Độ tin cậy “Fed → VN-Index qua kênh X đang chiếm ưu thế”:** **trung bình–thấp**, vì thiếu rates/FX/macro regime.\n- **Invalidation (đảo chiều luận điểm áp lực dòng vốn):**\n  - Foreign net chuyển **dương bền** và độ rộng mua ròng tăng rõ (>>173 mã).\n  - VN-Index **break** dải sideway kèm thanh khoản nội địa mạnh (cần dữ liệu bổ sung).\n  - (Khi có dữ liệu) Fed path nới / USD yếu / SBV nới thanh khoản đồng pha.\n\n---\n\n## Kịch bản gọn (bear / base / bull) — khung dòng tiền & Fed *gián tiếp*\n\nGiả định khung: **không có số Fed trong hệ thống**; kịch bản gắn với **hành vi dòng vốn quan sát được** + **giả định** về path Fed (được gắn nhãn rõ).\n\n| | **Bear** | **Base** | **Bull** |\n|---|---|---|---|\n| **Giả định Fed/path** | Path “cao lâu hơn” / USD mạnh *(assumption)* | Fed đứng yên, không shock mới *(assumption)* | Kỳ vọng nới / USD dịu *(assumption)* |\n| **Dòng vốn** | Ngoại bán ròng kéo dài, độ rộng hẹp như hiện tại [e530669…; 3cf\n\nScenarios: bear: risks=Negative industry or company catalysts,Factor IC / quant reliability deteriorates; base: risks=Stale data,Unresolved specialist disagreement; bull: risks=Over-extrapolating Factor IC rank as return\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: quantitative.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "schema": "r2-sealed60x-source-review/v1",
+  "catalog_schema": "vn100-typed-table-qa-sealed60y/v1",
+  "review_count": 60,
+  "reviews": [
+    {
+      "case_id": "sealed60y-01",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51:page:59:lines:15-24"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-02",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b:page:53:lines:34-40"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-03",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd:page:73:lines:13-19"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-04",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8:page:73:lines:17-23"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-05",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896:page:51:lines:10-16"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-06",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:8cd6e13ad6417082fd92ee9f86cb9e206267966a6e5f6999185f7bca5864dfd2:page:73:lines:7-55"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-07",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac:page:35:lines:27-46"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-08",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d:page:23:lines:31-40"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-09",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058:page:52:lines:47-55"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-10",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517:page:24:lines:11-31"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-11",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:75502b973f2b383fc029dac8a7d90234ef373622fc6b11eadfae2a6e8cb76eac:page:65:lines:14-43"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-12",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e:page:37:lines:14-16"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-13",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276:page:36:lines:22-32"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-14",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:5c722616cf6e75bee7fcb8eb19ec953ad610f898d926f81b322a487a69bd781c:page:41:lines:10-18"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-15",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c:page:57:lines:34-46"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-16",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc:page:26:lines:11-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-17",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b:page:28:lines:33-43"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-18",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc:page:21:lines:17-22"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-19",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5:page:49:lines:11-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-20",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7:page:91:lines:46-58"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-21",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:7ae0f7f7b3b04a9220ad2453661f6541172b4aa6b42dbc58dcdac182901542a4:page:64:lines:36-46"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-22",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:caa2e9e54ab903a7136b793aea15f77d6c00d422c2b056f4472e8610c33664c6:page:53:lines:9-18"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-23",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89:page:30:lines:16-20"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-24",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:8678e507cb9cbb0fa2ffa63e42e04ab25e00b8af58bcb6da4ea33a44b852dc5f:page:28:lines:19-24"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-25",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:38f9c319727067df1a6b05c0bccabf70de4f02302d2f3ebb5caff38e360fbd8e:page:57:lines:16-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-26",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58:page:58:lines:15-34"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-27",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a:page:78:lines:9-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-28",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075:page:25:lines:5-29"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-29",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e:page:25:lines:53-65"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-30",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007:page:35:lines:10-27"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-31",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:55:lines:19-27"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-32",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:57:lines:18-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-33",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:56:lines:17-23"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-34",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:99:lines:18-35"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-35",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:99:lines:18-35"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-36",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:56:lines:14-31"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-37",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:54:lines:15-30"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-38",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:56:lines:14-31"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-39",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:55:lines:14-45"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-40",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:53:lines:15-42"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-41",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79:page:61:lines:11-27"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-42",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:49ba2a84ca255afdbe0895bf8c1f9d1d7af29e746332cbfb42ecd8a44d6253d6:page:47:lines:11-18"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-43",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:50e373b738ab522d1ffb883b0e30491cde98640edae712fa241623c05636dcd7:page:18:lines:24-28"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-44",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0:page:33:lines:18-32"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-45",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:f7e2249d86845c98b98b23fd56fa1d9e415a611af66ffab9e4c61c9599af7ff7:page:85:lines:9-32"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-46",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559:page:31:lines:9-25"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-47",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa:page:31:lines:13-22"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-48",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0:page:33:lines:18-32"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-49",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a:page:59:lines:12-34"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-50",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299:page:34:lines:8-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-51",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d:page:47:lines:22-31"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-52",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:e1496418f321a03d83dc47acd1a1720036c6950d61cbd675638f7a4354c02d2d:page:29:lines:50-52"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-53",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad:page:57:lines:18-25"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-54",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:d3ad30bb2948abad3be7c01dd52144642d9d7568c2aa94e7f29777fb29a25291:page:25:lines:21-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-55",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3:page:42:lines:26-29"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-56",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb:page:30:lines:10-20"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-57",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846:page:46:lines:14-26"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-58",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2:page:117:lines:11-30"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-59",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058:page:34:lines:16-40"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    },
+    {
+      "case_id": "sealed60y-60",
+      "decision": "source_verified",
+      "reviewer_role": "product_owner_and_senior_stock_analyst",
+      "source_refs": [
+        "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:19:lines:26-45"
+      ],
+      "rationale": "Table boundary, row, column, period, raw value, normalized value and unit verified against immutable Markdown source before sealing."
+    }
+  ]
+}

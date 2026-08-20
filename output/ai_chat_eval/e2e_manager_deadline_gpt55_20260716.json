@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T14:04:03.225846+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "technical_rsi_ma_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "technical_trend"
+        ],
+        "reason_code": "HISTORY_DIRECTIONAL_INTENT_REJECTED"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 726,
+            "output_tokens": 61
+          },
+          "technical": {
+            "input_tokens": 3833,
+            "output_tokens": 758
+          },
+          "manager": {
+            "input_tokens": 5442,
+            "output_tokens": 368
+          },
+          "verifier": {
+            "input_tokens": 5880,
+            "output_tokens": 548
+          }
+        },
+        "input_tokens": 15881,
+        "output_tokens": 1735
+      },
+      "selected_tools": [
+        "get_ohlcv_summary"
+      ],
+      "output": "Tính đến **16/07/2026**, dữ liệu kỹ thuật 90 ngày của **SSI** cho tín hiệu **nghiêng tiêu cực, nhưng đã gần vùng có thể hồi kỹ thuật**:\n\n- **RSI:** RSI hiện ở **32,13** — sát vùng quá bán 30. Điều này cho thấy lực bán đã mạnh, cổ phiếu có thể xuất hiện nhịp hồi ngắn hạn nếu có cầu vào, nhưng **chưa phải tín hiệu đảo chiều chắc chắn**.  \n  *Nguồn: dữ liệu OHLCV/indicator SSI, as-of 16/07/2026.*\n\n- **Xu hướng giá:** Giá đóng cửa mới nhất là **25,0**, thấp hơn các đường trung bình quan trọng như EMA10 **25,95**, VWMA **26,26**, MA50 **27,07** và MA200 **27,26**. MACD **-0,45** và histogram **-0,21** đều âm, xác nhận động lượng giảm vẫn còn.  \n  *Nguồn: get_ohlcv_summary SSI, kỳ dữ liệu 17/04–16/07/2026.*\n\n- **MA50:** Giá đang nằm dưới **MA50 = 27,07**, tức thấp hơn khoảng **7,7%** so với MA50. Đây là tín hiệu xu hướng ngắn-trung hạn còn yếu; vùng quanh MA50 có thể đóng vai trò kháng cự nếu giá hồi.\n\n**Kết luận ngắn:** SSI hiện chưa có tín hiệu mua kỹ thuật rõ. Trạng thái phù hợp hơn là **theo dõi nhịp hồi**, với điều kiện giá cần lấy lại vùng EMA10/VWMA trước, rồi MA50 để cải thiện xu hướng.\n\nScenarios: bear: risks=Negative industry or company catalysts,Factor IC / quant reliability deteriorates; base: risks=Stale data,Unresolved specialist disagreement; bull: risks=Over-extrapolating Factor IC rank as return\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

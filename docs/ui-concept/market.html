@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thị trường - Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#c5020b",
+                        "tertiary-fixed": "#69ff87",
+                        "tertiary-container": "#3ae168",
+                        "tertiary-fixed-dim": "#3ce36a",
+                        "primary": "#ffdca1",
+                        "secondary-fixed-dim": "#ffb4aa",
+                        "background": "#121414",
+                        "inverse-surface": "#e2e2e2",
+                        "primary-fixed": "#ffdea8",
+                        "secondary": "#ffb4aa",
+                        "inverse-on-surface": "#2f3131",
+                        "surface-container-high": "#282a2b",
+                        "tertiary": "#5efe81",
+                        "surface-tint": "#ffba20",
+                        "primary-fixed-dim": "#ffba20",
+                        "on-secondary": "#690003",
+                        "on-tertiary-fixed": "#002108",
+                        "outline": "#9e8f78",
+                        "surface-bright": "#37393a",
+                        "surface-container": "#1e2020",
+                        "surface": "#121414",
+                        "on-secondary-fixed-variant": "#930005",
+                        "primary-container": "#ffb800",
+                        "surface-variant": "#333535",
+                        "on-tertiary-fixed-variant": "#00531e",
+                        "surface-container-highest": "#333535",
+                        "error-container": "#93000a",
+                        "on-primary": "#412d00",
+                        "surface-dim": "#121414",
+                        "on-secondary-fixed": "#410001",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-error": "#690005",
+                        "on-primary-container": "#6b4c00",
+                        "on-primary-fixed-variant": "#5e4200",
+                        "on-background": "#e2e2e2",
+                        "inverse-primary": "#7c5800",
+                        "surface-container-low": "#1a1c1c",
+                        "on-surface-variant": "#d5c4ab",
+                        "on-tertiary": "#003912",
+                        "secondary-fixed": "#ffdad5",
+                        "on-tertiary-container": "#005f23",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#ffd2cc",
+                        "on-primary-fixed": "#271900",
+                        "outline-variant": "#514532",
+                        "on-surface": "#e2e2e2",
+                        "grid-line": "#2a2a2a",
+                        "row-dark": "#0a0a0a",
+                        "row-light": "#111111",
+                        "term-up": "#ff3b30",
+                        "term-down": "#00c853"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "padding-sm": "4px",
+                        "row-height": "28px",
+                        "header-height": "40px",
+                        "padding-xs": "2px",
+                        "gutter": "1px",
+                        "padding-md": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "heading-md": ["Inter"],
+                        "data-primary": ["JetBrains Mono"],
+                        "data-secondary": ["JetBrains Mono"],
+                        "heading-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "heading-md": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "data-primary": ["12px", { "lineHeight": "16px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "data-secondary": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                        "heading-lg": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0a0a0a; color: #e2e2e2; overflow: hidden; }
+        .table-cell { border-right: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; padding: 0 8px; display: flex; align-items: center; }
+        .table-header { background-color: #1a1c1c; font-weight: bold; border-top: 1px solid #2a2a2a; }
+        .row-even { background-color: #0a0a0a; }
+        .row-odd { background-color: #111111; }
+        .frozen-col { position: sticky; left: 0; z-index: 10; border-right: 1px solid #2a2a2a !important; }
+        .row-even .frozen-col { background-color: #0a0a0a; }
+        .row-odd .frozen-col { background-color: #111111; }
+        .table-header .frozen-col { background-color: #1a1c1c; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; border-left: 1px solid #2a2a2a; }
+        ::-webkit-scrollbar-thumb { background: #333535; }
+        ::-webkit-scrollbar-thumb:hover { background: #514532; }
+    </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+<header class="bg-background text-primary font-label-md text-label-md flex justify-between items-center w-full px-padding-md h-[40px] border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-4 h-full">
+<span class="font-heading-lg text-heading-lg font-bold text-primary mr-4">VN</span>
+<nav class="flex items-center h-full gap-1">
+<a class="text-primary border-b-2 border-primary h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Thị trường</a>
+<a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Doanh nghiệp</a>
+<a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Bộ lọc</a>
+<a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Thống kê</a>
+<a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Vĩ mô</a>
+<a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Chính sách</a>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 mr-2 font-data-secondary text-data-secondary">
+<button class="h-[24px] px-3 bg-surface-variant border-b-2 border-primary-container text-on-surface flex items-center">HOSE</button>
+<button class="h-[24px] px-3 bg-surface border border-grid-line text-on-surface-variant hover:bg-surface-variant flex items-center">HNX</button>
+<button class="h-[24px] px-3 bg-surface border border-grid-line text-on-surface-variant hover:bg-surface-variant flex items-center">UPCOM</button>
+</div>
+<div class="relative flex items-center h-[24px] bg-row-dark border border-grid-line px-2">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant mr-1">search</span>
+<input class="bg-transparent border-none text-on-surface font-data-primary text-data-primary p-0 w-32 focus:ring-0 outline-none placeholder-on-surface-variant" placeholder="Tìm mã CK..." type="text"/>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-auto bg-row-dark relative">
+<div class="min-w-max w-full">
+<div class="grid font-label-md text-label-md text-on-surface-variant table-header h-row-height w-full sticky top-0 z-20" style="grid-template-columns: 80px 60px 200px 150px 80px 80px 80px 80px 80px 100px 100px 120px 80px;">
+<div class="table-cell frozen-col font-bold">Mã CK</div>
+<div class="table-cell justify-center">Sàn</div>
+<div class="table-cell">Tên công ty</div>
+<div class="table-cell">Ngành ICB</div>
+<div class="table-cell justify-end">Giá</div>
+<div class="table-cell justify-end">% 1D</div>
+<div class="table-cell justify-end">Mở cửa</div>
+<div class="table-cell justify-end">Cao</div>
+<div class="table-cell justify-end">Thấp</div>
+<div class="table-cell justify-end">Khối lượng</div>
+<div class="table-cell justify-end">GT (Tỷ)</div>
+<div class="table-cell justify-end">Vốn hóa (Tỷ)</div>
+<div class="table-cell justify-end">P/E</div>
+</div>
+<div class="font-data-primary text-data-primary text-on-surface w-full" id="table-body">
+</div>
+</div>
+</main>
+<footer class="bg-surface-container-lowest text-on-surface font-data-secondary text-data-secondary border-t border-outline-variant fixed bottom-0 left-0 w-full z-50 flex justify-between items-center px-padding-md h-[28px] shrink-0">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span>Tổng: 1,834 mã</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#ff3b30]"></span> Tăng: 842</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00c853]"></span> Giảm: 751</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-on-surface-variant"></span> TC: 241</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span>Thanh khoản: 14,250 Tỷ</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Cập nhật: 15:02:30 (Đóng cửa)</span>
+</div>
+</footer>
+<script>
+const allTickers = [
+    { symbol: "VCB", ex: "HSX", name: "NHTMCP Ngoại thương VN", ind: "Ngân hàng", price: "92.50", chg: "+1.20", dir: "up" },
+    { symbol: "VIC", ex: "HSX", name: "Tập đoàn VINGROUP", ind: "Bất động sản", price: "42.10", chg: "-0.85", dir: "down" },
+    { symbol: "HPG", ex: "HSX", name: "Tập đoàn Hòa Phát", ind: "Thép & Sản phẩm thép", price: "28.45", chg: "+0.50", dir: "up" },
+    { symbol: "FPT", ex: "HSX", name: "Công ty Cổ phần FPT", ind: "Phần mềm & Dịch vụ", price: "112.50", chg: "+2.10", dir: "up" },
+    { symbol: "VHM", ex: "HSX", name: "Công ty CP Vinhomes", ind: "Bất động sản", price: "41.20", chg: "-1.10", dir: "down" },
+    { symbol: "VNM", ex: "HSX", name: "Sữa Việt Nam (Vinamilk)", ind: "Sản xuất thực phẩm", price: "68.50", chg: "0.00", dir: "flat" },
+    { symbol: "BID", ex: "HSX", name: "Ngân hàng TMCP BIDV", ind: "Ngân hàng", price: "49.80", chg: "+0.30", dir: "up" },
+    { symbol: "CTG", ex: "HSX", name: "Ngân hàng TMCP VietinBank", ind: "Ngân hàng", price: "34.20", chg: "-0.40", dir: "down" },
+    { symbol: "MBB", ex: "HSX", name: "Ngân hàng TMCP Quân Đội", ind: "Ngân hàng", price: "24.15", chg: "+0.80", dir: "up" },
+    { symbol: "ACB", ex: "HSX", name: "Ngân hàng TMCP Á Châu", ind: "Ngân hàng", price: "27.80", chg: "-0.20", dir: "down" },
+    { symbol: "SSI", ex: "HSX", name: "Chứng khoán SSI", ind: "Chứng khoán", price: "36.20", chg: "+1.50", dir: "up" },
+    { symbol: "VND", ex: "HSX", name: "Chứng khoán VNDirect", ind: "Chứng khoán", price: "21.40", chg: "+0.90", dir: "up" },
+    { symbol: "MWG", ex: "HSX", name: "Đầu tư Thế giới Di động", ind: "Bán lẻ", price: "48.50", chg: "-1.20", dir: "down" },
+    { symbol: "PNJ", ex: "HSX", name: "Vàng bạc Đá quý Phú Nhuận", ind: "Bán lẻ", price: "95.40", chg: "+0.50", dir: "up" },
+    { symbol: "SAB", ex: "HSX", name: "Bia - Rượu - Nước giải khát SG", ind: "Đồ uống", price: "58.20", chg: "0.00", dir: "flat" },
+    { symbol: "GVR", ex: "HSX", name: "Tập đoàn Công nghiệp Cao su", ind: "Sản xuất cao su", price: "29.80", chg: "+2.10", dir: "up" },
+    { symbol: "GAS", ex: "HSX", name: "Tổng Cty Khí Việt Nam", ind: "Khí đốt", price: "78.40", chg: "-0.50", dir: "down" },
+    { symbol: "POW", ex: "HSX", name: "Điện lực Dầu khí VN", ind: "Sản xuất điện", price: "11.20", chg: "+0.10", dir: "up" },
+    { symbol: "VRE", ex: "HSX", name: "Vincom Retail", ind: "Bất động sản", price: "22.60", chg: "-0.80", dir: "down" },
+    { symbol: "NVL", ex: "HSX", name: "Tập đoàn Đầu tư Địa ốc Nova", ind: "Bất động sản", price: "16.40", chg: "+0.40", dir: "up" },
+    { symbol: "DIG", ex: "HSX", name: "TCT Cổ phần Đầu tư Phát triển", ind: "Bất động sản", price: "28.50", chg: "-1.50", dir: "down" },
+    { symbol: "DXG", ex: "HSX", name: "Tập đoàn Đất Xanh", ind: "Bất động sản", price: "19.20", chg: "+0.70", dir: "up" },
+    { symbol: "SHS", ex: "HNX", name: "Chứng khoán Sài Gòn - Hà Nội", ind: "Chứng khoán", price: "19.50", chg: "+1.20", dir: "up" },
+    { symbol: "PVS", ex: "HNX", name: "Dịch vụ Kỹ thuật Dầu khí", ind: "Dịch vụ Dầu khí", price: "38.20", chg: "-0.60", dir: "down" },
+    { symbol: "BSR", ex: "UPC", name: "Lọc Hóa dầu Bình Sơn", ind: "Lọc hóa dầu", price: "19.80", chg: "+0.30", dir: "up" }
+];
+const container = document.getElementById('table-body');
+allTickers.forEach((t, i) => {
+    const rowClass = i % 2 === 0 ? 'row-even' : 'row-odd';
+    let colorClass = 'text-on-surface';
+    if (t.dir === 'up') colorClass = 'text-[#ff3b30]';
+    if (t.dir === 'down') colorClass = 'text-[#00c853]';
+    const p = parseFloat(t.price);
+    container.innerHTML += `
+    <div class="grid h-row-height w-full ${rowClass} hover:bg-surface-variant ${colorClass}" style="grid-template-columns: 80px 60px 200px 150px 80px 80px 80px 80px 80px 100px 100px 120px 80px;">
+        <div class="table-cell frozen-col font-bold text-on-surface">${t.symbol}</div>
+        <div class="table-cell justify-center text-on-surface-variant">${t.ex}</div>
+        <div class="table-cell truncate text-on-surface">${t.name}</div>
+        <div class="table-cell truncate text-on-surface-variant">${t.ind}</div>
+        <div class="table-cell justify-end">${t.price}</div>
+        <div class="table-cell justify-end">${t.chg}</div>
+        <div class="table-cell justify-end">${(p - 0.2).toFixed(2)}</div>
+        <div class="table-cell justify-end">${(p + 0.5).toFixed(2)}</div>
+        <div class="table-cell justify-end">${(p - 0.4).toFixed(2)}</div>
+        <div class="table-cell justify-end">${Math.floor(Math.random() * 5000000 + 100000).toLocaleString()}</div>
+        <div class="table-cell justify-end">${(Math.random() * 200 + 10).toFixed(1)}</div>
+        <div class="table-cell justify-end">${Math.floor(Math.random() * 100000 + 5000).toLocaleString()}</div>
+        <div class="table-cell justify-end text-on-surface">${(Math.random() * 15 + 5).toFixed(1)}</div>
+    </div>`;
+});
+</script>
+</body></html>

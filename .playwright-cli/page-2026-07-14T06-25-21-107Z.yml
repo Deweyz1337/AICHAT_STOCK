@@ -1,0 +1,33 @@
+- generic [ref=e3]:
+  - banner [ref=e5]:
+    - button "Về trang chủ" [ref=e6] [cursor=pointer]:
+      - img "越股小潘" [ref=e8]
+    - navigation "Main" [ref=e9]:
+      - link "Thị trường" [ref=e10] [cursor=pointer]:
+        - /url: /market
+      - link "Doanh nghiệp" [ref=e11] [cursor=pointer]:
+        - /url: /stocks/FPT
+      - link "Công cụ AI" [ref=e12] [cursor=pointer]:
+        - /url: /ai
+      - link "Xem biểu đồ" [ref=e13] [cursor=pointer]:
+        - /url: /chart
+      - link "Bộ lọc" [ref=e14] [cursor=pointer]:
+        - /url: /screener
+      - link "Thống kê" [ref=e15] [cursor=pointer]:
+        - /url: /statistics
+      - button "Thêm" [ref=e17]
+    - generic [ref=e21]:
+      - textbox "Tìm theo mã cổ phiếu..." [ref=e27]
+      - button "Chọn đơn vị tiền tệ" [ref=e29]:
+        - generic [ref=e30]: ₫
+        - generic [ref=e31]: VND
+      - button "Chọn ngôn ngữ" [ref=e33]:
+        - generic [ref=e37]: Tiếng Việt
+      - link "Đăng nhập" [ref=e39] [cursor=pointer]:
+        - /url: /login
+  - main [ref=e44]
+  - contentinfo [ref=e48]:
+    - generic [ref=e49]:
+      - generic [ref=e50]: Đã kết nối
+      - generic [ref=e52]: "Dữ liệu: CLAW"
+    - generic [ref=e53]: 2026-07-14 13:25

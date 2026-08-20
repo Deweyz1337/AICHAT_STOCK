@@ -1,0 +1,85 @@
+﻿name_vi,name_cn,name_tw
+1. Doanh thu phí bảo hiểm (01= (01.1+01.2-01.3),1. 保费收入 (01 = (01.1 + 01.2 - 01.3)),1. 保費收入 (01 = (01.1 + 01.2 - 01.3))
+- Thu phí bảo hiểm gốc,- 原保险保费收入,- 原保險保費收入
+- Thu phí nhận tái bảo hiểm,- 分入再保险保费收入,- 分入再保險保費收入
+- Tăng (giảm) dự phòng phí bảo hiểm gốc và nhận tái bảo hiểm,- 原保险及分入再保险未到期责任准备金增加（减少）,- 原保險及分入再保險未到期責任準備金增加（減少）
+2. Phí nhượng tái bảo hiểm,2. 分出再保险保费,2. 分出再保險保費
+- Phí nhượng tái bảo hiểm,- 分出再保险保费,- 分出再保險保費
+- Tăng (giảm) dự phòng phí nhượng tái bảo hiểm,- 分出再保险未到期责任准备金增加（减少）,- 分出再保險未到期責任準備金增加（減少）
+Các khoản giảm trừ,各项扣减,各項扣減
+- Giảm phí Bảo hiểm,- 减收保费,- 減收保費
+- Hoàn phí Bảo hiểm,- 退保金,- 退保金
+- Các khoản giảm trừ khác,- 其他扣减,- 其他扣減
+"Tăng (giảm) dự phòng phí, dự phòng toán học",保费准备金、数学准备金增加（减少）,保費準備金、數學準備金增加（減少）
+3. Doanh thu phí bảo hiểm thuần (03=01-02),3. 已赚保费 (03 = 01 - 02),3. 已賺保費 (03 = 01 - 02)
+4. Hoa hồng nhượng tái bảo hiểm và doanh thu khác HĐKDBH (04=04.1+04.2),4. 分出再保险佣金及保险业务其他收入 (04 = 04.1 + 04.2),4. 分出再保險佣金及保險業務其他收入 (04 = 04.1 + 04.2)
+- Thu hoa hồng nhượng tái Bảo hiểm,- 分出再保险佣金收入,- 分出再保險佣金收入
+- Thu khác hoạt động kinh doanh Bảo hiểm,- 保险业务其他收入,- 保險業務其他收入
++ Thu khác nhận tái Bảo hiểm,分入再保险其他收入,分入再保險其他收入
++ Thu khác nhượng tái bảo hiểm,+ 分出再保险其他收入,+ 分出再保險其他收入
+"+ Thu khác (giám định, đại lý,…)",+ 其他收入（查勘、代理等）,+ 其他收入（查勘、代理等）
+5. Doanh thu thuần HĐKD BH (10=03+04),5. 保险业务净收入 (10 = 03 + 04),5. 保險業務淨收入 (10 = 03 + 04)
+5.1. Doanh thuần BH và CCDV,5.1. 保险与佣金服务净收入,5.1. 保險與佣金服務淨收入
+6. Chi bồi thường,6. 赔款支出,6. 賠款支出
+- Tổng chi bồi thường,- 赔款支出总额,- 賠款支出總額
+"+ Chi bồi thường bảo hiểm gốc, trả tiền bảo hiểm",+ 原保险赔款支出、保险金给付,+ 原保險賠款支出、保險金給付
+"+ Chi bồi thường nhận tái bảo hiểm, trả tiền bảo hiểm",+ 分入再保险赔款支出、保险金给付,+ 分入再保險賠償支出、保險金給付
+- Các khoản giảm trừ,- 各项扣减,- 各項扣減
++ Thu đòi người thứ ba bồi hoàn,+ 向第三方追偿收入,+ 向第三方追償收入
++ Thu hàng đã xử lý bồi thường 100%,+ 已作100%赔款处理的残值收入,+ 已作100%賠款處理的殘值收入
+7. Thu bồi thường nhượng tái bảo hiểm,7. 摊回分出再保险赔款,7. 攤回分出再保險賠款
+Tăng (giảm) dự phòng toán học (dành riêng BVH),数学准备金增加（减少）（寿险专用）,數學準備金增加（減少）（壽險專用）
+8. Tăng (giảm) dự phòng bồi thường bảo hiểm gốc và nhận tái bảo hiểm,8. 原保险及分入再保险未决赔款准备金增加（减少）,8. 原保險及分入再保險未決賠款準備金增加（減少）
+9. Tăng (giảm) dự phòng bồi thường nhượng tái bảo hiểm,9. 分出再保险未决赔款准备金增加（减少）,9. 分出再保險未決賠款準備金增加（減少）
+9.1. Tăng (giảm) dự phòng bồi thường,9.1. 未决赔款准备金增加（减少）,9.1. 未決賠款準備金增加（減少）
+10. Tổng chi bồi thường bảo hiểm (15=11-12+13-14),10. 保险业务赔款支出总额 (15 = 11 - 12 + 13 - 14),10. 保險業務賠償支出總額 (15 = 11 - 12 + 13 - 14)
+11. Tăng (giảm) dự phòng dao động lớn,11. 巨灾风险准备金增加（减少）,11. 巨災風險準備金增加（減少）
+Chi bồi thường từ dự phòng dao động lớn,动用巨灾风险准备金支付的赔款,動用巨災風險準備金支付的賠款
+12. Chi khác hoạt động kinh doanh bảo hiểm,12. 保险业务其他支出,12. 保險業務其他支出
+- Chi hoa hồng bảo hiểm,- 保险佣金支出,- 保險佣金支出
+- Chi phí khác hoạt động kinh doanh bảo hiểm,- 保险业务其他费用,- 保險業務其他費用
++ Chi khác hoạt động kinh doanh bảo hiểm gốc,#NAME?,#NAME?
+• Chi giám định tổn thất,• 损失查勘费,• 損失查證費
+• Chi đòi người thứ 3,• 向第三方追偿费用,• 向第三方追償費用
+• Chi xử lý hàng bồi thường 100%,• 处理已作100%赔款的残值费用,• 處理已作100%賠款的殘值費用
+• Chi đánh giá rủi ro của đối tượng bảo hiểm,• 保险标的风险评估费,• 保險標的風險評估費
+"• Chi đề phòng hạn chế rủi ro, tổn thất",• 防灾防损费,• 防災防損費
+• Chi khác,• 其他费用,• 其他費用
++ Chi khác hoạt động kinh doanh nhận tái bảo hiểm,#NAME?,#NAME?
+• Chi hoa hồng nhận tái bảo hiểm,• 分入再保险佣金支出,• 分入再保險佣金支出
+• Chi đánh giá rủi ro của đối tượng bảo hiểm,• 保险标的风险评估费,• 保險標的風險評估費
+• Chi khác,• 其他费用,• 其他費用
++ Chi hoạt động nhượng tái bảo hiểm,+ 分出再保险业务费用,+ 分出再保險業務費用
++ Chi phí trực tiếp kinh doanh hoạt động khác,+ 其他业务直接费用,+ 其他業務直接費用
+13. Tổng chi phí hoạt động kinh doanh bảo hiểm,13. 保险业务总支出,13. 保險業務總支出
+"13.1. Giá vốn cung cấp hàng hóa, dịch vụ khác",13.1. 其他商品、服务销售成本,13.1. 其他商品、服務銷售成本
+14. Lợi nhuận gộp hoạt động kinh doanh bảo hiểm,14. 保险业务毛利,14. 保險業務毛利
+"14.1. Lợi nhuận gộp cung cấp hàng hóa, dịch vụ khác",14.1. 其他商品、服务销售毛利,14.1. 其他商品、服務銷售毛利
+14.2. Lợi nhuận thuần hoạt động kinh doanh bảo hiểm,14.2. 保险业务营业利润,14.2. 保險業務營業利潤
+15. Doanh thu kinh doanh bất động sản đầu tư,15. 投资性房地产经营收入,15. 投資性房地產經營收入
+16. Giá vốn bất động sản đầu tư,16. 投资性房地产经营成本,16. 投資性房地產經營成本
+17. Lợi nhuận từ hoạt động đầu tư bất động sản (22=20-21),17. 投资性房地产经营利润 (22 = 20 - 21),17. 投資性房地產經營利潤 (22 = 20 - 21)
+18. Doanh thu hoạt động tài chính,18. 财务活动收入,18. 財務活動收入
+19. Chi hoạt động tài chính,19. 财务活动支出,19. 財務活動支出
+- Dự phòng toán học trích lãi từ đầu tư,- 从投资收益中提取的数学准备金,- 從投資收益中提取的數學準備金
+- Dự phòng chia lãi,- 红利准备金,- 紅利準備金
+- Chi khác hoạt động tài chính,- 财务活动其他支出,- 財務活動其他支出
+20. Lợi nhuận gộp hoạt động tài chính,20. 财务活动毛利,20. 財務活動毛利
+Chi phí bán hàng,销售费用,銷售費用
+21. Chi phí quản lý doanh nghiệp,21. 管理费用,21. 管理費用
+22. Lợi nhuận thuần từ hoạt động kinh doanh,22. 营业利润,22. 營業利潤
+23. Thu nhập khác,23. 营业外收入,23. 營業外收入
+24. Chi phí  khác,24. 营业外支出,24. 營業外支出
+25. Lợi nhuận khác,25. 营业外收支净额,25. 營業外收支淨額
+Phần lợi nhuận/lỗ từ công ty liên kết liên doanh,联营和合营公司损益份额,聯營和合營公司損益份額
+26. Tổng lợi nhuận kế toán trước thuế,26. 会计利润总额（税前）,26. 會計利潤總額（稅前）
+Các khoản điều chỉnh tăng (+) hoặc giảm (-) lợi nhuận để xác định lợi nhuận chịu thuế TNDN,为确定应纳税所得额而调增（+）或调减（-）利润的金额,為決定應納稅所得額而調增（+）或調減（-）利潤的金額
+Tổng lợi nhuận trước thuế thu nhập doanh nghiệp,企业所得税税前利润总额,企業所得稅稅前利潤總額
+Dự phòng đảm bảo cân đối,平衡保障准备金,平衡保障準備金
+Lợi nhuận chịu thuế thu nhập doanh nghiệp,应纳税所得额,應納稅所得額
+27. Chi phí thuế thu nhập hiện hành,27. 当期所得税费用,27. 當期所得稅費用
+28. Chi phí thuế thu nhập hoãn lại,28. 递延所得税费用,28. 遞延所得稅費用
+29. Lợi nhuận sau thuế thu nhập doanh nghiệp,29. 税后利润,29. 稅後利潤
+30. Lợi ích của cổ đông thiểu số,30. 少数股东权益,30. 少數股東權益
+31. Lợi nhuận sau thuế của cổ đông của Công ty mẹ,31. 母公司股东税后利润,31. 母公司股東稅後利潤
+32. Lãi cơ bản trên cổ phiếu. (VNÐ),32. 基本每股收益。(越南盾),32. 基本每股收益。 (越南盾)

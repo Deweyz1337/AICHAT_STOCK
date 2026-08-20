@@ -1,0 +1,22 @@
+[
+ {"case":"en_performance_fpt","locale":"en","text":"Financial performance of FPT in year 2025","expected_capability":"financial_performance_summary","allowed_states":["full","conditional","insufficient"],"require_evidence":true,"required_text":"Verified structured financial data"},
+ {"case":"en_performance_hpg","locale":"en","text":"Give me the financial overview of HPG","expected_capability":"financial_performance_summary","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_valuation_vnm","locale":"en","text":"Latest valuation snapshot for VNM","expected_capability":"valuation_snapshot","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"Valuation snapshot"},
+ {"case":"en_profile_fpt","locale":"en","text":"Which industry does FPT belong to?","expected_capability":"company_profile_comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_profile_compare","locale":"en","text":"Industry comparison for VNM and HPG","expected_capability":"company_profile_comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_actions_fpt","locale":"en","text":"Corporate action history of FPT","expected_capability":"corporate_action_history","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"future events excluded"},
+ {"case":"en_dividend_vnm","locale":"en","text":"Dividend history of VNM","expected_capability":"corporate_action_history","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_factor_rank","locale":"en","text":"Latest factor ranking","expected_capability":"factor_ranking","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"not a return forecast"},
+ {"case":"en_top_factor","locale":"en","text":"Show the top factor stocks","expected_capability":"factor_ranking","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_macro_gdp","locale":"en","text":"Vietnam GDP growth in year 2025","expected_capability":"macro_series","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_macro_pmi","locale":"en","text":"What is the latest Vietnam PMI?","expected_capability":"macro_series","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_market","locale":"en","text":"How is the market today?","expected_capability":"market_snapshot","allowed_states":["full","insufficient"],"require_evidence":true,"required_text":"Market snapshot"},
+ {"case":"en_foreign","locale":"en","text":"What did foreign investors do in the latest session?","expected_capability":"market_snapshot","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_roe","locale":"en","text":"Latest ROE of ACB","expected_capability":"financial_ratio","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_profit","locale":"en","text":"Net profit of FPT in year 2025","expected_capability":"financial_fact","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_compare","locale":"en","text":"Compare ROA of FPT and VNM","expected_capability":"comparison","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_cashflow","locale":"en","text":"Latest operating cash flow of HPG","expected_capability":"cash_flow","allowed_states":["full","conditional","insufficient"],"require_evidence":true},
+ {"case":"en_technical","locale":"en","text":"Latest OHLCV technical data for FPT","expected_capability":"market_technical","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_screen","locale":"en","text":"Screen stocks with ROE > 12 and P/B < 2","expected_capability":"screener","allowed_states":["full","insufficient"],"require_evidence":true},
+ {"case":"en_education","locale":"en","text":"What is P/B?","expected_capability":"stable_education","allowed_states":["full"],"required_text":"foundational finance"}
+]

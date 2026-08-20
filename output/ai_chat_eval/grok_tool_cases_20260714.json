@@ -1,0 +1,125 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:24:29.938578+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-grok-4-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "pass_rate": 0.6667
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "factor_ic_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "factor_ic_stock"
+        ],
+        "reason_code": "current_factor_ic_ssi_interpretation"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_factor_ic_stock_snapshot"
+      ],
+      "output": "# Factor IC hiện tại của SSI — diễn giải\n\n## Luận điểm chính\n**As-of 2026-07-13**, Factor IC P20 của **SSI** trong vũ trụ **VN100** đang **gần trung tính / mid-pack**: rank **50/100**, quintile **3**, percentile khoảng **51%**, `ic_score` ≈ **0.022**. Đây là **xếp hạng chéo** so với các mã khác trong VN100 trên horizon **20 phiên**, **không** phải lợi suất kỳ vọng, xác suất thắng, target price hay khuyến nghị mua/bán.\n\n## Bằng chứng hỗ trợ (quantitative)\n| Chỉ tiêu | Giá trị | As-of |\n|---|---|---|\n| Coverage | IN_UNIVERSE | 2026-07-13 |\n| Universe | VN100 (n=100) | 2026-07-13 |\n| Rank / Quintile / Percentile | 50 / Q3 / ~51% | 2026-07-13 |\n| IC score | ≈ 0.022 | 2026-07-13 |\n| Horizon đánh giá | 20 phiên | 2026-07-13 |\n| Top factor đóng góp | **CF171** (family `custom_cf`) | 2026-07-13 |\n\n**Ý nghĩa thực tế:** SSI không nằm nhóm đầu (Q1) cũng không nằm nhóm đuôi (Q5) theo composite Factor IC P20. Tín hiệu quant hiện tại **không ưu tiên** SSI so với phần lớn mã VN100, và cũng **không** đẩy mã vào vùng “yếu rõ”.\n\n## Bằng chứng đối lập / rủi ro tín hiệu\nLịch sử gần cho thấy **IC và rank không ổn định** (dễ decay với tín hiệu mid-pack):\n\n- **07/07**: rank 64, Q2, IC ≈ −0.111  \n- **08/07**: rank 62, Q2, IC ≈ −0.119  \n- **09/07**: rank 55, Q3, IC ≈ −0.002  \n- **10/07**: rank 43, Q3, IC ≈ +0.125  \n- **13/07**: rank 50, Q3, IC ≈ +0.022  \n\nNgoài ra có cảnh báo **DIRECTION_FLIP** trên factor **CF171** trong snapshot — hướng đóng góp của factor top có thể đảo, làm giảm độ tin cậy nếu chỉ nhìn một ngày.\n\n**Kết luận từ phần này:** IC vừa chuyển từ vùng âm (Q2) sang dương nhẹ (Q3) rồi lùi về gần 0; **không** nên đọc như xu hướng quant bền.\n\n## Điều Factor IC *không* nói\n- Không suy ra expected return, xác suất tăng/giảm, hay giá mục tiêu.  \n- Không thay thế phân tích fundamental (chất lượng kinh doanh, định giá) hay technical entry.  \n- Không phải lệnh mua/bán; stance quant hiện tại: **neutral** (độ tin cậy báo cáo ~0.75).\n\n## Dữ liệu còn thiếu (nếu muốn đi tới quyết định giao dịch)\nBáo cáo này **chỉ** cover Factor IC. Chưa có (trong gói evidence hiện tại) xác thực fundamental/technical cấp mã, regime factor toàn thị trường chi tiết hơn, hay điều kiện macro/ngành. Mỗi lớp đó cần kiểm tra riêng trước khi có quan điểm định hướng.\n\n## Độ tin cậy & điều kiện vô hiệu\n- **Độ tin cậy:** trung bình–khá với *mô tả ranking hiện tại* (dữ liệu snapshot rõ, coverage IN_UNIVERSE); **thấp** nếu dùng làm tín hiệu giao dịch đơn lẻ vì IC mid-pack + lịch sử flip.  \n- **Vô hiệu / cần xem lại:** rank rơi rõ xuống Q4–Q5 hoặc IC âm sâu kéo dài; hoặc ngược lại, rank ổn định vào Q1 kèm IC dương bền; CF171 tiếp tục direction-flip mạnh; hoặc SSI rời coverage universe.\n\n**Tóm lại:** Factor IC P20 của SSI (2026-07-13) cho thấy mã **ở giữa bảng xếp hạng VN100, gần trung tính** — hữu ích như **bộ lọc/định vị chéo**, không đủ để kết luận mua hay bán.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "news_fpt",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "news",
+        "freshness": "latest_news",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "FPT"
+        ],
+        "capability_requests": [
+          "news_research",
+          "industry_research"
+        ],
+        "reason_code": "latest_news_and_industry_catalysts_for_listed_equity"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_company_profile",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news"
+      ],
+      "output": "# Tin mới nhất & catalyst ngành liên quan FPT (HOSE)\n\n**Phạm vi:** tổng hợp tin/công bố và catalyst ngành IT–phần mềm–viễn thông Việt Nam có thể ảnh hưởng FPT, dựa trên hồ sơ công ty và kết quả `search_web_news` đã thu thập. Đây là **tra cứu tin**, không phải khuyến nghị mua/bán.\n\n**Công ty:** CTCP FPT (FPT, HOSE) — nguồn hồ sơ nội bộ.\n\n---\n\n## 1. Luận điểm ngắn\n\nFPT đang được thị trường và lãnh đạo công ty neo quanh **mở rộng AI + đầu tư mảng Technology**, trong khi **Telco** vẫn là động lực lợi nhuận gần đây; nhiều CTCK duy trì quan điểm tích cực nhưng **điều chỉnh giá mục tiêu** sau biến động giá. Catalyst ngành chính: **phục hồi IT toàn cầu từ 2026F**, **chuyển đổi số/AI**, và **nhu cầu ICT trong nước** — tác động hai chiều (cơ hội doanh thu AI vs. áp lực định giá/chi phí đầu tư).\n\n---\n\n## 2. Tin / diễn biến công ty gần đây (có nguồn)\n\n### ĐHĐCĐ & định hướng AI (công bố công ty)\n- **16/04/2026:** FPT tổ chức ĐHĐCĐ thường niên 2026, thông qua 10 nội dung; Chủ tịch nhấn mạnh **AI đang “viết lại hệ điều hành” cho mọi tổ chức**.  \n  Nguồn: fpt.com (tin FPT).\n- Lãnh đạo kỳ vọng **doanh thu dịch vụ liên quan AI tăng ít nhất ~30%/năm trong 5 năm tới** (theo tin trích dẫn lãnh đạo FPT trên báo chí/web news).  \n  → Đây là **kỳ vọng nội bộ**, chưa phải kết quả đã kiểm toán.\n\n### Kết quả / cập nhật phân tích (báo cáo CTCK & bài phân tích)\n| Nguồn (as-of / ngày báo cáo) | Điểm chính (tóm tắt từ snippet) |\n|---|---|\n| **MBS** (26/03/2026) | LNST 2025 +19,3% YoY, **động lực Telco**; 1Q26 LNST kỳ vọng +16,8% YoY; nhấn mạnh **scale-up đầu tư Technology**. Khuyến nghị ADD, TP 114.000đ (upside ~48% theo báo cáo). |\n| **ACBS** (18/03/2026) | Cập nhật **BUY**; ghi nhận giá đã **giảm ~19%** kể từ lần update trước. |\n| **MAS** (10/03/2026, initiation) | **Buy**, TP 98.730đ; giá tham chiếu 78.800đ (10/3/26); expected return ~25,3% theo báo cáo. |\n| **Vietcap** (báo cáo update, file ~10/2025 trong URL) | Hạ TP ~4% xuống **116.600đ/cp** nhưng **nâng xếp hạng lên BUY** (từ Outperform) sau khi giá giảm ~10% trong ~2 tháng; luận điểm **phục hồi IT toàn cầu từ 2026F**. |\n| **SSI** (qua Vietstock) | **Giữ MUA**, hạ TP 12 tháng xuống **101.600đ** (từ 110.400đ); nhu cầu thị trường **ổn định** dù chịu tác động AI; điều chỉnh P/E mục tiêu. |\n| **Timvest** (Q1 2026) | Nhấn mạnh **tăng trưởng lợi nhuận mạnh** và **mở rộng AI**. |\n| **The Vietnam Yield** (cập nhật 28/02/2026) | Khung phân tích “tech giant + AI play” 2026. |\n\n**Lưu ý:** Giá mục tiêu / khuyến nghị là **quan điểm mô hình của từng CTCK**, không phải giá thực hiện hay cam kết lợi nhuận. Các số “expected return / upside” trong snippet là **tính toán của báo cáo**, không phải dự báo độc lập của hệ thống này.\n\n---\n\n## 3. Catalyst ngành có thể ảnh hưởng FPT\n\n### Hỗ trợ (supporting)\n1. **Phục hồi IT toàn cầu 2026F** — Vietcap neo tăng trưởng trung hạn FPT vào chu kỳ này (outsourcing / global IT services).\n2. **AI & chuyển đổi số** — ĐHĐCĐ FPT + kỳ vọng doanh thu AI ≥30%/năm (5 năm) + các báo cáo “AI-driven expansion” → có thể nâng **pipeline dịch vụ, ASP, và định vị** mảng Technology.\n3. **ICT Việt Nam / digital era** — MBS sector note ICT (trong gói chiến lược 2026) định vị ngành cho kỷ nguyên số; FPT là tên lớn đa mảng (IT services, telecom, education) nên **nhạy với chi tiêu số hóa doanh nghiệp & hạ tầng**.\n4. **Telco ổn định gần đây** — MBS: LN 2025 dẫn dắt bởi Telco → buffer khi mảng global IT còn biến động.\n\n### Đối trọng / rủi ro (opposing)\n1. **AI làm thay đổi cấu trúc nhu cầu & định giá** — SSI: duy trì nhu cầu ổn định *nhưng* đã **hạ P/E mục tiêu / TP**; AI vừa là cơ hội vừa có thể **nén biên hoặc thay đổi mix** dịch vụ truyền thống.\n2. **Giá cổ phiếu đã điều chỉnh mạnh** (ACBS ~−19% từ update trước; Vietcap ~−10% trong ~2 tháng) → phản ánh lo ngại tăng trưởng/định giá, không chỉ tin tốt.\n3. **Đầu tư scale-up Technology** (MBS) → có thể **tăng chi phí / capex / opex** ngắn hạn trước khi doanh thu AI hiện thực hóa.\n4. **Phụ thuộc chu kỳ IT toàn cầu & FX/nhân sự** — catalyst “recovery 2026F” nếu trễ sẽ làm chậm mảng xuất khẩu dịch vụ.\n\n---\n\n## 4. Dữ liệu còn thiếu / hạn chế\n\n- Chưa có trong gói evidence: **BCTC đầy đủ Q1/2026 đã kiểm toán**, backlog chi tiết theo vùng, biên AI vs non-AI, hoặc **sự kiện công ty chính thức** qua `get_company_events` (tool có trong plan nhưng ledger chủ yếu là profile + web news).\n- Nhiều tin là **snippet báo cáo CTCK / blog**, không phải filing HOSE đầy đủ → độ tin cậy tin tức **trung bình** (confidence specialist ~0,65).\n- Ngày báo cáo trải từ cuối 2025 đến 4/2026; cần đối chiếu lại **giá và số liệu mới nhất** trước khi dùng cho quyết định.\n\n---\n\n## 5. Độ tin cậy & điều kiện vô hiệu\n\n| Hạng mục | Đánh giá |\n|---|---|\n| **Độ tin cậy tổng hợp** | **Trung bình (~0,6–0,7)** — đủ để nắm narrative tin & catalyst; chưa đủ cho kết luận định giá/kỹ thuật. |\n| **Vô hiệu luận AI-growth** | Doanh thu/AI-related không đạt nhịp ~30%/năm như kỳ vọng lãnh đạo; hoặc biên Technology giảm rõ sau scale-up. |\n| **Vô hiệu luận phục hồi IT 2026F** | Nhu cầu outsourcing/global IT yếu hơn kỳ vọng; các CTCK tiếp tục hạ TP/EPS. |\n| **Vô hiệu buffer Telco** | Tăng trưởng Telco chậm lại rõ so với 2025 (+19,3% LN theo MBS). |\n\n---\n\n## 6. Kết luận thực dụng\n\n- **Tin mới nhất đáng theo:** ĐHĐCĐ 16/04/2026 (AI là trục chiến lược); loạt update CTCK 3/2026 (MBS, ACBS, MAS) với **giữ/mua nhưng TP phân tán ~99k–116k**; narrative **AI + scale Technology + Telco làm trụ gần**.\n- **Catalyst ngành cần monitor:** (1) phục hồi IT toàn cầu 2026, (2) chi tiêu AI/digital trong nước, (3) cạnh tranh &\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "macro_vnindex",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_SCOPE:None!=vn_market",
+        "ROUTE_TASK:None!=outlook"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {},
+      "answer_state": "insufficient",
+      "selected_tools": [],
+      "output": "Phiên phân tích đã dừng sau giới hạn 240 giây trước khi hoàn tất toàn bộ kiểm chứng. Hệ thống không đưa ra thiên hướng mua/bán từ kết quả chưa hoàn chỉnh; vui lòng thử lại sau."
+    }
+  ]
+}

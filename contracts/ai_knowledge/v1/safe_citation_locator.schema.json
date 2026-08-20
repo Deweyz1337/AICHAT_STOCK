@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/safe-citation-locator/v1",
+  "title": "AI Knowledge Safe Citation Locator v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "citation_id", "status", "reason", "source_id", "href",
+    "display_label", "page", "section_hint"
+  ],
+  "properties": {
+    "schema": {"const": "ai-knowledge-safe-citation-locator/v1"},
+    "citation_id": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["available", "denied"]},
+    "reason": {
+      "enum": [
+        "available", "policy_not_found", "version_mismatch", "rights_pending",
+        "rights_rejected", "answer_not_eligible", "authentication_required",
+        "tenant_access_denied", "page_anchor_unavailable"
+      ]
+    },
+    "source_id": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{16,64}$"},
+    "href": {"type": ["string", "null"], "pattern": "^/api/v2/ai/knowledge/sources/[A-Za-z0-9_-]{16,64}/pages/[1-9][0-9]*$"},
+    "display_label": {"type": ["string", "null"], "minLength": 1, "maxLength": 200},
+    "page": {"type": ["integer", "null"], "minimum": 1},
+    "section_hint": {"type": ["string", "null"], "maxLength": 500}
+  }
+}

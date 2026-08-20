@@ -1,0 +1,12 @@
+[      89ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=bcd1619d:20102
+[     170ms] [ERROR] Failed to load resource: the server responded with a status of 400 (Bad Request) @ http://127.0.0.1:5173/api/v1/auth/refresh/:0
+[     172ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     174ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     204ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     206ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     250ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     252ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     279ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     281ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     347ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656
+[     349ms] [WARNING] Missing translation key: nav.main @ http://127.0.0.1:5173/src/lib/i18n/translations.ts?t=1784010276196:1656

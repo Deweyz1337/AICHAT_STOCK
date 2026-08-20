@@ -1,0 +1,56 @@
+{
+  "schema": "ai-knowledge-reranker-bakeoff/v1",
+  "bakeoff_id": "vn100-r2-bge-reranker-exploratory-20260721-v1",
+  "status": "promising_on_development_only",
+  "architecture_binding": false,
+  "embedding_index": {
+    "index_id": "vn100-bge-m3-20260721-staging-v1",
+    "manifest_sha256": "9595bc47098f3237fa962a4685bb6ee00f3859714e5a0c04af2de6bf5ce434cb",
+    "model_id": "BAAI/bge-m3",
+    "model_revision": "5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "judgments": "contracts/ai_knowledge/v1/vn100_retrieval_judgments.v1.json",
+  "candidate_generation": {
+    "kind": "pgvector_exact_cosine",
+    "candidate_limit": 30,
+    "metadata_filters_before_scoring": true
+  },
+  "reranker": {
+    "key": "bge_reranker_v2_m3",
+    "model_id": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "trust_remote_code": false,
+    "device": "cpu",
+    "dtype": "float32",
+    "max_pair_tokens": 512,
+    "batch_size": 2
+  },
+  "configurations": [
+    {"name": "vector_only", "rerank_k": 0},
+    {"name": "bge_rerank_6", "rerank_k": 6},
+    {"name": "bge_rerank_10", "rerank_k": 10},
+    {"name": "bge_rerank_20", "rerank_k": 20},
+    {"name": "bge_rerank_30", "rerank_k": 30}
+  ],
+  "selection_policy": {
+    "tuning_split": "development",
+    "holdout_allowed": false,
+    "architecture_change_allowed_from_this_result": false,
+    "primary_metrics": ["hit_rate@1", "hit_rate@5", "mrr@10", "ndcg@10"],
+    "operational_metrics": ["rerank_seconds", "pairs_per_second", "peak_rss_mb"]
+  },
+  "reviewed_result": {
+    "report": "output/ai_knowledge_eval/bge_reranker_exploratory_development_20260721.json",
+    "holdout_opened": false,
+    "architecture_changed": false,
+    "best_practical_configuration": "bge_rerank_6",
+    "vector_only_mrr_at_10": 0.61625,
+    "rerank_6_mrr_at_10": 0.70625,
+    "vector_only_ndcg_at_10": 0.656348,
+    "rerank_6_ndcg_at_10": 0.718603,
+    "rerank_6_hit_rate_at_1": 0.6,
+    "pair_throughput_per_second": 0.444,
+    "peak_rss_mb": 2779.246,
+    "decision": "Promising quality evidence only; CPU latency is too high for an architecture decision without optimization and a formal new holdout."
+  }
+}

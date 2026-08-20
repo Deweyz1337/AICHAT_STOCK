@@ -1,0 +1,29 @@
+"""Disposable local browser-E2E settings for the isolated Chat v2 service.
+
+This profile deliberately uses a local SQLite database supplied by
+``AI_CHAT_LOCAL_DB``.  It must never be used by a deployed process.
+"""
+
+import os
+
+from .settings_chat import *  # noqa: F401,F403
+
+
+DEBUG = True
+AI_CHAT_V2_ENABLED = True
+AI_CHAT_LOCAL_FIXTURES = True
+AI_CHAT_V2_ASYNC_EXECUTION = False
+DATABASES["default"] = {
+    "ENGINE": "django.db.backends.sqlite3",
+    "NAME": os.getenv("AI_CHAT_LOCAL_DB", os.path.join(os.getenv("TEMP", r"C:\tmp"), "tradingweb-ai-chat-e2e.sqlite3")),
+}
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "tradingweb-ai-chat-local-e2e",
+    }
+}
+
+# The production clawdata migration contains PostgreSQL schema DDL.  This
+# profile uses port-level deterministic fixtures rather than imitating it.
+MIGRATION_MODULES = {"clawdata": None}

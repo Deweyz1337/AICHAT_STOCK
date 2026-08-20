@@ -1,0 +1,46 @@
+{
+  "schema": "ai-knowledge-source-fixture-registry/v1",
+  "registry_id": "vn100-r2-claim-citation-holdout-v1-source-audit-20260721",
+  "audit_scope": "Sampled PDF-to-Markdown verification for retrieval/citation evaluation; not full transcription certification.",
+  "fixtures": [
+    {
+      "fixture_id": "claim-holdout-bank-ctg-2025",
+      "output_file": "CTG__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "ticker": "CTG",
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "markdown_sha256": "4ed8e08eed2d1af714be2557463029704d80629cfec11bb0ee86a511c3f8187f",
+      "source_pdf": "D:/BCTC_PDF/Nam_2025_KiemToan_HopNhat/CTG_BCTC_HN_2025_KT.pdf",
+      "source_pdf_sha256": "04869bf3b30f36f2da07f5305780c7c81ce2d8be154db4bbf7829e74621136b1",
+      "sampled_pages": [1, 14, 60],
+      "sampled_content": ["official disclosure cover", "consolidated income statement", "equity and interest-income notes"],
+      "mechanical_checks": {"utf8_clean": true, "page_markers_contiguous": true, "page_count": 88}
+    },
+    {
+      "fixture_id": "claim-holdout-retail-frt-2025",
+      "output_file": "FRT__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "ticker": "FRT",
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "markdown_sha256": "788c80ae395c6c5a3933e7af9e3ff88bf37bd67683761015cf832abec95aafe1",
+      "source_pdf": "D:/BCTC_PDF/Nam_2025_KiemToan_HopNhat/FRT_BCTC_HN_2025_KT.pdf",
+      "source_pdf_sha256": "b43ac6fe71f29339dfd7e1006a1087569e943109b24142fa0225754593b7fe45",
+      "sampled_pages": [1, 11, 37],
+      "sampled_content": ["official disclosure cover", "consolidated income statement", "off-balance-sheet guarantees and revenue note"],
+      "mechanical_checks": {"utf8_clean": true, "page_markers_contiguous": true, "page_count": 46}
+    },
+    {
+      "fixture_id": "claim-holdout-fertilizer-dpm-2025",
+      "output_file": "DPM__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "ticker": "DPM",
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "markdown_sha256": "7bf1fd88749cdb555c94bd9cea8a3aad12d3e8b14ba624db527c977066174df8",
+      "source_pdf": "D:/BCTC_PDF/Nam_2025_KiemToan_HopNhat/DPM_BCTC_HN_2025_KT.pdf",
+      "source_pdf_sha256": "13f8c912d9d02be27ce1b5d7d37565d21a918068ca88aae9ded4eb285692083a",
+      "sampled_pages": [1, 11, 26],
+      "sampled_content": ["audited financial-statement cover", "consolidated income statement", "bad-debt and inventory notes"],
+      "mechanical_checks": {"utf8_clean": true, "page_markers_contiguous": true, "page_count": 50}
+    }
+  ]
+}

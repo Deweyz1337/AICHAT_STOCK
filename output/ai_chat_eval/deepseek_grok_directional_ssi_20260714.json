@@ -1,0 +1,82 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T10:39:21.298032+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1",
+    "premium-grok-4-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 0,
+    "failed": 2,
+    "pass_rate": 0.0
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "UNEXPECTED_RUNTIME_OR_TRANSIENT_ERROR"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [],
+        "reason_code": "explicit_ticker_direction"
+      },
+      "answer_state": "error",
+      "selected_tools": [
+        "get_company_profile",
+        "get_fundamentals",
+        "get_health_score",
+        "get_company_events",
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_ohlcv_summary",
+        "get_ohlcv_summary",
+        "get_ohlcv_summary"
+      ],
+      "output": "Phiên phân tích đã dừng sau giới hạn 120 giây trước khi hoàn tất toàn bộ kiểm chứng. Hệ thống không đưa ra thiên hướng mua/bán từ kết quả chưa hoàn chỉnh; vui lòng thử lại sau.\n\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:BadRequestError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    }
+  ]
+}

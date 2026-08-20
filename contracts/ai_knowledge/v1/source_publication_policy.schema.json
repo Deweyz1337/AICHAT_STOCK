@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/source-publication-policy/v1",
+  "title": "AI Knowledge Source Publication Policy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "policy_id", "status", "records"],
+  "properties": {
+    "schema": {"const": "ai-knowledge-source-publication-policy/v1"},
+    "policy_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "status": {"enum": ["compliance_pending", "approved", "retired"]},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ticker", "document_version_id", "source_id", "owner_tenant_key",
+          "rights_status", "access_class", "display_label", "allow_page_anchor",
+          "decision_owner", "decision_note"
+        ],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^[A-Z0-9]{1,16}$"},
+          "document_version_id": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "source_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{16,64}$"},
+          "owner_tenant_key": {"type": "string", "minLength": 1, "maxLength": 64},
+          "rights_status": {"enum": ["approved", "pending", "rejected"]},
+          "access_class": {"enum": ["public", "authenticated", "tenant_private"]},
+          "display_label": {"type": "string", "minLength": 1, "maxLength": 200},
+          "allow_page_anchor": {"type": "boolean"},
+          "decision_owner": {"type": "string", "minLength": 1, "maxLength": 100},
+          "decision_note": {"type": "string", "minLength": 1, "maxLength": 500}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "schema": "r2-pilot-fixture-registry/v1",
+  "registry_id": "vn100-fs-r2-pilot-20260720",
+  "corpus_profile": "VN100 FY2024/FY2025/Q1-2026 prepared Markdown",
+  "minimum_sector_groups": 15,
+  "minimum_accepted_fixtures": 8,
+  "fixtures": [
+    {
+      "fixture_id": "bank-quarter-nonannual",
+      "sector": "bank",
+      "output_file": "ACB__2026-03-31__HN__QUARTERLY.md",
+      "purpose": ["bank statement taxonomy", "quarterly period", "consolidated scope"],
+      "expected": {"ticker": "ACB", "report_type": "quarterly_financial_statement", "consolidated": true, "period_end": "2026-03-31"},
+      "source_locator": {"kind": "filename", "values": ["ACB_BCTC_HN_Q1_2026.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "securities-annual",
+      "sector": "securities",
+      "output_file": "SSI__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["securities statement taxonomy", "customer cash flows", "bilingual content"],
+      "expected": {"ticker": "SSI", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["SSI_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "insurance-annual",
+      "sector": "insurance",
+      "output_file": "BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["insurance reserves", "investment portfolio", "sector-specific statements"],
+      "expected": {"ticker": "BVH", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["BVH_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "real-estate-annual",
+      "sector": "real_estate",
+      "output_file": "VHM__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["project inventory", "customer advances", "bilingual notes"],
+      "expected": {"ticker": "VHM", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["VHM_BCTC_HN_2025_KT.pdf", "VHM_BCTC_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "industrial-park-annual",
+      "sector": "industrial_park",
+      "output_file": "KBC__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["land bank", "unearned revenue", "long-duration projects"],
+      "expected": {"ticker": "KBC", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["KBC_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "construction-fiscal-year",
+      "sector": "construction",
+      "output_file": "CTD__2025-06-30__HN__ANNUAL_AUDITED.md",
+      "purpose": ["non-calendar fiscal year", "contract assets", "receivables"],
+      "expected": {"ticker": "CTD", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-06-30"},
+      "source_locator": {"kind": "filename", "values": ["CTD_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "steel-annual",
+      "sector": "steel_materials",
+      "output_file": "HPG__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["industrial tables", "inventory", "capex and debt"],
+      "expected": {"ticker": "HPG", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["HPG_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "steel-noncalendar-quarter",
+      "sector": "steel_materials_noncalendar",
+      "output_file": "HSG__2025-12-31__HN__QUARTERLY.md",
+      "purpose": ["fiscal Q1 ending in December", "quarterly notes"],
+      "expected": {"ticker": "HSG", "report_type": "quarterly_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["HSG_BCTC_HN_Q1_2026.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "oil-gas-service-annual",
+      "sector": "oil_gas",
+      "output_file": "PVD__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["foreign currency presentation", "contracts", "joint ventures"],
+      "expected": {"ticker": "PVD", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["PVD_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "power-annual-repaired",
+      "sector": "power_utilities",
+      "output_file": "POW__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["multi-part source", "PPA and fuel notes", "repaired completeness"],
+      "expected": {"ticker": "POW", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["POW_BCTC_2025_KT.pdf", "POW_BCTC_HN_2025_KT.pdf", "Bao-cao-tai-chinh-hop-nhat---2.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "consumer-fmcg-annual",
+      "sector": "consumer_fmcg",
+      "output_file": "SAB__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["consumer margins", "distribution", "raw materials"],
+      "expected": {"ticker": "SAB", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["SAB_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "retail-annual",
+      "sector": "retail",
+      "output_file": "MWG__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["segment reporting", "inventory and supplier payables", "leases"],
+      "expected": {"ticker": "MWG", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["MWG_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "technology-annual",
+      "sector": "technology",
+      "output_file": "FPT__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["segment and geography notes", "subsidiary graph entities"],
+      "expected": {"ticker": "FPT", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["FPT_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "pharma-separate-annual",
+      "sector": "healthcare_pharma",
+      "output_file": "IMP__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+      "purpose": ["separate scope", "inventory expiry", "receivables"],
+      "expected": {"ticker": "IMP", "report_type": "annual_audited_financial_statement", "consolidated": false, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["IMP_BCTC_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "port-logistics-annual",
+      "sector": "logistics_ports",
+      "output_file": "GMD__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["port assets", "associates", "capex and debt"],
+      "expected": {"ticker": "GMD", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["GMD_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "airline-annual",
+      "sector": "airlines",
+      "output_file": "VJC__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["lease liabilities", "aircraft and maintenance", "fuel and FX"],
+      "expected": {"ticker": "VJC", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["VJC_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "seafood-annual",
+      "sector": "seafood",
+      "output_file": "ANV__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["inventory and biological assets", "export and FX notes"],
+      "expected": {"ticker": "ANV", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["ANV_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "accepted",
+      "source_verification": "verified",
+      "verification_scope": "sampled_cover_and_core_statements"
+    },
+    {
+      "fixture_id": "rubber-plantation-annual",
+      "sector": "agriculture_plantation",
+      "output_file": "GVR__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["land rights", "plantation assets", "translated sections"],
+      "expected": {"ticker": "GVR", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["GVR_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    },
+    {
+      "fixture_id": "fertilizer-annual",
+      "sector": "fertilizer_chemicals",
+      "output_file": "DPM__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "purpose": ["feedstock and spread", "maintenance", "inventory"],
+      "expected": {"ticker": "DPM", "report_type": "annual_audited_financial_statement", "consolidated": true, "period_end": "2025-12-31"},
+      "source_locator": {"kind": "filename", "values": ["DPM_BCTC_HN_2025_KT.pdf"]},
+      "acceptance_status": "candidate",
+      "source_verification": "pending"
+    }
+  ]
+}

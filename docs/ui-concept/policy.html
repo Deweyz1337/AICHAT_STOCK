@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chính sách - Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "secondary-container": "#c5020b",
+                    "tertiary-container": "#3ae168",
+                    "primary": "#ffdca1",
+                    "background": "#121414",
+                    "surface-container-high": "#282a2b",
+                    "tertiary": "#5efe81",
+                    "surface-tint": "#ffba20",
+                    "primary-fixed-dim": "#ffba20",
+                    "outline": "#9e8f78",
+                    "surface-bright": "#37393a",
+                    "surface-container": "#1e2020",
+                    "surface": "#121414",
+                    "primary-container": "#ffb800",
+                    "surface-variant": "#333535",
+                    "surface-container-highest": "#333535",
+                    "on-primary": "#412d00",
+                    "surface-dim": "#121414",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-background": "#e2e2e2",
+                    "surface-container-low": "#1a1c1c",
+                    "on-surface-variant": "#d5c4ab",
+                    "outline-variant": "#514532",
+                    "on-surface": "#e2e2e2",
+                    "grid-line": "#2a2a2a",
+                    "row-dark": "#0a0a0a",
+                    "row-light": "#111111",
+                    "term-up": "#ff3b30",
+                    "term-down": "#00c853"
+                },
+                "spacing": {
+                    "padding-sm": "4px",
+                    "row-height": "28px",
+                    "header-height": "40px",
+                    "padding-xs": "2px",
+                    "gutter": "1px",
+                    "padding-md": "8px"
+                },
+                "fontFamily": {
+                    "label-md": ["Inter"],
+                    "heading-md": ["Inter"],
+                    "data-primary": ["JetBrains Mono"],
+                    "data-secondary": ["JetBrains Mono"],
+                    "heading-lg": ["Inter"]
+                },
+                "fontSize": {
+                    "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                    "heading-md": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                    "data-primary": ["12px", { "lineHeight": "16px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                    "data-secondary": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                    "heading-lg": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { background-color: #0a0a0a; color: #e2e2e2; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; border-left: 1px solid #2a2a2a; }
+    ::-webkit-scrollbar-thumb { background: #333535; }
+    ::-webkit-scrollbar-thumb:hover { background: #514532; }
+    .article-row:hover { background-color: #1a1c1c; }
+</style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+<!-- HEADER -->
+<header class="bg-background text-primary font-label-md text-label-md flex justify-between items-center w-full px-padding-md h-[40px] border-b border-outline-variant shrink-0">
+  <div class="flex items-center gap-4 h-full">
+    <span class="font-heading-lg text-heading-lg font-bold text-primary mr-4">VN</span>
+    <nav class="hidden md:flex items-center h-full gap-1">
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="market.html">Thị trường</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="company-detail.html">Doanh nghiệp</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Bộ lọc</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="#">Thống kê</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="macro.html">Vĩ mô</a>
+      <a class="text-primary border-b-2 border-primary h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="policy.html">Chính sách</a>
+    </nav>
+  </div>
+  <div class="flex items-center gap-2">
+    <div class="relative flex items-center h-[24px] bg-row-dark border border-grid-line px-2">
+      <span class="material-symbols-outlined text-[14px] text-on-surface-variant mr-1">search</span>
+      <input class="bg-transparent border-none text-on-surface font-data-primary text-data-primary p-0 w-32 focus:ring-0 outline-none placeholder-on-surface-variant" placeholder="Tìm mã CK..." type="text"/>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 flex overflow-hidden bg-row-dark">
+
+  <!-- ARTICLE LIST (left 65% desktop / full mobile) -->
+  <div class="flex-1 md:w-[65%] overflow-y-auto pb-[60px] md:pb-0">
+
+    <!-- Article 1 -->
+    <div class="article-row border-b border-grid-line px-padding-md py-[8px] cursor-pointer transition-colors duration-100">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="shrink-0 mt-[3px] w-[6px] h-[6px] rounded-[1px] bg-[#1a3a5c]"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-[2px]">
+              <span class="inline-block px-[6px] py-[1px] text-[10px] font-bold uppercase tracking-wider bg-[#1a3a5c] text-[#7bb8f0] leading-[14px]">Tiền tệ</span>
+              <span class="font-heading-md text-heading-md text-on-surface truncate">SBV giữ nguyên lãi suất điều hành trong tháng 6/2026</span>
+            </div>
+            <p class="font-data-primary text-data-primary text-on-surface-variant truncate">Ngân hàng Nhà nước quyết định giữ nguyên mặt bằng lãi suất điều hành nhằm hỗ trợ tăng trưởng kinh tế trong bối cảnh lạm phát được kiểm soát.</p>
+            <div class="flex items-center gap-[6px] mt-[4px]">
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Ngân hàng</span>
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Tín dụng</span>
+            </div>
+          </div>
+        </div>
+        <span class="font-data-secondary text-data-secondary text-on-surface-variant whitespace-nowrap shrink-0 mt-[3px]">01/06/2026</span>
+      </div>
+    </div>
+
+    <!-- Article 2 -->
+    <div class="article-row border-b border-grid-line px-padding-md py-[8px] cursor-pointer transition-colors duration-100">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="shrink-0 mt-[3px] w-[6px] h-[6px] rounded-[1px] bg-[#3a2a0a]"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-[2px]">
+              <span class="inline-block px-[6px] py-[1px] text-[10px] font-bold uppercase tracking-wider bg-[#3a2a0a] text-[#f0c860] leading-[14px]">Tài khóa</span>
+              <span class="font-heading-md text-heading-md text-on-surface truncate">Bộ Tài chính đề xuất giảm thuế VAT 2% đến hết 2026</span>
+            </div>
+            <p class="font-data-primary text-data-primary text-on-surface-variant truncate">Đề xuất kéo dài chính sách giảm thuế VAT từ 10% xuống 8% nhằm kích cầu tiêu dùng nội địa và hỗ trợ doanh nghiệp bán lẻ.</p>
+            <div class="flex items-center gap-[6px] mt-[4px]">
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Tiêu dùng</span>
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Bán lẻ</span>
+            </div>
+          </div>
+        </div>
+        <span class="font-data-secondary text-data-secondary text-on-surface-variant whitespace-nowrap shrink-0 mt-[3px]">28/05/2026</span>
+      </div>
+    </div>
+
+    <!-- Article 3 -->
+    <div class="article-row border-b border-grid-line px-padding-md py-[8px] cursor-pointer transition-colors duration-100">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="shrink-0 mt-[3px] w-[6px] h-[6px] rounded-[1px] bg-[#0a3a1a]"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-[2px]">
+              <span class="inline-block px-[6px] py-[1px] text-[10px] font-bold uppercase tracking-wider bg-[#0a3a1a] text-[#60d080] leading-[14px]">Thương mại</span>
+              <span class="font-heading-md text-heading-md text-on-surface truncate">Hiệp định thương mại Việt Nam - UAE chính thức có hiệu lực</span>
+            </div>
+            <p class="font-data-primary text-data-primary text-on-surface-variant truncate">Hiệp định CEPA Việt Nam - UAE mở ra cơ hội xuất khẩu hàng nông sản, dệt may và thủy sản sang thị trường Trung Đông.</p>
+            <div class="flex items-center gap-[6px] mt-[4px]">
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Xuất khẩu</span>
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Dệt may</span>
+            </div>
+          </div>
+        </div>
+        <span class="font-data-secondary text-data-secondary text-on-surface-variant whitespace-nowrap shrink-0 mt-[3px]">25/05/2026</span>
+      </div>
+    </div>
+
+    <!-- Article 4 -->
+    <div class="article-row border-b border-grid-line px-padding-md py-[8px] cursor-pointer transition-colors duration-100">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="shrink-0 mt-[3px] w-[6px] h-[6px] rounded-[1px] bg-[#2a1a3a]"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-[2px]">
+              <span class="inline-block px-[6px] py-[1px] text-[10px] font-bold uppercase tracking-wider bg-[#2a1a3a] text-[#c090f0] leading-[14px]">Đầu tư</span>
+              <span class="font-heading-md text-heading-md text-on-surface truncate">FDI quý 1/2026 đạt kỷ lục 12.4 tỷ USD</span>
+            </div>
+            <p class="font-data-primary text-data-primary text-on-surface-variant truncate">Vốn FDI đăng ký mới trong quý 1/2026 đạt mức cao nhất lịch sử, tập trung vào lĩnh vực sản xuất điện tử và năng lượng tái tạo.</p>
+            <div class="flex items-center gap-[6px] mt-[4px]">
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">KCN</span>
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Bất động sản</span>
+            </div>
+          </div>
+        </div>
+        <span class="font-data-secondary text-data-secondary text-on-surface-variant whitespace-nowrap shrink-0 mt-[3px]">20/05/2026</span>
+      </div>
+    </div>
+
+    <!-- Article 5 -->
+    <div class="article-row border-b border-grid-line px-padding-md py-[8px] cursor-pointer transition-colors duration-100">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="shrink-0 mt-[3px] w-[6px] h-[6px] rounded-[1px] bg-[#1a3a5c]"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-[2px]">
+              <span class="inline-block px-[6px] py-[1px] text-[10px] font-bold uppercase tracking-wider bg-[#1a3a5c] text-[#7bb8f0] leading-[14px]">Tiền tệ</span>
+              <span class="font-heading-md text-heading-md text-on-surface truncate">Thông tư mới về quản lý giao dịch ký quỹ</span>
+            </div>
+            <p class="font-data-primary text-data-primary text-on-surface-variant truncate">NHNN ban hành thông tư siết chặt quy định cho vay ký quỹ, yêu cầu tỷ lệ ký quỹ tối thiểu tăng lên 50%.</p>
+            <div class="flex items-center gap-[6px] mt-[4px]">
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Chứng khoán</span>
+            </div>
+          </div>
+        </div>
+        <span class="font-data-secondary text-data-secondary text-on-surface-variant whitespace-nowrap shrink-0 mt-[3px]">15/05/2026</span>
+      </div>
+    </div>
+
+    <!-- Article 6 -->
+    <div class="article-row border-b border-grid-line px-padding-md py-[8px] cursor-pointer transition-colors duration-100">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2 min-w-0 flex-1">
+          <span class="shrink-0 mt-[3px] w-[6px] h-[6px] rounded-[1px] bg-[#3a2a0a]"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 mb-[2px]">
+              <span class="inline-block px-[6px] py-[1px] text-[10px] font-bold uppercase tracking-wider bg-[#3a2a0a] text-[#f0c860] leading-[14px]">Tài khóa</span>
+              <span class="font-heading-md text-heading-md text-on-surface truncate">Chính sách ưu đãi thuế cho doanh nghiệp công nghệ cao</span>
+            </div>
+            <p class="font-data-primary text-data-primary text-on-surface-variant truncate">Chính phủ ban hành nghị định ưu đãi thuế thu nhập doanh nghiệp 10% trong 15 năm cho các doanh nghiệp công nghệ cao đầu tư tại Việt Nam.</p>
+            <div class="flex items-center gap-[6px] mt-[4px]">
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">Công nghệ</span>
+              <span class="inline-block px-[5px] py-[1px] text-[9px] bg-surface-variant text-on-surface-variant leading-[13px]">FDI</span>
+            </div>
+          </div>
+        </div>
+        <span class="font-data-secondary text-data-secondary text-on-surface-variant whitespace-nowrap shrink-0 mt-[3px]">10/05/2026</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR (desktop only, right 35%) -->
+  <aside class="hidden md:flex md:w-[35%] flex-col bg-row-light border-l border-grid-line overflow-y-auto">
+
+    <!-- LĨNH VỰC Section -->
+    <div class="border-b border-grid-line">
+      <div class="h-[28px] bg-[#141414] px-padding-md flex items-center">
+        <span class="font-heading-md text-heading-md text-primary-container uppercase tracking-wide">Lĩnh vực</span>
+      </div>
+      <div class="p-padding-md flex flex-wrap gap-[6px]">
+        <button class="px-[8px] py-[3px] text-[11px] font-bold bg-[#1a3a5c] text-[#7bb8f0] border border-[#2a4a6c] hover:border-[#7bb8f0] transition-colors">Tiền tệ</button>
+        <button class="px-[8px] py-[3px] text-[11px] font-bold bg-[#3a2a0a] text-[#f0c860] border border-[#5a4a2a] hover:border-[#f0c860] transition-colors">Tài khóa</button>
+        <button class="px-[8px] py-[3px] text-[11px] font-bold bg-[#0a3a1a] text-[#60d080] border border-[#2a5a3a] hover:border-[#60d080] transition-colors">Thương mại</button>
+        <button class="px-[8px] py-[3px] text-[11px] font-bold bg-[#2a1a3a] text-[#c090f0] border border-[#4a3a5a] hover:border-[#c090f0] transition-colors">Đầu tư</button>
+        <button class="px-[8px] py-[3px] text-[11px] bg-surface-variant text-on-surface-variant border border-grid-line hover:border-on-surface-variant transition-colors">Tất cả</button>
+      </div>
+    </div>
+
+    <!-- BÀI VIẾT GẦN ĐÂY Section -->
+    <div>
+      <div class="h-[28px] bg-[#141414] px-padding-md flex items-center border-b border-grid-line">
+        <span class="font-heading-md text-heading-md text-primary-container uppercase tracking-wide">Bài viết gần đây</span>
+      </div>
+      <div class="flex flex-col">
+        <!-- Recent 1 -->
+        <a class="flex items-start gap-2 px-padding-md py-[6px] border-b border-grid-line hover:bg-surface-container-low transition-colors cursor-pointer" href="#">
+          <span class="shrink-0 mt-[4px] w-[4px] h-[4px] rounded-[1px] bg-[#1a3a5c]"></span>
+          <div class="min-w-0 flex-1">
+            <span class="font-label-md text-[12px] text-on-surface leading-[16px] line-clamp-2">SBV giữ nguyên lãi suất điều hành trong tháng 6/2026</span>
+            <span class="font-data-secondary text-data-secondary text-on-surface-variant block mt-[2px]">01/06/2026</span>
+          </div>
+        </a>
+        <!-- Recent 2 -->
+        <a class="flex items-start gap-2 px-padding-md py-[6px] border-b border-grid-line hover:bg-surface-container-low transition-colors cursor-pointer" href="#">
+          <span class="shrink-0 mt-[4px] w-[4px] h-[4px] rounded-[1px] bg-[#3a2a0a]"></span>
+          <div class="min-w-0 flex-1">
+            <span class="font-label-md text-[12px] text-on-surface leading-[16px] line-clamp-2">Bộ Tài chính đề xuất giảm thuế VAT 2% đến hết 2026</span>
+            <span class="font-data-secondary text-data-secondary text-on-surface-variant block mt-[2px]">28/05/2026</span>
+          </div>
+        </a>
+        <!-- Recent 3 -->
+        <a class="flex items-start gap-2 px-padding-md py-[6px] border-b border-grid-line hover:bg-surface-container-low transition-colors cursor-pointer" href="#">
+          <span class="shrink-0 mt-[4px] w-[4px] h-[4px] rounded-[1px] bg-[#0a3a1a]"></span>
+          <div class="min-w-0 flex-1">
+            <span class="font-label-md text-[12px] text-on-surface leading-[16px] line-clamp-2">Hiệp định thương mại Việt Nam - UAE chính thức có hiệu lực</span>
+            <span class="font-data-secondary text-data-secondary text-on-surface-variant block mt-[2px]">25/05/2026</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-[52px] bg-surface-container-lowest border-t border-outline-variant flex items-center justify-around z-50">
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="market.html">
+    <span class="material-symbols-outlined text-[20px]">candlestick_chart</span>
+    <span class="text-[10px]">Thị trường</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="company-detail.html">
+    <span class="material-symbols-outlined text-[20px]">apartment</span>
+    <span class="text-[10px]">Doanh nghiệp</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined text-[20px]">filter_alt</span>
+    <span class="text-[10px]">Bộ lọc</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+    <span class="text-[10px]">Thống kê</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="macro.html">
+    <span class="material-symbols-outlined text-[20px]">public</span>
+    <span class="text-[10px]">Vĩ mô</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-primary" href="policy.html">
+    <span class="material-symbols-outlined text-[20px]">gavel</span>
+    <span class="text-[10px] font-bold">Chính sách</span>
+  </a>
+</nav>
+
+</body></html>

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1",
+  "generated_date": "2026-07-14",
+  "surface": "chat_completions",
+  "release_gate_passed": true,
+  "deterministic_gates": {
+    "backend_aiagents": "335/335 passed",
+    "frontend_test_files": "15/15 passed",
+    "frontend_production_build": "passed",
+    "diff_check": "passed",
+    "public_secret_scan": "passed"
+  },
+  "post_fix_paid_samples": [
+    {
+      "profile": "free-1",
+      "cases": ["directional_ssi"],
+      "report": "deepseek_final_cases_20260714.json",
+      "result": "passed"
+    },
+    {
+      "profile": "free-1",
+      "cases": ["screening_market", "history_explicit_reference"],
+      "report": "deepseek_final_rerun_20260714.json",
+      "result": "2/2 passed"
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "cases": ["macro_vnindex"],
+      "report": "grok_macro_final_20260714.json",
+      "result": "passed"
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "cases": ["news_fpt"],
+      "report": "gpt55_final_cases_20260714.json",
+      "result": "passed"
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "cases": ["comparison_ssi_vnd"],
+      "report": "gpt55_comparison_final_rerun_20260714.json",
+      "result": "passed"
+    }
+  ],
+  "cross_model_router_matrix": {
+    "report": "routing_history_rerun_20260714.json",
+    "result": "9/9 passed"
+  },
+  "notes": [
+    "Earlier failed and provider-transient reports remain in this directory as diagnostic evidence.",
+    "Production canary and VPS deployment are intentionally outside this local/pre-release gate."
+  ]
+}

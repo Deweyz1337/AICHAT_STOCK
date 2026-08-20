@@ -1,0 +1,38 @@
+[
+  {
+    "stmt_type": "income_statement",
+    "financial_schema": "all",
+    "field_code": "isa3",
+    "section": "universal",
+    "display_order": 3,
+    "indent_level": 0,
+    "is_total_row": false
+  },
+  {
+    "stmt_type": "income_statement",
+    "financial_schema": "all",
+    "field_code": "isa22",
+    "section": "universal",
+    "display_order": 22,
+    "indent_level": 0,
+    "is_total_row": true
+  },
+  {
+    "stmt_type": "balance_sheet",
+    "financial_schema": "all",
+    "field_code": "bsa53",
+    "section": "universal",
+    "display_order": 53,
+    "indent_level": 0,
+    "is_total_row": true
+  },
+  {
+    "stmt_type": "cash_flow",
+    "financial_schema": "all",
+    "field_code": "cfa35",
+    "section": "universal",
+    "display_order": 35,
+    "indent_level": 0,
+    "is_total_row": true
+  }
+]

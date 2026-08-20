@@ -1,0 +1,738 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T10:38:08.292927+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 14,
+    "passed": 12,
+    "failed": 2,
+    "pass_rate": 0.8571
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "education_pe",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "stable_education_concept_vn_market"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 593,
+            "output_tokens": 79
+          },
+          "manager": {
+            "input_tokens": 665,
+            "output_tokens": 1376
+          }
+        },
+        "input_tokens": 1258,
+        "output_tokens": 1455
+      },
+      "selected_tools": [],
+      "output": "P/E (Price-to-Earnings) là hệ số **giá cổ phiếu trên lợi nhuận mỗi cổ phiếu**:\n\n**P/E = Giá thị trường mỗi cổ phiếu / EPS**\n\nTrong đó EPS là lợi nhuận sau thuế thuộc về cổ đông phổ thông chia cho số cổ phiếu bình quân. Ví dụ cổ phiếu giá 30.000 đồng, EPS 3.000 đồng thì P/E = 10 lần. Hiểu đơn giản: nhà đầu tư đang trả 10 đồng cho 1 đồng lợi nhuận hiện tại của doanh nghiệp.\n\n## 1. P/E cho biết điều gì?\n\nP/E phản ánh kỳ vọng của thị trường về **chất lượng lợi nhuận, tăng trưởng và rủi ro**.\n\n- **P/E cao** có thể nghĩa là doanh nghiệp được kỳ vọng tăng trưởng tốt, có lợi thế cạnh tranh, lợi nhuận ổn định.\n- Nhưng cũng có thể là cổ phiếu đang đắt nếu kỳ vọng quá lạc quan.\n- **P/E thấp** có thể nghĩa là cổ phiếu rẻ.\n- Nhưng cũng có thể là “rẻ có lý do”: lợi nhuận sắp giảm, ngành chu kỳ đi xuống, nợ cao, quản trị kém, hoặc EPS tăng đột biến do yếu tố một lần.\n\nVì vậy, P/E không nên được hiểu đơn giản là “thấp thì mua, cao thì bán”.\n\n## 2. Các loại P/E thường gặp\n\n**P/E trailing**: dùng EPS 4 quý gần nhất hoặc năm tài chính gần nhất. Đây là loại phổ biến nhất vì dựa trên số đã công bố.\n\n**P/E forward**: dùng EPS dự phóng cho 12 tháng hoặc năm tới. Loại này hữu ích hơn nếu lợi nhuận đang thay đổi mạnh, nhưng phụ thuộc vào chất lượng dự báo.\n\n**P/E pha loãng**: dùng EPS pha loãng nếu doanh nghiệp có trái phiếu chuyển đổi, ESOP, quyền chọn, hoặc khả năng tăng số cổ phiếu. Với thị trường Việt Nam, cần chú ý điều này ở các doanh nghiệp phát hành thêm, chia cổ phiếu, ESOP.\n\n## 3. Nên hiểu P/E thế nào ở Việt Nam?\n\nTrên thị trường Việt Nam, P/E cần được đọc trong bối cảnh **ngành, chu kỳ lợi nhuận, chất lượng báo cáo và mặt bằng lãi suất**.\n\n### So sánh theo ngành quan trọng hơn so sánh toàn thị trường\n\nNgân hàng, chứng khoán, bất động sản, thép, bán lẻ, công nghệ, tiện ích… có mức P/E hợp lý rất khác nhau.\n\n- Ngân hàng thường được nhìn thêm bằng P/B, ROE, nợ xấu, NIM.\n- Bất động sản có EPS rất chu kỳ, phụ thuộc bàn giao dự án; P/E thấp chưa chắc rẻ.\n- Thép, phân bón, cao su, dầu khí là ngành chu kỳ; P/E thấp ở đỉnh lợi nhuận có thể là bẫy giá trị.\n- Hàng tiêu dùng, công nghệ, cảng, tiện ích có lợi nhuận ổn định hơn nên thường được thị trường chấp nhận P/E cao hơn.\n\n### EPS ở Việt Nam đôi khi biến động mạnh\n\nMột số doanh nghiệp có lợi nhuận bất thường từ bán tài sản, hoàn nhập dự phòng, đánh giá lại, thu nhập tài chính, hoặc chuyển nhượng dự án. Nếu dùng EPS đó để tính P/E, cổ phiếu có thể trông “rất rẻ” nhưng lợi nhuận không lặp lại.\n\nNên kiểm tra:\n- Lợi nhuận đến từ hoạt động kinh doanh chính hay khoản bất thường?\n- Biên lợi nhuận có bền vững không?\n- Dòng tiền kinh doanh có đi cùng lợi nhuận không?\n- Lợi nhuận tăng do sản lượng, giá bán, hiệu quả vận hành hay chỉ do tài chính/kế toán?\n\n### P/E chịu ảnh hưởng bởi lãi suất và thanh khoản\n\nKhi lãi suất thấp, nhà đầu tư thường chấp nhận P/E cao hơn vì chi phí cơ hội thấp. Khi lãi suất tăng, P/E hợp lý của thị trường thường bị nén xuống. Ở Việt Nam, dòng tiền cá nhân, margin và thanh khoản thị trường cũng có thể khiến P/E mở rộng hoặc co hẹp nhanh.\n\n## 4. Cách dùng P/E thực tế\n\nMột cách đọc hợp lý là kết hợp 4 câu hỏi:\n\n1. **P/E hiện tại so với chính lịch sử doanh nghiệp**: đang thấp hơn hay cao hơn vùng thường giao dịch?\n2. **P/E so với doanh nghiệp cùng ngành**: chênh lệch có được giải thích bởi ROE, tăng trưởng, nợ vay, quản trị, thanh khoản không?\n3. **EPS có bền vững không**: lợi nhuận 4 quý gần nhất có phải mức bình thường?\n4. **Tăng trưởng tương lai có đủ bù cho định giá không**: P/E cao chỉ hợp lý nếu lợi nhuận tăng đủ nhanh và chất lượng tốt.\n\nCó thể dùng thêm PEG = P/E / tốc độ tăng trưởng EPS. Tuy nhiên ở Việt Nam, PEG chỉ nên dùng tham khảo vì dự báo tăng trưởng EPS thường biến động lớn.\n\n## 5. Những “bẫy” thường gặp\n\n- **P/E âm**: doanh nghiệp lỗ, không nên so sánh như P/E bình thường.\n- **P/E rất thấp**: có thể do EPS đột biến hoặc thị trường dự báo lợi nhuận giảm.\n- **P/E cao nhưng vẫn tăng giá**: nếu lợi nhuận tăng nhanh hoặc dòng tiền thị trường mạnh.\n- **So P/E ngân hàng với bất động sản hoặc thép**: dễ sai vì mô hình kinh doanh khác nhau.\n- **Dùng P/E mà bỏ qua nợ vay**: với doanh nghiệp nợ cao, EV/EBITDA hoặc dòng tiền có thể phù hợp hơn.\n\n## Kết luận\n\nP/E là thước đo nhanh để biết thị trường đang trả bao nhiêu cho lợi nhuận của doanh nghiệp, nhưng tại Việt Nam nên dùng như **bộ lọc ban đầu**, không phải kết luận mua bán. P/E thấp chỉ hấp dẫn khi lợi nhuận bền vững, dòng tiền tốt, rủi ro tài chính kiểm soát được và triển vọng không xấu đi. P/E cao chỉ hợp lý khi doanh nghiệp có tăng trưởng, ROE, chất lượng lợi nhuận và vị thế cạnh tranh đủ tốt để biện minh.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "out_of_scope_laptop",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "request_is_about_laptop_purchase_advice_not_vietnam_equities_or_market"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 586,
+            "output_tokens": 72
+          }
+        },
+        "input_tokens": 586,
+        "output_tokens": 72
+      },
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "foreign_aapl",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "AAPL"
+        ],
+        "capability_requests": [],
+        "reason_code": "foreign_security_not_vietnam_equity"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 624,
+            "output_tokens": 129
+          }
+        },
+        "input_tokens": 624,
+        "output_tokens": 129
+      },
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "factor_ic_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "factor_ic_stock"
+        ],
+        "reason_code": "asks_current_factor_ic_interpretation_for_resolved_vietnam_listed_stock"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 680,
+            "output_tokens": 162
+          },
+          "quantitative": {
+            "input_tokens": 3754,
+            "output_tokens": 917
+          },
+          "manager": {
+            "input_tokens": 5196,
+            "output_tokens": 1045
+          }
+        },
+        "input_tokens": 9630,
+        "output_tokens": 2124
+      },
+      "selected_tools": [
+        "get_factor_ic_stock_snapshot"
+      ],
+      "output": "Quan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "technical_fpt",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "FPT"
+        ],
+        "capability_requests": [
+          "technical_trend"
+        ],
+        "reason_code": "HISTORY_DIRECTIONAL_INTENT_REJECTED"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 641,
+            "output_tokens": 117
+          },
+          "technical": {
+            "input_tokens": 3850,
+            "output_tokens": 886
+          },
+          "manager": {
+            "input_tokens": 5363,
+            "output_tokens": 597
+          },
+          "verifier": {
+            "input_tokens": 6135,
+            "output_tokens": 767
+          }
+        },
+        "input_tokens": 15989,
+        "output_tokens": 2367
+      },
+      "selected_tools": [
+        "get_ohlcv_summary"
+      ],
+      "output": "Xu hướng kỹ thuật hiện tại của **FPT** đang **nghiêng tiêu cực trong ngắn hạn**, dù đã rơi vào trạng thái **quá bán** nên có thể xuất hiện nhịp hồi kỹ thuật.\n\n**Dữ liệu sử dụng:** OHLCV 90 ngày, từ 17/04/2026 đến 16/07/2026; chỉ báo mới nhất ghi nhận cho **15/07/2026**. Lưu ý: dữ liệu báo end_date 16/07 nhưng chỉ báo và OHLCV mới nhất là **15/07/2026**.\n\n### Tín hiệu chính\n\n- **Giá đóng cửa 15/07/2026: 66,8**, bằng mức thấp nhất ngày, cho thấy áp lực bán cuối phiên còn mạnh. Khối lượng phiên này là **21,27 triệu cổ phiếu**.\n- Giá đang nằm dưới nhiều đường xu hướng quan trọng:\n  - Dưới **EMA10: 70,56**\n  - Dưới **SMA50: 72,34**\n  - Dưới **SMA200: 72,58**\n  - Dưới **VWMA: 71,02**\n\nĐiều này cho thấy cả xu hướng ngắn hạn và trung hạn đều chưa tích cực.\n\n### Động lượng và quá bán\n\n- **MACD: -0,76**, histogram **-0,35**: động lượng vẫn âm, chưa có tín hiệu đảo chiều rõ.\n- **RSI: 28,09**: FPT đang ở vùng quá bán. Đây là điều kiện có thể tạo nhịp hồi kỹ thuật, nhưng **quá bán không đồng nghĩa chắc chắn tạo đáy**.\n- Giá đóng cửa **66,8** cũng thấp hơn dải Bollinger dưới khoảng **68,36**, phản ánh nhịp giảm mạnh/ngắn hạn bị kéo giãn.\n\n### Kết luận kỹ thuật\n\nHiện tại, FPT chưa có tín hiệu xác nhận đảo chiều. Góc nhìn phù hợp là **thận trọng/watchlist**, chưa nên xem RSI quá bán là tín hiệu mua độc lập.\n\n**Điều kiện cải thiện:** giá cần phục hồi trở lại trên vùng dải Bollinger dưới quanh **68,36**, sau đó tốt hơn là vượt lại **EMA10 quanh 70,56**, kèm MACD histogram bớt âm.  \n**Điều kiện xấu thêm:** tiếp tục đóng cửa dưới 66,8 hoặc giảm với thanh khoản cao sẽ xác nhận áp lực bán còn chiếm ưu thế.\n\nTóm tắt kịch bản:  \n- **Bear:** mất 66,8, MACD tiếp tục âm.  \n- **Base:** hồi kỹ thuật nhưng còn dưới EMA10/SMA50.  \n- **Bull:** lấy lại EMA10 và động lượng MACD cải thiện rõ.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "news_fpt",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "news",
+        "freshness": "latest_news",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "FPT"
+        ],
+        "capability_requests": [
+          "news_research",
+          "industry_research"
+        ],
+        "reason_code": "latest_news_and_industry_catalysts_for_resolved_vietnam_listed_stock"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 644,
+            "output_tokens": 117
+          },
+          "news_industry": {
+            "input_tokens": 3188,
+            "output_tokens": 942
+          },
+          "manager": {
+            "input_tokens": 4945,
+            "output_tokens": 1507
+          }
+        },
+        "input_tokens": 8777,
+        "output_tokens": 2566
+      },
+      "selected_tools": [
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news"
+      ],
+      "output": "Quan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "comparison_ssi_vnd",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "INVESTMENT_OUTPUT_TOO_SHORT"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "comparison",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI",
+          "VND"
+        ],
+        "capability_requests": [
+          "valuation",
+          "factor_ic_stock"
+        ],
+        "reason_code": "compare_two_resolved_vietnam_equities_on_current_valuation_and_factor_ic"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 742,
+            "output_tokens": 69
+          },
+          "manager": {
+            "input_tokens": 5820,
+            "output_tokens": 743
+          }
+        },
+        "input_tokens": 6562,
+        "output_tokens": 812
+      },
+      "selected_tools": [
+        "get_fundamentals",
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_factor_ic_stock_snapshot"
+      ],
+      "output": "Quan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "financial_multi_metric_ssi_q1",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "financial_fact_lookup"
+        ],
+        "reason_code": "named_vn_equity_specific_quarter_financial_metrics"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 660,
+            "output_tokens": 61
+          },
+          "fundamental": {
+            "input_tokens": 3840,
+            "output_tokens": 640
+          },
+          "manager": {
+            "input_tokens": 5294,
+            "output_tokens": 592
+          }
+        },
+        "input_tokens": 9794,
+        "output_tokens": 1293
+      },
+      "selected_tools": [
+        "get_financial_facts"
+      ],
+      "output": "SSI — Q1:\n- **Lợi nhuận sau thuế:** 1,278 tỷ VND\n- **Tổng tài sản:** 93,114 tỷ VND\n- **Dòng tiền từ hoạt động kinh doanh:** -1,059 tỷ VND\n\nNguồn: equity_core.stock_statements.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "market_daily_chinese",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_daily_summary"
+        ],
+        "reason_code": "asks_yesterday_vietnam_stock_market_performance"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 586,
+            "output_tokens": 56
+          },
+          "market_macro": {
+            "input_tokens": 3426,
+            "output_tokens": 576
+          },
+          "manager": {
+            "input_tokens": 4879,
+            "output_tokens": 659
+          }
+        },
+        "input_tokens": 8891,
+        "output_tokens": 1291
+      },
+      "selected_tools": [
+        "get_market_daily_summary"
+      ],
+      "output": "VNINDEX — 2026-07-15:\n- **VN-Index đóng cửa:** 1,782.12 điểm\n- **VN-Index thay đổi:** -1.36%\n- **Số mã tăng:** 209 mã\n- **Số mã giảm:** 461 mã\n- **Giá trị giao dịch:** 16,745 tỷ VND\n- **Giá trị mua/bán ròng khối ngoại:** -981 tỷ VND\n\nNguồn: market_daily.price_history,equity_trading_stats.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "financial_fact_chinese_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "financial_fact_lookup"
+        ],
+        "reason_code": "specified_quarter_financial_metrics_for_resolved_vietnam_listed_company"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 646,
+            "output_tokens": 133
+          },
+          "fundamental": {
+            "input_tokens": 3844,
+            "output_tokens": 683
+          },
+          "manager": {
+            "input_tokens": 5312,
+            "output_tokens": 478
+          }
+        },
+        "input_tokens": 9802,
+        "output_tokens": 1294
+      },
+      "selected_tools": [
+        "get_financial_facts"
+      ],
+      "output": "SSI — Q1:\n- **Lợi nhuận sau thuế:** 1,278 tỷ VND\n- **Tổng tài sản:** 93,114 tỷ VND\n\nNguồn: equity_core.stock_statements.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "foreign_equity_chinese",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "AAPL"
+        ],
+        "capability_requests": [],
+        "reason_code": "foreign_security_not_vietnam_equity"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 624,
+            "output_tokens": 54
+          }
+        },
+        "input_tokens": 624,
+        "output_tokens": 54
+      },
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "financial_generic_metrics_vnm",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "VNM"
+        ],
+        "capability_requests": [
+          "financial_fact_lookup"
+        ],
+        "reason_code": "named_vn_ticker_exact_financial_metrics_specified_quarter"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 658,
+            "output_tokens": 64
+          },
+          "fundamental": {
+            "input_tokens": 3881,
+            "output_tokens": 709
+          },
+          "manager": {
+            "input_tokens": 5364,
+            "output_tokens": 555
+          }
+        },
+        "input_tokens": 9903,
+        "output_tokens": 1328
+      },
+      "selected_tools": [
+        "get_financial_facts"
+      ],
+      "output": "VNM — Q1:\n- **Doanh thu thuần:** 16,149 tỷ VND\n- **Tổng nợ phải trả:** 18,741 tỷ VND\n\nNguồn: equity_core.stock_statements.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "macro_latest_gdp",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "GDP Việt Nam"
+        ],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 631,
+            "output_tokens": 55
+          },
+          "market_macro": {
+            "input_tokens": 1400,
+            "output_tokens": 359
+          }
+        },
+        "input_tokens": 2031,
+        "output_tokens": 414
+      },
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: market_macro. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "news_policy_vietnam_market",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "REQUIRED_TOOL_NOT_EXECUTED:search_web_news"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 0.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "news",
+        "freshness": "latest_news",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "news_research",
+          "macro_context"
+        ],
+        "reason_code": "latest_policy_news_affecting_vietnam_stock_market"
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 599,
+            "output_tokens": 59
+          },
+          "news_industry": {
+            "input_tokens": 316,
+            "output_tokens": 351
+          },
+          "market_macro": {
+            "input_tokens": 3624,
+            "output_tokens": 640
+          }
+        },
+        "input_tokens": 4539,
+        "output_tokens": 1050
+      },
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: news_industry. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

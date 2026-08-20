@@ -1,0 +1,682 @@
+from __future__ import annotations
+
+import re
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest
+from ai_chat.domain.intent import (
+    financial_document_metadata_obligations,
+    narrow_metric_obligations,
+    resolve_temporal_intent,
+)
+from ai_chat.application.ports import (
+    CorporateActionRepository, DocumentKnowledgeRepository,
+    FactorRankingRepository, FactorRepository,
+    FinancialRepository, MacroRepository, MarketRepository,
+    MarketSnapshotRepository, PerformanceRepository, ProfileRepository,
+    ScreenerRepository, ValuationRepository,
+)
+from ai_chat.application.presenter import format_claim_value
+from ai_chat.application.localization import localize_answer
+from ai_chat.application.structured_handlers import MacroSeriesHandler, MarketSnapshotHandler
+from ai_chat.application.extended_handlers import (
+    CorporateActionHistoryHandler,
+    FactorRankingHandler,
+    PerformanceSummaryHandler,
+    ProfileComparisonHandler,
+    ValuationSnapshotHandler,
+)
+from ai_chat.application.data_authority import (
+    CLAW_FINANCIAL_PERIOD_ONLY,
+    FINANCIAL_AUTHORITY_DISCLOSURE_VI,
+)
+
+
+# ``\b`` is ASCII-oriented around accented Vietnamese text and can expose
+# fragments such as ``NG`` from ``DÒNG``.  Unicode ``\w`` boundaries keep only
+# standalone ticker-like tokens while still accepting punctuation around them.
+_TICKER_RE = re.compile(r"(?<!\w)([A-Z]{2,5})(?!\w)")
+
+_DOCUMENT_MARKERS = (
+    "thuyết minh",
+    "thuyet minh",
+    "báo cáo tài chính",
+    "bao cao tai chinh",
+    "bctc",
+    "financial statements",
+    "notes to",
+)
+
+
+def is_document_explanation_request(text: str, *, has_ticker: bool) -> bool:
+    """Return whether the deterministic router would enter the R2 document path."""
+
+    return has_ticker and any(marker in text.casefold() for marker in _DOCUMENT_MARKERS)
+
+
+class DeterministicExecutor:
+    """R1 executor for governed structured facts; no LLM and no agent loop."""
+
+    def __init__(
+        self,
+        financial_repository: FinancialRepository,
+        market_repository: MarketRepository | None = None,
+        market_snapshot_repository: MarketSnapshotRepository | None = None,
+        macro_repository: MacroRepository | None = None,
+        factor_repository: FactorRepository | None = None,
+        screener_repository: ScreenerRepository | None = None,
+        performance_repository: PerformanceRepository | None = None,
+        valuation_repository: ValuationRepository | None = None,
+        profile_repository: ProfileRepository | None = None,
+        corporate_action_repository: CorporateActionRepository | None = None,
+        factor_ranking_repository: FactorRankingRepository | None = None,
+        document_repository: DocumentKnowledgeRepository | None = None,
+    ):
+        self._financial = financial_repository
+        self._market = market_repository
+        self._macro_handler = MacroSeriesHandler(macro_repository)
+        self._market_snapshot_handler = MarketSnapshotHandler(market_snapshot_repository)
+        self._factor = factor_repository
+        self._screener = screener_repository
+        self._performance_handler = PerformanceSummaryHandler(performance_repository)
+        self._valuation_handler = ValuationSnapshotHandler(valuation_repository)
+        self._profile_handler = ProfileComparisonHandler(profile_repository)
+        self._corporate_action_handler = CorporateActionHistoryHandler(corporate_action_repository)
+        self._factor_ranking_handler = FactorRankingHandler(factor_ranking_repository)
+        self._document = document_repository
+
+    def execute(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
+        return localize_answer(self._execute_canonical(request, auth), request.locale or auth.locale)
+
+    def _execute_canonical(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
+        text = request.text.strip()
+        lowered = text.casefold()
+        if request.capability_id == "screener":
+            lowered = f"{lowered} screener"
+        elif request.capability_id == "market_technical":
+            lowered = f"{lowered} technical"
+        temporal = resolve_temporal_intent(text, request.known_as_of)
+        tickers = [request.ticker] if request.ticker else self._extract_tickers(text)
+        tickers = [item for item in tickers if item]
+        ticker = tickers[0] if tickers else None
+        if request.capability_id == "comparison":
+            metrics, _unknown = self._financial.resolve_metric_keys(text)
+            metrics = narrow_metric_obligations(text, metrics)
+            if len(tickers) < 2 or not metrics:
+                return Answer(
+                    state="out_of_scope",
+                    capability_id="comparison",
+                    text="Cần ít nhất hai mã cổ phiếu và một chỉ tiêu cụ thể để so sánh.",
+                    degradation="clarify",
+                )
+            return self._execute_comparison(tickers[:4], metrics, temporal.requested_as_of)
+        explicit_answer = self._try_explicit_capability(
+            request.capability_id,
+            text=text,
+            ticker=ticker,
+            tickers=tickers,
+            temporal=temporal,
+            auth=auth,
+        )
+        if explicit_answer is not None:
+            return explicit_answer
+        macro_answer = self._macro_handler.try_execute(text, temporal)
+        if macro_answer is not None:
+            return macro_answer
+        market_snapshot_answer = self._market_snapshot_handler.try_execute(
+            text,
+            temporal,
+            has_ticker=bool(tickers),
+        )
+        if market_snapshot_answer is not None:
+            return market_snapshot_answer
+        extended_attempts = (
+            lambda: self._performance_handler.try_execute(text, temporal, ticker),
+            lambda: self._valuation_handler.try_execute(text, temporal, ticker),
+            lambda: self._profile_handler.try_execute(text, tickers),
+            lambda: self._corporate_action_handler.try_execute(text, temporal, ticker),
+            lambda: self._factor_ranking_handler.try_execute(text, temporal),
+        )
+        for attempt in extended_attempts:
+            answer = attempt()
+            if answer is not None:
+                return answer
+        if any(token in lowered for token in ("giải thích", "khái niệm", "là gì", "khác gì", "phản ánh điều gì", "what is", "definition", "định nghĩa", "什么是", "什麼是", "是什么意思", "是什麼意思")) and not self._extract_tickers(text):
+            return Answer(
+                state="full",
+                capability_id="stable_education",
+                text=("Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. "
+                      "Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."),
+            )
+
+        if self._factor is not None and (
+            request.capability_id == "factor_ic"
+            or "factor ic" in lowered
+            or "factor-ic" in lowered
+        ):
+            payload = self._factor.fetch_summary()
+            # A material Factor IC answer needs both numeric IC and IC-IR.  Do
+            # not promote a published table row with null metrics to ``full``.
+            rows = [
+                row for row in (payload.get("rows") or [])
+                if row.get("ic_mean") is not None and row.get("ic_ir") is not None
+            ]
+            if not rows:
+                return Answer(
+                    state="insufficient",
+                    capability_id="factor_ic",
+                    text="Chưa có dữ liệu Factor IC đã được publish.",
+                    degradation="insufficient_data",
+                )
+            top = rows[:5]
+            lines = ["Factor IC đã publish (tối đa 5 dòng đầu):"]
+            for row in top:
+                lines.append(f"- {row.get('factor')}: IC {row.get('ic_mean')}, IC-IR {row.get('ic_ir')}, horizon {row.get('horizon')}")
+            return Answer(
+                state="full",
+                capability_id="factor_ic",
+                text="\n".join(lines),
+                claims=tuple({"factor": row.get("factor"), "ic_mean": row.get("ic_mean"), "ic_ir": row.get("ic_ir"), "horizon": row.get("horizon")} for row in top),
+                evidence=(EvidenceReceipt("factor-ic:summary", "structured_factor_ic", "tradingweb_ref.factor_ic_summary", "factor_ic_summary"),),
+            )
+
+        if self._screener is not None and any(token in lowered for token in ("screener", "screen stocks", "stock screen", "lọc cổ phiếu", "lọc mã", "sàng lọc", "筛选股票", "篩選股票", "股票筛选", "股票篩選")):
+            filters = self._parse_screener_filters(text)
+            if not filters:
+                return Answer(
+                    state="out_of_scope",
+                    capability_id="screener",
+                    text="Hãy cung cấp ít nhất một tiêu chí allowlist, ví dụ: 'lọc cổ phiếu ROE > 15 và P/E < 12'.",
+                    degradation="clarify",
+                )
+            payload = self._screener.screen({**filters, "limit": 10})
+            rows = payload.get("results") or []
+            criteria = ", ".join(f"{key}={value}" for key, value in filters.items())
+            if not rows:
+                return Answer(
+                    state="insufficient",
+                    capability_id="screener",
+                    text=f"Không có mã nào thỏa bộ lọc deterministic ({criteria}) trong universe hiện tại.",
+                    degradation="empty_result",
+                )
+            claims = tuple({key: row.get(key) for key in ("ticker", "pe_ratio", "pb_ratio", "roe", "roa", "market_cap") if key in row} for row in rows[:10])
+            return Answer(
+                state="full",
+                capability_id="screener",
+                text=f"Kết quả bộ lọc deterministic ({criteria}); universe và thời điểm dữ liệu theo CLAW: " + ", ".join(str(row.get("ticker")) for row in rows[:10]),
+                claims=claims,
+                evidence=(EvidenceReceipt("screener:claw:latest", "structured_screener", "claw_chat_screen", criteria),),
+            )
+
+        if self._market is not None and ticker and any(token in lowered for token in ("ohlcv", "nến", "giá cổ phiếu", "kỹ thuật", "technical", "stock price", "candlestick", "股价", "股價", "技术", "技術", "k线", "k線")):
+            candles = self._market.fetch_candles(ticker, limit=60)
+            if not candles:
+                return Answer(
+                    state="insufficient",
+                    capability_id="market_technical",
+                    text=f"Chưa có dữ liệu OHLCV đã kiểm chứng cho {ticker}.",
+                    degradation="insufficient_data",
+                )
+            latest = candles[0]
+            previous = candles[1] if len(candles) > 1 else None
+            close = self._decimal_string(latest.get("close"))
+            prev_close = self._decimal_string(previous.get("close")) if previous else None
+            change_decimal = ((Decimal(close) - Decimal(prev_close)) / Decimal(prev_close) * Decimal("100")) if close is not None and prev_close not in {None, "0"} else None
+            change = self._decimal_string(change_decimal.quantize(Decimal("0.01"))) if change_decimal is not None else None
+            trading_date = latest.get("date") or latest.get("trading_date")
+            text_answer = f"{ticker}: giá đóng cửa gần nhất {close} ({trading_date})."
+            if change is not None:
+                text_answer += f" Thay đổi so với phiên trước: {change}%."
+            return Answer(
+                state="full",
+                capability_id="market_technical",
+                text=text_answer,
+                claims=({"ticker": ticker, "close": close, "trading_date": trading_date, "change_pct": change},),
+                evidence=(EvidenceReceipt(f"ohlcv:{ticker}:{trading_date}", "structured_ohlcv", "market_daily.price_history", f"{ticker} OHLCV"),),
+            )
+        metrics, _unknown = self._financial.resolve_metric_keys(text)
+        metrics = narrow_metric_obligations(text, metrics)
+        explicit_financial = (
+            request.capability_id
+            if request.capability_id in {"financial_fact", "financial_ratio", "cash_flow"}
+            else None
+        )
+        document_obligations = financial_document_metadata_obligations(text)
+        if (
+            self._document is not None
+            and is_document_explanation_request(text, has_ticker=bool(ticker))
+        ):
+            return self._execute_document(text, ticker, auth)
+        if tickers and metrics and document_obligations:
+            labels = {
+                "consolidation_scope": "hợp nhất/riêng lẻ",
+                "audit_status": "kiểm toán/soát xét",
+                "publication_date": "ngày công bố",
+                "revision_history": "lịch sử điều chỉnh",
+            }
+            requested = ", ".join(labels[item] for item in document_obligations)
+            return Answer(
+                state="insufficient",
+                capability_id="comparison" if len(tickers) >= 2 else self._financial_capability(metrics),
+                text=(
+                    f"Structured dataset hiện chưa có metadata để xác nhận {requested}. "
+                    "Tôi không suy đoán các thuộc tính này từ giá trị số; phần xác minh theo tài liệu "
+                    "BCTC sẽ được phục vụ bởi document/RAG sau khi corpus được audit."
+                ),
+                degradation="document_metadata_unavailable",
+            )
+        if request.capability_id == "comparison" and (len(tickers) < 2 or not metrics):
+            return Answer(
+                state="out_of_scope",
+                capability_id="comparison",
+                text="Cần ít nhất hai mã cổ phiếu và một chỉ tiêu cụ thể để so sánh.",
+                degradation="clarify",
+            )
+        if request.capability_id == "comparison":
+            return self._execute_comparison(tickers[:4], metrics, temporal.requested_as_of)
+        if len(tickers) >= 2 and metrics:
+            return self._execute_comparison(tickers[:4], metrics, temporal.requested_as_of)
+        if explicit_financial and (not ticker or not metrics):
+            return Answer(
+                state="out_of_scope",
+                capability_id=explicit_financial,
+                text="Cần mã cổ phiếu và chỉ tiêu phù hợp với capability đã chọn.",
+                degradation="clarify",
+            )
+        if not ticker or not metrics:
+            return Answer(
+                state="out_of_scope",
+                capability_id="financial_fact",
+                text=("Tôi cần mã cổ phiếu và chỉ tiêu cụ thể để tra cứu deterministic. "
+                      "Ví dụ: 'LNST của FPT quý gần nhất' hoặc 'ROE của TCB'."),
+                degradation="clarify",
+            )
+
+        as_of = temporal.requested_as_of
+        payload = self._financial.fetch_facts(ticker, metrics, as_of)
+        facts = payload.get("facts") or []
+        evidence: list[EvidenceReceipt] = []
+        claims: list[dict[str, Any]] = []
+        for fact in facts:
+            evidence_id = f"structured:{ticker}:{fact['metric']}:{fact['year']}:{fact['period']}"
+            evidence.append(EvidenceReceipt(
+                evidence_id=evidence_id,
+                source_type="structured_financial",
+                source_ref=str(fact.get("source") or "equity_core"),
+                claim_scope=f"{ticker} {fact['metric']} {fact['period']} {fact['year']}",
+                metadata={
+                    "ticker": ticker,
+                    "period": fact.get("period"),
+                    "year": fact.get("year"),
+                    "unit": fact.get("unit"),
+                    **CLAW_FINANCIAL_PERIOD_ONLY.evidence_metadata(),
+                },
+            ))
+            claims.append({"metric": fact["metric"], "label": fact["label"], "value": self._decimal_string(fact["value"]), "unit": fact.get("unit"), "period": fact.get("period"), "year": fact.get("year")})
+
+        if not facts:
+            return Answer(
+                state="insufficient",
+                capability_id=explicit_financial or self._financial_capability(metrics),
+                text=f"Chưa có dữ liệu structured đã được kiểm chứng cho {ticker} và các chỉ tiêu được hỏi.",
+                degradation="insufficient_data",
+            )
+
+        lines = [f"Dữ liệu structured gần nhất của {ticker}:"]
+        for claim in claims:
+            lines.append(f"- {claim['label']}: {format_claim_value(claim['value'], claim.get('unit'))} ({claim['period']} {claim['year']})")
+        if payload.get("period_resolution", {}).get("fallback_applied"):
+            lines.append("Lưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.")
+        lines.append(FINANCIAL_AUTHORITY_DISCLOSURE_VI)
+        detected_capability = self._financial_capability(metrics)
+        if explicit_financial and explicit_financial != detected_capability:
+            return Answer(
+                state="out_of_scope",
+                capability_id=explicit_financial,
+                text="Chỉ tiêu trong câu hỏi không phù hợp với capability đã chọn.",
+                degradation="capability_mismatch",
+            )
+        capability_id = explicit_financial or detected_capability
+        return Answer(
+            state="full" if not payload.get("missing_metrics") else "conditional",
+            capability_id=capability_id,
+            text="\n".join(lines),
+            claims=tuple(claims),
+            evidence=tuple(evidence),
+            degradation="partial" if payload.get("missing_metrics") else None,
+        )
+
+    def _try_explicit_capability(
+        self,
+        capability_id: str | None,
+        *,
+        text: str,
+        ticker: str | None,
+        tickers: list[str],
+        temporal,
+        auth: AuthorizationContext,
+    ) -> Answer | None:
+        """Dispatch an explicitly selected capability without reclassifying it.
+
+        The handler still validates and compiles the parameters contained in
+        the text/context.  Returning ``None`` delegates financial-core
+        capabilities to the bounded financial compiler below.
+        """
+        if capability_id is None:
+            return None
+        if capability_id == "document_explanation":
+            return self._execute_document(text, ticker, auth)
+        if capability_id == "stable_education":
+            return Answer(
+                state="full",
+                capability_id="stable_education",
+                text=(
+                    "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. "
+                    "Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."
+                ),
+            )
+        if capability_id == "macro_series":
+            return self._macro_handler.try_execute(text, temporal, forced=True)
+        if capability_id == "market_snapshot":
+            return self._market_snapshot_handler.try_execute(
+                text,
+                temporal,
+                has_ticker=bool(tickers),
+                forced=True,
+            )
+        if capability_id == "factor_ic":
+            return self._execute_factor_ic()
+        if capability_id == "screener":
+            return self._execute_screener(text)
+        if capability_id == "market_technical":
+            return self._execute_market_technical(text, ticker)
+        if capability_id == "financial_performance_summary":
+            return self._performance_handler.try_execute(text, temporal, ticker, forced=True)
+        if capability_id == "valuation_snapshot":
+            return self._valuation_handler.try_execute(text, temporal, ticker, forced=True)
+        if capability_id == "company_profile_comparison":
+            return self._profile_handler.try_execute(text, tickers, forced=True)
+        if capability_id == "corporate_action_history":
+            return self._corporate_action_handler.try_execute(text, temporal, ticker, forced=True)
+        if capability_id == "factor_ranking":
+            return self._factor_ranking_handler.try_execute(text, temporal, forced=True)
+        return None
+
+    def _execute_factor_ic(self) -> Answer:
+        if self._factor is None:
+            return Answer(
+                state="out_of_scope",
+                capability_id="factor_ic",
+                text="Capability Factor IC chưa được bật trong môi trường này.",
+                degradation="capability_clarification",
+            )
+        payload = self._factor.fetch_summary()
+        rows = [
+            row for row in (payload.get("rows") or [])
+            if row.get("ic_mean") is not None and row.get("ic_ir") is not None
+        ]
+        if not rows:
+            return Answer(
+                state="insufficient",
+                capability_id="factor_ic",
+                text="Chưa có dữ liệu Factor IC đã được publish.",
+                degradation="insufficient_data",
+            )
+        top = rows[:5]
+        lines = ["Factor IC đã publish (tối đa 5 dòng đầu):"]
+        for row in top:
+            lines.append(
+                f"- {row.get('factor')}: IC {row.get('ic_mean')}, IC-IR {row.get('ic_ir')}, horizon {row.get('horizon')}"
+            )
+        return Answer(
+            state="full",
+            capability_id="factor_ic",
+            text="\n".join(lines),
+            claims=tuple(
+                {
+                    "factor": row.get("factor"),
+                    "ic_mean": row.get("ic_mean"),
+                    "ic_ir": row.get("ic_ir"),
+                    "horizon": row.get("horizon"),
+                }
+                for row in top
+            ),
+            evidence=(
+                EvidenceReceipt(
+                    "factor-ic:summary",
+                    "structured_factor_ic",
+                    "tradingweb_ref.factor_ic_summary",
+                    "factor_ic_summary",
+                ),
+            ),
+        )
+
+    def _execute_screener(self, text: str) -> Answer:
+        if self._screener is None:
+            return Answer(
+                state="out_of_scope",
+                capability_id="screener",
+                text="Capability screener chưa được bật trong môi trường này.",
+                degradation="capability_clarification",
+            )
+        filters = self._parse_screener_filters(text)
+        if not filters:
+            return Answer(
+                state="out_of_scope",
+                capability_id="screener",
+                text="Hãy cung cấp ít nhất một tiêu chí allowlist, ví dụ: 'lọc cổ phiếu ROE > 15 và P/E < 12'.",
+                degradation="clarify",
+            )
+        payload = self._screener.screen({**filters, "limit": 10})
+        rows = payload.get("results") or []
+        criteria = ", ".join(f"{key}={value}" for key, value in filters.items())
+        if not rows:
+            return Answer(
+                state="insufficient",
+                capability_id="screener",
+                text=f"Không có mã nào thỏa bộ lọc deterministic ({criteria}) trong universe hiện tại.",
+                degradation="empty_result",
+            )
+        claims = tuple(
+            {
+                key: row.get(key)
+                for key in ("ticker", "pe_ratio", "pb_ratio", "roe", "roa", "market_cap")
+                if key in row
+            }
+            for row in rows[:10]
+        )
+        return Answer(
+            state="full",
+            capability_id="screener",
+            text=(
+                f"Kết quả bộ lọc deterministic ({criteria}); universe và thời điểm dữ liệu theo CLAW: "
+                + ", ".join(str(row.get("ticker")) for row in rows[:10])
+            ),
+            claims=claims,
+            evidence=(EvidenceReceipt("screener:claw:latest", "structured_screener", "claw_chat_screen", criteria),),
+        )
+
+    def _execute_market_technical(self, text: str, ticker: str | None) -> Answer:
+        if not ticker:
+            return Answer(
+                state="out_of_scope",
+                capability_id="market_technical",
+                text="Cần mã cổ phiếu để tra dữ liệu kỹ thuật OHLCV.",
+                degradation="clarify",
+            )
+        if self._market is None:
+            return Answer(
+                state="out_of_scope",
+                capability_id="market_technical",
+                text="Capability dữ liệu kỹ thuật chưa được bật trong môi trường này.",
+                degradation="capability_clarification",
+            )
+        candles = self._market.fetch_candles(ticker, limit=60)
+        if not candles:
+            return Answer(
+                state="insufficient",
+                capability_id="market_technical",
+                text=f"Chưa có dữ liệu OHLCV đã kiểm chứng cho {ticker}.",
+                degradation="insufficient_data",
+            )
+        latest = candles[0]
+        previous = candles[1] if len(candles) > 1 else None
+        close = self._decimal_string(latest.get("close"))
+        prev_close = self._decimal_string(previous.get("close")) if previous else None
+        change_decimal = (
+            ((Decimal(close) - Decimal(prev_close)) / Decimal(prev_close) * Decimal("100"))
+            if close is not None and prev_close not in {None, "0"}
+            else None
+        )
+        change = self._decimal_string(change_decimal.quantize(Decimal("0.01"))) if change_decimal is not None else None
+        trading_date = latest.get("date") or latest.get("trading_date")
+        text_answer = f"{ticker}: giá đóng cửa gần nhất {close} ({trading_date})."
+        if change is not None:
+            text_answer += f" Thay đổi so với phiên trước: {change}%."
+        return Answer(
+            state="full",
+            capability_id="market_technical",
+            text=text_answer,
+            claims=({"ticker": ticker, "close": close, "trading_date": trading_date, "change_pct": change},),
+            evidence=(EvidenceReceipt(f"ohlcv:{ticker}:{trading_date}", "structured_ohlcv", "market_daily.price_history", f"{ticker} OHLCV"),),
+        )
+
+    def _execute_document(
+        self,
+        text: str,
+        ticker: str | None,
+        auth: AuthorizationContext,
+    ) -> Answer:
+        if not ticker:
+            return Answer(
+                state="out_of_scope",
+                capability_id="document_explanation",
+                text="Cần mã cổ phiếu để tra cứu tài liệu tài chính.",
+                degradation="clarify",
+            )
+        if self._document is None:
+            return Answer(
+                state="out_of_scope",
+                capability_id="document_explanation",
+                text="Capability tài liệu tài chính chưa được bật.",
+                degradation="capability_clarification",
+            )
+        answer = self._document.answer(
+            text,
+            ticker=ticker,
+            auth=auth,
+        )
+        if answer is not None:
+            return answer
+        return Answer(
+            state="insufficient",
+            capability_id="document_explanation",
+            text="Chưa tìm thấy bằng chứng phù hợp trong tài liệu đã lập chỉ mục.",
+            degradation="insufficient_data",
+        )
+
+    @staticmethod
+    def _extract_ticker(text: str) -> str | None:
+        matches = DeterministicExecutor._extract_tickers(text)
+        return matches[0] if matches else None
+
+    @staticmethod
+    def _extract_tickers(text: str) -> list[str]:
+        # Preserve user casing. Uppercasing the whole Vietnamese sentence turns
+        # ordinary words (KINH, DOANH, MUA...) into ticker-shaped tokens. UI
+        # flows that know a lowercase ticker should pass ``TurnRequest.ticker``;
+        # free text accepts explicit uppercase exchange symbols only.
+        matches = _TICKER_RE.findall(text)
+        stopwords = {
+            "ROE", "ROA", "EPS", "PBR", "PE", "PB", "NIM", "CIR", "NPL", "OHLCV", "RSI", "MACD", "SMA", "EMA",
+            "VN", "Q", "FY", "BCTC", "LNST", "LNTT", "CFO", "CFI", "CFF",
+            "SO", "SANH", "CUA", "VA", "VOI", "GIA", "LOC", "CO", "PHIEU", "QUY", "NAM",
+            "DONG", "TIEN", "KINH", "DOANH", "BA", "SAO", "MUA", "TANG", "CHUA", "CHAC", "DANG", "HON", "TAI", "KHI",
+        }
+        return list(dict.fromkeys(item for item in matches if item not in stopwords))[:4]
+
+    @staticmethod
+    def _financial_capability(metrics: list[str]) -> str:
+        if any(item.endswith("cash_flow") or item.startswith("change_") for item in metrics):
+            return "cash_flow"
+        ratio_metrics = {"pe", "pb", "roe", "roa", "gross_margin", "net_margin", "nim", "cost_to_income", "npl_ratio", "coverage_ratio"}
+        if metrics and all(item in ratio_metrics for item in metrics):
+            return "financial_ratio"
+        return "financial_fact"
+
+    @staticmethod
+    def _parse_screener_filters(text: str) -> dict[str, str]:
+        folded = text.upper().replace(" ", "").replace(",", ".")
+        for phrase, operator in (
+            ("KHÔNGQUÁ", "<="), ("KHONGQUA", "<="),
+            ("THẤPHƠN", "<"), ("THAPHON", "<"),
+            ("CAOHƠN", ">"), ("CAOHON", ">"),
+        ):
+            folded = folded.replace(phrase, operator)
+        filters: dict[str, str] = {}
+        patterns = {
+            "roe": ("roe_min", "roe_max"),
+            "roa": ("roa_min", "roa_max"),
+            "p/e": ("pe_ratio_min", "pe_ratio_max"),
+            "pe": ("pe_ratio_min", "pe_ratio_max"),
+            "p/b": ("pb_ratio_min", "pb_ratio_max"),
+            "pb": ("pb_ratio_min", "pb_ratio_max"),
+        }
+        for label, (minimum, maximum) in patterns.items():
+            escaped = re.escape(label.upper().replace(" ", ""))
+            for operator, value in re.findall(rf"{escaped}(>=|<=|>|<)(-?\d+(?:\.\d+)?)", folded):
+                filters[minimum if operator in {">", ">="} else maximum] = value
+        return filters
+
+    def _execute_comparison(self, tickers: list[str], metrics: list[str], as_of: str) -> Answer:
+        rows: list[dict[str, Any]] = []
+        evidence: list[EvidenceReceipt] = []
+        missing: list[str] = []
+        for ticker in tickers:
+            payload = self._financial.fetch_facts(ticker, metrics, as_of)
+            facts = payload.get("facts") or []
+            if not facts:
+                missing.append(ticker)
+                continue
+            for fact in facts:
+                rows.append({"ticker": ticker, "metric": fact.get("metric"), "label": fact.get("label"), "value": self._decimal_string(fact.get("value")), "unit": fact.get("unit"), "period": fact.get("period"), "year": fact.get("year")})
+                evidence.append(EvidenceReceipt(
+                    f"structured:{ticker}:{fact.get('metric')}:{fact.get('year')}:{fact.get('period')}",
+                    "structured_financial",
+                    str(fact.get("source") or "equity_core"),
+                    f"{ticker} {fact.get('metric')} {fact.get('period')} {fact.get('year')}",
+                    CLAW_FINANCIAL_PERIOD_ONLY.evidence_metadata(),
+                ))
+        if not rows:
+            return Answer(state="insufficient", capability_id="comparison", text="Không có dữ liệu structured để so sánh các mã được yêu cầu.", degradation="insufficient_data")
+        lines = ["So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:"]
+        for row in rows:
+            lines.append(f"- {row['ticker']} — {row['label']}: {format_claim_value(row['value'], row.get('unit'))} ({row['period']} {row['year']})")
+        if missing:
+            lines.append("Thiếu dữ liệu cho: " + ", ".join(missing))
+        lines.append(FINANCIAL_AUTHORITY_DISCLOSURE_VI)
+        return Answer(
+            state="conditional" if missing else "full",
+            capability_id="comparison",
+            text="\n".join(lines),
+            claims=tuple(rows),
+            evidence=tuple(evidence),
+            degradation="partial" if missing else None,
+        )
+
+    @staticmethod
+    def _decimal_string(value: Any) -> str | None:
+        if value is None or isinstance(value, bool):
+            return None
+        try:
+            number = Decimal(str(value))
+        except (InvalidOperation, ValueError):
+            return None
+        if not number.is_finite():
+            return None
+        normalized = format(number, "f")
+        if "." in normalized:
+            normalized = normalized.rstrip("0").rstrip(".")
+        return normalized or "0"

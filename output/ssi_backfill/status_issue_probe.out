@@ -1,0 +1,19 @@
+ symbol |              issue_type              | severity | rows 
+--------+--------------------------------------+----------+------
+ KDH    | manual_superseded                    | info     |    1
+ KDH    | parse_needs_review                   | warning  |    1
+ TDM    | manual_superseded                    | info     |    1
+ TDM    | parse_needs_review                   | warning  |    1
+ VNX    | factor_blocked_by_later_failed_event | warning  |    2
+(5 rows)
+
+ symbol | action_id |              issue_type              | severity |                                         message                                         
+--------+-----------+--------------------------------------+----------+-----------------------------------------------------------------------------------------
+ KDH    |     12861 | manual_superseded                    | info     | Superseded by manual override action_id=59308.
+ KDH    |     12861 | parse_needs_review                   | warning  | Corporate action parser marked rights_issue as needs_review
+ TDM    |     23724 | manual_superseded                    | info     | Superseded by manual override action_id=59311.
+ TDM    |     23724 | parse_needs_review                   | warning  | Corporate action parser marked rights_issue as needs_review
+ VNX    |     28383 | factor_blocked_by_later_failed_event | warning  | Factor computation skipped because a later event in the same symbol chain needs review.
+ VNX    |     28385 | factor_blocked_by_later_failed_event | warning  | Factor computation skipped because a later event in the same symbol chain needs review.
+(6 rows)
+

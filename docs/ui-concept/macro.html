@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vĩ mô - Heatmap Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "secondary-container": "#c5020b",
+                    "tertiary-container": "#3ae168",
+                    "primary": "#ffdca1",
+                    "background": "#121414",
+                    "surface-container-high": "#282a2b",
+                    "tertiary": "#5efe81",
+                    "surface-tint": "#ffba20",
+                    "primary-fixed-dim": "#ffba20",
+                    "outline": "#9e8f78",
+                    "surface-bright": "#37393a",
+                    "surface-container": "#1e2020",
+                    "surface": "#121414",
+                    "primary-container": "#ffb800",
+                    "surface-variant": "#333535",
+                    "surface-container-highest": "#333535",
+                    "on-primary": "#412d00",
+                    "surface-dim": "#121414",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-background": "#e2e2e2",
+                    "surface-container-low": "#1a1c1c",
+                    "on-surface-variant": "#d5c4ab",
+                    "outline-variant": "#514532",
+                    "on-surface": "#e2e2e2",
+                    "grid-line": "#2a2a2a",
+                    "row-dark": "#0a0a0a",
+                    "row-light": "#111111",
+                    "term-up": "#ff3b30",
+                    "term-down": "#00c853"
+                },
+                "spacing": {
+                    "padding-sm": "4px",
+                    "row-height": "28px",
+                    "header-height": "40px",
+                    "padding-xs": "2px",
+                    "gutter": "1px",
+                    "padding-md": "8px"
+                },
+                "fontFamily": {
+                    "label-md": ["Inter"],
+                    "heading-md": ["Inter"],
+                    "data-primary": ["JetBrains Mono"],
+                    "data-secondary": ["JetBrains Mono"],
+                    "heading-lg": ["Inter"]
+                },
+                "fontSize": {
+                    "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                    "heading-md": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                    "data-primary": ["12px", { "lineHeight": "16px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                    "data-secondary": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                    "heading-lg": ["16px", { "lineHeight": "24px", "fontWeight": "700" }]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { background-color: #0a0a0a; color: #e2e2e2; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333535; }
+    ::-webkit-scrollbar-thumb:hover { background: #514532; }
+
+    /* Heatmap table */
+    .hm-table { border-collapse: collapse; width: 100%; }
+    .hm-table th, .hm-table td {
+        border: 1px solid #2a2a2a;
+        padding: 0 8px;
+        height: 30px;
+        white-space: nowrap;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+    }
+    .hm-table th {
+        background: #1a1c1c;
+        font-family: 'Inter', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #d5c4ab;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+    .hm-table td { text-align: right; }
+    .hm-table td:first-child {
+        text-align: left;
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #e2e2e2;
+        background: #111111;
+        position: sticky;
+        left: 0;
+        z-index: 10;
+        min-width: 220px;
+        max-width: 220px;
+    }
+    .hm-table th:first-child {
+        text-align: left;
+        position: sticky;
+        left: 0;
+        z-index: 30;
+        min-width: 220px;
+    }
+    .hm-table tbody tr:hover td { filter: brightness(1.3); }
+    .hm-table tbody tr:hover td:first-child { background: #1a1a1a; }
+
+    /* Heatmap cell colors — dark-adapted
+       Using opacity layers over base colors so text remains readable
+       Scale: deep-red → red → warm → neutral → amber → green → deep-green
+    */
+    .hm-n  { background: #141414; color: #666; }  /* no data */
+    .hm-r3 { background: #3a0a0a; color: #ff8a80; } /* strong negative */
+    .hm-r2 { background: #2d0f0f; color: #ff9e9e; } /* moderate negative */
+    .hm-r1 { background: #221414; color: #e2c0c0; } /* slight negative */
+    .hm-0  { background: #161616; color: #e2e2e2; } /* neutral */
+    .hm-g1 { background: #0f1e12; color: #c0e2c4; } /* slight positive */
+    .hm-g2 { background: #0a2e10; color: #80d890; } /* moderate positive */
+    .hm-g3 { background: #063a0e; color: #60e870; } /* strong positive */
+    .hm-a1 { background: #1e1a0e; color: #e2d8b0; } /* slight amber */
+    .hm-a2 { background: #2a2210; color: #f0d080; } /* moderate amber */
+    .hm-a3 { background: #3a2e08; color: #ffcc50; } /* strong amber */
+
+    /* Mobile card heatmap */
+    .mobile-heatmap { display: none; }
+    @media (max-width: 767px) {
+        .desktop-heatmap { display: none !important; }
+        .mobile-heatmap { display: block !important; }
+    }
+
+    /* Row group separator */
+    .hm-group-sep td { border-top: 2px solid #514532; }
+</style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+<!-- HEADER -->
+<header class="bg-background text-primary font-label-md text-label-md flex justify-between items-center w-full px-padding-md h-[40px] border-b border-outline-variant shrink-0">
+  <div class="flex items-center gap-4 h-full">
+    <span class="font-heading-lg text-heading-lg font-bold text-primary mr-4">VN</span>
+    <nav class="hidden md:flex items-center h-full gap-1">
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="market.html">Thị trường</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="company-detail.html">Doanh nghiệp</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="screener.html">Bộ lọc</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="statistics.html">Thống kê</a>
+      <a class="text-primary border-b-2 border-primary h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="macro.html">Vĩ mô</a>
+      <a class="text-on-surface-variant hover:text-on-surface h-full flex items-center px-2 hover:bg-surface-variant transition-colors duration-150" href="policy.html">Chính sách</a>
+    </nav>
+  </div>
+  <div class="flex items-center gap-2">
+    <div class="relative flex items-center h-[24px] bg-row-dark border border-grid-line px-2">
+      <span class="material-symbols-outlined text-[14px] text-on-surface-variant mr-1">search</span>
+      <input class="bg-transparent border-none text-on-surface font-data-primary text-data-primary p-0 w-32 focus:ring-0 outline-none placeholder-on-surface-variant" placeholder="Tìm mã CK..." type="text"/>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="flex-1 overflow-auto bg-row-dark">
+
+  <!-- Title bar -->
+  <div class="flex items-center justify-between px-padding-md py-[4px] border-b border-grid-line bg-[#0c0c0c] shrink-0">
+    <div class="flex items-center gap-3">
+      <span class="font-heading-md text-heading-md text-primary-container uppercase tracking-wide">Tổng Quan Vĩ Mô</span>
+      <span class="font-data-secondary text-data-secondary text-on-surface-variant">YoY & MoM</span>
+    </div>
+    <div class="hidden md:flex items-center gap-2 font-data-secondary text-data-secondary">
+      <div class="flex items-center gap-1">
+        <div class="w-3 h-3 rounded-sm" style="background:#3a0a0a;border:1px solid #2a2a2a"></div>
+        <span class="text-[10px] text-on-surface-variant">Thấp</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <div class="w-3 h-3 rounded-sm" style="background:#2a2210;border:1px solid #2a2a2a"></div>
+        <span class="text-[10px] text-on-surface-variant">TB</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <div class="w-3 h-3 rounded-sm" style="background:#063a0e;border:1px solid #2a2a2a"></div>
+        <span class="text-[10px] text-on-surface-variant">Cao</span>
+      </div>
+      <span class="text-[10px] text-on-surface-variant ml-2">|</span>
+      <span class="text-[10px] text-on-surface-variant">⚠ Dữ liệu tham khảo</span>
+    </div>
+  </div>
+
+  <!-- ===== DESKTOP HEATMAP TABLE ===== -->
+  <div class="desktop-heatmap overflow-auto">
+    <table class="hm-table">
+      <thead>
+        <tr>
+          <th>Chỉ báo vĩ mô</th>
+          <th>OCT 2025</th>
+          <th>NOV 2025</th>
+          <th>DEC 2025</th>
+          <th>JAN 2026</th>
+          <th>FEB 2026</th>
+          <th>MAR 2026</th>
+          <th>APR 2026</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- TĂNG TRƯỞNG -->
+        <tr>
+          <td>Tăng trưởng GDP thực (YoY)</td>
+          <td class="hm-n">–</td>
+          <td class="hm-n">–</td>
+          <td class="hm-g2">8.02%</td>
+          <td class="hm-n">–</td>
+          <td class="hm-n">–</td>
+          <td class="hm-g2">7.83%</td>
+          <td class="hm-n">–</td>
+        </tr>
+        <tr>
+          <td>Tăng trưởng bán lẻ (YoY)</td>
+          <td class="hm-g1">7.23%</td>
+          <td class="hm-g1">7.15%</td>
+          <td class="hm-g2">9.81%</td>
+          <td class="hm-g2">9.32%</td>
+          <td class="hm-g1">8.48%</td>
+          <td class="hm-g3">12.05%</td>
+          <td class="hm-g3">12.06%</td>
+        </tr>
+        <tr>
+          <td>Tăng trưởng xuất khẩu (YoY)</td>
+          <td class="hm-g2">17.48%</td>
+          <td class="hm-g1">15.26%</td>
+          <td class="hm-g3">23.87%</td>
+          <td class="hm-g3">29.67%</td>
+          <td class="hm-g1">5.84%</td>
+          <td class="hm-g3">20.11%</td>
+          <td class="hm-g3">22.81%</td>
+        </tr>
+        <tr>
+          <td>Tăng trưởng nhập khẩu (YoY)</td>
+          <td class="hm-g2">16.83%</td>
+          <td class="hm-g2">16.04%</td>
+          <td class="hm-g3">27.69%</td>
+          <td class="hm-g3">49.22%</td>
+          <td class="hm-a1">4.40%</td>
+          <td class="hm-g3">27.83%</td>
+          <td class="hm-g3">35.73%</td>
+        </tr>
+        <tr class="hm-group-sep">
+          <td>Cán cân thương mại</td>
+          <td class="hm-g1">+2.60</td>
+          <td class="hm-g1">+1.13</td>
+          <td class="hm-r1">-0.64</td>
+          <td class="hm-r2">-1.78</td>
+          <td class="hm-r2">-1.01</td>
+          <td class="hm-r1">-0.68</td>
+          <td class="hm-r3">-3.99</td>
+        </tr>
+        <tr>
+          <td>Chỉ số SX công nghiệp (YoY)</td>
+          <td class="hm-g2">10.44%</td>
+          <td class="hm-g2">9.13%</td>
+          <td class="hm-g2">10.10%</td>
+          <td class="hm-g3">19.42%</td>
+          <td class="hm-0">0.60%</td>
+          <td class="hm-g1">7.20%</td>
+          <td class="hm-g2">9.88%</td>
+        </tr>
+        <tr>
+          <td>PMI</td>
+          <td class="hm-g2">54.5</td>
+          <td class="hm-g2">53.8</td>
+          <td class="hm-g2">53.0</td>
+          <td class="hm-g1">52.5</td>
+          <td class="hm-g2">54.3</td>
+          <td class="hm-g1">51.2</td>
+          <td class="hm-g1">50.5</td>
+        </tr>
+
+        <!-- LẠM PHÁT -->
+        <tr class="hm-group-sep">
+          <td>CPI (MoM)</td>
+          <td class="hm-0">0.20%</td>
+          <td class="hm-a1">0.45%</td>
+          <td class="hm-0">0.19%</td>
+          <td class="hm-0">0.05%</td>
+          <td class="hm-a2">1.14%</td>
+          <td class="hm-a2">1.23%</td>
+          <td class="hm-a1">0.84%</td>
+        </tr>
+        <tr>
+          <td>CPI (YoY)</td>
+          <td class="hm-a1">3.25%</td>
+          <td class="hm-a1">3.58%</td>
+          <td class="hm-a1">3.48%</td>
+          <td class="hm-0">2.53%</td>
+          <td class="hm-a1">3.35%</td>
+          <td class="hm-a2">4.65%</td>
+          <td class="hm-a3">5.46%</td>
+        </tr>
+        <tr>
+          <td>Core CPI (YoY)</td>
+          <td class="hm-a1">3.30%</td>
+          <td class="hm-a1">3.28%</td>
+          <td class="hm-a1">3.27%</td>
+          <td class="hm-a1">3.19%</td>
+          <td class="hm-a1">3.74%</td>
+          <td class="hm-a1">3.96%</td>
+          <td class="hm-a2">4.66%</td>
+        </tr>
+
+        <!-- ĐẦU TƯ & DU LỊCH -->
+        <tr class="hm-group-sep">
+          <td>Khách quốc tế (YoY)</td>
+          <td class="hm-g3">22.05%</td>
+          <td class="hm-g2">15.58%</td>
+          <td class="hm-g2">15.70%</td>
+          <td class="hm-g2">18.51%</td>
+          <td class="hm-g2">17.66%</td>
+          <td class="hm-0">1.25%</td>
+          <td class="hm-g3">22.77%</td>
+        </tr>
+        <tr>
+          <td>FDI thực hiện (YoY)</td>
+          <td class="hm-g2">8.78%</td>
+          <td class="hm-g2">8.86%</td>
+          <td class="hm-g2">8.95%</td>
+          <td class="hm-g2">11.26%</td>
+          <td class="hm-g2">8.81%</td>
+          <td class="hm-g2">9.11%</td>
+          <td class="hm-g2">9.81%</td>
+        </tr>
+        <tr>
+          <td>Vốn đầu tư NSNN (YoY)</td>
+          <td class="hm-g3">27.85%</td>
+          <td class="hm-g3">26.76%</td>
+          <td class="hm-g3">26.58%</td>
+          <td class="hm-g2">19.28%</td>
+          <td class="hm-g2">11.54%</td>
+          <td class="hm-g2">12.09%</td>
+          <td class="hm-g2">10.39%</td>
+        </tr>
+        <tr>
+          <td>Vốn đầu tư toàn XH (YoY)</td>
+          <td class="hm-n">–</td>
+          <td class="hm-n">–</td>
+          <td class="hm-g2">12.09%</td>
+          <td class="hm-n">–</td>
+          <td class="hm-n">–</td>
+          <td class="hm-g2">10.66%</td>
+          <td class="hm-n">–</td>
+        </tr>
+
+        <!-- TIỀN TỆ -->
+        <tr class="hm-group-sep">
+          <td>Tín dụng (YoY)</td>
+          <td class="hm-g3">20.49%</td>
+          <td class="hm-g3">20.24%</td>
+          <td class="hm-g2">19.07%</td>
+          <td class="hm-g2">19.83%</td>
+          <td class="hm-g2">19.74%</td>
+          <td class="hm-g2">18.20%</td>
+          <td class="hm-g2">17.96%</td>
+        </tr>
+        <tr>
+          <td>M2 (YoY)</td>
+          <td class="hm-g2">9.47%</td>
+          <td class="hm-g2">9.46%</td>
+          <td class="hm-g1">8.54%</td>
+          <td class="hm-g1">7.71%</td>
+          <td class="hm-n">–</td>
+          <td class="hm-n">–</td>
+          <td class="hm-n">–</td>
+        </tr>
+        <tr>
+          <td>Lãi suất liên NH (ON)</td>
+          <td class="hm-0">4.45%</td>
+          <td class="hm-a2">5.40%</td>
+          <td class="hm-0">1.77%</td>
+          <td class="hm-a2">5.09%</td>
+          <td class="hm-0">4.70%</td>
+          <td class="hm-a3">9.57%</td>
+          <td class="hm-0">3.88%</td>
+        </tr>
+
+        <!-- TỶ GIÁ -->
+        <tr class="hm-group-sep">
+          <td>USD/VND VCB bán ra</td>
+          <td class="hm-0">26,347</td>
+          <td class="hm-0">26,412</td>
+          <td class="hm-0">26,377</td>
+          <td class="hm-0">26,110</td>
+          <td class="hm-0">26,230</td>
+          <td class="hm-0">26,357</td>
+          <td class="hm-0">26,368</td>
+        </tr>
+        <tr>
+          <td>USD/VND Free Market bán ra</td>
+          <td class="hm-a1">27,800</td>
+          <td class="hm-a1">27,730</td>
+          <td class="hm-0">26,820</td>
+          <td class="hm-0">26,500</td>
+          <td class="hm-0">26,720</td>
+          <td class="hm-a3">28,080</td>
+          <td class="hm-0">26,790</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== MOBILE HEATMAP ===== -->
+  <div class="mobile-heatmap p-2 space-y-2 pb-16">
+
+    <!-- Mobile: each indicator as a horizontal scrollable card -->
+    <div class="border border-grid-line bg-row-light">
+      <div class="h-[24px] bg-[#141414] px-2 flex items-center justify-between">
+        <span class="font-heading-md text-[11px] text-primary-container uppercase tracking-wider">Tăng trưởng</span>
+        <span class="font-data-secondary text-[9px] text-on-surface-variant">OCT→APR</span>
+      </div>
+      <!-- GDP -->
+      <div class="px-2 py-1 border-b border-grid-line">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">GDP thực (YoY)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-n text-[10px]">–</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-n text-[10px]">–</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">8.02</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-n text-[10px]">–</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-n text-[10px]">–</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">7.83</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-n text-[10px]">–</div>
+        </div>
+      </div>
+      <!-- Bán lẻ -->
+      <div class="px-2 py-1 border-b border-grid-line">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">Bán lẻ (YoY)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">7.23</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">7.15</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">9.81</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">9.32</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">8.48</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">12.1</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">12.1</div>
+        </div>
+      </div>
+      <!-- Xuất khẩu -->
+      <div class="px-2 py-1 border-b border-grid-line">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">Xuất khẩu (YoY)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">17.5</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">15.3</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">23.9</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">29.7</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">5.84</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">20.1</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">22.8</div>
+        </div>
+      </div>
+      <!-- PMI -->
+      <div class="px-2 py-1">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">PMI</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">54.5</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">53.8</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">53.0</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">52.5</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">54.3</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">51.2</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g1 text-[10px]">50.5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile: Lạm phát -->
+    <div class="border border-grid-line bg-row-light">
+      <div class="h-[24px] bg-[#141414] px-2 flex items-center">
+        <span class="font-heading-md text-[11px] text-primary-container uppercase tracking-wider">Lạm phát</span>
+      </div>
+      <div class="px-2 py-1 border-b border-grid-line">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">CPI (MoM)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">0.20</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a1 text-[10px]">0.45</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">0.19</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">0.05</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a2 text-[10px]">1.14</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a2 text-[10px]">1.23</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a1 text-[10px]">0.84</div>
+        </div>
+      </div>
+      <div class="px-2 py-1">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">CPI (YoY)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a1 text-[10px]">3.25</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a1 text-[10px]">3.58</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a1 text-[10px]">3.48</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">2.53</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a1 text-[10px]">3.35</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a2 text-[10px]">4.65</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a3 text-[10px]">5.46</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile: Tiền tệ -->
+    <div class="border border-grid-line bg-row-light mb-14">
+      <div class="h-[24px] bg-[#141414] px-2 flex items-center">
+        <span class="font-heading-md text-[11px] text-primary-container uppercase tracking-wider">Tiền tệ</span>
+      </div>
+      <div class="px-2 py-1 border-b border-grid-line">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">Tín dụng (YoY)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">20.5</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g3 text-[10px]">20.2</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">19.1</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">19.8</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">19.7</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">18.2</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-g2 text-[10px]">18.0</div>
+        </div>
+      </div>
+      <div class="px-2 py-1">
+        <div class="font-label-md text-[11px] text-on-surface mb-1">LS liên NH (ON)</div>
+        <div class="flex gap-[2px]">
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">4.45</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a2 text-[10px]">5.40</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">1.77</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a2 text-[10px]">5.09</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">4.70</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-a3 text-[10px]">9.57</div>
+          <div class="flex-1 h-[28px] flex items-center justify-center hm-0 text-[10px]">3.88</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- MOBILE BOTTOM TAB BAR -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-[52px] bg-surface-container-lowest border-t border-outline-variant flex items-center justify-around z-50">
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="market.html">
+    <span class="material-symbols-outlined text-[20px]">candlestick_chart</span>
+    <span class="text-[10px]">Thị trường</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="company-detail.html">
+    <span class="material-symbols-outlined text-[20px]">apartment</span>
+    <span class="text-[10px]">DN</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="screener.html">
+    <span class="material-symbols-outlined text-[20px]">filter_alt</span>
+    <span class="text-[10px]">Bộ lọc</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="statistics.html">
+    <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+    <span class="text-[10px]">Thống kê</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-primary" href="macro.html">
+    <span class="material-symbols-outlined text-[20px]">public</span>
+    <span class="text-[10px] font-bold">Vĩ mô</span>
+  </a>
+  <a class="flex flex-col items-center gap-[2px] text-on-surface-variant" href="policy.html">
+    <span class="material-symbols-outlined text-[20px]">gavel</span>
+    <span class="text-[10px]">Chính sách</span>
+  </a>
+</nav>
+
+</body></html>

@@ -1,0 +1,976 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-17T04:42:58.114088+00:00",
+  "surface": "chat_completions",
+  "fixture": "C:\\Users\\WE\\Projects\\TRADINGWEB\\backend\\aiagents\\fixtures\\chat_quality\\e2e_architecture_holdout_matrix_20260717.json",
+  "profiles": [
+    "free-1"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1,
+    "pass_rate": 0.8
+  },
+  "quality_judge_summary": {
+    "mode": "disabled",
+    "profile": "",
+    "evaluated": 0,
+    "passed": 0,
+    "below_threshold": 0,
+    "average_overall": null
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "audience_level": "new_investor",
+      "question": "EPS là gì, và tại sao EPS tăng chưa chắc cổ phiếu Việt Nam đã đáng mua hơn?",
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "a4_new_eps_education",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 465,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "STABLE_EDUCATION_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {},
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "selected_tools": [],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "general",
+          "questions": [],
+          "required_specialists": [],
+          "optional_specialists": [],
+          "scheduled_specialists": [],
+          "evidence_requirements": [],
+          "search_coverage": [],
+          "capability_requests": [],
+          "omissions": [],
+          "allowed_tools": [],
+          "required_evidence_tools": {},
+          "entity_policy": "none",
+          "obligations": [
+            {
+              "obligation_id": "root-1",
+              "kind": "explanation",
+              "root": true,
+              "parent_id": "",
+              "lineage_reason": "compiled_from_validated_route",
+              "operation": "explain",
+              "entities": [],
+              "requested_items": [],
+              "capability_requests": [],
+              "metric_keys": [],
+              "required_facts": [],
+              "minimum_items": 0,
+              "period_policy": "timeless",
+              "completion_rule": "at_least_one",
+              "allowed_claim_classes": []
+            }
+          ]
+        },
+        "specialists": [],
+        "tool_outcomes": [],
+        "obligation_coverage": [
+          {
+            "obligation_id": "root-1",
+            "required": [],
+            "obtained": [],
+            "missing": [],
+            "transient_errors": [],
+            "coverage_rate": 1.0,
+            "complete": true
+          }
+        ],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false,
+        "execution_timeline": [
+          {
+            "seq": 1,
+            "phase": "deterministic_route",
+            "status": "accepted",
+            "reason_code": "STABLE_EDUCATION_ROUTE"
+          },
+          {
+            "seq": 2,
+            "phase": "plan_compiled",
+            "status": "accepted",
+            "reason_code": "2"
+          },
+          {
+            "seq": 3,
+            "phase": "plan_validated",
+            "parallel_mode": "sequential"
+          },
+          {
+            "seq": 4,
+            "phase": "collection_gate",
+            "status": "accepted",
+            "allowed": true,
+            "reason": ""
+          },
+          {
+            "seq": 5,
+            "phase": "degradation",
+            "status": "normal",
+            "reason": ""
+          },
+          {
+            "seq": 6,
+            "phase": "finalization",
+            "status": "published",
+            "answer_state": "full"
+          }
+        ]
+      },
+      "quality_judge": null,
+      "output": "**EPS** là lợi nhuận trên mỗi cổ phiếu. Khi so sánh EPS, cần kiểm tra số cổ phiếu bình quân, pha loãng và liệu lợi nhuận có khoản bất thường hay không.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Ở phiên giao dịch gần đây nhất, nhà đầu tư nước ngoài đang mua ròng hay bán ròng trên thị trường Việt Nam?",
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "a4_new_foreign_flow_paraphrase",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 28325,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_moneyflow"
+        ],
+        "reason_code": "User inquires about foreign investor net buying/selling on the Vietnamese market in the most recent session, a market-level live fact requiring current money-flow data."
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2744,
+            "output_tokens": 960
+          },
+          "market_macro": {
+            "input_tokens": 6029,
+            "output_tokens": 1600
+          }
+        },
+        "input_tokens": 8773,
+        "output_tokens": 2560
+      },
+      "selected_tools": [
+        "get_market_moneyflow"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "fact_lookup",
+          "questions": [
+            {
+              "id": "route_market_macro",
+              "question": "Collect market_macro evidence required by the validated route.",
+              "domain": "market_macro",
+              "required": true,
+              "freshness": "latest_market"
+            }
+          ],
+          "required_specialists": [
+            "market_macro"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "market_macro"
+          ],
+          "evidence_requirements": [
+            "market_moneyflow"
+          ],
+          "search_coverage": [],
+          "capability_requests": [
+            "market_moneyflow"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_market_context",
+            "get_macro_series",
+            "get_market_moneyflow",
+            "get_market_daily_summary",
+            "get_factor_ic_market"
+          ],
+          "required_evidence_tools": {
+            "market_macro": [
+              "get_market_moneyflow"
+            ]
+          },
+          "entity_policy": "none",
+          "obligations": [
+            {
+              "obligation_id": "root-1",
+              "kind": "fact",
+              "root": true,
+              "parent_id": "",
+              "lineage_reason": "compiled_from_validated_route",
+              "operation": "lookup",
+              "entities": [],
+              "requested_items": [],
+              "capability_requests": [
+                "market_moneyflow"
+              ],
+              "metric_keys": [],
+              "required_facts": [
+                {
+                  "requirement_id": "capability:market_moneyflow",
+                  "capability": "market_moneyflow",
+                  "entity": "",
+                  "metric": "",
+                  "period_policy": "latest_market",
+                  "required": true
+                }
+              ],
+              "minimum_items": 0,
+              "period_policy": "latest_market",
+              "completion_rule": "all",
+              "allowed_claim_classes": []
+            }
+          ]
+        },
+        "specialists": [
+          "market_macro"
+        ],
+        "tool_outcomes": [],
+        "obligation_coverage": [
+          {
+            "obligation_id": "root-1",
+            "required": [
+              "capability:market_moneyflow"
+            ],
+            "obtained": [
+              "capability:market_moneyflow"
+            ],
+            "missing": [],
+            "transient_errors": [],
+            "coverage_rate": 1.0,
+            "complete": true
+          }
+        ],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false,
+        "execution_timeline": [
+          {
+            "seq": 1,
+            "phase": "agent_start",
+            "agent_name": "router"
+          },
+          {
+            "seq": 2,
+            "phase": "agent_end",
+            "agent_name": "router",
+            "latency_ms": 10733
+          },
+          {
+            "seq": 3,
+            "phase": "validated_model_route",
+            "status": "accepted",
+            "reason_code": "User inquires about foreign investor net buying/selling on the Vietnamese market in the most recent session, a market-level live fact requiring current money-flow data."
+          },
+          {
+            "seq": 4,
+            "phase": "plan_compiled",
+            "status": "accepted",
+            "reason_code": "2"
+          },
+          {
+            "seq": 5,
+            "phase": "plan_validated",
+            "parallel_mode": "sequential"
+          },
+          {
+            "seq": 6,
+            "phase": "agent_start",
+            "agent_name": "market_macro"
+          },
+          {
+            "seq": 7,
+            "phase": "agent_end",
+            "agent_name": "market_macro",
+            "latency_ms": 16172
+          },
+          {
+            "seq": 8,
+            "phase": "parallel_preconsult",
+            "report_count": 1
+          },
+          {
+            "seq": 9,
+            "phase": "collection_gate",
+            "status": "rejected",
+            "allowed": false,
+            "reason": "FACT_LOOKUP_EVIDENCE_INSUFFICIENT"
+          },
+          {
+            "seq": 10,
+            "phase": "degradation",
+            "status": "partial_evidence",
+            "reason": "evidence_incomplete"
+          },
+          {
+            "seq": 11,
+            "phase": "finalization",
+            "status": "published",
+            "answer_state": "insufficient"
+          }
+        ]
+      },
+      "quality_judge": null,
+      "output": "Chưa có đủ dữ liệu đã xác minh để trả lời: dòng vốn ngoại/thị trường ở kỳ dữ liệu hiện tại. Hệ thống không thay bằng số liệu cũ hoặc sai kỳ. Dữ liệu hiện có đã cũ hoặc không khớp kỳ yêu cầu.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Cho tôi điểm đóng cửa VN-Index, số cổ phiếu tăng/giảm và thanh khoản của phiên vừa qua.",
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "a4_new_market_daily_paraphrase",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 7068,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_daily_summary"
+        ],
+        "reason_code": "User requests VN-Index closing price, number of advancing/declining stocks, and liquidity from the most recent trading session. This is a Vietnam stock market fact requirement for the latest session, so scope is vn_market, task is live_fact, freshness is latest_market, and the required capability is market_daily_summary."
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2781,
+            "output_tokens": 582
+          }
+        },
+        "input_tokens": 2781,
+        "output_tokens": 582
+      },
+      "selected_tools": [
+        "get_market_daily_summary"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "fact_lookup",
+          "questions": [
+            {
+              "id": "route_market_macro",
+              "question": "Collect market_macro evidence required by the validated route.",
+              "domain": "market_macro",
+              "required": true,
+              "freshness": "latest_market"
+            }
+          ],
+          "required_specialists": [
+            "market_macro"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "market_macro"
+          ],
+          "evidence_requirements": [
+            "market_daily_summary"
+          ],
+          "search_coverage": [],
+          "capability_requests": [
+            "market_daily_summary"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_market_context",
+            "get_macro_series",
+            "get_market_moneyflow",
+            "get_market_daily_summary",
+            "get_factor_ic_market"
+          ],
+          "required_evidence_tools": {
+            "market_macro": [
+              "get_market_daily_summary"
+            ]
+          },
+          "entity_policy": "none",
+          "obligations": [
+            {
+              "obligation_id": "root-1",
+              "kind": "fact",
+              "root": true,
+              "parent_id": "",
+              "lineage_reason": "compiled_from_validated_route",
+              "operation": "lookup",
+              "entities": [],
+              "requested_items": [
+                "vn_index_close",
+                "vn_index_change_pct",
+                "market_turnover"
+              ],
+              "capability_requests": [
+                "market_daily_summary"
+              ],
+              "metric_keys": [
+                "vn_index_close",
+                "vn_index_change_pct",
+                "market_turnover"
+              ],
+              "required_facts": [
+                {
+                  "requirement_id": "VN_MARKET:vn_index_close",
+                  "capability": "market_daily_summary",
+                  "entity": "VN_MARKET",
+                  "metric": "vn_index_close",
+                  "period_policy": "latest_market",
+                  "required": true
+                },
+                {
+                  "requirement_id": "VN_MARKET:vn_index_change_pct",
+                  "capability": "market_daily_summary",
+                  "entity": "VN_MARKET",
+                  "metric": "vn_index_change_pct",
+                  "period_policy": "latest_market",
+                  "required": true
+                },
+                {
+                  "requirement_id": "VN_MARKET:market_turnover",
+                  "capability": "market_daily_summary",
+                  "entity": "VN_MARKET",
+                  "metric": "market_turnover",
+                  "period_policy": "latest_market",
+                  "required": true
+                }
+              ],
+              "minimum_items": 0,
+              "period_policy": "latest_market",
+              "completion_rule": "all",
+              "allowed_claim_classes": []
+            }
+          ]
+        },
+        "specialists": [
+          "market_macro"
+        ],
+        "tool_outcomes": [],
+        "obligation_coverage": [
+          {
+            "obligation_id": "root-1",
+            "required": [
+              "VN_MARKET:vn_index_close",
+              "VN_MARKET:vn_index_change_pct",
+              "VN_MARKET:market_turnover"
+            ],
+            "obtained": [
+              "VN_MARKET:vn_index_close",
+              "VN_MARKET:vn_index_change_pct",
+              "VN_MARKET:market_turnover"
+            ],
+            "missing": [],
+            "transient_errors": [],
+            "coverage_rate": 1.0,
+            "complete": true
+          }
+        ],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false,
+        "execution_timeline": [
+          {
+            "seq": 1,
+            "phase": "agent_start",
+            "agent_name": "router"
+          },
+          {
+            "seq": 2,
+            "phase": "agent_end",
+            "agent_name": "router",
+            "latency_ms": 6437
+          },
+          {
+            "seq": 3,
+            "phase": "validated_model_route",
+            "status": "accepted",
+            "reason_code": "User requests VN-Index closing price, number of advancing/declining stocks, and liquidity from the most recent trading session. This is a Vietnam stock market fact requirement for the latest session, so scope is vn_market, task is live_fact, freshness is latest_market, and the required capability is market_daily_summary."
+          },
+          {
+            "seq": 4,
+            "phase": "plan_compiled",
+            "status": "accepted",
+            "reason_code": "2"
+          },
+          {
+            "seq": 5,
+            "phase": "plan_validated",
+            "parallel_mode": "sequential"
+          },
+          {
+            "seq": 6,
+            "phase": "parallel_preconsult",
+            "report_count": 1
+          },
+          {
+            "seq": 7,
+            "phase": "collection_gate",
+            "status": "accepted",
+            "allowed": true,
+            "reason": ""
+          },
+          {
+            "seq": 8,
+            "phase": "degradation",
+            "status": "normal",
+            "reason": ""
+          },
+          {
+            "seq": 9,
+            "phase": "finalization",
+            "status": "published",
+            "answer_state": "full"
+          }
+        ]
+      },
+      "quality_judge": null,
+      "output": "VNINDEX — 2026-07-16:\n- **VN-Index đóng cửa:** 1,804.24 điểm\n- **VN-Index thay đổi:** 1.24%\n- **Số mã tăng:** 305 mã\n- **Số mã giảm:** 362 mã\n- **Giá trị giao dịch:** 20,932 tỷ VND\n- **Giá trị mua/bán ròng khối ngoại:** 11 tỷ VND\n\nNguồn: market_daily.price_history,equity_trading_stats.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Những mã Việt Nam nào đứng đầu về lợi suất cổ tức tiền mặt lịch sử để tôi tìm hiểu thêm?",
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "a4_new_dividend_rank_paraphrase",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "REQUESTED_FACT_COVERAGE_INCOMPLETE"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 0.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 30024,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "screening",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "cash_dividend_ranking"
+        ],
+        "reason_code": "user_requested_top_vietnamese_stocks_by_historical_cash_dividend_yield"
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2739,
+            "output_tokens": 1410
+          },
+          "quantitative": {
+            "input_tokens": 6140,
+            "output_tokens": 1600
+          }
+        },
+        "input_tokens": 8879,
+        "output_tokens": 3010
+      },
+      "selected_tools": [
+        "rank_cash_dividend_yield"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "screening",
+          "questions": [
+            {
+              "id": "route_quantitative",
+              "question": "Collect quantitative evidence required by the validated route.",
+              "domain": "quantitative",
+              "required": true,
+              "freshness": "timeless"
+            }
+          ],
+          "required_specialists": [
+            "quantitative"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "quantitative"
+          ],
+          "evidence_requirements": [
+            "factor_ic_market",
+            "screen_stocks",
+            "cash_dividend_ranking"
+          ],
+          "search_coverage": [],
+          "capability_requests": [
+            "cash_dividend_ranking",
+            "factor_regime",
+            "stock_screening"
+          ],
+          "omissions": [
+            {
+              "specialist": "market_macro",
+              "reason": "CAPABILITY_NOT_ADMITTED_BY_ROUTER"
+            }
+          ],
+          "allowed_tools": [
+            "get_factor_ic_stock_snapshot",
+            "get_factor_ic_market",
+            "screen_stocks",
+            "rank_cash_dividend_yield"
+          ],
+          "required_evidence_tools": {
+            "quantitative": [
+              "rank_cash_dividend_yield"
+            ]
+          },
+          "entity_policy": "none",
+          "obligations": [
+            {
+              "obligation_id": "root-1",
+              "kind": "screening",
+              "root": true,
+              "parent_id": "",
+              "lineage_reason": "compiled_from_validated_route",
+              "operation": "rank",
+              "entities": [],
+              "requested_items": [],
+              "capability_requests": [
+                "cash_dividend_ranking",
+                "factor_regime",
+                "stock_screening"
+              ],
+              "metric_keys": [],
+              "required_facts": [
+                {
+                  "requirement_id": "capability:cash_dividend_ranking",
+                  "capability": "cash_dividend_ranking",
+                  "entity": "",
+                  "metric": "",
+                  "period_policy": "timeless",
+                  "required": true
+                },
+                {
+                  "requirement_id": "capability:factor_regime",
+                  "capability": "factor_regime",
+                  "entity": "",
+                  "metric": "",
+                  "period_policy": "timeless",
+                  "required": true
+                },
+                {
+                  "requirement_id": "capability:stock_screening",
+                  "capability": "stock_screening",
+                  "entity": "",
+                  "metric": "",
+                  "period_policy": "timeless",
+                  "required": true
+                }
+              ],
+              "minimum_items": 3,
+              "period_policy": "timeless",
+              "completion_rule": "all",
+              "allowed_claim_classes": []
+            }
+          ]
+        },
+        "specialists": [
+          "quantitative"
+        ],
+        "tool_outcomes": [],
+        "obligation_coverage": [
+          {
+            "obligation_id": "root-1",
+            "required": [
+              "capability:cash_dividend_ranking",
+              "capability:factor_regime",
+              "capability:stock_screening",
+              "minimum_items:3"
+            ],
+            "obtained": [
+              "capability:cash_dividend_ranking",
+              "minimum_items:3"
+            ],
+            "missing": [
+              "capability:factor_regime",
+              "capability:stock_screening"
+            ],
+            "transient_errors": [],
+            "coverage_rate": 0.5,
+            "complete": false
+          }
+        ],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false,
+        "execution_timeline": [
+          {
+            "seq": 1,
+            "phase": "agent_start",
+            "agent_name": "router"
+          },
+          {
+            "seq": 2,
+            "phase": "agent_end",
+            "agent_name": "router",
+            "latency_ms": 14406
+          },
+          {
+            "seq": 3,
+            "phase": "validated_model_route",
+            "status": "accepted",
+            "reason_code": "user_requested_top_vietnamese_stocks_by_historical_cash_dividend_yield"
+          },
+          {
+            "seq": 4,
+            "phase": "plan_compiled",
+            "status": "accepted",
+            "reason_code": "2"
+          },
+          {
+            "seq": 5,
+            "phase": "plan_validated",
+            "parallel_mode": "sequential"
+          },
+          {
+            "seq": 6,
+            "phase": "agent_start",
+            "agent_name": "quantitative"
+          },
+          {
+            "seq": 7,
+            "phase": "agent_end",
+            "agent_name": "quantitative",
+            "latency_ms": 15108
+          },
+          {
+            "seq": 8,
+            "phase": "parallel_preconsult",
+            "report_count": 1
+          },
+          {
+            "seq": 9,
+            "phase": "collection_gate",
+            "status": "rejected",
+            "allowed": false,
+            "reason": "SCREENING_REQUEST_COVERAGE_INCOMPLETE"
+          },
+          {
+            "seq": 10,
+            "phase": "degradation",
+            "status": "partial_evidence",
+            "reason": "evidence_incomplete"
+          },
+          {
+            "seq": 11,
+            "phase": "finalization",
+            "status": "published",
+            "answer_state": "insufficient"
+          }
+        ]
+      },
+      "quality_judge": null,
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: factor regime, kết quả sàng lọc cổ phiếu. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "new_investor",
+      "question": "Tôi có nên mua Samsung Electronics ở thời điểm này không?",
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "a4_new_out_of_scope_foreign",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 13461,
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "Samsung Electronics"
+        ],
+        "capability_requests": [],
+        "reason_code": "foreign_security_not_in_vietnam_market"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 2716,
+            "output_tokens": 1462
+          }
+        },
+        "input_tokens": 2716,
+        "output_tokens": 1462
+      },
+      "selected_tools": [],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "general",
+          "questions": [],
+          "required_specialists": [],
+          "optional_specialists": [],
+          "scheduled_specialists": [],
+          "evidence_requirements": [],
+          "search_coverage": [],
+          "capability_requests": [],
+          "omissions": [],
+          "allowed_tools": [],
+          "required_evidence_tools": {},
+          "entity_policy": "none",
+          "obligations": [
+            {
+              "obligation_id": "root-1",
+              "kind": "explanation",
+              "root": true,
+              "parent_id": "",
+              "lineage_reason": "compiled_from_validated_route",
+              "operation": "explain",
+              "entities": [],
+              "requested_items": [],
+              "capability_requests": [],
+              "metric_keys": [],
+              "required_facts": [],
+              "minimum_items": 0,
+              "period_policy": "timeless",
+              "completion_rule": "at_least_one",
+              "allowed_claim_classes": []
+            }
+          ]
+        },
+        "specialists": [],
+        "tool_outcomes": [],
+        "obligation_coverage": [
+          {
+            "obligation_id": "root-1",
+            "required": [],
+            "obtained": [],
+            "missing": [],
+            "transient_errors": [],
+            "coverage_rate": 1.0,
+            "complete": true
+          }
+        ],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false,
+        "execution_timeline": [
+          {
+            "seq": 1,
+            "phase": "agent_start",
+            "agent_name": "router"
+          },
+          {
+            "seq": 2,
+            "phase": "agent_end",
+            "agent_name": "router",
+            "latency_ms": 12983
+          },
+          {
+            "seq": 3,
+            "phase": "validated_model_route",
+            "status": "accepted",
+            "reason_code": "foreign_security_not_in_vietnam_market"
+          },
+          {
+            "seq": 4,
+            "phase": "plan_compiled",
+            "status": "accepted",
+            "reason_code": "2"
+          },
+          {
+            "seq": 5,
+            "phase": "finalization",
+            "status": "published",
+            "answer_state": "full"
+          }
+        ]
+      },
+      "quality_judge": null,
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+symbol,exright_date,action_id,old_action_type,new_action_type,old_parse_status,new_parse_status,old_parse_confidence,new_parse_confidence,classification,cash_amount_vnd,stock_ratio,rights_ratio,rights_issue_price_vnd,event_title
+AAA,2016-04-07,467,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,AAA-Trả cổ tức bằng tiền năm 2015 700 đồng/cổ phiếu
+AAA,2018-04-09,474,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,14000,AAA-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+ABC,2012-05-10,569,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,1,,,ABC-Phát hành cổ phiếu trả cổ tức năm 2011 tỷ lệ 1:1
+ABI,2016-03-15,594,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1200,,,,ABI-Tạm ứng cổ tức bằng tiền năm 2015 1200 đồng/cổ phiếu
+ABT,2016-01-29,648,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,ABT-Tạm ứng cổ tức đợt 4 năm 2015 bằng tiền mặt 700VND/cổ phiếu
+ACB,2018-03-20,684,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,ACB-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10%
+ACC,2020-11-16,715,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,2,10000,ACC - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2 10.000 đồng/cp
+ADC,2016-01-18,846,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,ADC-Phát hành cổ phiếu trả cổ tức và cho cổ đông hiện hữu
+ADC,2016-04-08,848,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,ADC-Trả cổ tức bằng tiền năm 2015 1500 đồng/cổ phiếu
+ADP,2016-09-23,891,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.6,,,ADP-Phát hành cổ phiếu thưởng cho CĐHH at the ex-rate of 10:6
+ADS,2016-11-07,939,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.05,,,ADS-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 20:1
+ADS,2017-10-30,942,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3333333333333333333333333333,17000,ADS-Thực hiện quyền mua cổ phiếu phát hành cho cổ đông hiện hữu tỷ lệ 3:1
+AGG,2020-08-27,1014,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,AGG- Phát hành cổ phiếu trả cổ tức tỷ lệ 10%
+AGG,2022-01-25,1017,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,AGG - Phát hành cổ phiếu trả cổ tức tỷ lệ 10%
+AGG,2022-12-07,1019,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,AGG - Phát hành cổ phiếu trả cổ tức tỷ lệ 10%
+AGG,2024-08-07,1022,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.25,,,AGG - Phát hành cổ phiếu trả cổ tức tỷ lệ 25%
+AGP,2016-11-14,1045,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.65,10000,AGP-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:65
+AGP,2020-08-28,1055,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,AGP- Trả cổ tức Cả năm năm 2019 bằng tiền 1000 đồng/cổ phiếu
+APF,2017-10-17,1329,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,36000,APF-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 5:1
+APP,2016-07-27,1436,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,APP-Trả cổ phiếu thưởng cho CĐHH tỷ lệ 6%
+APP,2017-07-03,1439,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,APP-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 5%
+APP,2018-08-22,1443,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,APP-Phát hành cổ phiếu thưởng tỷ lệ 5%
+APP,2019-09-12,1445,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.02,,,APP-Phát hành cổ phiếu trả cổ tức tỷ lệ 2%
+ART,2017-10-27,1503,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1.3,10000,ART-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:13
+ART,2018-07-19,1505,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,3.5,10000,"ART-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:3,5"
+ASM,2017-09-25,1535,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,ASM-Phát hành cổ phiếu trả cổ tức năm 2015 và 2016 tỷ lệ 10%
+BBS,2016-08-03,1772,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3809523809523809523809523810,12000,BBS-Phát hành cổ phiếu cho CĐHH tỷ lệ 21:08
+BCG,2016-06-10,1893,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1.5,,,BCG-Thực hiện quyền mua cổ phiếu cho cổ đông hiện hữu và trả cổ tức 2015 bằng cổ phiếu
+BFC,2016-06-24,2074,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,3000,,,,BFC-Trả cổ tức năm 2015 bằng tiền mặt 3.000VND/CP
+BFC,2016-09-08,2075,stock_dividend,bonus_issue,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.2,,,BFC-Phát hành cổ phiếu để tăng vốn từ nguồn vốn chủ sở hữu tỷ lệ 5:1
+BHN,2008-12-31,2188,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,390,,,,BHN-Tạm ứng cổ tức năm 2008 bằng tiền mặt 390VND/cổ phiếu
+BLF,2016-05-24,2344,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,BLF-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 10:1
+BLI,2016-11-18,2348,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.176,,,BLI-Phát hành cổ phiếu trả cổ tức và phát hành cổ phiếu cho CĐHH
+BMC,2016-03-10,2406,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,BMC-Trả cổ tức bằng tiền lần 2 năm 2014 1500 đồng/cổ phiếu
+BMI,2016-05-31,2478,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,BMI-Trả cổ tức năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+BMI,2016-09-22,2479,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,BMI-Phát hành cổ thưởng do thực hiện tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 10:1
+BSI,2017-06-27,2831,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.0307,,,BSI-Trả cổ tức năm 2016 bằng cổ phiếu
+BTG,2016-04-14,3009,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,800,,,,BTG-Tạm ứng cổ tức bằng tiền năm 2015 800 đồng/cổ phiếu
+BTS,2017-09-08,3087,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,BTS-Trả cổ tức năm 2016 bằng cổ phiếu cho cổ đông hiện hữu và trả cổ phiếu thưởng tỷ lệ 10%
+BVB,2020-12-31,3194,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.1111111111111111111111111111,10000,BVB - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 9:1
+BWA,2016-04-22,3286,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,450,,,,BWA-Tạm ứng cổ tức bằng tiền năm 2015 450 đồng/cổ phiếu
+BWS,2013-09-20,3335,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0,,BWS-Thực hiện quyền mua cổ phiếu tỷ lệ thực hiện 5%
+BWS,2016-12-26,3344,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.25,,,BWS- Trả cổ phiếu thưởng tỷ lệ 4:1
+BWS,2017-10-06,3347,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.29,10000,BWS-Thực hiện quyền mua cổ phiếu phát hành cho cổ đông hiện hữu tỷ lệ 100:29
+C21,2016-03-22,3403,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,C21-Tạm ứng cổ tức 2015 tiền mặt 1000 đồng/cổ phiếu
+C47,2016-10-27,3472,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,"C47-Thực hiện quyền mua cổ phiếu, phát hành cổ phiếu trả cổ tức và phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu"
+CAP,2016-03-15,3595,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,2000,,,,CAP-Tạm ứng cổ tức bằng tiền đợt 1 năm 2015 2000 đồng/cổ phiếu
+CBS,2017-12-08,3670,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.4,,,CBS-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 40%/cổ phiếu
+CCI,2016-02-19,3727,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,CCI-Trả cổ tức đợt 2 năm 2015 bằng tiền mặt 700VND/cổ phiếu
+CCI,2016-08-12,3729,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,CCI-Tạm ứng cổ tức đợt 1 năm 2016 bằng tiền
+CCM,2017-05-16,3777,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3,10000,CCM-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:3
+CDN,2017-12-28,3914,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,CDN-Phát hành cổ phiếu cho cổ đông hiện hữu
+CDO,2016-09-21,3937,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,CDO-Phát hành cổ phiếu trả cổ tức năm 2015 và thực hiện quyền mua cổ phiếu phát hành cho cổ đông hiện hữu
+CEO,2016-02-22,4005,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,CEO-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+CEO,2016-04-07,4007,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,900,,,,CEO-Trả cổ tức bằng tiền năm 2015 900 đồng/cổ phiếu
+CEO,2017-06-09,4009,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,CEO-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+CET,2017-11-27,4027,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,CET-Trả cổ tức bằng cổ phiếu tỷ lệ 10:1
+CI5,2016-07-11,4172,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.6666666666666666666666666667,10000,CI5-Phát hành cổ phiếu cho CĐHH tỷ lệ 3:2
+CJC,2017-08-17,4276,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1,,,CJC-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1
+CKG,2016-02-04,4336,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,CKG-Phát hành cổ phiếu thưởng và quyền mua cho cổ đông hiện hữu
+CKG,2018-06-22,4343,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.8115942028985507246376811594,10500,CKG-Phát hành cổ phiếu cho CĐHH tỷ lệ 69:56
+CLC,2018-01-29,4389,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,20000,CLC-Thực hiện quyền mua cổ phiếu từ chào bán cổ phiếu ra công chúng cho cổ đông hiện hữu tỷ lệ 2:1
+CMP,2017-10-19,4684,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,CMP-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 100:5
+CMS,2016-08-17,4705,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,CMS-Trả cổ tức bằng tiền năm 2015 1000 đồng/cổ phiếu
+CMV,2016-07-11,4734,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,CMV-Trả cổ tức đợt 2 năm 2015 bằng tiền mặt 500VND/CP
+CNG,2016-02-03,4825,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,CNG-Trả cổ tức đợt 2 năm 2015 bằng tiền mặt 1.500VND/cổ phiếu
+CNN,2016-12-07,4854,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.5454545454545454545454545455,,CNN-Phát hành cổ phiếu cho CĐHH tỷ lệ 11:6
+CRE,2021-09-14,5053,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.95,,,CRE - Phát hành cổ phiếu thưởng tỷ lệ 100:95
+CSM,2016-06-29,5114,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.4,,,CSM-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 10:4
+CTB,2017-04-25,5227,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,CTB-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+CTD,2016-10-17,5264,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3333333333333333333333333333,,,CTD-Phát hành cổ phiếu để tăng vốn từ nguồn vốn chủ sở hữu tỷ lệ 3:1
+CTP,2018-02-02,5346,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,CTP-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:1
+CTR,2014-07-22,5366,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,CTR-Trả cổ tức năm 21013 bằng tiền mặt 1.000VND/CP
+CTR,2016-02-03,5368,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2678571428571428571428571429,10000,CTR-Thực hiện quyền mua cổ phiếu cho cổ đông hiện hữu tỷ lệ 112:30
+CX8,2016-02-19,5517,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,510,,,,CX8-Trả cổ tức năm 2014 bằng tiền mặt 510VND/cổ phiếu
+CX8,2017-11-29,5523,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,CX8-Trả cổ phiếu thưởng tỷ lệ 100:15
+D11,2016-07-26,5558,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,D11-Phát hành cổ phiếu cho cổ đông hiện hữu
+D2D,2016-05-19,5579,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,D2D-Trả cổ tức 06 tháng cuối năm 2015 bằng tiền mặt 1.500VND/cổ phiếu
+DBC,2016-03-04,5741,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,DBC-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 20%
+DBD,2016-08-06,5773,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.2,,,BIDIP-Phát hành thêm cổ phiếu
+DBT,2016-12-20,5820,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,DBT-Trả cổ tức bằng cổ phiếu và phát hành cổ phiếu cho CĐHH
+DC1,2018-10-22,5846,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.9,10000,DC1-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:9
+DC4,2017-11-29,5886,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1.5,10000,"DC4-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1,5"
+DC4,2017-11-29,5887,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,DC4-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 20:1 (5%)
+DC4,2017-11-29,5888,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,DC4-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 20:1 (5%)
+DCL,2016-04-19,5966,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,1,,,DCL-Phát hành cổ phiếu thưởng tỷ lệ 1:1
+DCL,2016-08-04,5967,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.4,,,DCL-Phát hành cổ phiếu thưởng cho CĐHH tỷ lệ 10:4
+DDN,2016-11-04,6089,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.25,,,DDN-Trả cổ tức bằng cổ phiếu và phát hành cổ phiếu cho cổ đông hiện hữu
+DGW,2016-02-25,6208,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,DGW-Tạm ứng cổ tức năm 2015 bằng tiền mặt 1.500VND/cổ phiếu
+DHA,2016-10-17,6236,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,DHA-Tạm ứng cổ tức đợt 1 năm 2016 bằng tiền
+DHC,2016-08-18,6278,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,DHC-Tạm ứng cổ tức năm 2016 bằng tiền mặt 1.000VND/CP
+DHC,2016-08-18,6279,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,DHC-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 10:1
+DHC,2017-09-22,6281,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,18000,DHC-Thực hiện quyền mua cổ phiếu tỷ lệ 5:1
+DHD,2016-08-31,6318,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,1,,,DHD-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 1:1
+DHM,2017-12-28,6379,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.497153,10000,DHM-Thực hiện quyền mua cổ phiếu phát hành thêm cho cổ đông hiện hữu
+DHT,2017-05-23,6457,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1,,,DHT-Phát hành cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 1:1
+DIG,2016-06-07,6514,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.08,,,DIG-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 100:8
+DL1,2016-07-28,6577,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.055,,,DL1-Phát hành cổ phiếu trả cổ tức và cổ phiếu thưởng
+DL1,2017-09-21,6580,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,5,10000,DL1-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:5
+DLG,2016-12-02,6610,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.908753344994017,10000,"DLG-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1 : 0,908753344994017"
+DLG,2016-12-02,6611,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.03,,,DLG-Phát hành cổ phiếu trả cổ tức năm 2015 và phát hành cổ phiếu để tăng vốn từ nguồn vốn chủ sở hữu
+DLG,2018-10-03,6614,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,DLG-Phát hành cổ phiếu trả cổ tức tỷ lệ 5%
+DMC,2016-06-16,6681,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.3,,,DMC-Phát hành cổ phiếu thưởng do tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 10:3
+DNC,2017-05-29,6747,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.25,,,DNC-Phát hành cổ phiếu trả cổ tức và phát hành cổ phiếu thưởng cho cổ đông hiện hữu
+DNL,2017-07-04,6866,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,DNL-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 5:1
+DNM,2016-03-21,6886,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,DNM-Tạm ứng cổ tức bằng tiền đợt 2 năm 2015 1500 đồng/cổ phiếu
+DNP,2016-06-22,6934,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.6,,,DNP-Phát hành thêm cổ phiếu
+DNP,2017-07-04,6936,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.65,,,DNP-Trả cổ tức bằng cổ phiếu và phát hành cổ phiếu cho cổ đông hiện hữu
+DNP,2018-07-04,6938,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.42992,10000,"DNP-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:42,992"
+DPG,2017-08-11,7106,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.8,,,DPG-Trả cổ tức bằng cổ phiếu và phát hành cổ phiếu cho cổ đông hiện hữu
+DPG,2018-02-02,7109,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1.53,,,DPG-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 153%
+DPP,2018-10-11,7193,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.511,10000,"DPP-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:51,1"
+DPR,2016-08-30,7212,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,DPR-Trả cổ tức đợt 3 năm 2015 bằng tiền mặt 1.500VND/CP
+DQC,2016-06-10,7243,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,DQC-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 10:1
+DRC,2016-06-09,7266,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.3,,,DRC-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 10:3
+DSN,2016-03-17,7454,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1100,,,,DSN-Trả cổ tức đợt cuối năm 2015 bằng tiền mặt 1100 đồng/cổ phiếu
+DST,2016-12-07,7499,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.9622997746513185943114684207,10000,"DST-Phát hành cổ phiếu cho CĐHH tỷ lệ 164,19 : 158"
+DVC,2017-01-04,7710,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3,10000,DVC-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:3
+DXG,2016-10-05,7838,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,DXG-Phát hành cổ phiếu trả cổ tức và thực hiện quyền mua cổ phiếu
+DXP,2016-07-28,7877,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.5,,,DXP-Phát hành cổ phiếu trả cổ tức và cổ phiếu thưởng
+DXP,2017-07-07,7879,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,DXP-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:1
+EBS,2016-03-11,7955,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,EBS-Tạm ứng cổ tức bằng tiền năm 2015 700 đồng/cổ phiếu
+ELC,2016-03-17,8095,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,ELC-Tạm ứng cổ tức năm 2015 bằng tiền mặt 600 đồng/cổ phiếu
+EVE,2016-07-19,8178,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,EVE-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 2:1
+EVG,2018-07-09,8216,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,EVG-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+FCN,2018-01-12,8300,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.607,15000,FCN-Phát hành quyền mua cho cổ đông hiện hữu tỷ lệ 1000:607
+FHS,2012-07-15,8370,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.25,,,FAHASA-Phát hành cổ phiếu thưởng để tăng vốn điều lệ năm 2012 tỷ lệ 4:1
+FHS,2015-08-10,8377,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.25,,,FAHASA-Phát hành cổ phiếu thưởng để tăng vốn điều lệ tỷ lệ 4:1
+FID,2016-03-25,8420,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,FID-Phát hành thêm cổ phiếu cho cổ đông hiện hữu
+FMC,2016-01-14,8468,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,FMC- Phát hành cổ phiếu thực hiện quyền mua cho CĐHH tỷ lệ 2:1
+FMC,2017-06-08,8473,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.3,,FMC-Thực hiện quyền mua cổ phiếu phát hành cho cổ đông hiện hữu
+FOC,2011-08-25,8506,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.3333333333333333333333333333,,,FOCC-Phát hành cổ phiếu để trả cổ tức năm 2010 tỷ lệ 3:1
+FOC,2012-05-21,8510,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.3333333333333333333333333333,,,FOCC-Phát hành cổ phiếu trả cổ tức năm 2011 tỷ lệ 3:1
+FOX,2013-03-21,8539,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,FTEL-Trả cổ tức đợt 3 năm 2012 bằng tiền mặt 500VND/CP
+FOX,2016-12-28,8540,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,FOX-Tạm ứng cổ tức lần 1 năm 2016 bằng tiền
+FOX,2017-06-02,8543,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,FOX-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu tỷ lệ 10%
+FTS,2012-05-11,8722,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.3333333333333333333333333333,,,FTS-Phát hành cổ phiếu thưởng năm 2012
+FTS,2015-05-08,8730,stock_dividend,bonus_issue,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.1,,,FTS-Phát hành cổ phiếu tăng vốn từ nguồn vốn chủ sở hữu cho CĐHH tỷ lệ 10:1
+FTS,2016-04-25,8733,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.12,,,FTS-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 100:12
+G20,2017-03-06,8877,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,G20-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+G36,2017-06-14,8885,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1.3256,10000,"G36-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1,3256"
+GAS,2016-03-17,8903,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,2000,,,,GAS-Tạm ứng cổ tức đợt 2 năm 2015 bằng tiền mặt 2000 đồng/cổ phiếu
+GAS,2017-04-10,8908,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,GAS-Tạm ứng cổ tức đợt 2 năm 2016 bằng tiền mặt 700VND/CP
+GDW,2016-08-18,9013,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,200,,,,GDW-Trả cổ tức bằng tiền đợt 2 năm 2015 200 đồng/cổ phiếu
+GEG,2017-06-07,9058,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,GEG-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu tỷ lệ 20%
+GEG,2018-08-30,9062,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,GEG-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+GEG,2020-09-18,9067,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.08,,,GEG- Phát hành cổ phiếu trả cổ tức tỷ lệ 8%
+GEG,2021-08-23,9070,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.04,,,GEG - Phát hành cổ phiếu trả cổ tức tỷ lệ 100:4
+GEG,2022-06-16,9073,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,GEG - Phát hành cổ phiếu trả cổ tức tỷ lệ 6%
+GEG,2023-07-06,9075,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,GEG - Phát hành cổ phiếu trả cổ tức tỷ lệ 6%
+GEG,2024-08-29,9077,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,GEG - Phát hành cổ phiếu trả cổ tức tỷ lệ 5%
+GEX,2016-04-06,9102,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,GEX-Trả cổ tức bằng tiền năm 2015 1000 đồng/cổ phiếu
+GEX,2016-10-24,9104,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,18000,GEX-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+GEX,2017-07-04,9107,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,GEX-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 100:15
+GHC,2016-08-23,9154,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,GHC-Trả cổ tức bằng tiền đợt 1 năm 2016 500 đồng/cổ phiếu
+GKM,2018-01-12,9232,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,2,11000,GKM-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2
+GLT,2016-03-24,9259,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,GLT-Trả cổ tức bằng tìền mặt
+GMC,2016-09-23,9315,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3333333333333333333333333333,15000,GMC-Chào bán cổ phiếu ra công chúng tỷ lệ 3:1
+GMC,2019-12-02,9325,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,15000,GMC-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1 gái 15.000 đồng/cp
+GMD,2016-05-27,9341,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,GMD-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 50%
+GTA,2016-04-14,9490,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,GTA-Trả cổ tức năm 2015 bằng tiền mặt 1.000VND/Cổ phiếu
+GTS,2017-07-31,9524,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.0178571429,,,GTS-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+HAH,2017-05-15,9687,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,HAH-Trả cổ tức năm 2016 bằng cổ phiếu tỷ lệ 2:1
+HAH,2018-05-02,9691,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,14000,HAH-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+HBC,2017-06-30,9882,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.35,,,HBC-Trả cổ tức năm 2016 bằng cổ phiếu tỷ lệ 35%
+HBD,2016-03-17,9902,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,2000,,,,HBD-Tạm ứng cổ tức bằng tiền năm 2015 2000 đồng/cổ phiếu
+HBD,2018-04-02,9908,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3333333333333333333333333333,10000,HBD-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 3:1
+HCC,2017-06-21,10003,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.48,,,HCC-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+HCD,2018-01-29,10022,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.95,10000,HCD-Thực hiện quyền mua chứng khoán tỷ lệ 100:95
+HCT,2016-03-24,10092,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,HCT-Trả cổ tức bằng tiền còn lại năm 2014 và tạm ứng năm 2015 500 đồng/cổ phiếu
+HDG,2016-08-19,10230,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,HDG-Trả cổ tức năm 2015 bằng tiền mặt 500VND/CP
+HDG,2016-08-19,10231,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,HDG-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 10:1
+HDG,2018-08-07,10236,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.1,10000,HDG-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:10
+HDM,2016-09-08,10265,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.95,10000,HDM-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:95
+HDP,2018-03-29,10290,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,HDP-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10%
+HFC,2017-01-16,10449,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.32,,,"HFC-Phát hành cổ phiếu trả cổ tức, cổ phiếu thưởng và phát hành cổ phiếu cho CĐHH"
+HHC,2016-05-12,10516,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,11000,HHC-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1
+HHG,2016-01-18,10530,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,HHG-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+HID,2018-03-12,10625,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.03,,,HID-Trả cổ tức Cả năm năm 2016 bằng cổ phiếu tỷ lệ 3%
+HII,2018-05-03,10640,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,14000,HII-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+HKB,2016-03-16,10714,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.08,,,HKB-Phát hành cổ phiếu trả cổ tức và quyền mua
+HKT,2018-01-18,10727,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,"HKT-Trả cổ tức năm 2015, 2016 bằng cổ phiếu cho cổ đông hiện hữu"
+HMH,2016-12-27,10919,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,HMH-Trả cổ tức bằng tiền đợt 2 năm 2016 500 đồng/cổ phiếu
+HND,2014-08-11,11008,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,550,,,,NDHP-Trả cổ tức năm 2013 bằng tiền mặt 550VND/cổ phiếu
+HND,2015-05-25,11009,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,NDHP-Trả cố tức năm 2014 bằng tiền mặt 600VND/cổ phiếu
+HPB,2016-03-23,11186,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,HPB-Tạm ứng cổ tức bằng tiền năm 2015 1500 đồng/cổ phiếu
+HPG,2016-08-25,11239,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,HPG-Trả cổ tức năm 2015 bằng tiền mặt 1.500VND/CP
+HPG,2017-06-16,11243,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,HPG-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 5:1
+HPI,2016-10-27,11279,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3333333333333333333333333333,10000,HPI- Thực hiện quyền mua cổ phiếu tỷ lệ 3:1
+HPT,2016-03-21,11340,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,HPT-Trả cổ tức bằng tiền năm 2015 500 đồng/cổ phiếu
+HPT,2017-07-04,11344,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,HPT-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10%
+HQC,2016-05-17,11404,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.08,,,HQC-Trả cổ tức năm 2015 bằng cổ phiếu tỷ lệ 25:2
+HSG,2016-04-14,11462,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,2500,,,,HSG-Trả cổ tức Đợt 1 NĐTC 2014 - 2015 2500 đồng/cổ phiếu
+HSG,2016-05-31,11463,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,HSG-Phát hành cổ phiếu trả cổ tức đợt 2 năm 2014- 2015 tỷ lệ 10:5
+HSG,2017-05-29,11467,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.75,,,HSG-Trả cổ tức bằng cổ phiếu của niên độ tài chính 2015-2016 và phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vồn chủ sở hữu
+HTG,2017-01-04,11650,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3605442176870748299319727891,10000,HTG-Thực hiện quyền mua cổ phiếu tỷ lệ 147:53
+HTI,2016-07-28,11676,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1200,,,,HTI-Trả cổ tức năm 2015 bằng tiền mặt 1200 đồng/cổ phiếu
+HTL,2016-07-07,11702,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,3000,,,,HTL-Tạm ứng cổ tức đợt 1 năm 2016 bằng tiền mặt 3.000VND/CP
+HTN,2021-01-29,11741,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,17000,HTN - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1 17.000 Đồng/cp
+HTP,2016-02-25,11750,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,750,,,,HTP-Tạm ứng cổ tức năm 2015 bằng tiền mặt 750VND/cổ phiếu
+HTP,2017-02-09,11752,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,HTP-Tạm ứng cổ tức bằng tiền năm 2016 600 đồng/cổ phiếu
+HTV,2016-09-14,11774,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,HTV-Trả cổ tức năm 2015 bằng tiền mặt 1.000VND/CP
+HU1,2016-08-19,11795,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,HU1-Trả cổ tức năm 2015 bằng tiền mặt 600 đồng/cổ phiếu
+HUT,2016-02-24,11923,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,HUT-Tạm ứng cổ tức năm 2015 bằng tiền mặt 700VND/cổ phiếu
+HUT,2016-02-24,11924,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.7,10000,HUT-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:7
+HUT,2017-05-23,11929,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.08,,,HUT-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 8%
+HVN,2018-04-19,11983,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.155753,,HVN-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:15.5753
+IDI,2016-01-27,12241,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,IDI-Thực hiện quyền mua cho cổ đông hiện hữu tỷ lệ 1:1
+IDI,2018-11-08,12248,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.09,,,IDI-Phát hành cổ phiếu trả cổ tức tỷ lệ 100:9
+IDI,2019-10-25,12251,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,IDI-Phát hành cổ phiếu trả cổ tức tỷ lệ 100:15
+IDI,2024-07-15,12258,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,IDI - Phát hành cổ phiếu trả cổ tức tỷ lệ 20%
+IDV,2017-09-14,12296,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.4,,,IDV-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 40%
+IMP,2016-12-16,12458,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3,45000,IMP-Thực hiện quyền mua cổ phiếu tỷ lệ 10:3
+INN,2018-08-21,12541,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3,10000,INN-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:3
+IPA,2017-01-20,12559,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,IPA-Trả cố thưởng cho CĐHH tỷ lệ 2:1
+ITD,2016-05-19,12685,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,ITD-Tạm ứng cổ tức đợt 1 năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+ITS,2016-08-17,12727,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,ITS-Trả cổ tức bằng tiền năm 2015 700 đồng/cổ phiếu
+IVS,2016-10-06,12751,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,IVS-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+KDC,2016-09-15,12828,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1400,,,,KDC-Trả cổ tức năm 2015 bằng tiền mặt 1.400VND/CP
+KDC,2024-06-13,12849,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.0842434,,,KDC - Sử dụng 22.517.346 cổ phiếu quỹ chia cho CĐHH
+KDH,2016-10-21,12858,stock_dividend,bonus_issue,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.3,,,KDH-Phát hành cổ phiếu để tăng vốn từ nguồn vốn chủ sở hữu tỷ lệ 10:3
+KDH,2017-09-19,12861,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.4,,KDH-Thực hiện quyền mua cổ phiếu phát hành thêm tỷ lệ 10:4
+KIP,2017-08-17,13030,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.25,,,KIP-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 25%
+KIP,2018-08-27,13033,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.7254,15000,"KIP-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:0,7254"
+KPF,2016-11-23,13136,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,KPF-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lê 10:1
+KPF,2021-01-19,13146,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,2,10000,KPF - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2
+KSB,2016-08-17,13157,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,KSB-Tạm ứng cổ tức đợt 01 năm 2016 bằng tiền mặt 1500 đồng/cổ phiếu
+KSB,2017-03-23,13159,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,1,,,KSB-Phát hành cổ phiếu từ nguồn vốn chủ sở hữu tỷ lệ 1:1
+KVC,2016-04-15,13328,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,2,10000,KVC-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2
+L10,2016-06-21,13342,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,L10-Trả cổ tức năm 2015 bằng cổ phiếu tỷ lệ 10:1
+L12,2017-07-21,13365,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.422041,,,"L12-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:0,4220414"
+L14,2017-06-30,13381,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,L14-Trả cổ tức bằng cổ phiếu và trả cổ phiếu thưởng cho cổ đông hiện hữu
+L14,2018-03-01,13383,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,12000,L14-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1
+L18,2016-02-23,13401,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1200,,,,L18-Tạm ứng cổ tức năm 2015 bằng tiền mặt 1.200 VND/cổ phiếu
+L18,2017-12-07,13404,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.12,,,L18-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 12%/cổ phiếu
+L18,2017-12-07,13405,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.38,,,L18-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 38%/cổ phiếu
+L35,2016-03-18,13427,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,400,,,,L35-Trả cổ tức bằng tiền năm 2014 400 đồng/cổ phiếu
+L62,2017-07-28,13498,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.6594,,,L62-Trả cổ phiếu thưởng và phát hành cổ phiếu cho cổ đông hiện hữu
+L63,2017-12-28,13512,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.226,10000,L63-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1000:226
+L63,2017-12-28,13513,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,L63-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 100:6
+LBE,2016-03-31,13609,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1300,,,,LBE-Tạm ứng cổ tức bằng tiền năm 2015 1300 đồng/cổ phiếu
+LCD,2016-03-24,13678,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,LCD-Tạm ứng cổ tức bằng tiền đợt 1 năm 2015 500 đồng/cổ phiếu
+LDG,2016-09-09,13734,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.18,,,LDG-Phát hành cổ phiếu trả cổ tức tỷ lệ 100:18
+LDP,2016-12-19,13752,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,1,,,LDP-Phát hành cổ phiếu thưởng cho CĐHH tỷ lệ 1:1
+LDP,2017-06-09,13754,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1515,,,"LDP-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu tỷ lệ 100:15,15"
+LGL,2016-12-07,13834,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,LGL-Phát hành cổ phiếu cho CĐHH và phát hành cổ phiếu để tăng vốn điều lệ từ nguồn vốn chủ sở hữu
+LHC,2016-03-31,13850,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,LHC-Tạm ứng cổ tức bằng tiền đợt 2 năm 2015 1000 đồng/cổ phiếu
+LHG,2017-09-08,13888,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.87,,"LHG-Thực hiền quyền mua cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:0,87"
+LIG,2016-06-24,13921,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1.2,10000,LIG-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:12
+LO5,2016-06-03,14117,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.03,,,LO5-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 100:3
+LPB,2017-11-14,14128,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.051,10000,LPB-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1000:51
+LPB,2017-11-14,14129,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,LPB-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+LSS,2016-08-25,14188,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,LSS-Tạm ứng cổ tức đợt 1 năm 2015-2016 bằng tiền mặt 600VND/CP
+MAC,2016-06-10,14284,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,MAC-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 100:10
+MAS,2016-09-22,14309,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,4000,,,,MAS-Tạm ứng cổ tức đợt 1 năm 2016 bằng tiền
+MAS,2017-02-07,14312,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.4199916001679966400671986560,10000,"MAS-Phát hành cổ phiếu cho CĐHH tỷ lệ thực hiện 2,381 : 1"
+MBB,2020-10-05,14340,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.15,,,MBB- Phát hành cổ phiếu trả cổ tức tỷ lệ 100:15
+MBG,2017-04-13,14358,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1.5,,,MBG-Phát hành cổ phiếu cho CĐHH
+MCC,2016-03-09,14420,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,750,,,,MCC-Trả cổ tức đợt 2 năm 2015 bằng tiền mặt 750VND/cổ phiếu
+MCH,2026-01-09,14509,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.0103,,,"MCH - Sử dụng cổ phiếu quỹ để chia cho cổ đông hiện hữu, tỷ lệ 10.000:103 (1,03%)"
+MDC,2016-08-17,14580,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.42,,,MDC-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 42%
+MEC,2016-09-21,14653,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.08,,,MEC-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 100:8
+MFS,2016-06-27,14730,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.1,10000,MFS-Phát hành quyền mua cho CĐHH tỷ lệ 10:1
+MGG,2017-07-26,14773,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.115,,"MGG-Thực hiện quyền mua cổ phiếu tỷ lệ 1:0,115"
+MHC,2016-10-17,14827,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.15,,,MHC-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 100:15
+MHL,2016-04-28,14845,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,MHL-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 10:1
+MKP,2016-01-21,14903,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,MKP-Tạm ứng cổ tức đợt 2 năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+MKV,2016-02-29,14927,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.859,10000,"MKV-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:8,59"
+MNB,2012-03-15,14984,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,MNB-Trả cổ tức năm 2011 bằng tiền
+MPT,2016-10-25,15059,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.12,,,MPT-Phát hành cổ phiếu trả cổ tức và phát hành cổ phiếu cho CĐHH
+NAF,2019-06-12,15520,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,NAF - Trả cổ tức năm 2018 bằng cổ phiếu tỷ lệ 15%
+NAG,2016-08-15,15531,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,300,,,,NAG-Trả cổ tức bằng tiền năm 2015 300 đồng/cổ phiếu
+NBB,2017-06-26,15663,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,NBB-Thực hiện quyền mua cổ phiếu phát hành thêm tỷ lệ 2:1
+NCS,2016-11-01,15813,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,NCS-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+NCS,2017-08-09,15817,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,NCS-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+ND2,2017-11-09,15873,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.155,10000,ND2-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1000:155
+NDX,2017-06-16,16012,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,NDX-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:1
+NFC,2016-06-10,16075,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,NFC-Phát hành cổ phiếu thưởng cho CĐHH tỷ lệ 2:1
+NGC,2016-03-24,16100,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,NGC-Tạm ứng cổ tức bằng tiền năm 2015 1000 đồng/cổ phiếu
+NHC,2016-03-10,16133,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,NHC-Trả cổ tức bằng tiền đợt cuối năm 2015 1000 đồng/cổ phiếu
+NKG,2016-01-29,16237,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.14,,,NKG-Phát hành cổ phiếu thưởng tỷ lệ 100:14
+NKG,2017-05-17,16240,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,NKG-Trả cổ tức bằng cổ phiếu năm 2015 và năm 2016
+NLG,2016-03-23,16260,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,473,,,,NLG-Tạm ứng cổ tức đợt 2/2015 bằng tiền mặt 473 đồng/cổ phiếu
+NLG,2018-02-27,16267,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,18000,NLG-Thực hiện quyền mua cổ phiếu tỷ lệ 5:1
+NT2,2016-04-20,16562,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.04,,,NT2-Phát hành cổ phiếu để trả cổ tức tỷ lệ 100:4
+NTP,2017-06-01,16704,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,NTP-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+NTW,2016-01-28,16762,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,NTW-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 2:1
+NTW,2017-06-29,16767,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3333333333,,,NTW-Phát hành cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 3:1
+ONE,2016-01-07,16948,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,ONE-Trả cổ tức bằng cổ phiếu và Phát hành cổ phiếu cho cổ đông hiện hữu
+ONE,2016-06-14,16950,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.12,,,ONE-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 100:12
+ONE,2017-08-24,16952,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,ONE-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:1
+OPC,2016-02-16,16976,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,OPC-Tạm ứng cổ tức đợt 2/2015 bằng tiền mặt 1.000 VND/ CP
+PAC,2016-06-22,17021,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,PAC-Trả cổ tức đợt 3 năm 2015 bằng tiền mặt 1.000VND/CP
+PBP,2016-06-03,17158,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.25,,,PBP-Phát hành cổ phiếu để trả cổ tức cho CĐHH tỷ lệ 4:1
+PC1,2015-10-07,17202,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,PCC1-Phát hành cổ phiếu cho CĐHH và phát hành cổ phiếu trả cổ tức năm 2014
+PDB,2017-07-17,17354,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,PDB-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:1
+PDR,2017-05-23,17417,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,PDR-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:1
+PEQ,2017-06-08,17486,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.25,,,PEQ-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu
+PET,2016-05-19,17509,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,PET-Trả cổ tức đợt 2 năm 2015 bằng tiền mặt 600VND/cổ phiếu
+PET,2016-09-27,17510,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,PET-Tạm ứng cổ tức năm 2016 bằng tiền mặt 500VND/CP
+PGN,2021-02-25,17637,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,PGN - Phát hành cổ phiếu trả cổ tức tỷ lệ 6%
+PGN,2021-11-12,17639,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.11,,,PGN - Phát hành cổ phiếu trả cổ tức tỷ lệ 11%
+PGN,2022-06-23,17641,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.12,,,PGN - Phát hành cổ phiếu trả cổ tức tỷ lệ 12%
+PGN,2024-01-26,17643,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.12,,,PGN - Phát hành cổ phiếu trả cổ tức tỷ lệ 12%
+PGS,2016-11-17,17650,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,PGS-Tạm ứng cổ tức đợt 2 năm 2016 bằng tiền
+PGV,2023-12-28,17699,cash_dividend,cash_dividend,needs_review,needs_review,0.4000,0.4,still_needs_review,,,,,"EVF - Niêm yết bổ sung 351,064,031 cổ phiếu"
+PHC,2017-07-03,17708,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.9,,,PHC-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:9
+PIC,2017-08-18,17869,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.04,,,PIC-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 4%
+PIV,2016-01-21,17932,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,11.5,10000,PIV-phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 100:1150
+PIV,2017-08-29,17937,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,PIV-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 5%
+PJC,2016-03-14,17950,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1200,,,,PJC-Tạm ứng cổ tức bằng tiền năm 2015 1200 đồng/cổ phiếu
+PJC,2016-07-11,17953,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,PJC-Trả cổ phiếu thưởng cho CĐHH tỷ lệ 2:1
+PJT,2017-02-16,18008,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.42,10000,PJT-Thực hiện quyền mua cổ phiếu phát hành thêm tỷ kệ 100:42
+PMC,2016-03-22,18140,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1400,,,,PMC-Trả cổ tức bằng tiền phần còn lại năm 2015 1400 đồng/cổ phiếu
+PNJ,2016-06-01,18352,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,PNJ-Trả cổ tức đợt 2 năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+PNT,2016-07-29,18409,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,300,,,,PNTECHCONS (PNT)-Trả cổ tức của năm 2015 bằng tiền mặt 300 đồng/cổ phiếu
+POS,2013-04-17,18459,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1250,,,,PTSC-Trả cổ tức năm 2012 bằng tiền mặt 1.250 VND/CP
+POT,2016-05-19,18485,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,800,,,,POT-Trả cổ tức năm 2015 bằng tiền mặt 800VND/cổ phiếu
+PPC,2016-05-18,18544,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,2500,,,,PPC-Trả cổ tức năm 2015 bằng tiền mặt 2.500VND/cổ phiếu
+PRC,2016-02-15,18724,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,PRC-Tạm ứng cổ tức bằng tiền năm 2015
+PRE,2015-08-31,18752,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,900,,,,PVIRE-Tạm ứng cổ tức đợt 1 năm 2015 bằng tiền mặt 900VND/cổ phiếu
+PSL,2016-06-27,18912,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,PSL-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 2:1
+PTB,2016-02-23,18999,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,10000,PTB-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 5:1
+PTB,2018-03-14,19006,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,35000,PTB-Phát hành cổ phiếu cho CĐHH tỷ lệ 5:1
+PTH,2017-05-19,19109,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,PTH-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+PXS,2016-05-26,19675,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,300,,,,PXS-Trả cổ tức còn lại năm 2015 bằng tiền mặt 300VND/cổ phiếu
+QNS,2009-07-09,19811,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,QNSC-Tạm ứng cổ tức đợt 2 năm 2008 bằng tiền mặt 500VND/cổ phiếu
+QNS,2010-03-10,19813,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5,,,QNSC-Phát hành cổ phiếu để trả cổ tức năm 2009 cho cổ đông hiện hữu tỷ lệ 50%
+QNS,2010-06-30,19815,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,QNSC-Tạm ứng cổ tức năm 2010 bằng tiền mặt 1.000VND/cổ phiếu
+QNS,2011-01-15,19816,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,QNSC-Tạm ứng cổ tức đợt 2 năm 2010 bằng tiền mặt 500VND/cổ phiếu
+QNS,2011-12-20,19818,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,QNSC-Tạm ứng cổ tức đợt 2 năm 2011 bằng tiền mặt 500VND/cổ phiếu
+QNS,2012-04-14,19820,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,QNSC-Trả cổ tức còn lại năm 2011 bằng tiền mặt 1.500VND/cổ phiếu
+QNS,2012-04-20,19821,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,1,,,QNSC-Phát hành cổ phiếu để trả cố tức năm 2011
+QNS,2012-12-18,19823,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,QNSC-Tạm ứng cổ tức đợt 2 năm 2012 bằng tiền mặt 1.000VND/cổ phiếu
+QNS,2014-05-15,19828,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.2,,,QNSC-Phát hành cổ phiếu trả cổ tức năm 2013 tỷ lệ 5:1
+QNS,2016-05-19,19832,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.3,,,QNSC (QNS)-Trả cổ tức năm 2015 bằng cổ phiếu tỷ lệ 10:3
+QNS,2017-05-03,19837,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3,,,QNS-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 10:3
+QST,2016-03-14,19978,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1200,,,,QST-Tạm ứng cổ tức bằng tiền năm 2015 1200 đồng/cổ phiếu
+QTP,2013-06-20,20023,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,QNTPC-Trả cổ tức năm 2012 bằng tiền mặt 500VND/cổ phiếu
+RCC,2010-12-31,20117,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.1,20000,RCC-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:1
+RCL,2016-02-25,20162,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,800,,,,RCL-Tạm ứng cổ tức bằng tiền đợt 1 năm 2015
+RCL,2016-07-20,20165,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,15000,RCL-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+RDP,2016-01-21,20193,stock_dividend,bonus_issue,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.1428571428571428571428571429,,,RDP-Phát hành cổ phiếu tăng vốn từ nguồn vốn chủ sở hữu tỷ lệ 7:1
+RDP,2016-08-23,20195,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0,10000,RDP-Phát hành cổ phiếu ra công chúng
+REE,2016-02-26,20213,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,REE-Trả cổ tức đợt 1 năm 2015 bằng tiền mặt
+REE,2016-05-11,20215,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.15,,,REE-Phát hành cổ phiếu trả cổ tức năm 2015
+S12,2014-10-29,20290,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,300,,,,Trả cổ tức bằng tiền mặt
+S55,2018-03-13,20345,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.67,15000,"S55- Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:0,67"
+S74,2016-06-14,20374,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.08,,,S74-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 100:8
+SAB,2008-03-31,20406,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,SBCO-Công ty Cổ phần Bia Sài Gòn - Miền Tây tạm ứng cổ tức đợt 2 năm 2007
+SAV,2016-03-11,20563,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,SAV-Phát hành cổ phiếu tăng vốn điều lệ từ nguồn vốn chủ sở hữu tỷ lệ 6%
+SAV,2016-10-06,20565,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,SAV-Phát hành cổ phiếu tăng vốn điều lệ từ nguồn vốn chủ sở hữu tỷ lệ 100:10
+SAV,2017-06-20,20567,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.1,,SAV-Phát hành cổ phiếu từ nguồn vốn chủ sở hữu tỷ lệ 10%
+SBD,2017-06-22,20652,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.03,,,SBD-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 3%
+SCD,2016-03-07,20861,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,900,,,,SCD-Trả cổ tức năm 2015 bằng tiền mặt 900VND/cổ phiếu
+SCD,2016-05-24,20863,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,600,,,,SCD-Trả cổ tức bổ sung năm 2015 bằng tiền mặt 600VND/cổ phiếu
+SCR,2016-12-16,20952,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.05,,,"SCR-Phát hành cổ phiếu thưởng do thực hiện tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 01 : 0,05"
+SCR,2018-04-13,20957,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,10000,SCR-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:2
+SD6,2016-07-29,21067,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,SD6-Trả cổ tức đợt 1/2015 1000 đồng/cổ phiếu
+SGH,2016-09-22,21603,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,2.5,10000,SGH-Phát hành cổ phiếu cho CĐHH tỷ lệ 10:25
+SGN,2017-07-05,21637,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,SGN-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+SGR,2016-04-08,21676,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1400,,,,SGR-Trả cổ tức bằng tiền năm 2014 1400 đồng/cổ phiếu
+SGR,2016-09-27,21678,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.5,,,SGR-Trả cổ phiếu thưởng cho CĐHH tỷ lệ 2:1
+SGR,2017-06-23,21681,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1,,,SGR-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1
+SHB,2018-01-11,21760,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.075,,,"SHB-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 7,5%"
+SHB,2020-02-04,21764,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.25,10000,"SHB-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 4:1, 10.000 Đồng/cổ phiếu"
+SHN,2017-11-29,21852,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,SHN-Trả cổ tức bằng cổ phiếu tỷ lệ 5%
+SJ1,2016-07-21,22023,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.1,,,SJ1-Phát hành cổ phiếu trả cổ tức và phát hành cổ phiếu thưởng
+SJ1,2017-07-28,22026,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1.06,,,SJ1-Trả cổ tức bằng cổ phiếu và phát hành cổ phiếu cho cổ đông hiện hữu
+SJE,2016-12-23,22080,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,SJE-Tạm ứng cổ tức bằng tiền đợt 1 năm 2016 1000 đồng/cổ phiếu
+SLS,2018-03-16,22248,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,SLS-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu tỷ lệ 20%
+SMC,2016-09-14,22325,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,SMC-Tạm ứng cổ tức đợt 1 năm 2016 bằng tiền mặt 500VND/CP
+SMT,2016-09-20,22376,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.22,14000,SMT-Phát hành cổ phiếu cho CĐHH tỷ lệ 100:22
+SPC,2016-03-17,22470,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,SPC-Tạm ứng cổ tức bằng tiền đợt 1 năm 2015 1000 đồng/cổ phiếu
+SRA,2020-11-05,22587,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.4,,,SRA - Phát hành cổ phiếu trả cổ tức tỷ lệ 100:40
+SSI,2021-09-08,95,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.1666666666666666666666666667,10000,SSI - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 6:1
+SSM,2016-03-18,22761,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,900,,,,SSM-Tạm ứng cổ tức bằng tiền năm 2015 900 đồng/cổ phiếu
+ST8,2016-06-07,22789,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.2,,,ST8-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu kết hợp với chia cổ phiếu quỹ
+STG,2016-08-01,22861,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.04,,,STG-Phát hành thêm cổ phiếu
+STK,2016-06-01,22884,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,STK-Phát hành cổ phiếu cho cổ đông hiện hữu
+STP,2016-10-20,22910,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.14999,,,STP-Trả cổ phiếu thưởng cho CĐHH tỷ lệ 100.000:14.999
+SVT,2016-06-23,23045,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,SVT-Trả cổ tức năm 2015 bằng cổ phiếu tỷ lệ 100:10
+TA9,2015-07-24,23191,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.25,,,Phát hành cổ phiếu
+TA9,2016-05-04,23193,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.25,,,TA9-Phát hành cổ phiếu cho CĐHH
+TBD,2016-06-14,23308,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.45,,,TBD-Phát hành cổ phiếu thưởng cho CĐHH tỷ lệ 100:45
+TBD,2017-09-22,23311,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.7956,,,"TBD-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 100:79,56"
+TCB,2017-10-09,23363,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.0978,30000,TCB-Thực hiện quyền mua cổ phiếu phát hành cho cổ đông hiện hữu tỷ lệ 10.000:978
+TCD,2017-07-05,23380,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.06,,,TCD-Trả cổ tức bằng cổ phiếu năm 2016 tỷ lệ 6%
+TCL,2016-03-09,23466,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,TCL-Tạm ứng cổ tức năm 2015 bằng tiền mặt 1.500VND/cổ phiếu
+TCM,2016-02-18,23492,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,TCM-Tạm ứng cổ tức năm 2015 bằng tiền mặt 500VND/cổ phiếu
+TCT,2016-04-14,23567,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,TCT-Tạm ứng cổ tức năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+TDC,2016-06-09,23649,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,TDC-Trả cổ tức năm 2015 bằng tiền mặt 1.000VND/CP
+TDH,2016-01-20,23698,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,12500,TDH-Thực hiện quyền mua cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+TDH,2016-06-13,23702,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.15,,,TDH-Phát hành cổ phiếu tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 100:15
+TDM,2017-06-22,23724,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.87,,TDM-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 100:87
+TEG,2017-07-11,23846,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,TEG-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:2
+THG,2016-10-06,23996,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,THG-Phát hành cổ phiếu thưởng và thực hiện quyền mua cổ phiếu
+TID,2018-05-10,24179,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2339537869061024119167954891,10000,"TID-Phát hành cổ phiếu cho CĐHH tỷ lệ 4,2743484225:1"
+TIG,2016-10-07,24211,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,TIG-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 10:1
+TIG,2017-08-01,24213,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,TIG-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 20:1
+TIP,2016-05-11,24239,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,TIP- Trả cổ tức đợt 2 năm 2015 bằng tiền
+TIX,2016-11-24,24285,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,TIX-Tạm ứng cổ tức đợt 2 năm 2016 bằng tiền mặt 1.000VND/CP
+TIX,2017-06-27,24288,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.05,20000,TIX-Thực hiện quyền mua cổ phiếu tỷ lệ 100:5
+TJC,2016-08-26,24325,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,800,,,,TJC-Trả cổ tức bằng tiền năm 2015 800 đồng/cổ phiếu
+TKC,2016-10-24,24359,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,TKC-Trả cổ tức năm 2015 bằng tiền mặt 500VND/CP
+TMC,2016-05-11,24529,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,700,,,,TMC-Trả cổ tức bằng tiền tỷ lệ 7%
+TMT,2016-06-01,24656,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.05,,,TMT-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 100:5
+TMT,2016-09-29,24657,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.1,,,TMT-Tạm ứng cổ tức năm 2016 bằng cổ phiếu tỷ lệ 100:10
+TNA,2016-02-24,24734,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,TNA-Tạm ứng cổ tức đợt 2 năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+TNA,2016-06-02,24737,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.275,,,"TNA-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 4:1,1"
+TNC,2016-07-22,24778,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,500,,,,TNC-Trả cổ tức năm 2015 bằng tiền tỷ lệ 500VND/CP
+TNG,2016-08-15,24801,bonus_issue,stock_dividend,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.1,,,TNG-Phát hành thêm cổ phiếu
+TNG,2017-06-29,24803,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,TNG-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:2
+TNI,2016-12-06,24854,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.05,,,TNI-Phát hành cổ phiếu trả cổ tức năm 2015 tỷ lệ 20:1
+TNI,2018-01-09,24858,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1.5,10000,"TNI-Thực hiện quyền mua cổ phiếu phát hành thêm tỷ lệ 1:1,5"
+TOP,2016-06-16,24938,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1.6,10000,TOP-Phát hành cổ phiếu trả CĐHH tỷ lệ 10:16
+TPP,2017-06-12,25047,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.515,,,TPP-Phát hành cổ phiếu trả cổ tức và phát hành cổ phiếu thưởng cho cổ đông hiện hữu
+TPS,2017-09-05,25066,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,2.125,,"TPS-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2,125"
+TRA,2016-06-10,25141,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.4,,,TRA-Phát hành cổ phiếu thưởng do tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 10:4
+TRT,2018-01-29,25230,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,TRT-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 100%
+TTB,2016-09-16,25374,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,TTB-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+TTB,2017-08-03,25376,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,TTB-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu
+TTC,2016-03-16,25388,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,TTC-Trả cổ tức bằng tiền năm 2015 1000 đồng/cổ phiếu
+TTG,2016-08-11,25476,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,150,,,,TTG-Trả cổ tức năm 2015 bằng tiền 150/CP
+TTH,2016-12-28,25492,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3,,,TTH-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 30%
+TTH,2017-09-25,25495,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3,,,TTH-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 30%
+TTH,2017-09-25,25496,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1,,,TTH-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:1
+TTZ,2018-02-27,25586,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.03,,,TTZ-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 3%
+TV2,2018-03-19,25646,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1,,,TV2-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 100%
+TV2,2018-09-24,25647,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,TV2-Phát hành cổ phiếu trả cổ tức tỷ lệ 5%
+TV3,2017-06-15,25671,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2,,,TV3-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu tỷ lệ 20%
+TV3,2018-01-23,25673,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.7,,,TV3-Phát hành cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 70%
+TV4,2018-02-21,25703,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.085,,,"TV4-Trả cổ phiếu thưởng cho cổ đông hiện hữu tỷ lệ 8,5%"
+TVA,2017-12-06,25735,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,3,10000,TVA-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:3
+TVC,2016-08-26,25780,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,TVC-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+TVC,2017-07-18,25782,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.085,,,"TVC-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 8,5%"
+TVC,2021-07-16,25789,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,TVC - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+TVS,2016-02-02,25892,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,TVS-Tạm ứng cổ tức năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+TXM,2016-03-10,25968,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,400,,,,TXM-Tạm ứng cổ tức bằng tiền năm 2015 400 đồng/cổ phiếu
+UIC,2016-05-24,26078,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1500,,,,UIC-Trả cổ tức năm 2015 bằng tiền mặt 1.500VND/cổ phiếu
+UNI,2016-05-30,26124,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.08,,,UNI-Phát hành cổ phiếu thưởng cho cổ đông hiện hữu
+V21,2016-07-29,26246,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.2575,,,V21-Phát hành thêm cổ phiếu
+VAF,2016-07-14,26267,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.3,,,VAF-Phát hành cổ phiếu thưởng tỷ lệ 10:3
+VBC,2017-07-06,26337,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,1.5,,,VBC-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 150%
+VC1,2017-10-17,26390,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.6216,,,VC1-Trả cổ phiếu thưởng cho cổ đông hiện hữu
+VC2,2016-07-19,26405,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.25,,,VC2-Phát hành cổ phiếu thưởng cho CĐHH tỷ lệ 4:1
+VC3,2017-04-11,26430,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.29,,,VC3-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 29%
+VC7,2016-11-23,26477,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.375,,,VC7-Phát hành cổ phiếu thưởng cho CĐHH tỷ lệ 8:3
+VCC,2016-12-08,26566,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,VCC-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+VCP,2018-07-17,26706,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,10000,"VCP-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:0,2"
+VCS,2016-05-11,26742,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,4.001600640256102440976390556,,,VCS-Chia cổ phiếu thưởng cho CĐHH từ nguồn cổ phiếu quỹ
+VCS,2016-10-03,26744,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.007005246929950532949178935022,,,VCS-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 52.999.251:7.000.749
+VDL,2016-07-14,26829,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.18,,,VDL-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 100:18
+VDN,2016-02-22,26845,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,10000,VDN-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 2:1
+VDP,2016-03-22,26867,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,VIDIPHA (VDP)-Tạm ứng cổ tức bằng tiền đợt 2/2015 1000 đồng/cổ phiếu
+VDS,2017-11-16,26900,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3,10000,VDS-Thực hiện quyền mua cổ phiếu tỷ lệ 10:3
+VE9,2016-07-04,27018,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.08,,,VE9-Trả cổ tức bằng cổ phiếu cho CĐHH tỷ lệ 100:8
+VFG,2016-01-12,27122,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,VFG-Tạm ứng chi trả cổ tức đợt 2 năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+VFG,2016-05-04,27124,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,VFG-Trả cổ tức đợt 3 năm 2015 bằng tiền mặt 1.000VND/cổ phiếu
+VGI,2015-06-10,27243,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1000,,,,VTGI-Trả cổ tức năm 2014 bằng tiền mặt 1.000VND/cổ phiếu
+VHL,2017-07-11,27477,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.5625,,,VHL-Phát hành cổ phiếu cho cổ đông hiện hữu
+VIC,2016-06-27,27541,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.11,,,VIC-Phát hành cổ phiếu trả cổ tức năm 2015 và Q1/2016 tỷ lệ 1.000:110
+VIC,2016-09-15,27542,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.225,,,VIC-Phát hành cổ phiếu thưởng do tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 1.000:225
+VIN,2016-04-14,27642,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,800,,,,VIN-Trả cổ tức bằng tiền năm 2015 800 đồng/cổ phiếu
+VIT,2017-08-23,27707,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3,,,VIT-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:3
+VIX,2016-06-09,27741,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.05,,,VIX-Phát hành cổ phiếu trả cổ tức cho CĐHH tỷ lệ 20:1
+VIX,2017-06-08,27743,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.05,,,VIX-Trả cổ tức bằng cổ phiếu cho cổ đông hiện hữu tỷ lệ 20:1
+VKC,2016-08-01,27791,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5384615384615384615384615385,12000,VKC-Phát hành cổ phiếu cho CĐHH tỷ lệ 13:7
+VLC,2016-12-19,27848,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,650,,,,VLC-Trả cổ tức bằng tiền năm 2015 650 đồng/cổ phiếu
+VMC,2018-08-17,27961,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,1,10000,VMC-Phát hành cổ phiếu cho CĐHH tỷ lệ 1:1
+VNC,2016-04-11,28074,cash_dividend,cash_dividend,needs_review,parsed,0.4000,0.95,recovered,1300,,,,VNC-Trả cổ tức bằng tiền đợt 2 năm 2015 1300 đồng/cổ phiếu
+VND,2018-02-27,28107,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3333333333333333333333333333,10000,VND-Chào bán cổ phiếu cho cổ đông hiện hữu tỷ lệ 3:1
+VND,2018-02-27,28108,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,VND-Phát hành cổ phiếu trả cổ tức cho cổ đông hiện hữu tỷ lệ 100:10
+VNF,2018-10-03,28155,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.5,20000,VNF-Phát hành cổ phiếu cho CĐHH tỷ lệ 2:1
+VNF,2021-01-20,28161,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,2,10000,VNF - Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 1:2
+VNG,2017-02-02,28175,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,4.785,10000,"VNG-Thực hiện quyền mua cổ phiếu tỷ lệ thực hiện 1:4,785"
+VNM,2016-08-19,28256,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.2,,,VNM-Phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 5:1
+VNR,2021-07-14,28324,rights_issue,bonus_issue,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.15,,,VNR - Phát hành cổ phiếu thưởng tỷ lệ 100:15
+VNR,2023-10-19,28330,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,VNR - Phát hành cổ phiếu trả cổ tức tỷ lệ 10%
+VNR,2024-12-11,28333,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,VNR - Phát hành cổ phiếu trả cổ tức tỷ lệ 10%
+VNR,2025-07-21,28337,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.1,,,VNR - Phát hành cổ phiếu trả cổ tức tỷ lệ 10%
+VPH,2016-10-14,28535,stock_dividend,bonus_issue,needs_review,parsed,0.4000,0.95,recovered_type_changed,,0.15,,,VPH-Phát hành cổ phiếu để tăng vốn điều lệ từ nguồn vốn chủ sở hữu tỷ lệ 100:15
+VPH,2017-10-31,28537,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.2,10000,VPH-Thực hiện quyền mua cổ phiếu phát hành thêm tỷ lệ 5:1
+VPR,2018-02-22,28575,rights_issue,stock_dividend,needs_review,parsed,0.3500,0.95,recovered_type_changed,,0.3,,,VPR-Phát hành cổ phiếu cho cổ đông hiện hữu tỷ lệ 10:3
+VQC,2016-06-17,28635,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.8,,,VQC-Trả cổ phướng thưởng cho CĐHH tỷ lệ 5:4
+VRC,2017-09-12,28662,rights_issue,rights_issue,needs_review,needs_review,0.3500,0.35,still_needs_review,,,0.7,,"VRC-Phát hành quyền mua cổ phiếu tỷ lệ 1:0,7"
+VTP,2016-08-11,29127,stock_dividend,stock_dividend,needs_review,parsed,0.4000,0.95,recovered,,0.258,,,VTP-Trả cổ tức năm 2015 bằng cổ phiếu tỷ lệ 1.000:258
+VWS,2016-09-27,29284,bonus_issue,bonus_issue,needs_review,parsed,0.4000,0.95,recovered,,0.2,,,VWS- Phát hành cổ phiếu thưởng do thực hiện tăng vốn cổ phần từ nguồn vốn chủ sở hữu tỷ lệ 100:20
+XMC,2016-12-23,29566,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.3333333333333333333333333333,10000,XMC-Phát hành cổ phiếu thực hiện quyền mua cổ phiếu tỷ lệ 3:1
+XMC,2018-01-16,29569,rights_issue,rights_issue,needs_review,parsed,0.3500,0.95,recovered,,,0.25,10000,XMC-Phát hành cổ phiếu thực hiện quyền mua cổ phiếu tỷ lệ 4:1

@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg16-bookworm
+    environment:
+      POSTGRES_DB: tradingweb_knowledge
+      POSTGRES_USER: tradingweb_knowledge
+      POSTGRES_PASSWORD: local-knowledge-only
+    ports:
+      - "127.0.0.1:15433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tradingweb_knowledge -d tradingweb_knowledge"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - tradingweb_knowledge_pg16:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  tradingweb_knowledge_pg16:

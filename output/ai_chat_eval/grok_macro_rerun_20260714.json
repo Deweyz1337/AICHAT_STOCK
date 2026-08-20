@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:31:53.336695+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-grok-4-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "pass_rate": 0.0
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "macro_vnindex",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APIConnectionError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    }
+  ]
+}

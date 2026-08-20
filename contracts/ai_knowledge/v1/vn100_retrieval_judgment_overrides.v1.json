@@ -1,0 +1,111 @@
+{
+  "schema": "ai-knowledge-retrieval-judgment-overrides/v1",
+  "dataset_id": "vn100-r2-manual-recall-audit-20260723",
+  "description": "Owner-approved corrections for wrong-page and incomplete multi-page judgments found during the 28-case recall audit.",
+  "status": "owner_authorized_simulation_correction",
+  "acceptance_eligible": false,
+  "acceptance_promoted": false,
+  "source_root": "D:\\Q126_25Y_24Y_vn100 audited",
+  "review_method": "Manual source-page inspection using Markdown page markers and formal financial-statement headings.",
+  "overrides": [
+    {
+      "query_id": "batch-01-bmp-2024-12-31-9c966faccb41-2",
+      "expected_document_version_id": "sha256:9c966faccb41f1d8ea18f386de71e8aa71d797b6e100ace2bf29f7b73060d4c5",
+      "expected_old_relevant_pages": [7],
+      "relevant_pages": [7, 8, 9, 10],
+      "source_output_file": "BMP__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "evidence": "Pages 7-10 are the four-page consolidated balance sheet. A broad financial-position query must not treat pages 8-10 as false positives."
+    },
+    {
+      "query_id": "batch-02-cts-2025-12-31-8718cf975ae5-1",
+      "expected_document_version_id": "sha256:8718cf975ae535abe1f7b95eb4bf7b0212fb795244952a85082fd105f9464a55",
+      "expected_old_relevant_pages": [2],
+      "relevant_pages": [13, 14, 15],
+      "source_output_file": "CTS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+      "evidence": "Pages 13-15 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ (Mẫu B03b-CTCK); page 2 is the table of contents."
+    },
+    {
+      "query_id": "batch-03-dxg-2024-12-31-a91b6eaff2b2-2",
+      "expected_document_version_id": "sha256:a91b6eaff2b2c7759835b5ad37dab94e3be8d391915645127a34b3d281f4d276",
+      "expected_old_relevant_pages": [14],
+      "relevant_pages": [12, 13],
+      "source_output_file": "DXG__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "evidence": "Pages 12-13 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ HỢP NHẤT; page 14 starts the financial-statement notes."
+    },
+    {
+      "query_id": "batch-03-dxs-2024-12-31-43eabb028583-2",
+      "expected_document_version_id": "sha256:43eabb02858380e13d7989daf7b8f891c5db1b9b3c8ba13721e28055c080441e",
+      "expected_old_relevant_pages": [17],
+      "relevant_pages": [15, 16],
+      "source_output_file": "DXS__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "evidence": "Pages 15-16 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ HỢP NHẤT; page 17 starts the financial-statement notes."
+    },
+    {
+      "query_id": "batch-04-hag-2026-03-31-28c6453d35d2-1",
+      "expected_document_version_id": "sha256:28c6453d35d21daf45954143879975c915dad3e8cf6e5a1e8382b4cb15e314af",
+      "expected_old_relevant_pages": [11],
+      "relevant_pages": [9, 10],
+      "source_output_file": "HAG__2026-03-31__HN__QUARTERLY.md",
+      "evidence": "Pages 9-10 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ HỢP NHẤT GIỮA NIÊN ĐỘ; page 11 starts the notes."
+    },
+    {
+      "query_id": "batch-05-hpg-2024-12-31-062d424c9698-1",
+      "expected_document_version_id": "sha256:062d424c96985f94451fc5bea33aaa9778114200fddea4419a957479bd662c79",
+      "expected_old_relevant_pages": [3],
+      "relevant_pages": [13, 14],
+      "source_output_file": "HPG__2024-12-31__HN__ANNUAL_AUDITED.md",
+      "evidence": "Pages 13-14 carry the consolidated cash-flow statement; page 3 is the board report."
+    },
+    {
+      "query_id": "batch-06-nt2-2026-03-31-fa512854e95a-2",
+      "expected_document_version_id": "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846",
+      "expected_old_relevant_pages": [11],
+      "relevant_pages": [9, 10],
+      "source_output_file": "NT2__2026-03-31__SINGLE__QUARTERLY.md",
+      "evidence": "Pages 9-10 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ and its continuation; page 11 starts the notes."
+    },
+    {
+      "query_id": "batch-06-msn-2025-12-31-103e0e4441e4-2",
+      "expected_document_version_id": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad",
+      "expected_old_relevant_pages": [9],
+      "relevant_pages": [9, 10, 11, 12],
+      "source_output_file": "MSN__2025-12-31__HN__ANNUAL_AUDITED.md",
+      "evidence": "Pages 9-12 are the four-page consolidated balance sheet. Pages 10-12 are relevant to the same broad financial-position query."
+    },
+    {
+      "query_id": "batch-08-ssb-2026-03-31-830575700763-2",
+      "expected_document_version_id": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+      "expected_old_relevant_pages": [11],
+      "relevant_pages": [9, 10],
+      "source_output_file": "SSB__2026-03-31__HN__QUARTERLY.md",
+      "evidence": "Pages 9-10 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ HỢP NHẤT GIỮA NIÊN ĐỘ; page 11 starts the notes."
+    },
+    {
+      "query_id": "batch-10-vix-2026-03-31-0fe227276104-1",
+      "expected_document_version_id": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9",
+      "expected_old_relevant_pages": [5],
+      "relevant_pages": [16, 17, 18],
+      "source_output_file": "VIX__2026-03-31__SINGLE__QUARTERLY.md",
+      "evidence": "Pages 16-17 carry BÁO CÁO LƯU CHUYỂN TIỀN TỆ and page 18 carries the customer brokerage/entrustment cash-flow section; page 5 is the table of contents."
+    }
+  ],
+  "statement_scope_overrides": [
+    {"query_id": "batch-01-baf-2024-12-31-d39e058842f2-2", "expected_document_version_id": "sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4", "expected_old_relevant_pages": [8], "relevant_pages": [8, 9, 10], "source_output_file": "BAF__2024-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 8-10 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-01-bvh-2025-12-31-8b9ba48f1d17-2", "expected_document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e", "expected_old_relevant_pages": [11], "relevant_pages": [10, 11, 12, 13], "source_output_file": "BVH__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 10-13 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-02-cii-2025-12-31-2272a323b339-2", "expected_document_version_id": "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8", "expected_old_relevant_pages": [7], "relevant_pages": [7, 8, 9], "source_output_file": "CII__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 7-9 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-02-cii-2026-03-31-3670d367c500-2", "expected_document_version_id": "sha256:3670d367c500bddbb9dd473f34a6efd9be2127a208faafbc2a8329084e4c3d00", "expected_old_relevant_pages": [4], "relevant_pages": [4, 5, 6], "source_output_file": "CII__2026-03-31__HN__QUARTERLY.md", "evidence": "Pages 4-6 are the contiguous formal consolidated financial-position statement."},
+    {"query_id": "batch-02-ctd-2025-09-30-130133895cec-2", "expected_document_version_id": "sha256:130133895cec4494c3d4a9cf6c1d385536693103b54ddef09ab31139b38cc63b", "expected_old_relevant_pages": [5], "relevant_pages": [4, 5, 6, 7], "source_output_file": "CTD__2025-09-30__HN__QUARTERLY.md", "evidence": "Pages 4-7 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-03-dxs-2025-12-31-2e7a93e1c7f2-2", "expected_document_version_id": "sha256:2e7a93e1c7f2b52ab5af4dd7d7285962b7ea60c9208c94fe3af5051e6a334f9e", "expected_old_relevant_pages": [12], "relevant_pages": [12, 13, 14], "source_output_file": "DXS__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 12-14 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-06-nlg-2026-03-31-9ca49d98aa2f-2", "expected_document_version_id": "sha256:9ca49d98aa2f68d014f21d49827dfbfee1b698f007e1203a5157747f12c7a412", "expected_old_relevant_pages": [3], "relevant_pages": [3, 4, 5], "source_output_file": "NLG__2026-03-31__HN__QUARTERLY.md", "evidence": "Pages 3-5 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-06-nvl-2025-12-31-67417db953c9-2", "expected_document_version_id": "sha256:67417db953c965cbd9695d5bd9916ca254a8987561912abd084253cffe47bcec", "expected_old_relevant_pages": [13], "relevant_pages": [13, 14, 15, 16], "source_output_file": "NVL__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 13-16 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-07-ree-2024-12-31-3e8a44b0c871-2", "expected_document_version_id": "sha256:3e8a44b0c871e8bb8d2b30609ae1d1b533e8fe8e4dd2c024214cca607e51d87b", "expected_old_relevant_pages": [9], "relevant_pages": [9, 10, 11], "source_output_file": "REE__2024-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 9-11 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-07-ree-2025-12-31-43bf5ce1be84-1", "expected_document_version_id": "sha256:43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58", "expected_old_relevant_pages": [9], "relevant_pages": [9, 10, 11], "source_output_file": "REE__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 9-11 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-08-ssi-2024-12-31-6b4065d5cb71-1", "expected_document_version_id": "sha256:6b4065d5cb71cfaad2e04d0902d916c4f040dad024559a6923e87df3dfd751fa", "expected_old_relevant_pages": [16], "relevant_pages": [16, 17, 18], "source_output_file": "SSI__2024-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 16-18 are the contiguous formal consolidated results statement."},
+    {"query_id": "batch-09-vcb-2026-03-31-28944ec52d73-2", "expected_document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980", "expected_old_relevant_pages": [43], "relevant_pages": [5, 6, 7], "source_output_file": "VCB__2026-03-31__HN__QUARTERLY.md", "evidence": "Pages 5-7 are the formal consolidated financial-position statement; page 43 is a note table."},
+    {"query_id": "batch-09-vci-2024-12-31-14ec9d059626-1", "expected_document_version_id": "sha256:14ec9d059626ce87760bfe89da5afc8d30c6eb8582b84fa15c925e106902ba73", "expected_old_relevant_pages": [13], "relevant_pages": [13, 14, 15], "source_output_file": "VCI__2024-12-31__SINGLE__ANNUAL_AUDITED.md", "evidence": "Pages 13-15 are the contiguous formal securities-company results statement."},
+    {"query_id": "batch-09-vic-2024-12-31-3cbeac5725d5-2", "expected_document_version_id": "sha256:3cbeac5725d5184660858da6e80a2ec4967a9edc68b95a87a04cba655db48c7c", "expected_old_relevant_pages": [9], "relevant_pages": [9, 10, 11, 12], "source_output_file": "VIC__2024-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 9-12 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-10-vpi-2025-12-31-5ee9ff53399e-2", "expected_document_version_id": "sha256:5ee9ff53399ee97dd3a2d4d6f0a4bf806bd36e14a96e3693a9539584cf914fba", "expected_old_relevant_pages": [9], "relevant_pages": [9, 10, 11, 12], "source_output_file": "VPI__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 9-12 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-10-vsc-2024-12-31-7d348dc67015-2", "expected_document_version_id": "sha256:7d348dc67015e54fd6ae9b4a66b7dd26fb529a7208dcf3e262c6302a05c4205f", "expected_old_relevant_pages": [10], "relevant_pages": [10, 11], "source_output_file": "VSC__2024-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 10-11 are the contiguous formal consolidated balance sheet."},
+    {"query_id": "batch-10-vsc-2025-12-31-02a3ca63035b-2", "expected_document_version_id": "sha256:02a3ca63035b2858d15d1debf9657274ec1b64ffad09b35c29c2ed895e6e879a", "expected_old_relevant_pages": [9], "relevant_pages": [9, 10], "source_output_file": "VSC__2025-12-31__HN__ANNUAL_AUDITED.md", "evidence": "Pages 9-10 are the contiguous formal consolidated balance sheet."}
+  ]
+}

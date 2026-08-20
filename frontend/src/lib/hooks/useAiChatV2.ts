@@ -1,0 +1,494 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import {
+    cancelChatV2Turn,
+    createChatV2Turn,
+    getChatV2Capabilities,
+    getChatV2Turn,
+    listChatV2ConversationTurns,
+    waitForChatV2Turn,
+    type ChatV2ApiError,
+    type ChatV2Capability,
+    type ChatV2Evidence,
+    type ChatV2Turn,
+    type ChatV2Locale,
+} from '../api/aiChatV2'
+
+export interface ChatV2Message {
+    id: string
+    role: 'user' | 'assistant'
+    text: string
+    status: 'streaming' | 'completed' | 'failed' | 'cancelled'
+    evidence: ChatV2Evidence[]
+    degradation: string | null
+}
+
+interface ChatV2Error {
+    code: string
+    message: string
+}
+
+interface PendingTurn {
+    turnId: string
+    conversationId?: string
+}
+
+interface TranscriptPointer {
+    conversationId: string
+}
+
+interface ChatOperation {
+    id: number
+    kind: 'hydrate' | 'send'
+    controller: AbortController
+    turnId: string | null
+    cancelRequested: boolean
+}
+
+const pendingTurnStorageKey = (locale: ChatV2Locale) => `ai_chat_v2_pending_turn:${locale}`
+const transcriptStorageKey = (locale: ChatV2Locale) => `ai_chat_v2_transcript:${locale}`
+
+function requestId(): string {
+    return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`
+}
+
+function asChatError(error: unknown): ChatV2Error {
+    const value = error as { code?: string; message?: string } | undefined
+    return { code: value?.code || 'INTERNAL_ERROR', message: value?.message || 'Không thể hoàn tất yêu cầu chat.' }
+}
+
+function isAbortError(error: unknown): boolean {
+    return (error as { name?: string } | null)?.name === 'AbortError'
+}
+
+function isTerminalTurn(turn: ChatV2Turn): boolean {
+    return turn.status === 'completed' || turn.status === 'failed' || turn.status === 'cancelled'
+}
+
+function messageStatusFromTurn(turn: ChatV2Turn): ChatV2Message['status'] {
+    if (turn.status === 'cancelled') return 'cancelled'
+    if (turn.status === 'failed') return 'failed'
+    if (turn.status === 'completed') return 'completed'
+    return 'streaming'
+}
+
+function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status']): ChatV2Message {
+    return {
+        id: turn.turn_id,
+        role: 'assistant',
+        text: turn.answer?.text || '',
+        status,
+        evidence: turn.evidence,
+        degradation: turn.answer?.degradation || null,
+    }
+}
+
+function messagesFromTurns(turns: ChatV2Turn[]): ChatV2Message[] {
+    return turns.flatMap((turn) => [
+        {
+            id: `server-user-${turn.turn_id}`,
+            role: 'user' as const,
+            text: turn.input_text || '',
+            status: 'completed' as const,
+            evidence: [],
+            degradation: null,
+        },
+        messageFromTurn(turn, messageStatusFromTurn(turn)),
+    ])
+}
+
+function readPendingTurn(locale: ChatV2Locale): PendingTurn | null {
+    try {
+        const raw = sessionStorage.getItem(pendingTurnStorageKey(locale))
+        if (!raw) return null
+        const value = JSON.parse(raw) as Partial<PendingTurn>
+        if (typeof value.turnId !== 'string' || !value.turnId) return null
+        const pending = {
+            turnId: value.turnId,
+            conversationId: typeof value.conversationId === 'string' && value.conversationId
+                ? value.conversationId
+                : undefined,
+        }
+        // Migrate the old shape, which also persisted the full prompt.
+        if ('userText' in value) writePendingTurn(locale, pending)
+        return pending
+    } catch {
+        return null
+    }
+}
+
+function writePendingTurn(locale: ChatV2Locale, turn: PendingTurn): void {
+    try {
+        sessionStorage.setItem(pendingTurnStorageKey(locale), JSON.stringify(turn))
+    } catch {
+        // Storage is an optional reconnect hint; the server remains authoritative.
+    }
+}
+
+function clearPendingTurn(locale: ChatV2Locale): void {
+    try {
+        sessionStorage.removeItem(pendingTurnStorageKey(locale))
+    } catch {
+        // Ignore unavailable browser storage.
+    }
+}
+
+function readTranscript(locale: ChatV2Locale): TranscriptPointer | null {
+    try {
+        const raw = sessionStorage.getItem(transcriptStorageKey(locale))
+        if (!raw) return null
+        const value = JSON.parse(raw) as { conversationId?: unknown }
+        if (typeof value.conversationId !== 'string' || !value.conversationId) return null
+        // Migrate legacy entries that included the complete transcript.
+        sessionStorage.setItem(transcriptStorageKey(locale), JSON.stringify({ conversationId: value.conversationId }))
+        return { conversationId: value.conversationId }
+    } catch {
+        return null
+    }
+}
+
+function writeTranscript(locale: ChatV2Locale, conversationId: string): void {
+    try {
+        // Do not persist prompts or answers in script-readable storage.  The
+        // owner-scoped conversation endpoint is the durable transcript source.
+        sessionStorage.setItem(transcriptStorageKey(locale), JSON.stringify({ conversationId }))
+    } catch {
+        // Storage is optional; a refresh can still recover from a pending turn.
+    }
+}
+
+function clearTranscript(locale: ChatV2Locale): void {
+    try {
+        sessionStorage.removeItem(transcriptStorageKey(locale))
+    } catch {
+        // Ignore unavailable browser storage.
+    }
+}
+
+export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null; locale?: ChatV2Locale }) {
+    const [capabilities, setCapabilities] = useState<ChatV2Capability[]>([])
+    const [capabilitiesLoading, setCapabilitiesLoading] = useState(true)
+    const [capabilitiesLocale, setCapabilitiesLocale] = useState<ChatV2Locale | null>(null)
+    const [messages, setMessages] = useState<ChatV2Message[]>([])
+    const [conversationId, setConversationId] = useState<string | undefined>()
+    const [activeTurnId, setActiveTurnId] = useState<string | null>(null)
+    const [error, setError] = useState<ChatV2Error | null>(null)
+    const [hydratedLocale, setHydratedLocale] = useState<ChatV2Locale | null>(null)
+    const [operationBusy, setOperationBusy] = useState(false)
+    const [pendingTurnId, setPendingTurnId] = useState<string | null>(null)
+    const operationRef = useRef<ChatOperation | null>(null)
+    const operationCounterRef = useRef(0)
+
+    const beginOperation = useCallback((kind: ChatOperation['kind'], replace = false): ChatOperation | null => {
+        if (operationRef.current && !replace) return null
+        operationRef.current?.controller.abort()
+        const operation: ChatOperation = {
+            id: ++operationCounterRef.current,
+            kind,
+            controller: new AbortController(),
+            turnId: null,
+            cancelRequested: false,
+        }
+        operationRef.current = operation
+        setOperationBusy(true)
+        return operation
+    }, [])
+
+    const isCurrentOperation = useCallback((operation: ChatOperation): boolean => operationRef.current === operation, [])
+
+    const finishOperation = useCallback((operation: ChatOperation): void => {
+        if (!isCurrentOperation(operation)) return
+        operationRef.current = null
+        setOperationBusy(false)
+        setActiveTurnId(null)
+    }, [isCurrentOperation])
+
+    const replaceAssistant = useCallback((message: ChatV2Message) => {
+        setMessages((current) => {
+            const index = current.findIndex((item) => item.id === message.id)
+            return index === -1 ? [...current, message] : current.map((item) => item.id === message.id ? message : item)
+        })
+    }, [])
+
+    const updateAssistantFromTurn = useCallback((turn: ChatV2Turn) => {
+        const status = messageStatusFromTurn(turn)
+        setMessages((current) => current.map((item) => {
+            if (item.id !== turn.turn_id) return item
+            const next = messageFromTurn(turn, status)
+            // A cancel_requested snapshot normally has no answer text yet;
+            // retain already-rendered tokens until the terminal snapshot.
+            return next.text ? next : { ...next, text: item.text }
+        }))
+    }, [])
+
+    const clearPendingIfTerminal = useCallback((turn: ChatV2Turn, pendingLocale: ChatV2Locale) => {
+        if (!isTerminalTurn(turn)) return
+        clearPendingTurn(pendingLocale)
+        setPendingTurnId((current) => current === turn.turn_id ? null : current)
+    }, [])
+
+    const enabled = capabilitiesLocale === locale && capabilities.some((capability) => capability.status === 'enabled')
+    const loading = capabilitiesLoading || capabilitiesLocale !== locale || hydratedLocale !== locale
+    const isStreaming = activeTurnId !== null
+    const canSend = enabled && !loading && !operationBusy && pendingTurnId === null
+
+    useEffect(() => {
+        let active = true
+        setCapabilitiesLoading(true)
+        setCapabilitiesLocale(null)
+        setCapabilities([])
+        void getChatV2Capabilities(locale)
+            .then((items) => {
+                if (!active) return
+                setCapabilities(items)
+                setCapabilitiesLocale(locale)
+            })
+            .catch((cause) => {
+                if (!active) return
+                setCapabilities([])
+                setCapabilitiesLocale(locale)
+                setError(asChatError(cause))
+            })
+            .finally(() => {
+                if (active) setCapabilitiesLoading(false)
+            })
+        return () => { active = false }
+    }, [locale])
+
+    useEffect(() => {
+        const operation = beginOperation('hydrate', true)
+        if (!operation) return undefined
+
+        setHydratedLocale(null)
+        setActiveTurnId(null)
+        setConversationId(undefined)
+        setMessages([])
+        setError(null)
+        const transcript = readTranscript(locale)
+        const pending = readPendingTurn(locale)
+        setPendingTurnId(pending?.turnId || null)
+        // A turn-only pointer comes from a durable 503 response.  Do not load
+        // an older transcript until GET /turns/:id reveals its conversation.
+        const conversationToLoad = pending ? pending.conversationId : transcript?.conversationId
+
+        void (async () => {
+            try {
+                let turns: ChatV2Turn[] = []
+                if (conversationToLoad) {
+                    turns = await listChatV2ConversationTurns(conversationToLoad, operation.controller.signal)
+                    if (!isCurrentOperation(operation)) return
+                    setConversationId(conversationToLoad)
+                    setMessages(messagesFromTurns(turns))
+                }
+
+                if (!isCurrentOperation(operation)) return
+                // Full history is now in state before any reconnect begins.
+                setHydratedLocale(locale)
+
+                let recoveryTurn = pending ? turns.find((turn) => turn.turn_id === pending.turnId) : undefined
+                if (pending && !recoveryTurn) {
+                    recoveryTurn = await getChatV2Turn(pending.turnId, operation.controller.signal)
+                    if (!isCurrentOperation(operation)) return
+                    setConversationId(recoveryTurn.conversation_id)
+                    writePendingTurn(locale, {
+                        turnId: recoveryTurn.turn_id,
+                        conversationId: recoveryTurn.conversation_id,
+                    })
+                    if (!turns.some((turn) => turn.turn_id === recoveryTurn?.turn_id)) {
+                        setMessages((current) => [...current, {
+                            id: `server-user-${recoveryTurn!.turn_id}`,
+                            role: 'user',
+                            text: recoveryTurn!.input_text || '',
+                            status: 'completed',
+                            evidence: [],
+                            degradation: null,
+                        }, messageFromTurn(recoveryTurn!, messageStatusFromTurn(recoveryTurn!))])
+                    }
+                }
+                if (!recoveryTurn) {
+                    recoveryTurn = [...turns].reverse().find((turn) => !isTerminalTurn(turn))
+                }
+
+                if (!recoveryTurn) {
+                    // A missing snapshot is not proof of completion.  Keep a
+                    // pending pointer so a later refresh can reconcile it.
+                    if (!pending) setPendingTurnId(null)
+                    finishOperation(operation)
+                    return
+                }
+                if (isTerminalTurn(recoveryTurn)) {
+                    clearPendingIfTerminal(recoveryTurn, locale)
+                    if (recoveryTurn.error) setError({ code: recoveryTurn.error.code, message: recoveryTurn.error.message || 'Chat turn failed.' })
+                    finishOperation(operation)
+                    return
+                }
+
+                operation.turnId = recoveryTurn.turn_id
+                writePendingTurn(locale, { turnId: recoveryTurn.turn_id, conversationId: recoveryTurn.conversation_id })
+                setPendingTurnId(recoveryTurn.turn_id)
+                setActiveTurnId(recoveryTurn.turn_id)
+                const finalTurn = await waitForChatV2Turn(recoveryTurn.turn_id, {
+                    signal: operation.controller.signal,
+                    locale,
+                    after: recoveryTurn.sequence,
+                    onEvent: (event) => {
+                        if (!isCurrentOperation(operation) || event.event !== 'token') return
+                        const token = String(event.data.token || event.data.text || '')
+                        if (!token) return
+                        setMessages((current) => current.map((item) => item.id === recoveryTurn!.turn_id
+                            ? { ...item, text: `${item.text}${token}` }
+                            : item))
+                    },
+                })
+                if (!isCurrentOperation(operation)) return
+                replaceAssistant(messageFromTurn(finalTurn, messageStatusFromTurn(finalTurn)))
+                clearPendingIfTerminal(finalTurn, locale)
+                if (finalTurn.error) setError({ code: finalTurn.error.code, message: finalTurn.error.message || 'Chat turn failed.' })
+            } catch (cause) {
+                if (!isCurrentOperation(operation)) return
+                if (!isAbortError(cause)) {
+                    setError(asChatError(cause))
+                    // Keep a non-terminal pending pointer for an explicit
+                    // retry/new-session choice; never claim it completed.
+                    setHydratedLocale(locale)
+                }
+            } finally {
+                finishOperation(operation)
+            }
+        })()
+
+        return () => {
+            if (isCurrentOperation(operation)) operation.controller.abort()
+        }
+    }, [beginOperation, clearPendingIfTerminal, finishOperation, isCurrentOperation, locale, replaceAssistant])
+
+    useEffect(() => {
+        if (hydratedLocale !== locale || !conversationId) return
+        writeTranscript(locale, conversationId)
+    }, [conversationId, hydratedLocale, locale])
+
+    const sendMessage = useCallback(async (text: string) => {
+        const normalized = text.trim()
+        if (!normalized || !canSend || operationRef.current || readPendingTurn(locale)) return
+        const operation = beginOperation('send')
+        if (!operation) return
+        setError(null)
+        const userMessage: ChatV2Message = {
+            id: `user-${requestId()}`, role: 'user', text: normalized, status: 'completed', evidence: [], degradation: null,
+        }
+        setMessages((current) => [...current, userMessage])
+        let assistantTurnId: string | null = null
+        try {
+            const turn = await createChatV2Turn({
+                text: normalized,
+                ticker: ticker || undefined,
+                conversation_id: conversationId,
+                idempotency_key: requestId(),
+                locale,
+            }, operation.controller.signal)
+            if (!isCurrentOperation(operation)) return
+            assistantTurnId = turn.turn_id
+            operation.turnId = turn.turn_id
+            setConversationId(turn.conversation_id)
+            setActiveTurnId(turn.turn_id)
+            writePendingTurn(locale, { turnId: turn.turn_id, conversationId: turn.conversation_id })
+            setPendingTurnId(turn.turn_id)
+            replaceAssistant(messageFromTurn(turn, messageStatusFromTurn(turn)))
+            const finalTurn = await waitForChatV2Turn(turn.turn_id, {
+                signal: operation.controller.signal,
+                locale,
+                onEvent: (event) => {
+                    if (!isCurrentOperation(operation) || event.event !== 'token') return
+                    const token = String(event.data.token || event.data.text || '')
+                    if (!token) return
+                    setMessages((current) => current.map((item) => item.id === turn.turn_id
+                        ? { ...item, text: `${item.text}${token}` }
+                        : item))
+                },
+            })
+            if (!isCurrentOperation(operation)) return
+            replaceAssistant(messageFromTurn(finalTurn, messageStatusFromTurn(finalTurn)))
+            clearPendingIfTerminal(finalTurn, locale)
+            if (finalTurn.error) setError({ code: finalTurn.error.code, message: finalTurn.error.message || 'Không thể hoàn tất yêu cầu chat.' })
+        } catch (cause) {
+            if (!isCurrentOperation(operation)) return
+            if (!isAbortError(cause)) {
+                const durableError = cause as ChatV2ApiError
+                if (durableError.turnId) {
+                    operation.turnId = durableError.turnId
+                    assistantTurnId = durableError.turnId
+                    const pointer = {
+                        turnId: durableError.turnId,
+                        conversationId: durableError.conversationId,
+                    }
+                    writePendingTurn(locale, pointer)
+                    setPendingTurnId(durableError.turnId)
+                    if (durableError.conversationId) setConversationId(durableError.conversationId)
+                    replaceAssistant(durableError.turn
+                        ? messageFromTurn(durableError.turn, messageStatusFromTurn(durableError.turn))
+                        : {
+                            id: durableError.turnId,
+                            role: 'assistant',
+                            text: '',
+                            status: 'streaming',
+                            evidence: [],
+                            degradation: null,
+                        })
+                }
+                setError(asChatError(cause))
+                if (assistantTurnId && !durableError.turnId) {
+                    setMessages((current) => current.map((item) => item.id === assistantTurnId && item.status === 'streaming'
+                        ? { ...item, status: 'failed' }
+                        : item))
+                }
+            }
+        } finally {
+            finishOperation(operation)
+        }
+    }, [beginOperation, canSend, clearPendingIfTerminal, conversationId, finishOperation, isCurrentOperation, locale, replaceAssistant, ticker])
+
+    const cancel = useCallback(async () => {
+        const operation = operationRef.current
+        const turnId = operation?.turnId || activeTurnId
+        if (!operation || !turnId || operation.cancelRequested) return
+        operation.cancelRequested = true
+        try {
+            // Keep the stream alive: a running turn first becomes
+            // cancel_requested, and the worker later publishes cancelled.
+            const turn = await cancelChatV2Turn(turnId, operation.controller.signal)
+            if (!isCurrentOperation(operation)) return
+            updateAssistantFromTurn(turn)
+            clearPendingIfTerminal(turn, locale)
+            if (turn.error) setError({ code: turn.error.code, message: turn.error.message || 'Chat turn failed.' })
+        } catch (cause) {
+            if (isCurrentOperation(operation) && !isAbortError(cause)) {
+                operation.cancelRequested = false
+                setError(asChatError(cause))
+            }
+        }
+    }, [activeTurnId, clearPendingIfTerminal, isCurrentOperation, locale, updateAssistantFromTurn])
+
+    const startNewConversation = useCallback(() => {
+        if (operationRef.current || activeTurnId) return
+        setConversationId(undefined)
+        setMessages([])
+        setError(null)
+        setPendingTurnId(null)
+        clearPendingTurn(locale)
+        clearTranscript(locale)
+    }, [activeTurnId, locale])
+
+    return {
+        capabilities,
+        loading,
+        messages,
+        enabled,
+        isStreaming,
+        isBusy: operationBusy,
+        canSend,
+        error,
+        sendMessage,
+        cancel,
+        startNewConversation,
+    }
+}

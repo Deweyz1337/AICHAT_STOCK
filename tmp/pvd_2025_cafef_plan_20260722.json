@@ -1,0 +1,18 @@
+[
+  {
+    "symbol": "PVD",
+    "report_key": "CN_2025_KT",
+    "current_path": "",
+    "current_consolidated": "",
+    "available_scopes": [
+      "consolidated",
+      "parent"
+    ],
+    "selected_scope": "consolidated",
+    "selection_reason": "consolidated_available",
+    "cafef_name": "Báo cáo tài chính công ty mẹ năm 2025 (đã kiểm toán)",
+    "cafef_url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_PVD_-_BCTC_kiem_toan_-_Hop_nhat_2025_Signed_1774946814.pdf",
+    "action": "download_missing_consolidated",
+    "api_error": ""
+  }
+]

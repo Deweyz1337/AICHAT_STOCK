@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/chat_turn_response.schema.json",
+  "title": "R1 Chat Turn Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["turn_id", "conversation_id", "input_text", "status", "sequence", "capability_id", "answer", "evidence", "events_url"],
+  "properties": {
+    "turn_id": {"type": "string", "format": "uuid"},
+    "conversation_id": {"type": "string", "format": "uuid"},
+    "input_text": {"type": "string"},
+    "status": {"enum": ["admitted", "queued", "running", "completed", "failed", "cancel_requested", "cancelled"]},
+    "sequence": {"type": "integer", "minimum": 0},
+    "capability_id": {"type": "string"},
+    "answer": {"type": ["object", "null"]},
+    "error": {"type": ["object", "null"]},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "events_url": {"type": "string"}
+  }
+}

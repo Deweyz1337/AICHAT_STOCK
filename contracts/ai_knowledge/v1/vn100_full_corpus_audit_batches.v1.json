@@ -1,0 +1,2579 @@
+{
+  "schema": "ai-knowledge-corpus-audit-batches/v1",
+  "generated_at": "2026-07-22T03:03:16.728906+00:00",
+  "corpus_id": "vn100-r2-full-staging-20260721-v1",
+  "corpus_fingerprint": "c0836cbc54b2d4f8791b0ffbf390469a5df1deda02fd4f595197e0bfae01446f",
+  "ordering": "ticker_ascending_keep_company_periods_together",
+  "companies_per_batch": 10,
+  "summary": {
+    "batch_count": 10,
+    "company_count": 100,
+    "document_count": 293,
+    "page_count": 21220,
+    "accepted_batch_count": 0
+  },
+  "batch_acceptance_required": [
+    "source/provenance review",
+    "metadata and page-anchor review",
+    "financial table/unit/sign sampling",
+    "retrieval judgment coverage",
+    "retrieval/citation regression",
+    "rights state remains independent"
+  ],
+  "batches": [
+    {
+      "batch_id": "batch-01",
+      "status": "audit_pending",
+      "tickers": [
+        "ACB",
+        "ANV",
+        "BAF",
+        "BCM",
+        "BID",
+        "BMP",
+        "BSI",
+        "BSR",
+        "BVH",
+        "BWE"
+      ],
+      "company_count": 10,
+      "document_count": 30,
+      "page_count": 2079,
+      "documents": [
+        {
+          "output_file": "ACB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:60e51c679eb92072f675f6ec60e69ac0b2d154efd550402d3b976a99526b56ad",
+          "page_count": 102,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "ACB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:3917f66ae644271371a7f112464d669e4ed016f20bcc0a70e16fbf2669615bcf",
+          "page_count": 100,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "ACB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+          "page_count": 33,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "ANV__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:5c722616cf6e75bee7fcb8eb19ec953ad610f898d926f81b322a487a69bd781c",
+          "page_count": 50,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "ANV__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:908fde8c1be333ec26c01663e7e03b06e7996764bec36fa8e8e3e9ace0bf88d3",
+          "page_count": 50,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "ANV__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:f8738d34a39961a53441592cdabaac85dc7d24b01ff4907281e306798dcbefb4",
+          "page_count": 36,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BAF__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4",
+          "page_count": 62,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BAF__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:54b4f379c6aac92270c269c5e4e765d504ffb56901eb4922ec367283943ee7d3",
+          "page_count": 69,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BAF__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b",
+          "page_count": 38,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BCM__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:eca079644059780dce0f11b4b0c050d41ad0a6ff10cbc18f9e7dd1b0308d6053",
+          "page_count": 78,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BCM__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1fc25aada13f0d7e30670c59f30e7c266d35266437d0ba6477020460bc993c14",
+          "page_count": 92,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BCM__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:628bf77551caf9288e7214357b07a6a0230355cfd4b7d8a9da13bb80ffada94e",
+          "page_count": 53,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BID__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:677d2e96ab9eaf76829b33ef253acc370cb3767828bacdfb61595a513179bcba",
+          "page_count": 90,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BID__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:99ae24f6dcebba00ffacce2f61bf8c09a283ce05d080902afdbd24321e0a9698",
+          "page_count": 138,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BID__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:24785b3517582267c0ede101f354f0650f77d0438b0e43fb9f8d966d3fa300e2",
+          "page_count": 36,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BMP__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:9c966faccb41f1d8ea18f386de71e8aa71d797b6e100ace2bf29f7b73060d4c5",
+          "page_count": 52,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BMP__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ac189740ad06996e701680e3ac11c725b6afc4275a8d249a379690a57dbf88b9",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BMP__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89",
+          "page_count": 37,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BSI__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0009cf223d313cd0718ac8c7b25793c22d82948e2ce426f19e3a0174cf06081e",
+          "page_count": 77,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BSI__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c9d833cfd2f8b45ec39f6350494bb4255551a83ae162df3d37980c246ad086cc",
+          "page_count": 81,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BSI__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:85bfb6a632df76d7a732ba6e1ba569cbdb756704884c60d5b53ed9e74962322e",
+          "page_count": 72,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BSR__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0ae2e5ade6dc8573100a429fbc5b4c1b32b94d6aa101011e9bbad74a9bc162ce",
+          "page_count": 45,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BSR__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:196dae11daacf0daa700eb49044b59964d99f40cdc1e1eb65f015722638cb761",
+          "page_count": 48,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BSR__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:7202e309ec710df7eff3d4d9320e3a1b308139d01af015633a3ca09fc4301357",
+          "page_count": 34,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+          "page_count": 124,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+          "page_count": 115,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BVH__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+          "page_count": 101,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BWE__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:bf1f027608b1d265181b66157c2d588ec409010b27b90a0e06013d40807c4190",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BWE__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:26136d8da398a9d7fdcd6fd02ddad757591c0099e9ab2e5b6972f04ef014150e",
+          "page_count": 73,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "BWE__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:caa2e9e54ab903a7136b793aea15f77d6c00d422c2b056f4472e8610c33664c6",
+          "page_count": 78,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-02",
+      "status": "audit_pending",
+      "tickers": [
+        "CII",
+        "CMG",
+        "CTD",
+        "CTG",
+        "CTR",
+        "CTS",
+        "DBC",
+        "DCM",
+        "DGW",
+        "DIG"
+      ],
+      "company_count": 10,
+      "document_count": 28,
+      "page_count": 1957,
+      "documents": [
+        {
+          "output_file": "CII__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d96eb84d9a53f088bc0126be2763d1f0f9ec22d32ec77a76096e15dc53881251",
+          "page_count": 102,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CII__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8",
+          "page_count": 105,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CII__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:3670d367c500bddbb9dd473f34a6efd9be2127a208faafbc2a8329084e4c3d00",
+          "page_count": 82,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CMG__2026-03-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+          "page_count": 63,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTD__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0476856dc172f1551c17001a3971939f0144561fd57e7695ac06a2507727d38f",
+          "page_count": 64,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTD__2025-06-30__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51",
+          "page_count": 69,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTD__2025-09-30__HN__QUARTERLY.md",
+          "document_version_id": "sha256:130133895cec4494c3d4a9cf6c1d385536693103b54ddef09ab31139b38cc63b",
+          "page_count": 51,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:6a9cf9a76d39214aee39f85f1f2dcf74af5eecbac77870b9d244162744020244",
+          "page_count": 70,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4ed8e08eed2d1af714be2557463029704d80629cfec11bb0ee86a511c3f8187f",
+          "page_count": 88,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:483d973d41b697842c2766ed07596882117ba59ec6030abdd999b972071f592d",
+          "page_count": 62,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTR__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f70c092523956fcd99b0e37595201b317504fea728e6acc655c37325c70ecb69",
+          "page_count": 104,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTR__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:515edd7f1fd9f318c6a58c9850d200d3aadc492dc8fd3f3c6db8ffe05445bb74",
+          "page_count": 54,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTR__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+          "page_count": 73,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTS__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:72b98a5d742a7b32515822437eb0b8459ba4206d30d65aceb1984d8da2dc6b19",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8718cf975ae535abe1f7b95eb4bf7b0212fb795244952a85082fd105f9464a55",
+          "page_count": 89,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "CTS__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:d910d87b33b9f8294b97576df41b9175dcec486025ac8b36404841fc0e0c6a46",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DBC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+          "page_count": 110,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DBC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1e71a32173a2f42085f706b9f0efec17f7fd3a5fd7380e928c21482bee30d21b",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DBC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:823aa4521a8f0b9a32a4bb5bb8d2ed0cbfa5f74f439e2f1cd4d2452124d8274c",
+          "page_count": 24,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DCM__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ee6e5f64a1530b0e8e2e03e8b77786c140f743d9bdfe461c8feaf90a20c6ad15",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DCM__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f56adc3338995454cc3c49f8858cab1e3696f43519c75634b3c293687acb9cd2",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DCM__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:30f090937c1827433796df5a334194ab62308dd7628bddc897713b5d1bf1c043",
+          "page_count": 41,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DGW__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7e924d345ad8add87de755e42f89ec7fcaf44138ed9ddb5e77fdfbf9fb28c97a",
+          "page_count": 47,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DGW__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1",
+          "page_count": 50,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DGW__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276",
+          "page_count": 40,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DIG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4f5f0895d7a6b3a66f223fd99166a3313624185eb0ab225bfe7a1feb91247441",
+          "page_count": 114,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DIG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e52a86d2f278e88c6e99758b8a233b9c508cc677ad15ef9c4085a9cd877e3aa9",
+          "page_count": 116,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DIG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:7ee18d5fcfc96a901266b69cc9f6b1f77a228bc675c87329956d567dab21040b",
+          "page_count": 74,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-03",
+      "status": "audit_pending",
+      "tickers": [
+        "DPM",
+        "DSE",
+        "DXG",
+        "DXS",
+        "EIB",
+        "EVF",
+        "FPT",
+        "FRT",
+        "FTS",
+        "GAS"
+      ],
+      "company_count": 10,
+      "document_count": 29,
+      "page_count": 1819,
+      "documents": [
+        {
+          "output_file": "DPM__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:19a7bbe3f1599c8c9596f5e10d6edbc6ec6efcf5b9e109e235d0c00e55573f5b",
+          "page_count": 48,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DPM__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7bf1fd88749cdb555c94bd9cea8a3aad12d3e8b14ba624db527c977066174df8",
+          "page_count": 50,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DPM__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+          "page_count": 47,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DSE__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1b041a61eeb42ac28134f9fcc81d5f2a266b04dc62c97ab8daacf5cacb62e95c",
+          "page_count": 136,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DSE__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c64c7a41fbd53f89e7258ac77f943d252cfce721d21a215a616b2dca8c7f2678",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DSE__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:88d589e5d9f18c7d08cb7b5bc9b1746868e5c0a42a6c7ce9924632f4586ba28f",
+          "page_count": 28,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DXG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:a91b6eaff2b2c7759835b5ad37dab94e3be8d391915645127a34b3d281f4d276",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DXG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7c9842279c9a7d78fee8f1208a4fd6e0f8c9bf46e291cba847a6ec3ee8db59d6",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DXG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:6f48a97a03266725f37619f592818b6786e9837f1a4f38491ae448729b0d5d55",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DXS__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:43eabb02858380e13d7989daf7b8f891c5db1b9b3c8ba13721e28055c080441e",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DXS__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:2e7a93e1c7f2b52ab5af4dd7d7285962b7ea60c9208c94fe3af5051e6a334f9e",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "DXS__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+          "page_count": 52,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "EIB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e305d244ea76fc4bce73e877705bafe542a17faac0f40c4ba4794acf0d60d0ae",
+          "page_count": 79,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "EIB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:20e4f24f14a5dc9b003aac23dd1d9caf0386cf71efe9c94a64141482105b8ba7",
+          "page_count": 61,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "EIB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+          "page_count": 40,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "EVF__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:9aab34088fee95ba706478335fe0a5359fbb92a186ef2a347327ba848aee91e9",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "EVF__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d3e99b20aeb6cbadd4a07b3d319a7c8df3b8228a4ed411bcf68a1996654cfb74",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "EVF__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:f1ebc8cd731d4c8a1131c27ed04ac28e6d73cd32970c2a732d36495b16472365",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FPT__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f766e705a0550f8da656ef5ce6ec0da841efe8eeb602115961656a5573fbe32b",
+          "page_count": 74,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FPT__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+          "page_count": 73,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FPT__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+          "page_count": 46,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FRT__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:838596b2f50bf2bd0c0b6973b64d64742d3a089a8a3a4b06da0c09f6d6e037f9",
+          "page_count": 45,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FRT__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:788c80ae395c6c5a3933e7af9e3ff88bf37bd67683761015cf832abec95aafe1",
+          "page_count": 46,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FRT__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+          "page_count": 27,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FTS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:bc0ded1633133cbd42a619437a8a7fcf0457576e93cf08efa6117d6a29c7faa0",
+          "page_count": 96,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "FTS__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:45c69c32efd0ad9b99a4fb36e98c43dacdd558313f2de6ec0017ff17c8583e9c",
+          "page_count": 83,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GAS__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:204311c8ae75f56e57779a1a10267aad6a909107822047ba35209e966af9ac4a",
+          "page_count": 76,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GAS__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8717e153828db401b6ee2281fe1b956b71377af69d3de66d7f576616a11e6c83",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GAS__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:7ae0f7f7b3b04a9220ad2453661f6541172b4aa6b42dbc58dcdac182901542a4",
+          "page_count": 76,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-04",
+      "status": "audit_pending",
+      "tickers": [
+        "GEE",
+        "GEX",
+        "GMD",
+        "GVR",
+        "HAG",
+        "HCM",
+        "HDB",
+        "HDC",
+        "HDG",
+        "HHV"
+      ],
+      "company_count": 10,
+      "document_count": 30,
+      "page_count": 2504,
+      "documents": [
+        {
+          "output_file": "GEE__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b",
+          "page_count": 122,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GEE__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4c33d609bdb710b66113799f982c42c03474d31a748a912acbfb8b9be4e1c2da",
+          "page_count": 62,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GEE__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:2f1e7ad5fb81d094b0ed58b98d01b4503a6339eacc3da072a46c73d9df06eb10",
+          "page_count": 46,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GEX__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8cd6e13ad6417082fd92ee9f86cb9e206267966a6e5f6999185f7bca5864dfd2",
+          "page_count": 80,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GEX__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:6aa66abf97008ac05dae283963b325d33f141914e92b2e95970e4c8673302541",
+          "page_count": 90,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GEX__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:33db891bcf87a4673e29b1ab2cf7b6e095320378a0b9993a4e410a0dc684b539",
+          "page_count": 53,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GMD__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4c6037a90fe6ed911d391616e7da035028f746d905671102edc08db63dc28ad8",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GMD__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:49ba2a84ca255afdbe0895bf8c1f9d1d7af29e746332cbfb42ecd8a44d6253d6",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GMD__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:69e1666d0625e0920177c73eccdded9a5de36bde4f543ab1303514b2c77cd493",
+          "page_count": 42,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GVR__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ca2c1bc6181a23220a812486aba07d8c83dfab8eb781838b7d4c71e127019abe",
+          "page_count": 154,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GVR__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4b6d48ae6f2f4a0d2987ce127bf24a48398ff4007825b0a5938df76c4ec43427",
+          "page_count": 204,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "GVR__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:b62b956adbb81a8518da0cfa2a325cb1f7780daae18bc80cab8fcd9c576f57f2",
+          "page_count": 204,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HAG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:75502b973f2b383fc029dac8a7d90234ef373622fc6b11eadfae2a6e8cb76eac",
+          "page_count": 78,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HAG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e5382a8152097feb3ad68eca12536c7083ab31d359a3f45aa66e8cd3e79f91fe",
+          "page_count": 77,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HAG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:28c6453d35d21daf45954143879975c915dad3e8cf6e5a1e8382b4cb15e314af",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HCM__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c92961eaa87522d82b3d4993ae85eba2c074bc0b3f1022bec942e759dbc1fa44",
+          "page_count": 96,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HCM__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:a6de292459046812901b464444c4fbf78893847b9b1d3727331ec0051033e959",
+          "page_count": 96,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HCM__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:343ca862d9d314938f4d9ffaf4ad867ecf9950c1c2127c00ce98fe4113eebd80",
+          "page_count": 58,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:43fc7c398a72745ff5dd6ae1e150bc07cef7c9880374c770baa4b3ab19b715fc",
+          "page_count": 89,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:edca0e45600305b9d5cb6af61b41e0de92acf654e407f12b12d074c494663730",
+          "page_count": 71,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:f081b29d346f764bd306745642ef4fdb2167fc7524d2c99eb3f7b5c9e424d135",
+          "page_count": 45,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4e8ff7a6009905d99b429fc844af21778f448f7dfdaa044a52f55715e948a32f",
+          "page_count": 58,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:062d31e69dde4681354b22c009e3c59d859de4e9967a98b772b7c27c2247fec6",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+          "page_count": 52,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:2c9e23220f597c9d2c6c1f9d58b55245924d2f3b25702adab5b90f2431bb1610",
+          "page_count": 72,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:a50a2d67635b8aed2361c87b2489cb234c6c94948df6ac35c6782c2718c0da43",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HDG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:598cd48b56d3d83814f61fdef5aa551c5b7f4233ffd27e4620be5d2f0ecbf410",
+          "page_count": 43,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HHV__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:df32bc719c83b62e642266f47320c89949fd236186857a24680b5b5940c83b33",
+          "page_count": 104,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HHV__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4b669817d9ddeb8b8305d8e7f7159a2c1b1f543896d1a83d1444798c27aa1a5d",
+          "page_count": 108,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HHV__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd",
+          "page_count": 103,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-05",
+      "status": "audit_pending",
+      "tickers": [
+        "HPG",
+        "HSG",
+        "HT1",
+        "IMP",
+        "KBC",
+        "KDC",
+        "KDH",
+        "KOS",
+        "LPB",
+        "MBB"
+      ],
+      "company_count": 10,
+      "document_count": 30,
+      "page_count": 2055,
+      "documents": [
+        {
+          "output_file": "HPG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:062d424c96985f94451fc5bea33aaa9778114200fddea4419a957479bd662c79",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HPG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:3f1c993df61fc76696de7e6eb2750a5e06689f18f4fd8a24d150f18c96d0bffc",
+          "page_count": 53,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HPG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+          "page_count": 37,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HSG__2024-09-30__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e350b4e568f5b8656e7629a999947f915bc587ef7353129c60f41148a22652dd",
+          "page_count": 58,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HSG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HSG__2025-12-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:acb8429de0ad0ea754b2846c7572aec95acea639d13e624a727cc297fd2670b5",
+          "page_count": 33,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HT1__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f9bdb6d957803d35ce08e50c44514fa241fcc748076d36893fdcec502f4cc5e4",
+          "page_count": 45,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HT1__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:93335906e086257032f1e7172a351867c649709d2fe3e51c96adc5d0444ce41f",
+          "page_count": 48,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "HT1__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:8678e507cb9cbb0fa2ffa63e42e04ab25e00b8af58bcb6da4ea33a44b852dc5f",
+          "page_count": 29,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "IMP__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d",
+          "page_count": 111,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "IMP__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:b902440582f4ccac2eeda2ef98ea8bd884a53bcf24c2f8a92b4b0225f030990f",
+          "page_count": 104,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "IMP__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:bc6fbf60d8cd2d77ea62838daa01f9cddbfa884bf72cd6e5da8f34b25236fa17",
+          "page_count": 73,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KBC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0a656ed4214e1bfbdfe8b530d8a0557c01d8cdd49d137fa0b95788dc4b609cea",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KBC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:00affbef85805b5d7a07d0aca79d4c20fb82cba4827d467d71a0eea863e40287",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KBC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:957a1484a3169b160c42841567d74f89b634102ba996f8088f0b3921adc6f837",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KDC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:292a34be124c866a48f806fd613890019dd2411fb0f1bdc75e4883fe6c76ce43",
+          "page_count": 114,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KDC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:812fcca5d7ae295aedfb40a6de002302f9ababbaa664992cc2cfdf2aba5eff8c",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KDC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e",
+          "page_count": 50,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KDH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:30d8b687ed969128251ffa12b22c691185b306623c5af4ec652f3762c5d61cb7",
+          "page_count": 110,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KDH__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:786797b149b021e5be2e75525390b32f1a9413e60e089ad0460725073dd614b2",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KDH__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:747278c1b632e2605370ad3786f20a1ec9a0898aa28c36af4c83939090189b2a",
+          "page_count": 43,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KOS__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:557f77d5c8c92983bb5651ded0d00fc717cc61d737dd7fd2ee250bb9883397f8",
+          "page_count": 56,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KOS__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8e57fc8f871ab05e08f15c9ac06fdd116ae55e6a75c5560a05e8cff591f4b12e",
+          "page_count": 107,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "KOS__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:55350238fd46c7529533c5bd441df132c635a1ec57f33f4f74a47b8d84e48c54",
+          "page_count": 58,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "LPB__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:31beb3f4029aea5e609689f66f411596644f195a305ac544264f393f92f6492c",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "LPB__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:a2e46f110a0f1610be6fa621aaf04a8ca1f08327ee751d5a85bf8c5094fce4a6",
+          "page_count": 70,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "LPB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:dc6fdf73bf3dfceaecc4d2120b3585dd16bebbc9b37febdc46b5d217ece9018b",
+          "page_count": 91,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MBB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7082248b8e03ead019099ce9198ef8eeb72653b45d66657ac129b0076c0f10ad",
+          "page_count": 102,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MBB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1630bf39ee9e104c10b423ee7ec6189db41c91908076bba4416b712dca943601",
+          "page_count": 103,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MBB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+          "page_count": 61,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-06",
+      "status": "audit_pending",
+      "tickers": [
+        "MSB",
+        "MSN",
+        "MWG",
+        "NAB",
+        "NKG",
+        "NLG",
+        "NT2",
+        "NVL",
+        "OCB",
+        "PAN"
+      ],
+      "company_count": 10,
+      "document_count": 30,
+      "page_count": 2302,
+      "documents": [
+        {
+          "output_file": "MSB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:db6647a05e36923ad165ef1ac4b203dd0040fb9413aea7c6d022cf6a3201f14e",
+          "page_count": 76,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MSB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:3c30c726b7804f306ceb09d7e0eb07bb1b79f3fe4b1d858fbfee2341a74e0983",
+          "page_count": 76,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MSB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:c0e7c14a0e6fb7c5d7f5d9789634f65cbeedcad48e6a8b26197f6d8ef2c9c28b",
+          "page_count": 61,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MSN__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:424df5f77e8b7640d4d1a37a0df3ee3443ffb6a919b4439343376e0f7783c3ec",
+          "page_count": 88,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MSN__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad",
+          "page_count": 86,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MSN__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+          "page_count": 72,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MWG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:46d789cd373920028243cd89ac2301c4ee85c4a933591489a02c008f85c84ecc",
+          "page_count": 44,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MWG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058",
+          "page_count": 46,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "MWG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:8ed1b891cec3b92a73b006511caf9e9f1e7b59c8d4fd91ebb2071827090738d4",
+          "page_count": 43,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NAB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ea549065687246ca8ec64c411dac289b32904d3cbc72e769e247bbb4b8456d73",
+          "page_count": 84,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NAB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:694c4feda3e35b3d7d0fc88f5d1891735d63002c4459aa60ba665126765249af",
+          "page_count": 85,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NAB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:31e9e8c2e4fd49fe96439c6a4715dc6b2577e1a26048899e07d603d77c0e93cd",
+          "page_count": 42,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NKG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:10bb1bbf359b0d2dfeea80b95e0652897730978a2b1a488c88e316b101eb7baf",
+          "page_count": 50,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NKG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:2cb6e1b12906b0fb6be715a4acc612fab0f85baa84d06032c350fe7193e9928b",
+          "page_count": 51,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NKG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:e1496418f321a03d83dc47acd1a1720036c6950d61cbd675638f7a4354c02d2d",
+          "page_count": 37,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NLG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:66963e421b4fd6b8a0482de46a742b8f12cc85b0bcab00dc444b83ddc5d30764",
+          "page_count": 65,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NLG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:40d74dfd2752a052bbb95eb27b8e57eb43cee39bfbfbeeaa0fd02a1bb264103c",
+          "page_count": 128,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NLG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:9ca49d98aa2f68d014f21d49827dfbfee1b698f007e1203a5157747f12c7a412",
+          "page_count": 96,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NT2__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:542e831af93864b4692f976f963e3ad57a0e5fee03d854050e899fa882a7d6f6",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NT2__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:215c5dbdd4ae81d3ace35c4f57f90177ffe7ece1bb562c3a702e77bce84a0812",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NT2__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846",
+          "page_count": 58,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NVL__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1391d66439845e10e106847bc3eb0635dcc31e2ca539c944862c6902c2dcaf2b",
+          "page_count": 86,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NVL__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:67417db953c965cbd9695d5bd9916ca254a8987561912abd084253cffe47bcec",
+          "page_count": 91,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "NVL__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:825774b6d791dbdbd4d32d703e91f722349838c9471fe59f09262abb72a32cf1",
+          "page_count": 90,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "OCB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:2bf5e932b2dd716f6734247403bde58c5cc2c548f601863a81d6d6b532b32de7",
+          "page_count": 155,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "OCB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:757b50796e99323fb6d2d78d5f24cabeb9dbc0bcd5c4f01f119d2e195ed9fb94",
+          "page_count": 206,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "OCB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:cea8c77fa26b98b69d9fcb3dc8857b5afd64fec325ce2063b99669f4ad832215",
+          "page_count": 78,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PAN__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:b06015009dab598bf480c1dc589d1ad3ca0e4da77089ec4558ca50a80738d102",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PAN__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0bf3141b9f5d6eebbd3a0e22430c94dc5b2e58768ffda19a875960ffda487865",
+          "page_count": 65,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PAN__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc",
+          "page_count": 43,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-07",
+      "status": "audit_pending",
+      "tickers": [
+        "PC1",
+        "PDR",
+        "PHR",
+        "PLX",
+        "PNJ",
+        "POW",
+        "PVD",
+        "PVT",
+        "REE",
+        "SAB"
+      ],
+      "company_count": 10,
+      "document_count": 30,
+      "page_count": 1943,
+      "documents": [
+        {
+          "output_file": "PC1__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e83a1709da631c61348369604718da3fcdd3dc46724fe465fdab3ffa7b815fe8",
+          "page_count": 83,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PC1__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896",
+          "page_count": 63,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PC1__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:cf82065c12b42a2a1e83b759570d80e47e2e7df55e3156521b47c9e9e5dcac4f",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PDR__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:a8749f43025aaa2ef46fcc3b7a76a70d5fca5c0dc34dc42cc66d426f90c84828",
+          "page_count": 61,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PDR__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:3581dc39cdba71e23404cf03920989844cc0d4067fb421ea22691cd4ee841d7b",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PDR__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:fdebe7aea0824a319a4d6ecbaa30279979f782aa9ff5109837044a40eae3c7c5",
+          "page_count": 47,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PHR__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f2f20f873df696825e3455cf30cd9c06265a7ba406a37dcc2753fcd0f0c75ebe",
+          "page_count": 58,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PHR__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c90333bedab505b49f245952ba9709ee701a483c5178b42432f74dac5a9785d5",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PHR__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PLX__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:48707b1a9323ae435712a283710c98e017678edca33a3c31b0b253e43d9ea978",
+          "page_count": 72,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PLX__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:38f9c319727067df1a6b05c0bccabf70de4f02302d2f3ebb5caff38e360fbd8e",
+          "page_count": 85,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PLX__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:6ce551ec08a04cd42d885d6296787f55f1e355e6df9df08327621fef05b2ba80",
+          "page_count": 36,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PNJ__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:b3cca298e63e723791ac6199547d2854e0eef8b18f0e204b65c0c1c564da2d32",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PNJ__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f1cd1e30112e2b8692f1d1d85aec0810fd5384c600ec151fd93bdc147d61d5ca",
+          "page_count": 104,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PNJ__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c",
+          "page_count": 57,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "POW__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:cd4e923c334b9f27e3c8e712ca307d952bbdc9f4241814bdac12ff62a917b6d0",
+          "page_count": 52,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "POW__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:13a14f4cfc2cbf7b34a838c8cb7902c6801a252a6589d1925b99f1826a18f149",
+          "page_count": 57,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "POW__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:d3ad30bb2948abad3be7c01dd52144642d9d7568c2aa94e7f29777fb29a25291",
+          "page_count": 38,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PVD__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:73a6d4eda5fc553796e0f796fe72f9fc1bd542de61fe4e16edac23c2662a52cd",
+          "page_count": 108,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PVD__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a",
+          "page_count": 106,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PVD__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:cc8ee4254b30d72b5bbe57fcca66fc7f033192895238a9ffac8a4501d78f06e1",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PVT__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ac16f8031ed9ac90b70c6e89f1c930896efd11d67847b2e9c50d8f89f05d0e50",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PVT__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7784f4782ee7fcbdeb5ab511fdc5f6d64330f86c5d7188e6e2c08ce21259f781",
+          "page_count": 52,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "PVT__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e",
+          "page_count": 31,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "REE__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:3e8a44b0c871e8bb8d2b30609ae1d1b533e8fe8e4dd2c024214cca607e51d87b",
+          "page_count": 70,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "REE__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "REE__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:e2458b030081e60f192172849565c387495860eac8efa0d72e38d597d2bb2a7e",
+          "page_count": 37,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SAB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2",
+          "page_count": 146,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SAB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8e7443cdf7c2a8fbeb3704715126777c83c119aae63fed8d77e3420eb9487ddc",
+          "page_count": 76,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SAB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:ec5392c293909676e361b698489486c25a2c21352fe9219903aaf465397608ee",
+          "page_count": 42,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-08",
+      "status": "audit_pending",
+      "tickers": [
+        "SBT",
+        "SCS",
+        "SHB",
+        "SIP",
+        "SJS",
+        "SSB",
+        "SSI",
+        "STB",
+        "SZC",
+        "TCB"
+      ],
+      "company_count": 10,
+      "document_count": 28,
+      "page_count": 2048,
+      "documents": [
+        {
+          "output_file": "SBT__2024-06-30__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5",
+          "page_count": 82,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SCS__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d9707ed5723c92ca1fd8e7bd307b3100d4108ce2a0e0fc7fee6e7fa1bbe982a0",
+          "page_count": 34,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SCS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SCS__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:1490ca28bca063be5fa0b5fa0509edb4b84c54e60dba18fcabb2c9e09a7c9dac",
+          "page_count": 53,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SHB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:64d7f773128ea8bdcf50c5d51ecbb89e7a2a7209808bdf1caeb033b8aceb5b80",
+          "page_count": 69,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SHB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:2c2688265471f57aa3b2769006a45d69ce6303df08fe4e4b11be612156bace37",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SHB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:8fd4b24dad2d3ca6d3f2d8c1ddd54ada1d26d40201b2984b83d7c63fbbd7d9f5",
+          "page_count": 42,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SIP__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4de774b9d4857a81f75a5a7c9ab128047f0ea0f105cdc592d3fc8072fdda6981",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SIP__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ede386eb02173d7eea1bf722fb7db7967d0e710b14efcc81a16e873ac410f7bd",
+          "page_count": 62,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SIP__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:95c154f6202cc3102ea8179b5370f76c661a7e74280cd5adf8c00da07d2a1bf2",
+          "page_count": 43,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SJS__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f536bb3277803203009f2a09acb5e2b086999013e74cdc055b4af81e18147509",
+          "page_count": 65,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SJS__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d9eef399999d6d5ca786d79367dc5ce6e366500b650f511b2145a30952b1b690",
+          "page_count": 63,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SJS__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:e76acf4c3250fdb4fa4800f4d04245060ec8142cc2dcb5203c5ff5a599b988f9",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SSB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:c9a4456fefadd87e49adcaed731c0cf555769b9dda96a5cb4a85a59d7e2840f4",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SSB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:86508665af421ed32559962b419a766583e6ccb1ce39ec390635afebba53e3a4",
+          "page_count": 77,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SSB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:8305757007631f424bc132c539867f18281c4e92a9502e6d1122140a27e7c9b6",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SSI__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:6b4065d5cb71cfaad2e04d0902d916c4f040dad024559a6923e87df3dfd751fa",
+          "page_count": 195,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SSI__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb",
+          "page_count": 102,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SSI__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "STB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:29926c59b1f7f4d2507cbcbaad70aa51145a7913fb65fa5c576d63895c07eb88",
+          "page_count": 110,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "STB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8f84d630d6f4d0df3f971b092b6fb4ce1ec9d9ca7a4a313d5391e9ee32784da1",
+          "page_count": 108,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "STB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:39f6d425199388de91283218d0246f2ff31ec58e72f5d010d139115748f7b47c",
+          "page_count": 45,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SZC__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:b44df24f0fe0138496c12228882c316ebcd1575564213b53880b2743cc664e86",
+          "page_count": 59,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SZC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:96addc9d4ccf156f4109b1068915886f2814ba263f8ec095f9fa59d2fb86b2b2",
+          "page_count": 55,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "SZC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:cfd2b217e959574fe988294a96e9341db74b0d02da9786638ab3c6f0067d45a1",
+          "page_count": 44,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TCB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:a1bc363be9a02a169d61e67140a2f90200ebc784d4aee3de0a4bcebed95774d6",
+          "page_count": 93,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TCB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e99fac6295436e880f0a6735a1419c133c53728c6a6d298c6d26fc05b40a018e",
+          "page_count": 104,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TCB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:7ae1f1cd56384f4e87672b1d182bc3e4bdb416aab88f19f07fb4b1463d7f30ee",
+          "page_count": 82,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-09",
+      "status": "audit_pending",
+      "tickers": [
+        "TCH",
+        "TPB",
+        "VCB",
+        "VCG",
+        "VCI",
+        "VGC",
+        "VHC",
+        "VHM",
+        "VIB",
+        "VIC"
+      ],
+      "company_count": 10,
+      "document_count": 28,
+      "page_count": 2472,
+      "documents": [
+        {
+          "output_file": "TCH__2024-03-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:52752705d0473b429908ea03f6baa501730a8e47af051f79f07b1d4edbc2a155",
+          "page_count": 49,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TCH__2026-03-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1c3658689657f6cc161132bb371223b74135c6b457f391c309e2144db180c56e",
+          "page_count": 97,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TPB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:300c122688cc216ac6e82bd23d826e878f20f4e7f88b0d757ba51e46f70a9028",
+          "page_count": 97,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TPB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:8e73cef533e27f3ebb83e34b6b80d7f9578d1adc16bef520583f3e65c8f887b7",
+          "page_count": 108,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "TPB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:b88b2da31f362ca78e043037583954156116f5f21f31282bf27000f634edd00c",
+          "page_count": 64,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:bcebd9cea8b607220cfa6cbc53ba7670224213b5ab45aec97acf15e3d69404c3",
+          "page_count": 91,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:dd136c1512926aa9b087c5c63e46080c38f43daaeebde088a06af57f2c4a7be7",
+          "page_count": 85,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+          "page_count": 53,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f9c14c113ca6d6e4db479da6903471f786aa6c2b0f5c042081d4b2405386a7c1",
+          "page_count": 79,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058",
+          "page_count": 79,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCG__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:c1b955de217d91ddc381cd3e5c8877211a24b415044e19acea3502f1d2bbf0cb",
+          "page_count": 48,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCI__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:14ec9d059626ce87760bfe89da5afc8d30c6eb8582b84fa15c925e106902ba73",
+          "page_count": 99,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VCI__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:6203ef24265e055f4fdda9fa300df8587c03d63947ece4351bdb56b2c16561d5",
+          "page_count": 48,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VGC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VGC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:996ad7e4cc8df663e87310c05578cd3852614f8547b46937466c8b63f217ac96",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VGC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:649bccee8b5d3c164b16033da6f998dc4353ddb98229562708f545a116549f89",
+          "page_count": 39,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VHC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d2b0861f7bbaa4d74c443cab8862fb854f6cdaf7b20bba6de33b930b8b9291b0",
+          "page_count": 57,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VHC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb",
+          "page_count": 64,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VHC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:05d62aaae15bf744b61316493880bb8a67505a2750c2273de686c695285890a9",
+          "page_count": 46,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VHM__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:85e464f7186499566369b9c5f2d7f68841e52cdf609ea195e5ba4059c4dfd17d",
+          "page_count": 210,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VHM__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7",
+          "page_count": 220,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VHM__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:5f7b1dcfd19bbcb6413dbb630d31322ad1a050a75848a945b970170cfa79f44a",
+          "page_count": 142,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:97a857ecbd05fbca3f1f592e5a123466d99d25be7a393eb1e669ed2fd49c72a3",
+          "page_count": 89,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:6f1b5e04e13d8bae6d8668bc73a7018dbffad85ca137a8fbb958ac7960a044a4",
+          "page_count": 78,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:3b1b73a9ba628bf17083583b427e39590b29cdc92afad06aa2b2356f4d518b6b",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:3cbeac5725d5184660858da6e80a2ec4967a9edc68b95a87a04cba655db48c7c",
+          "page_count": 125,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76",
+          "page_count": 126,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+          "page_count": 71,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    },
+    {
+      "batch_id": "batch-10",
+      "status": "audit_pending",
+      "tickers": [
+        "VIX",
+        "VJC",
+        "VND",
+        "VNM",
+        "VPB",
+        "VPI",
+        "VPL",
+        "VRE",
+        "VSC",
+        "VTP"
+      ],
+      "company_count": 10,
+      "document_count": 30,
+      "page_count": 2041,
+      "documents": [
+        {
+          "output_file": "VIX__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:53383c30699e487822970ded7e1e9abddb7c3321ec0fabeef81886fc8773509a",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIX__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:ef0a525c48fac954beb69abba14f93c12246096eec9c5c5f167be6103a4e588e",
+          "page_count": 68,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VIX__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9",
+          "page_count": 43,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VJC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VJC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:284b37aa5f07456cb13873a8b387f6c4023d35d6d43acec8715137fd7128c261",
+          "page_count": 74,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VJC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:53e8b216646a0160045a39e5eea1835886ad0c860b7fd26b32f14ff2ac39a27d",
+          "page_count": 53,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VND__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:75a4ab04c2901f41dcba099249c8231044c4d84fef6ef25814d27e01e2b9f15a",
+          "page_count": 73,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VND__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1741a603ab5dd7856b0588f5231c559fec733fd116ea0ae974da394cd4ddec6c",
+          "page_count": 75,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VND__2026-03-31__SINGLE__QUARTERLY.md",
+          "document_version_id": "sha256:3ea2a0d28f69db0fdb407f04b81c3c54bfa8d35b575f7b5f2fb7514319106c66",
+          "page_count": 66,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VNM__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:d9ea34425bcbada36065a5c623cd7a604125717d929d1afe867bd0eaaa919016",
+          "page_count": 63,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VNM__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:4c23497178e7a76ea544f289c1ff52e835746742a17eb643101ead60caf10801",
+          "page_count": 63,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VNM__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:be6f036872a7bdd67034a11fde8f8708c850e9deed1e70399cd40e6a44422cc3",
+          "page_count": 71,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:04ab1ca157ab29d752a053caabe63c9feb603f5772f74cdf77039a4df110e288",
+          "page_count": 98,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPB__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:b228b5da6da531890dc025e667ceb652662eddcd58ce405d0fc09deb9ca6f1cd",
+          "page_count": 100,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPB__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:271ab95e224a69274df3329048561bb53bc5f673a2db0fba24b42d9cd81c38da",
+          "page_count": 91,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPI__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:894e8146bed69119b9742a16532d91631c929fe2991e88d5c26a42c03f99c4d2",
+          "page_count": 70,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPI__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:5ee9ff53399ee97dd3a2d4d6f0a4bf806bd36e14a96e3693a9539584cf914fba",
+          "page_count": 72,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPI__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:fa83bcfd19eb359c249b2584c3a357e27bb7c8e0d31fd360db4a1f419b4e1b6e",
+          "page_count": 57,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPL__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPL__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559",
+          "page_count": 57,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VPL__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:05b412c26e82abd8fedce8b7f1b6e2f6ab33ed35fd7eb140845d3a1c1b787968",
+          "page_count": 52,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VRE__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7027eee795d297f9c1a9d6eda8ea568db4f5c6ee840d48984bca63a5a487a850",
+          "page_count": 51,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VRE__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:1261a48e4c1137d1a132432b692172e1e09893c0afa69bea15f4b4bab6b81412",
+          "page_count": 51,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VRE__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:f91a9630210d3093fb89c7991edd99c2dbeb7bf651ad22f333f064c8ea0c4750",
+          "page_count": 40,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VSC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:7d348dc67015e54fd6ae9b4a66b7dd26fb529a7208dcf3e262c6302a05c4205f",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VSC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:02a3ca63035b2858d15d1debf9657274ec1b64ffad09b35c29c2ed895e6e879a",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VSC__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:50e373b738ab522d1ffb883b0e30491cde98640edae712fa241623c05636dcd7",
+          "page_count": 25,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VTP__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:f7e2249d86845c98b98b23fd56fa1d9e415a611af66ffab9e4c61c9599af7ff7",
+          "page_count": 111,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VTP__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "document_version_id": "sha256:03cee0cc14163efecbf3cc8ceb911e0299abc5611fed5a952cdada21f915c810",
+          "page_count": 107,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        },
+        {
+          "output_file": "VTP__2026-03-31__HN__QUARTERLY.md",
+          "document_version_id": "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+          "page_count": 67,
+          "source_status": "review_required",
+          "retrieval_acceptance_target": "pending_review",
+          "answer_acceptance_target": "pending"
+        }
+      ]
+    }
+  ]
+}

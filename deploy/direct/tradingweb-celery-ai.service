@@ -1,0 +1,27 @@
+[Unit]
+Description=TRADINGWEB AI analysis Celery worker
+After=network.target postgresql.service redis-server.service
+Wants=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=tradingweb
+Group=www-data
+WorkingDirectory=/opt/tradingweb/backend
+EnvironmentFile=/etc/tradingweb/backend.env
+
+ExecStart=/opt/tradingweb/.venv/bin/celery -A config worker --loglevel=INFO --queues=${AI_CELERY_QUEUE} --concurrency=1 --hostname=aiagents@%H
+
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingweb-aiagents
+
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tradingweb/backend/media /opt/tradingweb/backend/staticfiles /var/lib/tradingweb/aiagents
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

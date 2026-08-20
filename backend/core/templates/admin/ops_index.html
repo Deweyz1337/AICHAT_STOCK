@@ -1,0 +1,36 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="module" id="ops-metrics" style="margin-bottom: 1.5em;">
+  <table style="width:100%;">
+    <caption>
+      <a href="{{ ops_health_url }}" class="section" title="Ops health & flags">Ops metrics (last window)</a>
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">New users (7d)</th>
+        <td>{{ ops_metrics.new_users_7d }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Premium active</th>
+        <td>{{ ops_metrics.premium_active }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Failed analysis runs (24h)</th>
+        <td>{{ ops_metrics.failed_runs_24h }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="padding: 8px 10px;">
+    <a href="{{ ops_health_url }}">AI / health flags panel →</a>
+  </p>
+</div>
+{{ block.super }}
+{% endblock %}

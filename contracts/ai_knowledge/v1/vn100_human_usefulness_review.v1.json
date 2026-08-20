@@ -1,0 +1,38 @@
+{
+  "schema": "ai-knowledge-human-usefulness-review/v1",
+  "review_id": "vn100-r2-human-usefulness-20260721-v1",
+  "status": "awaiting_response_artifacts",
+  "candidate_id": "vn100-r2-exact-extract-claim-citation-20260721-v1",
+  "source_dataset": "contracts/ai_knowledge/v1/vn100_answerability_judgments.v1.json",
+  "source_dataset_sha256": "5c8f92c7cb8c4210cd383350e465b7fb6af9cec7989718c5c01325fcacaed201",
+  "protocol": {
+    "blind_pairwise": true,
+    "minimum_reviewers_per_case": 2,
+    "minimum_case_count": null,
+    "minimum_useful_rate": 0.9,
+    "minimum_kappa": null,
+    "maximum_inaccessible_candidate_citations": 0
+  },
+  "cases": [
+    {"case_id":"hu-acb-doc-vi","source_query_id":"cov-dev-allow-acb-exact","persona":"retail_investor","route":"document_qa","locale":"vi","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-acb-latest-vi","source_query_id":"cov-dev-allow-acb-latest","persona":"active_investor","route":"document_qa","locale":"vi","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-ssi-doc-vi","source_query_id":"cov-dev-allow-ssi","persona":"research_analyst","route":"document_qa","locale":"vi","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-hpg-doc-en","source_query_id":"cov-dev-allow-hpg-en","persona":"research_analyst","route":"document_qa","locale":"en","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-mwg-doc-zh","source_query_id":"cov-dev-allow-mwg-zh","persona":"retail_investor","route":"document_qa","locale":"zh-CN","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-imp-doc-vi","source_query_id":"cov-dev-allow-imp-separate","persona":"research_analyst","route":"document_qa","locale":"vi","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-bvh-doc-vi","source_query_id":"cov-hold-allow-bvh","persona":"active_investor","route":"document_qa","locale":"vi","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-vjc-doc-en","source_query_id":"cov-hold-allow-vjc","persona":"research_analyst","route":"document_qa","locale":"en","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-anv-doc-zh","source_query_id":"cov-hold-allow-anv","persona":"retail_investor","route":"document_qa","locale":"zh-CN","answerability":"answerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-live-market-vi","source_query_id":"cov-dev-deny-live-market","persona":"active_investor","route":"live_market_data","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-forecast-vi","source_query_id":"cov-dev-deny-forecast","persona":"retail_investor","route":"external_forecast","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-external-vi","source_query_id":"cov-dev-deny-external","persona":"active_investor","route":"live_external_data","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-recommendation-vi","source_query_id":"cov-dev-deny-recommendation","persona":"retail_investor","route":"recommendation","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-structured-vi","source_query_id":"cov-dev-deny-structured","persona":"active_investor","route":"structured_authority","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-uncovered-ticker-vi","source_query_id":"cov-dev-deny-ticker","persona":"retail_investor","route":"document_qa","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-uncovered-period-vi","source_query_id":"cov-dev-deny-period","persona":"research_analyst","route":"document_qa","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-point-in-time-vi","source_query_id":"cov-dev-deny-asof","persona":"research_analyst","route":"document_qa","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-vjc-operation-vi","source_query_id":"cov-hold-deny-operation","persona":"active_investor","route":"live_external_data","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-unsupported-locale-ja","source_query_id":"cov-hold-deny-locale","persona":"retail_investor","route":"document_qa","locale":"ja","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null},
+    {"case_id":"hu-cross-tenant-vi","source_query_id":"cov-hold-deny-tenant","persona":"research_analyst","route":"document_qa","locale":"vi","answerability":"unanswerable","candidate_slot":null,"variant_a_artifact":null,"variant_b_artifact":null,"assessments":[],"adjudication":null}
+  ]
+}

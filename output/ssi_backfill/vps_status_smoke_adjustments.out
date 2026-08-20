@@ -1,0 +1,12 @@
+## SSI
+{"ticker":"SSI","formula_version":"ssi_inferred_v1","available":true,"quality":"sample_verified","price_rows_total":4824,"price_rows_materialized":4704,"factor_count":13,"factor_review_count":0,"parse_issues":0,"earliest_price_date":"2006-12-15","latest_price_date":"2026-06-05"}
+## VNX
+{"ticker":"VNX","formula_version":"ssi_inferred_v1","available":false,"quality":"verified","price_rows_total":484,"price_rows_materialized":484,"factor_count":10,"factor_review_count":2,"parse_issues":0,"earliest_price_date":"2010-06-15","latest_price_date":"2026-01-28"}
+## KDH
+{"ticker":"KDH","formula_version":"ssi_inferred_v1","available":true,"quality":"sample_verified","price_rows_total":4066,"price_rows_materialized":3846,"factor_count":11,"factor_review_count":0,"parse_issues":0,"earliest_price_date":"2010-02-01","latest_price_date":"2026-06-05"}
+## TDM
+{"ticker":"TDM","formula_version":"ssi_inferred_v1","available":true,"quality":"sample_verified","price_rows_total":2172,"price_rows_materialized":2136,"factor_count":11,"factor_review_count":0,"parse_issues":0,"earliest_price_date":"2016-04-05","latest_price_date":"2026-06-05"}
+## FPT
+{"ticker":"FPT","formula_version":"ssi_inferred_v1","available":true,"quality":"sample_verified","price_rows_total":4832,"price_rows_materialized":4825,"factor_count":22,"factor_review_count":0,"parse_issues":0,"earliest_price_date":"2006-12-13","latest_price_date":"2026-06-05"}
+## AAA
+{"ticker":"AAA","formula_version":"ssi_inferred_v1","available":true,"quality":"sample_verified","price_rows_total":3958,"price_rows_materialized":3704,"factor_count":11,"factor_review_count":0,"parse_issues":0,"earliest_price_date":"2010-07-15","latest_price_date":"2026-06-05"}

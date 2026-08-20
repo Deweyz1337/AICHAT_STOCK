@@ -1,0 +1,269 @@
+{
+  "schema_version": "r1_v2_evaluator",
+  "generated_at": "2026-07-18T11:44:06.623989+00:00",
+  "run_id": "r1-v2-eval-118d310950",
+  "surface": "ai_chat_v2_http_sse",
+  "transport": {
+    "base_url": "http://127.0.0.1:18001",
+    "postgres_port": 15432,
+    "tunnel": true
+  },
+  "manifest": "contracts/ai_chat/v2/eval_manifest.v1.json",
+  "strata": {
+    "persona": "internal",
+    "locale": "vi",
+    "answerability": "answerable/partial/insufficient"
+  },
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "route_accuracy": 1.0,
+    "hard_zero_forbidden_payload": true,
+    "cleanup_empty": true,
+    "release_gate_passed": true
+  },
+  "database": {
+    "before_counts": {
+      "ai_chat_conversations_v2": 0,
+      "ai_chat_turns_v2": 0,
+      "ai_chat_events_v2": 0,
+      "ai_chat_evidence_v2": 0,
+      "ai_chat_usage_ledger_v2": 0
+    },
+    "counts_before_cleanup": {
+      "ai_chat_conversations_v2": 8,
+      "ai_chat_turns_v2": 8,
+      "ai_chat_events_v2": 24,
+      "ai_chat_evidence_v2": 8,
+      "ai_chat_usage_ledger_v2": 8
+    },
+    "cleanup": {
+      "deleted_turns": 8,
+      "deleted_conversations": 8,
+      "after_cleanup_counts": {
+        "ai_chat_conversations_v2": 0,
+        "ai_chat_turns_v2": 0,
+        "ai_chat_events_v2": 0,
+        "ai_chat_evidence_v2": 0,
+        "ai_chat_usage_ledger_v2": 0
+      },
+      "status": "pass"
+    }
+  },
+  "results": [
+    {
+      "case": "stable_education",
+      "input": "P/E là gì?",
+      "expected_capability": "stable_education",
+      "allowed_states": [
+        "full"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 274,
+      "turn_id": "5dccac18-e2ab-473c-bf54-0f538056d570",
+      "capability_id": "stable_education",
+      "answer_state": "full",
+      "claims_count": 0,
+      "evidence_count": 0,
+      "answer_text": "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "financial_fact",
+      "input": "LNST của ACB",
+      "expected_capability": "financial_fact",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 359,
+      "turn_id": "f72bf235-25ce-4611-93be-9aba0df2e5bb",
+      "capability_id": "financial_fact",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của ACB:\n- Lợi nhuận sau thuế: 4320388000000 VND (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "financial_ratio",
+      "input": "ROE của ACB",
+      "expected_capability": "financial_ratio",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 314,
+      "turn_id": "ce8544e6-5adf-4ea9-8d6e-ae878f20d919",
+      "capability_id": "financial_ratio",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của ACB:\n- ROE: 17.496054 % (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "cash_flow",
+      "input": "Dòng tiền kinh doanh của ACB",
+      "expected_capability": "cash_flow",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 337,
+      "turn_id": "d85b3915-569d-4d1b-a183-523ae13bbe1b",
+      "capability_id": "cash_flow",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "Dữ liệu structured gần nhất của ACB:\n- Dòng tiền từ hoạt động kinh doanh: -21438814000000 VND (Q1 2026)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "comparison",
+      "input": "So sánh ROE ACB và TCB",
+      "expected_capability": "comparison",
+      "allowed_states": [
+        "full",
+        "conditional",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 333,
+      "turn_id": "63fae181-c31a-4ab0-840d-93bb51345e24",
+      "capability_id": "comparison",
+      "answer_state": "full",
+      "claims_count": 2,
+      "evidence_count": 2,
+      "answer_text": "So sánh deterministic theo đúng kỳ thực tế của từng dữ liệu:\n- ACB — ROE: 17.496054 % (Q1 2026)\n- TCB — ROE: 15.563175000000001 % (Q1 2026)",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "market_technical",
+      "input": "Giá cổ phiếu ACB",
+      "expected_capability": "market_technical",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 342,
+      "turn_id": "a3f09b14-ab30-4dae-96ed-339f0f2ef7ab",
+      "capability_id": "market_technical",
+      "answer_state": "full",
+      "claims_count": 1,
+      "evidence_count": 1,
+      "answer_text": "ACB: giá đóng cửa gần nhất 23.55 (2026-07-17). Thay đổi so với phiên trước: -0.84%.",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "screener",
+      "input": "Lọc cổ phiếu ROE > 15 và P/E < 12",
+      "expected_capability": "screener",
+      "allowed_states": [
+        "full",
+        "insufficient",
+        "out_of_scope"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 336,
+      "turn_id": "60352b1e-8af4-48a5-99d5-c69e1526838b",
+      "capability_id": "screener",
+      "answer_state": "full",
+      "claims_count": 10,
+      "evidence_count": 1,
+      "answer_text": "Kết quả bộ lọc deterministic (roe_min=15, pe_ratio_max=12); universe và thời điểm dữ liệu theo CLAW: ABB, ABC, ABI, ABT, ACB, ADP, AGM, AIG, ALC, ANT",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    },
+    {
+      "case": "factor_ic",
+      "input": "Factor IC",
+      "expected_capability": "factor_ic",
+      "allowed_states": [
+        "full",
+        "insufficient"
+      ],
+      "passed": true,
+      "failures": [],
+      "status_code": 202,
+      "elapsed_ms": 426,
+      "turn_id": "a61bf34b-03f5-498d-82b9-506d9ac00433",
+      "capability_id": "factor_ic",
+      "answer_state": "full",
+      "claims_count": 5,
+      "evidence_count": 1,
+      "answer_text": "Factor IC đã publish (tối đa 5 dòng đầu):\n- GTJA054: IC -0.7409038073584006, IC-IR -7.312015619392118, horizon 0\n- GTJA137: IC 0.6694743090840225, IC-IR 6.308901321705871, horizon 0\n- GTJA002: IC -0.5164614592905833, IC-IR -3.766413048555982, horizon 0\n- Alpha034: IC -0.5369440971980721, IC-IR -3.4007449609151688, horizon 0\n- Alpha025: IC -0.6577060619302915, IC-IR -3.079121486238779, horizon 0",
+      "degradation": null,
+      "sse_event_types": [
+        "meta",
+        "token",
+        "done"
+      ],
+      "turn_detail_status_code": 200
+    }
+  ]
+}

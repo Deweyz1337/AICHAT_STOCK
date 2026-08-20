@@ -1,0 +1,4 @@
+[2026-07-14 09:25:36,309: INFO/MainProcess] Connected to redis://127.0.0.1:6379/0
+[2026-07-14 09:25:36,313: INFO/MainProcess] mingle: searching for neighbors
+[2026-07-14 09:25:37,346: INFO/MainProcess] mingle: all alone
+[2026-07-14 09:25:37,399: INFO/MainProcess] celery@DESKTOP-94PGARL ready.

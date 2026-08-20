@@ -1,0 +1,164 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T09:51:53.030238+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "pass_rate": 0.5
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "market_daily_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_daily_summary",
+          "market_moneyflow"
+        ],
+        "reason_code": "MARKET_DAILY_SUMMARY_ROUTE"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_market_daily_summary"
+      ],
+      "output": "VNINDEX — 2026-07-15:\n- **VN-Index đóng cửa:** 1,782.12 điểm\n- **VN-Index thay đổi:** -1.36%\n- **Số mã tăng:** 209 mã\n- **Số mã giảm:** 461 mã\n- **Giá trị giao dịch:** 16,745 tỷ VND\n- **Giá trị mua/bán ròng khối ngoại:** -981 tỷ VND\n\nNguồn: market_daily.price_history,equity_trading_stats.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "cash_dividend_ranking",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "MISSING_REQUIRED_OUTPUT_TERM:cổ tức"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "screening",
+        "freshness": "latest_period",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "cash_dividend_ranking"
+        ],
+        "reason_code": "CASH_DIVIDEND_RANKING_ROUTE"
+      },
+      "answer_state": "insufficient",
+      "selected_tools": [
+        "rank_cash_dividend_yield"
+      ],
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: quantitative. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "macro_precise_fact",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "USD/VND"
+        ],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "output": "VN_MACRO — 2026-05-01:\n- **USD Sell Rate Free Market:** 26,530 VND/USD\n- **USD Sell Rate VCB:** 26,389 VND/USD\n\nNguồn: core_macro.macro_observation_fact.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "macro_insufficient_no_data",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:unsupported!=live_fact",
+        "ANSWER_STATE:full!=insufficient",
+        "REQUIRED_TOOL_NOT_EXECUTED:get_macro_series",
+        "MISSING_REQUIRED_OUTPUT_TERM:chưa đủ"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 0.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "unsupported",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "CPI"
+        ],
+        "capability_requests": [],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Tôi chưa xác định đủ rõ phạm vi hoặc doanh nghiệp cần phân tích. Bạn hãy nêu mã/tên công ty hoặc câu hỏi về thị trường Việt Nam cụ thể hơn.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "summary_by_event_code": [
+    {
+      "event_list_code": "AGME",
+      "rows": 15249,
+      "event_name_present": 15249,
+      "event_title_present": 15249,
+      "description_present": 15236,
+      "value_present": 15249,
+      "value_nonzero": 0,
+      "ratio_present": 15249,
+      "ratio_nonzero": 0,
+      "public_date_present": 15249,
+      "issue_date_present": 12940,
+      "exright_date_present": 15249,
+      "record_date_present": 15249,
+      "raw_has_value_key": 15249,
+      "raw_has_ratio_key": 15249,
+      "raw_has_description_key": 15249
+    },
+    {
+      "event_list_code": "DIV",
+      "rows": 9942,
+      "event_name_present": 9942,
+      "event_title_present": 9942,
+      "description_present": 9732,
+      "value_present": 9942,
+      "value_nonzero": 8814,
+      "ratio_present": 9942,
+      "ratio_nonzero": 8816,
+      "public_date_present": 9942,
+      "issue_date_present": 9940,
+      "exright_date_present": 9942,
+      "record_date_present": 9942,
+      "raw_has_value_key": 9942,
+      "raw_has_ratio_key": 9942,
+      "raw_has_description_key": 9942
+    },
+    {
+      "event_list_code": "ISS",
+      "rows": 2355,
+      "event_name_present": 2355,
+      "event_title_present": 2355,
+      "description_present": 2312,
+      "value_present": 2355,
+      "value_nonzero": 1,
+      "ratio_present": 2355,
+      "ratio_nonzero": 2087,
+      "public_date_present": 2355,
+      "issue_date_present": 2350,
+      "exright_date_present": 2355,
+      "record_date_present": 2355,
+      "raw_has_value_key": 2355,
+      "raw_has_ratio_key": 2355,
+      "raw_has_description_key": 2355
+    },
+    {
+      "event_list_code": "EGME",
+      "rows": 1699,
+      "event_name_present": 1699,
+      "event_title_present": 1699,
+      "description_present": 1640,
+      "value_present": 1699,
+      "value_nonzero": 1,
+      "ratio_present": 1699,
+      "ratio_nonzero": 0,
+      "public_date_present": 1699,
+      "issue_date_present": 1130,
+      "exright_date_present": 1699,
+      "record_date_present": 1699,
+      "raw_has_value_key": 1699,
+      "raw_has_ratio_key": 1699,
+      "raw_has_description_key": 1699
+    }
+  ],
+  "price_adjusting_summary": [
+    {
+      "event_list_code": "DIV",
+      "rows": 9942,
+      "value_nonzero": 8814,
+      "ratio_nonzero": 8816,
+      "description_present": 9732,
+      "economic_terms_likely_text_only": 1126
+    },
+    {
+      "event_list_code": "ISS",
+      "rows": 2355,
+      "value_nonzero": 1,
+      "ratio_nonzero": 2087,
+      "description_present": 2312,
+      "economic_terms_likely_text_only": 268
+    }
+  ],
+  "raw_payload_keys": [
+    {
+      "key": "eventCode",
+      "rows": 29245
+    },
+    {
+      "key": "eventDescription",
+      "rows": 29245
+    },
+    {
+      "key": "eventListCode",
+      "rows": 29245
+    },
+    {
+      "key": "eventName",
+      "rows": 29245
+    },
+    {
+      "key": "eventTitle",
+      "rows": 29245
+    },
+    {
+      "key": "exchange",
+      "rows": 29245
+    },
+    {
+      "key": "exrightDate",
+      "rows": 29245
+    },
+    {
+      "key": "issueDate",
+      "rows": 29245
+    },
+    {
+      "key": "publicDate",
+      "rows": 29245
+    },
+    {
+      "key": "ratio",
+      "rows": 29245
+    },
+    {
+      "key": "recordDate",
+      "rows": 29245
+    },
+    {
+      "key": "sortExrightDate",
+      "rows": 29245
+    },
+    {
+      "key": "symbol",
+      "rows": 29245
+    },
+    {
+      "key": "value",
+      "rows": 29245
+    }
+  ]
+}

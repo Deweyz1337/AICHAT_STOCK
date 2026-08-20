@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="820" viewBox="0 0 1500 820">
+  <rect width="1500" height="820" fill="#070707"/>
+  <style>
+    .title{font:700 22px ui-monospace,Consolas,monospace;fill:#f5d38b}
+    .sub{font:12px ui-monospace,Consolas,monospace;fill:#8f8f8f}
+    .axis{font:13px ui-monospace,Consolas,monospace;fill:#d5c4ab}
+    .num{font:700 10px ui-monospace,Consolas,monospace;fill:#f4f4f4}
+    .small{font:10px ui-monospace,Consolas,monospace;fill:#d5c4ab}
+    .amber{fill:#ffb800}
+    .green{fill:#00c853}
+    .red{fill:#ff3b30}
+    .purple{fill:#6d22ff}
+    .grid{stroke:#242424;stroke-width:1}
+    .border{stroke:#2f2f2f;stroke-width:1;fill:none}
+  </style>
+
+  <rect x="26" y="28" width="704" height="756" fill="#0b0b0b" stroke="#333"/>
+  <rect x="770" y="28" width="704" height="756" fill="#0b0b0b" stroke="#333"/>
+  <text x="48" y="62" class="title">Demo A - Footprint as Candle</text>
+  <text x="48" y="84" class="sub">Footprint replaces candle body. Keep only a faint wick for OHLC context.</text>
+  <text x="792" y="62" class="title">Demo B - Footprint + Side Profile</text>
+  <text x="792" y="84" class="sub">Footprint in center, mini volume profile extends to the right of each bar.</text>
+
+  <!-- grids -->
+  <g opacity=".9">
+    <path d="M48 146H694M48 236H694M48 326H694M48 416H694M48 506H694M48 596H694M48 686H694" class="grid"/>
+    <path d="M122 122V700M246 122V700M370 122V700M494 122V700M618 122V700" class="grid"/>
+    <path d="M792 146H1438M792 236H1438M792 326H1438M792 416H1438M792 506H1438M792 596H1438M792 686H1438" class="grid"/>
+    <path d="M866 122V700M990 122V700M1114 122V700M1238 122V700M1362 122V700" class="grid"/>
+  </g>
+
+  <!-- price axes -->
+  <g class="axis">
+    <text x="650" y="150">76,400</text><text x="650" y="240">76,200</text><text x="650" y="330">76,000</text>
+    <text x="650" y="420">75,800</text><text x="650" y="510">75,600</text><text x="650" y="600">75,400</text><text x="650" y="690">75,200</text>
+    <text x="1394" y="150">76,400</text><text x="1394" y="240">76,200</text><text x="1394" y="330">76,000</text>
+    <text x="1394" y="420">75,800</text><text x="1394" y="510">75,600</text><text x="1394" y="600">75,400</text><text x="1394" y="690">75,200</text>
+  </g>
+
+  <!-- Demo A footprint columns -->
+  <g>
+    <line x1="125" y1="236" x2="125" y2="596" stroke="#d5c4ab" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="82" y="260" width="86" height="292" fill="#151515" stroke="#404040"/>
+    <g>
+      <rect x="82" y="260" width="43" height="22" fill="#150909"/><rect x="125" y="260" width="43" height="22" fill="#082014"/><text x="87" y="275" class="num">0</text><text x="145" y="275" class="num">0</text>
+      <rect x="82" y="282" width="43" height="22" fill="#2b1b07"/><rect x="125" y="282" width="43" height="22" fill="#104d2a"/><text x="87" y="297" class="num">5K</text><text x="139" y="297" class="num">28K</text>
+      <rect x="82" y="304" width="43" height="22" fill="#733322"/><rect x="125" y="304" width="43" height="22" fill="#158044"/><text x="87" y="319" class="num">28K</text><text x="139" y="319" class="num">40K</text>
+      <rect x="82" y="326" width="43" height="22" fill="#bd2a24"/><rect x="125" y="326" width="43" height="22" fill="#823023"/><text x="87" y="341" class="num">73K</text><text x="139" y="341" class="num">54K</text>
+      <rect x="82" y="348" width="43" height="22" fill="#ef4a22"/><rect x="125" y="348" width="43" height="22" fill="#b93628"/><text x="87" y="363" class="num">89K</text><text x="139" y="363" class="num">62K</text>
+      <rect x="82" y="370" width="43" height="22" fill="#a51e22"/><rect x="125" y="370" width="43" height="22" fill="#ef4a22"/><text x="87" y="385" class="num">167K</text><text x="134" y="385" class="num">212K</text>
+      <rect x="82" y="392" width="43" height="22" fill="#9b3b27"/><rect x="125" y="392" width="43" height="22" fill="#74251f"/><text x="87" y="407" class="num">63K</text><text x="139" y="407" class="num">31K</text>
+      <rect x="82" y="414" width="43" height="22" fill="#c32e28"/><rect x="125" y="414" width="43" height="22" fill="#351213"/><text x="87" y="429" class="num">97K</text><text x="144" y="429" class="num">9K</text>
+      <rect x="82" y="436" width="43" height="22" fill="#563329"/><rect x="125" y="436" width="43" height="22" fill="#693822"/><text x="87" y="451" class="num">48K</text><text x="139" y="451" class="num">29K</text>
+      <rect x="82" y="458" width="43" height="22" fill="#e33b2c"/><rect x="125" y="458" width="43" height="22" fill="#d9531e"/><text x="87" y="473" class="num">171K</text><text x="139" y="473" class="num">78K</text>
+      <rect x="82" y="480" width="43" height="22" fill="#be3329"/><rect x="125" y="480" width="43" height="22" fill="#0f1a13"/><text x="87" y="495" class="num">71K</text><text x="150" y="495" class="num">0</text>
+    </g>
+    <rect x="82" y="552" width="86" height="6" fill="#ff3b30"/>
+    <rect x="116" y="260" width="3" height="292" fill="#ffb800"/>
+
+    <g transform="translate(140 122)">
+      <line x1="125" y1="150" x2="125" y2="430" stroke="#d5c4ab" stroke-opacity=".25" stroke-width="2"/>
+      <rect x="85" y="250" width="80" height="132" fill="#151515" stroke="#404040"/>
+      <rect x="85" y="250" width="40" height="22" fill="#193817"/><rect x="125" y="250" width="40" height="22" fill="#0b331f"/><text x="90" y="265" class="num">0</text><text x="145" y="265" class="num">1K</text>
+      <rect x="85" y="272" width="40" height="22" fill="#18a352"/><rect x="125" y="272" width="40" height="22" fill="#20b35b"/><text x="90" y="287" class="num">109K</text><text x="131" y="287" class="num">164K</text>
+      <rect x="85" y="294" width="40" height="22" fill="#ff3b30"/><rect x="125" y="294" width="40" height="22" fill="#7b201d"/><text x="90" y="309" class="num">159K</text><text x="136" y="309" class="num">23K</text>
+      <rect x="85" y="316" width="40" height="22" fill="#a94727"/><rect x="125" y="316" width="40" height="22" fill="#ba3322"/><text x="90" y="331" class="num">109K</text><text x="136" y="331" class="num">107K</text>
+      <rect x="85" y="338" width="40" height="22" fill="#fa6230"/><rect x="125" y="338" width="40" height="22" fill="#104d2a"/><text x="90" y="353" class="num">52K</text><text x="141" y="353" class="num">0</text>
+      <rect x="85" y="382" width="80" height="6" fill="#ff3b30"/>
+    </g>
+    <g transform="translate(280 90)">
+      <rect x="85" y="250" width="80" height="154" fill="#151515" stroke="#404040"/>
+      <rect x="85" y="250" width="40" height="22" fill="#2c1414"/><rect x="125" y="250" width="40" height="22" fill="#185730"/><text x="90" y="265" class="num">0</text><text x="141" y="265" class="num">31K</text>
+      <rect x="85" y="272" width="40" height="22" fill="#bd2a24"/><rect x="125" y="272" width="40" height="22" fill="#391212"/><text x="90" y="287" class="num">94K</text><text x="145" y="287" class="num">400</text>
+      <rect x="85" y="294" width="40" height="22" fill="#a33224"/><rect x="125" y="294" width="40" height="22" fill="#88271c"/><text x="90" y="309" class="num">107K</text><text x="136" y="309" class="num">44K</text>
+      <rect x="85" y="316" width="40" height="22" fill="#f55726"/><rect x="125" y="316" width="40" height="22" fill="#351313"/><text x="90" y="331" class="num">206K</text><text x="145" y="331" class="num">400</text>
+      <rect x="85" y="338" width="40" height="22" fill="#b53327"/><rect x="125" y="338" width="40" height="22" fill="#482118"/><text x="90" y="353" class="num">130K</text><text x="136" y="353" class="num">56K</text>
+      <rect x="85" y="404" width="80" height="6" fill="#ff3b30"/>
+    </g>
+    <g transform="translate(420 145)">
+      <rect x="85" y="250" width="80" height="110" fill="#151515" stroke="#404040"/>
+      <rect x="85" y="250" width="40" height="22" fill="#143820"/><rect x="125" y="250" width="40" height="22" fill="#18a352"/><text x="90" y="265" class="num">0</text><text x="140" y="265" class="num">75K</text>
+      <rect x="85" y="272" width="40" height="22" fill="#c34122"/><rect x="125" y="272" width="40" height="22" fill="#321414"/><text x="90" y="287" class="num">427K</text><text x="145" y="287" class="num">3K</text>
+      <rect x="85" y="294" width="40" height="22" fill="#743024"/><rect x="125" y="294" width="40" height="22" fill="#6b211c"/><text x="90" y="309" class="num">127K</text><text x="140" y="309" class="num">45K</text>
+      <rect x="85" y="316" width="40" height="22" fill="#ef4a22"/><rect x="125" y="316" width="40" height="22" fill="#bd2a24"/><text x="90" y="331" class="num">286K</text><text x="140" y="331" class="num">95K</text>
+      <rect x="85" y="360" width="80" height="6" fill="#ff3b30"/>
+    </g>
+    <text x="92" y="724" class="axis">09:15</text><text x="232" y="724" class="axis">09:30</text><text x="372" y="724" class="axis">09:45</text><text x="512" y="724" class="axis">10:00</text>
+  </g>
+
+  <!-- Demo B: side profile columns -->
+  <g transform="translate(744 0)">
+    <line x1="126" y1="236" x2="126" y2="596" stroke="#d5c4ab" stroke-opacity=".25" stroke-width="2"/>
+    <rect x="94" y="260" width="64" height="292" fill="#151515" stroke="#404040"/>
+    <g>
+      <rect x="94" y="260" width="32" height="22" fill="#150909"/><rect x="126" y="260" width="32" height="22" fill="#082014"/><text x="98" y="275" class="num">0</text><text x="142" y="275" class="num">0</text><rect x="160" y="266" width="10" height="12" class="purple"/>
+      <rect x="94" y="282" width="32" height="22" fill="#2b1b07"/><rect x="126" y="282" width="32" height="22" fill="#104d2a"/><text x="98" y="297" class="num">5</text><text x="138" y="297" class="num">28</text><rect x="160" y="288" width="54" height="12" class="purple"/>
+      <rect x="94" y="304" width="32" height="22" fill="#733322"/><rect x="126" y="304" width="32" height="22" fill="#158044"/><text x="98" y="319" class="num">28</text><text x="138" y="319" class="num">40</text><rect x="160" y="310" width="72" height="12" class="purple"/>
+      <rect x="94" y="326" width="32" height="22" fill="#bd2a24"/><rect x="126" y="326" width="32" height="22" fill="#823023"/><text x="98" y="341" class="num">73</text><text x="138" y="341" class="num">54</text><rect x="160" y="332" width="106" height="12" class="purple"/>
+      <rect x="94" y="348" width="32" height="22" fill="#ef4a22"/><rect x="126" y="348" width="32" height="22" fill="#b93628"/><text x="98" y="363" class="num">89</text><text x="138" y="363" class="num">62</text><rect x="160" y="354" width="88" height="12" class="purple"/>
+      <rect x="94" y="370" width="32" height="22" fill="#a51e22"/><rect x="126" y="370" width="32" height="22" fill="#ef4a22"/><text x="98" y="385" class="num">167</text><text x="134" y="385" class="num">212</text><rect x="160" y="376" width="132" height="12" class="purple"/>
+      <rect x="94" y="392" width="32" height="22" fill="#9b3b27"/><rect x="126" y="392" width="32" height="22" fill="#74251f"/><text x="98" y="407" class="num">63</text><text x="138" y="407" class="num">31</text><rect x="160" y="398" width="58" height="12" class="purple"/>
+      <rect x="94" y="414" width="32" height="22" fill="#c32e28"/><rect x="126" y="414" width="32" height="22" fill="#351213"/><text x="98" y="429" class="num">97</text><text x="142" y="429" class="num">9</text><rect x="160" y="420" width="46" height="12" class="purple"/>
+      <rect x="94" y="436" width="32" height="22" fill="#563329"/><rect x="126" y="436" width="32" height="22" fill="#693822"/><text x="98" y="451" class="num">48</text><text x="138" y="451" class="num">29</text><rect x="160" y="442" width="36" height="12" class="purple"/>
+      <rect x="94" y="458" width="32" height="22" fill="#e33b2c"/><rect x="126" y="458" width="32" height="22" fill="#d9531e"/><text x="98" y="473" class="num">171</text><text x="138" y="473" class="num">78</text><rect x="160" y="464" width="112" height="12" class="purple"/>
+      <rect x="94" y="480" width="32" height="22" fill="#be3329"/><rect x="126" y="480" width="32" height="22" fill="#0f1a13"/><text x="98" y="495" class="num">71</text><text x="146" y="495" class="num">0</text><rect x="160" y="486" width="35" height="12" class="purple"/>
+    </g>
+    <rect x="94" y="552" width="64" height="6" fill="#ff3b30"/>
+    <rect x="121" y="260" width="3" height="292" fill="#ffb800"/>
+
+    <g transform="translate(170 120)">
+      <rect x="94" y="250" width="64" height="132" fill="#151515" stroke="#404040"/>
+      <rect x="94" y="250" width="32" height="22" fill="#163118"/><rect x="126" y="250" width="32" height="22" fill="#0c2f1d"/><text x="98" y="265" class="num">0</text><text x="142" y="265" class="num">1</text><rect x="160" y="256" width="12" height="12" class="purple"/>
+      <rect x="94" y="272" width="32" height="22" fill="#18a352"/><rect x="126" y="272" width="32" height="22" fill="#20b35b"/><text x="98" y="287" class="num">109</text><text x="134" y="287" class="num">164</text><rect x="160" y="278" width="92" height="12" class="purple"/>
+      <rect x="94" y="294" width="32" height="22" fill="#ff3b30"/><rect x="126" y="294" width="32" height="22" fill="#7b201d"/><text x="98" y="309" class="num">159</text><text x="138" y="309" class="num">23</text><rect x="160" y="300" width="58" height="12" class="purple"/>
+      <rect x="94" y="316" width="32" height="22" fill="#a94727"/><rect x="126" y="316" width="32" height="22" fill="#ba3322"/><text x="98" y="331" class="num">109</text><text x="134" y="331" class="num">107</text><rect x="160" y="322" width="78" height="12" class="purple"/>
+      <rect x="94" y="338" width="32" height="22" fill="#fa6230"/><rect x="126" y="338" width="32" height="22" fill="#104d2a"/><text x="98" y="353" class="num">52</text><text x="146" y="353" class="num">0</text><rect x="160" y="344" width="35" height="12" class="purple"/>
+      <rect x="94" y="382" width="64" height="6" fill="#ff3b30"/>
+    </g>
+    <g transform="translate(330 175)">
+      <rect x="94" y="250" width="64" height="110" fill="#151515" stroke="#404040"/>
+      <rect x="94" y="250" width="32" height="22" fill="#143820"/><rect x="126" y="250" width="32" height="22" fill="#18a352"/><text x="98" y="265" class="num">0</text><text x="138" y="265" class="num">75</text><rect x="160" y="256" width="42" height="12" class="purple"/>
+      <rect x="94" y="272" width="32" height="22" fill="#c34122"/><rect x="126" y="272" width="32" height="22" fill="#321414"/><text x="98" y="287" class="num">427</text><text x="146" y="287" class="num">3</text><rect x="160" y="278" width="130" height="12" class="purple"/>
+      <rect x="94" y="294" width="32" height="22" fill="#743024"/><rect x="126" y="294" width="32" height="22" fill="#6b211c"/><text x="98" y="309" class="num">127</text><text x="138" y="309" class="num">45</text><rect x="160" y="300" width="65" height="12" class="purple"/>
+      <rect x="94" y="316" width="32" height="22" fill="#ef4a22"/><rect x="126" y="316" width="32" height="22" fill="#bd2a24"/><text x="98" y="331" class="num">286</text><text x="138" y="331" class="num">95</text><rect x="160" y="322" width="110" height="12" class="purple"/>
+      <rect x="94" y="360" width="64" height="6" fill="#ff3b30"/>
+    </g>
+    <text x="96" y="724" class="axis">09:15</text><text x="256" y="724" class="axis">09:30</text><text x="416" y="724" class="axis">09:45</text><text x="576" y="724" class="axis">10:00</text>
+  </g>
+
+  <!-- notes -->
+  <g>
+    <rect x="48" y="742" width="640" height="26" fill="#111" stroke="#292929"/>
+    <text x="62" y="760" class="small">Best when the user reads bid/ask numbers first. Candle is only context.</text>
+    <rect x="792" y="742" width="640" height="26" fill="#111" stroke="#292929"/>
+    <text x="806" y="760" class="small">Best when the user compares footprint with local volume distribution per bar.</text>
+  </g>
+</svg>

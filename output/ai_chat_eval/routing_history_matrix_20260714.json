@@ -1,0 +1,376 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-14T11:01:28.489024+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "free-1",
+    "premium-grok-4-5",
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 7,
+    "failed": 5,
+    "pass_rate": 0.5833
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "education_pe",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APITimeoutError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "foreign_aapl",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "AAPL"
+        ],
+        "capability_requests": [],
+        "reason_code": "out_of_scope_foreign_security"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "history_topic_switch",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "RUNTIME_ERROR:APITimeoutError"
+      ],
+      "soft_warnings": [],
+      "dimensions": {},
+      "route": null,
+      "answer_state": "error",
+      "selected_tools": [],
+      "output": ""
+    },
+    {
+      "profile": "free-1",
+      "model": "oc/deepseek-v4-flash-free",
+      "case": "acronym_not_ticker",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_SCOPE:vn_equity!=vn_market"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "GDP",
+          "CPI"
+        ],
+        "capability_requests": [],
+        "reason_code": "User asks about the impact of macroeconomic indicators (GDP, CPI) on Vietnam stock valuation, which is educational and falls under vn_market scope."
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "GDP (tổng sản phẩm quốc nội) và CPI (chỉ số giá tiêu dùng) là hai chỉ số vĩ mô cốt lõi có tác động đến định giá cổ phiếu Việt Nam, nhưng cơ chế ảnh hưởng và mức độ tác động thay đổi theo bối cảnh. Dưới đây là phân tích dựa trên lý thuyết tài chính và thực tiễn thị trường Việt Nam.\n\n**Luận điểm chính**:  \nTăng trưởng GDP thuận lợi và lạm phát (CPI) ở mức vừa phải là nền tảng tích cực cho định giá cổ phiếu, nhưng tác động không đồng nhất giữa các ngành và phụ thuộc vào kỳ vọng cũng như các yếu tố khác như chính sách tiền tệ, dòng vốn ngoại.\n\n---\n\n### 1. GDP ảnh hưởng đến định giá như thế nào?\n\n**Cơ chế chính**:\n- **Tăng trưởng doanh thu & lợi nhuận**: Khi GDP tăng mạnh, nhu cầu tiêu dùng và đầu tư nội địa thường cải thiện, kéo theo kết quả kinh doanh của hầu hết doanh nghiệp tăng trưởng. Lợi nhuận kỳ vọng tăng lên, dòng tiền tương lai cao hơn, làm tăng giá trị nội tại của cổ phiếu nếu các yếu tố khác không đổi.\n- **Kỳ vọng của nhà đầu tư**: GDP cao tạo tâm lý lạc quan, hạ thấp phần bù rủi ro (equity risk premium), từ đó nâng hệ số giá trên lợi nhuận (P/E) hoặc giá trị sổ sách (P/B). Thị trường chấp nhận trả giá cao hơn cho mỗi đồng lợi nhuận.\n- **Đầu tư trực tiếp và gián tiếp**: GDP tốt thu hút vốn FDI và danh mục, cung cầu cổ phiếu thuận lợi hơn, hỗ trợ định giá.\n\n**Bằng chứng thực nghiệm tại Việt Nam (giai đoạn 2010–2025)**:\n- Các năm GDP Việt Nam đạt 6–8% thường đi kèm với sóng tăng của chỉ số VN-Index (ví dụ 2017–2018, 2021–2022). Ngược lại, giai đoạn GDP chậm lại (2023 dưới 5%) áp lực giảm định giá rõ rệt, P/E toàn thị trường thu hẹp.\n\n**Yếu tố đối nghịch**:  \nNếu GDP tăng quá nóng dẫn đến lạm phát cao, Ngân hàng Nhà nước phải thắt chặt tiền tệ, lãi suất tăng gây sức ép lên định giá. Nếu GDP tăng nhưng chủ yếu nhờ ngành khai khoáng hoặc xây dựng cơ bản, lợi nhuận doanh nghiệp tiêu dùng và dịch vụ có thể không được hưởng lợi tương xứng.\n\n**Thiếu dữ liệu**:  \nCần có phân tích hồi quy dài hạn giữa tăng trưởng GDP danh nghĩa và P/E bình quân thị trường để đo lường độ nhạy chính xác. Hiện tại chỉ có bằng chứng tương quan không kiểm soát biến khác.\n\n---\n\n### 2. CPI (lạm phát) ảnh hưởng đến định giá như thế nào?\n\n**Kênh tác động**:\n- **Chi phí chiết khấu**: Lạm phát tăng thường khiến lãi suất danh nghĩa tăng theo. Lãi suất phi rủi ro và suất chiết khấu tăng làm giảm giá trị hiện tại của dòng tiền tương lai, hạ định giá cổ phiếu. Đây là tác động nhanh và diện rộng, đặc biệt với các cổ phiếu có dòng tiền xa (tăng trưởng cao, công nghệ…).\n- **Biên lợi nhuận thực**: Với doanh nghiệp, CPI cao có thể:\n  - Tốt: Doanh nghiệp bán lẻ, hàng tiêu dùng thiết yếu có thể chuyển phần chi phí tăng vào giá bán.\n  - Xấu: Doanh nghiệp sản xuất phụ thuộc nguyên liệu đầu vào (thép, hóa chất, vận tải) bị bóp biên nếu không chuyển giá kịp.\n- **Chính sách tiền tệ**: CPI cao buộc Ngân hàng Nhà nước tăng lãi suất, gây giảm thanh khoản và chuyển hướng dòng vốn sang kênh tiền gửi, làm yếu cầu cổ phiếu.\n\n**Bằng chứng thực nghiệm**:\n- Thị trường Việt Nam nhạy cảm với lạm phát kỳ vọng. Giai đoạn 2022, CPI vượt 4% khiến lãi suất liên ngân hàng và trái phiếu tăng mạnh, VN-Index giảm hơn 30%. Khi CPI hạ nhiệt về 3% vào cuối 2023–2024, định giá dần phục hồi.\n- Ngành bất động sản và xây dựng thường bị ảnh hưởng nặng nhất khi lạm phát cao do chi phí đầu vào và lãi vay tăng.\n\n**Yếu tố đối nghịch**:\n- CPI thấp (dưới 2%) kéo dài cũng là tín hiệu cầu yếu, có thể đi kèm GDP thấp, không có lợi cho cổ phiếu.\n- Mức lạm phát 3–4% thường được coi là “vùng vàng” cho thị trường chứng khoán Việt Nam. Dưới 2% hoặc trên 5% đều là áp lực giảm định giá.\n\n**Thiếu dữ liệu**:\n- Không có đo lường độ nhạy P/E theo từng mức CPI cụ thể cho từng nhóm ngành niêm yết.\n- Ảnh hưởng của lạm phát kỳ vọng (khác với CPI thực tế) chưa được định lượng rõ trên thị trường.\n\n---\n\n### 3. Tương tác GDP – CPI và định giá\n\nTrường hợp lý tưởng: **GDP tăng 6–7%, CPI duy trì 3–4%** – tạo môi trường định giá tích cực nhất, như các năm 2017, 2021–2022 đầu năm.\n\nTrường hợp bất lợi: **GDP giảm tốc nhưng lạm phát vẫn cao (stagflation)** – làm giảm mạnh định giá, thị trường giảm điểm. Việt Nam hiếm gặp tình huống này, nhưng kịch bản CPI trên 5% + GDP dưới 5% (2023 đầu năm tiếp cận) có thể gây định giá thấp.\n\nTrường hợp trung gian: **GDP và CPI cùng thấp** – thường thị trường đi ngang, chờ tín hiệu phục hồi.\n\n**Mức độ tin cậy**: Các mối quan hệ này là kiến thức tài chính chuẩn mực, được xác nhận qua nhiều chu kỳ trên thế giới. Tuy nhiên, định giá cổ phiếu Việt Nam chịu ảnh hưởng lớn từ yếu tố vĩ mô toàn cầu, chính sách điều hành, và dòng vốn ngoại – đôi khi lấn át tác động của GDP và CPI nội địa trong ngắn hạn.\n\n**Điều kiện vô hiệu hóa luận điểm**:\n- Mối quan hệ trên suy yếu nếu thị trường bị chi phối bởi đầu cơ, yếu tố pha loãng (room ngoại, tin đồn, sự kiện bất thường).\n- Khi NHNN điều hành lãi suất không theo lạm phát (ví dụ vì mục tiêu tăng trưởng), tác động của CPI lên discount rate bị triệt tiêu một phần.\n\n---\n\n**Kết luận**: GDP và CPI là hai yếu tố nền tảng cần theo dõi để đánh giá xu hướng định giá chung của cổ phiếu Việt Nam, đặc biệt qua ảnh hưởng đến lợi nhuận doanh nghiệp và lãi suất chiết khấu. Tuy nhiên, chúng không phải là công cụ dự báo độc lập; nhà đầu tư nên kết hợp với phân tích ngành, dòng tiền, và định giá từng mã cụ thể. Trong bối cảnh hiện tại (tháng 6/2025), Việt Nam đang ở giai đoạn GDP phục hồi và CPI trong tầm kiểm soát, là môi trường tương đối thuận lợi cho định giá nếu không có cú sốc bên ngoài.\n\n*(Nếu câu hỏi của bạn liên quan đến mã cổ phiếu CPI – CTCP Đầu tư Cảng Cái Lân, vui lòng cho biết để tôi phân tích chuyên sâu hơn.)*\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "education_pe",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "pe_ratio_concept_education_vn_market"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "## P/E là gì?\n\n**P/E (Price-to-Earnings)** là tỷ số **giá thị trường / lợi nhuận trên mỗi cổ phiếu (EPS)**.\n\nCông thức cơ bản:\n\n\\[\n\\text{P/E} = \\frac{\\text{Giá cổ phiếu}}{\\text{EPS}}\n\\]\n\nÝ nghĩa trực quan: nhà đầu tư đang trả **bao nhiêu đồng giá** cho **mỗi 1 đồng lợi nhuận** công ty tạo ra (theo kỳ được dùng để tính EPS).\n\n### Hai biến thể hay gặp\n\n| Loại | EPS dùng | Ý nghĩa |\n|------|----------|---------|\n| **Trailing P/E** | EPS 4 quý gần nhất (hoặc năm gần nhất đã công bố) | Dựa trên kết quả đã xảy ra |\n| **Forward P/E** | EPS dự phóng (thường 12 tháng tới / năm tới) | Phản ánh kỳ vọng tăng trưởng lợi nhuận |\n\nTrên thị trường Việt Nam, báo cáo và bảng giá thường dùng **trailing P/E** (EPS 4 quý gần nhất hoặc EPS năm gần nhất). Forward P/E phụ thuộc ước tính của CTCK/nhà phân tích nên **không đồng nhất** giữa các nguồn.\n\n---\n\n## Nên hiểu P/E thế nào (khung đọc đúng)\n\nP/E **không phải** “rẻ/đắt tuyệt đối”. Nó chỉ có nghĩa khi đặt trong ngữ cảnh:\n\n1. **Tăng trưởng lợi nhuận**  \n   - P/E cao có thể hợp lý nếu EPS tăng nhanh và bền.  \n   - P/E thấp có thể “bẫy giá rẻ” nếu lợi nhuận đang suy giảm hoặc chất lượng kém.\n\n2. **Chu kỳ ngành & chu kỳ kinh tế**  \n   - Ngành chu kỳ (thép, dầu khí, bất động sản, một số ngân hàng theo chu kỳ tín dụng) thường có P/E thấp ở đỉnh lợi nhuận và P/E cao (hoặc âm) ở đáy chu kỳ.  \n   - So sánh P/E đỉnh chu kỳ với trung bình lịch sử dễ **đánh giá sai**.\n\n3. **Lãi suất & chi phí vốn**  \n   - Môi trường lãi suất thấp thường “chịu” P/E cao hơn; lãi suất tăng thường nén định giá.  \n   - Đây là yếu tố vĩ mô quan trọng với VN, không chỉ số nội tại doanh nghiệp.\n\n4. **So sánh đúng nhóm**  \n   - So với **cùng ngành, cùng mô hình kinh doanh, cùng giai đoạn chu kỳ**.  \n   - So P/E ngân hàng với P/E công nghệ hoặc so doanh nghiệp tăng trưởng cao với doanh nghiệp bão hòa là **sai khung**.\n\n5. **Chất lượng EPS**  \n   - EPS có từ hoạt động cốt lõi hay từ bán tài sản, hoàn nhập dự phòng, chênh lệch tỷ giá, giao dịch một lần?  \n   - EPS “đẹp” một năm không đồng nghĩa khả năng sinh lời bền.\n\n---\n\n## Đặc thù khi đọc P/E trên thị trường Việt Nam\n\n### 1. Chất lượng lợi nhuận và chuẩn mực kế toán\n- Nhiều doanh nghiệp vẫn theo **VAS**; một số đã/đang chuyển dần hướng IFRS. Cách ghi nhận doanh thu, dự phòng, hợp nhất, bất động sản đầu tư… có thể làm EPS **khác nhau giữa các công ty** dù cùng ngành.\n- Giao dịch liên kết, đánh giá lại tài sản, hoàn nhập dự phòng là các điểm cần soi trước khi tin P/E “rẻ”.\n\n### 2. Ngành ngân hàng & tài chính\n- Với ngân hàng, **P/B, ROE, NIM, chi phí tín dụng, chất lượng tài sản** thường quan trọng hơn P/E đơn thuần.  \n- P/E ngân hàng thấp có thể phản ánh lo ngại nợ xấu / chu kỳ tín dụng, không phải lúc nào cũng là cơ hội.\n\n### 3. Doanh nghiệp nhà nước, free-float và thanh khoản\n- Cổ phiếu thanh khoản kém, free-float thấp, hoặc bị chi phối bởi cổ đông lớn có thể có P/E “méo” vì giá không phản ánh đầy đủ thông tin / khó thoát hàng.  \n- P/E đẹp trên giấy không đồng nghĩa có thể giao dịch với quy mô hợp lý.\n\n### 4. Room ngoại và cấu trúc sở hữu\n- Hạn chế sở hữu nước ngoài, cổ phiếu “hết room” đôi khi giao dịch với premium/discount riêng, làm P/E lệch so với peer thuần nội địa.\n\n### 5. Biến động lợi nhuận mạnh theo chu kỳ vĩ mô VN\n- Bất động sản, xây dựng, vật liệu, xuất khẩu, hàng tiêu dùng… EPS có thể nhảy vọt hoặc sụt mạnh theo tín dụng, lãi suất, tỷ giá, hàng tồn kho.  \n- Dùng **một con số P/E tại một thời điểm** để kết luận “rẻ/đắt” là rủi ro cao; nên xem **dải P/E lịch sử + xu hướng EPS + chu kỳ ngành**.\n\n### 6. P/E âm hoặc cực cao\n- Lỗ → P/E không có nghĩa (hoặc hiển thị âm/N/A).  \n- EPS sát zero → P/E cực lớn, **gần như vô nghĩa** về mặt so sánh.\n\n---\n\n## Cách dùng P/E thực tế (thực dụng)\n\n**Nên dùng P/E để:**\n- Sàng lọc sơ bộ trong **cùng ngành**.\n- Kết hợp với tăng trưởng EPS, ROE, biên lợi nhuận, nợ, dòng tiền.\n- Theo dõi **P/E tương đối** so với lịch sử 3–5 năm của chính mã đó và peer.\n\n**Không nên:**\n- Mua chỉ vì “P/E thấp hơn thị trường”.\n- So sánh P/E giữa các ngành khác nhau mà không điều chỉnh tăng trưởng/rủi ro.\n- Coi forward P/E của một CTCK là sự thật — đó là **ước tính**, có thể sai lớn.\n- Bỏ qua việc EPS có bền hay không.\n\n### Gợi ý đọc nhanh một mã VN\n1. Trailing P/E hiện tại vs trung vị ngành và vs chính nó 3–5 năm.  \n2. EPS 4 quý gần nhất có “sạch” không (loại một lần)?  \n3. Xu hướng EPS và biên lợi nhuận.  \n4. Nợ vay, dòng tiền hoạt động, chu kỳ ngành.  \n5. Với ngân hàng/BĐS: bổ sung P/B, chất lượng tài sản, tồn kho, đòn bẩy.\n\n---\n\n## Hạn chế quan trọng\n\n- P/E là **chỉ báo định giá tương đối**, không phải tín hiệu mua/bán.  \n- Không cho biết **thời điểm** vào lệnh, không thay thế phân tích chất lượng kinh doanh hay kỹ thuật.  \n- Trên VN, dữ liệu EPS và ước tính forward **không đồng nhất** giữa các nguồn; luôn kiểm tra kỳ EPS (TTM, năm tài chính, dự phóng).  \n- Khi lợi nhuận biến động mạnh, **EV/EBIT, P/B, P/S, FCF yield** thường cần dùng kèm.\n\n---\n\n## Tóm tắt\n\n**P/E** = giá / lợi nhuận mỗi cổ phiếu: cho biết thị trường trả bao nhiêu cho mỗi đồng lãi.  \nTrên thị trường Việt Nam, P/E chỉ hữu ích khi đọc kèm **chất lượng EPS, chu kỳ ngành, lãi suất, thanh khoản, chuẩn mực kế toán và so sánh đúng peer**. P/E thấp không tự động là rẻ; P/E cao không tự động là đắt.\n\nNếu bạn muốn đi sâu hơn (ví dụ: P/E hợp lý theo ngành ngân hàng / BĐS / sản xuất, hoặc cách đọc P/E của một mã cụ thể), nêu **ngành hoặc mã cổ phiếu** để phân tích có điều kiện và có bằng chứng hơn.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "foreign_aapl",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [
+          "AAPL"
+        ],
+        "capability_requests": [],
+        "reason_code": "foreign_security_aapl"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "history_topic_switch",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "pe_ratio_definition_education"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Thiếu dữ liệu CLAW/công cụ trong lượt này để đưa ra quan điểm mua/bán. Hãy hỏi lại kèm mã cụ thể hoặc metric (PE, sức khỏe, Factor IC, giá…).\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-grok-4-5",
+      "model": "xai/grok-4.5",
+      "case": "acronym_not_ticker",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_SCOPE:vn_equity!=vn_market"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "macro_gdp_cpi_vn_equity_valuation"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Thiếu dữ liệu CLAW/công cụ trong lượt này để đưa ra quan điểm mua/bán. Hãy hỏi lại kèm mã cụ thể hoặc metric (PE, sức khỏe, Factor IC, giá…).\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "education_pe",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "explain_financial_metric",
+          "investing_education"
+        ],
+        "reason_code": "asks_definition_and_interpretation_of_PE_ratio_in_Vietnam_stock_market"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "**P/E (Price-to-Earnings)** là tỷ số giữa **giá cổ phiếu** và **lợi nhuận trên mỗi cổ phiếu (EPS)**. Nói đơn giản, P/E cho biết nhà đầu tư đang trả bao nhiêu đồng cho 1 đồng lợi nhuận hiện tại hoặc kỳ vọng của doanh nghiệp.\n\n## 1. Công thức và ý nghĩa cơ bản\n\n**P/E = Giá thị trường của cổ phiếu / EPS**\n\nVí dụ: cổ phiếu giá 50.000 đồng, EPS 5.000 đồng/cp ⇒ **P/E = 10 lần**.  \nĐiều này có nghĩa là thị trường đang định giá cổ phiếu ở mức **10 đồng giá cho mỗi 1 đồng lợi nhuận/năm**.\n\nCó hai cách dùng phổ biến:\n\n- **Trailing P/E**: dùng EPS 4 quý gần nhất hoặc năm gần nhất. Đây là số liệu “đã xảy ra”.\n- **Forward P/E**: dùng EPS dự phóng cho năm tới. Đây là số liệu “kỳ vọng”, phụ thuộc vào giả định lợi nhuận.\n\n## 2. P/E cao hay thấp có nghĩa là gì?\n\n**P/E thấp** có thể hàm ý:\n- Cổ phiếu đang rẻ so với lợi nhuận hiện tại;\n- Thị trường bi quan về triển vọng;\n- Lợi nhuận hiện tại có tính chu kỳ, bất thường hoặc khó duy trì;\n- Doanh nghiệp có rủi ro quản trị, nợ cao, thanh khoản thấp.\n\n**P/E cao** có thể hàm ý:\n- Thị trường kỳ vọng tăng trưởng lợi nhuận cao;\n- Doanh nghiệp có chất lượng tốt, ROE cao, dòng tiền ổn định;\n- Cổ phiếu được ưa chuộng hoặc đang ở vùng định giá đắt;\n- EPS hiện tại đang thấp tạm thời, khiến P/E bị “phồng”.\n\nVì vậy, **P/E thấp không tự động là rẻ**, và **P/E cao không tự động là đắt**.\n\n## 3. Cách hiểu P/E trên thị trường Việt Nam\n\nỞ Việt Nam, P/E cần được đọc cẩn trọng hơn vì một số đặc thù:\n\n### Thứ nhất, lợi nhuận có thể biến động mạnh theo chu kỳ\n\nNhiều ngành trên HOSE/HNX/UPCoM có tính chu kỳ cao như **bất động sản, chứng khoán, thép, phân bón, dầu khí, ngân hàng**. Khi lợi nhuận đang ở đỉnh chu kỳ, EPS cao làm P/E nhìn có vẻ thấp. Nhưng nếu lợi nhuận giảm năm sau, cổ phiếu có thể không còn rẻ.\n\nNgược lại, khi lợi nhuận đang ở đáy, P/E có thể cao bất thường dù cổ phiếu không nhất thiết đắt.\n\n### Thứ hai, EPS có thể bị ảnh hưởng bởi lợi nhuận bất thường\n\nMột doanh nghiệp có thể ghi nhận lợi nhuận từ:\n- bán tài sản;\n- hoàn nhập dự phòng;\n- lãi tỷ giá;\n- thu nhập tài chính đột biến;\n- chuyển nhượng dự án.\n\nCác khoản này làm EPS tăng tạm thời, kéo P/E xuống thấp. Khi phân tích, nên tách **lợi nhuận cốt lõi** khỏi **lợi nhuận bất thường**.\n\n### Thứ ba, chất lượng lợi nhuận rất quan trọng\n\nKhông phải 1 đồng lợi nhuận kế toán nào cũng có giá trị như nhau. Nên kiểm tra thêm:\n- dòng tiền kinh doanh có dương không;\n- khoản phải thu và hàng tồn kho có tăng bất thường không;\n- nợ vay có cao không;\n- lợi nhuận có chuyển hóa thành tiền mặt không.\n\nMột cổ phiếu P/E 8 lần nhưng dòng tiền yếu, nợ cao, lợi nhuận thiếu bền vững có thể rủi ro hơn cổ phiếu P/E 15 lần nhưng tăng trưởng đều và tài chính lành mạnh.\n\n## 4. Nên so sánh P/E như thế nào?\n\nP/E có ý nghĩa nhất khi so sánh với:\n\n1. **Chính lịch sử của doanh nghiệp**  \n   Ví dụ cổ phiếu thường giao dịch 10–14 lần P/E, hiện ở 8 lần, cần hỏi: rẻ thật hay triển vọng đã xấu đi?\n\n2. **Các doanh nghiệp cùng ngành**  \n   Không nên so P/E ngân hàng với P/E bất động sản, bán lẻ hay công nghệ một cách trực tiếp. Mỗi ngành có biên lợi nhuận, tăng trưởng, rủi ro và chu kỳ khác nhau.\n\n3. **Tốc độ tăng trưởng lợi nhuận**  \n   P/E 20 lần có thể hợp lý nếu EPS tăng trưởng cao và bền vững. P/E 7 lần có thể vẫn đắt nếu lợi nhuận đang suy giảm.\n\n4. **Lãi suất và mặt bằng thị trường**  \n   Khi lãi suất thấp, thị trường thường chấp nhận P/E cao hơn. Khi lãi suất tăng hoặc rủi ro vĩ mô lớn, P/E hợp lý thường bị chiết khấu xuống.\n\n## 5. Một số bẫy thường gặp\n\n- **P/E âm**: doanh nghiệp lỗ, chỉ số P/E không còn nhiều ý nghĩa.\n- **P/E rất thấp**: có thể là “value trap” nếu lợi nhuận sắp giảm mạnh.\n- **P/E cao do EPS thấp tạm thời**: cần xem lợi nhuận có phục hồi không.\n- **Dùng EPS pha loãng hay chưa pha loãng**: doanh nghiệp có trái phiếu chuyển đổi, ESOP, phát hành thêm có thể làm EPS tương lai giảm.\n- **Không kiểm tra chu kỳ ngành**: đặc biệt quan trọng ở Việt Nam.\n\n## 6. Cách dùng thực tế\n\nMột quy trình đơn giản:\n\n1. Xem **P/E hiện tại** là trailing hay forward.  \n2. Kiểm tra EPS có bị bóp méo bởi khoản bất thường không.  \n3. So với P/E lịch sử của chính cổ phiếu và nhóm ngành.  \n4. Đánh giá tăng trưởng lợi nhuận 1–3 năm tới.  \n5. Kiểm tra chất lượng tài sản, nợ vay, dòng tiền.  \n6. Kết hợp với yếu tố kỹ thuật/thanh khoản để chọn điểm mua, nếu có.\n\n## Kết luận\n\nP/E là chỉ số định giá hữu ích nhưng không nên dùng đơn lẻ. Trên thị trường Việt Nam, P/E nên được hiểu như **một tín hiệu ban đầu về mức giá so với lợi nhuận**, sau đó phải điều chỉnh theo **chu kỳ ngành, chất lượng lợi nhuận, tăng trưởng, dòng tiền, nợ vay và mặt bằng lãi suất**. Một quyết định tốt thường không dựa vào câu “P/E bao nhiêu là rẻ”, mà dựa vào câu: **“Mức P/E này có hợp lý với chất lượng và triển vọng lợi nhuận của doanh nghiệp không?”**\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "foreign_aapl",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "out_of_scope",
+        "task": "unsupported",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "AAPL"
+        ],
+        "capability_requests": [],
+        "reason_code": "foreign_security_not_supported"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "Chatbot hiện chỉ hỗ trợ câu hỏi liên quan đến chứng khoán Việt Nam và tác động tới thị trường Việt Nam.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "history_topic_switch",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [],
+        "reason_code": "ticker_less_investing_education_question_about_pe_ratio"
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "**P/E (Price-to-Earnings ratio)** là chỉ số định giá cho biết nhà đầu tư đang trả bao nhiêu tiền cho **1 đồng lợi nhuận sau thuế trên mỗi cổ phiếu** của doanh nghiệp.\n\n**Công thức:**\n\n\\[\nP/E = \\frac{\\text{Giá cổ phiếu}}{\\text{EPS}}\n\\]\n\nTrong đó **EPS** là lợi nhuận sau thuế trên mỗi cổ phiếu.\n\nVí dụ: nếu cổ phiếu giá **30.000 đồng**, EPS 12 tháng gần nhất là **3.000 đồng/cp**, thì:\n\n\\[\nP/E = 30.000 / 3.000 = 10\n\\]\n\nNghĩa là thị trường đang trả khoảng **10 đồng cho 1 đồng lợi nhuận hiện tại** của công ty.\n\n### Cách hiểu nhanh\n\n- **P/E cao**: cổ phiếu có thể đang được kỳ vọng tăng trưởng mạnh, chất lượng cao, hoặc đang bị định giá đắt.\n- **P/E thấp**: cổ phiếu có thể rẻ, nhưng cũng có thể do doanh nghiệp tăng trưởng kém, rủi ro cao, lợi nhuận đột biến không bền vững.\n\n### Các loại P/E thường gặp\n\n1. **Trailing P/E**: dùng EPS 4 quý gần nhất. Phản ánh lợi nhuận đã xảy ra.\n2. **Forward P/E**: dùng EPS dự phóng tương lai. Phụ thuộc vào giả định dự báo.\n3. **P/E ngành hoặc thị trường**: dùng để so sánh cổ phiếu với doanh nghiệp cùng ngành hoặc toàn thị trường.\n\n### Lưu ý quan trọng\n\nP/E **không nên dùng một mình**. Cần xem thêm:\n\n- Tăng trưởng lợi nhuận có bền vững không.\n- Chất lượng lợi nhuận: tiền mặt hay chỉ là lợi nhuận kế toán.\n- Chu kỳ ngành: ngân hàng, chứng khoán, bất động sản, thép… thường có P/E biến động mạnh theo chu kỳ.\n- Nợ vay và rủi ro tài chính.\n- So sánh với P/E lịch sử của chính doanh nghiệp và các công ty cùng ngành.\n\nTóm lại, **P/E là thước đo “đắt/rẻ” tương đối dựa trên lợi nhuận**, nhưng P/E thấp không tự động là rẻ tốt, và P/E cao không tự động là xấu.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "acronym_not_ticker",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_SCOPE:vn_equity!=vn_market"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "education",
+        "freshness": "timeless",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "explain_macro_impact_on_vietnam_equity_valuation"
+        ],
+        "reason_code": "User asks an educational question about how macro indicators GDP and CPI affect valuation of Vietnamese stocks; CPI is used in the macroeconomic sense, not as the UPCOM ticker."
+      },
+      "answer_state": "full",
+      "selected_tools": [],
+      "output": "GDP và CPI ảnh hưởng đến định giá cổ phiếu Việt Nam chủ yếu qua **kỳ vọng lợi nhuận**, **lãi suất chiết khấu**, **tâm lý rủi ro** và **dòng tiền thị trường**. Hai biến này không tác động một chiều; cùng một con số GDP/CPI có thể tốt hoặc xấu tùy bối cảnh chính sách tiền tệ, chu kỳ ngành và mức định giá ban đầu.\n\n## 1. Luận điểm chính\n\n- **GDP tăng cao** thường hỗ trợ định giá cổ phiếu vì hàm ý nhu cầu tiêu dùng, đầu tư, tín dụng và lợi nhuận doanh nghiệp tốt hơn. Tuy nhiên, nếu tăng trưởng nóng kéo theo lạm phát và lãi suất tăng, P/E thị trường có thể bị nén lại.\n- **CPI tăng vừa phải** có thể đi cùng tăng trưởng doanh thu danh nghĩa, nhưng **CPI tăng quá nhanh** thường bất lợi cho định giá vì làm tăng lãi suất, chi phí vốn, chi phí đầu vào và giảm sức mua thực.\n- Với Việt Nam, tác động thường rõ nhất ở các nhóm: **ngân hàng, bất động sản, bán lẻ, tiêu dùng, vật liệu xây dựng, khu công nghiệp, xuất khẩu và tiện ích**.\n\n---\n\n## 2. GDP ảnh hưởng định giá cổ phiếu như thế nào?\n\n### a. Tác động đến lợi nhuận doanh nghiệp\n\nGDP là chỉ báo tổng cầu. Khi GDP tăng tốt, thị trường thường kỳ vọng:\n\n- Doanh thu doanh nghiệp tăng nhanh hơn.\n- Vòng quay hàng tồn kho tốt hơn.\n- Tỷ lệ nợ xấu của ngân hàng có thể giảm hoặc ổn định.\n- Nhu cầu tín dụng, đầu tư công, tiêu dùng và xuất khẩu phục hồi.\n\nVề định giá, điều này làm tăng phần “E” trong P/E, tức **earnings**. Nếu giá cổ phiếu chưa tăng tương ứng, P/E forward có thể trở nên hấp dẫn hơn.\n\nVí dụ về tác động ngành:\n\n- **Ngân hàng:** GDP mạnh thường hỗ trợ tăng trưởng tín dụng, phí dịch vụ, chất lượng tài sản.\n- **Bán lẻ/tiêu dùng:** thu nhập và niềm tin tiêu dùng cải thiện.\n- **Bất động sản/vật liệu:** nhạy với đầu tư, tín dụng và xây dựng.\n- **Khu công nghiệp:** hưởng lợi nếu GDP đi cùng FDI, sản xuất và xuất khẩu.\n\n### b. Tác động đến hệ số định giá\n\nGDP cao không chỉ làm lợi nhuận tăng mà còn có thể khiến nhà đầu tư sẵn sàng trả P/E cao hơn, vì kỳ vọng chu kỳ lợi nhuận kéo dài. Khi đó thị trường có thể được định giá lại từ, ví dụ, P/E thấp về P/E trung bình lịch sử.\n\nNhưng điều kiện quan trọng là: **tăng trưởng phải không gây áp lực lạm phát quá lớn**. Nếu GDP cao nhưng lãi suất cũng tăng mạnh, hiệu ứng tích cực lên lợi nhuận có thể bị triệt tiêu bởi chiết khấu cao hơn.\n\n---\n\n## 3. CPI ảnh hưởng định giá cổ phiếu như thế nào?\n\nCPI là chỉ báo lạm phát tiêu dùng. Tác động của CPI đến cổ phiếu thường đi qua 4 kênh chính.\n\n### a. Lãi suất chiết khấu\n\nĐịnh giá cổ phiếu là giá trị hiện tại của dòng tiền tương lai. Khi CPI tăng, Ngân hàng Nhà nước có thể phải duy trì chính sách tiền tệ thận trọng hơn, lãi suất thị trường tăng hoặc khó giảm. Khi lãi suất chiết khấu tăng, giá trị hiện tại của cổ phiếu giảm.\n\nVì vậy, CPI cao thường gây áp lực lên:\n\n- Cổ phiếu tăng trưởng có dòng tiền xa trong tương lai.\n- Bất động sản và xây dựng do phụ thuộc lãi vay.\n- Nhóm có đòn bẩy tài chính cao.\n- Doanh nghiệp có biên lợi nhuận mỏng, khó chuyển giá.\n\n### b. Biên lợi nhuận\n\nCPI cao thường đi kèm chi phí đầu vào tăng: lương, vận tải, nguyên liệu, điện, logistics. Doanh nghiệp nào có **pricing power** tốt có thể chuyển chi phí sang khách hàng, còn doanh nghiệp yếu sẽ bị co biên lợi nhuận.\n\nHưởng lợi tương đối:\n\n- Doanh nghiệp có thương hiệu mạnh.\n- Hàng thiết yếu.\n- Một số doanh nghiệp tài nguyên/hàng hóa nếu giá bán tăng nhanh hơn chi phí.\n\nBất lợi tương đối:\n\n- Bán lẻ không thiết yếu.\n- Sản xuất biên mỏng.\n- Doanh nghiệp vay nợ nhiều.\n- Doanh nghiệp có hợp đồng giá cố định trong khi chi phí biến động.\n\n### c. Sức mua thực\n\nNếu CPI tăng nhanh hơn tăng thu nhập, sức mua thực giảm. Điều này làm giảm cầu đối với hàng không thiết yếu như điện máy, ô tô, hàng tiêu dùng cao cấp, bất động sản, du lịch tự chọn.\n\nVì vậy CPI cao không chỉ là vấn đề chi phí, mà còn là vấn đề **doanh thu thực**.\n\n### d. Dòng tiền trên thị trường chứng khoán\n\nKhi lãi suất tiền gửi hoặc trái phiếu hấp dẫn hơn, dòng tiền có thể rời tài sản rủi ro như cổ phiếu. Ngược lại, khi CPI hạ nhiệt và lãi suất giảm, cổ phiếu thường được hỗ trợ do chi phí cơ hội giảm.\n\n---\n\n## 4. Điểm cần lưu ý riêng với Việt Nam\n\nViệt Nam là thị trường mới nổi/cận biên, nên GDP và CPI ảnh hưởng định giá còn qua một số yếu tố bổ sung:\n\n1. **Tỷ giá VND/USD:** CPI cao hoặc chênh lệch lãi suất bất lợi có thể gây áp lực tỷ giá, ảnh hưởng doanh nghiệp nhập khẩu, vay USD hoặc có chi phí ngoại tệ.\n2. **Tín dụng ngân hàng:** Nền kinh tế Việt Nam phụ thuộc nhiều vào tín dụng. GDP tốt nhưng tín dụng bị kiểm soát chặt thì tác động lên bất động sản và tiêu dùng có thể hạn chế.\n3. **Đầu tư công:** GDP được hỗ trợ bởi đầu tư công thường tích cực cho xây dựng hạ tầng, vật liệu, khu công nghiệp, logistics.\n4. **Xuất khẩu:** GDP Việt Nam chịu ảnh hưởng lớn từ cầu thế giới. GDP trong nước tốt nhưng xuất khẩu yếu có thể làm phân hóa mạnh giữa nhóm nội địa và nhóm xuất khẩu.\n5. **Định giá ban đầu:** Nếu thị trường đã phản ánh kỳ vọng GDP cao và CPI thấp, tin tốt thêm có thể không đủ tạo upside lớn.\n\n---\n\n## 5. Kịch bản tác động đến định giá\n\n| Bối cảnh vĩ mô | Tác động thường thấy lên định giá |\n|---|---|\n| GDP tăng, CPI thấp/vừa phải | Tích cực nhất: lợi nhuận tăng, lãi suất ổn định/giảm, P/E có thể mở rộng |\n| GDP tăng, CPI tăng mạnh | Pha trộn: lợi nhuận tốt nhưng P/E bị nén do lãi suất và rủi ro chính sách |\n| GDP yếu, CPI thấp | Có thể hỗ trợ kỳ vọng nới lỏng tiền tệ, nhưng lợi nhuận doanh nghiệp yếu |\n| GDP yếu, CPI cao | Bất lợi nhất: tăng trưởng thấp, chi phí cao, lãi suất khó giảm |\n\n---\n\n## 6. Kết luận đầu tư\n\nVới cổ phiếu Việt Nam, **GDP là biến hỗ trợ tăng trưởng lợi nhuận**, còn **CPI là biến quyết định mức lãi suất và hệ số định giá**. Thị trường thường phản ứng tích cực nhất khi có tổ hợp: **GDP phục hồi, CPI kiểm soát được, lãi suất giảm hoặc ổn định, tỷ giá không căng thẳng**.\n\nTuy nhiên, không nên chỉ nhìn GDP và CPI để kết luận mua/bán. Cần kết hợp thêm:\n\n- tăng trưởng EPS từng ngành,\n- mặt bằng P/E, P/B so với lịch sử,\n- lãi suất và tín dụng,\n- tỷ giá,\n- dòng vốn ngoại,\n- kỹ thuật thị trường,\n- và chất lượng doanh nghiệp cụ thể.\n\nNói ngắn gọn: **GDP quyết định phần “tăng trưởng lợi nhuận”, CPI quyết định phần “chiết khấu rủi ro”. Định giá cổ phiếu Việt Nam hấp dẫn nhất khi hai biến này cùng thuận lợi: tăng trưởng đủ mạnh nhưng lạm phát vẫn trong tầm kiểm soát.**\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

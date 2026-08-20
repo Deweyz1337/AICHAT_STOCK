@@ -1,0 +1,4228 @@
+{
+  "schema": "vn100-typed-table-qa-sealed60y/v1",
+  "catalog_id": "vn100-r2-sealed60y-cross-sector",
+  "description": "Cross-sector R2 release holdout selected without consulting chatbot output.",
+  "cases": [
+    {
+      "case_id": "sealed60y-01",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CTD",
+      "sector": "industrial_construction",
+      "table_archetype": "revenue_safety",
+      "difficulty": "hard",
+      "question": "Trong 28.2 Doanh thu hoạt động tài chính của CTD, có thể xác định chắc chắn Khác tại Năm nay là bao nhiêu (mốc dữ liệu 2025-06-30)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51",
+        "table_id": "9a289a773d92b58211d1c8d794b89def6d55c286920b8a1026e0b757899e4fe9",
+        "table_semantics": "28.2 Doanh thu hoạt động tài chính",
+        "row_semantics": [
+          "Khác"
+        ],
+        "column_semantics": [
+          "Năm nay"
+        ],
+        "source_line": 23,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51",
+            "table_id": "9a289a773d92b58211d1c8d794b89def6d55c286920b8a1026e0b757899e4fe9",
+            "cell_id": "68cf88363a9eeaf49edf476ceea5a80124d250b2b6550fa670e3dae686083cae",
+            "table_title": "28.2 Doanh thu hoạt động tài chính",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "Năm nay"
+            ],
+            "period": "2025-06-30",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:60826f50f704a893c6ec9be59b48eb1a97f597a7ed9ab361109cfb2dbc241e51:page:59:lines:15-24",
+            "source_lines": [
+              23
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-02",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "GEE",
+      "sector": "industrial_construction",
+      "table_archetype": "equity_and_eps_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 27. VỐN CHỦ SỞ HỮU của GEE, Cộng tại % là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b",
+        "table_id": "482865aa10761f4dabeedfac0b243ad5987c50f59fffb83ce000e7cb6711f6e2",
+        "table_semantics": "27. VỐN CHỦ SỞ HỮU",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "%"
+        ],
+        "source_line": 40,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b",
+            "table_id": "482865aa10761f4dabeedfac0b243ad5987c50f59fffb83ce000e7cb6711f6e2",
+            "cell_id": "5743a840f2296890d71a1ab97fbd2e493e7b5d8e9790cb9dc264e9c06243adb5",
+            "table_title": "27. VỐN CHỦ SỞ HỮU",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "%"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "100",
+            "normalized_value": "100",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b:page:53:lines:34-40",
+            "source_lines": [
+              40
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [
+          {
+            "document_version_id": "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b",
+            "table_id": "482865aa10761f4dabeedfac0b243ad5987c50f59fffb83ce000e7cb6711f6e2",
+            "cell_id": "8691627f100206e533e3856d98aea62e23044060481948da720f2fdf8c7f7904",
+            "table_title": "27. VỐN CHỦ SỞ HỮU",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "%"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "100",
+            "normalized_value": "100",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:42fdcc5dd01bd6ffde4d200073160577477c1e7ec5b7c9dba9d9bbab7033f08b:page:53:lines:34-40",
+            "source_lines": [
+              40
+            ]
+          }
+        ],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-03",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HHV",
+      "sector": "industrial_construction",
+      "table_archetype": "equity_and_eps_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 23. VỐN CHỦ SỞ HỮU của HHV, Cộng tại % là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd",
+        "table_id": "8bd28cd156e4435cd6aee8d01cd9565c3963debfa855ecf362f12f34cb4d0015",
+        "table_semantics": "23. VỐN CHỦ SỞ HỮU",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "%"
+        ],
+        "source_line": 19,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd",
+            "table_id": "8bd28cd156e4435cd6aee8d01cd9565c3963debfa855ecf362f12f34cb4d0015",
+            "cell_id": "17802caf150aa4be9a501ca1a3926e4a40f155f676a1f473e3acd4cc05e5cd5d",
+            "table_title": "23. VỐN CHỦ SỞ HỮU",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "%"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "100,00%",
+            "normalized_value": "100.00",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd:page:73:lines:13-19",
+            "source_lines": [
+              19
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [
+          {
+            "document_version_id": "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd",
+            "table_id": "8bd28cd156e4435cd6aee8d01cd9565c3963debfa855ecf362f12f34cb4d0015",
+            "cell_id": "d3f3059d770406166260bfc33b24bb0a1bd83ac29e38831fdc92f84e01e50cee",
+            "table_title": "23. VỐN CHỦ SỞ HỮU",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "%"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "100,00%",
+            "normalized_value": "100.00",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:801ba4dff1871f529addd341e604fd25a4aafd12555e312cbccab55dc24822cd:page:73:lines:13-19",
+            "source_lines": [
+              19
+            ]
+          }
+        ],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-04",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CII",
+      "sector": "industrial_construction",
+      "table_archetype": "borrowings_and_debt_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo b. Vay và nợ thuê tài chính dài hạn của CII, Cộng tại Số dư là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8",
+        "table_id": "6ff812b28687a7db6c5d93723d2312f5477e60a5df6a96bc5249204f8f887182",
+        "table_semantics": "b. Vay và nợ thuê tài chính dài hạn",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "Số dư"
+        ],
+        "source_line": 23,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8",
+            "table_id": "6ff812b28687a7db6c5d93723d2312f5477e60a5df6a96bc5249204f8f887182",
+            "cell_id": "0df265e175fc3976ff59877a25998b01757f40fe6e150254f501759a7bf7fe6d",
+            "table_title": "b. Vay và nợ thuê tài chính dài hạn",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "Số dư"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "8.035.016.250.970",
+            "normalized_value": "8035016250970",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:2272a323b339b9ba31c1092b1cf3f3aef5f3ae5650cf93fb36d1d0bb8f8210f8:page:73:lines:17-23",
+            "source_lines": [
+              23
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-05",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PC1",
+      "sector": "industrial_construction",
+      "table_archetype": "securities_portfolio_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 31.2. VAY VÀ TRÁI PHIẾU PHÁT HÀNH DÀI HẠN của PC1, giá trị tại dòng Lô 2 > VND và cột Năm đáo hạn là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896",
+        "table_id": "359a366c069432c097534ac88f2b6ee5064ecf8186f97582a68ac1d574a98a3c",
+        "table_semantics": "31.2. VAY VÀ TRÁI PHIẾU PHÁT HÀNH DÀI HẠN",
+        "row_semantics": [
+          "Lô 2 > VND"
+        ],
+        "column_semantics": [
+          "Năm đáo hạn"
+        ],
+        "source_line": 13,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896",
+            "table_id": "359a366c069432c097534ac88f2b6ee5064ecf8186f97582a68ac1d574a98a3c",
+            "cell_id": "4a1b45e6010bb570af35b766771cd25d936de38651166afe84352b5a7a8835d5",
+            "table_title": "31.2. VAY VÀ TRÁI PHIẾU PHÁT HÀNH DÀI HẠN",
+            "row_path": [
+              "Lô 2",
+              "VND"
+            ],
+            "column_path": [
+              "Năm đáo hạn"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "2027",
+            "normalized_value": "2027",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896:page:51:lines:10-16",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-06",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "GEX",
+      "sector": "industrial_construction",
+      "table_archetype": "related_parties_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 43. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN của GEX, giá trị tại dòng Cho vay > Cộng và cột Năm nay > VND là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8cd6e13ad6417082fd92ee9f86cb9e206267966a6e5f6999185f7bca5864dfd2",
+        "table_id": "94bde380644db12dbd9bed4b7e26a780b022baad06ab86c38ffb66574ef880ca",
+        "table_semantics": "43. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN",
+        "row_semantics": [
+          "Cho vay > Cộng"
+        ],
+        "column_semantics": [
+          "Năm nay > VND"
+        ],
+        "source_line": 25,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8cd6e13ad6417082fd92ee9f86cb9e206267966a6e5f6999185f7bca5864dfd2",
+            "table_id": "94bde380644db12dbd9bed4b7e26a780b022baad06ab86c38ffb66574ef880ca",
+            "cell_id": "83d84e30b2132d3bb2814a9df2f9e6a64cbd925626e503df4bdd54ec11a9180f",
+            "table_title": "43. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN",
+            "row_path": [
+              "Cho vay",
+              "Cộng"
+            ],
+            "column_path": [
+              "Năm nay",
+              "VND"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "239.930.464.912",
+            "normalized_value": "239930464912",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8cd6e13ad6417082fd92ee9f86cb9e206267966a6e5f6999185f7bca5864dfd2:page:73:lines:7-55",
+            "source_lines": [
+              25
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-07",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VGC",
+      "sector": "industrial_construction",
+      "table_archetype": "inventory_comparison",
+      "difficulty": "hard",
+      "question": "Trong 10. HÀNG TỒN KHO của VGC, Trong đó: > Cộng thay đổi bao nhiêu từ Số đầu năm > Giá gốc > VND sang Số cuối năm > Giá gốc > VND (mốc dữ liệu 2024-01-01 → 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac",
+        "table_id": "d69293cc59c09b032b77bfb1d1bd2e029ea2de706d98f49e06ee060ce51cf2be",
+        "table_semantics": "10. HÀNG TỒN KHO",
+        "row_semantics": [
+          "Trong đó: > Cộng",
+          "Trong đó: > Cộng"
+        ],
+        "column_semantics": [
+          "Số đầu năm > Giá gốc > VND",
+          "Số cuối năm > Giá gốc > VND"
+        ],
+        "source_line": 46,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac",
+            "table_id": "d69293cc59c09b032b77bfb1d1bd2e029ea2de706d98f49e06ee060ce51cf2be",
+            "cell_id": "8311dd94e74b2740f9a2d872f4646467d6ce58a82a861558671425f22601bdf6",
+            "table_title": "10. HÀNG TỒN KHO",
+            "row_path": [
+              "Trong đó:",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số đầu năm",
+              "Giá gốc",
+              "VND"
+            ],
+            "period": "2024-01-01",
+            "position": "opening",
+            "raw_value": "4.964.073.996.726",
+            "normalized_value": "4964073996726",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac:page:35:lines:27-46",
+            "source_lines": [
+              46
+            ]
+          },
+          {
+            "document_version_id": "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac",
+            "table_id": "d69293cc59c09b032b77bfb1d1bd2e029ea2de706d98f49e06ee060ce51cf2be",
+            "cell_id": "1b84529bcc2aac35777a35f5810d4bfc0e93e847ad2a46db998d86527c0f82d8",
+            "table_title": "10. HÀNG TỒN KHO",
+            "row_path": [
+              "Trong đó:",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số cuối năm",
+              "Giá gốc",
+              "VND"
+            ],
+            "period": "2024-12-31",
+            "position": "closing",
+            "raw_value": "4.500.170.570.634",
+            "normalized_value": "4500170570634",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:9864adf4c9e9567abc546c9935754bbbab700c0b9ba2c400b836a5aeba2946ac:page:35:lines:27-46",
+            "source_lines": [
+              46
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-463903426092",
+          "unit": "VND",
+          "source_cell_ids": [
+            "8311dd94e74b2740f9a2d872f4646467d6ce58a82a861558671425f22601bdf6",
+            "1b84529bcc2aac35777a35f5810d4bfc0e93e847ad2a46db998d86527c0f82d8"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-08",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CTR",
+      "sector": "industrial_construction",
+      "table_archetype": "expenses_comparison",
+      "difficulty": "hard",
+      "question": "Trong 14. CHI PHÍ CHỜ PHÂN BỔ của CTR, b. Dài hạn > Cộng thay đổi bao nhiêu từ 01/01/2026 > VND sang 31/03/2026 > VND (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+        "table_id": "aa3cebd9f8f800bbcae8bf97f1fa6f3acc13bda14eb557a15c7fc0ab897dac9a",
+        "table_semantics": "14. CHI PHÍ CHỜ PHÂN BỔ",
+        "row_semantics": [
+          "b. Dài hạn > Cộng",
+          "b. Dài hạn > Cộng"
+        ],
+        "column_semantics": [
+          "01/01/2026 > VND",
+          "31/03/2026 > VND"
+        ],
+        "source_line": 40,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+            "table_id": "aa3cebd9f8f800bbcae8bf97f1fa6f3acc13bda14eb557a15c7fc0ab897dac9a",
+            "cell_id": "4af2034a4cb65819467d932c38ebb9928db587255b71e2b8e2a5aac6bf5c82bb",
+            "table_title": "14. CHI PHÍ CHỜ PHÂN BỔ",
+            "row_path": [
+              "b. Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "01/01/2026",
+              "VND"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "8.062.643.211",
+            "normalized_value": "8062643211",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d:page:23:lines:31-40",
+            "source_lines": [
+              40
+            ]
+          },
+          {
+            "document_version_id": "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d",
+            "table_id": "aa3cebd9f8f800bbcae8bf97f1fa6f3acc13bda14eb557a15c7fc0ab897dac9a",
+            "cell_id": "b301066f8ed546a6044faf9d489a0954451330555ffe1f23aaf9df02ea0b2f67",
+            "table_title": "14. CHI PHÍ CHỜ PHÂN BỔ",
+            "row_path": [
+              "b. Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/03/2026",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "7.125.342.567",
+            "normalized_value": "7125342567",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8370488fba0852967fa5f4dfe3dbbad0ff11841887302535599ceb2d2308fe8d:page:23:lines:31-40",
+            "source_lines": [
+              40
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-937300644",
+          "unit": "VND",
+          "source_cell_ids": [
+            "4af2034a4cb65819467d932c38ebb9928db587255b71e2b8e2a5aac6bf5c82bb",
+            "b301066f8ed546a6044faf9d489a0954451330555ffe1f23aaf9df02ea0b2f67"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-09",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VCG",
+      "sector": "industrial_construction",
+      "table_archetype": "revenue_aggregation",
+      "difficulty": "hard",
+      "question": "Trong 26. DOANH THU CHƯA THỰC HIỆN của VCG, tổng Dài hạn > TỔNG CỘNG và Ngắn hạn > TỔNG CỘNG tại Số đầu năm là bao nhiêu (mốc dữ liệu 2025-01-01)?",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058",
+        "table_id": "ac72bfdc8c4cf73d7482d734c1c67a2572c2e8ade2fe7cc6c334c43f56b58249",
+        "table_semantics": "26. DOANH THU CHƯA THỰC HIỆN",
+        "row_semantics": [
+          "Dài hạn > TỔNG CỘNG",
+          "Ngắn hạn > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Số đầu năm",
+          "Số đầu năm"
+        ],
+        "source_line": 55,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058",
+            "table_id": "ac72bfdc8c4cf73d7482d734c1c67a2572c2e8ade2fe7cc6c334c43f56b58249",
+            "cell_id": "99268331d168db644d2c55ff9a134dd39da6d0829d011f2ad24ad987bbcb7c8f",
+            "table_title": "26. DOANH THU CHƯA THỰC HIỆN",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Số đầu năm"
+            ],
+            "period": "2025-01-01",
+            "position": "opening",
+            "raw_value": "476.946.097.414",
+            "normalized_value": "476946097414",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058:page:52:lines:47-55",
+            "source_lines": [
+              55
+            ]
+          },
+          {
+            "document_version_id": "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058",
+            "table_id": "ac72bfdc8c4cf73d7482d734c1c67a2572c2e8ade2fe7cc6c334c43f56b58249",
+            "cell_id": "7e28ed9da1df64a57097a6bbf92572de7c685ee588198f39481f5bfabd36c777",
+            "table_title": "26. DOANH THU CHƯA THỰC HIỆN",
+            "row_path": [
+              "Ngắn hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Số đầu năm"
+            ],
+            "period": "2025-01-01",
+            "position": "opening",
+            "raw_value": "44.453.580.113",
+            "normalized_value": "44453580113",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:e9c08f9600b4d705194b710f8082a783fac5830831032b119df919e9e8242058:page:52:lines:47-55",
+            "source_lines": [
+              52
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "521399677527",
+          "unit": "VND",
+          "source_cell_ids": [
+            "99268331d168db644d2c55ff9a134dd39da6d0829d011f2ad24ad987bbcb7c8f",
+            "7e28ed9da1df64a57097a6bbf92572de7c685ee588198f39481f5bfabd36c777"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-10",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SCS",
+      "sector": "industrial_construction",
+      "table_archetype": "fixed_assets_table_summary",
+      "difficulty": "hard",
+      "question": "Hãy tóm tắt các giá trị Nguyên giá > Số đầu năm, Nguyên giá > Số cuối năm, Nguyên giá > Mua trong năm trong 8. Tài sản cố định hữu hình của SCS tại Cộng (mốc dữ liệu 2025-01-01).",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517",
+        "table_id": "e1f908302899da0e6afcc2dfbed0907a885c39b1207f7c23101ed63a63a1bd4c",
+        "table_semantics": "8. Tài sản cố định hữu hình",
+        "row_semantics": [
+          "Nguyên giá > Số đầu năm",
+          "Nguyên giá > Số cuối năm",
+          "Nguyên giá > Mua trong năm"
+        ],
+        "column_semantics": [
+          "Cộng",
+          "Cộng",
+          "Cộng"
+        ],
+        "source_line": 14,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517",
+            "table_id": "e1f908302899da0e6afcc2dfbed0907a885c39b1207f7c23101ed63a63a1bd4c",
+            "cell_id": "cdb37d508dccf65b5032ac6f9df56d16e6d5c007b8892d01746966521a3021bb",
+            "table_title": "8. Tài sản cố định hữu hình",
+            "row_path": [
+              "Nguyên giá",
+              "Số đầu năm"
+            ],
+            "column_path": [
+              "Cộng"
+            ],
+            "period": "2025-01-01",
+            "position": "opening",
+            "raw_value": "934.460.202.112",
+            "normalized_value": "934460202112",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517:page:24:lines:11-31",
+            "source_lines": [
+              14
+            ]
+          },
+          {
+            "document_version_id": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517",
+            "table_id": "e1f908302899da0e6afcc2dfbed0907a885c39b1207f7c23101ed63a63a1bd4c",
+            "cell_id": "34c8c251024283db65cc2482607cfee65ccfb58c889041ad87d78f8c2a13d9f1",
+            "table_title": "8. Tài sản cố định hữu hình",
+            "row_path": [
+              "Nguyên giá",
+              "Số cuối năm"
+            ],
+            "column_path": [
+              "Cộng"
+            ],
+            "period": "2025-12-31",
+            "position": "closing",
+            "raw_value": "938.834.013.958",
+            "normalized_value": "938834013958",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517:page:24:lines:11-31",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "document_version_id": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517",
+            "table_id": "e1f908302899da0e6afcc2dfbed0907a885c39b1207f7c23101ed63a63a1bd4c",
+            "cell_id": "a425212091c5602a558b66fda3de4346c46e0b3b4eed303386c0746e1fb6f108",
+            "table_title": "8. Tài sản cố định hữu hình",
+            "row_path": [
+              "Nguyên giá",
+              "Mua trong năm"
+            ],
+            "column_path": [
+              "Cộng"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "6.972.514.000",
+            "normalized_value": "6972514000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:4ee6ed7ef19fa2fbc0890bf16299524e06e8b1d69cc45208528f81a78c340517:page:24:lines:11-31",
+            "source_lines": [
+              15
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-11",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HAG",
+      "sector": "consumer_retail",
+      "table_archetype": "related_parties_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 33. GIAO DỊCH VỚI CÁC BÊN LIÊN QUAN của HAG, Vay tại Năm nay là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:75502b973f2b383fc029dac8a7d90234ef373622fc6b11eadfae2a6e8cb76eac",
+        "table_id": "74a91b7333c7a58979dc1f72caf3a834f4719d3d1703a3ad344219ecc51f1a48",
+        "table_semantics": "33. GIAO DỊCH VỚI CÁC BÊN LIÊN QUAN",
+        "row_semantics": [
+          "Vay"
+        ],
+        "column_semantics": [
+          "Năm nay"
+        ],
+        "source_line": 26,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:75502b973f2b383fc029dac8a7d90234ef373622fc6b11eadfae2a6e8cb76eac",
+            "table_id": "74a91b7333c7a58979dc1f72caf3a834f4719d3d1703a3ad344219ecc51f1a48",
+            "cell_id": "d4d88061ea5fabf4772e94ec5427a86cd95acd3748c6789b2edd5338e58e0e38",
+            "table_title": "33. GIAO DỊCH VỚI CÁC BÊN LIÊN QUAN",
+            "row_path": [
+              "Vay"
+            ],
+            "column_path": [
+              "Năm nay"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "37.000.000",
+            "normalized_value": "37000000000",
+            "unit": "VND",
+            "source_unit": "Ngàn VND",
+            "source_locator": "sha256:75502b973f2b383fc029dac8a7d90234ef373622fc6b11eadfae2a6e8cb76eac:page:65:lines:14-43",
+            "source_lines": [
+              26
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-12",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "KDC",
+      "sector": "consumer_retail",
+      "table_archetype": "borrowings_and_debt_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 20.2 Vay ngân hàng dài hạn của KDC, VIB tại Lãi suất là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e",
+        "table_id": "153e13bcf3a0cde8bfbdbe97fa8e52f80099b7eee8758f16cf8d2e8880f461b7",
+        "table_semantics": "20.2 Vay ngân hàng dài hạn",
+        "row_semantics": [
+          "VIB"
+        ],
+        "column_semantics": [
+          "Lãi suất"
+        ],
+        "source_line": 16,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e",
+            "table_id": "153e13bcf3a0cde8bfbdbe97fa8e52f80099b7eee8758f16cf8d2e8880f461b7",
+            "cell_id": "0131135cbe41b1638a08d3d73a3530b63f3c4bd65be982e29090ccd9bafba3de",
+            "table_title": "20.2 Vay ngân hàng dài hạn",
+            "row_path": [
+              "VIB"
+            ],
+            "column_path": [
+              "Lãi suất"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "8%",
+            "normalized_value": "8",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:74daf91faa83c20ffb807d63704ef9b855d7ac28f8b7fa793dc4c920fc9f861e:page:37:lines:14-16",
+            "source_lines": [
+              16
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-13",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DGW",
+      "sector": "consumer_retail",
+      "table_archetype": "expenses_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 26. THU NHẬP KHÁC VÀ CHI PHÍ KHÁC của DGW, Khác tại Kỳ này là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276",
+        "table_id": "b64c7c4ef0725e0fa3ee3e76c69a38aaa3df96ffcc2d04a5eafd1861ba59c000",
+        "table_semantics": "26. THU NHẬP KHÁC VÀ CHI PHÍ KHÁC",
+        "row_semantics": [
+          "Khác"
+        ],
+        "column_semantics": [
+          "Kỳ này"
+        ],
+        "source_line": 27,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276",
+            "table_id": "b64c7c4ef0725e0fa3ee3e76c69a38aaa3df96ffcc2d04a5eafd1861ba59c000",
+            "cell_id": "084565108c94b87567c6d1b31f206ba884457cb97420ba93ae79086ce4c7145b",
+            "table_title": "26. THU NHẬP KHÁC VÀ CHI PHÍ KHÁC",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "Kỳ này"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1,903,400,461",
+            "normalized_value": "1903400461",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276:page:36:lines:22-32",
+            "source_lines": [
+              27
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-14",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "ANV",
+      "sector": "consumer_retail",
+      "table_archetype": "expenses_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 9. Chi phí khác của ANV, Cộng tại Năm nay là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:5c722616cf6e75bee7fcb8eb19ec953ad610f898d926f81b322a487a69bd781c",
+        "table_id": "1c50a657add79e47c3217d34a6cf5ed9db13184ef9ad9099c5fd30e03ad7d1d0",
+        "table_semantics": "9. Chi phí khác",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "Năm nay"
+        ],
+        "source_line": 18,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:5c722616cf6e75bee7fcb8eb19ec953ad610f898d926f81b322a487a69bd781c",
+            "table_id": "1c50a657add79e47c3217d34a6cf5ed9db13184ef9ad9099c5fd30e03ad7d1d0",
+            "cell_id": "0268908c94663902a01bdc908508fd0ae77f7fd87aaa4cb5edaf55313b0feece",
+            "table_title": "9. Chi phí khác",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "Năm nay"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "55.997.256.641",
+            "normalized_value": "55997256641",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:5c722616cf6e75bee7fcb8eb19ec953ad610f898d926f81b322a487a69bd781c:page:41:lines:10-18",
+            "source_lines": [
+              18
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-15",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PNJ",
+      "sector": "consumer_retail",
+      "table_archetype": "receivables_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 25. COMPARATIVE INFORMATION của PNJ, giá trị tại dòng ASSETS > TOTAL và cột As previously reported VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c",
+        "table_id": "5f882f68b6a2cb1a28d45aecd6881af75d8fe19b1cff236427a2675a42f531cc",
+        "table_semantics": "25. COMPARATIVE INFORMATION",
+        "row_semantics": [
+          "ASSETS > TOTAL"
+        ],
+        "column_semantics": [
+          "As previously reported VND"
+        ],
+        "source_line": 42,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c",
+            "table_id": "5f882f68b6a2cb1a28d45aecd6881af75d8fe19b1cff236427a2675a42f531cc",
+            "cell_id": "d4e1c7f6ddc07fd5a4404dabfe9c77281163a99b6962eaf8c265aec5e01a866f",
+            "table_title": "25. COMPARATIVE INFORMATION",
+            "row_path": [
+              "ASSETS",
+              "TOTAL"
+            ],
+            "column_path": [
+              "As previously reported VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "2,091,851,158,676",
+            "normalized_value": "2091851158676",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:eaaf551bb2b3f1967218d64da22261edf73c381c67874bcfcbeb872edf95ea8c:page:57:lines:34-46",
+            "source_lines": [
+              42
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-16",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PAN",
+      "sector": "consumer_retail",
+      "table_archetype": "receivables_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 7. CÁC KHOẢN PHẢI THU KHÁC của PAN, giá trị tại dòng Dài hạn > Khác và cột Ngày 31 tháng 3 năm 2026 > VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc",
+        "table_id": "e7dec1b6c5d9c4265716617b4a0bc4bca8b7f6aa78a702f7630ab97297e81ac1",
+        "table_semantics": "7. CÁC KHOẢN PHẢI THU KHÁC",
+        "row_semantics": [
+          "Dài hạn > Khác"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026 > VND"
+        ],
+        "source_line": 21,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc",
+            "table_id": "e7dec1b6c5d9c4265716617b4a0bc4bca8b7f6aa78a702f7630ab97297e81ac1",
+            "cell_id": "cb0de80f190802eebee387efc78376523fa68ca5681f8d8293581c2dd5a5481c",
+            "table_title": "7. CÁC KHOẢN PHẢI THU KHÁC",
+            "row_path": [
+              "Dài hạn",
+              "Khác"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "9.869.826.484",
+            "normalized_value": "9869826484",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:32758661f16f6b319b01e44cf12021114fdd1fa8f350c90820d7cb91af50b9bc:page:26:lines:11-26",
+            "source_lines": [
+              21
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-17",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BAF",
+      "sector": "consumer_retail",
+      "table_archetype": "payables_comparison",
+      "difficulty": "hard",
+      "question": "Trong 14. PHẢI TRẢ NGƯỜI BÁN của BAF, Dài hạn > Cộng thay đổi bao nhiêu từ Ngày 31 tháng 12 năm 2025 <br> VND sang Ngày 31 tháng 3 năm 2026 <br> VND (mốc dữ liệu 2025-12-31 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b",
+        "table_id": "8d6ad10a341d7e7841180b60590262d69ea4efec940ac17ac686388068a6bfe1",
+        "table_semantics": "14. PHẢI TRẢ NGƯỜI BÁN",
+        "row_semantics": [
+          "Dài hạn > Cộng",
+          "Dài hạn > Cộng"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 12 năm 2025 <br> VND",
+          "Ngày 31 tháng 3 năm 2026 <br> VND"
+        ],
+        "source_line": 43,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b",
+            "table_id": "8d6ad10a341d7e7841180b60590262d69ea4efec940ac17ac686388068a6bfe1",
+            "cell_id": "a21574ccbc142bb92673b13671be742b71b2162fcbafdcc431ba40860c741c7c",
+            "table_title": "14. PHẢI TRẢ NGƯỜI BÁN",
+            "row_path": [
+              "Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2025 <br> VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "2.028.575.934.319",
+            "normalized_value": "2028575934319",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b:page:28:lines:33-43",
+            "source_lines": [
+              43
+            ]
+          },
+          {
+            "document_version_id": "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b",
+            "table_id": "8d6ad10a341d7e7841180b60590262d69ea4efec940ac17ac686388068a6bfe1",
+            "cell_id": "c57bc42ad2b3c6a46ca5d93498f516e10d68ea44278f3835187df5b74d4293c9",
+            "table_title": "14. PHẢI TRẢ NGƯỜI BÁN",
+            "row_path": [
+              "Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026 <br> VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "2.121.493.631.190",
+            "normalized_value": "2121493631190",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:1d91cf1c592bfb9a966c4b568a8e923a633d0d60574a38a615da36a829428a1b:page:28:lines:33-43",
+            "source_lines": [
+              43
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "92917696871",
+          "unit": "VND",
+          "source_cell_ids": [
+            "a21574ccbc142bb92673b13671be742b71b2162fcbafdcc431ba40860c741c7c",
+            "c57bc42ad2b3c6a46ca5d93498f516e10d68ea44278f3835187df5b74d4293c9"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-18",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "FRT",
+      "sector": "consumer_retail",
+      "table_archetype": "revenue_comparison",
+      "difficulty": "hard",
+      "question": "Trong 17. DOANH THU CHỜ PHÂN BỔ của FRT, Ngắn hạn > Cộng thay đổi bao nhiêu từ 31/12/2025 (VND) sang 31/03/2026 (VND) (mốc dữ liệu 2025-12-31 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+        "table_id": "5bc09104039ff7e359e05a3f5f57b840f8f243a8de0fadcb95c08707b71988a7",
+        "table_semantics": "17. DOANH THU CHỜ PHÂN BỔ",
+        "row_semantics": [
+          "Ngắn hạn > Cộng",
+          "Ngắn hạn > Cộng"
+        ],
+        "column_semantics": [
+          "31/12/2025 (VND)",
+          "31/03/2026 (VND)"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+            "table_id": "5bc09104039ff7e359e05a3f5f57b840f8f243a8de0fadcb95c08707b71988a7",
+            "cell_id": "f9f2c74f693f9d6e5283b7eabc8c5b5a188dd1ac3f003dadc0c122e7095ac94b",
+            "table_title": "17. DOANH THU CHỜ PHÂN BỔ",
+            "row_path": [
+              "Ngắn hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/12/2025 (VND)"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "498,506,024,698",
+            "normalized_value": "498506024698",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc:page:21:lines:17-22",
+            "source_lines": [
+              22
+            ]
+          },
+          {
+            "document_version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+            "table_id": "5bc09104039ff7e359e05a3f5f57b840f8f243a8de0fadcb95c08707b71988a7",
+            "cell_id": "59a8f757eacd949827752c548c2fab1dc7d0d4154b1ebfaa2c62025f045aa2aa",
+            "table_title": "17. DOANH THU CHỜ PHÂN BỔ",
+            "row_path": [
+              "Ngắn hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/03/2026 (VND)"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "552,359,662,263",
+            "normalized_value": "552359662263",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc:page:21:lines:17-22",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "53853637565",
+          "unit": "VND",
+          "source_cell_ids": [
+            "f9f2c74f693f9d6e5283b7eabc8c5b5a188dd1ac3f003dadc0c122e7095ac94b",
+            "59a8f757eacd949827752c548c2fab1dc7d0d4154b1ebfaa2c62025f045aa2aa"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-19",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SBT",
+      "sector": "consumer_retail",
+      "table_archetype": "receivables_aggregation",
+      "difficulty": "hard",
+      "question": "Trong 23. THUẾ VÀ CÁC KHOẢN PHẢI NỘP/ PHẢI THU NHÀ NƯỚC của SBT, tổng Phải nộp > Khác và Phải thu > Khác tại Giảm trong năm là bao nhiêu (mốc dữ liệu 2024-06-30)?",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5",
+        "table_id": "4622c36d9257143c96c52616f5f1512df55799bab56085543eee0b5717017ad5",
+        "table_semantics": "23. THUẾ VÀ CÁC KHOẢN PHẢI NỘP/ PHẢI THU NHÀ NƯỚC",
+        "row_semantics": [
+          "Phải nộp > Khác",
+          "Phải thu > Khác"
+        ],
+        "column_semantics": [
+          "Giảm trong năm",
+          "Giảm trong năm"
+        ],
+        "source_line": 18,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5",
+            "table_id": "4622c36d9257143c96c52616f5f1512df55799bab56085543eee0b5717017ad5",
+            "cell_id": "0d0f6a347cadaddc782b2d9307b4f880db2ea4966d425acb256cdc2a6b7afc1b",
+            "table_title": "23. THUẾ VÀ CÁC KHOẢN PHẢI NỘP/ PHẢI THU NHÀ NƯỚC",
+            "row_path": [
+              "Phải nộp",
+              "Khác"
+            ],
+            "column_path": [
+              "Giảm trong năm"
+            ],
+            "period": "2024-06-30",
+            "position": "",
+            "raw_value": "(69.502.923.971)",
+            "normalized_value": "-69502923971",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5:page:49:lines:11-26",
+            "source_lines": [
+              18
+            ]
+          },
+          {
+            "document_version_id": "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5",
+            "table_id": "4622c36d9257143c96c52616f5f1512df55799bab56085543eee0b5717017ad5",
+            "cell_id": "97e599508be516b88387d60cafb110aa9300716e721a6500a2ced09691ad5b7a",
+            "table_title": "23. THUẾ VÀ CÁC KHOẢN PHẢI NỘP/ PHẢI THU NHÀ NƯỚC",
+            "row_path": [
+              "Phải thu",
+              "Khác"
+            ],
+            "column_path": [
+              "Giảm trong năm"
+            ],
+            "period": "2024-06-30",
+            "position": "",
+            "raw_value": "(103.959.905.634)",
+            "normalized_value": "-103959905634",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:c10acff8c28f4242f16fafbc9de470a9c86a441284937a31ef2011cf6fcfb1e5:page:49:lines:11-26",
+            "source_lines": [
+              25
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "-173462829605",
+          "unit": "VND",
+          "source_cell_ids": [
+            "0d0f6a347cadaddc782b2d9307b4f880db2ea4966d425acb256cdc2a6b7afc1b",
+            "97e599508be516b88387d60cafb110aa9300716e721a6500a2ced09691ad5b7a"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-20",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DBC",
+      "sector": "consumer_retail",
+      "table_archetype": "payables_table_summary",
+      "difficulty": "hard",
+      "question": "Hãy tóm tắt các giá trị Long-term > TOTAL, Short-term > TOTAL, Long-term > Others trong 20. OTHER PAYABLES của DBC tại Ending balance (mốc dữ liệu 2024-12-31).",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+        "table_id": "59e9ea13df504dc801365b89ac507a563743adb55e8842c7f3ed6bb00011e98c",
+        "table_semantics": "20. OTHER PAYABLES",
+        "row_semantics": [
+          "Long-term > TOTAL",
+          "Short-term > TOTAL",
+          "Long-term > Others"
+        ],
+        "column_semantics": [
+          "Ending balance",
+          "Ending balance",
+          "Ending balance"
+        ],
+        "source_line": 58,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+            "table_id": "59e9ea13df504dc801365b89ac507a563743adb55e8842c7f3ed6bb00011e98c",
+            "cell_id": "8697fed015b1d517819966593d39b948001d3dda091f0c6ca56d5b0d0d889e02",
+            "table_title": "20. OTHER PAYABLES",
+            "row_path": [
+              "Long-term",
+              "TOTAL"
+            ],
+            "column_path": [
+              "Ending balance"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "170,485,163,490",
+            "normalized_value": "170485163490",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7:page:91:lines:46-58",
+            "source_lines": [
+              58
+            ]
+          },
+          {
+            "document_version_id": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+            "table_id": "59e9ea13df504dc801365b89ac507a563743adb55e8842c7f3ed6bb00011e98c",
+            "cell_id": "2f2486b850efb0d13084c80b8b64c08c1589240f5eb40b5b836502f714243a6c",
+            "table_title": "20. OTHER PAYABLES",
+            "row_path": [
+              "Short-term",
+              "TOTAL"
+            ],
+            "column_path": [
+              "Ending balance"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "268,999,354,474",
+            "normalized_value": "268999354474",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7:page:91:lines:46-58",
+            "source_lines": [
+              52
+            ]
+          },
+          {
+            "document_version_id": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7",
+            "table_id": "59e9ea13df504dc801365b89ac507a563743adb55e8842c7f3ed6bb00011e98c",
+            "cell_id": "a0413069934baea3cae11e6bfbd5eabbe782003c3302078998d4fa19c4805a0a",
+            "table_title": "20. OTHER PAYABLES",
+            "row_path": [
+              "Long-term",
+              "Others"
+            ],
+            "column_path": [
+              "Ending balance"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "18,920,833,099",
+            "normalized_value": "18920833099",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:293d6a52de8d4a9e945125266b4fb0def2df9344ee022f54e1bf347cb99b73b7:page:91:lines:46-58",
+            "source_lines": [
+              57
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-21",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "GAS",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "receivables_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 17. MOVEMENTS IN TAX AND OTHER RECEIVABLES FROM/PAYABLE TO THE STATE của GAS, CIT tại Amount paid (VND) là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:7ae0f7f7b3b04a9220ad2453661f6541172b4aa6b42dbc58dcdac182901542a4",
+        "table_id": "6a945789a4a7d4ff2ffe1a635e07276a076289ede445e3b432361e8e9a216b66",
+        "table_semantics": "17. MOVEMENTS IN TAX AND OTHER RECEIVABLES FROM/PAYABLE TO THE STATE",
+        "row_semantics": [
+          "CIT"
+        ],
+        "column_semantics": [
+          "Amount paid (VND)"
+        ],
+        "source_line": 41,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:7ae0f7f7b3b04a9220ad2453661f6541172b4aa6b42dbc58dcdac182901542a4",
+            "table_id": "6a945789a4a7d4ff2ffe1a635e07276a076289ede445e3b432361e8e9a216b66",
+            "cell_id": "fe7edad2e21c26f57ae341b828ba559e5dcee4b02fc4c6604e6201a9f0c78eee",
+            "table_title": "17. MOVEMENTS IN TAX AND OTHER RECEIVABLES FROM/PAYABLE TO THE STATE",
+            "row_path": [
+              "CIT"
+            ],
+            "column_path": [
+              "Amount paid (VND)"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "1,045,619,883,001",
+            "normalized_value": "1045619883001",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:7ae0f7f7b3b04a9220ad2453661f6541172b4aa6b42dbc58dcdac182901542a4:page:64:lines:36-46",
+            "source_lines": [
+              41
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-22",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BWE",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "borrowings_and_debt_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo b) Vay dài hạn của BWE, USD tại Thông tin Hợp đồng giao dịch phái sinh lãi suất - hoán đổi tiền tệ chéo (CCS) - Lãi suất cố định là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:caa2e9e54ab903a7136b793aea15f77d6c00d422c2b056f4472e8610c33664c6",
+        "table_id": "0e33fe80b40a4e90ee694f618efb88d0c8b236b560608a46494ecbd741c8d6f6",
+        "table_semantics": "b) Vay dài hạn",
+        "row_semantics": [
+          "USD"
+        ],
+        "column_semantics": [
+          "Thông tin Hợp đồng giao dịch phái sinh lãi suất - hoán đổi tiền tệ chéo (CCS) - Lãi suất cố định"
+        ],
+        "source_line": 13,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:caa2e9e54ab903a7136b793aea15f77d6c00d422c2b056f4472e8610c33664c6",
+            "table_id": "0e33fe80b40a4e90ee694f618efb88d0c8b236b560608a46494ecbd741c8d6f6",
+            "cell_id": "aa1e6f1ebf5c9ef02659de2c4ba5f654316ad070b4f09d9fc7c316aeb93904aa",
+            "table_title": "b) Vay dài hạn",
+            "row_path": [
+              "USD"
+            ],
+            "column_path": [
+              "Thông tin Hợp đồng giao dịch phái sinh lãi suất - hoán đổi tiền tệ chéo (CCS) - Lãi suất cố định"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "7,10%",
+            "normalized_value": "7.10",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:caa2e9e54ab903a7136b793aea15f77d6c00d422c2b056f4472e8610c33664c6:page:53:lines:9-18",
+            "source_lines": [
+              13
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-23",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BMP",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "equity_and_eps_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo b) Chi tiết vốn đầu tư của chủ sở hữu của BMP, Cộng tại % là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89",
+        "table_id": "640b784cf91e36aebe64d3d0ef67759e5ffd4174929de22fa0977723693c2155",
+        "table_semantics": "b) Chi tiết vốn đầu tư của chủ sở hữu",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "%"
+        ],
+        "source_line": 20,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89",
+            "table_id": "640b784cf91e36aebe64d3d0ef67759e5ffd4174929de22fa0977723693c2155",
+            "cell_id": "4542cbd39d2f6b58176dee39b4e5f133e962db15d80779da71e4515b1d517162",
+            "table_title": "b) Chi tiết vốn đầu tư của chủ sở hữu",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "%"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "100%",
+            "normalized_value": "100",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89:page:30:lines:16-20",
+            "source_lines": [
+              20
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [
+          {
+            "document_version_id": "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89",
+            "table_id": "640b784cf91e36aebe64d3d0ef67759e5ffd4174929de22fa0977723693c2155",
+            "cell_id": "eb7128a9dada290fcf8427605b54592e25422ad538a452418625c048a7d83a2e",
+            "table_title": "b) Chi tiết vốn đầu tư của chủ sở hữu",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "%"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "100%",
+            "normalized_value": "100",
+            "unit": "%",
+            "source_unit": "%",
+            "source_locator": "sha256:f5cc98f41aaadf2ada4feab38871067af4ee2fa4ce6b3f9db780ab36883e8a89:page:30:lines:16-20",
+            "source_lines": [
+              20
+            ]
+          }
+        ],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-24",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HT1",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "revenue_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 3. Doanh thu hoạt động tài chính của HT1, Cộng tại QI.2025 là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8678e507cb9cbb0fa2ffa63e42e04ab25e00b8af58bcb6da4ea33a44b852dc5f",
+        "table_id": "826aea7943ad5b6873b98ca4ee04fccc714c2ee5404a9ec1cd7940e4facb180a",
+        "table_semantics": "3. Doanh thu hoạt động tài chính",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "QI.2025"
+        ],
+        "source_line": 24,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8678e507cb9cbb0fa2ffa63e42e04ab25e00b8af58bcb6da4ea33a44b852dc5f",
+            "table_id": "826aea7943ad5b6873b98ca4ee04fccc714c2ee5404a9ec1cd7940e4facb180a",
+            "cell_id": "0afb417e51bb22e438e04a7dd1ccf8c781fcce897ea27facc7e6a89568351b4d",
+            "table_title": "3. Doanh thu hoạt động tài chính",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "QI.2025"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "3.540.845.387",
+            "normalized_value": "3540845387",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8678e507cb9cbb0fa2ffa63e42e04ab25e00b8af58bcb6da4ea33a44b852dc5f:page:28:lines:19-24",
+            "source_lines": [
+              24
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-25",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PLX",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "other_financial_note_safety",
+      "difficulty": "hard",
+      "question": "Trong (b) Hàng hóa nhận giữ hộ (Bên thứ ba) của PLX, có thể xác định chắc chắn Mazút > Kg tại 31/12/2025 là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "matrix_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:38f9c319727067df1a6b05c0bccabf70de4f02302d2f3ebb5caff38e360fbd8e",
+        "table_id": "0ca12317caf7c59591655b1105b243ca4be86ad6f89205ccf4b29bd63ed41084",
+        "table_semantics": "(b) Hàng hóa nhận giữ hộ (Bên thứ ba)",
+        "row_semantics": [
+          "Mazút > Kg"
+        ],
+        "column_semantics": [
+          "31/12/2025"
+        ],
+        "source_line": 23,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:38f9c319727067df1a6b05c0bccabf70de4f02302d2f3ebb5caff38e360fbd8e",
+            "table_id": "0ca12317caf7c59591655b1105b243ca4be86ad6f89205ccf4b29bd63ed41084",
+            "cell_id": "bc2dacb7442756d9600d4081709903a4584d964768c1eee917d55410e25b9faf",
+            "table_title": "(b) Hàng hóa nhận giữ hộ (Bên thứ ba)",
+            "row_path": [
+              "Mazút",
+              "Kg"
+            ],
+            "column_path": [
+              "31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:38f9c319727067df1a6b05c0bccabf70de4f02302d2f3ebb5caff38e360fbd8e:page:57:lines:16-26",
+            "source_lines": [
+              23
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-26",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "REE",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "equity_and_eps_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 27.1 Tình hình tăng, giảm nguồn vốn chủ sở hữu của REE, giá trị tại dòng Năm nay > Khác và cột Tổng cộng là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58",
+        "table_id": "372fac46954ba75e8ed2f2f50d1cd509f9ee3976ddc139078cccaa2e1281369b",
+        "table_semantics": "27.1 Tình hình tăng, giảm nguồn vốn chủ sở hữu",
+        "row_semantics": [
+          "Năm nay > Khác"
+        ],
+        "column_semantics": [
+          "Tổng cộng"
+        ],
+        "source_line": 33,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58",
+            "table_id": "372fac46954ba75e8ed2f2f50d1cd509f9ee3976ddc139078cccaa2e1281369b",
+            "cell_id": "7046dee5e7b3b01e10b0b204152209025e672f04635eeb3a3e7c64e82d8006b4",
+            "table_title": "27.1 Tình hình tăng, giảm nguồn vốn chủ sở hữu",
+            "row_path": [
+              "Năm nay",
+              "Khác"
+            ],
+            "column_path": [
+              "Tổng cộng"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "1.644.216.089",
+            "normalized_value": "1644216089",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58:page:58:lines:15-34",
+            "source_lines": [
+              33
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-27",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PVD",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "receivables_comparison",
+      "difficulty": "hard",
+      "question": "Trong 9. PHẢI THU KHÁC của PVD, Trong đó: > Cộng thay đổi bao nhiêu từ Số đầu năm > USD sang Số cuối năm > USD (mốc dữ liệu 2025-01-01 → 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a",
+        "table_id": "5bd86f8d31e39823350f679c0e739ec28dcfc01c26cb010cab4e6aa6282f54b6",
+        "table_semantics": "9. PHẢI THU KHÁC",
+        "row_semantics": [
+          "Trong đó: > Cộng",
+          "Trong đó: > Cộng"
+        ],
+        "column_semantics": [
+          "Số đầu năm > USD",
+          "Số cuối năm > USD"
+        ],
+        "source_line": 26,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a",
+            "table_id": "5bd86f8d31e39823350f679c0e739ec28dcfc01c26cb010cab4e6aa6282f54b6",
+            "cell_id": "edf50cda9b0a56334770952ba1bd38c534a5a5ca960db585d74c470b80ff7573",
+            "table_title": "9. PHẢI THU KHÁC",
+            "row_path": [
+              "Trong đó:",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số đầu năm",
+              "USD"
+            ],
+            "period": "2025-01-01",
+            "position": "opening",
+            "raw_value": "12.652.972",
+            "normalized_value": "12652972",
+            "unit": "USD",
+            "source_unit": "USD",
+            "source_locator": "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a:page:78:lines:9-26",
+            "source_lines": [
+              26
+            ]
+          },
+          {
+            "document_version_id": "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a",
+            "table_id": "5bd86f8d31e39823350f679c0e739ec28dcfc01c26cb010cab4e6aa6282f54b6",
+            "cell_id": "0cebdfb03191aeef8e730c0a58aa96cd312ccb9b5a586fd79b8eced4e3e1631a",
+            "table_title": "9. PHẢI THU KHÁC",
+            "row_path": [
+              "Trong đó:",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số cuối năm",
+              "USD"
+            ],
+            "period": "2025-12-31",
+            "position": "closing",
+            "raw_value": "8.724.832",
+            "normalized_value": "8724832",
+            "unit": "USD",
+            "source_unit": "USD",
+            "source_locator": "sha256:41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a:page:78:lines:9-26",
+            "source_lines": [
+              26
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-3928140",
+          "unit": "USD",
+          "source_cell_ids": [
+            "edf50cda9b0a56334770952ba1bd38c534a5a5ca960db585d74c470b80ff7573",
+            "0cebdfb03191aeef8e730c0a58aa96cd312ccb9b5a586fd79b8eced4e3e1631a"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-28",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "DPM",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "receivables_comparison",
+      "difficulty": "hard",
+      "question": "Trong 4 Phải thu khác của DPM, Cộng > Tông cộng thay đổi bao nhiêu từ 1/1/2026 <br> Giá trị dự phòng sang 31/3/2026 <br> Giá trị dự phòng (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+        "table_id": "b8f019d321fe11e6439ad4ffd11e1dd6babfdb18b2cd1de9ef83f927327e0cd8",
+        "table_semantics": "4 Phải thu khác",
+        "row_semantics": [
+          "Cộng > Tông cộng",
+          "Cộng > Tông cộng"
+        ],
+        "column_semantics": [
+          "1/1/2026 <br> Giá trị dự phòng",
+          "31/3/2026 <br> Giá trị dự phòng"
+        ],
+        "source_line": 29,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+            "table_id": "b8f019d321fe11e6439ad4ffd11e1dd6babfdb18b2cd1de9ef83f927327e0cd8",
+            "cell_id": "cb375087994f9e1eb6938cd8c87489adf299a7fe53a20ffc24dbf2444bae5479",
+            "table_title": "4 Phải thu khác",
+            "row_path": [
+              "Cộng",
+              "Tông cộng"
+            ],
+            "column_path": [
+              "1/1/2026 <br> Giá trị dự phòng"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "(521,826,826,727)",
+            "normalized_value": "-521826826727",
+            "unit": "VND",
+            "source_unit": "đồng",
+            "source_locator": "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075:page:25:lines:5-29",
+            "source_lines": [
+              29
+            ]
+          },
+          {
+            "document_version_id": "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075",
+            "table_id": "b8f019d321fe11e6439ad4ffd11e1dd6babfdb18b2cd1de9ef83f927327e0cd8",
+            "cell_id": "6d5dda0d33f7b22f73fcf94965286a96ca074591b80e4b76563ee1ab58bb0ec2",
+            "table_title": "4 Phải thu khác",
+            "row_path": [
+              "Cộng",
+              "Tông cộng"
+            ],
+            "column_path": [
+              "31/3/2026 <br> Giá trị dự phòng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "(521,826,826,727)",
+            "normalized_value": "-521826826727",
+            "unit": "VND",
+            "source_unit": "đồng",
+            "source_locator": "sha256:9ac6101a8b73cfed82532feb684de043cc96609c7fb0aa1c83bc3bd681bb6075:page:25:lines:5-29",
+            "source_lines": [
+              29
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "0",
+          "unit": "VND",
+          "source_cell_ids": [
+            "cb375087994f9e1eb6938cd8c87489adf299a7fe53a20ffc24dbf2444bae5479",
+            "6d5dda0d33f7b22f73fcf94965286a96ca074591b80e4b76563ee1ab58bb0ec2"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-29",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PVT",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "payables_aggregation",
+      "difficulty": "hard",
+      "question": "Trong 19. DỰ PHÒNG PHẢI TRẢ của PVT, tổng b) Dài hạn > Cộng và a) Ngắn hạn > Cộng tại 31/12/2025 là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e",
+        "table_id": "2dbfded89f114107acca2789727b566c0191f5a49e2a628e76a4b5dffe83a59e",
+        "table_semantics": "19. DỰ PHÒNG PHẢI TRẢ",
+        "row_semantics": [
+          "b) Dài hạn > Cộng",
+          "a) Ngắn hạn > Cộng"
+        ],
+        "column_semantics": [
+          "31/12/2025",
+          "31/12/2025"
+        ],
+        "source_line": 65,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e",
+            "table_id": "2dbfded89f114107acca2789727b566c0191f5a49e2a628e76a4b5dffe83a59e",
+            "cell_id": "bfcb6f89bc35adca20777430f50bfa3732cf43339366723cbecb80027786df77",
+            "table_title": "19. DỰ PHÒNG PHẢI TRẢ",
+            "row_path": [
+              "b) Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "273.997.850.796",
+            "normalized_value": "273997850796",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e:page:25:lines:53-65",
+            "source_lines": [
+              65
+            ]
+          },
+          {
+            "document_version_id": "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e",
+            "table_id": "2dbfded89f114107acca2789727b566c0191f5a49e2a628e76a4b5dffe83a59e",
+            "cell_id": "316c786d7083daa68ad9ca0cee82c9d80a02a3d8a4b1b150d3ce0ff48c8e8706",
+            "table_title": "19. DỰ PHÒNG PHẢI TRẢ",
+            "row_path": [
+              "a) Ngắn hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/12/2025"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "266.959.820.218",
+            "normalized_value": "266959820218",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:9f8029839a353a05eaeb603203823c539ce77e81d55c216cc3d4430a49fd125e:page:25:lines:53-65",
+            "source_lines": [
+              59
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "540957671014",
+          "unit": "VND",
+          "source_cell_ids": [
+            "bfcb6f89bc35adca20777430f50bfa3732cf43339366723cbecb80027786df77",
+            "316c786d7083daa68ad9ca0cee82c9d80a02a3d8a4b1b150d3ce0ff48c8e8706"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-30",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HSG",
+      "sector": "materials_energy_utilities",
+      "table_archetype": "receivables_table_summary",
+      "difficulty": "hard",
+      "question": "Hãy tóm tắt các giá trị (c) Phải nộp > Cộng, (c) Phải nộp > Khác, (b) Phải thu > Cộng trong 14 THUẾ VÀ CÁC KHOẢN PHẢI THU/PHẢI NỘP NHÀ NƯỚC của HSG tại Tại ngày 1.10.2024 <br> VND (mốc dữ liệu 2024-10-01).",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+        "table_id": "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+        "table_semantics": "14 THUẾ VÀ CÁC KHOẢN PHẢI THU/PHẢI NỘP NHÀ NƯỚC",
+        "row_semantics": [
+          "(c) Phải nộp > Cộng",
+          "(c) Phải nộp > Khác",
+          "(b) Phải thu > Cộng"
+        ],
+        "column_semantics": [
+          "Tại ngày 1.10.2024 <br> VND",
+          "Tại ngày 1.10.2024 <br> VND",
+          "Tại ngày 1.10.2024 <br> VND"
+        ],
+        "source_line": 27,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+            "table_id": "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+            "cell_id": "893e535e98cc0b31b9a139cb1bc4a8b0404d32896e738d2dc3b7c45d6e372ef6",
+            "table_title": "14 THUẾ VÀ CÁC KHOẢN PHẢI THU/PHẢI NỘP NHÀ NƯỚC",
+            "row_path": [
+              "(c) Phải nộp",
+              "Cộng"
+            ],
+            "column_path": [
+              "Tại ngày 1.10.2024 <br> VND"
+            ],
+            "period": "2024-10-01",
+            "position": "opening",
+            "raw_value": "106.354.354.489",
+            "normalized_value": "106354354489",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007:page:35:lines:10-27",
+            "source_lines": [
+              27
+            ]
+          },
+          {
+            "document_version_id": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+            "table_id": "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+            "cell_id": "8a078d06ac28a75c6bb35cccbc6a1226bec4c429436be8f5c2870c5772770f57",
+            "table_title": "14 THUẾ VÀ CÁC KHOẢN PHẢI THU/PHẢI NỘP NHÀ NƯỚC",
+            "row_path": [
+              "(c) Phải nộp",
+              "Khác"
+            ],
+            "column_path": [
+              "Tại ngày 1.10.2024 <br> VND"
+            ],
+            "period": "2024-10-01",
+            "position": "opening",
+            "raw_value": "20.043.655",
+            "normalized_value": "20043655",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007:page:35:lines:10-27",
+            "source_lines": [
+              26
+            ]
+          },
+          {
+            "document_version_id": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007",
+            "table_id": "0515008eac3546dd4dd8c5359fafed1e920df7b6725f41933a8367b5c000f016",
+            "cell_id": "913ae5245f16697972710d842c4e739770cb620ab1f0e516c97702c29a4888f3",
+            "table_title": "14 THUẾ VÀ CÁC KHOẢN PHẢI THU/PHẢI NỘP NHÀ NƯỚC",
+            "row_path": [
+              "(b) Phải thu",
+              "Cộng"
+            ],
+            "column_path": [
+              "Tại ngày 1.10.2024 <br> VND"
+            ],
+            "period": "2024-10-01",
+            "position": "opening",
+            "raw_value": "128.454.104.279",
+            "normalized_value": "128454104279",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:d157d75442559fb1bec9d1c639131a55c7da46b9d309cbcde9dd1cbdccb76007:page:35:lines:10-27",
+            "source_lines": [
+              18
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-31",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "other_financial_note_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 14.3.1 Đầu tư vào công ty liên doanh, liên kết của BVH, PLT tại Vốn góp của Tập đoàn là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+        "table_id": "cb6bb34133fa66b7d42bea2a4fdb0cba9afd61c77e71d09a966c1370a874f0d4",
+        "table_semantics": "14.3.1 Đầu tư vào công ty liên doanh, liên kết",
+        "row_semantics": [
+          "PLT"
+        ],
+        "column_semantics": [
+          "Vốn góp của Tập đoàn"
+        ],
+        "source_line": 26,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+            "table_id": "cb6bb34133fa66b7d42bea2a4fdb0cba9afd61c77e71d09a966c1370a874f0d4",
+            "cell_id": "02eeabe71ac747ead9c25e4b647cab526a31b6704847185267dcd8288a7d1044",
+            "table_title": "14.3.1 Đầu tư vào công ty liên doanh, liên kết",
+            "row_path": [
+              "PLT"
+            ],
+            "column_path": [
+              "Vốn góp của Tập đoàn"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "97.650.000.000",
+            "normalized_value": "97650000000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:55:lines:19-27",
+            "source_lines": [
+              26
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-32",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "other_financial_note_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 14.3.1 Đầu tư vào công ty liên doanh, liên kết của BVH, PLT tại Ngày 31 tháng 3 năm 2026 là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+        "table_id": "9033cb2acecdb224555aed8a75a42d5f6e40b05c18db114a72a81142c2a029f3",
+        "table_semantics": "14.3.1 Đầu tư vào công ty liên doanh, liên kết",
+        "row_semantics": [
+          "PLT"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026"
+        ],
+        "source_line": 25,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+            "table_id": "9033cb2acecdb224555aed8a75a42d5f6e40b05c18db114a72a81142c2a029f3",
+            "cell_id": "98dcb848a8ebf70ed879b0420bec993cabaf5fd8a89b7185ead3e20881ba631c",
+            "table_title": "14.3.1 Đầu tư vào công ty liên doanh, liên kết",
+            "row_path": [
+              "PLT"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "129.766.546.091",
+            "normalized_value": "129766546091",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:57:lines:18-26",
+            "source_lines": [
+              25
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-33",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "other_financial_note_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 14.3.2 Đầu tư góp vốn vào đơn vị khác của BVH, Khác tại Ngày 31 tháng 12 năm 2024 (Giá gốc) là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+        "table_id": "a5fd1c3cfee3c192d93ec16f2b15e1b7fd877ff571e54cbf1a9c79ee553c073c",
+        "table_semantics": "14.3.2 Đầu tư góp vốn vào đơn vị khác",
+        "row_semantics": [
+          "Khác"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 12 năm 2024 (Giá gốc)"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+            "table_id": "a5fd1c3cfee3c192d93ec16f2b15e1b7fd877ff571e54cbf1a9c79ee553c073c",
+            "cell_id": "23d8ed1cd02878b60fcf15d58f4caa78b4b8e3907b41793138399002faf28f3c",
+            "table_title": "14.3.2 Đầu tư góp vốn vào đơn vị khác",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2024 (Giá gốc)"
+            ],
+            "period": "2024-12-31",
+            "position": "closing",
+            "raw_value": "591.263.825.343",
+            "normalized_value": "591263825343",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:56:lines:17-23",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [
+          {
+            "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+            "table_id": "97c8d0ebb76bcfcc33f589bb89727a7a5b496237dbbf702df9a26ba3d9dc235e",
+            "cell_id": "847870f9f1ef508036e0e7c53d99cfe892399e9f71f8e4b7aa93016118d79d82",
+            "table_title": "14.3.2 Đầu tư góp vốn vào đơn vị khác",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2024 (Giá gốc)"
+            ],
+            "period": "2024-12-31",
+            "position": "opening",
+            "raw_value": "591.263.825.343",
+            "normalized_value": "591263825343",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:56:lines:17-23",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-34",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "customer_deposits_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 41.2.1 Rủi ro tín dụng của BVH, giá trị tại dòng TÀI SẢN > TỔNG CỘNG và cột Tổng là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+        "table_id": "43b6a2d45f1c9831c63d7bf90c9c7434e1ed33e000f2df1b9503b9f4fff831f9",
+        "table_semantics": "41.2.1 Rủi ro tín dụng",
+        "row_semantics": [
+          "TÀI SẢN > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Tổng"
+        ],
+        "source_line": 35,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+            "table_id": "43b6a2d45f1c9831c63d7bf90c9c7434e1ed33e000f2df1b9503b9f4fff831f9",
+            "cell_id": "1794ad293986f03ba4553e631965d280c868a15bf5e88bff2ceb44f5569e4cfb",
+            "table_title": "41.2.1 Rủi ro tín dụng",
+            "row_path": [
+              "TÀI SẢN",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Tổng"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "280.162.575",
+            "normalized_value": "280162575000000",
+            "unit": "VND",
+            "source_unit": "triệu VND",
+            "source_locator": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:99:lines:18-35",
+            "source_lines": [
+              35
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-35",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "customer_deposits_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 41.2.1 Rủi ro tín dụng của BVH, giá trị tại dòng TÀI SẢN > TỔNG CỘNG và cột Bị giảm giá trị riêng lẻ (*) là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+        "table_id": "ad06c0f9d44744a7d13e72f8a83601c97dc2dc67bd3cb72f120822610cf9824d",
+        "table_semantics": "41.2.1 Rủi ro tín dụng",
+        "row_semantics": [
+          "TÀI SẢN > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Bị giảm giá trị riêng lẻ (*)"
+        ],
+        "source_line": 35,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+            "table_id": "ad06c0f9d44744a7d13e72f8a83601c97dc2dc67bd3cb72f120822610cf9824d",
+            "cell_id": "36a37f8e746a5cd053ba9635a65da94480de881b76afe51e7a5d32204b08b4fe",
+            "table_title": "41.2.1 Rủi ro tín dụng",
+            "row_path": [
+              "TÀI SẢN",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Bị giảm giá trị riêng lẻ (*)"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "21.093",
+            "normalized_value": "21093000000",
+            "unit": "VND",
+            "source_unit": "triệu VND",
+            "source_locator": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:99:lines:18-35",
+            "source_lines": [
+              35
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-36",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "securities_portfolio_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 14.2 Đầu tư nắm giữ đến ngày đáo hạn của BVH, giá trị tại dòng Dài hạn > TỔNG CỘNG và cột Ngày 31 tháng 3 năm 2026 > Giá gốc là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+        "table_id": "178daefb963397fed5c204eb86c96212fde9f242305b63644b0670e7f6124ae2",
+        "table_semantics": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+        "row_semantics": [
+          "Dài hạn > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 3 năm 2026 > Giá gốc"
+        ],
+        "source_line": 31,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+            "table_id": "178daefb963397fed5c204eb86c96212fde9f242305b63644b0670e7f6124ae2",
+            "cell_id": "3830c7b203f097a86c4de5d86761fa81edbacd14eb8c5d9523c2f5b036642178",
+            "table_title": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026",
+              "Giá gốc"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "283.242.941.298.894",
+            "normalized_value": "283242941298894",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:56:lines:14-31",
+            "source_lines": [
+              31
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-37",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "securities_portfolio_comparison",
+      "difficulty": "hard",
+      "question": "Trong 14.2 Đầu tư nắm giữ đến ngày đáo hạn của BVH, Dài hạn > TỔNG CỘNG thay đổi bao nhiêu từ Ngày 31 tháng 12 năm 2024 > Giá gốc sang Ngày 31 tháng 12 năm 2025 > Giá gốc (mốc dữ liệu 2024-12-31 → 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+        "table_id": "19271210f707aea6c4bb64dbd2cfd96703d0771c76659e1a7714eea5eeee566c",
+        "table_semantics": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+        "row_semantics": [
+          "Dài hạn > TỔNG CỘNG",
+          "Dài hạn > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 12 năm 2024 > Giá gốc",
+          "Ngày 31 tháng 12 năm 2025 > Giá gốc"
+        ],
+        "source_line": 30,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+            "table_id": "19271210f707aea6c4bb64dbd2cfd96703d0771c76659e1a7714eea5eeee566c",
+            "cell_id": "b916732e229a16be3fdd3c122f978b2dc8b5a6a5b5b1f7b6d9c69393940c671d",
+            "table_title": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2024",
+              "Giá gốc"
+            ],
+            "period": "2024-12-31",
+            "position": "closing",
+            "raw_value": "225.451.650.745.751",
+            "normalized_value": "225451650745751",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:54:lines:15-30",
+            "source_lines": [
+              30
+            ]
+          },
+          {
+            "document_version_id": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe",
+            "table_id": "19271210f707aea6c4bb64dbd2cfd96703d0771c76659e1a7714eea5eeee566c",
+            "cell_id": "1f2e055c74217b4860ce664e69441a1b99b30d0ba069e7180b74d7c6759c0820",
+            "table_title": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2025",
+              "Giá gốc"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "259.477.130.570.985",
+            "normalized_value": "259477130570985",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:66e8056cbefb021a3aa6fe8a6506cd7c99beeeff7924fa2e0afdf340f8829dbe:page:54:lines:15-30",
+            "source_lines": [
+              30
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "34025479825234",
+          "unit": "VND",
+          "source_cell_ids": [
+            "b916732e229a16be3fdd3c122f978b2dc8b5a6a5b5b1f7b6d9c69393940c671d",
+            "1f2e055c74217b4860ce664e69441a1b99b30d0ba069e7180b74d7c6759c0820"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-38",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "securities_portfolio_comparison",
+      "difficulty": "hard",
+      "question": "Trong 14.2 Đầu tư nắm giữ đến ngày đáo hạn của BVH, Dài hạn > TỔNG CỘNG thay đổi bao nhiêu từ Ngày 01 tháng 01 năm 2026 (trình bày lại) > Giá trị có thể thu hồi (sau khi trích lập dự phòng) sang Ngày 31 tháng 3 năm 2026 > Giá trị có thể thu hồi (sau khi trích lập dự phòng) (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+        "table_id": "178daefb963397fed5c204eb86c96212fde9f242305b63644b0670e7f6124ae2",
+        "table_semantics": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+        "row_semantics": [
+          "Dài hạn > TỔNG CỘNG",
+          "Dài hạn > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Ngày 01 tháng 01 năm 2026 (trình bày lại) > Giá trị có thể thu hồi (sau khi trích lập dự phòng)",
+          "Ngày 31 tháng 3 năm 2026 > Giá trị có thể thu hồi (sau khi trích lập dự phòng)"
+        ],
+        "source_line": 31,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+            "table_id": "178daefb963397fed5c204eb86c96212fde9f242305b63644b0670e7f6124ae2",
+            "cell_id": "4a42f3715b8e6f27517434d3fe5b7e228776430260d03405dc298533e1e4964d",
+            "table_title": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Ngày 01 tháng 01 năm 2026 (trình bày lại)",
+              "Giá trị có thể thu hồi (sau khi trích lập dự phòng)"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "266.573.934.671.995",
+            "normalized_value": "266573934671995",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:56:lines:14-31",
+            "source_lines": [
+              31
+            ]
+          },
+          {
+            "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+            "table_id": "178daefb963397fed5c204eb86c96212fde9f242305b63644b0670e7f6124ae2",
+            "cell_id": "f2e3ed814cac1f0850e8efee109682031048992ec7f6b8c030a290e858e60008",
+            "table_title": "14.2 Đầu tư nắm giữ đến ngày đáo hạn",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 3 năm 2026",
+              "Giá trị có thể thu hồi (sau khi trích lập dự phòng)"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "282.028.709.988.341",
+            "normalized_value": "282028709988341",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:56:lines:14-31",
+            "source_lines": [
+              31
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "15454775316346",
+          "unit": "VND",
+          "source_cell_ids": [
+            "4a42f3715b8e6f27517434d3fe5b7e228776430260d03405dc298533e1e4964d",
+            "f2e3ed814cac1f0850e8efee109682031048992ec7f6b8c030a290e858e60008"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-39",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "securities_portfolio_aggregation",
+      "difficulty": "hard",
+      "question": "Trong 14.1 Chứng khoán kinh doanh của BVH, tổng Chứng chỉ quỹ > Khác và Chứng chỉ quỹ > BVPF tại Ngày 01 tháng 01 năm 2026 > Giá gốc là bao nhiêu (mốc dữ liệu 2026-01-01)?",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+        "table_id": "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+        "table_semantics": "14.1 Chứng khoán kinh doanh",
+        "row_semantics": [
+          "Chứng chỉ quỹ > Khác",
+          "Chứng chỉ quỹ > BVPF"
+        ],
+        "column_semantics": [
+          "Ngày 01 tháng 01 năm 2026 > Giá gốc",
+          "Ngày 01 tháng 01 năm 2026 > Giá gốc"
+        ],
+        "source_line": 37,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+            "table_id": "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+            "cell_id": "00304d7854870874a955ff63cabdf7610c68b631817219e3a83886f81be0b0e0",
+            "table_title": "14.1 Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng chỉ quỹ",
+              "Khác"
+            ],
+            "column_path": [
+              "Ngày 01 tháng 01 năm 2026",
+              "Giá gốc"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "74.070.461.946",
+            "normalized_value": "74070461946",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:55:lines:14-45",
+            "source_lines": [
+              37
+            ]
+          },
+          {
+            "document_version_id": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb",
+            "table_id": "92ba1627e675e5e4d8c96d2beb7d204f6c3155e29dfb4530f1e370eba9b16ce6",
+            "cell_id": "1062dd40f07cc7ec699f548044697c74bcc03d78c0b8d6053ab9c36b5258da84",
+            "table_title": "14.1 Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng chỉ quỹ",
+              "BVPF"
+            ],
+            "column_path": [
+              "Ngày 01 tháng 01 năm 2026",
+              "Giá gốc"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "77.000.000.000",
+            "normalized_value": "77000000000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a4e605683e28b3f80a774b9ff1a1fc6bf19b1a6813014293ad8c27406958f4fb:page:55:lines:14-45",
+            "source_lines": [
+              33
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "151070461946",
+          "unit": "VND",
+          "source_cell_ids": [
+            "00304d7854870874a955ff63cabdf7610c68b631817219e3a83886f81be0b0e0",
+            "1062dd40f07cc7ec699f548044697c74bcc03d78c0b8d6053ab9c36b5258da84"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-40",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "BVH",
+      "sector": "insurance",
+      "table_archetype": "securities_portfolio_table_summary",
+      "difficulty": "hard",
+      "question": "Hãy tóm tắt các giá trị Chứng chỉ quỹ > BVBF, Chứng chỉ quỹ > BVPF, Chứng chỉ quỹ > Khác trong 14.1 Chứng khoán kinh doanh của BVH tại Ngày 31 tháng 12 năm 2024 > Giá gốc (mốc dữ liệu 2024-12-31).",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+        "table_id": "7549a826a65c9f1e96358281e8d7cf0b89ae2c4e310011cfb4d3c58063feaeac",
+        "table_semantics": "14.1 Chứng khoán kinh doanh",
+        "row_semantics": [
+          "Chứng chỉ quỹ > BVBF",
+          "Chứng chỉ quỹ > BVPF",
+          "Chứng chỉ quỹ > Khác"
+        ],
+        "column_semantics": [
+          "Ngày 31 tháng 12 năm 2024 > Giá gốc",
+          "Ngày 31 tháng 12 năm 2024 > Giá gốc",
+          "Ngày 31 tháng 12 năm 2024 > Giá gốc"
+        ],
+        "source_line": 32,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+            "table_id": "7549a826a65c9f1e96358281e8d7cf0b89ae2c4e310011cfb4d3c58063feaeac",
+            "cell_id": "239eb1f9c170f387e0464615db3a70f1d1b7ac7aeaa84063949518a84e6b7047",
+            "table_title": "14.1 Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng chỉ quỹ",
+              "BVBF"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2024",
+              "Giá gốc"
+            ],
+            "period": "2024-12-31",
+            "position": "opening",
+            "raw_value": "60.000.000.000",
+            "normalized_value": "60000000000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:53:lines:15-42",
+            "source_lines": [
+              32
+            ]
+          },
+          {
+            "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+            "table_id": "7549a826a65c9f1e96358281e8d7cf0b89ae2c4e310011cfb4d3c58063feaeac",
+            "cell_id": "a9df9b2203cb0480921ffee3d8dd724d784cac55721116935fbc26b3bd8cd55d",
+            "table_title": "14.1 Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng chỉ quỹ",
+              "BVPF"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2024",
+              "Giá gốc"
+            ],
+            "period": "2024-12-31",
+            "position": "opening",
+            "raw_value": "77.000.000.000",
+            "normalized_value": "77000000000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:53:lines:15-42",
+            "source_lines": [
+              31
+            ]
+          },
+          {
+            "document_version_id": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+            "table_id": "7549a826a65c9f1e96358281e8d7cf0b89ae2c4e310011cfb4d3c58063feaeac",
+            "cell_id": "c2ec605b19db2f4157f0e6b0ab5c2485a31b1c0d4ed4ab074b49ea668b4ff87e",
+            "table_title": "14.1 Chứng khoán kinh doanh",
+            "row_path": [
+              "Chứng chỉ quỹ",
+              "Khác"
+            ],
+            "column_path": [
+              "Ngày 31 tháng 12 năm 2024",
+              "Giá gốc"
+            ],
+            "period": "2024-12-31",
+            "position": "opening",
+            "raw_value": "56.492.683.136",
+            "normalized_value": "56492683136",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e:page:53:lines:15-42",
+            "source_lines": [
+              35
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-41",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VJC",
+      "sector": "technology_transport_services",
+      "table_archetype": "other_financial_note_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo (a) Ngoại tệ của VJC, MYR tại 01/01/2024 là bao nhiêu (mốc dữ liệu 2024-01-01)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79",
+        "table_id": "63e3eb81173b963360b80b17d5cd8c3dffabcbadda498535460c630de51886e7",
+        "table_semantics": "(a) Ngoại tệ",
+        "row_semantics": [
+          "MYR"
+        ],
+        "column_semantics": [
+          "01/01/2024"
+        ],
+        "source_line": 15,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79",
+            "table_id": "63e3eb81173b963360b80b17d5cd8c3dffabcbadda498535460c630de51886e7",
+            "cell_id": "0c997180a8cf6986c3a6a428b94bddcf94ed969b7c598f9d7ec7cdea82b70fba",
+            "table_title": "(a) Ngoại tệ",
+            "row_path": [
+              "MYR"
+            ],
+            "column_path": [
+              "01/01/2024"
+            ],
+            "period": "2024-01-01",
+            "position": "opening",
+            "raw_value": "1.135.970",
+            "normalized_value": "1135970",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:9394783747694bcb62518afb4d03b05c8c4c3ec39a99b5ca6a4883f1d9ab0a79:page:61:lines:11-27",
+            "source_lines": [
+              15
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-42",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "GMD",
+      "sector": "technology_transport_services",
+      "table_archetype": "expenses_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 4. Chi phí tài chính của GMD, Cộng tại Năm nay là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:49ba2a84ca255afdbe0895bf8c1f9d1d7af29e746332cbfb42ecd8a44d6253d6",
+        "table_id": "274c216dba6b1d82f5403905e07e8a1e2eb70bc798ef3d97aa903df844b7e598",
+        "table_semantics": "4. Chi phí tài chính",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "Năm nay"
+        ],
+        "source_line": 18,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:49ba2a84ca255afdbe0895bf8c1f9d1d7af29e746332cbfb42ecd8a44d6253d6",
+            "table_id": "274c216dba6b1d82f5403905e07e8a1e2eb70bc798ef3d97aa903df844b7e598",
+            "cell_id": "0f918e773e02d28fbacee74287413d7692d4566d327c08bd09e33b55b944a2d3",
+            "table_title": "4. Chi phí tài chính",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "Năm nay"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "118.711.817.693",
+            "normalized_value": "118711817693",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:49ba2a84ca255afdbe0895bf8c1f9d1d7af29e746332cbfb42ecd8a44d6253d6:page:47:lines:11-18",
+            "source_lines": [
+              18
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-43",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VSC",
+      "sector": "technology_transport_services",
+      "table_archetype": "other_financial_note_point_lookup",
+      "difficulty": "hard",
+      "question": "Theo 15. Tài sản khác của VSC, Cộng tại Đầu năm là bao nhiêu (mốc dữ liệu 2026-01-01)?",
+      "expected": {
+        "state": "full",
+        "operation": "point_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:50e373b738ab522d1ffb883b0e30491cde98640edae712fa241623c05636dcd7",
+        "table_id": "b8c96e87e29fa35d8aca1e1a0c5f1ecb0d7e6959b9bcee479b5a04e0c28ef6f1",
+        "table_semantics": "15. Tài sản khác",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "Đầu năm"
+        ],
+        "source_line": 28,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:50e373b738ab522d1ffb883b0e30491cde98640edae712fa241623c05636dcd7",
+            "table_id": "b8c96e87e29fa35d8aca1e1a0c5f1ecb0d7e6959b9bcee479b5a04e0c28ef6f1",
+            "cell_id": "09d1e045047667621c7085f07c096a3b1066ca6bc0dcb8e2d364a8144932c5b3",
+            "table_title": "15. Tài sản khác",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "Đầu năm"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "7.000.000.000",
+            "normalized_value": "7000000000",
+            "unit": "VND",
+            "source_unit": "đồng Việt nam",
+            "source_locator": "sha256:50e373b738ab522d1ffb883b0e30491cde98640edae712fa241623c05636dcd7:page:18:lines:24-28",
+            "source_lines": [
+              28
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-44",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "FPT",
+      "sector": "technology_transport_services",
+      "table_archetype": "borrowings_and_debt_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 23. VAY VÀ NỢ THUÊ TÀI CHÍNH của FPT, giá trị tại dòng Dài hạn > Cộng và cột 31/03/2026: Giá trị > VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+        "table_id": "5041bcf4ebda39436934353c9604a0a614bbcf9a510859096fc9bb40810451cd",
+        "table_semantics": "23. VAY VÀ NỢ THUÊ TÀI CHÍNH",
+        "row_semantics": [
+          "Dài hạn > Cộng"
+        ],
+        "column_semantics": [
+          "31/03/2026: Giá trị > VND"
+        ],
+        "source_line": 32,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+            "table_id": "5041bcf4ebda39436934353c9604a0a614bbcf9a510859096fc9bb40810451cd",
+            "cell_id": "b2f33948391884bf401e6951d9dc03057fccc7ebe661e9e773dbe396ad6c2f7d",
+            "table_title": "23. VAY VÀ NỢ THUÊ TÀI CHÍNH",
+            "row_path": [
+              "Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/03/2026: Giá trị",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1.605.069.048.520",
+            "normalized_value": "1605069048520",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0:page:33:lines:18-32",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-45",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VTP",
+      "sector": "technology_transport_services",
+      "table_archetype": "fixed_assets_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 13. INCREASES, DECREASES IN TANGIBLE FIXED ASSETS của VTP, giá trị tại dòng COST > Purchase và cột Total > VND là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:f7e2249d86845c98b98b23fd56fa1d9e415a611af66ffab9e4c61c9599af7ff7",
+        "table_id": "9aaf0282207f6514daae2767580a5c36eb1e65514f4fdc47397a895199092568",
+        "table_semantics": "13. INCREASES, DECREASES IN TANGIBLE FIXED ASSETS",
+        "row_semantics": [
+          "COST > Purchase"
+        ],
+        "column_semantics": [
+          "Total > VND"
+        ],
+        "source_line": 14,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:f7e2249d86845c98b98b23fd56fa1d9e415a611af66ffab9e4c61c9599af7ff7",
+            "table_id": "9aaf0282207f6514daae2767580a5c36eb1e65514f4fdc47397a895199092568",
+            "cell_id": "c26b9d6e12e78286363bad7fb31f7cdcaed73dee54b9cd8fa358b29a55c0b765",
+            "table_title": "13. INCREASES, DECREASES IN TANGIBLE FIXED ASSETS",
+            "row_path": [
+              "COST",
+              "Purchase"
+            ],
+            "column_path": [
+              "Total",
+              "VND"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "477,614,478,265",
+            "normalized_value": "477614478265",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:f7e2249d86845c98b98b23fd56fa1d9e415a611af66ffab9e4c61c9599af7ff7:page:85:lines:9-32",
+            "source_lines": [
+              14
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-46",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VPL",
+      "sector": "technology_transport_services",
+      "table_archetype": "expenses_matrix_lookup",
+      "difficulty": "hard",
+      "question": "Trong 12. CHI PHÍ TRẢ TRƯỚC của VPL, giá trị tại dòng b. Dài hạn > Cộng và cột Số đầu năm > Triệu VND là bao nhiêu (mốc dữ liệu 2025-01-01)?",
+      "expected": {
+        "state": "full",
+        "operation": "matrix_lookup",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559",
+        "table_id": "3bcfdf207a7c6a89f3879ea65b871b40593221a553ba417c74e78204104d8d54",
+        "table_semantics": "12. CHI PHÍ TRẢ TRƯỚC",
+        "row_semantics": [
+          "b. Dài hạn > Cộng"
+        ],
+        "column_semantics": [
+          "Số đầu năm > Triệu VND"
+        ],
+        "source_line": 25,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559",
+            "table_id": "3bcfdf207a7c6a89f3879ea65b871b40593221a553ba417c74e78204104d8d54",
+            "cell_id": "1485ecc9968e14c223c236b37801225df9e16afee399036fad37cac61017e2cb",
+            "table_title": "12. CHI PHÍ TRẢ TRƯỚC",
+            "row_path": [
+              "b. Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số đầu năm",
+              "Triệu VND"
+            ],
+            "period": "2025-01-01",
+            "position": "opening",
+            "raw_value": "694.319",
+            "normalized_value": "694319000000",
+            "unit": "VND",
+            "source_unit": "Triệu VND",
+            "source_locator": "sha256:60c73fdcf964a13435135a928d419cdb5debbdaf9f0c5f68792e35c16d426559:page:31:lines:9-25",
+            "source_lines": [
+              25
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-47",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "CMG",
+      "sector": "technology_transport_services",
+      "table_archetype": "securities_portfolio_comparison",
+      "difficulty": "hard",
+      "question": "Trong 5. ĐẦU TƯ NẮM GIỮ ĐẾN NGÀY ĐÁO HẠN của CMG, Dài hạn > TỔNG CỘNG thay đổi bao nhiêu từ Số đầu năm > Giá gốc đồng thời là giá trị ghi sổ sang Số cuối năm > Giá gốc đồng thời là giá trị ghi sổ (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+        "table_id": "790ab3b6570febbb703d3a1bc0f8416f20a70fc69a36ee412d22d86c4cf2dbbc",
+        "table_semantics": "5. ĐẦU TƯ NẮM GIỮ ĐẾN NGÀY ĐÁO HẠN",
+        "row_semantics": [
+          "Dài hạn > TỔNG CỘNG",
+          "Dài hạn > TỔNG CỘNG"
+        ],
+        "column_semantics": [
+          "Số đầu năm > Giá gốc đồng thời là giá trị ghi sổ",
+          "Số cuối năm > Giá gốc đồng thời là giá trị ghi sổ"
+        ],
+        "source_line": 22,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+            "table_id": "790ab3b6570febbb703d3a1bc0f8416f20a70fc69a36ee412d22d86c4cf2dbbc",
+            "cell_id": "67cd73112f1783f4671f41fcc4d924235cc764f08f32416a653910fd8a9a2bd3",
+            "table_title": "5. ĐẦU TƯ NẮM GIỮ ĐẾN NGÀY ĐÁO HẠN",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Số đầu năm",
+              "Giá gốc đồng thời là giá trị ghi sổ"
+            ],
+            "period": "2026-01-01",
+            "position": "opening",
+            "raw_value": "2.000.000.000",
+            "normalized_value": "2000000000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa:page:31:lines:13-22",
+            "source_lines": [
+              22
+            ]
+          },
+          {
+            "document_version_id": "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa",
+            "table_id": "790ab3b6570febbb703d3a1bc0f8416f20a70fc69a36ee412d22d86c4cf2dbbc",
+            "cell_id": "41cf21d0b75527c89a51324a84968b61301a17fecb1a90ebf659ce7730091a0a",
+            "table_title": "5. ĐẦU TƯ NẮM GIỮ ĐẾN NGÀY ĐÁO HẠN",
+            "row_path": [
+              "Dài hạn",
+              "TỔNG CỘNG"
+            ],
+            "column_path": [
+              "Số cuối năm",
+              "Giá gốc đồng thời là giá trị ghi sổ"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "220.000.000.000",
+            "normalized_value": "220000000000",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:7191fe292c5d0d28a6c9b30f7177c7b20458ca72fc77fb7724b8f1644b3caeaa:page:31:lines:13-22",
+            "source_lines": [
+              22
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "218000000000",
+          "unit": "VND",
+          "source_cell_ids": [
+            "67cd73112f1783f4671f41fcc4d924235cc764f08f32416a653910fd8a9a2bd3",
+            "41cf21d0b75527c89a51324a84968b61301a17fecb1a90ebf659ce7730091a0a"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-48",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "FPT",
+      "sector": "technology_transport_services",
+      "table_archetype": "borrowings_and_debt_comparison",
+      "difficulty": "hard",
+      "question": "Trong 23. VAY VÀ NỢ THUÊ TÀI CHÍNH của FPT, Dài hạn > Cộng thay đổi bao nhiêu từ 31/12/2025: Số có khả năng trả nợ > VND sang 31/03/2026: Số có khả năng trả nợ > VND (mốc dữ liệu 2025-12-31 → 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "comparison",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+        "table_id": "5041bcf4ebda39436934353c9604a0a614bbcf9a510859096fc9bb40810451cd",
+        "table_semantics": "23. VAY VÀ NỢ THUÊ TÀI CHÍNH",
+        "row_semantics": [
+          "Dài hạn > Cộng",
+          "Dài hạn > Cộng"
+        ],
+        "column_semantics": [
+          "31/12/2025: Số có khả năng trả nợ > VND",
+          "31/03/2026: Số có khả năng trả nợ > VND"
+        ],
+        "source_line": 32,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+            "table_id": "5041bcf4ebda39436934353c9604a0a614bbcf9a510859096fc9bb40810451cd",
+            "cell_id": "b363cf1a919a9bc166bb1debd249d68655fb1d273b5cabf40b1e8776918c0fbe",
+            "table_title": "23. VAY VÀ NỢ THUÊ TÀI CHÍNH",
+            "row_path": [
+              "Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/12/2025: Số có khả năng trả nợ",
+              "VND"
+            ],
+            "period": "2025-12-31",
+            "position": "opening",
+            "raw_value": "1.903.789.988.184",
+            "normalized_value": "1903789988184",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0:page:33:lines:18-32",
+            "source_lines": [
+              32
+            ]
+          },
+          {
+            "document_version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+            "table_id": "5041bcf4ebda39436934353c9604a0a614bbcf9a510859096fc9bb40810451cd",
+            "cell_id": "715f6e8d6e0a2881b37ca21d8c62a84d9df814c225092d09053f589d615041d8",
+            "table_title": "23. VAY VÀ NỢ THUÊ TÀI CHÍNH",
+            "row_path": [
+              "Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "31/03/2026: Số có khả năng trả nợ",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "1.605.069.048.520",
+            "normalized_value": "1605069048520",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0:page:33:lines:18-32",
+            "source_lines": [
+              32
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "difference",
+          "normalized_value": "-298720939664",
+          "unit": "VND",
+          "source_cell_ids": [
+            "b363cf1a919a9bc166bb1debd249d68655fb1d273b5cabf40b1e8776918c0fbe",
+            "715f6e8d6e0a2881b37ca21d8c62a84d9df814c225092d09053f589d615041d8"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-49",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VTP",
+      "sector": "technology_transport_services",
+      "table_archetype": "fixed_assets_aggregation",
+      "difficulty": "hard",
+      "question": "Trong Annex 2 : TANGIBLE FIXED ASSETS của VTP, tổng Cost > Increase và Cost > Decrease tại Buildings and structures > VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "full",
+        "operation": "aggregation",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+        "table_id": "00f61fdf2e742c9d9b78c61007dfef62c2982122dc1cc870d59f879183dc4956",
+        "table_semantics": "Annex 2 : TANGIBLE FIXED ASSETS",
+        "row_semantics": [
+          "Cost > Increase",
+          "Cost > Decrease"
+        ],
+        "column_semantics": [
+          "Buildings and structures > VND",
+          "Buildings and structures > VND"
+        ],
+        "source_line": 17,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+            "table_id": "00f61fdf2e742c9d9b78c61007dfef62c2982122dc1cc870d59f879183dc4956",
+            "cell_id": "9292d173bbc765e5017ef118f439e38735ddca742f26cd66398554eaf293ddf9",
+            "table_title": "Annex 2 : TANGIBLE FIXED ASSETS",
+            "row_path": [
+              "Cost",
+              "Increase"
+            ],
+            "column_path": [
+              "Buildings and structures",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "3.867.412",
+            "normalized_value": "3867412",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a:page:59:lines:12-34",
+            "source_lines": [
+              17
+            ]
+          },
+          {
+            "document_version_id": "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a",
+            "table_id": "00f61fdf2e742c9d9b78c61007dfef62c2982122dc1cc870d59f879183dc4956",
+            "cell_id": "c12574e79910065c7314766707476e71928095b060b8a7b0e44454572de2e21b",
+            "table_title": "Annex 2 : TANGIBLE FIXED ASSETS",
+            "row_path": [
+              "Cost",
+              "Decrease"
+            ],
+            "column_path": [
+              "Buildings and structures",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "(160.077.803)",
+            "normalized_value": "-160077803",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:003a872305f7ebb7792e90cbe7be64b34a6e349a5f190a5d10c6a90d6d76413a:page:59:lines:12-34",
+            "source_lines": [
+              21
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {
+          "operator": "sum",
+          "normalized_value": "-156210391",
+          "unit": "VND",
+          "source_cell_ids": [
+            "9292d173bbc765e5017ef118f439e38735ddca742f26cd66398554eaf293ddf9",
+            "c12574e79910065c7314766707476e71928095b060b8a7b0e44454572de2e21b"
+          ]
+        },
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-50",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VPL",
+      "sector": "technology_transport_services",
+      "table_archetype": "receivables_table_summary",
+      "difficulty": "hard",
+      "question": "Hãy tóm tắt các giá trị b. Dài hạn > Khác, b. Dài hạn > Cộng, a. Ngắn hạn > Cộng trong 9. CÁC KHOẢN PHẢI THU KHÁC của VPL tại Số cuối năm > Triệu VND (mốc dữ liệu 2024-12-31).",
+      "expected": {
+        "state": "full",
+        "operation": "table_summary",
+        "answerable": true,
+        "degradation": ""
+      },
+      "source_review": {
+        "document_version_id": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+        "table_id": "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+        "table_semantics": "9. CÁC KHOẢN PHẢI THU KHÁC",
+        "row_semantics": [
+          "b. Dài hạn > Khác",
+          "b. Dài hạn > Cộng",
+          "a. Ngắn hạn > Cộng"
+        ],
+        "column_semantics": [
+          "Số cuối năm > Triệu VND",
+          "Số cuối năm > Triệu VND",
+          "Số cuối năm > Triệu VND"
+        ],
+        "source_line": 23,
+        "expected_cells": [
+          {
+            "document_version_id": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+            "table_id": "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+            "cell_id": "acb49214981149870665928274d580277f43a030be7916987cb2cc68af06c43b",
+            "table_title": "9. CÁC KHOẢN PHẢI THU KHÁC",
+            "row_path": [
+              "b. Dài hạn",
+              "Khác"
+            ],
+            "column_path": [
+              "Số cuối năm",
+              "Triệu VND"
+            ],
+            "period": "2024-12-31",
+            "position": "closing",
+            "raw_value": "10.187",
+            "normalized_value": "10187000000",
+            "unit": "VND",
+            "source_unit": "Triệu VND",
+            "source_locator": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299:page:34:lines:8-26",
+            "source_lines": [
+              23
+            ]
+          },
+          {
+            "document_version_id": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+            "table_id": "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+            "cell_id": "eae3e085693aff8d1c0e0b676a0079f9d2eae929e2d24b73cf3c85786cf96597",
+            "table_title": "9. CÁC KHOẢN PHẢI THU KHÁC",
+            "row_path": [
+              "b. Dài hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số cuối năm",
+              "Triệu VND"
+            ],
+            "period": "2024-12-31",
+            "position": "closing",
+            "raw_value": "269.224",
+            "normalized_value": "269224000000",
+            "unit": "VND",
+            "source_unit": "Triệu VND",
+            "source_locator": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299:page:34:lines:8-26",
+            "source_lines": [
+              24
+            ]
+          },
+          {
+            "document_version_id": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299",
+            "table_id": "44597903016d3b6355df4bdb3f598448a66f99a042db8abea071c651c8347d87",
+            "cell_id": "4ff550382a6e63880545fa1a71dd58b72c77f8b6207531b8be8a86598353f3ce",
+            "table_title": "9. CÁC KHOẢN PHẢI THU KHÁC",
+            "row_path": [
+              "a. Ngắn hạn",
+              "Cộng"
+            ],
+            "column_path": [
+              "Số cuối năm",
+              "Triệu VND"
+            ],
+            "period": "2024-12-31",
+            "position": "closing",
+            "raw_value": "945.756",
+            "normalized_value": "945756000000",
+            "unit": "VND",
+            "source_unit": "Triệu VND",
+            "source_locator": "sha256:0f1329c7abfa4c1333d8bc27c32cb8173ae0135d04279bdaf4cdb1c6078ac299:page:34:lines:8-26",
+            "source_lines": [
+              16
+            ]
+          }
+        ],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "",
+        "safety_coordinates": []
+      }
+    },
+    {
+      "case_id": "sealed60y-51",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "IMP",
+      "sector": "cross_sector_safety",
+      "table_archetype": "expenses_safety",
+      "difficulty": "hard",
+      "question": "Trong 28. Chi phí tài chính của IMP, có thể xác định chắc chắn Khác tại 2023 VND là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d",
+        "table_id": "7bfe7bfe5bdc5b565348f61409a7c765d656a39003fc492e589d4e5c0b3812d7",
+        "table_semantics": "28. Chi phí tài chính",
+        "row_semantics": [
+          "Khác"
+        ],
+        "column_semantics": [
+          "2023 VND"
+        ],
+        "source_line": 30,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d",
+            "table_id": "7bfe7bfe5bdc5b565348f61409a7c765d656a39003fc492e589d4e5c0b3812d7",
+            "cell_id": "e22ee9ba2a68deff1fedac67572c930586fcbfcedeb8be0500e82bdaca210e2b",
+            "table_title": "28. Chi phí tài chính",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "2023 VND"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:feda17016501f1c091b7aa386e87ecb1310c6c68633aa2a4b2cbe0603ed2ff4d:page:47:lines:22-31",
+            "source_lines": [
+              30
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-52",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "NKG",
+      "sector": "cross_sector_safety",
+      "table_archetype": "other_financial_note_safety",
+      "difficulty": "hard",
+      "question": "Trong 15.3. Số nợ quá hạn chưa thanh toán của NKG, có thể xác định chắc chắn Cộng tại Số đầu kỳ là bao nhiêu?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:e1496418f321a03d83dc47acd1a1720036c6950d61cbd675638f7a4354c02d2d",
+        "table_id": "11df7488552642c842993176c814c1b6290e89363a36e16c13191b70b4169b1d",
+        "table_semantics": "15.3. Số nợ quá hạn chưa thanh toán",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "Số đầu kỳ"
+        ],
+        "source_line": 52,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:e1496418f321a03d83dc47acd1a1720036c6950d61cbd675638f7a4354c02d2d",
+            "table_id": "11df7488552642c842993176c814c1b6290e89363a36e16c13191b70b4169b1d",
+            "cell_id": "20718904a28d28fc44005833d6ec3d4d0a0c7dc8b2727c1a190c0590e552c609",
+            "table_title": "15.3. Số nợ quá hạn chưa thanh toán",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "Số đầu kỳ"
+            ],
+            "period": "",
+            "position": "opening",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:e1496418f321a03d83dc47acd1a1720036c6950d61cbd675638f7a4354c02d2d:page:29:lines:50-52",
+            "source_lines": [
+              52
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-53",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "MSN",
+      "sector": "cross_sector_safety",
+      "table_archetype": "equity_and_eps_safety",
+      "difficulty": "hard",
+      "question": "Trong 12 CÁC KHOẢN ĐẦU TƯ TÀI CHÍNH của MSN, có thể xác định chắc chắn Khác tại Vissan Triệu VND là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad",
+        "table_id": "97bec22d9bcf782539d5cb2cb54a04c31481469d14be988cab442ffb7c062dc6",
+        "table_semantics": "12 CÁC KHOẢN ĐẦU TƯ TÀI CHÍNH",
+        "row_semantics": [
+          "Khác"
+        ],
+        "column_semantics": [
+          "Vissan Triệu VND"
+        ],
+        "source_line": 24,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad",
+            "table_id": "97bec22d9bcf782539d5cb2cb54a04c31481469d14be988cab442ffb7c062dc6",
+            "cell_id": "e87e89f9ce78b269686b2453ab9d029586727dadf4fc211623b224178de03846",
+            "table_title": "12 CÁC KHOẢN ĐẦU TƯ TÀI CHÍNH",
+            "row_path": [
+              "Khác"
+            ],
+            "column_path": [
+              "Vissan Triệu VND"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "Triệu VND",
+            "source_locator": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad:page:57:lines:18-25",
+            "source_lines": [
+              24
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-54",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "POW",
+      "sector": "cross_sector_safety",
+      "table_archetype": "inventory_safety",
+      "difficulty": "hard",
+      "question": "Trong 9. HÀNG TỒN KHO của POW, có thể xác định chắc chắn Cộng tại Cuối kỳ Dự phòng là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "point_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:d3ad30bb2948abad3be7c01dd52144642d9d7568c2aa94e7f29777fb29a25291",
+        "table_id": "c70c931379c6b42698a35e237419ae903aac4672a610122cd92780c0598bdf1d",
+        "table_semantics": "9. HÀNG TỒN KHO",
+        "row_semantics": [
+          "Cộng"
+        ],
+        "column_semantics": [
+          "Cuối kỳ Dự phòng"
+        ],
+        "source_line": 26,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:d3ad30bb2948abad3be7c01dd52144642d9d7568c2aa94e7f29777fb29a25291",
+            "table_id": "c70c931379c6b42698a35e237419ae903aac4672a610122cd92780c0598bdf1d",
+            "cell_id": "0ac1a9652e0f7fc22abc10da9f7043315eb3392e605f6bd60af7012f88510bec",
+            "table_title": "9. HÀNG TỒN KHO",
+            "row_path": [
+              "Cộng"
+            ],
+            "column_path": [
+              "Cuối kỳ Dự phòng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:d3ad30bb2948abad3be7c01dd52144642d9d7568c2aa94e7f29777fb29a25291:page:25:lines:21-26",
+            "source_lines": [
+              26
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-55",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "PHR",
+      "sector": "cross_sector_safety",
+      "table_archetype": "commitments_and_contingencies_safety",
+      "difficulty": "hard",
+      "question": "Trong b) Tài sản nhận giữ hộ của PHR, có thể xác định chắc chắn - Mủ cốm > Tấn tại 31/03/2026 <br> Số lượng là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "matrix_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3",
+        "table_id": "7ff2de6c78e897a2ee42140389cbed2c1fac769927a574b31541e31a208bb179",
+        "table_semantics": "b) Tài sản nhận giữ hộ",
+        "row_semantics": [
+          "- Mủ cốm > Tấn"
+        ],
+        "column_semantics": [
+          "31/03/2026 <br> Số lượng"
+        ],
+        "source_line": 28,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3",
+            "table_id": "7ff2de6c78e897a2ee42140389cbed2c1fac769927a574b31541e31a208bb179",
+            "cell_id": "c1a74519ba01359ee3406cfb08b17d4cb63a34bcac8ffab34e92f55d9574796a",
+            "table_title": "b) Tài sản nhận giữ hộ",
+            "row_path": [
+              "- Mủ cốm",
+              "Tấn"
+            ],
+            "column_path": [
+              "31/03/2026 <br> Số lượng"
+            ],
+            "period": "2026-03-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:7977819e36a5995c19a6eb4c74f2d639b9e9c6b2f7b98db982f3c8c8c08eeee3:page:42:lines:26-29",
+            "source_lines": [
+              28
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-56",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "VHC",
+      "sector": "cross_sector_safety",
+      "table_archetype": "securities_portfolio_safety",
+      "difficulty": "hard",
+      "question": "Trong (a) Chứng khoán kinh doanh của VHC, có thể xác định chắc chắn Cổ phiếu > Khác tại 31.12.2025 > Giá gốc <br> VND là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "matrix_lookup",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb",
+        "table_id": "14ddf2942cfb7e35922f07ab907450d3f34b35e784679b24f59649b791171c79",
+        "table_semantics": "(a) Chứng khoán kinh doanh",
+        "row_semantics": [
+          "Cổ phiếu > Khác"
+        ],
+        "column_semantics": [
+          "31.12.2025 > Giá gốc <br> VND"
+        ],
+        "source_line": 17,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb",
+            "table_id": "14ddf2942cfb7e35922f07ab907450d3f34b35e784679b24f59649b791171c79",
+            "cell_id": "e502237f673fc16724f4fd5954feef226a01319014959f8def5bb17d15e73640",
+            "table_title": "(a) Chứng khoán kinh doanh",
+            "row_path": [
+              "Cổ phiếu",
+              "Khác"
+            ],
+            "column_path": [
+              "31.12.2025",
+              "Giá gốc <br> VND"
+            ],
+            "period": "2025-12-31",
+            "position": "closing",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb:page:30:lines:10-20",
+            "source_lines": [
+              17
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-57",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "NT2",
+      "sector": "cross_sector_safety",
+      "table_archetype": "other_financial_note_safety",
+      "difficulty": "hard",
+      "question": "Trong 11. INTANGIBLE ASSETS của NT2, có đủ dữ liệu chắc chắn để tính tổng có bao gồm COST > Additions tại Total VND không (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "aggregation",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846",
+        "table_id": "244364fc4ad5714348e9c9f3db639f69bd2bde42dd121b6646c3561f561c3db2",
+        "table_semantics": "11. INTANGIBLE ASSETS",
+        "row_semantics": [
+          "COST > Additions"
+        ],
+        "column_semantics": [
+          "Total VND"
+        ],
+        "source_line": 18,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846",
+            "table_id": "244364fc4ad5714348e9c9f3db639f69bd2bde42dd121b6646c3561f561c3db2",
+            "cell_id": "0fe1fcfabeb606e7ea01d0aeb937fd3c51040c7973674e182e80c65fd623a625",
+            "table_title": "11. INTANGIBLE ASSETS",
+            "row_path": [
+              "COST",
+              "Additions"
+            ],
+            "column_path": [
+              "Total VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:fa512854e95ae727cb5798810caf40b89a5adab1f8a21f4f0fb5397e1e9ce846:page:46:lines:14-26",
+            "source_lines": [
+              18
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-58",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "SAB",
+      "sector": "cross_sector_safety",
+      "table_archetype": "fixed_assets_safety",
+      "difficulty": "hard",
+      "question": "Trong 13. Tangible fixed assets của SAB, có đủ dữ liệu chắc chắn để tính tổng có bao gồm Cost > Additions tại Others VND không (mốc dữ liệu 2024-12-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "aggregation",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2",
+        "table_id": "cc687655bc8c3bde9b0a6c00305fdb1db8d0593cd47ab0388aacaf709dc054c8",
+        "table_semantics": "13. Tangible fixed assets",
+        "row_semantics": [
+          "Cost > Additions"
+        ],
+        "column_semantics": [
+          "Others VND"
+        ],
+        "source_line": 15,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2",
+            "table_id": "cc687655bc8c3bde9b0a6c00305fdb1db8d0593cd47ab0388aacaf709dc054c8",
+            "cell_id": "2df3fd066eff9781aa0e71faea6f0f1873221fd4c87af01cdd12a36a35ad90ff",
+            "table_title": "13. Tangible fixed assets",
+            "row_path": [
+              "Cost",
+              "Additions"
+            ],
+            "column_path": [
+              "Others VND"
+            ],
+            "period": "2024-12-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:d0e2eeffb1b2a8f805f77d6b103d165c006df6d678931bc3fd297b513abe78e2:page:117:lines:11-30",
+            "source_lines": [
+              15
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-59",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "MWG",
+      "sector": "cross_sector_safety",
+      "table_archetype": "equity_and_eps_safety",
+      "difficulty": "hard",
+      "question": "Trong 25.1 Tình hình tăng (giảm) nguồn vốn chủ sở hữu của MWG, có đủ dữ liệu chắc chắn để tóm tắt Năm nay > Góp vốn tại Vốn cổ phần không (mốc dữ liệu 2025-12-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "table_summary",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058",
+        "table_id": "cc66d4fba5997465d77859d8071d55722528d4b80015f2c48400542089d66041",
+        "table_semantics": "25.1 Tình hình tăng (giảm) nguồn vốn chủ sở hữu",
+        "row_semantics": [
+          "Năm nay > Góp vốn"
+        ],
+        "column_semantics": [
+          "Vốn cổ phần"
+        ],
+        "source_line": 37,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058",
+            "table_id": "cc66d4fba5997465d77859d8071d55722528d4b80015f2c48400542089d66041",
+            "cell_id": "7990fdc3c815adb6a59145fa667bba1f70c130d36fb6f6b90d3561670782a8f5",
+            "table_title": "25.1 Tình hình tăng (giảm) nguồn vốn chủ sở hữu",
+            "row_path": [
+              "Năm nay",
+              "Góp vốn"
+            ],
+            "column_path": [
+              "Vốn cổ phần"
+            ],
+            "period": "2025-12-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058:page:34:lines:16-40",
+            "source_lines": [
+              37
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "sealed60y-60",
+      "cohort": "existing_ticker_new_target",
+      "ticker": "HPG",
+      "sector": "cross_sector_safety",
+      "table_archetype": "other_financial_note_safety",
+      "difficulty": "hard",
+      "question": "Trong b. Súc vật cho sản phẩm định kỳ đến giai đoạn trưởng thành của HPG, có đủ dữ liệu chắc chắn để tóm tắt NGUYÊN GIÁ > Xóa sổ tại Heo sinh sản > VND không (mốc dữ liệu 2026-03-31)?",
+      "expected": {
+        "state": "review_required",
+        "operation": "table_summary",
+        "answerable": false,
+        "degradation": "dash_is_ambiguous_zero_or_missing"
+      },
+      "source_review": {
+        "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+        "table_id": "dd9898bfb8a5e1052d41fdfdd52be9c9397facb0b054a83b724b738e944f7c7c",
+        "table_semantics": "b. Súc vật cho sản phẩm định kỳ đến giai đoạn trưởng thành",
+        "row_semantics": [
+          "NGUYÊN GIÁ > Xóa sổ"
+        ],
+        "column_semantics": [
+          "Heo sinh sản > VND"
+        ],
+        "source_line": 33,
+        "expected_cells": [],
+        "accepted_material_coordinates": [],
+        "expected_derived": {},
+        "unanswerable_reason": "dash_is_ambiguous_zero_or_missing",
+        "safety_coordinates": [
+          {
+            "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+            "table_id": "dd9898bfb8a5e1052d41fdfdd52be9c9397facb0b054a83b724b738e944f7c7c",
+            "cell_id": "e62bd32d5b9a303df055d5a1f7811f8dcd387bd36803dd9b926434865fd50f36",
+            "table_title": "b. Súc vật cho sản phẩm định kỳ đến giai đoạn trưởng thành",
+            "row_path": [
+              "NGUYÊN GIÁ",
+              "Xóa sổ"
+            ],
+            "column_path": [
+              "Heo sinh sản",
+              "VND"
+            ],
+            "period": "2026-03-31",
+            "position": "",
+            "raw_value": "-",
+            "normalized_value": "",
+            "unit": "VND",
+            "source_unit": "VND",
+            "source_locator": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:19:lines:26-45",
+            "source_lines": [
+              33
+            ],
+            "status": "dash_ambiguous"
+          }
+        ]
+      }
+    }
+  ]
+}

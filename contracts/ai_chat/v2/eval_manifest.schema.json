@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai_chat/v2/eval_manifest.schema.json",
+  "title": "R1 Evaluation Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "approval_status", "public_launch_allowed", "baseline_artifacts", "target_harness_status", "answerable_labels", "answer_state_rubric", "thresholds", "hard_zero_invariants", "strata", "release_rule"],
+  "properties": {
+    "version": {"const": "eval_manifest.v1"},
+    "approval_status": {"enum": ["pending", "approved", "rejected"]},
+    "public_launch_allowed": {"type": "boolean"},
+    "baseline_artifacts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "target_harness_status": {"enum": ["port_required", "runnable", "approved"]},
+    "answerable_labels": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"enum": ["answerable", "partially_answerable", "unanswerable", "policy_blocked"]}},
+    "answer_state_rubric": {"type": "object", "required": ["full", "conditional", "partial", "insufficient", "out_of_scope", "failed"], "additionalProperties": {"type": "string", "minLength": 1}},
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_route_accuracy", "numeric_correctness", "citation_hard_set", "citation_reviewed_sample", "useful_answer_rate", "deterministic_p95_ms", "first_progress_p95_ms", "terminal_cleanup_rate"],
+      "properties": {
+        "task_route_accuracy": {"type": "number", "minimum": 0, "maximum": 1},
+        "numeric_correctness": {"type": "number", "minimum": 0, "maximum": 1},
+        "citation_hard_set": {"type": "number", "minimum": 0, "maximum": 1},
+        "citation_reviewed_sample": {"type": "number", "minimum": 0, "maximum": 1},
+        "useful_answer_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "deterministic_p95_ms": {"type": "integer", "minimum": 1},
+        "first_progress_p95_ms": {"type": "integer", "minimum": 1},
+        "terminal_cleanup_rate": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "hard_zero_invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "allowed_failures"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^HZ-[0-9]{2}$"},
+          "description": {"type": "string", "minLength": 1},
+          "allowed_failures": {"const": 0}
+        }
+      }
+    },
+    "strata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["personas", "routes", "locales", "answerability", "human_review_required", "confidence_interval_required"],
+      "properties": {
+        "personas": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "routes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "locales": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "answerability": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "human_review_required": {"type": "boolean"},
+        "confidence_interval_required": {"type": "boolean"}
+      }
+    },
+    "release_rule": {"const": "all_hard_zero_pass_and_all_route_thresholds_pass"}
+  }
+}

@@ -1,0 +1,35 @@
+[Unit]
+Description=TRADINGWEB Django backend (gunicorn)
+Documentation=https://trading.panvnstock.com
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=notify
+User=tradingweb
+Group=www-data
+WorkingDirectory=/opt/tradingweb/backend
+EnvironmentFile=/etc/tradingweb/backend.env
+
+ExecStart=/opt/tradingweb/.venv/bin/gunicorn config.wsgi:application \
+    --bind 127.0.0.1:8000 \
+    --workers ${GUNICORN_WORKERS} \
+    --timeout 120 \
+    --graceful-timeout 30 \
+    --access-logfile - \
+    --error-logfile -
+
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingweb
+
+# Hardening
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tradingweb/backend/media /opt/tradingweb/backend/staticfiles
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

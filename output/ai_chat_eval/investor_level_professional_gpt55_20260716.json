@@ -1,0 +1,668 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T15:03:10.974865+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 3,
+    "failed": 2,
+    "pass_rate": 0.6
+  },
+  "release_gate_passed": false,
+  "results": [
+    {
+      "audience_level": "professional_investor",
+      "question": "So sánh SSI và VCI theo P/E, P/B, ROE và lợi nhuận ở cùng kỳ dữ liệu gần nhất.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_ssi_vci_comparison",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 9501,
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "comparison",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI",
+          "VCI"
+        ],
+        "capability_requests": [
+          "valuation",
+          "company_fundamentals"
+        ],
+        "reason_code": "compare_two_resolved_vn_equity_tickers_on_valuation_and_profitability_metrics_latest_available_period"
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 754,
+            "output_tokens": 196
+          }
+        },
+        "input_tokens": 754,
+        "output_tokens": 196
+      },
+      "selected_tools": [
+        "get_financial_facts",
+        "get_financial_facts"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": "SSI",
+          "intent": "comparison",
+          "questions": [
+            {
+              "id": "route_fundamental",
+              "question": "Collect fundamental evidence required by the validated route.",
+              "domain": "fundamental",
+              "required": true,
+              "freshness": "latest_period"
+            }
+          ],
+          "required_specialists": [
+            "fundamental"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "fundamental"
+          ],
+          "evidence_requirements": [
+            "valuation",
+            "company_fundamentals"
+          ],
+          "search_coverage": [],
+          "capability_requests": [
+            "valuation",
+            "company_fundamentals",
+            "financial_fact_lookup"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_company_profile",
+            "get_fundamentals",
+            "get_financial_facts",
+            "get_health_score",
+            "get_company_events"
+          ],
+          "required_evidence_tools": {
+            "fundamental": [
+              "get_financial_facts"
+            ]
+          },
+          "entity_policy": "symmetric_multi"
+        },
+        "specialists": [
+          "fundamental"
+        ],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: financial_period_freshness. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "Tỷ giá USD/VND và CPI mới nhất trong cơ sở dữ liệu đang cho thấy rủi ro vĩ mô gì cho cổ phiếu Việt Nam?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_macro_fx",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:live_fact!=outlook"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 44064,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 783,
+            "output_tokens": 163
+          },
+          "market_macro": {
+            "input_tokens": 3613,
+            "output_tokens": 612
+          },
+          "manager": {
+            "input_tokens": 5272,
+            "output_tokens": 649
+          }
+        },
+        "input_tokens": 9668,
+        "output_tokens": 1424
+      },
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "fact_lookup",
+          "questions": [
+            {
+              "id": "route_market_macro",
+              "question": "Collect market_macro evidence required by the validated route.",
+              "domain": "market_macro",
+              "required": true,
+              "freshness": "latest_period"
+            }
+          ],
+          "required_specialists": [
+            "market_macro"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "market_macro"
+          ],
+          "evidence_requirements": [
+            "macro_context"
+          ],
+          "search_coverage": [],
+          "capability_requests": [
+            "macro_context"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_market_context",
+            "get_macro_series",
+            "get_market_moneyflow",
+            "get_market_daily_summary",
+            "get_factor_ic_market"
+          ],
+          "required_evidence_tools": {
+            "market_macro": [
+              "get_macro_series"
+            ]
+          },
+          "entity_policy": "none"
+        },
+        "specialists": [
+          "market_macro"
+        ],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "VN_MACRO — 2026-05-01:\n- **USD Sell Rate Free Market:** 26,530 VND/USD\n- **USD Sell Rate VCB:** 26,389 VND/USD\n\nNguồn: core_macro.macro_observation_fact.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "Có chính sách hoặc quy định mới nào có thể là catalyst hay rủi ro cho nhóm ngân hàng niêm yết Việt Nam?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_banking_policy",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 48835,
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "news",
+        "freshness": "latest_news",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "ngân hàng niêm yết Việt Nam"
+        ],
+        "capability_requests": [
+          "news_research",
+          "industry_research",
+          "macro_context"
+        ],
+        "reason_code": "asks_latest_policy_regulatory_news_affecting_vietnam_listed_banking_sector"
+      },
+      "answer_state": "full",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 606,
+            "output_tokens": 152
+          },
+          "market_macro": {
+            "input_tokens": 3611,
+            "output_tokens": 533
+          },
+          "news_industry": {
+            "input_tokens": 2471,
+            "output_tokens": 592
+          },
+          "manager": {
+            "input_tokens": 5168,
+            "output_tokens": 1274
+          }
+        },
+        "input_tokens": 11856,
+        "output_tokens": 2551
+      },
+      "selected_tools": [
+        "search_web_news",
+        "get_macro_series"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": null,
+          "intent": "fact_lookup",
+          "questions": [
+            {
+              "id": "route_news_industry",
+              "question": "Collect news_industry evidence required by the validated route.",
+              "domain": "news_industry",
+              "required": true,
+              "freshness": "latest_news"
+            },
+            {
+              "id": "route_market_macro",
+              "question": "Collect market_macro evidence required by the validated route.",
+              "domain": "market_macro",
+              "required": true,
+              "freshness": "latest_news"
+            }
+          ],
+          "required_specialists": [
+            "news_industry",
+            "market_macro"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "news_industry",
+            "market_macro"
+          ],
+          "evidence_requirements": [
+            "news_research",
+            "industry_research",
+            "macro_context"
+          ],
+          "search_coverage": [
+            "news_research",
+            "industry_research",
+            "macro_context"
+          ],
+          "capability_requests": [
+            "news_research",
+            "industry_research",
+            "macro_context"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_company_profile",
+            "get_company_events",
+            "search_web_news",
+            "get_market_context",
+            "get_macro_series",
+            "get_market_moneyflow",
+            "get_market_daily_summary",
+            "get_factor_ic_market"
+          ],
+          "required_evidence_tools": {
+            "news_industry": [
+              "search_web_news"
+            ],
+            "market_macro": [
+              "get_macro_series"
+            ]
+          },
+          "entity_policy": "none"
+        },
+        "specialists": [
+          "market_macro",
+          "news_industry"
+        ],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "VN_MACRO — 2026-05-01:\n- **USD Sell Rate Free Market:** 26,530 VND/USD\n- **USD Sell Rate VCB:** 26,389 VND/USD\n\nNguồn: core_macro.macro_observation_fact.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "Với dữ liệu hiện tại, luận điểm mua/giữ/theo dõi SSI là gì; hãy nêu các điều kiện làm luận điểm mất hiệu lực.",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_ssi_directional",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": false,
+      "hard_failures": [
+        "ROUTE_TASK:outlook!=directional"
+      ],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 0.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 30310,
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "outlook",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "company_fundamentals",
+          "valuation",
+          "technical_trend",
+          "market_regime",
+          "industry_research"
+        ],
+        "reason_code": "HISTORY_DIRECTIONAL_INTENT_REJECTED"
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 664,
+            "output_tokens": 190
+          },
+          "market_macro": {
+            "input_tokens": 478,
+            "output_tokens": 235
+          },
+          "fundamental": {
+            "input_tokens": 3812,
+            "output_tokens": 648
+          },
+          "technical": {
+            "input_tokens": 3843,
+            "output_tokens": 678
+          }
+        },
+        "input_tokens": 8797,
+        "output_tokens": 1751
+      },
+      "selected_tools": [
+        "get_fundamentals",
+        "get_ohlcv_summary",
+        "get_market_context",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news",
+        "search_web_news"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": "SSI",
+          "intent": "outlook",
+          "questions": [
+            {
+              "id": "route_fundamental",
+              "question": "Collect fundamental evidence required by the validated route.",
+              "domain": "fundamental",
+              "required": true,
+              "freshness": "latest_market"
+            },
+            {
+              "id": "route_technical",
+              "question": "Collect technical evidence required by the validated route.",
+              "domain": "technical",
+              "required": true,
+              "freshness": "latest_market"
+            },
+            {
+              "id": "route_market_macro",
+              "question": "Collect market_macro evidence required by the validated route.",
+              "domain": "market_macro",
+              "required": true,
+              "freshness": "latest_market"
+            },
+            {
+              "id": "route_news_industry",
+              "question": "Collect news_industry evidence required by the validated route.",
+              "domain": "news_industry",
+              "required": true,
+              "freshness": "latest_market"
+            }
+          ],
+          "required_specialists": [
+            "fundamental",
+            "technical",
+            "market_macro",
+            "news_industry"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "fundamental",
+            "technical",
+            "market_macro",
+            "news_industry"
+          ],
+          "evidence_requirements": [
+            "company_fundamentals",
+            "valuation",
+            "technical_trend",
+            "market_regime",
+            "industry_research"
+          ],
+          "search_coverage": [
+            "company_fundamentals",
+            "valuation",
+            "technical_trend",
+            "market_regime",
+            "industry_research"
+          ],
+          "capability_requests": [
+            "company_fundamentals",
+            "valuation",
+            "technical_trend",
+            "market_regime",
+            "industry_research"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_company_profile",
+            "get_fundamentals",
+            "get_financial_facts",
+            "get_health_score",
+            "get_company_events",
+            "get_ohlcv_summary",
+            "get_market_context",
+            "get_macro_series",
+            "get_market_moneyflow",
+            "get_market_daily_summary",
+            "get_factor_ic_market",
+            "search_web_news"
+          ],
+          "required_evidence_tools": {
+            "fundamental": [
+              "get_fundamentals"
+            ],
+            "technical": [
+              "get_ohlcv_summary"
+            ],
+            "market_macro": [
+              "get_market_context"
+            ],
+            "news_industry": [
+              "search_web_news"
+            ]
+          },
+          "entity_policy": "single"
+        },
+        "specialists": [
+          "market_macro",
+          "fundamental",
+          "technical",
+          "news_industry"
+        ],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: market_macro. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "audience_level": "professional_investor",
+      "question": "MBB kỳ gần nhất có thu nhập lãi thuần, tăng trưởng tín dụng và chất lượng tài sản như thế nào?",
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "professional_mbb_fundamental",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "elapsed_ms": 23966,
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "MBB"
+        ],
+        "capability_requests": [
+          "financial_fact_lookup",
+          "company_health"
+        ],
+        "reason_code": "resolved_vn_listed_company_latest_period_bank_financial_metrics"
+      },
+      "answer_state": "insufficient",
+      "usage": {
+        "by_agent": {
+          "router": {
+            "input_tokens": 659,
+            "output_tokens": 183
+          },
+          "fundamental": {
+            "input_tokens": 3756,
+            "output_tokens": 836
+          }
+        },
+        "input_tokens": 4415,
+        "output_tokens": 1019
+      },
+      "selected_tools": [
+        "get_financial_facts"
+      ],
+      "execution_steps": {
+        "execution_plan": {
+          "plan_version": "2",
+          "ticker": "MBB",
+          "intent": "fact_lookup",
+          "questions": [
+            {
+              "id": "route_fundamental",
+              "question": "Collect fundamental evidence required by the validated route.",
+              "domain": "fundamental",
+              "required": true,
+              "freshness": "latest_period"
+            }
+          ],
+          "required_specialists": [
+            "fundamental"
+          ],
+          "optional_specialists": [],
+          "scheduled_specialists": [
+            "fundamental"
+          ],
+          "evidence_requirements": [
+            "financial_fact_lookup",
+            "company_health"
+          ],
+          "search_coverage": [],
+          "capability_requests": [
+            "financial_fact_lookup",
+            "company_health"
+          ],
+          "omissions": [],
+          "allowed_tools": [
+            "get_company_profile",
+            "get_fundamentals",
+            "get_financial_facts",
+            "get_health_score",
+            "get_company_events"
+          ],
+          "required_evidence_tools": {
+            "fundamental": [
+              "get_financial_facts"
+            ]
+          },
+          "entity_policy": "single"
+        },
+        "specialists": [
+          "fundamental"
+        ],
+        "tool_outcomes": [],
+        "collection_gate": {},
+        "final_gate": {},
+        "verifier_ran": false
+      },
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: financial_period_freshness. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

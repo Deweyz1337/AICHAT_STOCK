@@ -1,0 +1,39 @@
+Output format is aligned.
+Pager usage is off.
+## equity_core.stock_profile columns
+   column_name    |          data_type          
+------------------+-----------------------------
+ symbol           | character varying
+ organ_code       | character varying
+ com_type         | character varying
+ icb_code         | character varying
+ com_group_code   | character varying
+ organ_type_code  | character varying
+ organ_name       | character varying
+ organ_short_name | character varying
+ icb_rank         | integer
+ icb_total_ranked | integer
+ growth_grade     | character varying
+ value_grade      | character varying
+ momentum_grade   | character varying
+ vgm_grade        | character varying
+ control_status   | character varying
+ updated_at       | timestamp without time zone
+ icb_code_l3      | character varying
+(17 rows)
+
+## stock_profile market-like counts
+ com_group_code | rows 
+----------------+------
+ UpcomIndex     |  838
+ VNINDEX        |  424
+ HNXIndex       |  302
+(3 rows)
+
+## intraday universe market counts latest
+ session_date | market | rows 
+--------------+--------+------
+ 2026-06-05   | HOSE   |  403
+(1 row)
+
+## profile sample

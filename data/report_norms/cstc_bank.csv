@@ -1,0 +1,33 @@
+﻿name_vi,name_cn,name_tw,component_name,component_name_cn,component_name_tw
+Thu nhập trên mỗi cổ phần của 4 quý gần nhất (EPS),最近四个季度每股收益 (EPS),最近四個季度每股盈餘 (EPS),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Giá trị sổ sách của cổ phiếu (BVPS),每股账面价值 (BVPS),每股帳面價值 (BVPS),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Chỉ số giá thị trường trên thu nhập (P/E),市盈率 (P/E),本益比 (P/E),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Chỉ số giá thị trường trên giá trị sổ sách (P/B),市净率 (P/B),市淨率 (P/B),Nhóm chỉ số Định giá,估值指标组,估值指標組
+Tỷ suất cổ tức,股息率,股息率,Nhóm chỉ số Định giá,估值指标组,估值指標組
+Beta,贝塔系数,貝塔係數,Nhóm chỉ số Định giá,估值指标组,估值指標組
+Tỷ suất lợi nhuận trên vốn chủ sở hữu bình quân (ROEA),平均股东权益回报率 (ROEA),平均股東權益報酬率 (ROEA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ suất sinh lợi trên tổng tài sản bình quân (ROAA),平均总资产回报率 (ROAA),平均總資產報酬率 (ROAA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ suất sinh lợi của Tài sản Có sinh lãi (YOEA),生息资产收益率 (YOEA),生息資產報酬率 (YOEA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ lệ chi phí hình thành Tài sản Có sinh lãi (COF),生息资产资金成本率 (COF),生息資產資金成本率 (COF),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ lệ thu nhập lãi thuần (NIM),净息差 (NIM),淨利差 (NIM),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tỷ lệ chi phí hoạt động/Tổng thu nhập HĐKD trước dự phòng (CIR),成本收入比 (CIR),成本收入比 (CIR),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+ROE bình quân 4 quý gần nhất,最近四个季度平均净资产收益率 (ROE),最近四個季度平均淨資產收益率 (ROE),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+ROA bình quân 4 quý gần nhất,最近四个季度平均总资产收益率 (ROA),最近四個季度平均總資產收益率 (ROA),Nhóm chỉ số Sinh lợi,盈利能力指标组,獲利能力指標組
+Tăng trưởng lợi nhuận trước thuế,税前利润增长,稅前利潤成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng lợi nhuận sau thuế của CĐ ngân hàng mẹ,银行母公司税后利润增长,銀行母公司稅後獲利成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng tổng tài sản,总资产增长,總資產成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng vốn chủ sở hữu,股东权益增长,股東權益增長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng vốn điều lệ,注册资本增长,註冊資本增長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng dư nợ cho vay,贷款总额增长,貸款總額成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng huy động vốn khách hàng,客户存款增长,客戶存款成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng thu nhập lãi thuần,净利息收入增长,淨利息收入成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng dự phòng rủi ro tín dụng,信用风险拨备增长,信用風險撥備增長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng thu phí dịch vụ thuần,净手续费及佣金收入增长,淨手續費及佣金收入成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng tổng thu nhập HĐKD trước dự phòng,拨备前营业总收入增长,撥備前營業總收入成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Tăng trưởng tổng chi phí HĐKD,营业总支出增长,營業總支出成長,Nhóm chỉ số Tăng trưởng,成长性指标组,成長性指標組
+Dư nợ cho vay khách hàng/Tổng vốn huy động (LDR),贷存比 (LDR),貸存比 (LDR),Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Dư nợ cho vay/Tổng tài sản Có,贷款占总资产比例,貸款佔總資產比,Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Vốn chủ sở hữu/Tổng vốn huy động,股东权益与总存款比率,股東權益與總存款比率,Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Vốn chủ sở hữu/Tổng tài sản Có,股东权益与总资产比率 (权益乘数倒数),股東權益與總資產比率 (權益乘數倒數),Nhóm chỉ số Thanh khoản,流动性指标组,流動性指標組
+Dự phòng rủi ro tín dụng/Tổng dư nợ,拨备覆盖率,撥備覆蓋率,Nhóm chỉ số Chất lượng tài sản,资产质量指标组,資產品質指標組
+Tài sản Có sinh lãi/Tổng tài sản Có,生息资产占总资产比例,生息資產佔總資產比,Nhóm chỉ số Chất lượng tài sản,资产质量指标组,資產品質指標組

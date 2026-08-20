@@ -1,0 +1,51 @@
+## backup_dir=/opt/claw/backups/corporate_adjustment_20260607_131557
+## unit files
+# /etc/systemd/system/market-daily-eod.service
+[Unit]
+Description=CLAW market_daily EOD crawler
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/claw
+EnvironmentFile=/opt/claw/vietcap/intraday/.env
+ExecStart=/opt/claw/.venv/bin/python -m claw_crawl.pipelines.market_daily.jobs.crawl_eod_snapshot --phase primary --market ALL --require-market-gate
+User=ubuntu
+Group=ubuntu
+
+# /etc/systemd/system/corporate-actions-adjustment.service
+[Unit]
+Description=CLAW daily corporate-action adjustment updater
+After=network-online.target postgresql.service market-daily-eod.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/claw
+EnvironmentFile=/opt/claw/vietcap/intraday/.env
+Environment=TRADINGWEB_BACKFILL_DIR=/home/ubuntu/tradingweb_backfill
+ExecStart=/opt/claw/.venv/bin/python -m claw_crawl.pipelines.corporate_actions.jobs.update_daily_adjustments --require-market-gate
+User=ubuntu
+Group=ubuntu
+
+# /etc/systemd/system/corporate-actions-adjustment.timer
+[Unit]
+Description=CLAW daily corporate-action adjustment timer
+
+[Timer]
+# VPS runs in UTC. This maps to 17:25 Asia/Ho_Chi_Minh, after market_daily EOD.
+OnCalendar=Mon..Fri *-*-* 10:25:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+## timer state
+○ corporate-actions-adjustment.timer - CLAW daily corporate-action adjustment timer
+     Loaded: loaded (/etc/systemd/system/corporate-actions-adjustment.timer; enabled; vendor preset: enabled)
+     Active: inactive (dead)
+    Trigger: n/a
+   Triggers: ● corporate-actions-adjustment.service
+## relevant timers
+Mon 2026-06-08 10:00:00 UTC 20h left      Fri 2026-06-05 10:00:15 UTC 2 days ago    market-daily-eod.timer             market-daily-eod.service
+n/a                         n/a           n/a                         n/a           corporate-actions-adjustment.timer corporate-actions-adjustment.service
+## service not started
+inactive

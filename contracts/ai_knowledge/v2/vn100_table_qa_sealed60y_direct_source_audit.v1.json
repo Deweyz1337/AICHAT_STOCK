@@ -1,0 +1,1915 @@
+{
+  "schema": "r2-sealed60x-direct-source-audit/v2",
+  "catalog": "C:\\Users\\WE\\Projects\\TRADINGWEB\\output\\ai_chat_eval\\r2_sealed60y_source_inventory\\candidate_catalog.json",
+  "catalog_sha256": "2e1b492daeff1f415a5d5f3b28e40933f7e612ccba2b50ed3e668ed5e0517ab1",
+  "database": "tradingweb_knowledge_r2_e2e_rematerialized_20260726",
+  "case_count": 60,
+  "verified_count": 60,
+  "failure_count": 0,
+  "failures": [],
+  "cases": [
+    {
+      "case_id": "sealed60y-01",
+      "ticker": "CTD",
+      "question": "Trong 28.2 Doanh thu hoạt động tài chính của CTD, có thể xác định chắc chắn Khác tại Năm nay là bao nhiêu (mốc dữ liệu 2025-06-30)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "68cf88363a9eeaf49edf476ceea5a80124d250b2b6550fa670e3dae686083cae",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\CTD__2025-06-30__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | - | 5.494.663.000 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-02",
+      "ticker": "GEE",
+      "question": "Theo 27. VỐN CHỦ SỞ HỮU của GEE, Cộng tại % là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "5743a840f2296890d71a1ab97fbd2e493e7b5d8e9790cb9dc264e9c06243adb5",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\GEE__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **3.000.000.000.000** | **100** | **3.000.000.000.000** | **100** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-03",
+      "ticker": "HHV",
+      "question": "Theo 23. VỐN CHỦ SỞ HỮU của HHV, Cộng tại % là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "17802caf150aa4be9a501ca1a3926e4a40f155f676a1f473e3acd4cc05e5cd5d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HHV__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **5.471.662.960.000** | **100,00%** | **4.974.330.030.000** | **100,00%** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-04",
+      "ticker": "CII",
+      "question": "Theo b. Vay và nợ thuê tài chính dài hạn của CII, Cộng tại Số dư là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0df265e175fc3976ff59877a25998b01757f40fe6e150254f501759a7bf7fe6d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\CII__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **8.035.016.250.970** | | | | | |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-05",
+      "ticker": "PC1",
+      "question": "Trong 31.2. VAY VÀ TRÁI PHIẾU PHÁT HÀNH DÀI HẠN của PC1, giá trị tại dòng Lô 2 > VND và cột Năm đáo hạn là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "4a1b45e6010bb570af35b766771cd25d936de38651166afe84352b5a7a8835d5",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PC1__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Lô 2 | VND | 2027 | 900.000.000.000 | 900.000.000.000 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-06",
+      "ticker": "GEX",
+      "question": "Trong 43. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN của GEX, giá trị tại dòng Cho vay > Cộng và cột Năm nay > VND là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "83d84e30b2132d3bb2814a9df2f9e6a64cbd925626e503df4bdd54ec11a9180f",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\GEX__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **239.930.464.912** | **-** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-07",
+      "ticker": "VGC",
+      "question": "Trong 10. HÀNG TỒN KHO của VGC, Trong đó: > Cộng thay đổi bao nhiêu từ Số đầu năm > Giá gốc > VND sang Số cuối năm > Giá gốc > VND (mốc dữ liệu 2024-01-01 → 2024-12-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "8311dd94e74b2740f9a2d872f4646467d6ce58a82a861558671425f22601bdf6",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VGC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **4.500.170.570.634** | **(124.219.882.786)** | **4.964.073.996.726** | **(224.244.676.439)** |",
+          "verified": true
+        },
+        {
+          "cell_id": "1b84529bcc2aac35777a35f5810d4bfc0e93e847ad2a46db998d86527c0f82d8",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VGC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **4.500.170.570.634** | **(124.219.882.786)** | **4.964.073.996.726** | **(224.244.676.439)** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-08",
+      "ticker": "CTR",
+      "question": "Trong 14. CHI PHÍ CHỜ PHÂN BỔ của CTR, b. Dài hạn > Cộng thay đổi bao nhiêu từ 01/01/2026 > VND sang 31/03/2026 > VND (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "4af2034a4cb65819467d932c38ebb9928db587255b71e2b8e2a5aac6bf5c82bb",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\CTR__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **7.125.342.567** | **8.062.643.211** |",
+          "verified": true
+        },
+        {
+          "cell_id": "b301066f8ed546a6044faf9d489a0954451330555ffe1f23aaf9df02ea0b2f67",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\CTR__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **7.125.342.567** | **8.062.643.211** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-09",
+      "ticker": "VCG",
+      "question": "Trong 26. DOANH THU CHƯA THỰC HIỆN của VCG, tổng Dài hạn > TỔNG CỘNG và Ngắn hạn > TỔNG CỘNG tại Số đầu năm là bao nhiêu (mốc dữ liệu 2025-01-01)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "99268331d168db644d2c55ff9a134dd39da6d0829d011f2ad24ad987bbcb7c8f",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VCG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **473.164.970.170** | **476.946.097.414** |",
+          "verified": true
+        },
+        {
+          "cell_id": "7e28ed9da1df64a57097a6bbf92572de7c685ee588198f39481f5bfabd36c777",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VCG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **41.150.147.301** | **44.453.580.113** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-10",
+      "ticker": "SCS",
+      "question": "Hãy tóm tắt các giá trị Nguyên giá > Số đầu năm, Nguyên giá > Số cuối năm, Nguyên giá > Mua trong năm trong 8. Tài sản cố định hữu hình của SCS tại Cộng (mốc dữ liệu 2025-01-01).",
+      "coordinate_count": 3,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "cdb37d508dccf65b5032ac6f9df56d16e6d5c007b8892d01746966521a3021bb",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\SCS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Số đầu năm | 488.292.844.010 | 126.175.628.637 | 290.502.412.887 | 28.994.304.306 | 495.012.272 | 934.460.202.112 |",
+          "verified": true
+        },
+        {
+          "cell_id": "34c8c251024283db65cc2482607cfee65ccfb58c889041ad87d78f8c2a13d9f1",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\SCS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Số cuối năm | 488.292.844.010 | 126.467.668.637 | 294.171.598.733 | 29.406.890.306 | 495.012.272 | 938.834.013.958 |",
+          "verified": true
+        },
+        {
+          "cell_id": "a425212091c5602a558b66fda3de4346c46e0b3b4eed303386c0746e1fb6f108",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\SCS__2025-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Mua trong năm | - | 292.040.000 | 6.267.888.000 | 412.586.000 | - | 6.972.514.000 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-11",
+      "ticker": "HAG",
+      "question": "Theo 33. GIAO DỊCH VỚI CÁC BÊN LIÊN QUAN của HAG, Vay tại Năm nay là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "d4d88061ea5fabf4772e94ec5427a86cd95acd3748c6789b2edd5338e58e0e38",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HAG__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| | Vay | 37.000.000 | - |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-12",
+      "ticker": "KDC",
+      "question": "Theo 20.2 Vay ngân hàng dài hạn của KDC, VIB tại Lãi suất là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0131135cbe41b1638a08d3d73a3530b63f3c4bd65be982e29090ccd9bafba3de",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\KDC__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| VIB | 456.000.000.000 | Từ ngày 1 tháng 4 năm 2026 đến ngày 18 tháng 3 năm 2030 | 8% | 18.199.534 cổ phần Hùng Vương<br>Hợp đồng tiền gửi mở tại VIB thuộc sở hữu của Thọ Phát Food<br>39.780.000 cổ phần Thọ Phát Quốc Tế |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-13",
+      "ticker": "DGW",
+      "question": "Theo 26. THU NHẬP KHÁC VÀ CHI PHÍ KHÁC của DGW, Khác tại Kỳ này là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "084565108c94b87567c6d1b31f206ba884457cb97420ba93ae79086ce4c7145b",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\DGW__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 1,903,400,461 | 3,051,588,359 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-14",
+      "ticker": "ANV",
+      "question": "Theo 9. Chi phí khác của ANV, Cộng tại Năm nay là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0268908c94663902a01bdc908508fd0ae77f7fd87aaa4cb5edaf55313b0feece",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\ANV__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **55.997.256.641** | **2.329.412.280** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-15",
+      "ticker": "PNJ",
+      "question": "Trong 25. COMPARATIVE INFORMATION của PNJ, giá trị tại dòng ASSETS > TOTAL và cột As previously reported VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "d4e1c7f6ddc07fd5a4404dabfe9c77281163a99b6962eaf8c265aec5e01a866f",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PNJ__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TOTAL** | **2,091,851,158,676** | - | **2,091,851,158,676** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-16",
+      "ticker": "PAN",
+      "question": "Trong 7. CÁC KHOẢN PHẢI THU KHÁC của PAN, giá trị tại dòng Dài hạn > Khác và cột Ngày 31 tháng 3 năm 2026 > VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "cb0de80f190802eebee387efc78376523fa68ca5681f8d8293581c2dd5a5481c",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PAN__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 9.869.826.484 | 13.756.160.866 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-17",
+      "ticker": "BAF",
+      "question": "Trong 14. PHẢI TRẢ NGƯỜI BÁN của BAF, Dài hạn > Cộng thay đổi bao nhiêu từ Ngày 31 tháng 12 năm 2025 <br> VND sang Ngày 31 tháng 3 năm 2026 <br> VND (mốc dữ liệu 2025-12-31 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "a21574ccbc142bb92673b13671be742b71b2162fcbafdcc431ba40860c741c7c",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BAF__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **2.121.493.631.190** | **2.028.575.934.319** |",
+          "verified": true
+        },
+        {
+          "cell_id": "c57bc42ad2b3c6a46ca5d93498f516e10d68ea44278f3835187df5b74d4293c9",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BAF__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **2.121.493.631.190** | **2.028.575.934.319** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-18",
+      "ticker": "FRT",
+      "question": "Trong 17. DOANH THU CHỜ PHÂN BỔ của FRT, Ngắn hạn > Cộng thay đổi bao nhiêu từ 31/12/2025 (VND) sang 31/03/2026 (VND) (mốc dữ liệu 2025-12-31 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "f9f2c74f693f9d6e5283b7eabc8c5b5a188dd1ac3f003dadc0c122e7095ac94b",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\FRT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **552,359,662,263** | **498,506,024,698** |",
+          "verified": true
+        },
+        {
+          "cell_id": "59a8f757eacd949827752c548c2fab1dc7d0d4154b1ebfaa2c62025f045aa2aa",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\FRT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **552,359,662,263** | **498,506,024,698** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-19",
+      "ticker": "SBT",
+      "question": "Trong 23. THUẾ VÀ CÁC KHOẢN PHẢI NỘP/ PHẢI THU NHÀ NƯỚC của SBT, tổng Phải nộp > Khác và Phải thu > Khác tại Giảm trong năm là bao nhiêu (mốc dữ liệu 2024-06-30)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0d0f6a347cadaddc782b2d9307b4f880db2ea4966d425acb256cdc2a6b7afc1b",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\SBT__2024-06-30__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 606.687.969 | 70.018.758.993 | (69.502.923.971) | 1.122.522.991 |",
+          "verified": true
+        },
+        {
+          "cell_id": "97e599508be516b88387d60cafb110aa9300716e721a6500a2ced09691ad5b7a",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\SBT__2024-06-30__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 9.769.906.060 | 104.200.886.359 | (103.959.905.634) | 10.010.886.785 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-20",
+      "ticker": "DBC",
+      "question": "Hãy tóm tắt các giá trị Long-term > TOTAL, Short-term > TOTAL, Long-term > Others trong 20. OTHER PAYABLES của DBC tại Ending balance (mốc dữ liệu 2024-12-31).",
+      "coordinate_count": 3,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "8697fed015b1d517819966593d39b948001d3dda091f0c6ca56d5b0d0d889e02",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\DBC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TOTAL** | **170,485,163,490** | **177,449,382,418** |",
+          "verified": true
+        },
+        {
+          "cell_id": "2f2486b850efb0d13084c80b8b64c08c1589240f5eb40b5b836502f714243a6c",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\DBC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TOTAL** | **268,999,354,474** | **1,037,387,546,457** |",
+          "verified": true
+        },
+        {
+          "cell_id": "a0413069934baea3cae11e6bfbd5eabbe782003c3302078998d4fa19c4805a0a",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\DBC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Others | 18,920,833,099 | 9,814,252,447 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-21",
+      "ticker": "GAS",
+      "question": "Theo 17. MOVEMENTS IN TAX AND OTHER RECEIVABLES FROM/PAYABLE TO THE STATE của GAS, CIT tại Amount paid (VND) là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "fe7edad2e21c26f57ae341b828ba559e5dcee4b02fc4c6604e6201a9f0c78eee",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\GAS__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| CIT | 927,455,892,178 | 758,748,378,477 | 1,045,619,883,001 | 640,584,387,654 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-22",
+      "ticker": "BWE",
+      "question": "Theo b) Vay dài hạn của BWE, USD tại Thông tin Hợp đồng giao dịch phái sinh lãi suất - hoán đổi tiền tệ chéo (CCS) - Lãi suất cố định là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "aa1e6f1ebf5c9ef02659de2c4ba5f654316ad070b4f09d9fc7c316aeb93904aa",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BWE__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| | | USD | | 10.000.000,00 | 10.000.000,00 | Ngân hàng Đại chúng TNHH Kasikornbank - Chi nhánh Thành phố Hồ Chí Minh | Xác nhận giao dịch hoán đổi lãi suất - Chi nhánh TP. Hồ Chí Minh ngày 27/03/2025 | 10.000.000,00 | 25.575 | 7,10% | 255.750.000.000 | 255.750.000.000 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-23",
+      "ticker": "BMP",
+      "question": "Theo b) Chi tiết vốn đầu tư của chủ sở hữu của BMP, Cộng tại % là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "4542cbd39d2f6b58176dee39b4e5f133e962db15d80779da71e4515b1d517162",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BMP__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **100%** | **818.609.380.000** | **100%** | **818.609.380.000** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-24",
+      "ticker": "HT1",
+      "question": "Theo 3. Doanh thu hoạt động tài chính của HT1, Cộng tại QI.2025 là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0afb417e51bb22e438e04a7dd1ccf8c781fcce897ea27facc7e6a89568351b4d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HT1__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **621.408.957** | **3.540.845.387** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-25",
+      "ticker": "PLX",
+      "question": "Trong (b) Hàng hóa nhận giữ hộ (Bên thứ ba) của PLX, có thể xác định chắc chắn Mazút > Kg tại 31/12/2025 là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "bc2dacb7442756d9600d4081709903a4584d964768c1eee917d55410e25b9faf",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PLX__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Mazút | Kg | - | 4.365 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-26",
+      "ticker": "REE",
+      "question": "Trong 27.1 Tình hình tăng, giảm nguồn vốn chủ sở hữu của REE, giá trị tại dòng Năm nay > Khác và cột Tổng cộng là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "7046dee5e7b3b01e10b0b204152209025e672f04635eeb3a3e7c64e82d8006b4",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\REE__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | - | - | - | - | 1.644.216.089 | 1.644.216.089 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-27",
+      "ticker": "PVD",
+      "question": "Trong 9. PHẢI THU KHÁC của PVD, Trong đó: > Cộng thay đổi bao nhiêu từ Số đầu năm > USD sang Số cuối năm > USD (mốc dữ liệu 2025-01-01 → 2025-12-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "edf50cda9b0a56334770952ba1bd38c534a5a5ca960db585d74c470b80ff7573",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PVD__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **8.724.832** | **12.652.972** |",
+          "verified": true
+        },
+        {
+          "cell_id": "0cebdfb03191aeef8e730c0a58aa96cd312ccb9b5a586fd79b8eced4e3e1631a",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PVD__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **8.724.832** | **12.652.972** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-28",
+      "ticker": "DPM",
+      "question": "Trong 4 Phải thu khác của DPM, Cộng > Tông cộng thay đổi bao nhiêu từ 1/1/2026 <br> Giá trị dự phòng sang 31/3/2026 <br> Giá trị dự phòng (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "cb375087994f9e1eb6938cd8c87489adf299a7fe53a20ffc24dbf2444bae5479",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\DPM__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Tông cộng** | **606,322,538,868** | **(521,826,826,727)** | **574,151,319,421** | **(521,826,826,727)** |",
+          "verified": true
+        },
+        {
+          "cell_id": "6d5dda0d33f7b22f73fcf94965286a96ca074591b80e4b76563ee1ab58bb0ec2",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\DPM__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Tông cộng** | **606,322,538,868** | **(521,826,826,727)** | **574,151,319,421** | **(521,826,826,727)** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-29",
+      "ticker": "PVT",
+      "question": "Trong 19. DỰ PHÒNG PHẢI TRẢ của PVT, tổng b) Dài hạn > Cộng và a) Ngắn hạn > Cộng tại 31/12/2025 là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "bfcb6f89bc35adca20777430f50bfa3732cf43339366723cbecb80027786df77",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PVT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **273.997.850.796** | **273.997.850.796** |",
+          "verified": true
+        },
+        {
+          "cell_id": "316c786d7083daa68ad9ca0cee82c9d80a02a3d8a4b1b150d3ce0ff48c8e8706",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PVT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **258.959.315.282** | **266.959.820.218** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-30",
+      "ticker": "HSG",
+      "question": "Hãy tóm tắt các giá trị (c) Phải nộp > Cộng, (c) Phải nộp > Khác, (b) Phải thu > Cộng trong 14 THUẾ VÀ CÁC KHOẢN PHẢI THU/PHẢI NỘP NHÀ NƯỚC của HSG tại Tại ngày 1.10.2024 <br> VND (mốc dữ liệu 2024-10-01).",
+      "coordinate_count": 3,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "893e535e98cc0b31b9a139cb1bc4a8b0404d32896e738d2dc3b7c45d6e372ef6",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HSG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **106.354.354.489** | **9.501.352.695.175** | **(1.230.018.096.554)** | **(8.237.408.078.896)** | **-** | **(16.719.709.190)** | **123.561.165.024** |",
+          "verified": true
+        },
+        {
+          "cell_id": "8a078d06ac28a75c6bb35cccbc6a1226bec4c429436be8f5c2870c5772770f57",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HSG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 20.043.655 | 15.927.268.986 | (15.693.359.659) | - | - | - | 253.952.982 |",
+          "verified": true
+        },
+        {
+          "cell_id": "913ae5245f16697972710d842c4e739770cb620ab1f0e516c97702c29a4888f3",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HSG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **128.454.104.279** | **-** | **-** | **-** | **-** | **(16.719.709.190)** | **111.734.395.089** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-31",
+      "ticker": "BVH",
+      "question": "Theo 14.3.1 Đầu tư vào công ty liên doanh, liên kết của BVH, PLT tại Vốn góp của Tập đoàn là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "02eeabe71ac747ead9c25e4b647cab526a31b6704847185267dcd8288a7d1044",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| PLT | 97.650.000.000 | 127.954.937.696 | 128.256.999.033 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-32",
+      "ticker": "BVH",
+      "question": "Theo 14.3.1 Đầu tư vào công ty liên doanh, liên kết của BVH, PLT tại Ngày 31 tháng 3 năm 2026 là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "98dcb848a8ebf70ed879b0420bec993cabaf5fd8a89b7185ead3e20881ba631c",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| PLT | 97.650.000.000 | 129.766.546.091 | 127.954.937.696 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-33",
+      "ticker": "BVH",
+      "question": "Theo 14.3.2 Đầu tư góp vốn vào đơn vị khác của BVH, Khác tại Ngày 31 tháng 12 năm 2024 (Giá gốc) là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "23d8ed1cd02878b60fcf15d58f4caa78b4b8e3907b41793138399002faf28f3c",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 590.803.412.083 | 556.530.573.411 | 591.263.825.343 | 528.757.291.860 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-34",
+      "ticker": "BVH",
+      "question": "Trong 41.2.1 Rủi ro tín dụng của BVH, giá trị tại dòng TÀI SẢN > TỔNG CỘNG và cột Tổng là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "1794ad293986f03ba4553e631965d280c868a15bf5e88bff2ceb44f5569e4cfb",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **280.049.151** | **92.331** | **21.093** | **280.162.575** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-35",
+      "ticker": "BVH",
+      "question": "Trong 41.2.1 Rủi ro tín dụng của BVH, giá trị tại dòng TÀI SẢN > TỔNG CỘNG và cột Bị giảm giá trị riêng lẻ (*) là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "36a37f8e746a5cd053ba9635a65da94480de881b76afe51e7a5d32204b08b4fe",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **280.049.151** | **92.331** | **21.093** | **280.162.575** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-36",
+      "ticker": "BVH",
+      "question": "Trong 14.2 Đầu tư nắm giữ đến ngày đáo hạn của BVH, giá trị tại dòng Dài hạn > TỔNG CỘNG và cột Ngày 31 tháng 3 năm 2026 > Giá gốc là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "3830c7b203f097a86c4de5d86761fa81edbacd14eb8c5d9523c2f5b036642178",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **283.242.941.298.894** | **282.028.709.988.341** | **267.788.165.982.548** | **266.573.934.671.995** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-37",
+      "ticker": "BVH",
+      "question": "Trong 14.2 Đầu tư nắm giữ đến ngày đáo hạn của BVH, Dài hạn > TỔNG CỘNG thay đổi bao nhiêu từ Ngày 31 tháng 12 năm 2024 > Giá gốc sang Ngày 31 tháng 12 năm 2025 > Giá gốc (mốc dữ liệu 2024-12-31 → 2025-12-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "b916732e229a16be3fdd3c122f978b2dc8b5a6a5b5b1f7b6d9c69393940c671d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **259.477.130.570.985** | **258.282.062.343.764** | **225.451.650.745.751** | **223.984.298.429.251** |",
+          "verified": true
+        },
+        {
+          "cell_id": "1f2e055c74217b4860ce664e69441a1b99b30d0ba069e7180b74d7c6759c0820",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **259.477.130.570.985** | **258.282.062.343.764** | **225.451.650.745.751** | **223.984.298.429.251** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-38",
+      "ticker": "BVH",
+      "question": "Trong 14.2 Đầu tư nắm giữ đến ngày đáo hạn của BVH, Dài hạn > TỔNG CỘNG thay đổi bao nhiêu từ Ngày 01 tháng 01 năm 2026 (trình bày lại) > Giá trị có thể thu hồi (sau khi trích lập dự phòng) sang Ngày 31 tháng 3 năm 2026 > Giá trị có thể thu hồi (sau khi trích lập dự phòng) (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "4a42f3715b8e6f27517434d3fe5b7e228776430260d03405dc298533e1e4964d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **283.242.941.298.894** | **282.028.709.988.341** | **267.788.165.982.548** | **266.573.934.671.995** |",
+          "verified": true
+        },
+        {
+          "cell_id": "f2e3ed814cac1f0850e8efee109682031048992ec7f6b8c030a290e858e60008",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **283.242.941.298.894** | **282.028.709.988.341** | **267.788.165.982.548** | **266.573.934.671.995** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-39",
+      "ticker": "BVH",
+      "question": "Trong 14.1 Chứng khoán kinh doanh của BVH, tổng Chứng chỉ quỹ > Khác và Chứng chỉ quỹ > BVPF tại Ngày 01 tháng 01 năm 2026 > Giá gốc là bao nhiêu (mốc dữ liệu 2026-01-01)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "00304d7854870874a955ff63cabdf7610c68b631817219e3a83886f81be0b0e0",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 76.202.632.063 | 75.724.502.298 | 74.070.461.946 | 74.047.295.992 |",
+          "verified": true
+        },
+        {
+          "cell_id": "1062dd40f07cc7ec699f548044697c74bcc03d78c0b8d6053ab9c36b5258da84",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| BVPF | 77.000.000.000 | 77.000.000.000 | 77.000.000.000 | 77.000.000.000 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-40",
+      "ticker": "BVH",
+      "question": "Hãy tóm tắt các giá trị Chứng chỉ quỹ > BVBF, Chứng chỉ quỹ > BVPF, Chứng chỉ quỹ > Khác trong 14.1 Chứng khoán kinh doanh của BVH tại Ngày 31 tháng 12 năm 2024 > Giá gốc (mốc dữ liệu 2024-12-31).",
+      "coordinate_count": 3,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "239eb1f9c170f387e0464615db3a70f1d1b7ac7aeaa84063949518a84e6b7047",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| BVBF | 60.000.000.000 | 60.000.000.000 | 60.000.000.000 | 60.000.000.000 |",
+          "verified": true
+        },
+        {
+          "cell_id": "a9df9b2203cb0480921ffee3d8dd724d784cac55721116935fbc26b3bd8cd55d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| BVPF | 77.000.000.000 | 77.000.000.000 | 77.000.000.000 | 77.000.000.000 |",
+          "verified": true
+        },
+        {
+          "cell_id": "c2ec605b19db2f4157f0e6b0ab5c2485a31b1c0d4ed4ab074b49ea668b4ff87e",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 74.070.461.946 | 74.047.295.992 | 56.492.683.136 | 56.492.683.136 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-41",
+      "ticker": "VJC",
+      "question": "Theo (a) Ngoại tệ của VJC, MYR tại 01/01/2024 là bao nhiêu (mốc dữ liệu 2024-01-01)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0c997180a8cf6986c3a6a428b94bddcf94ed969b7c598f9d7ec7cdea82b70fba",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VJC__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| MYR | 1.135.970 | 1.135.970 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-42",
+      "ticker": "GMD",
+      "question": "Theo 4. Chi phí tài chính của GMD, Cộng tại Năm nay là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0f918e773e02d28fbacee74287413d7692d4566d327c08bd09e33b55b944a2d3",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\GMD__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **118.711.817.693** | **150.292.456.722** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-43",
+      "ticker": "VSC",
+      "question": "Theo 15. Tài sản khác của VSC, Cộng tại Đầu năm là bao nhiêu (mốc dữ liệu 2026-01-01)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "09d1e045047667621c7085f07c096a3b1066ca6bc0dcb8e2d364a8144932c5b3",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VSC__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **7.000.000.000** | **7.000.000.000** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-44",
+      "ticker": "FPT",
+      "question": "Trong 23. VAY VÀ NỢ THUÊ TÀI CHÍNH của FPT, giá trị tại dòng Dài hạn > Cộng và cột 31/03/2026: Giá trị > VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "b2f33948391884bf401e6951d9dc03057fccc7ebe661e9e773dbe396ad6c2f7d",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\FPT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **1.903.789.988.184** | **1.903.789.988.184** | **-** | **124.073.834.797** | **(23.357.596.930)** | **(151.289.507.937)** | **1.605.069.048.520** | **1.605.069.048.520** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-45",
+      "ticker": "VTP",
+      "question": "Trong 13. INCREASES, DECREASES IN TANGIBLE FIXED ASSETS của VTP, giá trị tại dòng COST > Purchase và cột Total > VND là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "c26b9d6e12e78286363bad7fb31f7cdcaed73dee54b9cd8fa358b29a55c0b765",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VTP__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Purchase | - | 317,464,106,490 | 52,434,254,954 | 92,479,210,980 | 15,236,905,841 | 477,614,478,265 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-46",
+      "ticker": "VPL",
+      "question": "Trong 12. CHI PHÍ TRẢ TRƯỚC của VPL, giá trị tại dòng b. Dài hạn > Cộng và cột Số đầu năm > Triệu VND là bao nhiêu (mốc dữ liệu 2025-01-01)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "1485ecc9968e14c223c236b37801225df9e16afee399036fad37cac61017e2cb",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VPL__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **790.861** | **694.319** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-47",
+      "ticker": "CMG",
+      "question": "Trong 5. ĐẦU TƯ NẮM GIỮ ĐẾN NGÀY ĐÁO HẠN của CMG, Dài hạn > TỔNG CỘNG thay đổi bao nhiêu từ Số đầu năm > Giá gốc đồng thời là giá trị ghi sổ sang Số cuối năm > Giá gốc đồng thời là giá trị ghi sổ (mốc dữ liệu 2026-01-01 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "67cd73112f1783f4671f41fcc4d924235cc764f08f32416a653910fd8a9a2bd3",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\CMG__2026-03-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **220.000.000.000** | **2.000.000.000** |",
+          "verified": true
+        },
+        {
+          "cell_id": "41cf21d0b75527c89a51324a84968b61301a17fecb1a90ebf659ce7730091a0a",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\CMG__2026-03-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **TỔNG CỘNG** | **220.000.000.000** | **2.000.000.000** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-48",
+      "ticker": "FPT",
+      "question": "Trong 23. VAY VÀ NỢ THUÊ TÀI CHÍNH của FPT, Dài hạn > Cộng thay đổi bao nhiêu từ 31/12/2025: Số có khả năng trả nợ > VND sang 31/03/2026: Số có khả năng trả nợ > VND (mốc dữ liệu 2025-12-31 → 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "b363cf1a919a9bc166bb1debd249d68655fb1d273b5cabf40b1e8776918c0fbe",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\FPT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **1.903.789.988.184** | **1.903.789.988.184** | **-** | **124.073.834.797** | **(23.357.596.930)** | **(151.289.507.937)** | **1.605.069.048.520** | **1.605.069.048.520** |",
+          "verified": true
+        },
+        {
+          "cell_id": "715f6e8d6e0a2881b37ca21d8c62a84d9df814c225092d09053f589d615041d8",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\FPT__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **1.903.789.988.184** | **1.903.789.988.184** | **-** | **124.073.834.797** | **(23.357.596.930)** | **(151.289.507.937)** | **1.605.069.048.520** | **1.605.069.048.520** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-49",
+      "ticker": "VTP",
+      "question": "Trong Annex 2 : TANGIBLE FIXED ASSETS của VTP, tổng Cost > Increase và Cost > Decrease tại Buildings and structures > VND là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 2,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "9292d173bbc765e5017ef118f439e38735ddca742f26cd66398554eaf293ddf9",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VTP__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Increase | 3.867.412 | 5.313.873.063 | 13.438.037.855 | 11.337.567.691 | - | 30.093.346.021 |",
+          "verified": true
+        },
+        {
+          "cell_id": "c12574e79910065c7314766707476e71928095b060b8a7b0e44454572de2e21b",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VTP__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Decrease | (160.077.803) | (31.068.668) | (2.402.128.901) | - | - | (2.593.275.372) |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-50",
+      "ticker": "VPL",
+      "question": "Hãy tóm tắt các giá trị b. Dài hạn > Khác, b. Dài hạn > Cộng, a. Ngắn hạn > Cộng trong 9. CÁC KHOẢN PHẢI THU KHÁC của VPL tại Số cuối năm > Triệu VND (mốc dữ liệu 2024-12-31).",
+      "coordinate_count": 3,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "acb49214981149870665928274d580277f43a030be7916987cb2cc68af06c43b",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VPL__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 10.187 | 4.621 |",
+          "verified": true
+        },
+        {
+          "cell_id": "eae3e085693aff8d1c0e0b676a0079f9d2eae929e2d24b73cf3c85786cf96597",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VPL__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **269.224** | **80.540** |",
+          "verified": true
+        },
+        {
+          "cell_id": "4ff550382a6e63880545fa1a71dd58b72c77f8b6207531b8be8a86598353f3ce",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VPL__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **945.756** | **3.944.632** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-51",
+      "ticker": "IMP",
+      "question": "Trong 28. Chi phí tài chính của IMP, có thể xác định chắc chắn Khác tại 2023 VND là bao nhiêu (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "e22ee9ba2a68deff1fedac67572c930586fcbfcedeb8be0500e82bdaca210e2b",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\IMP__2024-12-31__SINGLE__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | 101.060.350 | - |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-52",
+      "ticker": "NKG",
+      "question": "Trong 15.3. Số nợ quá hạn chưa thanh toán của NKG, có thể xác định chắc chắn Cộng tại Số đầu kỳ là bao nhiêu?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "20718904a28d28fc44005833d6ec3d4d0a0c7dc8b2727c1a190c0590e552c609",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\NKG__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | - | - |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-53",
+      "ticker": "MSN",
+      "question": "Trong 12 CÁC KHOẢN ĐẦU TƯ TÀI CHÍNH của MSN, có thể xác định chắc chắn Khác tại Vissan Triệu VND là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "e87e89f9ce78b269686b2453ab9d029586727dadf4fc211623b224178de03846",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\MSN__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | (333.403) | - | - | (333.403) |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-54",
+      "ticker": "POW",
+      "question": "Trong 9. HÀNG TỒN KHO của POW, có thể xác định chắc chắn Cộng tại Cuối kỳ Dự phòng là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0ac1a9652e0f7fc22abc10da9f7043315eb3392e605f6bd60af7012f88510bec",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\POW__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| **Cộng** | **2.647.475.867.248** | **-** | **2.174.483.173.454** | **-** |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-55",
+      "ticker": "PHR",
+      "question": "Trong b) Tài sản nhận giữ hộ của PHR, có thể xác định chắc chắn - Mủ cốm > Tấn tại 31/03/2026 <br> Số lượng là bao nhiêu (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "c1a74519ba01359ee3406cfb08b17d4cb63a34bcac8ffab34e92f55d9574796a",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\PHR__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| - Mủ cốm | Tấn | - | Bình thường | 682,43 | Bình thường |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-56",
+      "ticker": "VHC",
+      "question": "Trong (a) Chứng khoán kinh doanh của VHC, có thể xác định chắc chắn Cổ phiếu > Khác tại 31.12.2025 > Giá gốc <br> VND là bao nhiêu (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "e502237f673fc16724f4fd5954feef226a01319014959f8def5bb17d15e73640",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\VHC__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Khác | - | - | - | 2.605.630.672 | 1.536.000.000 | (1.069.630.672) |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-57",
+      "ticker": "NT2",
+      "question": "Trong 11. INTANGIBLE ASSETS của NT2, có đủ dữ liệu chắc chắn để tính tổng có bao gồm COST > Additions tại Total VND không (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "0fe1fcfabeb606e7ea01d0aeb937fd3c51040c7973674e182e80c65fd623a625",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\NT2__2026-03-31__SINGLE__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Additions | - | - | - |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-58",
+      "ticker": "SAB",
+      "question": "Trong 13. Tangible fixed assets của SAB, có đủ dữ liệu chắc chắn để tính tổng có bao gồm Cost > Additions tại Others VND không (mốc dữ liệu 2024-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "2df3fd066eff9781aa0e71faea6f0f1873221fd4c87af01cdd12a36a35ad90ff",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\SAB__2024-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Additions | 2,845,000,000 | 16,210,191,923 | 1,643,425,200 | 4,173,328,909 | - | 24,871,946,032 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-59",
+      "ticker": "MWG",
+      "question": "Trong 25.1 Tình hình tăng (giảm) nguồn vốn chủ sở hữu của MWG, có đủ dữ liệu chắc chắn để tóm tắt Năm nay > Góp vốn tại Vốn cổ phần không (mốc dữ liệu 2025-12-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "7990fdc3c815adb6a59145fa667bba1f70c130d36fb6f6b90d3561670782a8f5",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\MWG__2025-12-31__HN__ANNUAL_AUDITED.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Góp vốn | - | - | - | - | - | 109.037.980.000 | 109.037.980.000 |",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case_id": "sealed60y-60",
+      "ticker": "HPG",
+      "question": "Trong b. Súc vật cho sản phẩm định kỳ đến giai đoạn trưởng thành của HPG, có đủ dữ liệu chắc chắn để tóm tắt NGUYÊN GIÁ > Xóa sổ tại Heo sinh sản > VND không (mốc dữ liệu 2026-03-31)?",
+      "coordinate_count": 1,
+      "verified": true,
+      "coordinates": [
+        {
+          "cell_id": "e62bd32d5b9a303df055d5a1f7811f8dcd387bd36803dd9b926434865fd50f36",
+          "source_uri": "D:\\Q126_25Y_24Y_vn100 audited\\HPG__2026-03-31__HN__QUARTERLY.md",
+          "source_exists": true,
+          "document_version_matches": true,
+          "page_found": true,
+          "source_line_found": true,
+          "raw_value_found": true,
+          "row_semantics_found": true,
+          "column_semantics_found": true,
+          "period_found": true,
+          "unit_found": true,
+          "locator_range_valid": true,
+          "evidence_line": "| Xóa sổ | - | (2.081.822.482) | (2.081.822.482) |",
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "chatbot_output_consulted": false,
+  "sealed_run_executed": false,
+  "deployment_executed": false
+}

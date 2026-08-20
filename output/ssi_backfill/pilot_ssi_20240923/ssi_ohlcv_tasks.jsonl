@@ -1,0 +1,1 @@
+{"symbol": "SSI", "endpoint": "ssi_ohlcv_history", "window_start": "2024-09-19", "window_end": "2024-09-25", "status": "failed", "error_kind": "client_error", "error_message": "SSI client error for /statistics/charts/history: 400, message:\n  Can not decode content-encoding: br"}

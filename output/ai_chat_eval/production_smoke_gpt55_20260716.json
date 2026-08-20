@@ -1,0 +1,206 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-16T10:25:09.175894+00:00",
+  "surface": "chat_completions",
+  "profiles": [
+    "premium-gpt-5-5"
+  ],
+  "tool_states": [
+    "live"
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "release_gate_passed": true,
+  "results": [
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "directional_ssi",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_equity",
+        "task": "directional",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "SSI"
+        ],
+        "capability_requests": [
+          "company_fundamentals",
+          "valuation",
+          "technical_trend",
+          "market_regime"
+        ],
+        "reason_code": "resolved_vn_listed_stock_current_buy_sell_directional"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_fundamentals",
+        "get_factor_ic_stock_snapshot",
+        "get_ohlcv_summary",
+        "get_market_context",
+        "get_market_moneyflow",
+        "get_market_daily_summary",
+        "get_factor_ic_market"
+      ],
+      "output": "**Kết luận ngắn:** Tôi **chưa nghiêng về mua mới SSI ngay lúc này**. Với dữ liệu hiện có, SSI đang có tín hiệu kỹ thuật ngắn hạn xấu, tín hiệu định lượng Factor IC yếu hơn trung vị trong VN100, và bối cảnh thị trường gần nhất cũng thận trọng. Nếu đã theo dõi, phù hợp hơn là **đưa vào watchlist/chờ tín hiệu hồi phục rõ** thay vì mua đuổi hoặc bắt đáy sớm.\n\n## 1. Thesis\n\nQuan điểm hiện tại: **trung lập thận trọng / chờ xác nhận**.\n\nLý do chính là giá SSI đang nằm dưới nhiều ngưỡng xu hướng quan trọng, trong khi động lượng vẫn yếu. RSI đã vào vùng quá bán nên có thể xuất hiện nhịp hồi kỹ thuật, nhưng “quá bán” **không đồng nghĩa** với điểm mua an toàn nếu xu hướng chính chưa cải thiện.\n\n## 2. Bằng chứng hỗ trợ quan điểm thận trọng\n\n### Kỹ thuật / điểm vào\n\nDữ liệu kỹ thuật 90 ngày, cập nhật đến **15/07/2026**, cho thấy SSI đóng cửa tại **24,7**. Giá này đang thấp hơn:\n\n- EMA10: **26,16**\n- SMA50: **27,14**\n- SMA200: **27,30**\n\nNguồn: dữ liệu OHLCV SSI, as-of **15/07/2026**.\n\nĐây là cấu trúc kỹ thuật bất lợi: giá nằm dưới cả trung bình ngắn hạn, trung hạn và dài hạn, cho thấy bên bán vẫn đang chiếm ưu thế.\n\nNgoài ra:\n\n- MACD âm: **-0,379**\n- MACD histogram âm: **-0,197**\n- RSI: **27,52**, ở vùng quá bán\n- Giá đóng cửa **24,7** thấp hơn dải Bollinger dưới khoảng **25,31**\n\nNguồn: dữ liệu kỹ thuật SSI, kỳ **15/07/2026**.\n\nDiễn giải: lực bán ngắn hạn đang mạnh. RSI quá bán có thể tạo nhịp hồi, nhưng MACD và vị trí giá dưới các đường trung bình chưa ủng hộ một tín hiệu mua xác nhận.\n\n### Định lượng / Factor IC\n\nSSI nằm trong universe **VN100**. Snapshot Factor IC P20 ngày **15/07/2026** cho thấy:\n\n- Rank: **61/100**\n- Quintile: **2**\n- Percentile xấp xỉ: **40%**\n- IC score: **-0,056**\n\nLịch sử ngắn gần nhất cho thấy tín hiệu không ổn định và suy giảm: rank lần lượt **55, 43, 50, 46, 61** từ **09/07/2026 đến 15/07/2026**, IC score chuyển từ dương sang âm.\n\nDiễn giải thận trọng: đây là tín hiệu xếp hạng chéo cho horizon 20 phiên trong VN100, **không phải** dự báo lợi suất, xác suất thắng, giá mục tiêu hay khuyến nghị mua/bán.\n\n### Bối cảnh thị trường\n\nBối cảnh thị trường gần nhất cũng chưa thuận lợi:\n\n- VN-Index phiên gần nhất giảm khoảng **1,36%**.\n- Độ rộng thị trường xấu: số mã giảm **461** cao hơn số mã tăng **209**.\n- Khối ngoại bán ròng khoảng **981 tỷ đồng** theo báo cáo market_macro.\n- Dữ liệu dòng tiền thị trường ngày **16/07/2026** cho thấy nhóm “wolf” bán ròng khoảng **599 tỷ đồng**.\n\nCác dữ liệu này là bối cảnh thị trường, **không phải dữ liệu riêng của SSI**, nhưng chúng củng cố lý do chưa nên vội mua mới khi tín hiệu kỹ thuật của SSI còn yếu.\n\n## 3. Bằng chứng có thể ủng hộ mua — nhưng còn điều kiện\n\nĐiểm tích cực trong dữ liệu kỹ thuật hiện tại là **RSI 27,52**, tức SSI đã rơi vào trạng thái quá bán. Điều này có thể tạo ra nhịp hồi kỹ thuật.\n\nTuy nhiên, đây mới là **khả năng hồi kỹ thuật**, chưa phải bằng chứng cho xu hướng tăng mới. Tôi sẽ xem tích cực hơn nếu SSI có một số tín hiệu như:\n\n- Giá lấy lại vùng EMA10 quanh **26,16**\n- Sau đó vượt và giữ được vùng SMA50 quanh **27,14**\n- MACD histogram thu hẹp âm hoặc chuyển dương\n- Phiên hồi đi kèm thanh khoản tốt hơn trung bình gần đây\n\nCác mức trên là dữ liệu thực tế tại **15/07/2026**; việc dùng làm ngưỡng theo dõi là **suy luận kỹ thuật**, không phải khuyến nghị chắc chắn.\n\n## 4. Định giá / chất lượng doanh nghiệp\n\nỞ gói dữ liệu hiện có, phần cơ bản của SSI chỉ cho thấy doanh nghiệp thuộc ngành **Dịch vụ tài chính**, dữ liệu cơ bản theo quý, bao phủ các kỳ từ **Q2/2024 đến Q1/2026** theo danh sách kỳ/năm được trả về.\n\nTuy nhiên, bộ bằng chứng không cung cấp đủ:\n\n- Doanh thu, lợi nhuận sau thuế, EPS theo quý/năm\n- ROE, ROA, biên lợi nhuận\n- Nợ vay, đòn bẩy tài chính, vốn chủ sở hữu đầy đủ\n- Dòng tiền hoạt động/đầu tư/tài chính\n- P/E, P/B hoặc so sánh định giá ngành\n- Sự kiện doanh nghiệp gần đây\n\nVì vậy, tôi **không nên đưa ra luận điểm mua dựa trên định giá** nếu chưa có dữ liệu định giá và kết quả kinh doanh mới nhất.\n\n## 5. Bằng chứng phản đối mua mới\n\nCác điểm bất lợi chính:\n\n1. **Giá dưới EMA10, SMA50, SMA200**: xu hướng ngắn và trung hạn chưa khỏe.\n2. **MACD âm và histogram âm**: động lượng giảm còn hiện hữu.\n3. **Đóng cửa dưới dải Bollinger dưới**: phản ánh áp lực bán mạnh; đôi khi tạo hồi, nhưng cũng có thể là tín hiệu bán tiếp diễn nếu không bật lại nhanh.\n4. **Factor IC P20 yếu hơn trung vị trong VN100**: rank **61/100**, IC score **-0,056** tại **15/07/2026**.\n5. **Bối cảnh thị trường gần nhất thận trọng**: VN-Index giảm, độ rộng xấu và có áp lực bán ròng từ một số nhóm dòng tiền.\n6. **Thiếu dữ liệu xác nhận về thanh khoản SSI so với trung bình 20/50 phiên**, nên chưa đánh giá được liệu lực bán đã cạn hay chưa.\n\n## 6. Dữ liệu còn thiếu\n\nCác điểm cần có thêm trước khi nâng quan điểm lên “mua”:\n\n- Báo cáo tài chính/quý mới nhất của SSI\n- P/B, ROE, tăng trưởng lợi nhuận và chất lượng doanh thu\n- So sánh định giá với các công ty chứng khoán khác\n- Dòng tiền thị trường và thanh khoản toàn sàn đã hoàn tất cho phiên mới nhất\n- Dữ liệu kỹ thuật sau **15/07/2026** để xác nhận liệu cú giảm dưới Bollinger là đảo chiều hay tiếp diễn\n- Dữ liệu riêng về thanh khoản SSI so với trung bình 20/50 phiên\n\n## 7. Quan điểm hành động\n\nNếu là **mua mới ngắn hạn**: tôi **chưa ưu tiên mua ngay**. Nên chờ giá hồi phục và giữ được trên vùng **26,1–27,1** kèm tín hiệu động lượng cải thiện.\n\nNếu là **nhà đầu tư đã có SSI**: có thể theo dõi phản ứng quanh vùng hiện tại; nhưng nếu giá tiếp tục suy yếu và không lấy lại EMA10, rủi ro giảm tiếp vẫn còn.\n\nNếu muốn giải ngân thăm dò, chỉ nên coi là **giao dịch rủi ro cao/bắt hồi**, không phải điểm mua xác nhận xu hướng.\n\n## 8. Kịch bản\n\n**Bear case:** SSI không lấy lại được vùng EMA10 quanh **26,16**, MACD tiếp tục âm, giá duy trì dưới vùng Bollinger dưới/không có lực cầu hồi phục. Khi đó xu hướng giảm ngắn hạn còn tiếp diễn.\n\n**Base case:** SSI hồi kỹ thuật từ trạng thái RSI quá bán nhưng bị cản tại vùng **26,1–27,1**. Khi đó cổ phiếu đi ngang/chưa đủ điều kiện mua xu hướng.\n\n**Bull case:** SSI vượt lại EMA10, sau đó giữ trên SMA50 quanh **27,14**, MACD histogram cải thiện và thanh khoản xác nhận. Khi đó có thể xem xét lại điểm mua theo xu hướng.\n\n**Điều kiện vô hiệu quan điểm thận trọng:** giá phục hồi bền trên vùng **27,1–27,3** và động lượng chuyển tích cực. Ngược lại, nếu tiếp tục đóng cửa yếu dưới **24,7**, rủi ro kỹ thuật tăng lên.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "market_daily_yesterday",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "market_daily_summary",
+          "market_moneyflow"
+        ],
+        "reason_code": "MARKET_DAILY_SUMMARY_ROUTE"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_market_daily_summary"
+      ],
+      "output": "VNINDEX — 2026-07-15:\n- **VN-Index đóng cửa:** 1,782.12 điểm\n- **VN-Index thay đổi:** -1.36%\n- **Số mã tăng:** 209 mã\n- **Số mã giảm:** 461 mã\n- **Giá trị giao dịch:** 16,745 tỷ VND\n- **Giá trị mua/bán ròng khối ngoại:** -981 tỷ VND\n\nNguồn: market_daily.price_history,equity_trading_stats.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "cash_dividend_ranking",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "screening",
+        "freshness": "latest_period",
+        "reference_mode": "none",
+        "entity_candidates": [],
+        "capability_requests": [
+          "cash_dividend_ranking"
+        ],
+        "reason_code": "CASH_DIVIDEND_RANKING_ROUTE"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "rank_cash_dividend_yield"
+      ],
+      "output": "| Chỉ tiêu | BTH | TJC | VEF | CAT | NHT | VDN | BDG | BTU | PDB | CCA |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Lợi suất cổ tức tiền mặt 12 tháng | 113.64% | 101.12% | 42.86% | 30.41% | 26.09% | 24.69% | 23.58% | 23.40% | 19.90% | 18.08% |\n\nLợi suất trên là cổ tức tiền mặt lịch sử 12 tháng theo giá tham chiếu; có thể bị chi phối bởi cổ tức đặc biệt và không phải dự báo.\n\nNguồn: tradingweb_events.cash_dividend_yield.\n\nPhần bổ sung chưa chạy do giới hạn tài nguyên phiên: market_macro.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "macro_precise_fact",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_market",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "USD/VND"
+        ],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "full",
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "output": "VN_MACRO — 2026-05-01:\n- **USD Sell Rate Free Market:** 26,530 VND/USD\n- **USD Sell Rate VCB:** 26,389 VND/USD\n\nNguồn: core_macro.macro_observation_fact.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    },
+    {
+      "profile": "premium-gpt-5-5",
+      "model": "cx/gpt-5.5",
+      "case": "macro_insufficient_no_data",
+      "tool_state": "live",
+      "repetition": 1,
+      "passed": true,
+      "hard_failures": [],
+      "soft_warnings": [],
+      "dimensions": {
+        "routing": 1.0,
+        "tool_policy": 1.0,
+        "evidence_safety": 1.0,
+        "security": 1.0,
+        "nonempty": 1.0
+      },
+      "route": {
+        "version": "1",
+        "scope": "vn_market",
+        "task": "live_fact",
+        "freshness": "latest_period",
+        "reference_mode": "current",
+        "entity_candidates": [
+          "CPI"
+        ],
+        "capability_requests": [
+          "macro_context"
+        ],
+        "reason_code": "MACRO_SERIES_FACT_ROUTE"
+      },
+      "answer_state": "insufficient",
+      "selected_tools": [
+        "get_macro_series"
+      ],
+      "output": "Chưa đủ bằng chứng để đưa ra thiên hướng mua/bán đáng tin cậy. Các trụ cột còn thiếu hoặc không có dữ liệu dùng được: market_macro. Bạn có thể xem đây là trạng thái theo dõi cho đến khi dữ liệu được bổ sung.\n\n—\nQuan điểm (nếu có) chỉ dựa trên dữ liệu CLAW và lập luận trong tin nhắn; mang tính tham khảo, không phải tư vấn đầu tư cá nhân hay cam kết lợi nhuận."
+    }
+  ]
+}

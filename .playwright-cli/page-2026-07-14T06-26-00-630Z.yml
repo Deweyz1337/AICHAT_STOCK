@@ -1,0 +1,64 @@
+- generic [ref=e3]:
+  - banner [ref=e5]:
+    - button "Về trang chủ" [ref=e6] [cursor=pointer]:
+      - img "越股小潘" [ref=e8]
+    - navigation "Main" [ref=e9]:
+      - link "Thị trường" [ref=e10] [cursor=pointer]:
+        - /url: /market
+      - link "Doanh nghiệp" [ref=e98] [cursor=pointer]:
+        - /url: /stocks/SSI
+      - link "Công cụ AI" [ref=e12] [cursor=pointer]:
+        - /url: /ai
+      - link "Xem biểu đồ" [ref=e13] [cursor=pointer]:
+        - /url: /chart
+      - link "Bộ lọc" [ref=e14] [cursor=pointer]:
+        - /url: /screener
+      - link "Thống kê" [ref=e15] [cursor=pointer]:
+        - /url: /statistics
+      - button "Thêm" [ref=e17]
+    - generic [ref=e21]:
+      - textbox "Tìm theo mã cổ phiếu..." [ref=e27]
+      - button "Chọn đơn vị tiền tệ" [ref=e29]:
+        - generic [ref=e30]: ₫
+        - generic [ref=e31]: VND
+      - button "Chọn ngôn ngữ" [ref=e33]:
+        - generic [ref=e37]: Tiếng Việt
+      - link "Đăng nhập" [ref=e39] [cursor=pointer]:
+        - /url: /login
+  - main [ref=e44]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e61]: Công cụ AI
+          - generic [ref=e99]: · SSI
+        - paragraph [ref=e62]: Nhập mã cổ phiếu để chạy TRADING AGENTS.
+      - generic [ref=e63]:
+        - button "Chatbot" [ref=e64]
+        - button "TRADING AGENTS" [ref=e65]
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - textbox "Mã CP" [ref=e95]: SSI
+          - button "Đi" [active] [ref=e96]
+        - generic [ref=e101]:
+          - generic [ref=e102]:
+            - generic [ref=e103]:
+              - generic [ref=e104]: Phân tích AI cho cổ phiếu Việt Nam
+              - heading "SSI" [level=2] [ref=e109]
+              - paragraph [ref=e110]: Kết quả dựa trên dữ liệu CLAW và mô hình ngôn ngữ. Đây không phải khuyến nghị đầu tư cá nhân.
+              - paragraph [ref=e111]: TRADING AGENTS lấy ý tưởng từ dự án mã nguồn mở TradingAgents của nhóm Tauric Research.
+            - generic [ref=e112]:
+              - generic [ref=e113]: DeepSeek V4 Flash
+              - button "Chạy phân tích" [disabled] [ref=e115]
+          - generic [ref=e119]:
+            - button "Cách AI phân tích" [ref=e120]
+            - button "So sánh Free và Premium" [ref=e125]
+          - generic [ref=e130]: Khách chưa đăng nhập dùng gói Free.
+          - generic [ref=e135]:
+            - generic [ref=e136]: Xác nhận rủi ro trước khi dùng AI
+            - paragraph [ref=e137]: Phân tích AI có thể sai, thiếu dữ liệu hoặc chậm so với thị trường. Bạn chịu trách nhiệm cho quyết định đầu tư của mình.
+            - button "Tôi hiểu và đồng ý" [ref=e138]
+  - contentinfo [ref=e48]:
+    - generic [ref=e49]:
+      - generic [ref=e50]: Đã kết nối
+      - generic [ref=e52]: "Dữ liệu: CLAW"
+    - generic [ref=e53]: 2026-07-14 13:25
