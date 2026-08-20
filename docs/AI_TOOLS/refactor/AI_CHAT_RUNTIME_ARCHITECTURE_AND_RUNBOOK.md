@@ -132,6 +132,17 @@ AI_CHAT_V2_ASYNC_EXECUTION=true
 AI_CHAT_CELERY_QUEUE=ai_chat
 AI_CHAT_CELERY_CONCURRENCY=2
 AI_CHAT_WORKER_ENABLED=True
+AI_CHAT_REDIS_URL=redis://127.0.0.1:6379/2
+AI_CHAT_V2_INFLIGHT_TTL_SEC=300
+AI_CHAT_V2_INFLIGHT_MARGIN_SEC=30
+AI_CHAT_QUEUE_MAX_RETRIES=12
+AI_CHAT_QUEUE_RETRY_BASE_SEC=2
+AI_CHAT_QUEUE_RETRY_MAX_SEC=30
+AI_CHAT_CELERY_VISIBILITY_TIMEOUT_SEC=3600
+AI_CHAT_TASK_SOFT_TIME_LIMIT=120
+AI_CHAT_TASK_TIME_LIMIT=180
+AI_CHAT_LOG_RETENTION_DAYS=90
+AI_CHAT_RETENTION_BATCH_SIZE=500
 AI_CHAT_V2_SSE_MAX_SEC=60
 AI_CHAT_R2_ALLOWED_PLANS=premium,enterprise,internal
 ```
@@ -142,6 +153,13 @@ AI_CHAT_R2_ALLOWED_PLANS=premium,enterprise,internal
 - Keep `DJANGO_SETTINGS_MODULE=config.settings_chat` pinned in the Chat worker
   unit so Celery auto-discovery cannot pull Trading Agents into that process.
 - Redis must be healthy before enabling asynchronous execution.
+- `AI_CHAT_REDIS_URL` is a dedicated admission-cache DB/namespace; it must be
+  reachable separately from the Celery broker Redis URL. The readiness endpoint
+  probes a write/read/delete round trip and the broker connection before
+  returning `200` when async Chat is enabled.
+- Run `python manage.py check_chat_runtime --require-worker` after starting the
+  worker. It reports only safe dependency status and fails non-zero when the
+  configured queue has no responsive worker.
 - The platform entitlement tables must be present before admitting premium R2
   traffic; lookup failures deliberately downgrade access to `free`.
 - PostgreSQL must have `CREATE EXTENSION IF NOT EXISTS vector` applied by a DB
@@ -156,6 +174,16 @@ AI_CHAT_R2_ALLOWED_PLANS=premium,enterprise,internal
 
 - Repeat recovery in bounded batches and inspect worker logs. Do not mutate
   statuses or delete event/evidence/usage ledgers by hand.
+- Chat request/worker logs use structured fields (`chat_event`, `turn_id`,
+  redacted scope digest, capability and status) and deliberately omit input,
+  answer text, tokens and provider payloads. Retention is explicit: inspect
+  with `python manage.py purge_chat_history` (dry-run by default), then use
+  `--execute` only after reviewing the counts. Only completed/failed/cancelled
+  turns older than the configured window are removed; pending/running turns are
+  never selected.
+- The deploy script treats `AI_CHAT_WORKER_ENABLED=false` as a kill switch and
+  stops/disables a previously installed Chat worker unit. A queued message that
+  races the switch is persisted as `CHAT_RUNTIME_DISABLED` and is not executed.
 - For full bootstrap, smoke-test and rollback commands, see
   [`DIRECT_VPS_DEPLOY.md`](../../DIRECT_VPS_DEPLOY.md).
 

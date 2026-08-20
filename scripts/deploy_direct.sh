@@ -110,7 +110,7 @@ set -a
 . "$ENV_FILE"
 set +a
 
-if is_true "${AI_CHAT_V2_ASYNC_EXECUTION:-true}" && ! is_true "$AI_CHAT_WORKER_ENABLED"; then
+if is_true "${AI_CHAT_V2_ENABLED:-false}" && is_true "${AI_CHAT_V2_ASYNC_EXECUTION:-true}" && ! is_true "$AI_CHAT_WORKER_ENABLED"; then
     echo "ERROR: AI_CHAT_V2_ASYNC_EXECUTION=True requires AI_CHAT_WORKER_ENABLED=True."
     exit 1
 fi
@@ -123,6 +123,11 @@ if is_true "$AI_WORKER_ENABLED" || is_true "$AI_CHAT_WORKER_ENABLED"; then
     if ! redis-cli -u "${CELERY_BROKER_URL:-$REDIS_URL}" ping >/dev/null 2>&1; then
         echo "ERROR: A Celery worker is enabled but Redis is not reachable at ${CELERY_BROKER_URL:-$REDIS_URL}."
         echo "       Install/start redis-server or disable both AI_WORKER_ENABLED and AI_CHAT_WORKER_ENABLED."
+        exit 1
+    fi
+    if is_true "$AI_CHAT_WORKER_ENABLED" && ! redis-cli -u "${AI_CHAT_REDIS_URL:-$REDIS_URL}" ping >/dev/null 2>&1; then
+        echo "ERROR: Chat admission Redis is not reachable at ${AI_CHAT_REDIS_URL:-$REDIS_URL}."
+        echo "       Configure AI_CHAT_REDIS_URL (recommended Redis DB 2) or restore that Redis database."
         exit 1
     fi
     if [[ "${AI_LLM_PROVIDER:-}" == "openai_compatible" && -n "${AI_LLM_BACKEND_URL:-}" && -z "${OPENAI_COMPATIBLE_API_KEY:-}" ]]; then
@@ -300,6 +305,17 @@ if is_true "$AI_CHAT_WORKER_ENABLED"; then
         sudo systemctl restart "$AI_CHAT_WORKER_SERVICE_NAME"
         sudo systemctl enable "$AI_CHAT_WORKER_SERVICE_NAME"
     fi
+else
+    # A disabled worker flag is an explicit kill switch.  Do not leave an old
+    # unit consuming the queue after a web-only or rollback deploy.
+    if [[ "$RUN_AS_ROOT" == "1" ]]; then
+        systemctl stop "$AI_CHAT_WORKER_SERVICE_NAME" 2>/dev/null || true
+        systemctl disable "$AI_CHAT_WORKER_SERVICE_NAME" 2>/dev/null || true
+    else
+        sudo systemctl stop "$AI_CHAT_WORKER_SERVICE_NAME" 2>/dev/null || true
+        sudo systemctl disable "$AI_CHAT_WORKER_SERVICE_NAME" 2>/dev/null || true
+    fi
+    echo "  -> $AI_CHAT_WORKER_SERVICE_NAME stopped/disabled (AI_CHAT_WORKER_ENABLED is false)"
 fi
 
 # --------------- Step 8: Test and reload nginx ---------------
@@ -339,6 +355,29 @@ else
     echo "    Check: journalctl -u $CHAT_SERVICE_NAME --no-pager -n 50"
     echo "    Ensure UVICORN_CHAT_WORKERS is set in $ENV_FILE and nginx routes /api/v2/ai/chat/ → :8001"
     exit 1
+fi
+
+# Readiness is dependency-aware (PostgreSQL, isolated Chat Redis and Celery
+# broker). Keep liveness above for bind diagnostics, but fail the deploy on a
+# non-ready Chat runtime whenever its endpoint is expected to serve traffic.
+CHAT_READY_URL="http://127.0.0.1:8001/ready/"
+if curl -fsSL --max-time 10 -H "X-Forwarded-Proto: https" "$CHAT_READY_URL" > /dev/null 2>&1; then
+    echo "  ✓ Chat workers readiness check passed ($CHAT_READY_URL)"
+else
+    echo "  ✗ Chat workers readiness check FAILED ($CHAT_READY_URL)"
+    echo "    Check PostgreSQL, AI_CHAT_REDIS_URL, CELERY_BROKER_URL and Chat worker logs."
+    exit 1
+fi
+
+if is_true "${AI_CHAT_V2_ENABLED:-false}" && is_true "${AI_CHAT_V2_ASYNC_EXECUTION:-true}" && is_true "$AI_CHAT_WORKER_ENABLED"; then
+    echo "  -> Verifying a responsive Chat Celery worker"
+    if ! (cd "$APP_DIR/backend" && DJANGO_SETTINGS_MODULE=config.settings_chat \
+        "$APP_DIR/.venv/bin/python" manage.py check_chat_runtime --require-worker >/dev/null); then
+        echo "  ✗ Chat Celery worker probe failed"
+        echo "    Ensure $AI_CHAT_WORKER_SERVICE_NAME is active and subscribed to $AI_CHAT_CELERY_QUEUE."
+        exit 1
+    fi
+    echo "  ✓ Chat Celery worker probe passed"
 fi
 
 # Optional: chat path through local nginx (may 403 CHAT_DISABLED — still proves routing)

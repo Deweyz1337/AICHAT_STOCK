@@ -23,8 +23,8 @@ try {
     onEvent: (event) => events.push(`${event.sequence}:${event.event}`),
   });
   assert.deepEqual(events, ["1:meta", "2:token", "3:done"]);
-  assert.equal((capturedInit?.headers as Record<string, string>)["X-Chat-Locale"], "zh-TW");
-  assert.equal((capturedInit?.headers as Record<string, string>)["Last-Event-ID"], "1");
+  assert.equal(new Headers(capturedInit?.headers).get("X-Chat-Locale"), "zh-TW");
+  assert.equal(new Headers(capturedInit?.headers).get("Last-Event-ID"), "1");
 
   let retryCall = 0;
   globalThis.fetch = async () => {

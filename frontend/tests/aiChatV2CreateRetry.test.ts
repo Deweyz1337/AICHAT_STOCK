@@ -24,7 +24,7 @@ try {
     retryCall += 1;
     requests.push({
       method: init?.method,
-      idempotencyKey: (init?.headers as Record<string, string> | undefined)?.["Idempotency-Key"],
+      idempotencyKey: new Headers(init?.headers).get("Idempotency-Key") || undefined,
       body: String(init?.body || ""),
     });
     if (retryCall < 3) {

@@ -328,6 +328,7 @@ DATABASES['default']['CONN_MAX_AGE'] = 600  # 10 minutes
 
 # Redis Cache
 REDIS_URL = os.getenv('REDIS_URL', 'redis://127.0.0.1:6379/0')
+AI_CHAT_REDIS_URL = os.getenv('AI_CHAT_REDIS_URL', 'redis://127.0.0.1:6379/2')
 
 CACHES = {
     'default': {
@@ -343,18 +344,42 @@ CACHES = {
         'TIMEOUT': 300,  # 5 min default TTL
     }
 }
+CACHES['ai_chat'] = {
+    'BACKEND': 'django_redis.cache.RedisCache',
+    'LOCATION': AI_CHAT_REDIS_URL,
+    'OPTIONS': {
+        'CLIENT_CLASS': 'django_redis.client.DefaultClient',
+        # Admission is a hard dependency for Chat; probes and the admission
+        # adapter fail closed when this backend is unavailable.
+        'IGNORE_EXCEPTIONS': False,
+        'SOCKET_CONNECT_TIMEOUT': 2,
+        'SOCKET_TIMEOUT': 2,
+    },
+    'KEY_PREFIX': 'tw:chat',
+    'TIMEOUT': 300,
+}
 
 CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", REDIS_URL)
 CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", REDIS_URL)
 CELERY_TASK_DEFAULT_QUEUE = os.getenv("CELERY_TASK_DEFAULT_QUEUE", "default")
 AI_CELERY_QUEUE = os.getenv("AI_CELERY_QUEUE", "aiagents")
 AI_CHAT_CELERY_QUEUE = os.getenv("AI_CHAT_CELERY_QUEUE", "ai_chat")
+AI_CHAT_CELERY_CONCURRENCY = int(os.getenv("AI_CHAT_CELERY_CONCURRENCY", "2"))
+AI_CHAT_WORKER_ENABLED = os.getenv("AI_CHAT_WORKER_ENABLED", "false").lower() in ("1", "true", "yes", "on")
+AI_CHAT_QUEUE_MAX_RETRIES = int(os.getenv("AI_CHAT_QUEUE_MAX_RETRIES", "12"))
+AI_CHAT_QUEUE_RETRY_BASE_SEC = int(os.getenv("AI_CHAT_QUEUE_RETRY_BASE_SEC", "2"))
+AI_CHAT_QUEUE_RETRY_MAX_SEC = int(os.getenv("AI_CHAT_QUEUE_RETRY_MAX_SEC", "30"))
 CELERY_TASK_ROUTES = {
     "aiagents.tasks.run_analysis_task": {"queue": AI_CELERY_QUEUE},
     "ai_chat.tasks.execute_chat_turn_task": {"queue": AI_CHAT_CELERY_QUEUE},
 }
 CELERY_TASK_ACKS_LATE = True
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_BROKER_TRANSPORT_OPTIONS = {
+    "visibility_timeout": int(os.getenv("AI_CHAT_CELERY_VISIBILITY_TIMEOUT_SEC", "3600")),
+}
+AI_CHAT_TASK_SOFT_TIME_LIMIT = int(os.getenv("AI_CHAT_TASK_SOFT_TIME_LIMIT", "120"))
+AI_CHAT_TASK_TIME_LIMIT = int(os.getenv("AI_CHAT_TASK_TIME_LIMIT", "180"))
 # Soft/hard limits sized for multi-agent free (~8–12m) and premium (~12–15m).
 # Bump via env if p95 run duration approaches the soft limit.
 AI_TASK_SOFT_TIME_LIMIT = int(os.getenv("AI_TASK_SOFT_TIME_LIMIT", "900"))
@@ -412,9 +437,12 @@ ANYSEARCH_MAX_ROWS_PREMIUM = int(os.getenv("ANYSEARCH_MAX_ROWS_PREMIUM", "48"))
 # AI Chat v2
 # ---------------------------------------------------------------------------
 AI_CHAT_V2_ENABLED = os.getenv("AI_CHAT_V2_ENABLED", "false").lower() in ("1", "true", "yes", "on")
-AI_CHAT_V2_INFLIGHT_TTL_SEC = int(os.getenv("AI_CHAT_V2_INFLIGHT_TTL_SEC", "45"))
+AI_CHAT_V2_INFLIGHT_TTL_SEC = int(os.getenv("AI_CHAT_V2_INFLIGHT_TTL_SEC", "300"))
+AI_CHAT_V2_INFLIGHT_MARGIN_SEC = int(os.getenv("AI_CHAT_V2_INFLIGHT_MARGIN_SEC", "30"))
 AI_CHAT_V2_ASYNC_EXECUTION = os.getenv("AI_CHAT_V2_ASYNC_EXECUTION", "true").lower() in ("1", "true", "yes", "on")
 AI_CHAT_V2_SSE_MAX_SEC = int(os.getenv("AI_CHAT_V2_SSE_MAX_SEC", "60"))
+AI_CHAT_LOG_RETENTION_DAYS = int(os.getenv("AI_CHAT_LOG_RETENTION_DAYS", "90"))
+AI_CHAT_RETENTION_BATCH_SIZE = int(os.getenv("AI_CHAT_RETENTION_BATCH_SIZE", "500"))
 AI_CHAT_R2_ALLOWED_PLANS = tuple(
     item.strip()
     for item in os.getenv("AI_CHAT_R2_ALLOWED_PLANS", "premium,enterprise,internal").split(",")

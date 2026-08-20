@@ -19,6 +19,7 @@ _CHAT_APP_ALLOWLIST = {
     "django.contrib.contenttypes",
     "django.contrib.postgres",
     "django.contrib.sessions",
+    "corsheaders",
     "accounts.apps.AccountsConfig",
     "clawdata.apps.ClawdataConfig",
     "ai_chat.apps.AiChatConfig",
@@ -28,6 +29,7 @@ INSTALLED_APPS = [app for app in INSTALLED_APPS if app in _CHAT_APP_ALLOWLIST]
 
 _CHAT_MIDDLEWARE_ALLOWLIST = {
     "django.middleware.security.SecurityMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",

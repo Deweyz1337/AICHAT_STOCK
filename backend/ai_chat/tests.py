@@ -1005,4 +1005,5 @@ class ChatProcessHealthTests(TestCase):
         self.assertEqual(health.status_code, 200)
         self.assertEqual(health.json()["runtime"], "asgi")
         self.assertEqual(ready.status_code, 200)
-        self.assertEqual(ready.json()["database"], "ok")
+        self.assertEqual(ready.json()["status"], "ready")
+        self.assertTrue(ready.json()["database"]["ok"])
