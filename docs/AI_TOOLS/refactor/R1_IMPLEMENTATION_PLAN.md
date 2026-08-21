@@ -11,7 +11,7 @@
 |---|---|---|
 | R1.0 | v2 JSON contracts, capability catalog and clean package boundary | Implemented; five P0 manifests created; owner approval pending |
 | R1.1 | persisted conversation/`ChatTurn`, idempotency, event/evidence/usage ledgers, cancel/reconcile API | Implemented; PostgreSQL integration and local ASGI/tunnel E2E pass; load/failure tests pending |
-| R1.2 | deterministic stable education | Implemented minimal curated renderer; content catalog pending |
+| R1.2 | deterministic stable education | Versioned multilingual registry/resolver implemented; v1.0.0 content is pending product review and public exposure remains disabled |
 | R1.3 | deterministic financial facts, ratios and cash-flow facts | Implemented through CLAW adapter with dataset-level `period_only` authority; scope/audit/publication/revision-sensitive questions fail closed; document-level metadata deferred to R2/RAG |
 | R1.4 | comparison and screener | Local full/partial/empty-result evaluator passes; wider real-data/holdout evaluator pending |
 | R1.5 | OHLCV/market technical and Factor IC | Local market/Factor IC full/insufficient evaluator passes; technical/Factor IC holdout and SLO evaluator pending |

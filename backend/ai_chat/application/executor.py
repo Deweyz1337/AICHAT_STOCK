@@ -20,6 +20,13 @@ from ai_chat.application.ports import (
 )
 from ai_chat.application.presenter import format_claim_value
 from ai_chat.application.localization import localize_answer
+from ai_chat.application.education import (
+    EducationResolution,
+    EducationResolver,
+    default_education_resolver,
+    has_education_explanation_request,
+    looks_like_education_request,
+)
 from ai_chat.application.structured_handlers import MacroSeriesHandler, MarketSnapshotHandler
 from ai_chat.application.extended_handlers import (
     CorporateActionHistoryHandler,
@@ -73,6 +80,7 @@ class DeterministicExecutor:
         corporate_action_repository: CorporateActionRepository | None = None,
         factor_ranking_repository: FactorRankingRepository | None = None,
         document_repository: DocumentKnowledgeRepository | None = None,
+        education_resolver: EducationResolver | None = None,
     ):
         self._financial = financial_repository
         self._market = market_repository
@@ -86,9 +94,21 @@ class DeterministicExecutor:
         self._corporate_action_handler = CorporateActionHistoryHandler(corporate_action_repository)
         self._factor_ranking_handler = FactorRankingHandler(factor_ranking_repository)
         self._document = document_repository
+        self._education = education_resolver or default_education_resolver()
 
     def execute(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
-        return localize_answer(self._execute_canonical(request, auth), request.locale or auth.locale)
+        locale = request.locale or auth.locale
+        answer = self._execute_canonical(request, auth)
+        education = self._education.resolve(request.text, locale)
+        if (
+            answer.capability_id not in {"stable_education", "document_explanation"}
+            and answer.state in {"full", "conditional", "partial"}
+            and education.topic_ids
+            and has_education_explanation_request(request.text)
+            and not any(claim.get("output_type") == "education" for claim in answer.claims)
+        ):
+            answer = self._compose_education(answer, education)
+        return localize_answer(answer, locale)
 
     def _execute_canonical(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
         text = request.text.strip()
@@ -98,9 +118,25 @@ class DeterministicExecutor:
         elif request.capability_id == "market_technical":
             lowered = f"{lowered} technical"
         temporal = resolve_temporal_intent(text, request.known_as_of)
+        education_locale = request.locale or auth.locale
+        education_resolution = self._education.resolve(text, education_locale)
         tickers = [request.ticker] if request.ticker else self._extract_tickers(text)
         tickers = [item for item in tickers if item]
+        if request.ticker is None and looks_like_education_request(text) and education_resolution.topic_ids:
+            education_tokens = self._education.registry.ticker_tokens(education_resolution.topic_ids)
+            tickers = [item for item in tickers if item not in education_tokens]
         ticker = tickers[0] if tickers else None
+        if request.capability_id == "document_explanation" or is_document_explanation_request(
+            text, has_ticker=bool(ticker)
+        ):
+            return self._execute_document(text, ticker, auth)
+        if any(marker in lowered for marker in _DOCUMENT_MARKERS) and not ticker:
+            return Answer(
+                state="out_of_scope",
+                capability_id="document_explanation",
+                text="Cần mã cổ phiếu cụ thể để xác định phạm vi tài liệu/BCTC cần tra cứu.",
+                degradation="clarify",
+            )
         if request.capability_id == "comparison":
             metrics, _unknown = self._financial.resolve_metric_keys(text)
             metrics = narrow_metric_obligations(text, metrics)
@@ -119,6 +155,7 @@ class DeterministicExecutor:
             tickers=tickers,
             temporal=temporal,
             auth=auth,
+            locale=education_locale,
         )
         if explicit_answer is not None:
             return explicit_answer
@@ -143,13 +180,8 @@ class DeterministicExecutor:
             answer = attempt()
             if answer is not None:
                 return answer
-        if any(token in lowered for token in ("giải thích", "khái niệm", "là gì", "khác gì", "phản ánh điều gì", "what is", "definition", "định nghĩa", "什么是", "什麼是", "是什么意思", "是什麼意思")) and not self._extract_tickers(text):
-            return Answer(
-                state="full",
-                capability_id="stable_education",
-                text=("Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. "
-                      "Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."),
-            )
+        if looks_like_education_request(text) and (not education_resolution.topic_ids or not ticker):
+            return self._education.answer(text, education_locale)
 
         if self._factor is not None and (
             request.capability_id == "factor_ic"
@@ -244,11 +276,6 @@ class DeterministicExecutor:
             else None
         )
         document_obligations = financial_document_metadata_obligations(text)
-        if (
-            self._document is not None
-            and is_document_explanation_request(text, has_ticker=bool(ticker))
-        ):
-            return self._execute_document(text, ticker, auth)
         if tickers and metrics and document_obligations:
             labels = {
                 "consolidation_scope": "hợp nhất/riêng lẻ",
@@ -339,7 +366,7 @@ class DeterministicExecutor:
                 degradation="capability_mismatch",
             )
         capability_id = explicit_financial or detected_capability
-        return Answer(
+        structured_answer = Answer(
             state="full" if not payload.get("missing_metrics") else "conditional",
             capability_id=capability_id,
             text="\n".join(lines),
@@ -347,6 +374,7 @@ class DeterministicExecutor:
             evidence=tuple(evidence),
             degradation="partial" if payload.get("missing_metrics") else None,
         )
+        return structured_answer
 
     def _try_explicit_capability(
         self,
@@ -357,6 +385,7 @@ class DeterministicExecutor:
         tickers: list[str],
         temporal,
         auth: AuthorizationContext,
+        locale: str,
     ) -> Answer | None:
         """Dispatch an explicitly selected capability without reclassifying it.
 
@@ -369,14 +398,9 @@ class DeterministicExecutor:
         if capability_id == "document_explanation":
             return self._execute_document(text, ticker, auth)
         if capability_id == "stable_education":
-            return Answer(
-                state="full",
-                capability_id="stable_education",
-                text=(
-                    "Tôi chỉ trả lời kiến thức nền đã được sản phẩm kiểm duyệt. "
-                    "Bạn có thể hỏi về P/E, P/B, ROE, dòng tiền hoặc cách đọc báo cáo tài chính."
-                ),
-            )
+            if not looks_like_education_request(text) or tickers:
+                return self._education.capability_mismatch_answer(locale)
+            return self._education.answer(text, locale)
         if capability_id == "macro_series":
             return self._macro_handler.try_execute(text, temporal, forced=True)
         if capability_id == "market_snapshot":
@@ -403,6 +427,18 @@ class DeterministicExecutor:
         if capability_id == "factor_ranking":
             return self._factor_ranking_handler.try_execute(text, temporal, forced=True)
         return None
+
+    def _compose_education(self, structured: Answer, resolution: EducationResolution) -> Answer:
+        structured = localize_answer(structured, resolution.locale)
+        education = self._education.to_answer(resolution)
+        return Answer(
+            state=structured.state,
+            capability_id=structured.capability_id,
+            text=f"{resolution.text}\n\n{structured.text}",
+            claims=(*structured.claims, *education.claims),
+            evidence=(*structured.evidence, *education.evidence),
+            degradation=structured.degradation,
+        )
 
     def _execute_factor_ic(self) -> Answer:
         if self._factor is None:

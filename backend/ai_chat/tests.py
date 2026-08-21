@@ -887,7 +887,8 @@ class ChatV2ApiTests(TestCase):
 
         async_to_sync(consume)(events.streaming_content)
         completed = self.client.get(f"/api/v2/ai/chat/turns/{created.json()['turn_id']}")
-        self.assertIn("基础金融知识", completed.json()["answer"]["text"])
+        self.assertIn("市净率", completed.json()["answer"]["text"])
+        self.assertIn("股价", completed.json()["answer"]["text"])
         self.assertEqual(ChatConversation.objects.get(id=created.json()["conversation_id"]).locale, "zh-CN")
 
     def test_v2_is_disabled_by_default(self):
