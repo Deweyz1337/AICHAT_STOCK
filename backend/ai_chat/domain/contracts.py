@@ -5,6 +5,62 @@ from datetime import datetime
 from typing import Any, Literal
 
 
+RouteId = Literal["R1", "R2", "R3", "R4"]
+ObligationKind = Literal[
+    "education", "structured_fact", "document_fact", "corporate_action",
+    "comparison", "relationship", "research",
+]
+CoverageState = Literal["exact", "partial", "unknown", "none"]
+
+
+@dataclass(frozen=True)
+class Obligation:
+    """A typed user request unit; one turn may contain several obligations."""
+
+    obligation_id: str
+    kind: ObligationKind
+    entities: tuple[str, ...] = ()
+    concept_id: str | None = None
+    period: str | None = None
+    operation: str = "lookup"
+    evidence_requirement: Literal["any_authoritative", "structured", "document", "research"] = "any_authoritative"
+    action_types: tuple[str, ...] = ()
+    fetch_all: bool = False
+
+
+@dataclass(frozen=True)
+class CandidateRoute:
+    obligation_id: str
+    route_id: RouteId
+    capability_id: str | None
+    coverage: CoverageState
+    authority_score: float
+    reason_code: str
+    corpus_snapshot: str | None = None
+
+
+@dataclass(frozen=True)
+class ExecutionStep:
+    step_id: str
+    obligation_id: str
+    route_id: RouteId
+    capability_id: str | None
+    depends_on: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ExecutionPlan:
+    version: str
+    mode: Literal["automatic", "explicit_debug"]
+    obligations: tuple[Obligation, ...]
+    steps: tuple[ExecutionStep, ...]
+    candidates: tuple[CandidateRoute, ...] = ()
+    clarification: str | None = None
+    confidence: float = 0.0
+    policy_snapshot: str = "r1-r2-v1"
+    corpus_snapshot: str | None = None
+
+
 CapabilityStatus = Literal["enabled", "disabled", "gated"]
 AnswerState = Literal[
     "full",
@@ -58,6 +114,7 @@ class Answer:
     claims: tuple[dict[str, Any], ...] = ()
     evidence: tuple[EvidenceReceipt, ...] = ()
     degradation: str | None = None
+    routing_metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

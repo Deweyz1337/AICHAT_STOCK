@@ -78,7 +78,7 @@ class ProfileRepository(Protocol):
 
 
 class CorporateActionRepository(Protocol):
-    def fetch_history(self, ticker: str, as_of: str, limit: int = 20) -> dict[str, Any]: ...
+    def fetch_history(self, ticker: str, as_of: str, limit: int = 20, *, action_types: tuple[str, ...] = (), fetch_all: bool = False) -> dict[str, Any]: ...
 
 
 class FactorRankingRepository(Protocol):

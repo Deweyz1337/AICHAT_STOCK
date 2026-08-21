@@ -13,6 +13,7 @@ import {
     type ChatV2Turn,
     type ChatV2Locale,
 } from '../api/aiChatV2'
+import { routeForCapability } from '../aiChatRouting'
 
 export interface ChatV2Message {
     id: string
@@ -21,6 +22,7 @@ export interface ChatV2Message {
     status: 'streaming' | 'completed' | 'failed' | 'cancelled'
     evidence: ChatV2Evidence[]
     degradation: string | null
+    routeId: 'R1' | 'R2' | 'R4' | null
 }
 
 interface ChatV2Error {
@@ -80,6 +82,7 @@ function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status']): Cha
         status,
         evidence: turn.evidence,
         degradation: turn.answer?.degradation || null,
+        routeId: routeForCapability(turn.answer?.capability_id || turn.capability_id),
     }
 }
 
@@ -92,6 +95,7 @@ function messagesFromTurns(turns: ChatV2Turn[]): ChatV2Message[] {
             status: 'completed' as const,
             evidence: [],
             degradation: null,
+            routeId: null,
         },
         messageFromTurn(turn, messageStatusFromTurn(turn)),
     ])
@@ -302,6 +306,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                             status: 'completed',
                             evidence: [],
                             degradation: null,
+                            routeId: null,
                         }, messageFromTurn(recoveryTurn!, messageStatusFromTurn(recoveryTurn!))])
                     }
                 }
@@ -367,14 +372,14 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
         writeTranscript(locale, conversationId)
     }, [conversationId, hydratedLocale, locale])
 
-    const sendMessage = useCallback(async (text: string) => {
+    const sendMessage = useCallback(async (text: string, capabilityId?: string) => {
         const normalized = text.trim()
         if (!normalized || !canSend || operationRef.current || readPendingTurn(locale)) return
         const operation = beginOperation('send')
         if (!operation) return
         setError(null)
         const userMessage: ChatV2Message = {
-            id: `user-${requestId()}`, role: 'user', text: normalized, status: 'completed', evidence: [], degradation: null,
+            id: `user-${requestId()}`, role: 'user', text: normalized, status: 'completed', evidence: [], degradation: null, routeId: null,
         }
         setMessages((current) => [...current, userMessage])
         let assistantTurnId: string | null = null
@@ -383,6 +388,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                 text: normalized,
                 ticker: ticker || undefined,
                 conversation_id: conversationId,
+                capability_id: capabilityId,
                 idempotency_key: requestId(),
                 locale,
             }, operation.controller.signal)
@@ -433,6 +439,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                             status: 'streaming',
                             evidence: [],
                             degradation: null,
+                            routeId: null,
                         })
                 }
                 setError(asChatError(cause))

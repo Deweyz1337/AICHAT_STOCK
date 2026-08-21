@@ -122,8 +122,23 @@ class CorporateActionHistoryHandler:
             return _clarify("corporate_action_history", "Cần mã cổ phiếu để tra lịch sử sự kiện doanh nghiệp.")
         if self._repository is None:
             return _disabled("corporate_action_history")
-        payload = self._repository.fetch_history(ticker, temporal.requested_as_of, 20)
+        lowered = text.casefold()
+        dividend_only = any(token in lowered for token in ("cổ tức", "co tuc", "dividend"))
+        fetch_all = any(token in lowered for token in ("toàn bộ", "toan bo", "lịch sử", "lich su", "all history"))
+        limit = 200 if fetch_all else 20
+        try:
+            payload = self._repository.fetch_history(
+                ticker,
+                temporal.requested_as_of,
+                limit,
+                action_types=("cash_dividend", "stock_dividend") if dividend_only else (),
+                fetch_all=fetch_all,
+            )
+        except TypeError:
+            payload = self._repository.fetch_history(ticker, temporal.requested_as_of, limit)
         rows = payload.get("rows") or []
+        if dividend_only:
+            rows = [row for row in rows if str(row.get("action_type") or "").casefold() in {"cash_dividend", "stock_dividend", "dividend", "cash dividend", "stock dividend"}]
         if not rows:
             return _insufficient("corporate_action_history", f"Chưa có sự kiện đã chuẩn hóa của {ticker} trước {temporal.requested_as_of}.")
         lines = [f"Lịch sử sự kiện doanh nghiệp của {ticker} (không gồm sự kiện tương lai):"]
@@ -132,7 +147,10 @@ class CorporateActionHistoryHandler:
             detail = row.get("event_title") or row.get("event_name") or row.get("action_type")
             lines.append(f"- {event_date}: {detail}")
         evidence = tuple(EvidenceReceipt(f"corporate-action:{row.get('action_id')}", "structured_corporate_action", str(row.get("source") or payload.get("source")), f"{ticker} {row.get('action_type')}", {"parse_status": row.get("parse_status"), "parser_version": row.get("parser_version"), "parse_confidence": row.get("parse_confidence"), "translation_id": row.get("translation_id"), "translation_status": row.get("translation_status"), "translation_confidence": row.get("translation_confidence"), "future_events_included": False}) for row in rows)
-        return Answer("full", "\n".join(lines), "corporate_action_history", tuple(rows), evidence)
+        complete = bool(fetch_all and payload.get("complete"))
+        if fetch_all and not complete:
+            lines.append("Phạm vi: dữ liệu hiện chỉ là phần đã có trong nguồn; chưa thể xác nhận toàn bộ lịch sử.")
+        return Answer("full" if not fetch_all or complete else "partial", "\n".join(lines), "corporate_action_history", tuple(rows), evidence, None if not fetch_all or complete else "partial_history")
 
 
 class FactorRankingHandler:

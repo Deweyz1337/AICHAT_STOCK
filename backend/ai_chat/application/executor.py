@@ -39,6 +39,10 @@ from ai_chat.application.data_authority import (
     CLAW_FINANCIAL_PERIOD_ONLY,
     FINANCIAL_AUTHORITY_DISCLOSURE_VI,
 )
+from ai_chat.application.routing import (
+    automatic_route_planner,
+    EntityResolver,
+)
 
 
 # ``\b`` is ASCII-oriented around accented Vietnamese text and can expose
@@ -46,21 +50,11 @@ from ai_chat.application.data_authority import (
 # standalone ticker-like tokens while still accepting punctuation around them.
 _TICKER_RE = re.compile(r"(?<!\w)([A-Z]{2,5})(?!\w)")
 
-_DOCUMENT_MARKERS = (
-    "thuyết minh",
-    "thuyet minh",
-    "báo cáo tài chính",
-    "bao cao tai chinh",
-    "bctc",
-    "financial statements",
-    "notes to",
-)
-
-
 def is_document_explanation_request(text: str, *, has_ticker: bool) -> bool:
     """Return whether the deterministic router would enter the R2 document path."""
-
-    return has_ticker and any(marker in text.casefold() for marker in _DOCUMENT_MARKERS)
+    request = TurnRequest(text=text, idempotency_key="routing-probe")
+    decision = automatic_route_planner.plan(request, has_ticker=has_ticker)
+    return decision.route_id == "R2" and not decision.requires_ticker
 
 
 class DeterministicExecutor:
@@ -95,6 +89,9 @@ class DeterministicExecutor:
         self._factor_ranking_handler = FactorRankingHandler(factor_ranking_repository)
         self._document = document_repository
         self._education = education_resolver or default_education_resolver()
+        universe = getattr(financial_repository, "ticker_universe", None)
+        configured_universe = universe if callable(universe) else getattr(financial_repository, "_ticker_overrides", {}).keys()
+        self._entities = EntityResolver(configured_universe or None)
 
     def execute(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
         locale = request.locale or auth.locale
@@ -120,17 +117,32 @@ class DeterministicExecutor:
         temporal = resolve_temporal_intent(text, request.known_as_of)
         education_locale = request.locale or auth.locale
         education_resolution = self._education.resolve(text, education_locale)
-        tickers = [request.ticker] if request.ticker else self._extract_tickers(text)
+        # Keep the mature structured parser's uppercase compatibility (it has
+        # test/fake universes such as CAP/LPB), while adding safe lowercase
+        # resolution from the bounded/injected company universe.
+        tickers = list(dict.fromkeys(
+            ([str(request.ticker).upper()] if request.ticker else [])
+            + self._extract_tickers(text)
+            + list(self._entities.normalizer.tickers(text))
+        ))
         tickers = [item for item in tickers if item]
         if request.ticker is None and looks_like_education_request(text) and education_resolution.topic_ids:
             education_tokens = self._education.registry.ticker_tokens(education_resolution.topic_ids)
             tickers = [item for item in tickers if item not in education_tokens]
         ticker = tickers[0] if tickers else None
-        if request.capability_id == "document_explanation" or is_document_explanation_request(
-            text, has_ticker=bool(ticker)
-        ):
-            return self._execute_document(text, ticker, auth)
-        if any(marker in lowered for marker in _DOCUMENT_MARKERS) and not ticker:
+        route = automatic_route_planner.plan(
+            request,
+            has_ticker=bool(ticker),
+        )
+        if route.route_id == "R2" and not route.requires_ticker:
+            document_answer = self._execute_document(text, ticker, auth)
+            # The compiler may produce an education obligation alongside the
+            # document fact (for example: "ROE là gì và ROE của OCB...").
+            # Preserve both obligations and compose them once at the boundary.
+            if education_resolution.topic_ids and has_education_explanation_request(text):
+                document_answer = self._compose_education(document_answer, education_resolution)
+            return document_answer
+        if route.route_id == "R2" and route.requires_ticker:
             return Answer(
                 state="out_of_scope",
                 capability_id="document_explanation",

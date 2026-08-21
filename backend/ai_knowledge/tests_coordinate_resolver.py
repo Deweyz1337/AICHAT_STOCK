@@ -88,7 +88,11 @@ class FinancialCoordinateResolverTests(SimpleTestCase):
     def test_materially_distinct_coordinates_return_typed_ambiguity(self):
         operand = self._operand()
         first = self._table(table_id="a", title="Hàng tồn kho")
-        second = self._table(table_id="b", title="Hàng tồn kho")
+        second = self._table(
+            table_id="b",
+            title="Hàng tồn kho",
+            value="200",
+        )
 
         result = self.resolver.resolve(
             self._plan(operands=(operand,)),
@@ -98,6 +102,30 @@ class FinancialCoordinateResolverTests(SimpleTestCase):
         self.assertEqual(result.status, ResolutionStatus.AMBIGUOUS)
         self.assertIn("table_id", result.conflicting_dimensions)
         self.assertEqual(len(result.alternatives), 2)
+
+    def test_equivalent_coordinates_in_repeated_subtables_are_collapsed(self):
+        operand = self._operand()
+        later = replace(
+            self._table(table_id="later", title="Cho vay khách hàng"),
+            document_version_id="sha256:doc",
+            source_locator="sha256:doc:page:24:lines:5-10",
+        )
+        earlier = replace(
+            self._table(table_id="earlier", title="Cho vay khách hàng"),
+            document_version_id="sha256:doc",
+            source_locator="sha256:doc:page:23:lines:26-32",
+        )
+
+        result = self.resolver.resolve(
+            self._plan(operands=(operand,)),
+            (later, earlier),
+        )
+
+        self.assertEqual(result.status, ResolutionStatus.RESOLVED)
+        self.assertEqual(
+            result.resolved[0].coordinate.identity.table_id,
+            "earlier",
+        )
 
     def test_full_coordinate_semantics_beat_a_longer_shared_parent_match(self):
         query = (

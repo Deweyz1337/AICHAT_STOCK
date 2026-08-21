@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-from ai_chat.application.executor import (
-    DeterministicExecutor,
-    is_document_explanation_request,
-)
+from ai_chat.application.executor import DeterministicExecutor
 from ai_chat.application.failures import ApplicationFailure
 from ai_chat.application.ports import TurnRepository
+from ai_chat.application.routing import AutomaticRoutePlanner, CoverageResolver, EntityResolver
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
 from ai_chat.domain.contracts import AuthorizationContext, TurnRequest
+from dataclasses import replace
 
 
 class ChatApplicationService:
@@ -21,6 +20,17 @@ class ChatApplicationService:
         self.repository = repository
         self.executor = executor
         self.document_allowed_plans = document_allowed_plans
+        financial = getattr(executor, "_financial", None)
+        universe = getattr(financial, "ticker_universe", None)
+        configured_universe = universe if callable(universe) else getattr(financial, "_ticker_overrides", {}).keys()
+        self.entity_resolver = EntityResolver(configured_universe or None)
+        document = getattr(executor, "_document", None)
+        self.route_planner = AutomaticRoutePlanner(
+            CoverageResolver(
+                document_probe=(getattr(document, "probe_coverage", None) if document is not None else None),
+                corpus_snapshot=getattr(document, "corpus_id", None) if document is not None else None,
+            )
+        )
 
     def admit(self, auth: AuthorizationContext, request: TurnRequest):
         return self.repository.get_or_create(auth, request)
@@ -44,20 +54,27 @@ class ChatApplicationService:
             if not payload_ticker and not text_tickers:
                 context_reader = getattr(self.repository, "conversation_context", None)
                 context = context_reader(turn) if callable(context_reader) else {}
+            resolved_tickers = self.entity_resolver.resolve_tickers(turn.input_text, payload_ticker or context.get("ticker"))
+            # Preserve the legacy contract where a ticker explicitly present
+            # in free text is extracted by the executor; inject only a
+            # normalized lowercase symbol that the legacy parser would miss.
+            legacy_text_tickers = DeterministicExecutor._extract_tickers(turn.input_text)
+            normalized_text_ticker = resolved_tickers[0] if resolved_tickers and not legacy_text_tickers and not (payload_ticker or context.get("ticker")) else (payload_ticker or context.get("ticker"))
             request = TurnRequest(
                 text=turn.input_text,
                 idempotency_key=turn.idempotency_key,
                 conversation_id=str(turn.conversation_id),
                 capability_id=payload.get("capability_id"),
-                ticker=payload_ticker or context.get("ticker"),
+                ticker=normalized_text_ticker,
                 known_as_of=payload.get("known_as_of"),
                 locale=payload.get("locale"),
             )
-            document_requested = request.capability_id == "document_explanation" or (
-                is_document_explanation_request(
-                    request.text,
-                    has_ticker=bool(request.ticker or text_tickers),
-                )
+            route = self.route_planner.plan(
+                request,
+                has_ticker=bool(request.ticker or text_tickers),
+            )
+            document_requested = (
+                route.route_id == "R2" and not route.requires_ticker
             )
             if (
                 self.document_allowed_plans is not None
@@ -70,6 +87,17 @@ class ChatApplicationService:
                     "document_explanation_not_available_for_service_plan",
                 )
             answer = self.executor.execute(request, auth)
+            if route.execution_plan is not None:
+                answer = replace(
+                    answer,
+                    routing_metadata={
+                        "plan_version": route.execution_plan.version,
+                        "selected_routes": [step.route_id for step in route.execution_plan.steps],
+                        "reason_codes": [candidate.reason_code for candidate in route.execution_plan.candidates],
+                        "coverage": [candidate.coverage for candidate in route.execution_plan.candidates],
+                        "confidence": route.execution_plan.confidence,
+                    },
+                )
             if request.capability_id and answer.capability_id != request.capability_id:
                 return self.repository.fail(
                     turn,

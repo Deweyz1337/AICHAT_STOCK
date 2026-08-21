@@ -208,6 +208,7 @@ class ChatTurnRepository:
             "capability_id": answer.capability_id,
             "claims": list(answer.claims),
             "degradation": answer.degradation,
+            "routing": answer.routing_metadata,
         }
         turn.sequence = 3
         turn.completed_at = now
