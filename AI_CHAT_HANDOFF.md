@@ -50,6 +50,31 @@ Implementation status:
 | R3 Graph relations | Specified, not production-enabled |
 | R4 async deep research | Specified, not implemented or production-enabled |
 
+### Stable education registry
+
+`stable_education` is a deterministic curated renderer, not an LLM fallback.
+Its versioned source is
+`backend/ai_chat/content/education/v1/topics.json`, validated by
+`contracts/ai_chat/v2/education_registry.schema.json` and the fail-closed
+runtime validator in `backend/ai_chat/application/education.py`.
+
+- A supported concept is resolved by multilingual aliases and rendered from
+  version-controlled definition, formula, interpretation and caveat fields.
+- A mixed concept + structured-data request composes the curated explanation
+  with the deterministic structured answer; it does not spend an LLM call.
+- Document/BCTC obligations keep the R2 route and are never consumed by the
+  glossary.
+- An unknown concept returns `out_of_scope/unsupported_concept`; it is never
+  published as a generic `full` answer.
+- Future education synthesis must be a separate gated capability/provider
+  port. It must not be silently added to `stable_education`, whose contract is
+  `max_llm_calls: 0`.
+
+The initial `v1.0.0` copy is an internal candidate with
+`review_status: pending_product_review`. The capability catalog remains
+`approval_status: pending` and `public_launch_allowed: false`; product/compliance
+review must change that status before public exposure.
+
 Sealed60X and Sealed60Y are revealed development regression suites. They must
 not be reused as fresh release holdouts.
 

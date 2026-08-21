@@ -1,0 +1,125 @@
+{
+  "schema_version": "education_registry.v1",
+  "content_version": "v1.0.0",
+  "authority": "product.curated.education.v1",
+  "review_status": "pending_product_review",
+  "topics": {
+    "pe_ratio": {
+      "topic_id": "pe_ratio", "content_revision": "2026-08-20.1",
+      "label": {"vi": "P/E (hệ số giá trên lợi nhuận)", "en": "P/E (price-to-earnings ratio)", "zh-CN": "市盈率（P/E）", "zh-TW": "本益比（P/E）"},
+      "aliases": {"vi": ["p/e", "hệ số giá trên lợi nhuận"], "en": ["p/e", "price to earnings ratio"], "zh-CN": ["p/e", "市盈率"], "zh-TW": ["p/e", "本益比"]},
+      "definition": {"vi": "P/E cho biết nhà đầu tư đang trả bao nhiêu lần lợi nhuận trên mỗi cổ phiếu cho mức giá hiện tại.", "en": "P/E shows how many times earnings per share investors pay at the current share price.", "zh-CN": "市盈率表示投资者按当前股价为每股收益支付多少倍。", "zh-TW": "本益比表示投資人按目前股價為每股盈餘支付多少倍。"},
+      "formula": {"vi": "P/E = Giá cổ phiếu / EPS; phải dùng giá và EPS có kỳ đo nhất quán.", "en": "P/E = share price / EPS; price and EPS must use a consistent measurement period.", "zh-CN": "P/E＝股价／每股收益（EPS），价格与收益期间应保持一致。", "zh-TW": "P/E＝股價／每股盈餘（EPS），價格與盈餘期間應一致。"},
+      "interpretation": {"vi": "P/E thường được so sánh với lịch sử doanh nghiệp, doanh nghiệp cùng ngành và triển vọng tăng trưởng.", "en": "P/E is usually compared with the company's history, industry peers and growth outlook.", "zh-CN": "通常应结合公司历史、同行和增长预期比较市盈率。", "zh-TW": "通常應結合公司歷史、同業與成長預期比較本益比。"},
+      "caveats": {"vi": "P/E thấp không luôn rẻ: lợi nhuận có thể bất thường, suy giảm hoặc âm; P/E cũng không phản ánh trực tiếp nợ và dòng tiền.", "en": "A low P/E is not always cheap: earnings may be exceptional, falling or negative, and P/E does not directly capture debt or cash flow.", "zh-CN": "低市盈率不一定便宜：利润可能异常、下滑或为负，而且它不直接反映债务和现金流。", "zh-TW": "低本益比不一定便宜：盈餘可能異常、下滑或為負，也不直接反映負債與現金流。"}
+    },
+    "pb_ratio": {
+      "topic_id": "pb_ratio", "content_revision": "2026-08-20.1",
+      "label": {"vi": "P/B (hệ số giá trên giá trị sổ sách)", "en": "P/B (price-to-book ratio)", "zh-CN": "市净率（P/B）", "zh-TW": "股價淨值比（P/B）"},
+      "aliases": {"vi": ["p/b", "hệ số giá trên giá trị sổ sách"], "en": ["p/b", "price to book ratio"], "zh-CN": ["p/b", "市净率"], "zh-TW": ["p/b", "股價淨值比"]},
+      "definition": {"vi": "P/B so sánh giá thị trường của cổ phiếu với giá trị sổ sách trên mỗi cổ phiếu.", "en": "P/B compares a share's market price with book value per share.", "zh-CN": "市净率比较每股市价与每股账面价值。", "zh-TW": "股價淨值比比較每股市價與每股帳面價值。"},
+      "formula": {"vi": "P/B = Giá cổ phiếu / Giá trị sổ sách mỗi cổ phiếu.", "en": "P/B = share price / book value per share.", "zh-CN": "P/B＝股价／每股净资产。", "zh-TW": "P/B＝股價／每股淨值。"},
+      "interpretation": {"vi": "P/B hữu ích hơn với doanh nghiệp có tài sản hữu hình và thường được đặt cạnh ROE.", "en": "P/B is more useful for asset-heavy businesses and is often read together with ROE.", "zh-CN": "市净率较适合重资产企业，通常应与ROE一起看。", "zh-TW": "股價淨值比較適合重資產企業，通常應與ROE一起看。"},
+      "caveats": {"vi": "Giá trị sổ sách có thể không phản ánh tài sản vô hình, chất lượng tài sản hoặc giá trị thanh lý.", "en": "Book value may not reflect intangible assets, asset quality or liquidation value.", "zh-CN": "账面价值可能无法反映无形资产、资产质量或清算价值。", "zh-TW": "帳面價值可能無法反映無形資產、資產品質或清算價值。"}
+    },
+    "eps": {
+      "topic_id": "eps", "content_revision": "2026-08-20.1",
+      "label": {"vi": "EPS (lợi nhuận trên mỗi cổ phiếu)", "en": "EPS (earnings per share)", "zh-CN": "每股收益（EPS）", "zh-TW": "每股盈餘（EPS）"},
+      "aliases": {"vi": ["eps", "lợi nhuận trên mỗi cổ phiếu"], "en": ["eps", "earnings per share"], "zh-CN": ["eps", "每股收益"], "zh-TW": ["eps", "每股盈餘"]},
+      "definition": {"vi": "EPS phân bổ lợi nhuận thuộc cổ đông phổ thông cho số cổ phiếu bình quân lưu hành.", "en": "EPS allocates profit attributable to common shareholders across weighted-average shares outstanding.", "zh-CN": "EPS把归属于普通股股东的利润分摊到加权平均流通股数。", "zh-TW": "EPS將歸屬普通股股東的盈餘分攤至加權平均流通股數。"},
+      "formula": {"vi": "EPS cơ bản = (LNST thuộc cổ đông phổ thông - cổ tức ưu đãi) / cổ phiếu bình quân gia quyền.", "en": "Basic EPS = (profit attributable to common shareholders - preferred dividends) / weighted-average shares.", "zh-CN": "基本EPS＝（归属普通股股东利润－优先股股息）／加权平均股数。", "zh-TW": "基本EPS＝（歸屬普通股股東盈餘－特別股股利）／加權平均股數。"},
+      "interpretation": {"vi": "EPS tăng bền vững thường cần đi cùng chất lượng lợi nhuận và dòng tiền.", "en": "Sustainable EPS growth is best assessed together with earnings quality and cash flow.", "zh-CN": "判断EPS增长是否可持续，应同时查看利润质量和现金流。", "zh-TW": "判斷EPS成長是否可持續，應同時查看盈餘品質與現金流。"},
+      "caveats": {"vi": "Mua lại/phát hành cổ phiếu và khoản lợi nhuận một lần có thể làm EPS thay đổi mà hoạt động cốt lõi không cải thiện.", "en": "Buybacks, issuance and one-off gains can change EPS without improving the core business.", "zh-CN": "回购、增发和一次性收益会改变EPS，却不一定改善核心经营。", "zh-TW": "庫藏股、增發與一次性收益會改變EPS，卻不一定改善核心營運。"}
+    },
+    "roe": {
+      "topic_id": "roe", "content_revision": "2026-08-20.1",
+      "label": {"vi": "ROE (tỷ suất sinh lời trên vốn chủ)", "en": "ROE (return on equity)", "zh-CN": "净资产收益率（ROE）", "zh-TW": "股東權益報酬率（ROE）"},
+      "aliases": {"vi": ["roe", "tỷ suất sinh lời trên vốn chủ"], "en": ["roe", "return on equity"], "zh-CN": ["roe", "净资产收益率"], "zh-TW": ["roe", "股東權益報酬率"]},
+      "definition": {"vi": "ROE đo lợi nhuận tạo ra trên vốn chủ sở hữu bình quân.", "en": "ROE measures profit generated on average shareholders' equity.", "zh-CN": "ROE衡量平均股东权益创造利润的能力。", "zh-TW": "ROE衡量平均股東權益創造盈餘的能力。"},
+      "formula": {"vi": "ROE = LNST thuộc cổ đông công ty mẹ / vốn chủ sở hữu bình quân.", "en": "ROE = profit attributable to parent shareholders / average equity.", "zh-CN": "ROE＝归母净利润／平均股东权益。", "zh-TW": "ROE＝歸屬母公司股東淨利／平均股東權益。"},
+      "interpretation": {"vi": "ROE nên được so với lịch sử, chi phí vốn và doanh nghiệp cùng mô hình kinh doanh.", "en": "ROE should be compared with history, cost of equity and similar business models.", "zh-CN": "ROE应与历史、股权成本及相似商业模式比较。", "zh-TW": "ROE應與歷史、股權成本及相似商業模式比較。"},
+      "caveats": {"vi": "Đòn bẩy cao hoặc vốn chủ nhỏ do mua lại cổ phiếu có thể làm ROE cao nhưng rủi ro hơn.", "en": "High leverage or reduced equity after buybacks can raise ROE while increasing risk.", "zh-CN": "高杠杆或回购导致权益变小，可能推高ROE并增加风险。", "zh-TW": "高槓桿或庫藏股使權益縮小，可能推高ROE並增加風險。"}
+    },
+    "roa": {
+      "topic_id": "roa", "content_revision": "2026-08-20.1",
+      "label": {"vi": "ROA (tỷ suất sinh lời trên tài sản)", "en": "ROA (return on assets)", "zh-CN": "总资产收益率（ROA）", "zh-TW": "總資產報酬率（ROA）"},
+      "aliases": {"vi": ["roa", "tỷ suất sinh lời trên tài sản"], "en": ["roa", "return on assets"], "zh-CN": ["roa", "总资产回报率"], "zh-TW": ["roa", "總資產報酬率"]},
+      "definition": {"vi": "ROA đo lợi nhuận tạo ra từ quy mô tài sản bình quân.", "en": "ROA measures profit generated from average assets.", "zh-CN": "ROA衡量平均资产创造利润的能力。", "zh-TW": "ROA衡量平均資產創造盈餘的能力。"},
+      "formula": {"vi": "ROA = LNST / tổng tài sản bình quân.", "en": "ROA = net profit / average total assets.", "zh-CN": "ROA＝净利润／平均总资产。", "zh-TW": "ROA＝稅後淨利／平均總資產。"},
+      "interpretation": {"vi": "ROA giúp đánh giá hiệu quả sử dụng tài sản và thường khác đáng kể giữa các ngành.", "en": "ROA indicates asset efficiency and varies materially by industry.", "zh-CN": "ROA反映资产使用效率，不同行业差异较大。", "zh-TW": "ROA反映資產使用效率，不同產業差異較大。"},
+      "caveats": {"vi": "Khấu hao, thuê tài sản và cách ghi nhận tài sản có thể làm so sánh ROA sai lệch.", "en": "Depreciation, leases and asset recognition policies can distort ROA comparisons.", "zh-CN": "折旧、租赁和资产确认政策会影响ROA可比性。", "zh-TW": "折舊、租賃與資產認列政策會影響ROA可比性。"}
+    },
+    "operating_cash_flow": {
+      "topic_id": "operating_cash_flow", "content_revision": "2026-08-20.1",
+      "label": {"vi": "CFO (dòng tiền từ hoạt động kinh doanh)", "en": "Operating cash flow (CFO)", "zh-CN": "经营活动现金流（CFO）", "zh-TW": "營業活動現金流（CFO）"},
+      "aliases": {"vi": ["cfo", "dòng tiền từ hoạt động kinh doanh"], "en": ["cfo", "operating cash flow"], "zh-CN": ["cfo", "经营活动现金流"], "zh-TW": ["cfo", "營業活動現金流"]},
+      "definition": {"vi": "CFO là dòng tiền vào/ra phát sinh từ hoạt động kinh doanh cốt lõi.", "en": "CFO is cash generated or consumed by core operating activities.", "zh-CN": "CFO是核心经营活动产生或消耗的现金。", "zh-TW": "CFO是核心營業活動產生或消耗的現金。"},
+      "formula": {"vi": "Theo phương pháp gián tiếp: CFO bắt đầu từ lợi nhuận, điều chỉnh khoản phi tiền mặt và biến động vốn lưu động.", "en": "Under the indirect method, CFO starts with profit and adjusts for non-cash items and working-capital changes.", "zh-CN": "间接法从利润出发，调整非现金项目和营运资本变动。", "zh-TW": "間接法從盈餘出發，調整非現金項目與營運資金變動。"},
+      "interpretation": {"vi": "CFO dương và tương xứng với lợi nhuận qua nhiều kỳ thường hỗ trợ chất lượng lợi nhuận.", "en": "Positive CFO aligned with profit over time often supports earnings quality.", "zh-CN": "长期为正且与利润匹配的CFO通常支持利润质量。", "zh-TW": "長期為正且與盈餘匹配的CFO通常支持盈餘品質。"},
+      "caveats": {"vi": "Biến động vốn lưu động có thể làm CFO dao động mạnh; CFO một kỳ không đủ kết luận.", "en": "Working-capital swings can make CFO volatile; one period is not conclusive.", "zh-CN": "营运资本波动会使CFO大幅变化，单期数据不足以下结论。", "zh-TW": "營運資金波動會使CFO大幅變化，單期資料不足以下結論。"}
+    },
+    "free_cash_flow": {
+      "topic_id": "free_cash_flow", "content_revision": "2026-08-20.1",
+      "label": {"vi": "FCF (dòng tiền tự do)", "en": "Free cash flow (FCF)", "zh-CN": "自由现金流（FCF）", "zh-TW": "自由現金流（FCF）"},
+      "aliases": {"vi": ["fcf", "dòng tiền tự do"], "en": ["fcf", "free cash flow"], "zh-CN": ["fcf", "自由现金流"], "zh-TW": ["fcf", "自由現金流"]},
+      "definition": {"vi": "FCF là tiền còn lại sau khi doanh nghiệp duy trì hoặc đầu tư vào tài sản vận hành cần thiết.", "en": "FCF is cash left after funding the operating asset base needed by the business.", "zh-CN": "自由现金流是企业投入维持或扩张经营资产后剩余的现金。", "zh-TW": "自由現金流是企業投入維持或擴張營運資產後剩餘的現金。"},
+      "formula": {"vi": "Một định nghĩa phổ biến: FCF = CFO - chi tiêu vốn (CapEx).", "en": "A common definition is FCF = CFO - capital expenditure (CapEx).", "zh-CN": "常见定义：FCF＝CFO－资本开支。", "zh-TW": "常見定義：FCF＝CFO－資本支出。"},
+      "interpretation": {"vi": "FCF cho biết khả năng trả nợ, chia cổ tức, mua lại cổ phiếu hoặc tái đầu tư sau nhu cầu vốn.", "en": "FCF indicates capacity for debt service, dividends, buybacks or reinvestment after capital needs.", "zh-CN": "FCF反映满足资本需求后偿债、分红、回购或再投资的能力。", "zh-TW": "FCF反映滿足資本需求後償債、股利、庫藏股或再投資的能力。"},
+      "caveats": {"vi": "FCF không có một định nghĩa duy nhất; cần kiểm tra CapEx duy trì/tăng trưởng và cách phân loại dòng tiền.", "en": "FCF has no single universal definition; check maintenance versus growth CapEx and cash-flow classification.", "zh-CN": "FCF没有唯一通用定义，应检查维持与增长性资本开支及现金流分类。", "zh-TW": "FCF沒有唯一通用定義，應檢查維持與成長性資本支出及現金流分類。"}
+    },
+    "profit_margin": {
+      "topic_id": "profit_margin", "content_revision": "2026-08-20.1",
+      "label": {"vi": "Biên lợi nhuận", "en": "Profit margin", "zh-CN": "利润率", "zh-TW": "利潤率"},
+      "aliases": {"vi": ["biên lợi nhuận", "biên lợi nhuận ròng"], "en": ["profit margin", "net profit margin"], "zh-CN": ["利润率", "净利率"], "zh-TW": ["利潤率", "淨利率"]},
+      "definition": {"vi": "Biên lợi nhuận cho biết phần doanh thu còn lại ở một tầng lợi nhuận cụ thể.", "en": "A profit margin shows how much revenue remains at a specified profit level.", "zh-CN": "利润率表示收入在某一利润层级留下的比例。", "zh-TW": "利潤率表示營收在某一獲利層級留下的比例。"},
+      "formula": {"vi": "Biên lợi nhuận = lợi nhuận tương ứng / doanh thu thuần × 100%.", "en": "Profit margin = corresponding profit / net revenue × 100%.", "zh-CN": "利润率＝对应利润／营业收入×100%。", "zh-TW": "利潤率＝對應利潤／營業收入×100%。"},
+      "interpretation": {"vi": "Nên phân biệt biên gộp, biên hoạt động và biên ròng để tìm nguồn thay đổi.", "en": "Separate gross, operating and net margins to identify the source of changes.", "zh-CN": "应区分毛利率、营业利润率和净利率以定位变化来源。", "zh-TW": "應區分毛利率、營業利益率與淨利率以定位變化來源。"},
+      "caveats": {"vi": "Cơ cấu sản phẩm, chu kỳ, kế toán và thu nhập bất thường có thể làm biên lợi nhuận khó so sánh.", "en": "Product mix, cycles, accounting and one-offs can reduce margin comparability.", "zh-CN": "产品结构、周期、会计政策和一次性项目会影响可比性。", "zh-TW": "產品組合、週期、會計政策與一次性項目會影響可比性。"}
+    },
+    "debt_ratio": {
+      "topic_id": "debt_ratio", "content_revision": "2026-08-20.1",
+      "label": {"vi": "Tỷ lệ nợ trên vốn chủ (D/E)", "en": "Debt-to-equity ratio (D/E)", "zh-CN": "产权比率（D/E）", "zh-TW": "負債權益比（D/E）"},
+      "aliases": {"vi": ["d/e", "tỷ lệ nợ trên vốn chủ"], "en": ["d/e", "debt to equity ratio"], "zh-CN": ["d/e", "产权比率"], "zh-TW": ["d/e", "負債權益比"]},
+      "definition": {"vi": "D/E so sánh quy mô nợ với vốn chủ sở hữu.", "en": "D/E compares debt with shareholders' equity.", "zh-CN": "D/E比较债务规模与股东权益。", "zh-TW": "D/E比較負債規模與股東權益。"},
+      "formula": {"vi": "D/E = nợ vay (hoặc tổng nợ theo định nghĩa công bố) / vốn chủ sở hữu.", "en": "D/E = borrowings (or stated debt definition) / shareholders' equity.", "zh-CN": "D/E＝有息债务（或披露口径债务）／股东权益。", "zh-TW": "D/E＝有息負債（或揭露口徑負債）／股東權益。"},
+      "interpretation": {"vi": "D/E cao thường biểu thị đòn bẩy tài chính lớn hơn nhưng ngưỡng hợp lý phụ thuộc ngành.", "en": "Higher D/E usually means more financial leverage, but appropriate levels are industry-specific.", "zh-CN": "较高D/E通常意味着更高财务杠杆，合理水平取决于行业。", "zh-TW": "較高D/E通常意味較高財務槓桿，合理水準取決於產業。"},
+      "caveats": {"vi": "Phải thống nhất dùng nợ vay hay tổng nợ và xem thêm khả năng trả lãi, kỳ hạn và tiền mặt.", "en": "Use a consistent debt definition and also assess interest coverage, maturity and cash.", "zh-CN": "应统一债务口径，并结合利息保障、期限和现金判断。", "zh-TW": "應統一負債口徑，並結合利息保障、期限與現金判斷。"}
+    },
+    "current_ratio": {
+      "topic_id": "current_ratio", "content_revision": "2026-08-20.1",
+      "label": {"vi": "Hệ số thanh toán hiện hành", "en": "Current ratio", "zh-CN": "流动比率", "zh-TW": "流動比率"},
+      "aliases": {"vi": ["hệ số thanh toán hiện hành", "tỷ số thanh toán hiện hành"], "en": ["current ratio"], "zh-CN": ["流动比率"], "zh-TW": ["流動比率"]},
+      "definition": {"vi": "Hệ số này so sánh tài sản ngắn hạn với nợ ngắn hạn.", "en": "The current ratio compares current assets with current liabilities.", "zh-CN": "流动比率比较流动资产与流动负债。", "zh-TW": "流動比率比較流動資產與流動負債。"},
+      "formula": {"vi": "Hệ số thanh toán hiện hành = tài sản ngắn hạn / nợ ngắn hạn.", "en": "Current ratio = current assets / current liabilities.", "zh-CN": "流动比率＝流动资产／流动负债。", "zh-TW": "流動比率＝流動資產／流動負債。"},
+      "interpretation": {"vi": "Hệ số trên 1 thường cho thấy tài sản ngắn hạn lớn hơn nợ ngắn hạn, nhưng cần xem chất lượng tài sản.", "en": "A ratio above one usually means current assets exceed current liabilities, subject to asset quality.", "zh-CN": "大于1通常表示流动资产高于流动负债，但仍需看资产质量。", "zh-TW": "大於1通常表示流動資產高於流動負債，但仍需看資產品質。"},
+      "caveats": {"vi": "Hàng tồn kho chậm luân chuyển hoặc phải thu khó đòi có thể khiến hệ số trông tốt hơn thanh khoản thực.", "en": "Slow inventory or weak receivables can make the ratio look better than actual liquidity.", "zh-CN": "滞销存货或难收应收款会使比率高估真实流动性。", "zh-TW": "滯銷存貨或難收應收款會使比率高估真實流動性。"}
+    },
+    "dividend_yield": {
+      "topic_id": "dividend_yield", "content_revision": "2026-08-20.1",
+      "label": {"vi": "Tỷ suất cổ tức", "en": "Dividend yield", "zh-CN": "股息率", "zh-TW": "殖利率"},
+      "aliases": {"vi": ["tỷ suất cổ tức", "lợi suất cổ tức"], "en": ["dividend yield"], "zh-CN": ["股息率"], "zh-TW": ["殖利率"]},
+      "definition": {"vi": "Tỷ suất cổ tức đo cổ tức tiền mặt hằng năm so với giá cổ phiếu.", "en": "Dividend yield measures annual cash dividends relative to share price.", "zh-CN": "股息率衡量年度现金股息相对股价的比例。", "zh-TW": "殖利率衡量年度現金股利相對股價的比例。"},
+      "formula": {"vi": "Tỷ suất cổ tức = cổ tức tiền mặt mỗi cổ phiếu / giá cổ phiếu × 100%.", "en": "Dividend yield = annual cash dividend per share / share price × 100%.", "zh-CN": "股息率＝每股年度现金股息／股价×100%。", "zh-TW": "殖利率＝每股年度現金股利／股價×100%。"},
+      "interpretation": {"vi": "Nên xem cùng lịch sử chi trả, payout ratio và khả năng tạo dòng tiền.", "en": "Assess it with payment history, payout ratio and cash-generation capacity.", "zh-CN": "应结合派息历史、派息率和现金创造能力判断。", "zh-TW": "應結合配息歷史、盈餘分配率與現金創造能力判斷。"},
+      "caveats": {"vi": "Tỷ suất cao có thể do giá giảm hoặc cổ tức sắp bị cắt; cổ tức cổ phiếu không tương đương tiền mặt.", "en": "A high yield may reflect a falling price or an impending cut; stock dividends are not cash yield.", "zh-CN": "高股息率可能源于股价下跌或即将减配，股票股利不等于现金回报。", "zh-TW": "高殖利率可能源於股價下跌或即將減配，股票股利不等於現金報酬。"}
+    },
+    "market_cap": {
+      "topic_id": "market_cap", "content_revision": "2026-08-20.1",
+      "label": {"vi": "Vốn hóa thị trường", "en": "Market capitalization", "zh-CN": "市值", "zh-TW": "市值"},
+      "aliases": {"vi": ["vốn hóa thị trường", "vốn hoá thị trường"], "en": ["market capitalization", "market cap"], "zh-CN": ["市值"], "zh-TW": ["市值"]},
+      "definition": {"vi": "Vốn hóa là giá trị thị trường của toàn bộ cổ phiếu đang lưu hành.", "en": "Market capitalization is the market value of all shares outstanding.", "zh-CN": "市值是全部流通在外股份的市场价值。", "zh-TW": "市值是全部流通在外股份的市場價值。"},
+      "formula": {"vi": "Vốn hóa = giá cổ phiếu × số cổ phiếu đang lưu hành.", "en": "Market cap = share price × shares outstanding.", "zh-CN": "市值＝股价×流通在外股数。", "zh-TW": "市值＝股價×流通在外股數。"},
+      "interpretation": {"vi": "Vốn hóa mô tả quy mô giá trị vốn cổ phần, không phải tổng giá trị doanh nghiệp.", "en": "Market cap describes equity value, not total enterprise value.", "zh-CN": "市值表示股权价值，并非企业整体价值。", "zh-TW": "市值表示股權價值，並非企業整體價值。"},
+      "caveats": {"vi": "Vốn hóa không cộng nợ và không trừ tiền mặt; cổ phiếu pha loãng cũng cần được xem xét.", "en": "Market cap does not add debt or subtract cash, and potential dilution also matters.", "zh-CN": "市值不加债务也不减现金，还应考虑潜在稀释。", "zh-TW": "市值不加負債也不減現金，亦應考慮潛在稀釋。"}
+    },
+    "ev_ebitda": {
+      "topic_id": "ev_ebitda", "content_revision": "2026-08-20.1",
+      "label": {"vi": "EV/EBITDA", "en": "EV/EBITDA", "zh-CN": "EV/EBITDA倍数", "zh-TW": "EV/EBITDA倍數"},
+      "aliases": {"vi": ["ev/ebitda"], "en": ["ev/ebitda", "enterprise value to ebitda"], "zh-CN": ["ev/ebitda", "企业价值倍数"], "zh-TW": ["ev/ebitda", "企業價值倍數"]},
+      "definition": {"vi": "EV/EBITDA so sánh giá trị doanh nghiệp với lợi nhuận trước lãi vay, thuế và khấu hao.", "en": "EV/EBITDA compares enterprise value with earnings before interest, tax, depreciation and amortization.", "zh-CN": "EV/EBITDA比较企业价值与息税折旧摊销前利润。", "zh-TW": "EV/EBITDA比較企業價值與息稅折舊攤銷前利潤。"},
+      "formula": {"vi": "EV/EBITDA = (vốn hóa + nợ vay + lợi ích không kiểm soát - tiền và tương đương tiền) / EBITDA.", "en": "EV/EBITDA = (market cap + debt + non-controlling interest - cash equivalents) / EBITDA.", "zh-CN": "EV/EBITDA＝（市值＋债务＋少数股东权益－现金等价物）／EBITDA。", "zh-TW": "EV/EBITDA＝（市值＋負債＋非控制權益－約當現金）／EBITDA。"},
+      "interpretation": {"vi": "Chỉ số giảm bớt khác biệt cấu trúc vốn và hữu ích khi so sánh doanh nghiệp cùng ngành.", "en": "The multiple reduces capital-structure differences and is useful among industry peers.", "zh-CN": "该倍数降低资本结构差异，适合同业比较。", "zh-TW": "該倍數降低資本結構差異，適合同業比較。"},
+      "caveats": {"vi": "EBITDA bỏ qua CapEx, vốn lưu động, thuế và chất lượng lợi nhuận; không phù hợp mọi ngành.", "en": "EBITDA ignores CapEx, working capital, tax and earnings quality; the multiple is not suitable for every industry.", "zh-CN": "EBITDA忽略资本开支、营运资本、税和利润质量，并非适合所有行业。", "zh-TW": "EBITDA忽略資本支出、營運資金、稅與盈餘品質，並非適合所有產業。"}
+    }
+  }
+}

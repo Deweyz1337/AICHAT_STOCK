@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "education_registry.schema.json",
+  "title": "Curated finance education registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "content_version", "authority", "review_status", "topics"],
+  "properties": {
+    "schema_version": {"const": "education_registry.v1"},
+    "content_version": {"type": "string", "minLength": 1},
+    "authority": {"const": "product.curated.education.v1"},
+    "review_status": {"enum": ["pending_product_review", "approved"]},
+    "topics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/topic"}
+    }
+  },
+  "$defs": {
+    "localizedString": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vi", "en", "zh-CN", "zh-TW"],
+      "properties": {
+        "vi": {"type": "string", "minLength": 1},
+        "en": {"type": "string", "minLength": 1},
+        "zh-CN": {"type": "string", "minLength": 1},
+        "zh-TW": {"type": "string", "minLength": 1}
+      }
+    },
+    "localizedAliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vi", "en", "zh-CN", "zh-TW"],
+      "properties": {
+        "vi": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "en": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "zh-CN": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "zh-TW": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic_id", "content_revision", "label", "aliases", "definition", "formula", "interpretation", "caveats"],
+      "properties": {
+        "topic_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "content_revision": {"type": "string", "minLength": 1},
+        "label": {"$ref": "#/$defs/localizedString"},
+        "aliases": {"$ref": "#/$defs/localizedAliases"},
+        "definition": {"$ref": "#/$defs/localizedString"},
+        "formula": {"$ref": "#/$defs/localizedString"},
+        "interpretation": {"$ref": "#/$defs/localizedString"},
+        "caveats": {"$ref": "#/$defs/localizedString"}
+      }
+    }
+  }
+}

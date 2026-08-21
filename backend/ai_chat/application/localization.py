@@ -81,6 +81,16 @@ _METRICS = {
 
 def localize_answer(answer: Answer, locale: str | None) -> Answer:
     locale = normalize_locale(locale)
+    # Stable education is rendered from the localized, versioned registry.
+    # Rewriting it here would discard the reviewed semantic content and would
+    # also turn an unsupported education request into a ticker-centric prompt.
+    if answer.capability_id == "stable_education":
+        return answer
+    # The executor localizes the structured half before composing it with a
+    # localized curated explanation. Do not render the mixed answer a second
+    # time and accidentally treat education metadata as numeric metric claims.
+    if any(claim.get("output_type") == "education" for claim in answer.claims):
+        return answer
     if locale == "vi":
         return answer
     copy = _COPY[locale]
@@ -90,13 +100,7 @@ def localize_answer(answer: Answer, locale: str | None) -> Answer:
 
     claims = list(answer.claims)
     capability = answer.capability_id
-    if capability == "stable_education":
-        text = {
-            "en": "I provide product-reviewed foundational finance explanations. You can ask about P/E, P/B, ROE, cash flow, or how to read financial statements.",
-            "zh-CN": "我提供经过产品审核的基础金融知识说明。您可以询问 P/E、P/B、ROE、现金流或财务报表阅读方法。",
-            "zh-TW": "我提供經過產品審核的基礎金融知識說明。您可以詢問 P/E、P/B、ROE、現金流或財務報表閱讀方法。",
-        }[locale]
-    elif capability in {"financial_fact", "financial_ratio", "cash_flow", "financial_performance_summary", "comparison"}:
+    if capability in {"financial_fact", "financial_ratio", "cash_flow", "financial_performance_summary", "comparison"}:
         title = {"en": "Verified structured financial data:", "zh-CN": "已验证的结构化财务数据：", "zh-TW": "已驗證的結構化財務資料："}[locale]
         lines = [title]
         for claim in claims:
