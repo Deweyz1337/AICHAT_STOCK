@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bot, ExternalLink, Loader2, RotateCcw, Send, Square } from 'lucide-react'
 
+import { capabilityForChatRoute, type ChatRouteMode } from '../../lib/aiChatRouting'
 import { useAiChatV2 } from '../../lib/hooks/useAiChatV2'
 import { getLanguageLocale, t, type Language } from '../../lib/store/languageStore'
 
@@ -33,7 +34,15 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
     const text = (key: string, fallback: string) => t(key, language) || fallback
     const chat = useAiChatV2({ ticker, locale: getLanguageLocale(language) as 'vi' | 'en' | 'zh-CN' | 'zh-TW' })
     const [draft, setDraft] = useState('')
+    const [routeMode, setRouteMode] = useState<ChatRouteMode>('auto')
     const scrollRef = useRef<HTMLDivElement>(null)
+    const r2Enabled = chat.capabilities.some(
+        (capability) => capability.capability_id === 'document_explanation' && capability.status === 'enabled',
+    )
+
+    useEffect(() => {
+        if (!r2Enabled && routeMode === 'r2') setRouteMode('auto')
+    }, [r2Enabled, routeMode])
 
     useEffect(() => {
         const target = scrollRef.current
@@ -44,7 +53,7 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
         if (!draft.trim() || !chat.canSend) return
         const value = draft
         setDraft('')
-        void chat.sendMessage(value)
+        void chat.sendMessage(value, capabilityForChatRoute(routeMode))
     }
 
     return (
@@ -52,7 +61,31 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
             <header className="flex flex-wrap items-center gap-2 border-b border-[#2a2a2a] px-4 py-3">
                 <Bot className="h-4 w-4 text-[#ffb800]" />
                 <h2 className="text-sm font-semibold text-[#ffb800]">{text('aiTools.chat.title', 'CHATBOT')}</h2>
-                <span className="border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-200">R1</span>
+                <button
+                    type="button"
+                    aria-pressed={routeMode === 'auto'}
+                    onClick={() => setRouteMode('auto')}
+                    disabled={chat.isBusy}
+                    className={routeMode === 'auto'
+                        ? 'border border-emerald-500/50 bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-200'
+                        : 'border border-[#2a2a2a] bg-[#0a0a0a] px-2 py-0.5 text-[11px] text-muted-foreground'}
+                >
+                    AUTO
+                </button>
+                {r2Enabled ? (
+                    <button
+                        type="button"
+                        aria-pressed={routeMode === 'r2'}
+                        onClick={() => setRouteMode('r2')}
+                        disabled={chat.isBusy}
+                        className={routeMode === 'r2'
+                            ? 'border border-sky-400/50 bg-sky-400/15 px-2 py-0.5 text-[11px] font-semibold text-sky-100'
+                            : 'border border-[#2a2a2a] bg-[#0a0a0a] px-2 py-0.5 text-[11px] text-muted-foreground'}
+                        title="Tra cứu bằng chứng trong báo cáo tài chính đã lập chỉ mục"
+                    >
+                        R2 BCTC
+                    </button>
+                ) : null}
                 {ticker ? <span className="border border-[#ffb800]/40 bg-[#ffb800]/10 px-2 py-0.5 text-[11px] font-bold text-[#ffb800]">{ticker}</span> : null}
                 <button
                     type="button"
@@ -77,6 +110,7 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
                     <article key={message.id} className={message.role === 'user' ? 'ml-8 border border-[#2a2a2a] bg-[#1a1a1a] p-3 text-sm' : 'mr-4 border border-[#2a2a2a] bg-[#0f0f0f] p-3 text-sm'}>
                         <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                             {message.role === 'user' ? text('aiTools.chat.roleUser', 'You') : text('aiTools.chat.roleAssistant', 'Assistant')}
+                            {message.role === 'assistant' && message.routeId ? ` · ${message.routeId}` : ''}
                             {message.status === 'streaming' ? ' · …' : ''}
                             {message.status === 'cancelled' ? ' · stopped' : ''}
                             {message.status === 'failed' ? ' · failed' : ''}

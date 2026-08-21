@@ -144,6 +144,7 @@ class FinancialCoordinateResolver:
                 for item in ranked
                 if abs(item.score - top_score) < 1e-9
             )
+            top = self._collapse_equivalent_coordinates(top)
             if any(
                 item.cell.status == TypedValueStatus.DASH_AMBIGUOUS
                 for item in top
@@ -172,6 +173,45 @@ class FinancialCoordinateResolver:
             status=ResolutionStatus.RESOLVED,
             resolved=tuple(resolved),
         )
+
+    @staticmethod
+    def _collapse_equivalent_coordinates(
+        coordinates: tuple[ResolvedCoordinate, ...],
+    ) -> tuple[ResolvedCoordinate, ...]:
+        """Collapse duplicate disclosures without hiding real conflicts.
+
+        Some filings repeat the same total across adjacent typed subtables.
+        Table ids and source lines differ, but the material coordinate and
+        normalized value are identical. Treating those copies as conflicting
+        makes a source-verified answer impossible. Values, periods, paths,
+        units, statuses, or document versions that differ remain separate and
+        therefore continue to fail closed as ambiguous.
+        """
+
+        equivalent: dict[tuple, ResolvedCoordinate] = {}
+        for coordinate in coordinates:
+            cell = coordinate.cell
+            identity = coordinate.identity
+            key = (
+                identity.document_version_id,
+                identity.row_path,
+                identity.column_path,
+                identity.period,
+                identity.position,
+                identity.measure,
+                identity.unit,
+                identity.value_status,
+                cell.normalized_value,
+                cell.scaled_value,
+            )
+            current = equivalent.get(key)
+            if (
+                current is None
+                or coordinate.table.source_locator
+                < current.table.source_locator
+            ):
+                equivalent[key] = coordinate
+        return tuple(equivalent.values())
 
     def _resolve_implicit_aggregation(
         self,

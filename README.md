@@ -1,14 +1,14 @@
-# TRADINGWEB / 越股小潘
+# AICHAT_STOCK
 
-Vietnam market analytics website backed by the CLAW canonical PostgreSQL database.
+Development workspace for a custom Vietnam market analytics application.
 
 ## Active Runtime
 
 - Backend: Django REST Framework
-- Data source: CLAW canonical DB through `backend/clawdata/`
+- Data access: Django data adapters under `backend/clawdata/`
 - Frontend: React, TypeScript, Vite
-- Local DB access: SSH tunnel `127.0.0.1:15432 -> VPS 127.0.0.1:5432`
-- Production domain: `trading.panvnstock.com`
+- Local DB access: development-only PostgreSQL configured through `.env`
+- Production target: none; the inherited production setup is archived
 
 ## Repository Layout
 
@@ -21,8 +21,8 @@ backend/
   core/            Health, exchange rates, pagination, exceptions
   userdata/        Watchlist/history/saved-filter APIs
 frontend/          React/Vite application
-deploy/direct/     Direct VPS systemd and Nginx files
-docs/              Active contracts, audits, and deployment notes
+docs/              Active contracts, audits, and development notes
+legacy/archived_production_2026-08-21/  Inactive inherited production setup
 legacy/archived_scaffold/  Archived scaffold files for later review
 ```
 
@@ -36,22 +36,19 @@ Full runbook (tunnel tips, first-time deps, AI optional, troubleshooting):
 #    .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 #    .\.venv\Scripts\python.exe -m pip install -e backend\vendor\tradingagents
 
-# 1) SSH tunnel to VPS Postgres (keep open; bind IPv4)
-ssh -N -L 127.0.0.1:15432:127.0.0.1:5432 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 nick-claw1
-
-# 2) Backend (repo-root .env, POSTGRES_PORT=15432)
+# 1) Backend (repo-root .env points to a development-only database)
 .\.venv\Scripts\python.exe backend\manage.py runserver 127.0.0.1:8000
 
-# 3) Frontend
+# 2) Frontend
 cd frontend
 npm.cmd run dev -- --host 127.0.0.1 --port 5173
 ```
 
 Open: http://127.0.0.1:5173/
 
-Production deploy: GitHub Actions **Deploy Direct VPS** (`deploy-prod.yml`).
-See [`docs/DIRECT_VPS_DEPLOY.md`](docs/DIRECT_VPS_DEPLOY.md) (includes manual
-rsync fallback when Actions is unavailable).
+There is no active production deployment workflow. The inherited VPS setup is
+preserved under
+[`legacy/archived_production_2026-08-21/`](legacy/archived_production_2026-08-21/README.md).
 
 ## Verification
 
@@ -65,4 +62,7 @@ npm.cmd run build
 
 ## Legacy Archive
 
-Old scaffold files are archived under `legacy/archived_scaffold/`. They are not part of the active runtime and must not be imported by production code.
+Old scaffold files are archived under `legacy/archived_scaffold/`. The inherited
+production deployment is archived under
+`legacy/archived_production_2026-08-21/`. Neither archive is part of the active
+runtime.

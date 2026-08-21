@@ -70,8 +70,14 @@ class ClawdataProfileRepository:
 
 
 class ClawdataCorporateActionRepository:
-    def fetch_history(self, ticker: str, as_of: str, limit: int = 20) -> dict:
-        return fetch_corporate_action_history(ticker, as_of, limit)
+    def fetch_history(self, ticker: str, as_of: str, limit: int = 20, *, action_types: tuple[str, ...] = (), fetch_all: bool = False) -> dict:
+        payload = fetch_corporate_action_history(ticker, as_of, limit)
+        rows = payload.get("rows") or []
+        if action_types:
+            rows = [row for row in rows if row.get("action_type") in action_types]
+        payload["rows"] = rows
+        payload["complete"] = bool(fetch_all and len(rows) < limit)
+        return payload
 
 
 class ClawdataFactorRankingRepository:

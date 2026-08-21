@@ -161,11 +161,13 @@ class LocalFixtureProfileRepository:
 
 
 class LocalFixtureCorporateActionRepository:
-    def fetch_history(self, ticker: str, as_of: str, limit: int = 20) -> dict[str, Any]:
+    def fetch_history(self, ticker: str, as_of: str, limit: int = 20, *, action_types: tuple[str, ...] = (), fetch_all: bool = False) -> dict[str, Any]:
         if ticker != "FPT":
             return {"ok": False, "rows": []}
         rows = [{"action_id": "fixture-1", "action_type": "cash_dividend", "event_title": "Trả cổ tức bằng tiền", "event_title_i18n": {"vi": "Trả cổ tức bằng tiền", "en": "Cash dividend payment", "zh-CN": "派发现金股息", "zh-TW": "派發現金股利"}, "exright_date": "2026-06-10", "cash_amount_vnd": "1000", "source": "local_fixture.corporate_action", "parse_status": "parsed", "parser_version": "fixture-v1", "parse_confidence": "1", "translation_status": "verified"}]
-        return {"ok": True, "ticker": ticker, "as_of": as_of, "rows": rows[:limit], "source": "local_fixture.corporate_action", "future_events_included": False}
+        if action_types:
+            rows = [row for row in rows if row.get("action_type") in action_types]
+        return {"ok": True, "ticker": ticker, "as_of": as_of, "rows": rows[:limit], "source": "local_fixture.corporate_action", "future_events_included": False, "complete": False}
 
 
 class LocalFixtureFactorRankingRepository:

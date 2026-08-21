@@ -13,6 +13,18 @@ DEBUG = True
 AI_CHAT_V2_ENABLED = True
 AI_CHAT_LOCAL_FIXTURES = True
 AI_CHAT_V2_ASYNC_EXECUTION = False
+# Local browser acceptance may exercise the gated R2 document path against a
+# disposable, source-verified corpus in this SQLite database. Production keeps
+# its stricter entitlement gate and never imports this settings module.
+AI_CHAT_R2_DOCUMENT_ENABLED = (
+    os.getenv("AI_CHAT_R2_DOCUMENT_ENABLED", "true").casefold()
+    in {"1", "true", "yes", "on"}
+)
+AI_CHAT_R2_ALLOWED_PLANS = ("free", "premium", "enterprise", "internal")
+AI_KNOWLEDGE_CORPUS_ID = os.getenv(
+    "AI_KNOWLEDGE_CORPUS_ID",
+    "vn100-r2-local-pilot-20260821-v1",
+)
 DATABASES["default"] = {
     "ENGINE": "django.db.backends.sqlite3",
     "NAME": os.getenv("AI_CHAT_LOCAL_DB", os.path.join(os.getenv("TEMP", r"C:\tmp"), "tradingweb-ai-chat-e2e.sqlite3")),

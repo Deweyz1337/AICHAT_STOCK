@@ -16,10 +16,10 @@ from ai_chat.application.catalog import get_capability, public_catalog, public_s
 from ai_chat.application.authorization import authenticated_context
 from ai_chat.application.executor import (
     DeterministicExecutor,
-    is_document_explanation_request,
 )
 from ai_chat.application.factory import build_chat_service
 from ai_chat.application.localization import normalize_locale
+from ai_chat.application.routing import automatic_route_planner, EntityResolver
 from ai_chat.application.service import ChatApplicationService
 from ai_chat.domain.contracts import AuthorizationContext, TurnRequest
 from ai_chat.infrastructure.admission import DjangoCacheAdmission
@@ -293,15 +293,17 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
         auth = await _auth_context(request)
     except PermissionError:
         return JsonResponse({"error": {"code": "UNAUTHENTICATED"}}, status=401)
-    document_requested = turn_request.capability_id == "document_explanation" or (
+    route = automatic_route_planner.plan(
+        turn_request,
+        has_ticker=bool(
+            turn_request.ticker
+            or EntityResolver().resolve_tickers(turn_request.text)
+        ),
+    )
+    document_requested = (
         getattr(settings, "AI_CHAT_R2_DOCUMENT_ENABLED", False)
-        and is_document_explanation_request(
-            turn_request.text,
-            has_ticker=bool(
-                turn_request.ticker
-                or DeterministicExecutor._extract_tickers(turn_request.text)
-            ),
-        )
+        and route.route_id == "R2"
+        and not route.requires_ticker
     )
     if (
         document_requested
