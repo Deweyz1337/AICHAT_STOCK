@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest, ExecutionPlan
 from ai_chat.domain.intent import (
     financial_document_metadata_obligations,
     narrow_metric_obligations,
@@ -42,6 +42,8 @@ from ai_chat.application.data_authority import (
 from ai_chat.application.routing import (
     automatic_route_planner,
     EntityResolver,
+    AutomaticRoutePlanner,
+    CoverageResolver,
 )
 
 
@@ -92,10 +94,14 @@ class DeterministicExecutor:
         universe = getattr(financial_repository, "ticker_universe", None)
         configured_universe = universe if callable(universe) else getattr(financial_repository, "_ticker_overrides", {}).keys()
         self._entities = EntityResolver(configured_universe or None)
+        document_probe = getattr(document_repository, "probe_coverage", None)
+        self._route_planner = AutomaticRoutePlanner(
+            CoverageResolver(document_probe if callable(document_probe) else None, getattr(document_repository, "corpus_id", None))
+        )
 
-    def execute(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
+    def execute(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None) -> Answer:
         locale = request.locale or auth.locale
-        answer = self._execute_canonical(request, auth)
+        answer = self._execute_canonical(request, auth, execution_plan=execution_plan)
         education = self._education.resolve(request.text, locale)
         if (
             answer.capability_id not in {"stable_education", "document_explanation"}
@@ -107,7 +113,7 @@ class DeterministicExecutor:
             answer = self._compose_education(answer, education)
         return localize_answer(answer, locale)
 
-    def _execute_canonical(self, request: TurnRequest, auth: AuthorizationContext) -> Answer:
+    def _execute_canonical(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None) -> Answer:
         text = request.text.strip()
         lowered = text.casefold()
         if request.capability_id == "screener":
@@ -130,11 +136,33 @@ class DeterministicExecutor:
             education_tokens = self._education.registry.ticker_tokens(education_resolution.topic_ids)
             tickers = [item for item in tickers if item not in education_tokens]
         ticker = tickers[0] if tickers else None
-        route = automatic_route_planner.plan(
-            request,
-            has_ticker=bool(ticker),
-        )
-        if route.route_id == "R2" and not route.requires_ticker:
+        route = self._route_planner.plan(request, has_ticker=bool(ticker)) if execution_plan is None else None
+        effective_plan = execution_plan or route.execution_plan
+        if execution_plan is not None:
+            selected = tuple(execution_plan.steps)
+            route_id = "R2" if any(step.route_id == "R2" for step in selected) else (selected[0].route_id if selected else "R1")
+            requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker
+        elif effective_plan is not None:
+            selected = tuple(effective_plan.steps)
+            route_id = "R2" if any(step.route_id == "R2" for step in selected) else (selected[0].route_id if selected else "R1")
+            requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker
+        else:
+            route_id, requires_ticker = route.route_id, route.requires_ticker
+        if effective_plan is not None and any(candidate.route_id == "R2" and candidate.coverage == "none" for candidate in effective_plan.candidates):
+            return Answer(
+                state="insufficient",
+                capability_id="document_explanation",
+                text="Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+                degradation="insufficient_data",
+            )
+        if effective_plan is not None and any(step.route_id in {"R3", "R4"} for step in effective_plan.steps):
+            return Answer(
+                state="out_of_scope",
+                capability_id=request.capability_id or "unknown",
+                text="Capability nghiên cứu/quan hệ chưa được bật trong runtime này.",
+                degradation="capability_clarification",
+            )
+        if route_id == "R2" and not requires_ticker:
             document_answer = self._execute_document(text, ticker, auth)
             # The compiler may produce an education obligation alongside the
             # document fact (for example: "ROE là gì và ROE của OCB...").
@@ -142,7 +170,7 @@ class DeterministicExecutor:
             if education_resolution.topic_ids and has_education_explanation_request(text):
                 document_answer = self._compose_education(document_answer, education_resolution)
             return document_answer
-        if route.route_id == "R2" and route.requires_ticker:
+        if route_id == "R2" and requires_ticker:
             return Answer(
                 state="out_of_scope",
                 capability_id="document_explanation",
@@ -443,12 +471,25 @@ class DeterministicExecutor:
     def _compose_education(self, structured: Answer, resolution: EducationResolution) -> Answer:
         structured = localize_answer(structured, resolution.locale)
         education = self._education.to_answer(resolution)
+        claims = list(structured.claims)
+        seen_claims = {repr(claim) for claim in claims}
+        for claim in education.claims:
+            key = repr(claim)
+            if key not in seen_claims:
+                seen_claims.add(key)
+                claims.append(claim)
+        evidence = list(structured.evidence)
+        seen_evidence = {receipt.evidence_id for receipt in evidence}
+        for receipt in education.evidence:
+            if receipt.evidence_id not in seen_evidence:
+                seen_evidence.add(receipt.evidence_id)
+                evidence.append(receipt)
         return Answer(
             state=structured.state,
             capability_id=structured.capability_id,
             text=f"{resolution.text}\n\n{structured.text}",
-            claims=(*structured.claims, *education.claims),
-            evidence=(*structured.evidence, *education.evidence),
+            claims=tuple(claims),
+            evidence=tuple(evidence),
             degradation=structured.degradation,
         )
 

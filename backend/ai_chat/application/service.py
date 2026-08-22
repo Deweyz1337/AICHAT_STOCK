@@ -7,6 +7,7 @@ from ai_chat.application.routing import AutomaticRoutePlanner, CoverageResolver,
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
 from ai_chat.domain.contracts import AuthorizationContext, TurnRequest
 from dataclasses import replace
+import inspect
 
 
 class ChatApplicationService:
@@ -59,7 +60,16 @@ class ChatApplicationService:
             # in free text is extracted by the executor; inject only a
             # normalized lowercase symbol that the legacy parser would miss.
             legacy_text_tickers = DeterministicExecutor._extract_tickers(turn.input_text)
-            normalized_text_ticker = resolved_tickers[0] if resolved_tickers and not legacy_text_tickers and not (payload_ticker or context.get("ticker")) else (payload_ticker or context.get("ticker"))
+            document_probe_available = callable(getattr(getattr(self.executor, "_document", None), "probe_coverage", None))
+            normalized_text_ticker = (
+                resolved_tickers[0]
+                if resolved_tickers and not legacy_text_tickers and not (payload_ticker or context.get("ticker"))
+                else (
+                    legacy_text_tickers[0]
+                    if document_probe_available and legacy_text_tickers and not (payload_ticker or context.get("ticker"))
+                    else (payload_ticker or context.get("ticker"))
+                )
+            )
             request = TurnRequest(
                 text=turn.input_text,
                 idempotency_key=turn.idempotency_key,
@@ -69,7 +79,19 @@ class ChatApplicationService:
                 known_as_of=payload.get("known_as_of"),
                 locale=payload.get("locale"),
             )
-            route = self.route_planner.plan(
+            planner = self.route_planner
+            document_probe = getattr(getattr(self.executor, "_document", None), "probe_coverage", None)
+            if callable(document_probe):
+                def probe(obligation):
+                    try:
+                        return document_probe(obligation, tenant_key=auth.tenant_key)
+                    except TypeError:
+                        return document_probe(obligation)
+                planner = AutomaticRoutePlanner(CoverageResolver(
+                    probe,
+                    getattr(getattr(self.executor, "_document", None), "corpus_id", None),
+                ))
+            route = planner.plan(
                 request,
                 has_ticker=bool(request.ticker or text_tickers),
             )
@@ -86,7 +108,11 @@ class ChatApplicationService:
                     "ENTITLEMENT_REQUIRED",
                     "document_explanation_not_available_for_service_plan",
                 )
-            answer = self.executor.execute(request, auth)
+            execute_parameters = inspect.signature(self.executor.execute).parameters
+            if "execution_plan" in execute_parameters:
+                answer = self.executor.execute(request, auth, execution_plan=route.execution_plan)
+            else:
+                answer = self.executor.execute(request, auth)
             if route.execution_plan is not None:
                 answer = replace(
                     answer,

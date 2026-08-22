@@ -297,6 +297,7 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
         turn_request,
         has_ticker=bool(
             turn_request.ticker
+            or DeterministicExecutor._extract_tickers(turn_request.text)
             or EntityResolver().resolve_tickers(turn_request.text)
         ),
     )
