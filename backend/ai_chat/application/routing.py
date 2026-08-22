@@ -11,10 +11,6 @@ from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionSte
 DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "bao cao tai chinh", "bctc", "financial statements", "notes to")
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
 _TICKER_RE = re.compile(r"(?<!\w)([A-Za-z]{2,5})(?!\w)")
-# Bounded candidate registry used only when no live company-universe adapter is
-# available (for example, the HTTP admission path). It is a registry of valid
-# symbols, not a growing acronym/stop-word blacklist.
-DEFAULT_TICKER_UNIVERSE = frozenset({"ACB", "FPT", "HPG", "VNM", "TCB", "OCB", "MSN", "MWG", "SAB", "VPB", "VIC", "VCB", "VHM", "SSI", "MBB"})
 
 
 def _fold(value: str) -> str:
@@ -24,7 +20,10 @@ def _fold(value: str) -> str:
 
 class InputNormalizer:
     def __init__(self, universe: Callable[[], set[str]] | set[str] | None = None, *, legacy_uppercase: bool = False):
-        self._universe = DEFAULT_TICKER_UNIVERSE if universe is None else universe
+        # Production must inject the live company universe.  An empty fallback
+        # intentionally resolves only explicit request.ticker values and does
+        # not guess lowercase words from a hardcoded symbol list.
+        self._universe = universe or ()
         self._legacy_uppercase = legacy_uppercase
 
     def text(self, value: str) -> str:
@@ -36,7 +35,12 @@ class InputNormalizer:
         return tuple(token.upper() for token in matches if token.upper() in universe or (self._legacy_uppercase and token.isupper()))
 
     def _known_universe(self) -> set[str]:
-        source = self._universe() if callable(self._universe) else self._universe
+        try:
+            source = self._universe() if callable(self._universe) else self._universe
+        except Exception:
+            # Universe lookup is an optional enrichment; never turn a normal
+            # chat request into a 500 when the backing symbol DB is unavailable.
+            source = ()
         return {str(item).upper() for item in (source or ())}
 
 
@@ -59,9 +63,10 @@ class ObligationCompiler:
         if corporate:
             actions = ("cash_dividend", "stock_dividend") if any(token in lowered for token in ("co tuc", "cổ tức")) else ()
             obligations.append(Obligation("corporate-action-1", "corporate_action", tickers, operation="history", evidence_requirement="structured", action_types=actions, fetch_all=any(token in lowered for token in ("toan bo", "toàn bộ", "lich su", "lịch sử"))))
-        if not corporate and self._looks_structured(lowered):
+        document_obligation = self._looks_document(lowered)
+        if not corporate and self._looks_structured(lowered) and not document_obligation:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, concept_id=self._concept(lowered), evidence_requirement="structured"))
-        if self._looks_document(lowered):
+        if document_obligation:
             obligations.append(Obligation("document-1", "document_fact", tickers, concept_id=self._concept(lowered), operation="coordinate", evidence_requirement="document", period=self._period(text)))
         if not obligations:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, evidence_requirement="structured"))
@@ -126,12 +131,23 @@ class AutomaticRoutePlanner:
         if request.capability_id:
             descriptor = get_capability(request.capability_id)
             route_id = descriptor.release_train if descriptor else "R1"
-            return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", request.capability_id == "document_explanation" and not has_ticker)
+            if request.capability_id == "document_explanation":
+                obligations = self.compiler.compile(request, tickers=self.entities.resolve_tickers(request.text, request.ticker))
+                document = next((item for item in obligations if item.kind == "document_fact"), Obligation("document-1", "document_fact", self.entities.resolve_tickers(request.text, request.ticker), operation="coordinate", evidence_requirement="document"))
+                candidate = self.coverage.candidates(document)[0]
+                plan = ExecutionPlan("coverage-first-v1", "explicit_debug", (document,), (ExecutionStep("step-1", document.obligation_id, "R2", "document_explanation"),), (candidate,), confidence=0.9, corpus_snapshot=self.coverage.corpus_snapshot)
+                return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", not has_ticker, plan)
+            if route_id in {"R3", "R4"}:
+                document = Obligation("gated-1", "research" if route_id == "R4" else "relationship")
+                candidate = self.coverage.candidates(document)[0]
+                plan = ExecutionPlan("coverage-first-v1", "explicit_debug", (document,), (ExecutionStep("step-1", document.obligation_id, route_id, request.capability_id),), (candidate,), confidence=0.0)
+                return RouteDecision(route_id, request.capability_id, "runtime_gated", "explicit", False, plan)
+            return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", False)
         tickers = self.entities.resolve_tickers(request.text, request.ticker)
         obligations = self.compiler.compile(request, tickers=tickers)
         candidates = tuple(candidate for obligation in obligations for candidate in self.coverage.candidates(obligation))
         selected = tuple(next(candidate for candidate in candidates if candidate.obligation_id == obligation.obligation_id) for obligation in obligations)
-        clarification = "Cần mã cổ phiếu cụ thể để xác định tài liệu cần tra cứu." if any(c.route_id == "R2" for c in selected) and not tickers else None
+        clarification = "Cần mã cổ phiếu cụ thể để xác định tài liệu cần tra cứu." if any(c.route_id == "R2" for c in selected) and not has_ticker else None
         steps = tuple(ExecutionStep(f"step-{index}", obligation.obligation_id, candidate.route_id, candidate.capability_id) for index, (obligation, candidate) in enumerate(zip(obligations, selected), 1))
         plan = ExecutionPlan("coverage-first-v1", "automatic", obligations, steps, selected, clarification, 0.9, corpus_snapshot=self.coverage.corpus_snapshot)
         first = next((candidate for candidate in selected if candidate.route_id == "R2"), selected[0])

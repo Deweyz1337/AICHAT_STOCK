@@ -12,6 +12,7 @@ from clawdata.chat_extended_facts import (
     fetch_valuation_snapshot,
 )
 from clawdata.queries import DailyCandleParams, StockOverviewParams, fetch_chat_stock_screen, fetch_daily_candles
+from django.db import connection
 
 
 class ClawdataFinancialRepository:
@@ -22,6 +23,12 @@ class ClawdataFinancialRepository:
 
     def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict:
         return fetch_financial_facts(ticker, metric_keys, as_of)
+
+    def ticker_universe(self) -> set[str]:
+        """Read the live symbol universe; no application-level ticker list."""
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT DISTINCT symbol FROM equity_core.stock_profile WHERE symbol IS NOT NULL")
+            return {str(row[0]).upper() for row in cursor.fetchall()}
 
 
 class ClawdataMarketRepository:
@@ -71,13 +78,13 @@ class ClawdataProfileRepository:
 
 class ClawdataCorporateActionRepository:
     def fetch_history(self, ticker: str, as_of: str, limit: int = 20, *, action_types: tuple[str, ...] = (), fetch_all: bool = False) -> dict:
-        payload = fetch_corporate_action_history(ticker, as_of, limit)
-        rows = payload.get("rows") or []
-        if action_types:
-            rows = [row for row in rows if row.get("action_type") in action_types]
-        payload["rows"] = rows
-        payload["complete"] = bool(fetch_all and len(rows) < limit)
-        return payload
+        return fetch_corporate_action_history(
+            ticker,
+            as_of,
+            limit,
+            action_types=action_types,
+            fetch_all=fetch_all,
+        )
 
 
 class ClawdataFactorRankingRepository:

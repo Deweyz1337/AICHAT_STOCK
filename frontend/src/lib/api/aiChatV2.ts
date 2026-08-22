@@ -142,6 +142,7 @@ export interface ChatV2Turn {
         text: string
         claims?: Record<string, unknown>[]
         degradation?: string | null
+        routing?: { selected_routes?: unknown; [key: string]: unknown }
     } | null
     error: { code: string; message?: string } | null
     evidence: ChatV2Evidence[]

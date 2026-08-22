@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime
 
 from django.conf import settings
 
@@ -488,6 +488,69 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             locale=auth.locale,
         )
         return self._answer(grounded)
+
+    def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
+        """Check published typed-table coverage without executing or composing claims."""
+        ticker = (obligation.entities or (None,))[0]
+        if not ticker:
+            return False
+        concept_terms = {
+            "loans": "dư nợ cho vay khách hàng",
+            "cash": "tiền mặt",
+            "receivables": "khoản phải thu",
+            "inventory": "hàng tồn kho",
+        }
+        concept_id = str(obligation.concept_id or "")
+        if concept_id not in concept_terms:
+            return None
+        query = concept_terms[concept_id]
+        if obligation.period:
+            query = f"{query} {obligation.period}"
+        planning = self.planner.plan(
+            query,
+            QueryPlanningContext(ticker=str(ticker).upper(), report_type="", locale="vi"),
+        )
+        if planning.clarification_required or not planning.table_families:
+            return False
+        period_end = None
+        raw_period = str(obligation.period or "")
+        if not raw_period:
+            return None
+        if re.fullmatch(r"20\d{2}", raw_period):
+            # A year-only request does not identify an exact filing period.
+            return False
+        else:
+            period_end = None
+        for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
+            if period_end is not None:
+                break
+            try:
+                period_end = datetime.strptime(raw_period, fmt).date()
+                break
+            except ValueError:
+                continue
+        filters = RetrievalFilter(
+            tenant_key=tenant_key,
+            corpus_id=self.corpus_id,
+            ticker=str(ticker).upper(),
+            period_end=period_end,
+            answer_eligible_only=True,
+            section_types=("financial_note_table",),
+        )
+        primary_family = {
+            "loans": "loans_and_credit_quality",
+            "cash": "cash_and_cash_equivalents",
+            "receivables": "receivables",
+            "inventory": "inventory",
+        }.get(str(obligation.concept_id or ""))
+        families = (primary_family,) if primary_family else candidate_table_families(planning.table_families)
+        tables = self.repository.iter_typed_tables(
+            filters,
+            limit=1,
+            table_families=families,
+            table_title_terms=planning.table_title_terms,
+        )
+        return bool(tables)
 
     @staticmethod
     def _answer(grounded) -> Answer:

@@ -13,7 +13,7 @@ import {
     type ChatV2Turn,
     type ChatV2Locale,
 } from '../api/aiChatV2'
-import { routeForCapability } from '../aiChatRouting'
+import { routeForCapability, routesForRoutingMetadata, type ChatRoute } from '../aiChatRouting'
 
 export interface ChatV2Message {
     id: string
@@ -22,7 +22,8 @@ export interface ChatV2Message {
     status: 'streaming' | 'completed' | 'failed' | 'cancelled'
     evidence: ChatV2Evidence[]
     degradation: string | null
-    routeId: 'R1' | 'R2' | 'R4' | null
+    routeId: string | null
+    routes: ChatRoute[]
 }
 
 interface ChatV2Error {
@@ -75,6 +76,8 @@ function messageStatusFromTurn(turn: ChatV2Turn): ChatV2Message['status'] {
 }
 
 function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status']): ChatV2Message {
+    const routes = routesForRoutingMetadata(turn.answer?.routing)
+    const fallback = routeForCapability(turn.answer?.capability_id || turn.capability_id)
     return {
         id: turn.turn_id,
         role: 'assistant',
@@ -82,7 +85,8 @@ function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status']): Cha
         status,
         evidence: turn.evidence,
         degradation: turn.answer?.degradation || null,
-        routeId: routeForCapability(turn.answer?.capability_id || turn.capability_id),
+        routeId: routes.length ? routes.join('+') : fallback,
+        routes,
     }
 }
 
@@ -96,6 +100,7 @@ function messagesFromTurns(turns: ChatV2Turn[]): ChatV2Message[] {
             evidence: [],
             degradation: null,
             routeId: null,
+            routes: [],
         },
         messageFromTurn(turn, messageStatusFromTurn(turn)),
     ])
@@ -307,6 +312,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                             evidence: [],
                             degradation: null,
                             routeId: null,
+                            routes: [],
                         }, messageFromTurn(recoveryTurn!, messageStatusFromTurn(recoveryTurn!))])
                     }
                 }
@@ -380,6 +386,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
         setError(null)
         const userMessage: ChatV2Message = {
             id: `user-${requestId()}`, role: 'user', text: normalized, status: 'completed', evidence: [], degradation: null, routeId: null,
+            routes: [],
         }
         setMessages((current) => [...current, userMessage])
         let assistantTurnId: string | null = null
@@ -440,6 +447,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                             evidence: [],
                             degradation: null,
                             routeId: null,
+                            routes: [],
                         })
                 }
                 setError(asChatError(cause))

@@ -50,7 +50,7 @@ def fetch_valuation_snapshot(ticker: str, as_of: str) -> dict[str, Any]:
     with connection.cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
-            """
+            f"""
             SELECT symbol, trading_date, market_cap, pe_ttm, pb, ps,
                    book_value_per_share, outstanding_shares, free_float_rate,
                    foreign_pct
@@ -131,12 +131,13 @@ def fetch_company_profile(ticker: str) -> dict[str, Any] | None:
     return item
 
 
-def fetch_corporate_action_history(ticker: str, as_of: str, limit: int = 20) -> dict[str, Any]:
-    limit = max(1, min(int(limit), 50))
+def fetch_corporate_action_history(ticker: str, as_of: str, limit: int = 20, *, action_types: tuple[str, ...] = (), fetch_all: bool = False) -> dict[str, Any]:
+    limit = max(1, min(int(limit), 500))
+    type_clause = "AND ca.action_type = ANY(%s)" if action_types else ""
     with connection.cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
-            """
+            f"""
             SELECT ca.action_id, ca.action_type, ca.event_code, ca.event_name, ca.event_title,
                    ti.event_title_vi, ti.title_en, ti.title_zh_cn, ti.title_zh_tw,
                    ti.translation_id, ti.confidence AS translation_confidence,
@@ -159,11 +160,12 @@ def fetch_corporate_action_history(ticker: str, as_of: str, limit: int = 20) -> 
             WHERE ca.symbol = %s
               AND ca.parse_status = 'parsed'
               AND COALESCE(ca.exright_date, ca.public_date, ca.record_date, ca.payment_or_issue_date) <= %s
+              {type_clause}
             ORDER BY COALESCE(ca.exright_date, ca.public_date, ca.record_date, ca.payment_or_issue_date) DESC,
                      ca.action_id DESC
             LIMIT %s
             """,
-            [ticker.upper(), as_of, limit],
+            ([ticker.upper(), as_of, list(action_types), limit] if action_types else [ticker.upper(), as_of, limit]),
         )
         columns = [col[0] for col in cursor.description]
         raw_rows = [dict(zip(columns, row)) for row in cursor.fetchall()]
@@ -186,6 +188,7 @@ def fetch_corporate_action_history(ticker: str, as_of: str, limit: int = 20) -> 
         "ok": bool(rows), "ticker": ticker.upper(), "as_of": as_of, "rows": rows,
         "source": "tradingweb_events.corporate_action_normalized,tradingweb_ref.company_event_title_i18n",
         "future_events_included": False,
+        "complete": bool(fetch_all and len(rows) < limit),
     }
 
 
