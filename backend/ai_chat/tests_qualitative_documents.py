@@ -1,0 +1,246 @@
+from types import SimpleNamespace
+
+from django.test import SimpleTestCase
+
+from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter
+from ai_chat.application.routing import ObligationCompiler
+from ai_chat.application.routing import AutomaticRoutePlanner
+from ai_chat.domain.contracts import TurnRequest
+from ai_chat.domain.contracts import AuthorizationContext
+
+
+class _Repo:
+    def __init__(self, content):
+        self.content = content
+        self.filters = []
+
+    def search_text(self, query, filters, *, limit=20):
+        self.filters.append((query, filters))
+        if query.casefold() in self.content.casefold():
+            return (SimpleNamespace(
+                chunk_id="chunk-1", document_version_id="sha256:v1", ticker="ACB",
+                period_end="2025-12-31", page_start=4, page_end=4,
+                content=self.content,
+            ),)
+        return ()
+
+
+class QualitativeDocumentAdapterTests(SimpleTestCase):
+    auth = AuthorizationContext("tenant-a", "user-a")
+
+    def test_board_roster_stops_before_executive_and_supervisory_sections(self):
+        repo = _Repo(
+            "## Hội đồng quản trị\n- Ông Nguyễn Văn A — Chủ tịch\n\n"
+            "## Ban Tổng Giám đốc\n- Bà Trần B — Tổng giám đốc\n\n"
+            "## Ban kiểm soát\n- Ông C — Trưởng ban"
+        )
+        answer = ExtractiveDocumentAdapter(repo, corpus_id="c").answer(
+            "Hội đồng quản trị của ACB gồm những ai?", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual(answer.state, "full")
+        self.assertIn("Nguyễn Văn A", answer.text)
+        self.assertNotIn("Trần B", answer.text)
+        self.assertEqual(answer.evidence[0].metadata["extractor"], "qualitative-extractive/v1")
+
+    def test_unknown_qualitative_intent_fails_closed(self):
+        answer = ExtractiveDocumentAdapter(_Repo("irrelevant"), corpus_id="c").answer(
+            "Một thông tin bất kỳ của ACB?", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual(answer.state, "insufficient")
+
+    def test_scope_filter_carries_tenant_and_period(self):
+        repo = _Repo("Địa chỉ trụ sở chính: 10 ABC")
+        ExtractiveDocumentAdapter(repo, corpus_id="c").answer(
+            "Địa chỉ ACB theo BCTC năm 2025", ticker="ACB", auth=self.auth
+        )
+        self.assertTrue(repo.filters)
+        self.assertEqual(repo.filters[0][1].tenant_key, "tenant-a")
+        self.assertEqual(repo.filters[0][1].period_end.isoformat(), "2025-12-31")
+
+    def test_all_registered_intents_are_document_requests(self):
+        compiler = ObligationCompiler()
+        for question in (
+            "HĐQT của ACB gồm ai", "Ban Tổng Giám đốc ACB gồm ai", "Ban kiểm soát ACB gồm ai",
+            "người đại diện theo pháp luật ACB", "đơn vị kiểm toán ACB",
+            "ý kiến kiểm toán ACB", "công ty con của ACB", "cổ đông ACB",
+            "địa chỉ ACB", "chính sách kế toán ACB", "bên liên quan ACB",
+        ):
+            obligations = compiler.compile(TurnRequest(question, "x"), tickers=("ACB",))
+            self.assertEqual(obligations[-1].kind, "document_fact", question)
+
+    def test_annual_table_and_latest_matching_period(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                return (
+                    SimpleNamespace(chunk_id="old", document_version_id="v-old", period_end="2024-12-31", page_start=1, page_end=1, content="| Hội đồng quản trị | Thành viên |\n|---|---|\n| Ông Nguyễn Văn Cũ | Chủ tịch |"),
+                    SimpleNamespace(chunk_id="new", document_version_id="v-new", period_end="2025-12-31", page_start=2, page_end=2, content="| Hội đồng quản trị | Thành viên |\n|---|---|\n| Ông Nguyễn Văn Mới | Chủ tịch |\n| Ban kiểm soát | Trưởng ban |"),
+                )
+        answer = ExtractiveDocumentAdapter(Repo(), corpus_id="c").answer(
+            "HĐQT của ACB gồm ai?", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual({item.metadata["period_end"] for item in answer.evidence}, {"2025-12-31"})
+        self.assertNotIn("Ban kiểm soát", answer.text)
+        self.assertEqual(answer.evidence[0].metadata["offset_end"], answer.evidence[0].metadata["offset_start"] + len(answer.evidence[0].metadata["quote"]))
+
+    def test_auditor_and_opinion_are_separate(self):
+        from ai_chat.application.qualitative_documents import resolve_intent
+        self.assertEqual(resolve_intent("đơn vị kiểm toán ACB").concept_id, "auditor")
+        self.assertEqual(resolve_intent("ý kiến kiểm toán ACB").concept_id, "audit_opinion")
+
+    def test_acb_like_company_information_table_ignores_toc_and_uses_address_synonym(self):
+        content = (
+            "| NỘI DUNG | TRANG |\n|---|---|\n| Hội đồng quản trị | 5 |\n\n"
+            "| **Giấy phép hoạt động** | 123/GP |\n"
+            "| **Hội đồng quản trị** | Ông A - Chủ tịch |\n"
+            "| **Ban kiểm soát** | Bà B - Trưởng ban |\n"
+            "| **Ban Tổng Giám đốc** | Ông C - Tổng giám đốc |\n"
+            "| **Người đại diện theo pháp luật** | Ông A |\n"
+            "| **Trụ sở chính** | 10 Lê Lợi, Hà Nội |\n"
+            "| **Kiểm toán viên** | Công ty TNHH KPMG |"
+        )
+        repo = _Repo(content)
+        adapter = ExtractiveDocumentAdapter(repo, corpus_id="c")
+        answer = adapter.answer("địa chỉ ACB", ticker="ACB", auth=self.auth)
+        self.assertEqual(answer.state, "full")
+        self.assertIn("Trụ sở chính", answer.text)
+        self.assertNotIn("Giấy phép", answer.text)
+        self.assertNotIn("Hội đồng quản trị", answer.text)
+        self.assertNotIn("NỘI DUNG", answer.text)
+
+        auditor = adapter.answer("đơn vị kiểm toán ACB", ticker="ACB", auth=self.auth)
+        self.assertIn("Kiểm toán viên", auditor.text)
+        self.assertIn("KPMG", auditor.text)
+        self.assertNotIn("Trụ sở", auditor.text)
+
+    def test_new_registry_aliases_route_to_r2_without_bctc_keyword(self):
+        planner = AutomaticRoutePlanner()
+        for question in ("kiểm toán viên của ACB", "trụ sở ACB", "ban điều hành ACB"):
+            decision = planner.plan(TurnRequest(question, "x", ticker="ACB"), has_ticker=True)
+            self.assertEqual(decision.route_id, "R2", question)
+
+    def test_toc_and_narrative_do_not_beat_structured_evidence(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                return (
+                    SimpleNamespace(chunk_id="toc", document_version_id="v", period_end="2025-12-31", page_start=1, page_end=1, content="| NỘI DUNG | TRANG |\n|---|---|\n| Hội đồng quản trị | 5 |"),
+                    SimpleNamespace(chunk_id="narrative", document_version_id="v", period_end="2025-12-31", page_start=2, page_end=2, content="Hội đồng quản trị được đề cập trong báo cáo."),
+                    SimpleNamespace(chunk_id="evidence", document_version_id="v", period_end="2025-12-31", page_start=8, page_end=8, content="| **Hội đồng quản trị** | Ông A - Chủ tịch |\n| Thành viên | Bà B |"),
+                )
+        answer = ExtractiveDocumentAdapter(Repo(), corpus_id="c").answer(
+            "HĐQT ACB", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual(len(answer.evidence), 1)
+        self.assertEqual(answer.evidence[0].evidence_id.split(":")[2], "evidence")
+        self.assertNotIn("NỘI DUNG", answer.text)
+
+    def test_bare_office_column_fails_closed_and_subsidiary_scope_is_exact(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                content = (
+                    "| **Trụ sở** | Hà Nội |\n"
+                    "| **Công ty con** | VNM Subsidiary |\n"
+                    "| **Công ty liên kết** | VNM Associate |"
+                )
+                return (SimpleNamespace(chunk_id=query, document_version_id="v", period_end="2025-12-31", page_start=3, page_end=3, content=content),)
+        adapter = ExtractiveDocumentAdapter(Repo(), corpus_id="c")
+        office = adapter.answer("trụ sở của VNM ở đâu?", ticker="VNM", auth=self.auth)
+        self.assertEqual(office.state, "insufficient")
+        subsidiary = adapter.answer("công ty con của MSN", ticker="MSN", auth=self.auth)
+        self.assertEqual(subsidiary.state, "insufficient")
+        associate = adapter.answer("công ty liên kết của MSN", ticker="MSN", auth=self.auth)
+        self.assertEqual(associate.state, "insufficient")
+
+    def test_subsidiary_and_associate_incidental_mentions_do_not_win(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                return (
+                    SimpleNamespace(chunk_id="related", document_version_id="v", period_end="2025-12-31", page_start=10, page_end=10, content="Giao dịch với Techcombank và các công ty con của Techcombank được trình bày như sau."),
+                    SimpleNamespace(chunk_id="sub-list", document_version_id="v", period_end="2025-12-31", page_start=20, page_end=20, content="## Danh sách công ty con\n| **Công ty con sở hữu trực tiếp** | Tên |\n| **ABC Co** | 100% |"),
+                    SimpleNamespace(chunk_id="assoc-list", document_version_id="v", period_end="2025-12-31", page_start=30, page_end=30, content="## Đầu tư vào các công ty liên kết\n| **Công ty liên kết sở hữu trực tiếp** | Tên |\n| **XYZ Co** | 30% |"),
+                )
+        adapter = ExtractiveDocumentAdapter(Repo(), corpus_id="c")
+        sub = adapter.answer("công ty con MSN", ticker="MSN", auth=self.auth)
+        self.assertEqual(sub.state, "partial")
+        self.assertEqual(sub.evidence[0].evidence_id.split(":")[2], "sub-list")
+        self.assertNotIn("Techcombank", sub.text)
+        assoc = adapter.answer("công ty liên kết MSN", ticker="MSN", auth=self.auth)
+        self.assertEqual(assoc.state, "partial")
+        self.assertEqual(assoc.evidence[0].evidence_id.split(":")[2], "assoc-list")
+        self.assertNotIn("Techcombank", assoc.text)
+
+    def test_conflicting_predicates_do_not_route_to_roster_extractor(self):
+        planner = AutomaticRoutePlanner()
+        for question in (
+            "Lương của tổng giám đốc ACB là bao nhiêu?",
+            "HĐQT ACB sở hữu bao nhiêu cổ phiếu?",
+            "Trách nhiệm của kiểm toán viên ACB là gì?",
+            "HĐQT ACB tại sao thay đổi?",
+            "Thành viên HĐQT ACB từ chức khi nào?",
+        ):
+            decision = planner.plan(TurnRequest(question, "x", ticker="ACB"), has_ticker=True)
+            self.assertNotEqual(decision.route_id, "R2", question)
+
+    def test_conflicting_predicates_cannot_bypass_with_explicit_adapter(self):
+        adapter = ExtractiveDocumentAdapter(
+            _Repo("| Hội đồng quản trị | Ông A | Chủ tịch |"), corpus_id="c"
+        )
+        for question in (
+            "Lương của tổng giám đốc ACB là bao nhiêu?",
+            "HĐQT ACB sở hữu bao nhiêu cổ phiếu?",
+            "HĐQT ACB tại sao thay đổi?",
+            "Thành viên HĐQT ACB từ chức khi nào?",
+        ):
+            answer = adapter.answer(question, ticker="ACB", auth=self.auth)
+            self.assertEqual(answer.state, "insufficient", question)
+            self.assertEqual(answer.degradation, "qualitative_operation_unsupported")
+
+    def test_narrative_mentions_do_not_publish_identity_answers(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                return (
+                    SimpleNamespace(
+                        chunk_id="mention",
+                        document_version_id="v",
+                        period_end="2025-12-31",
+                        page_start=1,
+                        page_end=1,
+                        content=(
+                            "Hội đồng quản trị được đề cập nhưng danh sách "
+                            "thành viên không được trình bày."
+                        ),
+                    ),
+                )
+
+        answer = ExtractiveDocumentAdapter(Repo(), corpus_id="c").answer(
+            "HĐQT ACB gồm ai?", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual(answer.state, "insufficient")
+
+        auditor = ExtractiveDocumentAdapter(
+            _Repo(
+                "## Trách nhiệm của kiểm toán viên\n"
+                "Kiểm toán viên chịu trách nhiệm thực hiện thủ tục kiểm toán."
+            ),
+            corpus_id="c",
+        ).answer("đơn vị kiểm toán ACB", ticker="ACB", auth=self.auth)
+        self.assertEqual(auditor.state, "insufficient")
+
+    def test_roster_role_description_without_person_fails_closed(self):
+        content = (
+            "| **Hội đồng quản trị** | Các thành viên chịu trách nhiệm giám sát |\n"
+            "| **Ban kiểm soát** | Giám sát hoạt động |"
+        )
+        answer = ExtractiveDocumentAdapter(_Repo(content), corpus_id="c").answer(
+            "HĐQT ACB gồm ai?", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual(answer.state, "insufficient")
+
+    def test_roster_description_in_person_cell_fails_closed(self):
+        content = (
+            "| **Hội đồng quản trị** | Chịu trách nhiệm giám sát | Thành viên |\n"
+            "| **Ban kiểm soát** | Giám sát hoạt động | |"
+        )
+        answer = ExtractiveDocumentAdapter(_Repo(content), corpus_id="c").answer(
+            "HĐQT ACB gồm ai?", ticker="ACB", auth=self.auth
+        )
+        self.assertEqual(answer.state, "insufficient")

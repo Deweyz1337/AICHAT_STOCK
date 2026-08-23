@@ -127,7 +127,7 @@ from ai_knowledge.infrastructure.repository import (
     DjangoKnowledgeSearchRepository,
     lexical_query_terms,
 )
-from ai_knowledge.models import KnowledgeDocumentVersion, KnowledgeIngestionJob
+from ai_knowledge.models import AcceptanceStatus, KnowledgeDocumentVersion, KnowledgeIngestionJob
 from ai_knowledge.management.commands.evaluate_knowledge_retrieval import Command as RetrievalEvaluationCommand
 
 
@@ -1400,6 +1400,8 @@ class MarkdownIngestionTests(TestCase):
             corpus_id="vn100-r2-pilot",
             retrieval_accepted=True,
         )
+        first.version.answer_acceptance = AcceptanceStatus.ACCEPTED
+        first.version.save(update_fields=["answer_acceptance"])
         self.service.publish(first.version.version_id)
 
         self.source.write_text(financial_markdown(revenue="200"), encoding="utf-8")
@@ -1409,6 +1411,8 @@ class MarkdownIngestionTests(TestCase):
             corpus_id="vn100-r2-pilot",
             retrieval_accepted=True,
         )
+        second.version.answer_acceptance = AcceptanceStatus.ACCEPTED
+        second.version.save(update_fields=["answer_acceptance"])
         self.service.publish(second.version.version_id)
 
         first.version.refresh_from_db()
@@ -1419,7 +1423,7 @@ class MarkdownIngestionTests(TestCase):
         self.assertEqual(second.version.lifecycle, KnowledgeDocumentVersion.Lifecycle.PUBLISHED)
         self.assertTrue(second.version.is_active)
         self.assertEqual(second.version.chunks.filter(searchable=True).count(), 2)
-        self.assertFalse(is_answer_eligible(second.version))
+        self.assertTrue(is_answer_eligible(second.version))
 
         self.service.soft_delete(second.version.version_id)
         second.version.refresh_from_db()
@@ -1475,6 +1479,8 @@ class MarkdownIngestionTests(TestCase):
             corpus_id="vn100-r2-pilot",
             retrieval_accepted=True,
         )
+        result.version.answer_acceptance = AcceptanceStatus.ACCEPTED
+        result.version.save(update_fields=["answer_acceptance"])
         self.service.publish(result.version.version_id)
         repository = DjangoKnowledgeSearchRepository()
 
@@ -1492,7 +1498,7 @@ class MarkdownIngestionTests(TestCase):
         self.assertEqual(len(visible), 1)
         self.assertEqual(visible[0].page_start, 2)
         self.assertEqual(wrong_tenant, ())
-        self.assertEqual(answer_only, ())
+        self.assertEqual(len(answer_only), 1)
 
     def test_coverage_contract_matches_published_retrieval_version(self):
         result = self.service.ingest(
@@ -1501,6 +1507,8 @@ class MarkdownIngestionTests(TestCase):
             corpus_id="vn100-r2-pilot",
             retrieval_accepted=True,
         )
+        result.version.answer_acceptance = AcceptanceStatus.ACCEPTED
+        result.version.save(update_fields=["answer_acceptance"])
         self.service.publish(result.version.version_id)
         manifest = coverage_manifest()
         manifest["corpus_id"] = "vn100-r2-pilot"

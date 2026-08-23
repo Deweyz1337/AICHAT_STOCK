@@ -26,8 +26,11 @@ class Command(BaseCommand):
         registry_value = options.get("fixture_registry")
         registry = Path(registry_value).resolve() if registry_value else None
         retrieval_accepted = bool(registry and registry.is_file() and fixture_is_accepted(registry, source.name))
-        if options["publish"] and not retrieval_accepted:
-            raise CommandError("publish requires an accepted and source-verified fixture registry entry")
+        if options["publish"]:
+            raise CommandError(
+                "direct publish is disabled; ingest first, review retrieval and answer gates, "
+                "then use publish_knowledge_version"
+            )
 
         service = MarkdownIngestionService(LocalFileSourceReader())
         result = service.ingest(
@@ -37,7 +40,7 @@ class Command(BaseCommand):
             tenant_key=options["tenant_key"],
             retrieval_accepted=retrieval_accepted,
         )
-        version = service.publish(result.version.version_id) if options["publish"] else result.version
+        version = result.version
         self.stdout.write(
             self.style.SUCCESS(
                 f"job={result.job.id} version={version.version_id} created={result.created} "

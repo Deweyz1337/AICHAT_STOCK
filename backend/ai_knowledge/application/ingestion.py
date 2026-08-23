@@ -436,6 +436,8 @@ class MarkdownIngestionService:
             raise IngestionError("mechanical_gate_closed", version_id)
         if version.retrieval_acceptance != AcceptanceStatus.ACCEPTED:
             raise IngestionError("retrieval_gate_closed", version_id)
+        if version.answer_acceptance != AcceptanceStatus.ACCEPTED:
+            raise IngestionError("answer_gate_closed", version_id)
         transition(version, PUBLISHED)
 
         old_versions = list(

@@ -37,6 +37,7 @@ from ai_knowledge.application.typed_query import (
     QueryConstraint,
     QueryPlanningContext,
 )
+from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter, is_qualitative_request
 from ai_knowledge.application.verified_claims import VerifiedClaimLedger
 from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
 
@@ -315,6 +316,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         )
         self.executor = executor or FinancialTableExecutor()
         self.renderer = renderer or GroundedAnswerRenderer()
+        self.qualitative = ExtractiveDocumentAdapter(self.repository, corpus_id=self.corpus_id)
 
     def answer(
         self,
@@ -323,6 +325,11 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         ticker: str,
         auth: AuthorizationContext,
     ) -> Answer:
+        # Qualitative/list/entity facts live in page chunks rather than typed
+        # financial tables. Dispatch them first, while retaining the existing
+        # numeric coordinate path unchanged.
+        if is_qualitative_request(text):
+            return self.qualitative.answer(text, ticker=ticker, auth=auth)
         requested_report_type = _requested_report_type(text)
         requested_consolidation = _requested_consolidation(text)
         plan = self.planner.plan(
