@@ -2,7 +2,7 @@
 
 > **RESEARCH RECORD:** target package, capability ladder and delivery decisions now live in [`BIG_REFACTOR.md`](./BIG_REFACTOR.md) v1.1.
 
-**Trạng thái:** Architecture research record; normative decisions đã được chốt tại [`AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md)<br>
+**Trạng thái:** Architecture research record; normative decisions đã được chốt tại [`AI_CHAT_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_DECISION_AND_TRUST_SPEC.md)<br>
 **Cập nhật:** 2026-07-16  
 **Phạm vi:** AI Chat cho chứng khoán Việt Nam. Không mở rộng phạm vi sang Trading Agents; hai sản phẩm tiếp tục tách độc lập.
 

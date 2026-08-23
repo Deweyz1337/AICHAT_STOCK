@@ -27,8 +27,8 @@ Tài liệu này là **execution plan và target-state architecture**. Nó khôn
 | Tài liệu | Vai trò sau refactor | Trạng thái |
 |---|---|---|
 | `BIG_REFACTOR.md` | Target architecture, product/economic contract, delivery plan | Normative execution source |
-| `AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md` | Hard invariants, authority, evidence, publication, degradation | Normative; ưu tiên khi có xung đột trust/safety |
-| `AI_CHAT_PRODUCTION_GUARANTEE_MATRIX.md` | Typed guarantee/acceptance contracts | Normative contract reference |
+| `AI_CHAT_DECISION_AND_TRUST_SPEC.md` | Hard invariants, authority, evidence, publication, degradation | Normative; ưu tiên khi có xung đột trust/safety |
+| `AI_CHAT_GUARANTEE_MATRIX.md` | Typed guarantee/acceptance contracts | Normative contract reference |
 | `AI_CHAT_QUALITY_EVALUATION.md` | Evaluation protocol và quality release gate | Normative evaluation reference |
 | `docs/GRAPH_RAG/AI_CHAT_GRAPH_RAG_ARCHITECTURE_DECISIONS.md` | Knowledge/GraphRAG storage, ingestion và retrieval ADR | Normative cho project RAG được gate riêng |
 | `AI_CHATBOT_ARCHITECTURE.md` | Inventory kiến trúc/code hiện tại | Historical/current-state reference; không dùng làm target |
@@ -607,7 +607,7 @@ Quy tắc dependency:
 
 ## 4. Domain contracts chuẩn hóa
 
-Không tạo contract đơn giản hơn guarantee matrix. Các contract trong `AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md` và `AI_CHAT_PRODUCTION_GUARANTEE_MATRIX.md` là normative. Runtime mới phải preserve tối thiểu:
+Không tạo contract đơn giản hơn guarantee matrix. Các contract trong `AI_CHAT_DECISION_AND_TRUST_SPEC.md` và `AI_CHAT_GUARANTEE_MATRIX.md` là normative. Runtime mới phải preserve tối thiểu:
 
 ### 4.0 Contract ownership và validation source
 
@@ -1826,8 +1826,8 @@ Nếu một decision thay đổi, tạo ADR mới với rationale, blast radius,
 
 - `docs/AI_TOOLS/AI_CHATBOT_ARCHITECTURE.md`
 - `docs/AI_TOOLS/AI_CHAT_VN_EQUITY_ROUTING_AND_RAG_SPEC.md`
-- `docs/AI_TOOLS/AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md`
-- `docs/AI_TOOLS/AI_CHAT_PRODUCTION_GUARANTEE_MATRIX.md`
+- `docs/AI_TOOLS/AI_CHAT_DECISION_AND_TRUST_SPEC.md`
+- `docs/AI_TOOLS/AI_CHAT_GUARANTEE_MATRIX.md`
 - `docs/AI_TOOLS/AI_CHAT_QUALITY_EVALUATION.md`
 - `legacy/archived_production_2026-08-21/docs/AI_CHAT_PRODUCTION_READINESS_AND_RELEASE_GATE.md` (archived historical runbook)
 - `docs/GRAPH_RAG/AI_CHAT_GRAPH_RAG_ARCHITECTURE_DECISIONS.md`
