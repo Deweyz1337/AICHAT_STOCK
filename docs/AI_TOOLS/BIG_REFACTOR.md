@@ -33,7 +33,7 @@ Tài liệu này là **execution plan và target-state architecture**. Nó khôn
 | `docs/GRAPH_RAG/AI_CHAT_GRAPH_RAG_ARCHITECTURE_DECISIONS.md` | Knowledge/GraphRAG storage, ingestion và retrieval ADR | Normative cho project RAG được gate riêng |
 | `AI_CHATBOT_ARCHITECTURE.md` | Inventory kiến trúc/code hiện tại | Historical/current-state reference; không dùng làm target |
 | `AI_CHAT_*AGENTS*`, `AI_CHAT_MULTI_AGENT_ROLLOUT.md`, `AI_CHAT_ROLLOUT.md` | Agents SDK/legacy/canary delivery cũ | Superseded cho Chat runtime mới |
-| `AI_CHAT_PRODUCTION_READINESS_AND_RELEASE_GATE.md` | Runbook runtime cũ | Phải viết lại trước cutover |
+| `../../legacy/archived_production_2026-08-21/docs/AI_CHAT_PRODUCTION_READINESS_AND_RELEASE_GATE.md` | Runbook runtime production cũ, đã archive | Không thuộc active dev runtime; phải viết lại trước cutover tương lai |
 
 Trước khi implement Phase 1 phải cập nhật docs index và gắn banner `SUPERSEDED BY BIG_REFACTOR.md` vào mọi tài liệu có flag/runtime instruction mâu thuẫn. Không được để operator tái bật `legacy`, `agents`, canary hoặc fallback đã bị xóa.
 
@@ -1829,13 +1829,13 @@ Nếu một decision thay đổi, tạo ADR mới với rationale, blast radius,
 - `docs/AI_TOOLS/AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md`
 - `docs/AI_TOOLS/AI_CHAT_PRODUCTION_GUARANTEE_MATRIX.md`
 - `docs/AI_TOOLS/AI_CHAT_QUALITY_EVALUATION.md`
-- `docs/AI_TOOLS/AI_CHAT_PRODUCTION_READINESS_AND_RELEASE_GATE.md`
+- `legacy/archived_production_2026-08-21/docs/AI_CHAT_PRODUCTION_READINESS_AND_RELEASE_GATE.md` (archived historical runbook)
 - `docs/GRAPH_RAG/AI_CHAT_GRAPH_RAG_ARCHITECTURE_DECISIONS.md`
 - `docs/AI_TOOLS/refactor/R2_SEALED60Y_RELEASE_REVIEW_20260726.md`
 
 ### 15.1 Docs cần archive/update trước Phase 1
 
-- `AI_CHAT_PRODUCTION_READINESS_AND_RELEASE_GATE.md`: bỏ canary/legacy rollback; viết lại cho R1 clean runtime.
+- Runbook readiness đã archive: bỏ canary/legacy rollback và viết mới nếu sau này tạo một production target.
 - `AI_CHAT_MULTI_AGENT_ROLLOUT.md`, `AI_CHAT_ROLLOUT.md`, `AI_CHAT_AGENTS_SDK_CONTRACT_FIRST_REFACTOR_SPEC.md`: gắn `SUPERSEDED` hoặc chuyển thành historical record.
 - `AI_CHAT_AGENT_ROUTING_AND_TOOL_CALLS.md`, `AI_CHAT_VN_EQUITY_ROUTING_AND_RAG_SPEC.md`, `AI_CHAT_MANAGER_SPECIALISTS_HANDOFF_2026-07-10.md`: gắn banner historical/superseded cho runtime integration; chỉ giữ facts/fixtures còn hợp lệ.
 - `AI_CHAT_CAPABILITY_MATRIX_2026-07-10.md`, `AI_CHAT_LARGE_SCALE_ARCHITECTURE_RESEARCH.md`, các E2E report ngày 2026-07-17: giữ làm as-of evidence, không dùng provider availability/price/profile cũ làm target promise.
