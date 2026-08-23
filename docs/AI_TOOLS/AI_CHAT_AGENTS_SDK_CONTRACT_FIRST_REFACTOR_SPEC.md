@@ -14,14 +14,14 @@ Tài liệu này định nghĩa đợt cải tiến tiếp theo cho AI Chatbot t
 
 > **LLM đề xuất; server quyết định; service layer thực thi; evidence gate kiểm soát; Manager chỉ tổng hợp.**
 
-Trust model, decision ownership, failure/degradation semantics và route acceptance criteria được quản trị bởi [`AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md). `Manager chỉ tổng hợp` phải được hiểu là **closed-evidence finalization**: không có evidence-producing tools; pure validation/calculation/rendering tools vẫn được phép. `ExecutionPlan bất biến` nghĩa là root obligations, hard constraints và claim allowance không bị worker tự sửa; scheduler vẫn có thể thực hiện bounded policy transition trong control envelope và lease hợp lệ.
+Trust model, decision ownership, failure/degradation semantics và route acceptance criteria được quản trị bởi [`AI_CHAT_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_DECISION_AND_TRUST_SPEC.md). `Manager chỉ tổng hợp` phải được hiểu là **closed-evidence finalization**: không có evidence-producing tools; pure validation/calculation/rendering tools vẫn được phép. `ExecutionPlan bất biến` nghĩa là root obligations, hard constraints và claim allowance không bị worker tự sửa; scheduler vẫn có thể thực hiện bounded policy transition trong control envelope và lease hợp lệ.
 
 Đây là specification bổ sung cho:
 
 - [`AI_CHAT_VN_EQUITY_ROUTING_AND_RAG_SPEC.md`](./AI_CHAT_VN_EQUITY_ROUTING_AND_RAG_SPEC.md): source of truth về phạm vi sản phẩm, routing chứng khoán Việt Nam và RAG readiness.
 - [`AI_CHAT_AGENT_ROUTING_AND_TOOL_CALLS.md`](./AI_CHAT_AGENT_ROUTING_AND_TOOL_CALLS.md): mô tả runtime/tool policy hiện tại.
 - [`AI_CHAT_QUALITY_EVALUATION.md`](./AI_CHAT_QUALITY_EVALUATION.md): quality matrix và release gate.
-- [`AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md): normative trust model, guarantees, acceptance, degradation và deferred-capability boundary.
+- [`AI_CHAT_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_DECISION_AND_TRUST_SPEC.md): normative trust model, guarantees, acceptance, degradation và deferred-capability boundary.
 
 Nếu có khác biệt, tài liệu production decision/trust có quyền ưu tiên đối với authorization, trust boundary, decision ownership, publication, failure/degradation và acceptance criteria. Tài liệu này tiếp tục có quyền ưu tiên đối với chi tiết delivery Core A–D miễn là không vi phạm các guarantee đó. Nó không thay đổi quyết định rằng RAG/Knowledge Base là future feature và không thay đổi phạm vi của Trading Agents.
 

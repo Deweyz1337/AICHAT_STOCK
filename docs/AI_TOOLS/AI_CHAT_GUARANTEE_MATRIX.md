@@ -2,7 +2,7 @@
 
 **Trạng thái:** Baseline implementation matrix v1 / target migration reference
 **Cập nhật:** 2026-07-17
-**Normative source:** [`AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_PRODUCTION_DECISION_AND_TRUST_SPEC.md)
+**Normative source:** [`AI_CHAT_DECISION_AND_TRUST_SPEC.md`](./AI_CHAT_DECISION_AND_TRUST_SPEC.md)
 
 > Companion to [`BIG_REFACTOR.md`](./BIG_REFACTOR.md) v1.1. Các enforcement row và test name bên dưới mô tả baseline đang tồn tại trong `backend/aiagents`; chúng là evidence để chuyển đổi, không phải lý do giữ legacy runtime. R1 phải reimplement/port contract vào `backend/ai_chat`, rồi chạy lại cùng guarantee trên target schema/runtime.
 
