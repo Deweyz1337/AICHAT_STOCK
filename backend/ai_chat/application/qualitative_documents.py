@@ -1,0 +1,514 @@
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass
+from typing import Any
+
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
+from ai_knowledge.application.ports import RetrievalFilter
+
+
+def fold(value: str) -> str:
+    value = str(value or "").translate({0x0110: "D", 0x0111: "d"})
+    return "".join(
+        c for c in unicodedata.normalize("NFD", value).casefold()
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+@dataclass(frozen=True)
+class QualitativeIntent:
+    concept_id: str
+    aliases: tuple[str, ...]
+    headings: tuple[str, ...]
+    exclusions: tuple[str, ...] = ()
+    document_aliases: tuple[str, ...] = ()
+
+
+# This is deliberately a closed registry.  It prevents an arbitrary question
+# (especially live-price/recommendation questions) from being sent to BCTC.
+QUALITATIVE_INTENTS: tuple[QualitativeIntent, ...] = (
+    QualitativeIntent("board_of_directors", ("hội đồng quản trị", "hoi dong quan tri", "hđqt", "hdqt", "board of directors"), ("hoi dong quan tri",)),
+    QualitativeIntent("executive_management", ("ban tổng giám đốc", "ban tong giam doc", "ban điều hành", "ban dieu hanh", "tổng giám đốc", "tong giam doc", "executive management"), ("ban tong giam doc", "ban dieu hanh"), ("hoi dong quan tri",)),
+    QualitativeIntent("supervisory_board", ("ban kiểm soát", "ban kiem soat", "bks", "supervisory board"), ("ban kiem soat",), ("hoi dong quan tri",)),
+    QualitativeIntent("legal_representative", ("người đại diện theo pháp luật", "nguoi dai dien theo phap luat", "người đại diện pháp luật", "nguoi dai dien phap luat", "legal representative"), ("nguoi dai dien",)),
+    QualitativeIntent("auditor", ("đơn vị kiểm toán", "don vi kiem toan", "công ty kiểm toán", "cong ty kiem toan", "kiểm toán viên", "kiem toan vien", "auditor"), ("kiem toan",), document_aliases=("đơn vị kiểm toán", "don vi kiem toan", "công ty kiểm toán", "cong ty kiem toan", "kiểm toán viên", "kiem toan vien")),
+    QualitativeIntent("audit_opinion", ("ý kiến của kiểm toán viên", "y kien cua kiem toan vien", "ý kiến kiểm toán", "y kien kiem toan", "audit opinion"), ("y kien kiem toan", "y kien cua kiem toan vien")),
+    QualitativeIntent("subsidiaries", ("công ty con", "cong ty con", "subsidiaries", "subsidiary"), ("cong ty con",), document_aliases=("công ty con sở hữu trực tiếp", "cong ty con so huu truc tiep", "công ty con sở hữu gián tiếp", "cong ty con so huu gian tiep", "có các công ty con sau", "co cac cong ty con sau", "danh sách công ty con", "danh sach cong ty con", "subsidiaries owned directly", "list of subsidiaries")),
+    QualitativeIntent("associates", ("công ty liên kết", "cong ty lien ket", "associates", "associated companies"), ("cong ty lien ket",), document_aliases=("công ty liên kết sở hữu trực tiếp", "cong ty lien ket so huu truc tiep", "công ty liên kết sở hữu gián tiếp", "cong ty lien ket so huu gian tiep", "đầu tư vào các công ty liên kết", "dau tu vao cac cong ty lien ket", "có các công ty liên kết sau", "co cac cong ty lien ket sau", "danh sách công ty liên kết", "danh sach cong ty lien ket", "list of associates")),
+    QualitativeIntent("ownership_shareholders", ("cổ đông", "co dong", "cơ cấu cổ đông", "co cau co dong", "ownership", "shareholders"), ("co dong",), document_aliases=("cơ cấu cổ đông", "co cau co dong", "cổ đông lớn", "co dong lon", "danh sách cổ đông", "danh sach co dong", "tỷ lệ sở hữu", "ty le so huu", "shareholder structure", "major shareholders")),
+    QualitativeIntent("registered_office", ("địa chỉ", "dia chi", "trụ sở", "tru so", "registered office", "head office"), ("dia chi",), document_aliases=("trụ sở chính", "tru so chinh", "địa chỉ trụ sở", "dia chi tru so", "địa chỉ đăng ký", "dia chi dang ky", "địa chỉ công ty", "dia chi cong ty")),
+    QualitativeIntent("operating_licence", ("giấy phép", "giay phep", "giấy phép hoạt động", "giay phep hoat dong", "licence", "license"), ("giay phep",), document_aliases=("giấy phép hoạt động", "giay phep hoat dong", "giấy phép kinh doanh", "giay phep kinh doanh")),
+    QualitativeIntent("company_information", ("thông tin chung", "thong tin chung", "company information"), ("thong tin chung",)),
+    QualitativeIntent("accounting_policy", ("chính sách kế toán", "chinh sach ke toan", "phương pháp kế toán", "phuong phap ke toan", "accounting policy"), ("chinh sach ke toan",)),
+    QualitativeIntent("related_parties", ("bên liên quan", "ben lien quan", "giao dịch với bên liên quan", "giao dich voi ben lien quan", "related parties"), ("ben lien quan",)),
+)
+
+
+def resolve_intent(text: str) -> QualitativeIntent | None:
+    value = fold(text)
+    candidates = [
+        (len(fold(alias)), intent)
+        for intent in QUALITATIVE_INTENTS
+        for alias in intent.aliases
+        if fold(alias) in value
+    ]
+    return max(candidates, key=lambda item: item[0])[1] if candidates else None
+
+
+_IDENTITY_CONFLICT_PREDICATES = (
+    "luong",
+    "thu lao",
+    "remuneration",
+    "compensation",
+    "so huu bao nhieu co phieu",
+    "shareholding amount",
+    "giao dich",
+    "transaction",
+    "trach nhiem",
+    "responsibility",
+    "phat bieu",
+    "tai sao",
+    "why",
+    "khi nao",
+    "when",
+    "thay doi",
+    "bo nhiem",
+    "mien nhiem",
+    "tu chuc",
+)
+
+
+def is_supported_qualitative_request(text: str) -> bool:
+    intent = resolve_intent(text)
+    if intent is None:
+        return False
+    value = fold(text)
+    roster = {"board_of_directors", "executive_management", "supervisory_board"}
+    roster_shape = ("ai", "gom", "thanh phan", "danh sach", "who", "members")
+    if intent.concept_id in roster:
+        if _has_any_phrase(value, _IDENTITY_CONFLICT_PREDICATES):
+            return False
+        return _has_any_phrase(value, roster_shape) or _is_bare_lookup(text, intent)
+    if intent.concept_id in {"subsidiaries", "associates", "ownership_shareholders"}:
+        return True
+    if intent.concept_id in {"accounting_policy", "related_parties", "company_information"}:
+        return True
+    if intent.concept_id in {"auditor", "legal_representative", "registered_office", "operating_licence"}:
+        if _has_any_phrase(value, _IDENTITY_CONFLICT_PREDICATES):
+            return False
+        shape = ("ai", "la ai", "o dau", "where", "which", "don vi nao", "cong ty nao")
+        return _has_any_phrase(value, shape) or _is_bare_lookup(text, intent)
+    return _has_any_phrase(
+        value,
+        ("ai", "la ai", "o dau", "where", "which", "la gi", "what", "noi dung", "chinh sach", "y kien", "gồm", "gom"),
+    )
+
+
+def _has_any_phrase(value: str, phrases: tuple[str, ...]) -> bool:
+    for phrase in phrases:
+        pattern = re.escape(fold(phrase)).replace(r"\ ", r"\s+")
+        if re.search(rf"(?<![a-z0-9]){pattern}(?![a-z0-9])", value):
+            return True
+    return False
+
+
+def _is_bare_lookup(text: str, intent: QualitativeIntent) -> bool:
+    without_ticker = re.sub(r"(?<!\w)[A-Z]{2,5}(?!\w)", " ", str(text or ""))
+    value = fold(without_ticker)
+    for alias in sorted(intent.aliases, key=lambda item: -len(fold(item))):
+        value = value.replace(fold(alias), " ")
+    value = re.sub(
+        r"\b(?:cua|cho|ma|co phieu|cong ty|theo|bctc|bao cao|tai chinh|"
+        r"hop nhat|rieng le|nam|quy)\b",
+        " ",
+        value,
+    )
+    value = re.sub(r"\b20\d{2}\b", " ", value)
+    remainder = re.sub(r"[^a-z0-9]+", " ", value).strip()
+    return not remainder or bool(re.fullmatch(r"[a-z]{2,5}", remainder))
+
+
+def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: tuple[str, ...] = (), fallback_aliases: tuple[str, ...] = ()) -> str | None:
+    lines = content.splitlines()
+    folded_lines = [fold(line) for line in lines]
+    aliases = tuple(fold(alias) for alias in (fallback_aliases or intent.document_aliases or intent.aliases))
+    preferred = tuple(fold(alias) for alias in preferred_aliases if fold(alias))
+    def find_hits(targets):
+        return [i for i, line in enumerate(folded_lines) if any(a in line for a in targets)]
+    hit_candidates = find_hits(preferred) if preferred else []
+    if intent.document_aliases:
+        hit_candidates = [i for i in hit_candidates if _safe_document_anchor(folded_lines[i], intent)]
+    if intent.concept_id == "registered_office":
+        hit_candidates = [i for i in hit_candidates if _safe_office_anchor(folded_lines[i])]
+    if not hit_candidates:
+        hit_candidates = find_hits(aliases)
+        if intent.document_aliases:
+            hit_candidates = [i for i in hit_candidates if _safe_document_anchor(folded_lines[i], intent)]
+        if intent.concept_id == "registered_office":
+            hit_candidates = [i for i in hit_candidates if _safe_office_anchor(folded_lines[i])]
+    # TOC/contents pages mention every heading but do not contain evidence.
+    hit_candidates = [i for i in hit_candidates if not any(marker in folded_lines[i] for marker in ("muc luc", "noi dung", "table of contents"))]
+    hit = hit_candidates[0] if hit_candidates else None
+    if hit is None:
+        return None
+    start = hit
+    # Include a preceding Markdown/numbered heading when it identifies the
+    # block, but do not quote an unrelated paragraph.
+    if hit and (lines[hit - 1].lstrip().startswith("#") or re.match(r"^\s*\d+(?:\.\d+)*[.)]", lines[hit - 1])):
+        start = hit - 1
+    end = min(len(lines), hit + 1)
+    in_table = "|" in lines[hit]
+    table_boundaries = ("ban kiem soat", "ban tong giam doc", "ban dieu hanh", "hoi dong quan tri")
+    for i in range(hit + 1, len(lines)):
+        folded = folded_lines[i]
+        if in_table and "|" not in lines[i]:
+            break
+        if (lines[i].lstrip().startswith("#") or re.match(r"^\s*\d+(?:\.\d+)*[.)]", lines[i])) and i > hit + 1:
+            break
+        if any(ex in folded for ex in intent.exclusions) and i > hit:
+            break
+        if in_table and any(boundary in folded for boundary in table_boundaries):
+            break
+        # Annual reports use bold first-cell labels for every new group
+        # (licence, board, legal representative, auditor, address, ...).
+        if (
+            in_table
+            and re.match(r"^\s*\|\s*\*\*[^|]+\*\*\s*\|", lines[i])
+            and not _safe_document_anchor(folded, intent)
+        ):
+            break
+        if not lines[i].strip() and not in_table:
+            if end > hit + 1:
+                break
+            continue
+        # A new section can be represented as a table row in annual reports.
+        end = i + 1
+    quote = "\n".join(lines[start:end]).strip()
+    return quote or None
+
+
+class ExtractiveDocumentAdapter:
+    """Deterministic qualitative retrieval over eligible page chunks."""
+
+    def __init__(self, repository: Any, *, corpus_id: str):
+        self.repository = repository
+        self.corpus_id = corpus_id
+
+    def answer(self, text: str, *, ticker: str, auth: AuthorizationContext) -> Answer:
+        intent = resolve_intent(text)
+        if intent is None:
+            return Answer("insufficient", "Chưa xác định được loại thông tin định tính cần tra cứu trong BCTC.", "document_explanation", degradation="qualitative_intent_unknown")
+        if not is_supported_qualitative_request(text):
+            return Answer(
+                "insufficient",
+                "Loại phép hỏi này chưa được hỗ trợ bởi bộ trích xuất BCTC định tính.",
+                "document_explanation",
+                degradation="qualitative_operation_unsupported",
+            )
+        period = None
+        # The caller supplies a canonical period parser through this small
+        # local import to avoid coupling the registry to the V2 planner.
+        from ai_chat.infrastructure.knowledge import _requested_document_period, _requested_report_type, _requested_consolidation
+        period = _requested_document_period(text)
+        if period is None:
+            generic_year = re.search(r"\bnam\s+(20\d{2})\b", fold(text))
+            if generic_year:
+                from datetime import date
+                period = date(int(generic_year.group(1)), 12, 31)
+        filters = RetrievalFilter(
+            tenant_key=auth.tenant_key, corpus_id=self.corpus_id, ticker=ticker,
+            period_end=period, report_type=_requested_report_type(text),
+            consolidated=_requested_consolidation(text), answer_eligible_only=True,
+        )
+        chunks = []
+        seen = set()
+        search = getattr(self.repository, "search_text", None)
+        if not callable(search):
+            return Answer("insufficient", "Chưa có bộ tìm kiếm tài liệu đủ điều kiện cho yêu cầu này.", "document_explanation", degradation="qualitative_search_unavailable")
+        requested = fold(text)
+        requested_aliases = tuple(sorted((alias for alias in intent.aliases if fold(alias) in requested), key=lambda a: -len(fold(a))))
+        ordered_aliases = tuple(sorted(intent.aliases, key=lambda a: (fold(a) not in requested, -len(a))))
+        for alias in ordered_aliases:
+            for chunk in search(alias, filters, limit=20):
+                if chunk.chunk_id not in seen:
+                    seen.add(chunk.chunk_id)
+                    chunks.append(chunk)
+        candidates = []
+        excerpt_only = {
+            "subsidiaries",
+            "associates",
+            "ownership_shareholders",
+            "accounting_policy",
+            "related_parties",
+            "company_information",
+        }
+        for chunk in chunks:
+            fallback_aliases = _fallback_aliases(intent, requested_aliases)
+            quote = _bounded_quote(chunk.content, intent, requested_aliases, fallback_aliases)
+            if quote and not _is_toc(chunk.content, quote):
+                offset = chunk.content.find(quote)
+                features = _extractor_features(chunk.content, quote, intent)
+                if offset < 0 or not features["supported"]:
+                    continue
+                state = "full"
+                if intent.concept_id in excerpt_only or (
+                    intent.concept_id
+                    in {"board_of_directors", "executive_management", "supervisory_board"}
+                    and not features["closed"]
+                ):
+                    state = "partial"
+                candidates.append(
+                    (chunk, quote, _quality(chunk.content, quote), features, state)
+                )
+        if not candidates:
+            return Answer("insufficient", "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.", "document_explanation", degradation="qualitative_no_evidence")
+        if period is None:
+            newest = max(str(item[0].period_end) for item in candidates)
+            candidates = [item for item in candidates if str(item[0].period_end) == newest]
+        candidates.sort(key=lambda item: item[2], reverse=True)
+        # One best structured block keeps narrative mentions and TOC hits
+        # from being mixed into a supposedly authoritative answer.
+        chunk, quote, _score, features, state = candidates[0]
+        return _compose_extractive_answer(
+            intent, ticker, chunk, quote, features, state=state
+        )
+
+
+def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state="full"):
+    offset_start = chunk.content.find(quote)
+    if offset_start < 0:
+        return Answer("insufficient", "Không xác định được vị trí bằng chứng trong chunk.", "document_explanation", degradation="invalid_evidence_offset")
+    evidence_id = f"qualitative:{chunk.document_version_id}:{chunk.chunk_id}:{intent.concept_id}"
+    claim = {"concept_id": intent.concept_id, "ticker": ticker.upper(), "quote": quote, "document_version_id": chunk.document_version_id, "page_start": chunk.page_start, "page_end": chunk.page_end}
+    receipt = EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, {"ticker": ticker.upper(), "concept_id": intent.concept_id, "document_version_id": chunk.document_version_id, "period_end": chunk.period_end, "page_start": chunk.page_start, "page_end": chunk.page_end, "offset_start": offset_start, "offset_end": offset_start + len(quote), "extractor": "qualitative-extractive/v1", "quote": quote})
+    text_answer = f"Kỳ báo cáo {chunk.period_end}: {quote}"
+    return Answer(state, text_answer, "document_explanation", (claim,), (receipt,), degradation=("partial_structured_block" if state == "partial" else None), routing_metadata={"document_intent": intent.concept_id, "extractor": "qualitative-extractive/v1", **features})
+
+
+def is_qualitative_request(text: str) -> bool:
+    return is_supported_qualitative_request(text)
+
+
+QUALITATIVE_ROUTE_MARKERS = tuple(
+    dict.fromkeys(fold(alias) for intent in QUALITATIVE_INTENTS for alias in intent.aliases)
+)
+
+
+def qualitative_route_markers() -> tuple[str, ...]:
+    return QUALITATIVE_ROUTE_MARKERS
+
+
+def _is_toc(content: str, quote: str) -> bool:
+    quote_start = content.find(quote)
+    folded = fold(content[: max(0, quote_start)])
+    toc_header = bool(re.search(r"\|\s*(?:noi dung|contents?)\s*\|\s*(?:trang|page)\s*\|", folded))
+    # A real evidence block may share a page/chunk after the TOC; only reject
+    # a target that is itself inside the TOC table near its header.
+    toc_header = toc_header and quote_start >= 0 and quote_start < 250
+    return toc_header or (quote_start >= 0 and quote_start < 250 and ("muc luc" in folded or "table of contents" in folded))
+
+
+def _quality(content: str, quote: str) -> int:
+    lines = quote.splitlines()
+    score = min(len(lines), 20) * 2
+    score += sum(1 for line in lines if "|" in line or re.match(r"\s*[-*•]", line)) * 3
+    score += 4 if any(line.lstrip().startswith("#") for line in lines) else 0
+    score -= 20 if "muc luc" in fold(content[:300]) else 0
+    return score
+
+
+def _extractor_features(content: str, quote: str, intent: QualitativeIntent) -> dict[str, object]:
+    lines = quote.splitlines()
+    table = any("|" in line for line in lines)
+    bullets = any(re.match(r"\s*(?:[-*•]|\d+[.)])\s+", line) for line in lines)
+    key_value = any(":" in line or "|" in line for line in lines)
+    structured = table or bullets or key_value
+    folded_lines = [fold(line) for line in lines]
+    person_or_role = re.compile(
+        r"\b(?:ong|ba|mr|mrs|ms|chu tich|pho chu tich|thanh vien|"
+        r"tong giam doc|pho tong giam doc|truong ban)\b"
+    )
+    member_rows = sum(
+        1
+        for line, folded_line in zip(lines, folded_lines)
+        if _person_bearing_roster_row(line, folded_line, person_or_role, intent)
+    )
+    end = content.find(quote) + len(quote)
+    remainder = fold(content[end:])
+    closed = bool(remainder.strip()) and bool(
+        re.search(r"\n\s*(?:#|\d+(?:\.\d+)*[.)]|\|\s*\*\*[^|]+\*\*\s*\||\|\s*(?:ban kiem soat|ban tong giam doc|ban dieu hanh)\b)", remainder)
+    )
+    concept = intent.concept_id
+    singleton_value_rows = _singleton_value_rows(lines, intent)
+    opinion_supported = concept == "audit_opinion" and any(
+        token in fold(quote)
+        for token in ("theo y kien cua chung toi", "in our opinion")
+    )
+    heading_excerpt = any(line.lstrip().startswith("#") for line in lines) and len(lines) > 1
+    if concept in {"board_of_directors", "executive_management", "supervisory_board"}:
+        supported = member_rows > 0
+    elif concept in {"auditor", "legal_representative", "registered_office", "operating_licence"}:
+        supported = singleton_value_rows > 0
+    elif concept == "audit_opinion":
+        supported = opinion_supported
+    elif concept in {
+        "subsidiaries",
+        "associates",
+        "ownership_shareholders",
+        "accounting_policy",
+        "related_parties",
+        "company_information",
+    }:
+        supported = structured or heading_excerpt
+    else:
+        supported = False
+    return {
+        "anchor_kind": (
+            "table"
+            if table
+            else "bullet"
+            if bullets
+            else "key_value"
+            if key_value
+            else "narrative"
+        ),
+        "structured": structured,
+        "member_rows": member_rows,
+        "value_rows": singleton_value_rows,
+        "closed": closed,
+        "supported": supported,
+    }
+
+
+def _person_bearing_roster_row(
+    line: str,
+    folded_line: str,
+    role_pattern: re.Pattern[str],
+    intent: QualitativeIntent,
+) -> bool:
+    is_row = (
+        "|" in line and line.count("|") >= 2 and not re.search(r"---+", line)
+    ) or bool(re.match(r"\s*(?:[-*•]|\d+[.)])\s+", line))
+    if not is_row or not role_pattern.search(folded_line):
+        return False
+    if any(
+        header in folded_line
+        for header in ("ho va ten", "chuc vu", "thanh phan hoi dong")
+    ):
+        return False
+    if re.search(r"\b(?:ong|ba|mr|mrs|ms)\b", folded_line):
+        return True
+    if "|" not in line:
+        return False
+    aliases = tuple(fold(alias) for alias in intent.aliases)
+    role_terms = (
+        "chu tich",
+        "pho chu tich",
+        "thanh vien",
+        "tong giam doc",
+        "pho tong giam doc",
+        "truong ban",
+    )
+    for cell in (cell.strip(" *") for cell in line.strip().strip("|").split("|")):
+        folded_cell = fold(cell).strip()
+        if not folded_cell or any(alias in folded_cell for alias in aliases):
+            continue
+        if any(term in folded_cell for term in role_terms):
+            continue
+        words = re.findall(r"[^\W\d_]+", cell, flags=re.UNICODE)
+        description_terms = (
+            "trach nhiem",
+            "giam sat",
+            "hoat dong",
+            "quan ly",
+            "bao cao",
+            "thuc hien",
+            "nhiem vu",
+        )
+        title_cased_name = 2 <= len(words) <= 7 and all(
+            word[:1].isupper() for word in words
+        )
+        if title_cased_name and not any(
+            term in folded_cell for term in description_terms
+        ):
+            return True
+    return False
+
+
+def _singleton_value_rows(lines: list[str], intent: QualitativeIntent) -> int:
+    anchors = tuple(
+        fold(alias) for alias in (intent.document_aliases or intent.aliases)
+    )
+    count = 0
+    for line in lines:
+        folded_line = fold(line)
+        if not any(anchor in folded_line for anchor in anchors):
+            continue
+        values: list[str] = []
+        if "|" in line:
+            cells = [cell.strip(" *") for cell in line.strip().strip("|").split("|")]
+            values = [cell for cell in cells[1:] if cell]
+        elif ":" in line:
+            values = [line.split(":", 1)[1].strip()]
+        if not values:
+            continue
+        value = fold(" ".join(values))
+        if intent.concept_id == "auditor" and not any(
+            token in value
+            for token in (
+                "cong ty",
+                "tnhh",
+                "kpmg",
+                "pwc",
+                "deloitte",
+                "ernst",
+                "audit",
+                "kiem toan",
+            )
+        ):
+            continue
+        if intent.concept_id == "legal_representative" and not re.search(
+            r"\b(?:ong|ba|mr|mrs|ms)\b", value
+        ):
+            continue
+        if intent.concept_id == "operating_licence" and not re.search(
+            r"\d|\bgp\b|licen[cs]e", value
+        ):
+            continue
+        if intent.concept_id == "registered_office" and len(value) < 5:
+            continue
+        count += 1
+    return count
+
+
+def _fallback_aliases(intent: QualitativeIntent, requested_aliases: tuple[str, ...]) -> tuple[str, ...]:
+    if intent.concept_id == "registered_office" and requested_aliases:
+        requested = fold(requested_aliases[0])
+        if requested in {"dia chi", "address"}:
+            return ("trụ sở", "tru so")
+        if requested in {"tru so", "head office"}:
+            return ("địa chỉ", "dia chi")
+        if requested in {"giay phep", "license", "licence"}:
+            return ("giấy phép", "giay phep")
+    return intent.document_aliases or intent.aliases
+
+
+def _safe_office_anchor(line: str) -> bool:
+    return any(anchor in line for anchor in (
+        "tru so chinh", "dia chi tru so", "dia chi dang ky", "dia chi cong ty",
+        "registered office", "head office",
+    ))
+
+
+def _safe_document_anchor(line: str, intent: QualitativeIntent) -> bool:
+    line = line.replace("*", "")
+    anchors = tuple(fold(alias) for alias in intent.document_aliases)
+    if any(anchor in line for anchor in anchors):
+        return True
+    if intent.concept_id == "subsidiaries":
+        return bool(re.search(r"^\s*(?:#+\s*|\(?[a-z]\)?\s+)cong ty con\b", line))
+    if intent.concept_id == "associates":
+        return bool(re.search(r"^\s*(?:#+\s*|\(?[a-z]\)?\s+)cong ty lien ket\b", line))
+    return False

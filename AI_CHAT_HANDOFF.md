@@ -136,6 +136,62 @@ python -m uvicorn config.asgi:application `
   --app-dir backend --host 127.0.0.1 --port 8001
 ```
 
+## Review and publish an R2 document
+
+Ingestion is intentionally staging-only. A document becomes searchable only
+after separate retrieval and answer decisions have been recorded against a
+UTF-8 JSON review artifact. The artifact must use
+`ai-knowledge-review-decision/v1` and exactly match the command arguments:
+
+```json
+{
+  "schema": "ai-knowledge-review-decision/v1",
+  "version_id": "sha256:<64 hex characters>",
+  "gate": "retrieval",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "reviewer-1",
+  "reason": "verified against the source and evaluation report",
+  "evidence_artifacts": ["output/ai_knowledge_eval/retrieval.json"]
+}
+```
+
+Record the retrieval decision first:
+
+```powershell
+python backend\manage.py review_knowledge_version `
+  --settings=config.settings_knowledge_local `
+  --version-id "sha256:<version>" `
+  --gate retrieval `
+  --decision accepted `
+  --artifact output\ai_knowledge_eval\FPT-retrieval-review.json `
+  --reviewer reviewer-1 `
+  --reason "verified against the source and evaluation report"
+```
+
+Create a second artifact with `gate: answer`, then record the answer decision.
+Only after both decisions are accepted may the version be published:
+
+```powershell
+python backend\manage.py review_knowledge_version `
+  --settings=config.settings_knowledge_local `
+  --version-id "sha256:<version>" `
+  --gate answer `
+  --decision accepted `
+  --artifact output\ai_knowledge_eval\FPT-answer-review.json `
+  --reviewer reviewer-2 `
+  --reason "answer and citations verified against the source"
+
+python backend\manage.py publish_knowledge_version `
+  --settings=config.settings_knowledge_local `
+  --version-id "sha256:<version>"
+```
+
+Each review creates a hashed audit row. Publish is atomic and fails closed
+unless mechanical, retrieval and answer acceptance are all `accepted`.
+`ingest_knowledge_markdown --publish` is disabled; direct database updates are
+not an authorized publication workflow.
+
 ## Merge-back workflow
 
 1. Work only on a feature branch created from `codex/ai-chat-handoff`.

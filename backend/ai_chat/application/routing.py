@@ -6,10 +6,12 @@ from dataclasses import dataclass
 from typing import Callable, Literal
 
 from ai_chat.application.catalog import get_capability
+from ai_chat.application.qualitative_documents import qualitative_route_markers, is_supported_qualitative_request
 from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionStep, Obligation, RouteId, TurnRequest
 
 DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "bao cao tai chinh", "bctc", "financial statements", "notes to")
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
+DOCUMENT_QUALITATIVE_MARKERS = qualitative_route_markers()
 _TICKER_RE = re.compile(r"(?<!\w)([A-Za-z]{2,5})(?!\w)")
 
 
@@ -76,8 +78,9 @@ class ObligationCompiler:
     def _looks_document(lowered: str) -> bool:
         explicit = any(marker in lowered for marker in DOCUMENT_MARKERS)
         coordinate = any(marker in lowered for marker in DOCUMENT_COORDINATE_MARKERS)
+        qualitative = any(marker in lowered for marker in DOCUMENT_QUALITATIVE_MARKERS) and is_supported_qualitative_request(lowered)
         has_period = bool(re.search(r"\b(?:20\d{2}|q[1-4]|quy\s*[1-4]|\d{1,2}[/-]\d{1,2}[/-]\d{4})\b", lowered))
-        return explicit or (coordinate and has_period)
+        return explicit or qualitative or (coordinate and has_period)
 
     @staticmethod
     def _looks_structured(lowered: str) -> bool:

@@ -156,6 +156,41 @@ class KnowledgeIngestionJob(models.Model):
         indexes = [models.Index(fields=["status", "-created_at"], name="ai_kn_job_status_idx")]
 
 
+class KnowledgeReviewDecision(models.Model):
+    """Append-only reviewer evidence for retrieval and answer gates."""
+
+    class Gate(models.TextChoices):
+        RETRIEVAL = "retrieval", "Retrieval"
+        ANSWER = "answer", "Answer"
+
+    class Decision(models.TextChoices):
+        ACCEPTED = "accepted", "Accepted"
+        REJECTED = "rejected", "Rejected"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    version = models.ForeignKey(
+        KnowledgeDocumentVersion,
+        on_delete=models.PROTECT,
+        related_name="review_decisions",
+    )
+    gate = models.CharField(max_length=16, choices=Gate.choices)
+    decision = models.CharField(max_length=16, choices=Decision.choices)
+    reviewer_id = models.CharField(max_length=128)
+    artifact_path = models.CharField(max_length=1000)
+    artifact_sha256 = models.CharField(max_length=64)
+    artifact_schema = models.CharField(max_length=160, blank=True, default="")
+    reason = models.CharField(max_length=1000)
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_review_decisions"
+        indexes = [
+            models.Index(fields=["version", "gate", "-created_at"], name="ai_kn_review_gate_idx"),
+            models.Index(fields=["reviewer_id", "-created_at"], name="ai_kn_review_actor_idx"),
+        ]
+
+
 class KnowledgeEmbeddingIndex(models.Model):
     """Immutable embedding generation manifest and publication pointer."""
 
