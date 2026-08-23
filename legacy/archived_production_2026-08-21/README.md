@@ -17,6 +17,9 @@ Archived material includes:
 - production-specific TradingAgents integration notes and scheduled scripts.
 - SSI backfill/audit output captured from production operations, including SSH
   diagnostic logs.
+- the superseded AI Chat production-readiness runbook;
+- historical GPT-5.5 and DeepSeek production smoke/matrix artifacts formerly
+  stored under the active `output/ai_chat_eval` tree.
 
 Old environment identity:
 
