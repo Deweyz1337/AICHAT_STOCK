@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from django.db import transaction
+
 from clawdata.factor_ic_queries import fetch_factor_ic_summary
 from clawdata.financial_facts import fetch_financial_facts, resolve_metric_keys
 from clawdata.chat_macro_facts import fetch_macro_series_snapshot
@@ -33,9 +35,19 @@ class ClawdataFinancialRepository:
 
     def ticker_universe(self) -> set[str]:
         """Read the live symbol universe; no application-level ticker list."""
-        with structured_connection().cursor() as cursor:
-            cursor.execute("SELECT DISTINCT symbol FROM equity_core.stock_profile WHERE symbol IS NOT NULL")
-            return {str(row[0]).upper() for row in cursor.fetchall()}
+        connection = structured_connection()
+        # Universe lookup is optional enrichment and callers deliberately
+        # degrade to an empty universe when CLAW is unavailable.  Isolate the
+        # raw query in its own savepoint so a caught ProgrammingError cannot
+        # leave a surrounding PostgreSQL request/test transaction aborted.
+        with transaction.atomic(using=connection.alias):
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SELECT DISTINCT symbol "
+                    "FROM equity_core.stock_profile "
+                    "WHERE symbol IS NOT NULL"
+                )
+                return {str(row[0]).upper() for row in cursor.fetchall()}
 
 
 class ClawdataMarketRepository:
