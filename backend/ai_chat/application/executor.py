@@ -213,6 +213,19 @@ class DeterministicExecutor:
         )
         if explicit_answer is not None:
             return explicit_answer
+        # A pure definition request is fully handled by the curated education
+        # registry.  Resolve it before probing market/valuation repositories:
+        # those repositories are irrelevant to the answer and a missing
+        # optional structured schema can poison PostgreSQL's surrounding test
+        # transaction even when the adapter catches the original DB error.
+        # Combined definition + company-fact questions retain their ticker and
+        # continue through the structured/document handlers below.
+        if (
+            looks_like_education_request(text)
+            and education_resolution.topic_ids
+            and not ticker
+        ):
+            return self._education.answer(text, education_locale)
         macro_answer = self._macro_handler.try_execute(text, temporal)
         if macro_answer is not None:
             return macro_answer
@@ -234,9 +247,10 @@ class DeterministicExecutor:
             answer = attempt()
             if answer is not None:
                 return answer
-        if looks_like_education_request(text) and (not education_resolution.topic_ids or not ticker):
+        if looks_like_education_request(text) and (
+            not education_resolution.topic_ids or not ticker
+        ):
             return self._education.answer(text, education_locale)
-
         if self._factor is not None and (
             request.capability_id == "factor_ic"
             or "factor ic" in lowered

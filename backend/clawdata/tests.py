@@ -69,9 +69,9 @@ class FinancialFactsTemporalPrecisionTests(SimpleTestCase):
         self.assertEqual(metric_keys, ["operating_revenue"])
         self.assertEqual(unknown, [])
 
-    @patch("clawdata.financial_facts.connection")
+    @patch("clawdata.financial_facts.structured_connection")
     def test_known_as_of_fallback_preserves_decimal_and_unit(self, mocked_connection):
-        cursor = mocked_connection.cursor.return_value.__enter__.return_value
+        cursor = mocked_connection.return_value.cursor.return_value.__enter__.return_value
         # Both metrics are available only in Q4/2025 although the request is
         # after Q2/2026.  This mimics a late/restated source without claiming
         # that the value belongs to the requested quarter.
@@ -98,9 +98,9 @@ class FinancialFactsTemporalPrecisionTests(SimpleTestCase):
         self.assertEqual(by_metric["roe"]["value"], "15.2500")
         self.assertEqual(by_metric["roe"]["unit"], "%")
 
-    @patch("clawdata.chat_macro_facts.connection")
+    @patch("clawdata.chat_macro_facts.structured_connection")
     def test_macro_period_and_knowledge_cutoffs_are_distinct_and_decimal_safe(self, mocked_connection):
-        cursor = mocked_connection.cursor.return_value.__enter__.return_value
+        cursor = mocked_connection.return_value.cursor.return_value.__enter__.return_value
         cursor.description = [
             (name,) for name in (
                 "metric_code", "period_start", "period_end", "frequency", "value",
@@ -127,9 +127,9 @@ class FinancialFactsTemporalPrecisionTests(SimpleTestCase):
         self.assertEqual(payload["observation_as_of"], "2025-12-31")
         self.assertEqual(payload["knowledge_as_of"], "2026-07-17")
 
-    @patch("clawdata.chat_market_facts.connection")
+    @patch("clawdata.chat_market_facts.structured_connection")
     def test_market_snapshot_preserves_decimal_strings(self, mocked_connection):
-        cursor = mocked_connection.cursor.return_value.__enter__.return_value
+        cursor = mocked_connection.return_value.cursor.return_value.__enter__.return_value
         cursor.description = [
             (name,) for name in (
                 "trading_date", "close_price", "previous_close", "advances", "declines",
@@ -674,7 +674,7 @@ class DailyCandleTests(SimpleTestCase):
             def cursor(self):
                 return FakeCursor()
 
-        with patch("clawdata.queries.connection", FakeConnection()):
+        with patch("clawdata.queries.structured_connection", return_value=FakeConnection()):
             payload = fetch_adjustment_status("SSI")
 
         self.assertTrue(payload["available"])
