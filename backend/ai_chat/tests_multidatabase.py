@@ -7,6 +7,7 @@ from django.test import SimpleTestCase, override_settings
 from ai_knowledge.application.ports import RetrievalFilter
 from ai_knowledge.db_router import AIKnowledgeDatabaseRouter
 from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
+from ai_chat.infrastructure.clawdata import ClawdataFinancialRepository
 from clawdata.db import structured_database_alias
 
 
@@ -36,6 +37,27 @@ class MultiDatabaseRoutingTests(SimpleTestCase):
     @override_settings(CLAWDATA_DATABASE_ALIAS="structured")
     def test_clawdata_uses_configured_structured_alias(self):
         self.assertEqual(structured_database_alias(), "structured")
+
+    @patch("ai_chat.infrastructure.clawdata.transaction.atomic")
+    @patch("ai_chat.infrastructure.clawdata.structured_connection")
+    def test_optional_ticker_universe_query_has_a_savepoint_boundary(
+        self,
+        structured_connection,
+        atomic,
+    ):
+        connection = structured_connection.return_value
+        connection.alias = "structured"
+        cursor = connection.cursor.return_value.__enter__.return_value
+        cursor.fetchall.return_value = [("fpt",), ("ACB",)]
+
+        universe = ClawdataFinancialRepository().ticker_universe()
+
+        self.assertEqual(universe, {"FPT", "ACB"})
+        atomic.assert_called_once_with(using="structured")
+        cursor.execute.assert_called_once_with(
+            "SELECT DISTINCT symbol FROM equity_core.stock_profile "
+            "WHERE symbol IS NOT NULL"
+        )
 
     def test_combined_profile_is_local_only_with_two_database_roles(self):
         source = (
