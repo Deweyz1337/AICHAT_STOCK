@@ -68,4 +68,5 @@ output/ai_knowledge_release/
 # Generated backfill/PDF artifacts; regenerate from scripts and source reports.
 output/index_backfill/
 tmp/pdfs/
+tmp/*.log
 scratch/
