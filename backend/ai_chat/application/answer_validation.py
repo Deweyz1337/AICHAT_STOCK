@@ -384,6 +384,11 @@ _STRICT_SUBJECT_METRICS: dict[str, tuple[str, ...]] = {
     "operating_revenue": ("doanh thu hoat dong", "operating revenue", "doanh thu"),
 }
 
+_STRUCTURED_CLAIM_FIELDS: dict[str, tuple[str, ...]] = {
+    "pe": ("pe", "pe_ttm", "pe_ratio"),
+    "pb": ("pb", "pb_ratio"),
+}
+
 _FORBIDDEN_QUALIFIERS: dict[str, tuple[str, ...]] = {
     "financial_expenses": ("chi phi tai chinh khac",),
     "operating_revenue": (
@@ -404,6 +409,9 @@ _FORBIDDEN_QUALIFIERS: dict[str, tuple[str, ...]] = {
 
 def _claim_matches_metric(claim: dict, subjects: tuple[str, ...], metric_key: str) -> bool:
     if str(claim.get("metric") or "") == metric_key:
+        return True
+    claim_fields = _STRUCTURED_CLAIM_FIELDS.get(metric_key, (metric_key,))
+    if any(field in claim and claim.get(field) is not None for field in claim_fields):
         return True
     spec = _METRICS_BY_KEY.get(metric_key)
     if spec is None:

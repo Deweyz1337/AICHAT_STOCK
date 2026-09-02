@@ -350,6 +350,61 @@ class AnswerObligationValidatorTests(SimpleTestCase):
         self.assertEqual(result.state, "full")
         self.assertTrue(result.routing_metadata["semantic_validation"]["passed"])
 
+    def test_valuation_bundle_fields_satisfy_requested_metrics(self):
+        answer = Answer(
+            "full",
+            "FPT: P/E 11,2 lần; P/B 1,8 lần.",
+            "valuation_snapshot",
+            ({
+                "ticker": "FPT",
+                "trading_date": "2026-07-17",
+                "pe_ttm": "11.2",
+                "pb": "1.8",
+            },),
+            (EvidenceReceipt(
+                "p0:valuation",
+                "valuation_snapshot",
+                "fixture",
+                "FPT",
+                {"trading_date": "2026-07-17"},
+            ),),
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest("Định giá FPT hiện tại", "p0-valuation"),
+            answer,
+        )
+
+        self.assertEqual(result.state, "full")
+        self.assertTrue(result.routing_metadata["semantic_validation"]["passed"])
+
+    def test_screener_row_fields_satisfy_requested_metrics(self):
+        answer = Answer(
+            "full",
+            "FPT thỏa điều kiện: ROE 18,1%; P/E 11 lần.",
+            "screener",
+            ({
+                "ticker": "FPT",
+                "pe_ratio": "11",
+                "roe": "18.1",
+            },),
+            (EvidenceReceipt(
+                "p0:screener",
+                "screener_result",
+                "fixture",
+                "FPT",
+                {},
+            ),),
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest("Lọc cổ phiếu ROE > 15 và P/E < 12", "p0-screener"),
+            answer,
+        )
+
+        self.assertEqual(result.state, "full")
+        self.assertTrue(result.routing_metadata["semantic_validation"]["passed"])
+
 
 class MacroImpactSafetyTests(SimpleTestCase):
     def test_company_impact_question_is_not_promoted_from_one_macro_fact(self):
