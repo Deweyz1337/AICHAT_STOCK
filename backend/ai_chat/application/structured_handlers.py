@@ -12,6 +12,7 @@ from ai_chat.application.presenter import format_claim_value
 from ai_chat.domain.contracts import Answer, EvidenceReceipt
 from ai_chat.domain.intent import (
     TemporalIntent,
+    is_macro_impact_request,
     is_macro_request,
     is_market_snapshot_request,
     resolve_macro_metric_codes,
@@ -25,6 +26,17 @@ class MacroSeriesHandler:
     def try_execute(self, text: str, temporal: TemporalIntent, *, forced: bool = False) -> Answer | None:
         if not forced and not is_macro_request(text):
             return None
+        if is_macro_impact_request(text):
+            return Answer(
+                state="insufficient",
+                capability_id="macro_series",
+                text=(
+                    "Một snapshot vĩ mô đơn lẻ không đủ để kết luận tác động lên doanh nghiệp. "
+                    "Cần thêm bằng chứng về dư nợ, cơ cấu tiền tệ, hợp đồng hoặc độ nhạy trong "
+                    "tài liệu của chính doanh nghiệp."
+                ),
+                degradation="company_exposure_evidence_required",
+            )
         if self._repository is None:
             return Answer(
                 state="out_of_scope",

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from clawdata.financial_facts import resolve_metric_keys as resolve_financial_metric_keys
+
 
 class LocalFixtureFinancialRepository:
     _values: dict[str, tuple[str, str, str]] = {
@@ -30,16 +32,17 @@ class LocalFixtureFinancialRepository:
     }
 
     def resolve_metric_keys(self, text: str) -> tuple[list[str], list[str]]:
-        folded = text.casefold()
-        keys: list[str] = []
-        for token, key in (("roe", "roe"), ("roa", "roa"), ("p/e", "pe"), ("p/b", "pb"), ("biên lợi nhuận gộp", "gross_margin"), ("gross margin", "gross_margin"), ("lnst", "net_income_after_tax"), ("doanh thu", "operating_revenue")):
-            if token in folded:
-                keys.append(key)
-        if "dòng tiền" in folded or "cash flow" in folded:
-            keys.append("operating_cash_flow")
-            if "ba dòng" in folded or "3 dòng" in folded:
-                keys.extend(("investing_cash_flow", "financing_cash_flow"))
-        return list(dict.fromkeys(keys)), []
+        # Fixtures and the real CLAW adapter must compile user wording through
+        # the same governed alias registry.  A second hand-written alias list
+        # previously made "LNST" work while rejecting the equivalent phrase
+        # "lợi nhuận sau thuế" only in the local R2 evaluation profile.
+        return resolve_financial_metric_keys(None, user_message=text)
+
+    def probe_coverage(self, obligation) -> bool:
+        metrics, _unknown = self.resolve_metric_keys(
+            str(getattr(obligation, "query_text", "") or "")
+        )
+        return bool(metrics)
 
     def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict[str, Any]:
         if ticker not in {"ACB", "FPT", "HPG", "VNM"}:
@@ -58,7 +61,12 @@ class LocalFixtureFinancialRepository:
             for metric in metric_keys
             if metric in self._values
         ]
-        return {"facts": facts, "missing_metrics": [], "period_resolution": {"fallback_applied": False}}
+        found = {str(fact["metric"]) for fact in facts}
+        return {
+            "facts": facts,
+            "missing_metrics": [metric for metric in metric_keys if metric not in found],
+            "period_resolution": {"fallback_applied": False},
+        }
 
 
 class LocalFixtureMarketRepository:
@@ -145,7 +153,19 @@ class LocalFixtureValuationRepository:
     def fetch_snapshot(self, ticker: str, as_of: str) -> dict[str, Any]:
         if ticker not in {"FPT", "HPG", "VNM", "ACB"}:
             return {"ok": False}
-        return {"ok": True, "ticker": ticker, "requested_date": as_of, "trading_date": "2026-07-17", "values": {"symbol": ticker, "market_cap": "190000000000000", "pe_ttm": "11.2", "pb": "1.8", "sales_per_share": "21000", "book_value_per_share": "22000", "free_float_rate": "65", "foreign_pct": "18.5"}, "source": "local_fixture.valuation_snapshot"}
+        trading_date = "2026-07-17"
+        # A point-in-time query must never receive a future fixture row.  The
+        # production repository applies ``trading_date <= requested_as_of``;
+        # mirror that fail-closed contract even though this fixture has only
+        # one bounded snapshot.
+        if str(as_of) < trading_date:
+            return {
+                "ok": False,
+                "ticker": ticker,
+                "requested_date": as_of,
+                "error": "VALUATION_NOT_FOUND",
+            }
+        return {"ok": True, "ticker": ticker, "requested_date": as_of, "trading_date": trading_date, "values": {"symbol": ticker, "market_cap": "190000000000000", "pe_ttm": "11.2", "pb": "1.8", "sales_per_share": "21000", "book_value_per_share": "22000", "free_float_rate": "65", "foreign_pct": "18.5"}, "source": "local_fixture.valuation_snapshot"}
 
 
 class LocalFixtureProfileRepository:

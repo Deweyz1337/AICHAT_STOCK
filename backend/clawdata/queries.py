@@ -4,7 +4,7 @@ from decimal import Decimal
 from functools import lru_cache
 from typing import Any
 
-from django.db import connection
+from clawdata.db import structured_connection
 
 from clawdata.financial_field_registry import get_financial_field_registry
 
@@ -35,7 +35,7 @@ def fetch_icb_levels(level: int, parent_code: str | None = None) -> list[dict[st
         WHERE {' AND '.join(clauses)}
         ORDER BY icb.icb_code
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute(sql, params)
         rows = cursor.fetchall()
@@ -1036,7 +1036,7 @@ def _build_stock_overview_sql_parts(params: StockOverviewParams) -> dict[str, An
 def fetch_stock_overview(params: StockOverviewParams) -> dict[str, Any]:
     parts = _build_stock_overview_sql_parts(params)
 
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '60s'")
         cursor.execute(parts['count_sql'], parts['count_params'])
         count = cursor.fetchone()[0]
@@ -1145,7 +1145,7 @@ def _build_chat_stock_screen_sql(params: StockOverviewParams) -> tuple[str, list
 def fetch_chat_stock_screen(params: StockOverviewParams) -> dict[str, Any]:
     """Return a bounded minimal row set for the Chatbot stock screener."""
     sql, sql_params = _build_chat_stock_screen_sql(params)
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '15s'")
         cursor.execute(sql, sql_params)
         columns = [column[0] for column in cursor.description]
@@ -1260,7 +1260,7 @@ def fetch_company_detail(ticker: str) -> dict[str, Any] | None:
         LIMIT 1
     """
 
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '30s'")
         cursor.execute(sql, [ticker, ticker, ticker, ticker, ticker, ticker, ticker, ticker, ticker])
         row = cursor.fetchone()
@@ -1294,7 +1294,7 @@ def fetch_daily_candles(ticker: str, params: DailyCandleParams) -> list[dict[str
     """
     sql_params.append(params.limit)
 
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '30s'")
         cursor.execute(sql, sql_params)
         columns = [col[0] for col in cursor.description]
@@ -1356,7 +1356,7 @@ def fetch_company_events(ticker: str, params: CompanyEventParams) -> list[dict[s
         LIMIT %s
     """
     sql_params.append(params.limit)
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute(sql, sql_params)
         columns = [col[0] for col in cursor.description]
@@ -1386,7 +1386,7 @@ def fetch_company_dividends(ticker: str, params: CompanyEventParams) -> list[dic
         LIMIT %s
     """
     sql_params.append(params.limit)
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute(sql, sql_params)
         columns = [col[0] for col in cursor.description]
@@ -1436,7 +1436,7 @@ def fetch_adjustment_status(ticker: str) -> dict[str, Any]:
                issues.parse_issues
         FROM prices, factors, issues
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute(sql, [ticker, ticker, ticker])
         row = cursor.fetchone()
@@ -1500,7 +1500,7 @@ def fetch_company_peers(ticker: str, limit: int = 5) -> list[dict[str, Any]]:
             p.symbol ASC
         LIMIT %s
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '15s'")
         cursor.execute(sql, [symbol, safe_limit])
         columns = [col[0] for col in cursor.description]
@@ -1743,7 +1743,7 @@ def fetch_fundamental_analysis(ticker: str, params: FundamentalParams) -> dict[s
         LEFT JOIN equity_core.icb_industry icb ON icb.icb_code = sp.icb_code
         WHERE sp.symbol = %s
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '30s'")
         cursor.execute(profile_sql, [symbol])
         prow = cursor.fetchone()
@@ -2199,7 +2199,7 @@ def _icb_i18n_registry() -> dict[str, dict[str, Any]]:
         FROM tradingweb_ref.icb_i18n
         WHERE is_active = true
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute(sql)
         rows = cursor.fetchall()
@@ -2374,7 +2374,7 @@ def _fetch_statement_reports(
         LIMIT %s
     """
 
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '30s'")
         cursor.execute(periods_sql, [*sql_params, params.limit])
         periods = cursor.fetchall()
@@ -2433,7 +2433,7 @@ def _fetch_ratio_reports(params: FinancialReportParams, financial_schema: str) -
         LIMIT %s
     """
 
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '30s'")
         cursor.execute(sql, [*sql_params, params.limit])
         column_names = [col[0] for col in cursor.description]
@@ -2579,7 +2579,7 @@ def _fetch_financial_schema(ticker: str) -> str:
         WHERE symbol = %s
         LIMIT 1
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute(sql, [ticker])
         row = cursor.fetchone()

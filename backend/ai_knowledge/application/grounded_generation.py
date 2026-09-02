@@ -308,6 +308,8 @@ class GroundedAnswerRenderer:
                 evidence = evidence_by_cell.get(cell_id)
                 if evidence is None:
                     continue
+                page_match = re.search(r":page:(\d+)", evidence.source_locator)
+                page = int(page_match.group(1)) if page_match else None
                 receipts.append(
                     {
                         "evidence_id": f"{claim.claim_id}:{cell_id}",
@@ -324,11 +326,16 @@ class GroundedAnswerRenderer:
                             "table_id": evidence.table_id,
                             "cell_id": cell_id,
                             "source_locator": evidence.source_locator,
+                            "page_start": page,
+                            "page_end": page,
                             "source_line": evidence.source_line,
                             "table_title": evidence.table_title,
                             "row_path": list(evidence.row_path),
                             "column_path": list(evidence.column_path),
                             "period": evidence.period or claim.period,
+                            "scope": claim.scope,
+                            "ticker": plan.ticker,
+                            "report_type": plan.report_type,
                             "position": evidence.position,
                             "verification_status": (
                                 "calculated_from_verified_sources"

@@ -40,7 +40,18 @@ def _document_repository():
 
 def build_chat_service() -> ChatApplicationService:
     document_repository = _document_repository()
-    if getattr(settings, "AI_CHAT_LOCAL_FIXTURES", False):
+    if getattr(settings, "AI_CHAT_LOCAL_STRUCTURED_R1", False):
+        from ai_chat.infrastructure.local_structured import LocalStructuredFinancialRepository
+
+        executor = DeterministicExecutor(
+            LocalStructuredFinancialRepository(
+                database_alias=str(
+                    getattr(settings, "AI_CHAT_STRUCTURED_DATABASE_ALIAS", "default")
+                )
+            ),
+            document_repository=document_repository,
+        )
+    elif getattr(settings, "AI_CHAT_LOCAL_FIXTURES", False):
         from ai_chat.infrastructure.local_fixtures import fixture_service_components
 
         (

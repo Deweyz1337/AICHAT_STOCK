@@ -45,9 +45,24 @@ class _Document:
     def answer(self, text, *, ticker, auth):
         self.answer_calls += 1
         from ai_chat.domain.contracts import Answer, EvidenceReceipt
-        return Answer("full", "document", "document_explanation",
-                      ({"ticker": ticker, "metric": "loans"},),
-                      (EvidenceReceipt("doc:1", "document", "test", "loans"),))
+        return Answer(
+            "full",
+            "document",
+            "document_explanation",
+            ({
+                "ticker": ticker,
+                "metric": "customer_loans",
+                "period": "2026-03-31",
+                "unit": "VND",
+            },),
+            (EvidenceReceipt(
+                "doc:1",
+                "document",
+                "test",
+                "customer_loans",
+                {"period": "2026-03-31"},
+            ),),
+        )
 
 
 class CoverageFirstPlannerContractTests(SimpleTestCase):
@@ -224,10 +239,18 @@ class RoutingMetadataContractTests(SimpleTestCase):
         self.assertEqual(document.answer_calls, 1)
         self.assertEqual(
             set(turn.answer.routing_metadata),
-            {"plan_version", "selected_routes", "reason_codes", "coverage", "confidence"},
+            {
+                "plan_version",
+                "selected_routes",
+                "reason_codes",
+                "coverage",
+                "confidence",
+                "semantic_validation",
+            },
         )
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R2"])
         self.assertEqual(turn.answer.routing_metadata["coverage"], ["exact"])
+        self.assertTrue(turn.answer.routing_metadata["semantic_validation"]["passed"])
 
     def test_service_passes_uppercase_text_ticker_into_real_coverage_probe(self):
         from ai_chat.application.service import ChatApplicationService
@@ -249,6 +272,41 @@ class RoutingMetadataContractTests(SimpleTestCase):
 
 
 class SemanticCoverageProbeContractTests(SimpleTestCase):
+    def test_qualitative_coverage_uses_page_chunks_not_typed_tables(self):
+        from ai_chat.infrastructure.knowledge import DjangoFinancialNoteKnowledgeRepositoryV2
+
+        class Chunks:
+            def __init__(self):
+                self.searches = []
+
+            def search_text(self, query, filters, *, limit=10):
+                self.searches.append((query, filters, limit))
+                return (object(),)
+
+            def iter_typed_tables(self, *_args, **_kwargs):
+                raise AssertionError("qualitative coverage must not use typed tables")
+
+        chunks = Chunks()
+        repository = DjangoFinancialNoteKnowledgeRepositoryV2(
+            chunks,
+            corpus_id="corpus-v1",
+        )
+        covered = repository.probe_coverage(
+            Obligation(
+                "document-1",
+                "document_fact",
+                ("ACB",),
+                concept_id="board_of_directors",
+                query_text="Hội đồng quản trị của ACB gồm những ai?",
+            ),
+            tenant_key="tenant-a",
+        )
+
+        self.assertTrue(covered)
+        self.assertEqual(chunks.searches[0][1].tenant_key, "tenant-a")
+        self.assertEqual(chunks.searches[0][1].ticker, "ACB")
+        self.assertTrue(chunks.searches[0][1].answer_eligible_only)
+
     def test_unrelated_table_does_not_count_as_exact_loans_coverage(self):
         """A same-ticker/same-period inventory table cannot cover a loans query."""
         from ai_chat.infrastructure.knowledge import DjangoFinancialNoteKnowledgeRepositoryV2

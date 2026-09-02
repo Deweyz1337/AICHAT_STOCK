@@ -26,6 +26,7 @@ class Obligation:
     evidence_requirement: Literal["any_authoritative", "structured", "document", "research"] = "any_authoritative"
     action_types: tuple[str, ...] = ()
     fetch_all: bool = False
+    query_text: str = ""
 
 
 @dataclass(frozen=True)
@@ -126,6 +127,7 @@ class TurnRequest:
     ticker: str | None = None
     known_as_of: str | None = None
     locale: str | None = None
+    context: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)

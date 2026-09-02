@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.db import connection
+from clawdata.db import structured_connection
 
 from clawdata.macro_queries import MACRO_GROUPS
 
@@ -39,7 +39,7 @@ def fetch_macro_series_snapshot(
     requested_codes = [str(code) for code in (metric_codes or []) if str(code) in metadata]
     metric_codes = requested_codes or list(metadata)
     limit = max(1, min(int(limit), len(metric_codes)))
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             """

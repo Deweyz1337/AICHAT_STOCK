@@ -1,8 +1,8 @@
-"""Disposable local Chat + R2 knowledge profile for full HTTP/browser E2E.
+"""Disposable, local-only combined R1 + R2 profile for HTTP/browser E2E.
 
-This profile must only point to a cloned knowledge database. It enables
-fixture-backed R1 capabilities and the real R2 document repository while
-keeping deployment, holdout and production settings out of scope.
+R2 reads the restored pgvector corpus. R1 reads a provenance-preserving local
+projection built from that corpus's published, accepted typed cells.  This
+profile never requires a VPS, production database or the legacy VNEngine DB.
 """
 
 import os
@@ -12,7 +12,15 @@ from .settings_chat import *  # noqa: F401,F403
 
 DEBUG = True
 AI_CHAT_V2_ENABLED = True
-AI_CHAT_LOCAL_FIXTURES = True
+# This profile is also used for manual browser verification against a restored
+# database.  Fixtures must be an explicit opt-in; otherwise R1 would silently
+# expose four demo tickers while R2 reads the full published corpus.
+AI_CHAT_LOCAL_FIXTURES = (
+    os.getenv("AI_CHAT_LOCAL_FIXTURES", "false").casefold()
+    in {"1", "true", "yes", "on"}
+)
+AI_CHAT_LOCAL_STRUCTURED_R1 = not AI_CHAT_LOCAL_FIXTURES
+AI_CHAT_AUTO_SYNC_LOCAL_R1 = AI_CHAT_LOCAL_STRUCTURED_R1
 # The standalone R2 evaluator starts only the ASGI process, not a Celery
 # worker.  Keep this disposable local profile inline while production uses
 # the durable ``ai_chat`` queue.
@@ -33,7 +41,7 @@ AI_KNOWLEDGE_TYPED_TABLE_QA_V2_ENABLED = (
 )
 AI_KNOWLEDGE_CORPUS_ID = os.getenv(
     "AI_KNOWLEDGE_CORPUS_ID",
-    "vn100-r2-release-candidate-20260724-v1",
+    "vn-financial-reports-r2-combined-wave2-20260813-v3",
 )
 
 AUTH_USER_MODEL = "auth.User"
@@ -42,6 +50,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.postgres",
     "django.contrib.sessions",
+    "clawdata.apps.ClawdataConfig",
     "ai_chat.apps.AiChatConfig",
     "ai_knowledge.apps.AiKnowledgeConfig",
 ]
@@ -53,23 +62,35 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv(
-            "KNOWLEDGE_POSTGRES_DB",
-            "tradingweb_knowledge_r2_e2e_20260724",
-        ),
-        "USER": os.getenv("KNOWLEDGE_POSTGRES_USER", "tradingweb_knowledge"),
-        "PASSWORD": os.getenv(
-            "KNOWLEDGE_POSTGRES_PASSWORD",
-            "local-knowledge-only",
-        ),
-        "HOST": os.getenv("KNOWLEDGE_POSTGRES_HOST", "127.0.0.1"),
-        "PORT": os.getenv("KNOWLEDGE_POSTGRES_PORT", "15433"),
-        "CONN_MAX_AGE": 0,
-    }
+_KNOWLEDGE_DATABASE = {
+    "ENGINE": "django.db.backends.postgresql",
+    "NAME": os.getenv(
+        "KNOWLEDGE_POSTGRES_DB",
+        "tradingweb_knowledge_r2_evaluation_1103_20260829",
+    ),
+    "USER": os.getenv("KNOWLEDGE_POSTGRES_USER", "tradingweb_knowledge"),
+    "PASSWORD": os.getenv(
+        "KNOWLEDGE_POSTGRES_PASSWORD",
+        "local-knowledge-only",
+    ),
+    "HOST": os.getenv("KNOWLEDGE_POSTGRES_HOST", "127.0.0.1"),
+    "PORT": os.getenv("KNOWLEDGE_POSTGRES_PORT", "15434"),
+    "CONN_MAX_AGE": 0,
 }
+DATABASES = {
+    # Chat state and the R1 projection remain writable only in this local DB.
+    "default": dict(_KNOWLEDGE_DATABASE),
+    # R2 ORM reads are explicit and independently health-checked.
+    "knowledge": dict(_KNOWLEDGE_DATABASE),
+}
+AI_CHAT_STRUCTURED_DATABASE_ALIAS = "default"
+AI_KNOWLEDGE_DATABASE_ALIAS = "knowledge"
+AI_CHAT_STRUCTURED_DATABASE_REQUIRED = not AI_CHAT_LOCAL_FIXTURES
+AI_CHAT_KNOWLEDGE_DATABASE_REQUIRED = AI_CHAT_R2_DOCUMENT_ENABLED
+DATABASE_ROUTERS = [
+    *globals().get("DATABASE_ROUTERS", []),
+    "ai_knowledge.db_router.AIKnowledgeDatabaseRouter",
+]
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.locmem.LocMemCache",

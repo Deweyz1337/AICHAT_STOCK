@@ -6,6 +6,7 @@ from ai_chat.domain.contracts import AuthorizationContext
 from ai_chat.infrastructure.knowledge import (
     DjangoFinancialNoteKnowledgeRepositoryV2,
     _requested_consolidation,
+    _typed_claims_match_guarded_metrics,
 )
 from ai_knowledge.application.canonical_table_parser import (
     CanonicalFinancialTableParserV2,
@@ -24,6 +25,21 @@ class DocumentKnowledgeAdapterV2Tests(SimpleTestCase):
         / "test_fixtures"
         / "typed_tables"
     )
+
+    def test_r2_metric_guard_rejects_verified_but_semantically_wrong_row(self):
+        query = "lợi nhuận sau thuế của FPT theo BCTC quý gần nhất"
+        self.assertFalse(
+            _typed_claims_match_guarded_metrics(
+                query,
+                ({"subject": "Sau năm năm", "value": "348958540"},),
+            )
+        )
+        self.assertTrue(
+            _typed_claims_match_guarded_metrics(
+                query,
+                ({"subject": "Lợi nhuận trong năm", "value": "348958540"},),
+            )
+        )
 
     def test_value_label_rieng_le_does_not_force_separate_statements(self):
         self.assertIsNone(

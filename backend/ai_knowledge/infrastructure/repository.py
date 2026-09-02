@@ -6,7 +6,7 @@ from functools import reduce
 from operator import or_
 
 from django.contrib.postgres.search import SearchQuery, SearchRank
-from django.db import connection
+from django.db import connections
 from django.db.models import F, QuerySet, Value
 from django.db.models.functions import Cast
 from django.db.models import FloatField
@@ -14,6 +14,7 @@ from pgvector.django import CosineDistance
 
 from ai_knowledge.application.ports import RetrievalFilter, RetrievedChunk
 from ai_knowledge.application.typed_tables import TypedFinancialTable
+from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
     AcceptanceStatus,
     KnowledgeChunk,
@@ -72,6 +73,9 @@ class DjangoKnowledgeSearchRepository:
     deterministic test fallback and must not be used for retrieval benchmarks.
     """
 
+    def __init__(self, *, database_alias: str | None = None):
+        self.database_alias = database_alias or knowledge_database_alias()
+
     def search_text(
         self,
         query: str,
@@ -83,9 +87,12 @@ class DjangoKnowledgeSearchRepository:
         if not normalized_query:
             return ()
         bounded_limit = max(1, min(int(limit), 50))
-        queryset = self._eligible_queryset(filters)
+        queryset = self._eligible_queryset(
+            filters,
+            database_alias=self.database_alias,
+        )
 
-        if connection.vendor == "postgresql":
+        if connections[self.database_alias].vendor == "postgresql":
             search_query = recall_search_query(normalized_query)
             if search_query is None:
                 return ()
@@ -112,7 +119,10 @@ class DjangoKnowledgeSearchRepository:
         table_title_terms: tuple[str, ...] = (),
     ) -> tuple[TypedFinancialTable, ...]:
         bounded_limit = max(1, min(int(limit), 50))
-        queryset = self._eligible_queryset(filters).filter(
+        queryset = self._eligible_queryset(
+            filters,
+            database_alias=self.database_alias,
+        ).filter(
             metadata__has_key="typed_table_contract_v2"
         )
         if filters.latest_period_only:
@@ -191,8 +201,13 @@ class DjangoKnowledgeSearchRepository:
         return tuple(tables)
 
     @staticmethod
-    def _eligible_queryset(filters: RetrievalFilter) -> QuerySet[KnowledgeChunk]:
-        queryset = KnowledgeChunk.objects.select_related("version__document").filter(
+    def _eligible_queryset(
+        filters: RetrievalFilter,
+        *,
+        database_alias: str | None = None,
+    ) -> QuerySet[KnowledgeChunk]:
+        alias = database_alias or knowledge_database_alias()
+        queryset = KnowledgeChunk.objects.using(alias).select_related("version__document").filter(
             searchable=True,
             version__is_active=True,
             version__lifecycle=KnowledgeDocumentVersion.Lifecycle.PUBLISHED,
@@ -245,6 +260,9 @@ class DjangoKnowledgeSearchRepository:
 class DjangoKnowledgeVectorSearchRepository:
     """Exact pgvector retrieval after ACL/corpus/metadata eligibility filters."""
 
+    def __init__(self, *, database_alias: str | None = None):
+        self.database_alias = database_alias or knowledge_database_alias()
+
     def search_vector(
         self,
         query_embedding: list[float],
@@ -253,12 +271,12 @@ class DjangoKnowledgeVectorSearchRepository:
         index_id: str,
         limit: int = 10,
     ) -> tuple[RetrievedChunk, ...]:
-        if connection.vendor != "postgresql":
+        if connections[self.database_alias].vendor != "postgresql":
             raise RuntimeError("Vector retrieval requires PostgreSQL with pgvector")
         if len(query_embedding) != 1024:
             raise ValueError(f"BGE-M3 query embedding must have 1024 dimensions, got {len(query_embedding)}")
         bounded_limit = max(1, min(int(limit), 50))
-        index = KnowledgeEmbeddingIndex.objects.get(
+        index = KnowledgeEmbeddingIndex.objects.using(self.database_alias).get(
             index_id=index_id,
             tenant_key=filters.tenant_key,
             corpus_id=filters.corpus_id,
@@ -266,9 +284,12 @@ class DjangoKnowledgeVectorSearchRepository:
             dimension=1024,
             distance_metric="cosine",
         )
-        eligible_chunks = DjangoKnowledgeSearchRepository._eligible_queryset(filters).values("chunk_id")
+        eligible_chunks = DjangoKnowledgeSearchRepository._eligible_queryset(
+            filters,
+            database_alias=self.database_alias,
+        ).values("chunk_id")
         entries = (
-            KnowledgeChunkEmbedding.objects.select_related("chunk__version__document")
+            KnowledgeChunkEmbedding.objects.using(self.database_alias).select_related("chunk__version__document")
             .filter(index=index, chunk_id__in=eligible_chunks)
             .annotate(distance=CosineDistance("embedding", query_embedding))
             .order_by("distance", "chunk_id")[:bounded_limit]

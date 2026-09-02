@@ -20,6 +20,7 @@ from ai_chat.application.ports import (
 )
 from ai_chat.application.presenter import format_claim_value
 from ai_chat.application.localization import localize_answer
+from ai_chat.application.evidence_followup import answer_evidence_followup
 from ai_chat.application.education import (
     EducationResolution,
     EducationResolver,
@@ -38,6 +39,8 @@ from ai_chat.application.extended_handlers import (
 from ai_chat.application.data_authority import (
     CLAW_FINANCIAL_PERIOD_ONLY,
     FINANCIAL_AUTHORITY_DISCLOSURE_VI,
+    LOCAL_R1_PUBLISHED_R2_PROJECTION,
+    LOCAL_FINANCIAL_AUTHORITY_DISCLOSURE_VI,
 )
 from ai_chat.application.routing import (
     automatic_route_planner,
@@ -96,11 +99,22 @@ class DeterministicExecutor:
         self._entities = EntityResolver(configured_universe or None)
         document_probe = getattr(document_repository, "probe_coverage", None)
         self._route_planner = AutomaticRoutePlanner(
-            CoverageResolver(document_probe if callable(document_probe) else None, getattr(document_repository, "corpus_id", None))
+            CoverageResolver(
+                document_probe if callable(document_probe) else None,
+                getattr(document_repository, "corpus_id", None),
+                structured_probe=(
+                    getattr(financial_repository, "probe_coverage", None)
+                    if callable(getattr(financial_repository, "probe_coverage", None))
+                    else None
+                ),
+            )
         )
 
     def execute(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None) -> Answer:
         locale = request.locale or auth.locale
+        evidence_followup = answer_evidence_followup(request.text, request.context)
+        if evidence_followup is not None:
+            return localize_answer(evidence_followup, locale)
         answer = self._execute_canonical(request, auth, execution_plan=execution_plan)
         education = self._education.resolve(request.text, locale)
         if (
@@ -345,20 +359,39 @@ class DeterministicExecutor:
             return self._execute_comparison(tickers[:4], metrics, temporal.requested_as_of)
         if len(tickers) >= 2 and metrics:
             return self._execute_comparison(tickers[:4], metrics, temporal.requested_as_of)
-        if explicit_financial and (not ticker or not metrics):
+        if explicit_financial and not ticker:
             return Answer(
                 state="out_of_scope",
                 capability_id=explicit_financial,
-                text="Cần mã cổ phiếu và chỉ tiêu phù hợp với capability đã chọn.",
-                degradation="clarify",
+                text="Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+                degradation="missing_entity",
             )
-        if not ticker or not metrics:
+        if explicit_financial and not metrics:
+            return Answer(
+                state="out_of_scope",
+                capability_id=explicit_financial,
+                text=(
+                    f"Đã nhận diện mã {ticker}, nhưng chưa ánh xạ được chỉ tiêu trong câu hỏi "
+                    "vào danh mục dữ liệu structured hiện có."
+                ),
+                degradation="unknown_metric",
+            )
+        if not ticker:
             return Answer(
                 state="out_of_scope",
                 capability_id="financial_fact",
-                text=("Tôi cần mã cổ phiếu và chỉ tiêu cụ thể để tra cứu deterministic. "
-                      "Ví dụ: 'LNST của FPT quý gần nhất' hoặc 'ROE của TCB'."),
-                degradation="clarify",
+                text="Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+                degradation="missing_entity",
+            )
+        if not metrics:
+            return Answer(
+                state="out_of_scope",
+                capability_id="financial_fact",
+                text=(
+                    f"Đã nhận diện mã {ticker}, nhưng chưa ánh xạ được chỉ tiêu trong câu hỏi "
+                    "vào danh mục dữ liệu structured hiện có."
+                ),
+                degradation="unknown_metric",
             )
 
         as_of = temporal.requested_as_of
@@ -367,7 +400,21 @@ class DeterministicExecutor:
         evidence: list[EvidenceReceipt] = []
         claims: list[dict[str, Any]] = []
         for fact in facts:
-            evidence_id = f"structured:{ticker}:{fact['metric']}:{fact['year']}:{fact['period']}"
+            raw_cell_identity = fact.get("cell_id") or "canonical"
+            if isinstance(raw_cell_identity, (list, tuple)):
+                cell_identity = "derived-" + "-".join(str(item)[:8] for item in raw_cell_identity)
+            else:
+                cell_identity = str(raw_cell_identity)[:24]
+            evidence_id = f"structured:{ticker}:{fact['metric']}:{fact['year']}:{fact['period']}:{cell_identity}"
+            is_local_projection = fact.get("source_authority") in {
+                "published_r2_typed_cell_projection",
+                "calculated_from_published_r2_typed_cells",
+            }
+            authority = (
+                LOCAL_R1_PUBLISHED_R2_PROJECTION
+                if is_local_projection
+                else CLAW_FINANCIAL_PERIOD_ONLY
+            )
             evidence.append(EvidenceReceipt(
                 evidence_id=evidence_id,
                 source_type="structured_financial",
@@ -378,10 +425,35 @@ class DeterministicExecutor:
                     "period": fact.get("period"),
                     "year": fact.get("year"),
                     "unit": fact.get("unit"),
-                    **CLAW_FINANCIAL_PERIOD_ONLY.evidence_metadata(),
+                    "field_code": fact.get("field_code"),
+                    "statement_type": fact.get("statement_type"),
+                    "source_authority": fact.get("source_authority"),
+                    "claim_type": fact.get("claim_type", "direct"),
+                    "formula": fact.get("formula"),
+                    "operands": fact.get("operands"),
+                    "document_version_id": fact.get("document_version_id"),
+                    "chunk_id": fact.get("chunk_id"),
+                    "cell_id": fact.get("cell_id"),
+                    "source_locator": fact.get("source_locator"),
+                    "page_start": fact.get("page_start"),
+                    "page_end": fact.get("page_end"),
+                    "consolidated": fact.get("consolidated"),
+                    "report_type": fact.get("report_type"),
+                    "projection_version": fact.get("projection_version"),
+                    **authority.evidence_metadata(),
                 },
             ))
-            claims.append({"metric": fact["metric"], "label": fact["label"], "value": self._decimal_string(fact["value"]), "unit": fact.get("unit"), "period": fact.get("period"), "year": fact.get("year")})
+            claims.append({
+                "metric": fact["metric"],
+                "label": fact["label"],
+                "value": self._decimal_string(fact["value"]),
+                "unit": fact.get("unit"),
+                "period": fact.get("period"),
+                "year": fact.get("year"),
+                "claim_type": fact.get("claim_type", "direct"),
+                "formula": fact.get("formula"),
+                "operands": fact.get("operands"),
+            })
 
         if not facts:
             return Answer(
@@ -393,10 +465,24 @@ class DeterministicExecutor:
 
         lines = [f"Dữ liệu structured gần nhất của {ticker}:"]
         for claim in claims:
-            lines.append(f"- {claim['label']}: {format_claim_value(claim['value'], claim.get('unit'))} ({claim['period']} {claim['year']})")
+            derived = " (tính từ số liệu đã kiểm chứng)" if claim.get("claim_type") == "derived" else ""
+            lines.append(f"- {claim['label']}: {format_claim_value(claim['value'], claim.get('unit'))} ({claim['period']} {claim['year']}){derived}")
+            if claim.get("formula"):
+                lines.append(f"  Công thức: {claim['formula']}.")
         if payload.get("period_resolution", {}).get("fallback_applied"):
             lines.append("Lưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.")
-        lines.append(FINANCIAL_AUTHORITY_DISCLOSURE_VI)
+        local_projection = any(
+            fact.get("source_authority") in {
+                "published_r2_typed_cell_projection",
+                "calculated_from_published_r2_typed_cells",
+            }
+            for fact in facts
+        )
+        lines.append(
+            LOCAL_FINANCIAL_AUTHORITY_DISCLOSURE_VI
+            if local_projection
+            else FINANCIAL_AUTHORITY_DISCLOSURE_VI
+        )
         detected_capability = self._financial_capability(metrics)
         if explicit_financial and explicit_financial != detected_capability:
             return Answer(
