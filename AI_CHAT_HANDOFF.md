@@ -14,11 +14,13 @@ refactor them.
 
 ## Included implementation scope
 
-- `backend/ai_chat`: clean Chat v2 application and deterministic R1 execution.
+- `backend/ai_chat`: Chat v2, automatic router and deterministic local R1
+  projection/execution.
 - `backend/ai_knowledge`: R2 ingestion, retrieval, typed financial tables,
   evidence, citation and release gates.
-- `backend/clawdata`: structured market/financial authority adapter used by
-  Chat. New Chat logic should access it through `ai_chat` ports/adapters.
+- `backend/clawdata`: legacy-compatible structured adapters and the governed
+  metric registry. The local R1+R2 profile does not connect this adapter to a
+  VPS or production database.
 - `backend/config`, migrations and local settings required to run Chat/R2.
 - `frontend/src/lib/api/aiChatV2.ts`,
   `frontend/src/lib/hooks/useAiChatV2.ts`,
@@ -45,10 +47,62 @@ Implementation status:
 
 | Train | Status at handoff |
 |---|---|
-| R1 deterministic Chat | Implemented and regression-tested |
-| R2 Document RAG / typed financial tables | Implemented locally; production finalization blocked pending a new Sealed60Z exactly-once holdout |
+| R1 deterministic Chat | Implemented locally as a provenance-preserving projection of accepted R2 typed cells |
+| R2 Document RAG / typed financial tables | Implemented against the restored local 1,103-document corpus |
 | R3 Graph relations | Specified, not production-enabled |
 | R4 async deep research | Specified, not implemented or production-enabled |
+
+## Current local R1 + R2 architecture
+
+The active development profile is strictly local-only:
+
+```text
+User query
+  -> obligation compiler + entity resolver
+  -> multi-candidate coverage router
+       -> R1: ai_chat_local_structured_financial_facts
+              (exact numeric facts; no LLM)
+       -> R2: published ai_knowledge chunks / typed tables
+              (document and qualitative evidence)
+  -> P0 answer-obligation validator
+       (metric + operation + period + scope + unit + required operands)
+  -> verified claims + evidence receipts
+  -> Chat response
+```
+
+R1 is not a hardcoded answer catalog and does not query R2 at request time
+while pretending the result is structured data. The command
+`rebuild_local_r1_projection` materializes only numeric cells that satisfy all
+of these conditions:
+
+- source version is active and published;
+- mechanical, retrieval and answer acceptance are all accepted;
+- source chunk and typed-table contract are searchable;
+- the cell is numeric, confidence is at least 0.90 and its row maps
+  unambiguously to the governed financial metric registry;
+- comparison/delta columns, opening balances, validation failures and unit
+  type mismatches are rejected.
+
+Each projected value stores ticker, period, scope, document version, source
+hash/URI, chunk, table, cell, page and locator. Conflicting values within the
+selected period/scope fail closed. When R1 lacks coverage, the router may use
+R2 only for concepts whose business policy permits a document answer.
+In this local profile, `publish_knowledge_version` automatically refreshes the
+R1 projection for the newly published logical document; a full rebuild is only
+needed after restoring/remapping an existing corpus.
+
+The P0 validator is a shared service-boundary gate for both R1 and R2. Source
+verification only establishes that a claim exists in an admitted document;
+P0 separately checks that it satisfies the user's business obligation. A
+claim cannot remain `full` when the requested metric, operand, period, scope or
+unit is missing or incompatible. Fully unrelated candidates are removed and
+returned as `insufficient`; relevant but incomplete results are downgraded to
+`partial`. The validator is fail-closed and never upgrades an answer state.
+
+Current local snapshot (2026-08-31): 35,892 R1 facts across 368 tickers and 51
+metrics, derived from corpus
+`vn-financial-reports-r2-combined-wave2-20260813-v3`. The local R2 database is
+`tradingweb_knowledge_r2_evaluation_1103_20260829` on `127.0.0.1:15434`.
 
 ### Stable education registry
 
@@ -127,12 +181,17 @@ docker compose -f infra\ai-knowledge\compose.yaml up -d postgres
 The restore script creates a new database and refuses to overwrite an existing
 one.
 
-For a local R2 backend after restore:
+For the current local R1 + R2 backend after restore:
 
 ```powershell
 $env:DJANGO_SETTINGS_MODULE = "config.settings_chat_r2_e2e"
-$env:KNOWLEDGE_POSTGRES_DB = "tradingweb_knowledge_r2_handoff"
-python -m uvicorn config.asgi:application `
+$env:KNOWLEDGE_POSTGRES_PORT = "15434"
+$env:KNOWLEDGE_POSTGRES_DB = "tradingweb_knowledge_r2_evaluation_1103_20260829"
+$env:AI_KNOWLEDGE_CORPUS_ID = "vn-financial-reports-r2-combined-wave2-20260813-v3"
+\.venv\Scripts\python.exe backend\manage.py migrate ai_chat --noinput
+\.venv\Scripts\python.exe backend\manage.py rebuild_local_r1_projection `
+  --execute --replace
+\.venv\Scripts\python.exe -m uvicorn config.asgi:application `
   --app-dir backend --host 127.0.0.1 --port 8001
 ```
 
