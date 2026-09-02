@@ -12,13 +12,14 @@ from typing import Any
 from uuid import uuid4
 
 from celery import current_app
+from django.conf import settings
 from django.core.cache import cache, caches
-from django.db import connection
+from django.db import connections
 
 
 def _probe_database() -> tuple[bool, str | None]:
     try:
-        with connection.cursor() as cursor:
+        with connections["default"].cursor() as cursor:
             cursor.execute("SELECT 1")
             if cursor.fetchone() != (1,):
                 return False, "select_failed"
@@ -27,6 +28,36 @@ def _probe_database() -> tuple[bool, str | None]:
         from ai_chat.models import ChatTurn
 
         ChatTurn.objects.only("pk").first()
+        return True, None
+    except Exception as exc:  # pragma: no cover - exact driver error is runtime-specific
+        return False, type(exc).__name__
+
+
+def _probe_structured_database() -> tuple[bool, str | None]:
+    """Prove that the configured local R1 projection has been migrated."""
+
+    alias = str(getattr(settings, "AI_CHAT_STRUCTURED_DATABASE_ALIAS", "default"))
+    try:
+        from ai_chat.models import LocalStructuredFinancialFact
+
+        LocalStructuredFinancialFact.objects.using(alias).only("pk").first()
+        return True, None
+    except Exception as exc:  # pragma: no cover - exact driver error is runtime-specific
+        return False, type(exc).__name__
+
+
+def _probe_knowledge_database() -> tuple[bool, str | None]:
+    """Prove that the configured R2 connection has its migrated schema."""
+
+    alias = str(getattr(settings, "AI_KNOWLEDGE_DATABASE_ALIAS", "default"))
+    try:
+        with connections[alias].cursor() as cursor:
+            cursor.execute("SELECT 1")
+            if cursor.fetchone() != (1,):
+                return False, "select_failed"
+        from ai_knowledge.models import KnowledgeDocumentVersion
+
+        KnowledgeDocumentVersion.objects.using(alias).only("pk").first()
         return True, None
     except Exception as exc:  # pragma: no cover - exact driver error is runtime-specific
         return False, type(exc).__name__
@@ -73,9 +104,19 @@ def _probe_broker() -> tuple[bool, str | None]:
 def runtime_status(*, probe_broker: bool = True) -> dict[str, Any]:
     """Return safe dependency status for readiness and ops diagnostics."""
 
-    from django.conf import settings
-
     database_ok, database_error = _probe_database()
+    structured_required = bool(
+        getattr(settings, "AI_CHAT_STRUCTURED_DATABASE_REQUIRED", False)
+    )
+    knowledge_required = bool(
+        getattr(settings, "AI_CHAT_KNOWLEDGE_DATABASE_REQUIRED", False)
+    )
+    structured_ok, structured_error = (
+        _probe_structured_database() if structured_required else (True, None)
+    )
+    knowledge_ok, knowledge_error = (
+        _probe_knowledge_database() if knowledge_required else (True, None)
+    )
     cache_ok, cache_error = _probe_cache()
     async_enabled = bool(
         getattr(settings, "AI_CHAT_V2_ENABLED", False)
@@ -85,10 +126,28 @@ def runtime_status(*, probe_broker: bool = True) -> dict[str, Any]:
     broker_ok, broker_error = (True, None)
     if probe_broker and async_enabled:
         broker_ok, broker_error = _probe_broker()
-    required_ok = database_ok and not config_errors and (not async_enabled or (cache_ok and broker_ok))
+    required_ok = (
+        database_ok
+        and structured_ok
+        and knowledge_ok
+        and not config_errors
+        and (not async_enabled or (cache_ok and broker_ok))
+    )
     return {
         "ready": required_ok,
         "database": {"ok": database_ok, **({"error": database_error} if database_error else {})},
+        "structured_database": {
+            "ok": structured_ok,
+            "required": structured_required,
+            "alias": str(getattr(settings, "AI_CHAT_STRUCTURED_DATABASE_ALIAS", "default")),
+            **({"error": structured_error} if structured_error else {}),
+        },
+        "knowledge_database": {
+            "ok": knowledge_ok,
+            "required": knowledge_required,
+            "alias": str(getattr(settings, "AI_KNOWLEDGE_DATABASE_ALIAS", "default")),
+            **({"error": knowledge_error} if knowledge_error else {}),
+        },
         "cache": {"ok": cache_ok, **({"error": cache_error} if cache_error else {})},
         "broker": {"ok": broker_ok, **({"error": broker_error} if broker_error else {})},
         "async_execution": async_enabled,

@@ -132,3 +132,69 @@ class ChatUsageLedger(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["turn", "entry_type"], name="uniq_ai_chat_v2_usage_entry"),
         ]
+
+
+class LocalStructuredFinancialFact(models.Model):
+    """Governed R1 projection built only from eligible R2 typed cells.
+
+    This is intentionally a projection, not a second copy of the source
+    document.  Every value keeps an immutable pointer to its R2 version,
+    chunk, table and cell so an R1 answer can always be audited against the
+    published evidence that produced it.
+    """
+
+    id = models.BigAutoField(primary_key=True)
+    tenant_key = models.CharField(max_length=64, default="public", db_index=True)
+    corpus_id = models.CharField(max_length=96, db_index=True)
+    ticker = models.CharField(max_length=16, db_index=True)
+    metric_key = models.CharField(max_length=80, db_index=True)
+    period_end = models.DateField(db_index=True)
+    document_period_end = models.DateField(db_index=True)
+    value = models.DecimalField(max_digits=48, decimal_places=12)
+    unit = models.CharField(max_length=32, blank=True, default="")
+    currency = models.CharField(max_length=12, blank=True, default="")
+    consolidated = models.BooleanField()
+    report_type = models.CharField(max_length=64)
+    table_family = models.CharField(max_length=64)
+    row_label = models.CharField(max_length=500)
+    column_label = models.CharField(max_length=500, blank=True, default="")
+    position = models.CharField(max_length=24, blank=True, default="")
+    confidence = models.DecimalField(max_digits=5, decimal_places=4)
+    document_version_id = models.CharField(max_length=71)
+    chunk_id = models.CharField(max_length=64)
+    table_id = models.CharField(max_length=64)
+    cell_id = models.CharField(max_length=64)
+    source_uri = models.CharField(max_length=1000)
+    source_file = models.CharField(max_length=260)
+    source_locator = models.CharField(max_length=1000, blank=True, default="")
+    source_sha256 = models.CharField(max_length=64)
+    page_start = models.PositiveIntegerField(null=True, blank=True)
+    page_end = models.PositiveIntegerField(null=True, blank=True)
+    projection_version = models.CharField(max_length=48, default="local-r1-projection/v1")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_chat_local_structured_financial_facts"
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "tenant_key",
+                    "corpus_id",
+                    "document_version_id",
+                    "chunk_id",
+                    "cell_id",
+                    "metric_key",
+                ],
+                name="uniq_ai_chat_local_r1_source_cell",
+            )
+        ]
+        indexes = [
+            models.Index(
+                fields=["tenant_key", "corpus_id", "ticker", "metric_key", "-period_end"],
+                name="ai_chat_local_r1_lookup_idx",
+            ),
+            models.Index(
+                fields=["document_version_id", "chunk_id"],
+                name="ai_chat_local_r1_source_idx",
+            ),
+        ]

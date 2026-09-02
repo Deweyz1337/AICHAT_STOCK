@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
-from django.db import connection
+from clawdata.db import structured_connection
 
 
 @dataclass(frozen=True)
@@ -27,6 +27,8 @@ class FinancialMetric:
     field_code: str | None = None
     ratio_column: str | None = None
     unit: str = "VND"
+    operand_keys: tuple[str, ...] = ()
+    formula: str | None = None
 
 
 METRICS: tuple[FinancialMetric, ...] = (
@@ -34,7 +36,7 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("net_revenue", "Doanh thu thuần", ("doanh thu thuần", "net revenue", "净收入", "营收"), "statement", "income_statement", "isa3"),
     FinancialMetric("profit_before_tax", "Lợi nhuận trước thuế", ("lợi nhuận trước thuế", "lntt", "profit before tax", "pbt"), "statement", "income_statement", "isa16"),
     FinancialMetric("net_income_after_tax", "Lợi nhuận sau thuế", ("lợi nhuận sau thuế", "lnst", "net income", "net profit", "profit after tax", "税后利润", "净利润", "稅後利潤", "淨利"), "statement", "income_statement", "isa20"),
-    FinancialMetric("net_income_attributable", "LNST cổ đông công ty mẹ", ("lợi nhuận sau thuế cổ đông công ty mẹ", "lợi nhuận thuộc cổ đông công ty mẹ", "net income attributable"), "statement", "income_statement", "isa22"),
+    FinancialMetric("net_income_attributable", "LNST cổ đông công ty mẹ", ("lợi nhuận sau thuế cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc về cổ đông công ty mẹ", "lợi nhuận thuộc cổ đông công ty mẹ", "net income attributable"), "statement", "income_statement", "isa22"),
     FinancialMetric("basic_eps", "EPS cơ bản", ("eps", "basic eps", "lãi cơ bản trên cổ phiếu", "每股收益"), "statement", "income_statement", "isa23", unit="VND/share"),
     FinancialMetric("net_interest_income", "Thu nhập lãi thuần", ("thu nhập lãi thuần", "net interest income", "nii"), "statement", "income_statement", "isb27"),
     FinancialMetric("total_operating_income", "Tổng thu nhập hoạt động", ("tổng thu nhập hoạt động", "total operating income"), "statement", "income_statement", "isb38"),
@@ -42,24 +44,65 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("brokerage_revenue", "Doanh thu môi giới", ("doanh thu môi giới", "brokerage revenue"), "statement", "income_statement", "iss42"),
     FinancialMetric("total_assets", "Tổng tài sản", ("tổng tài sản", "total assets", "总资产"), "statement", "balance_sheet", "bsa53"),
     FinancialMetric("current_assets", "Tài sản ngắn hạn", ("tài sản ngắn hạn", "current assets"), "statement", "balance_sheet", "bsa1"),
+    FinancialMetric("short_term_investments", "Đầu tư tài chính ngắn hạn", ("đầu tư tài chính ngắn hạn", "đầu tư ngắn hạn", "short-term financial investments"), "statement", "balance_sheet", "bsa5"),
+    FinancialMetric("short_term_receivables", "Các khoản phải thu ngắn hạn", ("các khoản phải thu ngắn hạn", "short-term receivables"), "statement", "balance_sheet", "bsa8"),
+    FinancialMetric("trade_receivables", "Phải thu khách hàng", ("phải thu khách hàng", "phải thu ngắn hạn của khách hàng", "trade receivables", "khoản phải thu khách hàng"), "statement", "balance_sheet", "bsa9"),
+    FinancialMetric("doubtful_receivables_allowance", "Dự phòng phải thu ngắn hạn khó đòi", ("dự phòng phải thu khó đòi", "dự phòng nợ phải thu khó đòi", "allowance for doubtful receivables"), "statement", "balance_sheet", "bsa14"),
+    FinancialMetric("net_inventories", "Hàng tồn kho thuần", ("hàng tồn kho", "hàng tồn kho thuần", "net inventories", "inventory"), "statement", "balance_sheet", "bsa15"),
+    FinancialMetric("inventory_at_cost", "Hàng tồn kho theo giá gốc", ("hàng tồn kho theo giá gốc", "inventories at cost"), "statement", "balance_sheet", "bsa16"),
+    FinancialMetric("inventory_allowance", "Dự phòng giảm giá hàng tồn kho", ("dự phòng giảm giá hàng tồn kho", "inventory allowance", "allowance for decline in inventories"), "statement", "balance_sheet", "bsa17"),
+    FinancialMetric("non_current_assets", "Tài sản dài hạn", ("tài sản dài hạn", "non-current assets"), "statement", "balance_sheet", "bsa23"),
+    FinancialMetric("fixed_assets", "Tài sản cố định", ("tài sản cố định", "fixed assets"), "statement", "balance_sheet", "bsa29"),
+    FinancialMetric("tangible_fixed_assets_net", "TSCĐ hữu hình còn lại", ("giá trị còn lại tài sản cố định hữu hình", "giá trị tài sản cố định hữu hình còn lại", "tscđ hữu hình còn lại", "net tangible fixed assets"), "statement", "balance_sheet", "bsa30"),
+    FinancialMetric("tangible_fixed_assets_cost", "Nguyên giá TSCĐ hữu hình", ("nguyên giá", "nguyên giá tài sản cố định hữu hình", "nguyên giá tscđ hữu hình", "tangible fixed assets cost"), "statement", "balance_sheet", "bsa31"),
+    FinancialMetric("tangible_fixed_assets_depreciation", "Hao mòn lũy kế TSCĐ hữu hình", ("hao mòn lũy kế", "hao mòn lũy kế tài sản cố định hữu hình", "khấu hao lũy kế tscđ hữu hình", "accumulated depreciation"), "statement", "balance_sheet", "bsa32"),
     FinancialMetric("total_liabilities", "Tổng nợ phải trả", ("tổng nợ", "nợ phải trả", "total liabilities"), "statement", "balance_sheet", "bsa54"),
+    FinancialMetric("current_liabilities", "Nợ ngắn hạn", ("nợ ngắn hạn", "current liabilities"), "statement", "balance_sheet", "bsa55"),
+    FinancialMetric("short_term_borrowings_and_leases", "Vay và nợ thuê tài chính ngắn hạn", ("vay và nợ thuê tài chính ngắn hạn", "short-term borrowings and finance lease liabilities"), "statement", "balance_sheet", "bsa56"),
+    FinancialMetric("trade_payables", "Phải trả người bán ngắn hạn", ("phải trả người bán", "phải trả người bán ngắn hạn", "trade payables"), "statement", "balance_sheet", "bsa57"),
+    FinancialMetric("customer_advances", "Người mua trả tiền trước ngắn hạn", ("người mua trả tiền trước", "khách hàng trả tiền trước", "advances from customers"), "statement", "balance_sheet", "bsa58"),
+    FinancialMetric("non_current_liabilities", "Nợ dài hạn", ("nợ dài hạn", "non-current liabilities"), "statement", "balance_sheet", "bsa67"),
     FinancialMetric("equity", "Vốn chủ sở hữu", ("vốn chủ sở hữu", "equity", "shareholders equity"), "statement", "balance_sheet", "bsa78"),
-    FinancialMetric("retained_earnings", "Lợi nhuận chưa phân phối", ("lợi nhuận chưa phân phối", "retained earnings"), "statement", "balance_sheet", "bsa90"),
-    FinancialMetric("cash_and_equivalents", "Tiền và tương đương tiền", ("tiền và tương đương tiền", "cash and cash equivalents"), "statement", "balance_sheet", "bsa2"),
-    FinancialMetric("customer_loans", "Dư nợ khách hàng", ("dư nợ", "customer loans", "loans"), "statement", "balance_sheet", "bsb103"),
+    FinancialMetric("contributed_capital", "Vốn góp của chủ sở hữu", ("vốn góp của chủ sở hữu", "vốn góp", "contributed capital"), "statement", "balance_sheet", "bsa80"),
+    FinancialMetric("retained_earnings", "Lợi nhuận chưa phân phối", ("lợi nhuận chưa phân phối", "lợi nhuận sau thuế chưa phân phối", "retained earnings"), "statement", "balance_sheet", "bsa90"),
+    FinancialMetric("cash_and_equivalents", "Tiền và tương đương tiền", ("tiền và tương đương tiền", "tiền và các khoản tương đương tiền", "cash and cash equivalents"), "statement", "balance_sheet", "bsa2"),
+    FinancialMetric("customer_loans", "Dư nợ khách hàng", ("dư nợ khách hàng", "dư nợ cho vay", "customer loans", "loans to customers"), "statement", "balance_sheet", "bsb103"),
     FinancialMetric("customer_deposits", "Tiền gửi khách hàng", ("tiền gửi khách hàng", "customer deposits", "deposits"), "statement", "balance_sheet", "bsb113"),
     FinancialMetric("margin_lending", "Cho vay margin", ("cho vay margin", "margin lending"), "statement", "balance_sheet", "bss215"),
     FinancialMetric("short_term_borrowings", "Vay ngắn hạn", ("vay ngắn hạn", "short-term borrowings"), "statement", "balance_sheet", "bss238"),
-    FinancialMetric("operating_cash_flow", "Dòng tiền từ hoạt động kinh doanh", ("dòng tiền kinh doanh", "dòng tiền từ hoạt động kinh doanh", "operating cash flow", "cfo", "经营现金流", "经营活动现金流", "營業現金流", "營業活動現金流"), "statement", "cash_flow", "cfa18"),
-    FinancialMetric("investing_cash_flow", "Dòng tiền đầu tư", ("dòng tiền đầu tư", "investing cash flow", "cfi"), "statement", "cash_flow", "cfa26"),
-    FinancialMetric("financing_cash_flow", "Dòng tiền tài chính", ("dòng tiền tài chính", "financing cash flow", "cff"), "statement", "cash_flow", "cfa34"),
+    FinancialMetric("operating_cash_flow", "Dòng tiền từ hoạt động kinh doanh", ("dòng tiền kinh doanh", "dòng tiền từ hoạt động kinh doanh", "dòng tiền thuần từ hoạt động kinh doanh", "operating cash flow", "cfo", "经营现金流", "经营活动现金流", "營業現金流", "營業活動現金流"), "statement", "cash_flow", "cfa18"),
+    FinancialMetric("investing_cash_flow", "Dòng tiền đầu tư", ("dòng tiền đầu tư", "dòng tiền thuần từ hoạt động đầu tư", "investing cash flow", "cfi"), "statement", "cash_flow", "cfa26"),
+    FinancialMetric("financing_cash_flow", "Dòng tiền tài chính", ("dòng tiền tài chính", "dòng tiền thuần từ hoạt động tài chính", "financing cash flow", "cff"), "statement", "cash_flow", "cfa34"),
     FinancialMetric("cash_flow_net_change", "Lưu chuyển tiền thuần", ("lưu chuyển tiền thuần", "net cash flow"), "statement", "cash_flow", "cfa35"),
     FinancialMetric("ending_cash", "Tiền cuối kỳ", ("tiền cuối kỳ", "ending cash", "cash at period end", "cash and cash equivalents at period end"), "statement", "cash_flow", "cfa38"),
     FinancialMetric("change_customer_loans", "Thay đổi dư nợ khách hàng", ("thay đổi dư nợ", "change in customer loans"), "statement", "cash_flow", "cfb52"),
     FinancialMetric("change_customer_deposits", "Thay đổi tiền gửi khách hàng", ("thay đổi tiền gửi", "change in customer deposits"), "statement", "cash_flow", "cfb58"),
     FinancialMetric("credit_provision_expense", "Chi phí dự phòng tín dụng", ("chi phí dự phòng", "credit provision expense"), "statement", "income_statement", "isb41"),
     FinancialMetric("insurance_premium_revenue", "Doanh thu phí bảo hiểm", ("doanh thu phí bảo hiểm", "premium revenue"), "statement", "income_statement", "isi103"),
-    FinancialMetric("minority_interest", "Lợi ích cổ đông thiểu số", ("lợi ích cổ đông thiểu số", "minority interest"), "statement", "income_statement", "isa21"),
+    FinancialMetric("minority_interest", "Lợi ích cổ đông thiểu số", ("lợi ích cổ đông thiểu số", "lợi ích cổ đông không kiểm soát", "cổ đông không kiểm soát", "non-controlling interests", "minority interest"), "statement", "income_statement", "isa21"),
+    FinancialMetric("cost_of_goods_sold", "Giá vốn hàng bán", ("giá vốn hàng bán", "giá vốn", "cost of goods sold", "cogs"), "statement", "income_statement", "isa4"),
+    FinancialMetric("gross_profit", "Lợi nhuận gộp", ("lợi nhuận gộp", "gross profit"), "statement", "income_statement", "isa5"),
+    FinancialMetric("financial_income", "Thu nhập tài chính", ("doanh thu hoạt động tài chính", "thu nhập tài chính", "financial income"), "statement", "income_statement", "isa6"),
+    FinancialMetric("financial_expenses", "Chi phí tài chính", ("chi phí tài chính", "financial expenses", "finance costs"), "statement", "income_statement", "isa7"),
+    FinancialMetric("interest_expense", "Chi phí lãi vay", ("chi phí lãi vay", "interest expense"), "statement", "income_statement", "isa8"),
+    FinancialMetric("selling_expenses", "Chi phí bán hàng", ("chi phí bán hàng", "selling expenses"), "statement", "income_statement", "isa9"),
+    FinancialMetric("administrative_expenses", "Chi phí quản lý doanh nghiệp", ("chi phí quản lý doanh nghiệp", "chi phí quản lý", "general and administrative expenses", "g&a"), "statement", "income_statement", "isa10"),
+    FinancialMetric("corporate_operating_profit", "Lợi nhuận từ hoạt động kinh doanh", ("lợi nhuận từ hoạt động kinh doanh", "lợi nhuận thuần từ hoạt động kinh doanh", "corporate operating profit"), "statement", "income_statement", "isa11"),
+    FinancialMetric("other_income", "Thu nhập khác", ("thu nhập khác", "other income"), "statement", "income_statement", "isa12"),
+    FinancialMetric("other_expenses", "Chi phí khác", ("chi phí khác", "other expenses"), "statement", "income_statement", "isa13"),
+    FinancialMetric("current_income_tax_expense", "Chi phí thuế TNDN hiện hành", ("chi phí thuế thu nhập hiện hành", "chi phí thuế thu nhập doanh nghiệp hiện hành", "thuế tndn hiện hành", "current income tax expense"), "statement", "income_statement", "isa17"),
+    FinancialMetric("deferred_income_tax_expense", "Chi phí thuế TNDN hoãn lại", ("chi phí thuế thu nhập hoãn lại", "thuế thu nhập doanh nghiệp hoãn lại", "thuế tndn hoãn lại", "deferred income tax expense"), "statement", "income_statement", "isa18"),
+    FinancialMetric("diluted_eps", "EPS pha loãng", ("eps pha loãng", "lãi suy giảm trên cổ phiếu", "diluted eps"), "statement", "income_statement", "isa24", unit="VND/share"),
+    FinancialMetric("ebit", "EBIT", ("ebit", "lợi nhuận trước lãi vay và thuế"), "statement", "income_statement", "ebit"),
+    FinancialMetric("ebitda", "EBITDA", ("ebitda", "lợi nhuận trước lãi vay thuế khấu hao và phân bổ"), "statement", "income_statement", "ebitda"),
+    FinancialMetric("capital_expenditure_cash_outflow", "Tiền chi mua TSCĐ và tài sản dài hạn", ("tiền chi mua tài sản cố định", "tiền chi để mua sắm tài sản cố định", "chi mua tscđ", "capital expenditure", "capex"), "statement", "cash_flow", "cfa23"),
+    FinancialMetric("proceeds_from_fixed_asset_disposals", "Tiền thu từ thanh lý TSCĐ", ("tiền thu từ thanh lý tài sản cố định", "thu từ thanh lý tài sản cố định", "thanh lý tài sản cố định", "proceeds from disposals of fixed assets"), "statement", "cash_flow", "cfa20"),
+    FinancialMetric("proceeds_from_borrowings", "Tiền vay nhận được", ("tiền thu từ đi vay", "tiền vay nhận được", "proceeds from borrowings"), "statement", "cash_flow", "cfa29"),
+    FinancialMetric("repayments_of_borrowings", "Tiền trả nợ gốc vay", ("tiền trả nợ gốc vay", "nợ gốc vay", "trả nợ vay", "repayments of borrowings"), "statement", "cash_flow", "cfa30"),
+    FinancialMetric("dividends_paid", "Cổ tức và lợi nhuận đã trả", ("cổ tức đã trả", "lợi nhuận đã trả cho chủ sở hữu", "dividends paid"), "statement", "cash_flow", "cfa32"),
+    FinancialMetric("free_cash_flow", "Dòng tiền tự do (FCF)", ("dòng tiền tự do", "free cash flow", "fcf"), "derived", unit="VND", operand_keys=("operating_cash_flow", "capital_expenditure_cash_outflow"), formula="operating_cash_flow + capital_expenditure_cash_outflow"),
+    FinancialMetric("non_current_assets_ratio", "Tỷ trọng tài sản dài hạn", ("tỷ trọng tài sản dài hạn", "tài sản dài hạn chiếm bao nhiêu phần trăm", "non-current assets to total assets"), "derived", unit="%", operand_keys=("non_current_assets", "total_assets"), formula="non_current_assets / total_assets * 100"),
+    FinancialMetric("debt_to_assets", "Nợ phải trả trên tổng tài sản", ("nợ phải trả trên tổng tài sản", "tỷ lệ nợ trên tổng tài sản", "debt to assets"), "derived", unit="%", operand_keys=("total_liabilities", "total_assets"), formula="total_liabilities / total_assets * 100"),
     FinancialMetric("pe", "P/E", ("p/e", "pe", "price earnings"), "ratio", ratio_column="pe", unit="x"),
     FinancialMetric("pb", "P/B", ("p/b", "pb", "price book"), "ratio", ratio_column="pb", unit="x"),
     FinancialMetric("roe", "ROE", ("roe", "return on equity"), "ratio", ratio_column="roe", unit="%"),
@@ -70,6 +113,20 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("cost_to_income", "Tỷ lệ chi phí/thu nhập (CIR)", ("cir", "cost to income", "cost-to-income", "tỷ lệ chi phí thu nhập"), "ratio", ratio_column="cost_to_income", unit="%"),
     FinancialMetric("npl_ratio", "Tỷ lệ nợ xấu", ("npl", "nợ xấu", "tỷ lệ nợ xấu", "npl ratio"), "ratio", ratio_column="npl_ratio", unit="%"),
     FinancialMetric("coverage_ratio", "Tỷ lệ bao phủ nợ xấu", ("bao phủ nợ xấu", "tỷ lệ bao phủ nợ xấu", "npl coverage", "coverage ratio"), "ratio", ratio_column="coverage_ratio", unit="%"),
+    FinancialMetric("current_ratio", "Hệ số thanh toán hiện hành", ("hệ số thanh toán hiện hành", "khả năng thanh toán hiện hành", "current ratio"), "ratio", ratio_column="current_ratio", unit="x"),
+    FinancialMetric("quick_ratio", "Hệ số thanh toán nhanh", ("hệ số thanh toán nhanh", "khả năng thanh toán nhanh", "quick ratio"), "ratio", ratio_column="quick_ratio", unit="x"),
+    FinancialMetric("debt_equity", "Nợ phải trả trên vốn chủ sở hữu", ("nợ trên vốn chủ sở hữu", "debt to equity", "debt/equity", "d/e"), "ratio", ratio_column="debt_equity", unit="x"),
+    FinancialMetric("borrowing_equity", "Nợ vay trên vốn chủ sở hữu", ("nợ vay trên vốn chủ sở hữu", "vay trên vốn chủ sở hữu", "borrowings to equity"), "ratio", ratio_column="borrowing_equity", unit="x"),
+    FinancialMetric("interest_coverage", "Khả năng thanh toán lãi vay", ("khả năng thanh toán lãi vay", "interest coverage"), "ratio", ratio_column="interest_coverage", unit="x"),
+    FinancialMetric("roic", "ROIC", ("roic", "return on invested capital"), "ratio", ratio_column="roic", unit="%"),
+    FinancialMetric("asset_turnover", "Vòng quay tổng tài sản", ("vòng quay tổng tài sản", "vòng quay tài sản", "asset turnover"), "ratio", ratio_column="asset_turnover", unit="x"),
+    FinancialMetric("receivables_days", "Số ngày phải thu", ("số ngày phải thu", "số ngày thu tiền bình quân", "receivables days", "dso"), "ratio", ratio_column="receivables_days", unit="days"),
+    FinancialMetric("inventory_days", "Số ngày tồn kho", ("số ngày tồn kho", "inventory days", "dio"), "ratio", ratio_column="inventory_days", unit="days"),
+    FinancialMetric("payables_days", "Số ngày phải trả", ("số ngày phải trả", "số ngày thanh toán bình quân", "payables days", "dpo"), "ratio", ratio_column="payables_days", unit="days"),
+    FinancialMetric("cash_conversion_cycle", "Chu kỳ chuyển đổi tiền mặt", ("chu kỳ chuyển đổi tiền mặt", "cash conversion cycle", "ccc"), "derived", unit="days", operand_keys=("receivables_days", "inventory_days", "payables_days"), formula="receivables_days + inventory_days - payables_days"),
+    FinancialMetric("inventory_turnover", "Vòng quay hàng tồn kho", ("vòng quay hàng tồn kho", "inventory turnover"), "derived", unit="x", operand_keys=("inventory_days",), formula="365 / inventory_days"),
+    FinancialMetric("receivables_turnover", "Vòng quay khoản phải thu", ("vòng quay khoản phải thu", "receivables turnover"), "derived", unit="x", operand_keys=("receivables_days",), formula="365 / receivables_days"),
+    FinancialMetric("ev_ebitda", "EV/EBITDA", ("ev/ebitda", "ev ebitda"), "ratio", ratio_column="ev_ebitda", unit="x"),
 )
 _BY_KEY = {item.key: item for item in METRICS}
 
@@ -105,7 +162,7 @@ def resolve_metric_keys(requested: list[str] | None, *, user_message: str = "") 
             aliases = (item.key, *item.aliases)
             if any(
                 re.search(rf"(?<![a-z0-9]){re.escape(_fold(alias))}(?![a-z0-9])", text)
-                if len(_fold(alias)) <= 3
+                if re.fullmatch(r"[a-z0-9_./-]+", _fold(alias))
                 else _fold(alias) in text
                 for alias in aliases
                 if _fold(alias)
@@ -176,9 +233,10 @@ def fetch_financial_facts(symbol: str, metric_keys: list[str], curr_date: str) -
     missing: list[str] = []
     statement_specs = [item for item in specs if item.source == "statement"]
     ratio_specs = [item for item in specs if item.source == "ratio"]
+    derived_specs = [item for item in specs if item.source == "derived"]
     fallback_metrics: list[str] = []
     actual_periods: set[tuple[int, int]] = set()
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         for spec in statement_specs:
             cursor.execute(
@@ -227,6 +285,141 @@ def fetch_financial_facts(symbol: str, metric_keys: list[str], curr_date: str) -
                           "year": actual_year, "period": f"Q{actual_quarter}", "field_code": spec.ratio_column,
                           "statement_type": "ratio", "source": "equity_ratios.stock_ratios",
                           "source_authority": "governed_structured_data"})
+        for spec in derived_specs:
+            if spec.key == "free_cash_flow":
+                cursor.execute(
+                    """SELECT year, period,
+                              MAX(value) FILTER (WHERE field_code='cfa18') AS operating_cash_flow,
+                              MAX(value) FILTER (WHERE field_code='cfa23') AS capital_expenditure_cash_outflow
+                       FROM equity_core.stock_statements
+                       WHERE symbol=%s AND frequency='quarter' AND stmt_type='cash_flow'
+                         AND field_code IN ('cfa18','cfa23')
+                         AND (year < %s OR (year = %s AND period <= %s))
+                       GROUP BY year, period
+                       HAVING COUNT(*) FILTER (WHERE field_code='cfa18' AND value IS NOT NULL) > 0
+                          AND COUNT(*) FILTER (WHERE field_code='cfa23' AND value IS NOT NULL) > 0
+                       ORDER BY year DESC, period DESC LIMIT 1""",
+                    [symbol.upper(), year, year, period],
+                )
+                row = cursor.fetchone()
+                if row is None:
+                    missing.append(spec.key)
+                    continue
+                actual_year, actual_quarter = int(row[0]), int(row[1])
+                operands = {
+                    "operating_cash_flow": str(row[2]),
+                    "capital_expenditure_cash_outflow": str(row[3]),
+                }
+                value = Decimal(operands["operating_cash_flow"]) + Decimal(
+                    operands["capital_expenditure_cash_outflow"]
+                )
+                source = "equity_core.stock_statements"
+                field_codes = ("cfa18", "cfa23")
+            elif spec.key == "cash_conversion_cycle":
+                cursor.execute(
+                    """SELECT year, period, receivables_days, inventory_days, payables_days
+                       FROM equity_ratios.stock_ratios
+                       WHERE symbol=%s AND frequency='quarter'
+                         AND receivables_days IS NOT NULL
+                         AND inventory_days IS NOT NULL
+                         AND payables_days IS NOT NULL
+                         AND (year < %s OR (year = %s AND period <= %s))
+                       ORDER BY year DESC, period DESC LIMIT 1""",
+                    [symbol.upper(), year, year, period],
+                )
+                row = cursor.fetchone()
+                if row is None:
+                    missing.append(spec.key)
+                    continue
+                actual_year, actual_quarter = int(row[0]), int(row[1])
+                operands = {
+                    "receivables_days": str(row[2]),
+                    "inventory_days": str(row[3]),
+                    "payables_days": str(row[4]),
+                }
+                value = (
+                    Decimal(operands["receivables_days"])
+                    + Decimal(operands["inventory_days"])
+                    - Decimal(operands["payables_days"])
+                )
+                source = "equity_ratios.stock_ratios"
+                field_codes = ("receivables_days", "inventory_days", "payables_days")
+            elif spec.key in {"inventory_turnover", "receivables_turnover"}:
+                days_column, days_key = (
+                    ("inventory_days", "inventory_days")
+                    if spec.key == "inventory_turnover"
+                    else ("receivables_days", "receivables_days")
+                )
+                cursor.execute(
+                    f"""SELECT year, period, {days_column}
+                        FROM equity_ratios.stock_ratios
+                        WHERE symbol=%s AND frequency='quarter'
+                          AND {days_column} IS NOT NULL AND {days_column} <> 0
+                          AND (year < %s OR (year = %s AND period <= %s))
+                        ORDER BY year DESC, period DESC LIMIT 1""",
+                    [symbol.upper(), year, year, period],
+                )
+                row = cursor.fetchone()
+                if row is None:
+                    missing.append(spec.key)
+                    continue
+                actual_year, actual_quarter = int(row[0]), int(row[1])
+                operands = {days_key: str(row[2])}
+                value = (Decimal("365") / Decimal(str(row[2]))).quantize(Decimal("0.01"))
+                source = "equity_ratios.stock_ratios"
+                field_codes = (days_column,)
+            elif spec.key in {"non_current_assets_ratio", "debt_to_assets"}:
+                numerator_code, numerator_key = (
+                    ("bsa23", "non_current_assets")
+                    if spec.key == "non_current_assets_ratio"
+                    else ("bsa54", "total_liabilities")
+                )
+                cursor.execute(
+                    f"""SELECT year, period,
+                               MAX(value) FILTER (WHERE field_code='{numerator_code}') AS numerator,
+                               MAX(value) FILTER (WHERE field_code='bsa53') AS total_assets
+                        FROM equity_core.stock_statements
+                        WHERE symbol=%s AND frequency='quarter' AND stmt_type='balance_sheet'
+                          AND field_code IN ('{numerator_code}','bsa53')
+                          AND (year < %s OR (year = %s AND period <= %s))
+                        GROUP BY year, period
+                        HAVING COUNT(*) FILTER (WHERE field_code='{numerator_code}' AND value IS NOT NULL) > 0
+                           AND COUNT(*) FILTER (WHERE field_code='bsa53' AND value IS NOT NULL) > 0
+                        ORDER BY year DESC, period DESC LIMIT 1""",
+                    [symbol.upper(), year, year, period],
+                )
+                row = cursor.fetchone()
+                if row is None or Decimal(str(row[3])) == 0:
+                    missing.append(spec.key)
+                    continue
+                actual_year, actual_quarter = int(row[0]), int(row[1])
+                operands = {numerator_key: str(row[2]), "total_assets": str(row[3])}
+                value = (
+                    Decimal(str(row[2])) / Decimal(str(row[3])) * Decimal("100")
+                ).quantize(Decimal("0.01"))
+                source = "equity_core.stock_statements"
+                field_codes = (numerator_code, "bsa53")
+            else:  # Every derived metric must have an explicit governed executor.
+                missing.append(spec.key)
+                continue
+            if (actual_year, actual_quarter) != (year, period):
+                fallback_metrics.append(spec.key)
+            actual_periods.add((actual_year, actual_quarter))
+            facts.append({
+                "metric": spec.key,
+                "label": spec.label,
+                "value": str(value),
+                "unit": spec.unit,
+                "year": actual_year,
+                "period": f"Q{actual_quarter}",
+                "field_code": list(field_codes),
+                "statement_type": "derived",
+                "source": source,
+                "source_authority": "calculated_from_governed_structured_data",
+                "claim_type": "derived",
+                "formula": spec.formula,
+                "operands": operands,
+            })
     requested_period = f"Q{period} {year}"
     actual_period = (
         f"Q{next(iter(actual_periods))[1]} {next(iter(actual_periods))[0]}"

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import calendar
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 
@@ -30,6 +31,17 @@ _QUARTER_RE = re.compile(r"\b(?:quý|quy|q|quarter)\s*([1-4])\s*(?:năm|nam|of|y
 _QUARTER_ZH_RE = re.compile(r"(20\d{2})\s*年\s*第?\s*([1-4])\s*(?:季度|季)", re.IGNORECASE)
 _YEAR_RE = re.compile(r"\b(?:năm|nam|year)\s*(20\d{2})\b", re.IGNORECASE)
 _YEAR_ZH_RE = re.compile(r"(20\d{2})\s*年", re.IGNORECASE)
+_DATE_DMY_RE = re.compile(r"\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b")
+_DATE_ISO_RE = re.compile(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b")
+
+
+def _fold_text(value: str) -> str:
+    translated = str(value or "").translate({0x0110: "D", 0x0111: "d"})
+    return "".join(
+        character
+        for character in unicodedata.normalize("NFD", translated).casefold()
+        if unicodedata.category(character) != "Mn"
+    )
 
 
 def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> TemporalIntent:
@@ -41,6 +53,24 @@ def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> Tem
     horizon for a reproducible evaluation.
     """
     knowledge_as_of = explicit_as_of or date.today().isoformat()
+    exact_dmy = _DATE_DMY_RE.search(text)
+    if exact_dmy:
+        day, month, year = map(int, exact_dmy.groups())
+        try:
+            requested_as_of = date(year, month, day).isoformat()
+        except ValueError:
+            pass
+        else:
+            return TemporalIntent(requested_as_of, knowledge_as_of, True)
+    exact_iso = _DATE_ISO_RE.search(text)
+    if exact_iso:
+        year, month, day = map(int, exact_iso.groups())
+        try:
+            requested_as_of = date(year, month, day).isoformat()
+        except ValueError:
+            pass
+        else:
+            return TemporalIntent(requested_as_of, knowledge_as_of, True)
     quarter = _QUARTER_RE.search(text)
     if quarter:
         value, year = int(quarter.group(1)), int(quarter.group(2))
@@ -67,10 +97,64 @@ def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> Tem
 def narrow_metric_obligations(text: str, metrics: list[str]) -> list[str]:
     """Prevent a specific requested metric from expanding to adjacent metrics."""
     folded = text.casefold()
+    if any(term in folded for term in (
+        "tỷ trọng tài sản dài hạn", "tài sản dài hạn chiếm bao nhiêu phần trăm",
+        "non-current assets to total assets",
+    )):
+        return [metric for metric in metrics if metric == "non_current_assets_ratio"]
+    if any(term in folded for term in (
+        "nợ phải trả trên tổng tài sản", "tỷ lệ nợ trên tổng tài sản",
+        "debt to assets",
+    )):
+        return [metric for metric in metrics if metric == "debt_to_assets"]
+    if "doanh thu thuần" in folded or "net revenue" in folded:
+        metrics = [metric for metric in metrics if metric != "operating_revenue"]
+    if "doanh thu hoạt động tài chính" in folded or "financial income" in folded:
+        metrics = [
+            metric
+            for metric in metrics
+            if metric not in {"operating_revenue", "net_revenue"}
+        ]
+    if any(term in folded for term in (
+        "dự phòng giảm giá hàng tồn kho", "inventory allowance",
+        "allowance for decline in inventories",
+    )):
+        metrics = [metric for metric in metrics if metric != "net_inventories"]
+    if any(term in folded for term in (
+        "nguyên giá", "hao mòn lũy kế", "khấu hao lũy kế",
+    )) and any(metric in metrics for metric in (
+        "tangible_fixed_assets_cost", "tangible_fixed_assets_depreciation",
+    )):
+        metrics = [metric for metric in metrics if metric != "fixed_assets"]
+    if any(term in folded for term in (
+        "tài sản cố định hữu hình còn lại", "tscđ hữu hình còn lại",
+        "net tangible fixed assets",
+    )):
+        metrics = [metric for metric in metrics if metric != "fixed_assets"]
+    if "vòng quay hàng tồn kho" in folded or "inventory turnover" in folded:
+        metrics = [metric for metric in metrics if metric != "net_inventories"]
+    if "lợi nhuận sau thuế chưa phân phối" in folded:
+        metrics = [metric for metric in metrics if metric != "net_income_after_tax"]
+    if any(term in folded for term in (
+        "lợi nhuận sau thuế thuộc về cổ đông công ty mẹ",
+        "lợi nhuận sau thuế cổ đông công ty mẹ",
+        "net income attributable",
+    )):
+        metrics = [metric for metric in metrics if metric != "net_income_after_tax"]
+    if any(term in folded for term in (
+        "mua sắm tài sản cố định", "chi mua tscđ", "capital expenditure", "capex",
+        "thanh lý tài sản cố định", "disposals of fixed assets",
+    )):
+        metrics = [metric for metric in metrics if metric != "fixed_assets"]
+    if any(term in folded for term in (
+        "nợ vay trên vốn chủ sở hữu", "vay trên vốn chủ sở hữu",
+        "borrowings to equity",
+    )):
+        metrics = [metric for metric in metrics if metric != "equity"]
     if any(term in folded for term in ("biên lợi nhuận ròng", "bien loi nhuan rong", "net margin", "净利率", "淨利率")):
         return [metric for metric in metrics if metric != "gross_margin"]
     if any(term in folded for term in ("biên lợi nhuận gộp", "bien loi nhuan gop", "gross margin", "毛利率")):
-        return [metric for metric in metrics if metric != "net_margin"]
+        return [metric for metric in metrics if metric not in {"net_margin", "gross_profit"}]
     return list(dict.fromkeys(metrics))
 
 
@@ -148,8 +232,23 @@ def is_performance_summary_request(text: str) -> bool:
 
 
 def is_valuation_snapshot_request(text: str) -> bool:
-    folded = text.casefold()
-    return any(term in folded for term in ("định giá", "dinh gia", "valuation", "valuation snapshot", "snapshot định giá", "snapshot dinh gia", "估值", "估值快照"))
+    folded = _fold_text(text)
+    return any(term in folded for term in (
+        "dinh gia", "valuation", "valuation snapshot", "snapshot dinh gia",
+        "von hoa", "market cap", "market capitalization", "估值", "估值快照", "市值",
+    ))
+
+
+def is_macro_impact_request(text: str) -> bool:
+    """Identify causal company-impact questions that a macro snapshot cannot answer."""
+    folded = _fold_text(text)
+    impact = any(term in folded for term in (
+        "anh huong", "tac dong", "rui ro", "sensitivity", "impact", "exposure",
+    ))
+    company_context = any(term in folded for term in (
+        "doanh nghiep", "cong ty", "chi phi von", "loi nhuan", "doanh thu",
+    ))
+    return impact and company_context and is_macro_request(text)
 
 
 def is_profile_comparison_request(text: str) -> bool:

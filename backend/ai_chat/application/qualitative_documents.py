@@ -92,6 +92,15 @@ def is_supported_qualitative_request(text: str) -> bool:
             return False
         return _has_any_phrase(value, roster_shape) or _is_bare_lookup(text, intent)
     if intent.concept_id in {"subsidiaries", "associates", "ownership_shareholders"}:
+        if intent.concept_id == "ownership_shareholders" and any(
+            term in value
+            for term in (
+                "co dong khong kiem soat",
+                "loi ich co dong thieu so",
+                "non controlling interest",
+            )
+        ):
+            return False
         return True
     if intent.concept_id in {"accounting_policy", "related_parties", "company_information"}:
         return True
@@ -128,6 +137,39 @@ def _is_bare_lookup(text: str, intent: QualitativeIntent) -> bool:
     value = re.sub(r"\b20\d{2}\b", " ", value)
     remainder = re.sub(r"[^a-z0-9]+", " ", value).strip()
     return not remainder or bool(re.fullmatch(r"[a-z]{2,5}", remainder))
+
+
+def _qualitative_evidence_matches_request(
+    text: str,
+    intent: QualitativeIntent,
+    quote: str,
+) -> bool:
+    """Require the excerpt to contain the role/subtype actually requested."""
+    requested = fold(text)
+    evidence = fold(quote)
+    if intent.concept_id == "board_of_directors" and "chu tich" in requested:
+        return "chu tich" in evidence
+    if intent.concept_id == "executive_management" and "tong giam doc" in requested:
+        return "tong giam doc" in evidence
+    if intent.concept_id != "ownership_shareholders":
+        return True
+    subtype_requirements = (
+        (("co dong lon", "major shareholder"), ("co dong lon", "major shareholder")),
+        (("nuoc ngoai", "foreign"), ("nuoc ngoai", "foreign")),
+        (("nha nuoc", "state ownership"), ("nha nuoc", "state ownership")),
+    )
+    for request_terms, evidence_terms in subtype_requirements:
+        if any(term in requested for term in request_terms) and not any(
+            term in evidence for term in evidence_terms
+        ):
+            return False
+    # Ownership percentages of subsidiaries/associates are not shareholder
+    # structure evidence for the reporting company.
+    if any(term in evidence for term in ("ten cong ty con", "cong ty lien ket")) and not any(
+        term in evidence for term in ("co dong", "shareholder")
+    ):
+        return False
+    return True
 
 
 def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: tuple[str, ...] = (), fallback_aliases: tuple[str, ...] = ()) -> str | None:
@@ -250,7 +292,11 @@ class ExtractiveDocumentAdapter:
             if quote and not _is_toc(chunk.content, quote):
                 offset = chunk.content.find(quote)
                 features = _extractor_features(chunk.content, quote, intent)
-                if offset < 0 or not features["supported"]:
+                if (
+                    offset < 0
+                    or not features["supported"]
+                    or not _qualitative_evidence_matches_request(text, intent, quote)
+                ):
                     continue
                 state = "full"
                 if intent.concept_id in excerpt_only or (
@@ -260,7 +306,13 @@ class ExtractiveDocumentAdapter:
                 ):
                     state = "partial"
                 candidates.append(
-                    (chunk, quote, _quality(chunk.content, quote), features, state)
+                    (
+                        chunk,
+                        quote,
+                        _candidate_quality(chunk.content, quote, intent, features),
+                        features,
+                        state,
+                    )
                 )
         if not candidates:
             return Answer("insufficient", "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.", "document_explanation", degradation="qualitative_no_evidence")
@@ -280,9 +332,35 @@ def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state=
     offset_start = chunk.content.find(quote)
     if offset_start < 0:
         return Answer("insufficient", "Không xác định được vị trí bằng chứng trong chunk.", "document_explanation", degradation="invalid_evidence_offset")
-    evidence_id = f"qualitative:{chunk.document_version_id}:{chunk.chunk_id}:{intent.concept_id}"
+    # The evidence table caps IDs at 160 characters. A SHA-256 version ID and
+    # SHA-256 chunk ID cannot both fit alongside the intent; the full version
+    # remains in immutable metadata while this stable key uses the bounded
+    # concept and chunk identity.
+    evidence_id = f"qualitative:{intent.concept_id}:{chunk.chunk_id}"
     claim = {"concept_id": intent.concept_id, "ticker": ticker.upper(), "quote": quote, "document_version_id": chunk.document_version_id, "page_start": chunk.page_start, "page_end": chunk.page_end}
-    receipt = EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, {"ticker": ticker.upper(), "concept_id": intent.concept_id, "document_version_id": chunk.document_version_id, "period_end": chunk.period_end, "page_start": chunk.page_start, "page_end": chunk.page_end, "offset_start": offset_start, "offset_end": offset_start + len(quote), "extractor": "qualitative-extractive/v1", "quote": quote})
+    chunk_metadata = dict(getattr(chunk, "metadata", None) or {})
+    receipt = EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, {
+        "ticker": ticker.upper(),
+        "concept_id": intent.concept_id,
+        "document_version_id": chunk.document_version_id,
+        "period_end": chunk.period_end,
+        "report_type": getattr(chunk, "report_type", ""),
+        "scope": (
+            "consolidated"
+            if getattr(chunk, "consolidated", None) is True
+            else "separate" if getattr(chunk, "consolidated", None) is False else None
+        ),
+        "source_uri": getattr(chunk, "source_uri", ""),
+        "source_file": getattr(chunk, "source_file", ""),
+        "audit_status": chunk_metadata.get("audit_status") or chunk_metadata.get("assurance_status"),
+        "page_start": chunk.page_start,
+        "page_end": chunk.page_end,
+        "section_path": getattr(chunk, "section_path", ""),
+        "offset_start": offset_start,
+        "offset_end": offset_start + len(quote),
+        "extractor": "qualitative-extractive/v1",
+        "quote": quote,
+    })
     text_answer = f"Kỳ báo cáo {chunk.period_end}: {quote}"
     return Answer(state, text_answer, "document_explanation", (claim,), (receipt,), degradation=("partial_structured_block" if state == "partial" else None), routing_metadata={"document_intent": intent.concept_id, "extractor": "qualitative-extractive/v1", **features})
 
@@ -316,6 +394,41 @@ def _quality(content: str, quote: str) -> int:
     score += sum(1 for line in lines if "|" in line or re.match(r"\s*[-*•]", line)) * 3
     score += 4 if any(line.lstrip().startswith("#") for line in lines) else 0
     score -= 20 if "muc luc" in fold(content[:300]) else 0
+    return score
+
+
+def _candidate_quality(
+    content: str,
+    quote: str,
+    intent: QualitativeIntent,
+    features: dict[str, object],
+) -> int:
+    """Prefer direct identity rosters over incidental compensation tables."""
+
+    score = _quality(content, quote)
+    roster_intents = {
+        "board_of_directors",
+        "executive_management",
+        "supervisory_board",
+    }
+    if intent.concept_id not in roster_intents:
+        return score
+
+    folded_quote = fold(quote)
+    incidental_roster_context = (
+        "thu lao",
+        "luong",
+        "remuneration",
+        "compensation",
+        "giao dich",
+        "transaction",
+        "so huu co phieu",
+        "shareholding",
+    )
+    if any(marker in folded_quote for marker in incidental_roster_context):
+        score -= 100
+    if features.get("closed"):
+        score += 25
     return score
 
 

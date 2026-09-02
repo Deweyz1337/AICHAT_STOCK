@@ -20,6 +20,13 @@ const proxy: Record<string, ProxyEntry> = {}
 
 // More-specific chat path must be registered before the general `/api` rule.
 if (chatProxyEnabled) {
+  // Chat uses the shared API-session gate. In isolated R2 development the
+  // main backend is intentionally absent, so bootstrap the cookie from the
+  // Chat process before the more general `/api` proxy is registered.
+  proxy['/api/v1/core/health'] = {
+    target: chatTarget,
+    changeOrigin: true,
+  }
   proxy['/api/v2/ai/chat'] = {
     target: chatTarget,
     changeOrigin: true,

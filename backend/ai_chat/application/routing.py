@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable, Literal
 
 from ai_chat.application.catalog import get_capability
+from ai_chat.application.business_semantics import policy_for_concept, resolve_business_concept
 from ai_chat.application.qualitative_documents import qualitative_route_markers, is_supported_qualitative_request
 from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionStep, Obligation, RouteId, TurnRequest
+from ai_chat.domain.intent import is_valuation_snapshot_request
 
 DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "bao cao tai chinh", "bctc", "financial statements", "notes to")
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
@@ -60,18 +62,25 @@ class ObligationCompiler:
         text, lowered = request.text.strip(), _fold(request.text)
         obligations: list[Obligation] = []
         if any(token in lowered for token in ("la gi", "what is", "define", "dinh nghia")):
-            obligations.append(Obligation("education-1", "education", concept_id=self._concept(lowered), operation="define"))
+            obligations.append(Obligation("education-1", "education", concept_id=self._concept(lowered), operation="define", query_text=text))
         corporate = any(token in lowered for token in ("co tuc", "cổ tức", "corporate action", "chia co tuc", "quyen mua", "phat hanh"))
         if corporate:
             actions = ("cash_dividend", "stock_dividend") if any(token in lowered for token in ("co tuc", "cổ tức")) else ()
-            obligations.append(Obligation("corporate-action-1", "corporate_action", tickers, operation="history", evidence_requirement="structured", action_types=actions, fetch_all=any(token in lowered for token in ("toan bo", "toàn bộ", "lich su", "lịch sử"))))
-        document_obligation = self._looks_document(lowered)
+            obligations.append(Obligation("corporate-action-1", "corporate_action", tickers, operation="history", evidence_requirement="structured", action_types=actions, fetch_all=any(token in lowered for token in ("toan bo", "toàn bộ", "lich su", "lịch sử")), query_text=text))
+        concept = self._concept(lowered)
+        # Source words express user context, not an unconditional route.  The
+        # governed concept policy decides whether a BCTC can directly answer
+        # the concept or is only supporting evidence.
+        policy = policy_for_concept(concept)
+        document_obligation = self._looks_document(lowered) and (
+            policy is None or policy.document_answer_supported
+        )
         if not corporate and self._looks_structured(lowered) and not document_obligation:
-            obligations.append(Obligation("structured-1", "structured_fact", tickers, concept_id=self._concept(lowered), evidence_requirement="structured"))
+            obligations.append(Obligation("structured-1", "structured_fact", tickers, concept_id=concept, evidence_requirement="structured", query_text=text))
         if document_obligation:
-            obligations.append(Obligation("document-1", "document_fact", tickers, concept_id=self._concept(lowered), operation="coordinate", evidence_requirement="document", period=self._period(text)))
+            obligations.append(Obligation("document-1", "document_fact", tickers, concept_id=concept, operation="coordinate", evidence_requirement="document", period=self._period(text), query_text=text))
         if not obligations:
-            obligations.append(Obligation("structured-1", "structured_fact", tickers, evidence_requirement="structured"))
+            obligations.append(Obligation("structured-1", "structured_fact", tickers, evidence_requirement="structured", query_text=text))
         return tuple(obligations)
 
     @staticmethod
@@ -84,13 +93,18 @@ class ObligationCompiler:
 
     @staticmethod
     def _looks_structured(lowered: str) -> bool:
-        return any(token in lowered for token in ("roe", "roa", "p/e", "pe", "p/b", "lnst", "doanh thu", "net income", "eps"))
+        return is_valuation_snapshot_request(lowered) or any(token in lowered for token in (
+            "roe", "roa", "p/e", "pe", "p/b", "lnst", "loi nhuan sau thue",
+            "doanh thu", "net income", "eps",
+        ))
 
     @staticmethod
     def _concept(lowered: str) -> str | None:
-        for concept, tokens in (("roe", ("roe",)), ("roa", ("roa",)), ("pe", ("p/e", "pe")), ("cash", ("tien mat", "tiền mặt")), ("loans", ("du no", "dư nợ", "cho vay"))):
-            if any(token in lowered for token in tokens):
-                return concept
+        policy = resolve_business_concept(lowered)
+        if policy is not None:
+            return policy.concept_id
+        if is_valuation_snapshot_request(lowered):
+            return "valuation_snapshot"
         return None
 
     @staticmethod
@@ -100,8 +114,16 @@ class ObligationCompiler:
 
 
 class CoverageResolver:
-    def __init__(self, document_probe: Callable[[Obligation], bool | None] | None = None, corpus_snapshot: str | None = None):
-        self.document_probe, self.corpus_snapshot = document_probe, corpus_snapshot
+    def __init__(
+        self,
+        document_probe: Callable[[Obligation], bool | None] | None = None,
+        corpus_snapshot: str | None = None,
+        *,
+        structured_probe: Callable[[Obligation], bool | None] | None = None,
+    ):
+        self.document_probe = document_probe
+        self.structured_probe = structured_probe
+        self.corpus_snapshot = corpus_snapshot
 
     def candidates(self, obligation: Obligation) -> tuple[CandidateRoute, ...]:
         if obligation.kind == "document_fact":
@@ -112,8 +134,73 @@ class CoverageResolver:
             return (CandidateRoute(obligation.obligation_id, "R4", "directional_outlook", "none", 0.0, "runtime_gated"),)
         if obligation.kind == "relationship":
             return (CandidateRoute(obligation.obligation_id, "R3", None, "none", 0.0, "runtime_unavailable"),)
-        capability = "corporate_action_history" if obligation.kind == "corporate_action" else "stable_education" if obligation.kind == "education" else "financial_fact"
-        return (CandidateRoute(obligation.obligation_id, "R1", capability, "exact", 1.0, "structured_capability_coverage"),)
+        concept_policy = policy_for_concept(obligation.concept_id)
+        capability = (
+            "corporate_action_history"
+            if obligation.kind == "corporate_action"
+            else "stable_education"
+            if obligation.kind == "education"
+            else concept_policy.capability_id
+            if obligation.kind == "structured_fact" and concept_policy is not None
+            else "financial_fact"
+        )
+        if obligation.kind != "structured_fact":
+            return (CandidateRoute(obligation.obligation_id, "R1", capability, "exact", 1.0, "structured_capability_coverage"),)
+        # Without an injected structured catalog probe, preserve the legacy
+        # deterministic contract. Production adapters inject the real probe.
+        # The injected financial-fact probe only knows statement metrics.  A
+        # governed R1 concept owned by another deterministic repository (for
+        # example market-cap -> valuation_snapshot) is still valid R1
+        # capability coverage; row availability is decided by that handler.
+        structured_coverage = (
+            True
+            if concept_policy is not None
+            and concept_policy.primary_route == "R1"
+            and concept_policy.capability_id != "financial_fact"
+            else self.structured_probe(obligation)
+            if self.structured_probe
+            else True
+        )
+        structured_state = (
+            "exact" if structured_coverage is True
+            else "none" if structured_coverage is False
+            else "unknown"
+        )
+        candidates = [CandidateRoute(
+            obligation.obligation_id,
+            "R1",
+            capability,
+            structured_state,
+            1.0 if structured_state == "exact" else 0.35,
+            "structured_metric_covered" if structured_state == "exact" else "structured_metric_unresolved",
+        )]
+        if (
+            structured_state != "exact"
+            and self.document_probe is not None
+            and (concept_policy is None or concept_policy.document_answer_supported)
+        ):
+            document_obligation = replace(
+                obligation,
+                kind="document_fact",
+                evidence_requirement="document",
+                operation="coordinate",
+            )
+            document_coverage = self.document_probe(document_obligation)
+            document_state = (
+                "exact" if document_coverage is True
+                else "none" if document_coverage is False
+                else "unknown"
+            )
+            candidates.append(CandidateRoute(
+                obligation.obligation_id,
+                "R2",
+                "document_explanation",
+                document_state,
+                0.9 if document_state == "exact" else 0.45,
+                "document_fallback_covered" if document_state == "exact" else "document_fallback_unresolved",
+                self.corpus_snapshot,
+            ))
+        return tuple(candidates)
 
 
 @dataclass(frozen=True)
@@ -149,10 +236,17 @@ class AutomaticRoutePlanner:
         tickers = self.entities.resolve_tickers(request.text, request.ticker)
         obligations = self.compiler.compile(request, tickers=tickers)
         candidates = tuple(candidate for obligation in obligations for candidate in self.coverage.candidates(obligation))
-        selected = tuple(next(candidate for candidate in candidates if candidate.obligation_id == obligation.obligation_id) for obligation in obligations)
+        coverage_rank = {"exact": 3, "partial": 2, "unknown": 1, "none": 0}
+        selected = tuple(
+            max(
+                (candidate for candidate in candidates if candidate.obligation_id == obligation.obligation_id),
+                key=lambda candidate: (coverage_rank[candidate.coverage], candidate.authority_score),
+            )
+            for obligation in obligations
+        )
         clarification = "Cần mã cổ phiếu cụ thể để xác định tài liệu cần tra cứu." if any(c.route_id == "R2" for c in selected) and not has_ticker else None
         steps = tuple(ExecutionStep(f"step-{index}", obligation.obligation_id, candidate.route_id, candidate.capability_id) for index, (obligation, candidate) in enumerate(zip(obligations, selected), 1))
-        plan = ExecutionPlan("coverage-first-v1", "automatic", obligations, steps, selected, clarification, 0.9, corpus_snapshot=self.coverage.corpus_snapshot)
+        plan = ExecutionPlan("coverage-first-v2", "automatic", obligations, steps, candidates, clarification, min((candidate.authority_score for candidate in selected), default=0.0), corpus_snapshot=self.coverage.corpus_snapshot)
         first = next((candidate for candidate in selected if candidate.route_id == "R2"), selected[0])
         return RouteDecision(first.route_id, first.capability_id, first.reason_code, "automatic", clarification is not None, plan)
 

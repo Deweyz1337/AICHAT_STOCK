@@ -40,13 +40,18 @@ from ai_knowledge.application.typed_query import (
 from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter, is_qualitative_request
 from ai_knowledge.application.verified_claims import VerifiedClaimLedger
 from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
+from clawdata.financial_facts import resolve_metric_keys as resolve_financial_metric_keys
 
 
 _DATE_RE = re.compile(
     r"\b(?P<day>\d{1,2})[./-](?P<month>\d{1,2})[./-](?P<year>\d{4})\b"
 )
+_WRITTEN_DATE_RE = re.compile(
+    r"\bngay\s+\d{1,2}\s+thang\s+\d{1,2}\s+nam\s+20\d{2}\b"
+)
 _QUARTER_RE = re.compile(r"\b(?:q|quy)\s*(?P<quarter>[1-4])\s*(?:nam\s*)?(?P<year>20\d{2})\b")
 _YEAR_RE = re.compile(r"\bnam\s+(?P<year>20\d{2})\b")
+_BARE_YEAR_RE = re.compile(r"(?<!\d)(?P<year>20\d{2})(?!\d)")
 _ANNUAL_REPORT_RE = re.compile(
     r"\b(?:"
     r"bctc|bao cao tai chinh|bao cao kiem toan|kiem toan"
@@ -62,6 +67,80 @@ def _fold(value: str) -> str:
         if unicodedata.category(character) != "Mn"
     )
     return re.sub(r"[^a-z0-9]+", " ", normalized).strip()
+
+
+_STRICT_DOCUMENT_METRIC_SUBJECTS: dict[str, tuple[str, ...]] = {
+    # Common statement surface forms.  These are evidence labels, not canned
+    # answers: a typed claim still has to carry a matching source cell.
+    "net_income_after_tax": (
+        "lợi nhuận sau thuế",
+        "lợi nhuận trong năm",
+        "lãi ròng sau thuế",
+        "net income",
+        "net profit",
+        "profit after tax",
+    ),
+    "net_revenue": (
+        "doanh thu thuần",
+        "doanh thu ban hang va cung cap dich vu thuan",
+        "net revenue",
+    ),
+}
+
+
+def _typed_claims_match_guarded_metrics(text: str, claims: tuple[dict, ...]) -> bool:
+    """Reject verified cells whose row semantics contradict the user metric.
+
+    Cell-level verification proves that a value came from a published cell; it
+    does not by itself prove that retrieval selected the requested row.  R1 and
+    R2 therefore share the canonical metric resolver, while this guard checks
+    the selected R2 subject before a claim can be promoted to ``full``.
+    """
+    metric_keys, _unknown = resolve_financial_metric_keys(None, user_message=text)
+    guarded = [key for key in metric_keys if key in _STRICT_DOCUMENT_METRIC_SUBJECTS]
+    subjects = tuple(_fold(str(claim.get("subject") or "")) for claim in claims)
+    canonical_match = all(
+        any(
+            _fold(alias) in subject
+            for subject in subjects
+            for alias in _STRICT_DOCUMENT_METRIC_SUBJECTS[key]
+        )
+        for key in guarded
+    )
+    if not canonical_match:
+        return False
+    folded_text = _fold(text)
+    # A table-family match is not enough for an aggregate question.  For
+    # example, "Hàng hóa" is a component of inventory and cannot be promoted
+    # as the total "Hàng tồn kho" value.
+    if "hang ton kho" in folded_text and not any(
+        "hang ton kho" in subject for subject in subjects
+    ):
+        return False
+    return True
+
+
+def _typed_claim_guard_failure(text: str, claims: tuple[dict, ...]) -> str | None:
+    if not _typed_claims_match_guarded_metrics(text, claims):
+        return "metric_mismatch"
+    requested_period = _requested_period(text)
+    if requested_period is not None:
+        claim_periods: list[date] = []
+        for claim in claims:
+            raw = str(claim.get("period") or "")
+            try:
+                claim_periods.append(date.fromisoformat(raw))
+            except ValueError:
+                return "period_unverifiable"
+        if claim_periods and any(period != requested_period for period in claim_periods):
+            return "period_mismatch"
+    requested_scope = _requested_consolidation(text)
+    if requested_scope is not None:
+        expected = "consolidated" if requested_scope else "separate"
+        scopes = tuple(_fold(str(claim.get("scope") or "")) for claim in claims)
+        if not scopes or any(scope != expected for scope in scopes):
+            return "scope_mismatch"
+    return None
 
 
 def _requested_period(text: str) -> date | None:
@@ -85,6 +164,9 @@ def _requested_period(text: str) -> date | None:
     annual = _YEAR_RE.search(folded)
     if annual:
         return date(int(annual.group("year")), 12, 31)
+    bare_year = _BARE_YEAR_RE.search(folded)
+    if bare_year:
+        return date(int(bare_year.group("year")), 12, 31)
     return None
 
 
@@ -100,6 +182,11 @@ def _requested_report_type(text: str) -> str | None:
 def _requested_document_period(text: str) -> date | None:
     """Return an explicitly named report period, never a table-cell date."""
     folded = _fold(text)
+    # A date may identify a requested table column (for example an opening
+    # balance) rather than the filing that contains it.  Keep searching across
+    # eligible documents and let coordinate resolution enforce the cell date.
+    if _DATE_RE.search(text) or _WRITTEN_DATE_RE.search(folded):
+        return None
     quarter = _QUARTER_RE.search(folded)
     if quarter:
         year = int(quarter.group("year"))
@@ -109,6 +196,9 @@ def _requested_document_period(text: str) -> date | None:
     annual = _ANNUAL_REPORT_RE.search(folded)
     if annual:
         return date(int(annual.group("year")), 12, 31)
+    bare_year = _BARE_YEAR_RE.search(folded)
+    if bare_year:
+        return date(int(bare_year.group("year")), 12, 31)
     return None
 
 
@@ -494,6 +584,27 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             ledger,
             locale=auth.locale,
         )
+        guard_failure = (
+            _typed_claim_guard_failure(text, grounded.claims)
+            if grounded.state in {"full", "partial", "conditional"} and grounded.claims
+            else None
+        )
+        if guard_failure:
+            explanations = {
+                "metric_mismatch": "nhãn chỉ tiêu",
+                "period_mismatch": "kỳ báo cáo",
+                "period_unverifiable": "kỳ báo cáo có thể kiểm chứng",
+                "scope_mismatch": "phạm vi hợp nhất/riêng lẻ",
+            }
+            return Answer(
+                state="insufficient",
+                capability_id="document_explanation",
+                text=(
+                    f"Chưa tìm thấy ô BCTC có {explanations[guard_failure]} đúng với yêu cầu; "
+                    "không sử dụng kết quả gần giống về từ khóa."
+                ),
+                degradation=guard_failure,
+            )
         return self._answer(grounded)
 
     def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
@@ -508,9 +619,33 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             "inventory": "hàng tồn kho",
         }
         concept_id = str(obligation.concept_id or "")
-        if concept_id not in concept_terms:
+        query = str(getattr(obligation, "query_text", "") or "").strip()
+        if not query:
+            query = concept_terms.get(concept_id, "")
+        if not query:
             return None
-        query = concept_terms[concept_id]
+        # Qualitative facts (board members, management, subsidiaries, ...)
+        # are stored in searchable page chunks, not typed financial tables.
+        # Sending them through the numeric table planner produces no table
+        # family and incorrectly reports that the published corpus is absent.
+        # A positive lexical hit is sufficient to admit the real extractive
+        # pipeline.  A miss remains ``unknown`` so that the extractor can
+        # return the precise ``qualitative_no_evidence`` state instead of the
+        # misleading corpus-level rejection used for proven coverage gaps.
+        if is_qualitative_request(query):
+            search = getattr(self.repository, "search_text", None)
+            if not callable(search):
+                return None
+            filters = RetrievalFilter(
+                tenant_key=tenant_key,
+                corpus_id=self.corpus_id,
+                ticker=str(ticker).upper(),
+                period_end=_requested_document_period(query),
+                report_type=_requested_report_type(query),
+                consolidated=_requested_consolidation(query),
+                answer_eligible_only=True,
+            )
+            return True if search(query, filters, limit=1) else None
         if obligation.period:
             query = f"{query} {obligation.period}"
         planning = self.planner.plan(
@@ -524,7 +659,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         if not raw_period:
             return None
         if re.fullmatch(r"20\d{2}", raw_period):
-            # A year-only request does not identify an exact filing period.
+            # A year alone does not identify which quarterly/annual document
+            # is authoritative, so coverage is not exact at planning time.
             return False
         else:
             period_end = None

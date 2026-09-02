@@ -41,6 +41,7 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
         self.assertIn("Nguyễn Văn A", answer.text)
         self.assertNotIn("Trần B", answer.text)
         self.assertEqual(answer.evidence[0].metadata["extractor"], "qualitative-extractive/v1")
+        self.assertLessEqual(len(answer.evidence[0].evidence_id), 160)
 
     def test_unknown_qualitative_intent_fails_closed(self):
         answer = ExtractiveDocumentAdapter(_Repo("irrelevant"), corpus_id="c").answer(
@@ -132,6 +133,48 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
         self.assertEqual(len(answer.evidence), 1)
         self.assertEqual(answer.evidence[0].evidence_id.split(":")[2], "evidence")
         self.assertNotIn("NỘI DUNG", answer.text)
+
+    def test_direct_board_roster_beats_remuneration_table(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                return (
+                    SimpleNamespace(
+                        chunk_id="remuneration",
+                        document_version_id="v",
+                        period_end="2025-12-31",
+                        page_start=63,
+                        page_end=63,
+                        content=(
+                            "| | Thù lao thành viên Hội đồng Quản trị | | | |\n"
+                            "| 1 | Ông Trương Gia Bình | Chủ tịch | - | - |\n"
+                            "| 2 | Ông Bùi Quang Ngọc | Phó Chủ tịch | - | - |\n"
+                            "| 3 | Ông Đỗ Cao Bảo | Ủy viên | - | - |"
+                        ),
+                    ),
+                    SimpleNamespace(
+                        chunk_id="company-roster",
+                        document_version_id="v",
+                        period_end="2025-12-31",
+                        page_start=4,
+                        page_end=4,
+                        content=(
+                            "| **Hội đồng Quản trị** | Ông Trương Gia Bình | Chủ tịch |\n"
+                            "| | Ông Bùi Quang Ngọc | Phó Chủ tịch |\n"
+                            "| | Ông Đỗ Cao Bảo | Ủy viên |\n"
+                            "| **Ban Kiểm soát** | Bà Nguyễn A | Trưởng ban |"
+                        ),
+                    ),
+                )
+
+        answer = ExtractiveDocumentAdapter(Repo(), corpus_id="c").answer(
+            "HĐQT FPT gồm ai?", ticker="FPT", auth=self.auth
+        )
+        self.assertEqual(answer.state, "full")
+        self.assertEqual(
+            answer.evidence[0].evidence_id.split(":")[2],
+            "company-roster",
+        )
+        self.assertNotIn("Thù lao", answer.text)
 
     def test_bare_office_column_fails_closed_and_subsidiary_scope_is_exact(self):
         class Repo:

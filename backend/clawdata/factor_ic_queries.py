@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.db import connection
+from clawdata.db import structured_connection
 
 
 def _date_to_string(value: Any) -> str | None:
@@ -34,7 +34,7 @@ def fetch_factor_ic_summary(
 
     Returns list of factor summary rows, sorted by |IC-IR| descending.
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '15s'")
 
         clauses = []
@@ -92,7 +92,7 @@ def fetch_factor_ic_summary(
 
 def fetch_factor_ic_decay(factor: str) -> dict[str, Any]:
     """Fetch IC decay curve for a single factor (rank_ic_mean at each lag)."""
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
         cursor.execute("""
             SELECT lag, rank_ic_mean
@@ -117,7 +117,7 @@ def fetch_factor_stock_rank(
     limit: int = 100,
 ) -> dict[str, Any]:
     """Fetch stock ranking for a given date."""
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '10s'")
 
         if trading_date:
@@ -143,7 +143,7 @@ def fetch_factor_stock_rank(
     actual_date = rows[0]['trading_date'] if rows else trading_date
 
     # Fetch available dates for navigation (last 30 trading dates)
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("""
             SELECT DISTINCT trading_date
             FROM tradingweb_ref.factor_stock_rank
@@ -195,7 +195,7 @@ def fetch_factor_ranking(
     elif mode == "custom":
         requested_factors = [str(leg["factor"]) for leg in combo or []]
 
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '15s'")
 
         if trading_date:
@@ -308,7 +308,7 @@ def fetch_factor_ic_heatmap() -> dict[str, Any]:
 
     Returns a matrix-like structure for the frontend heatmap.
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '15s'")
         cursor.execute("""
             SELECT factor, horizon, rank_ic_mean, ic_ir, status, family
@@ -341,7 +341,7 @@ def fetch_factor_ic_heatmap() -> dict[str, Any]:
         factors[fname]['status_by_horizon'][str(h)] = r.get('status')
 
     # Fetch freshness metadata
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '5s'")
         cursor.execute("""
             SELECT
@@ -381,7 +381,7 @@ def fetch_factor_ic_daily_series(
     - rank_ic: daily rank IC values
     - rolling_ic_ir_60d: rolling 60-day IC-IR (avg/stddev)
     """
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '30s'")
 
         date_clause = ""
@@ -511,7 +511,7 @@ def fetch_factor_ic_stock_snapshot(
         }
 
     try:
-        with connection.cursor() as cursor:
+        with structured_connection().cursor() as cursor:
             cursor.execute("SET statement_timeout TO '15s'")
 
             if trading_date:

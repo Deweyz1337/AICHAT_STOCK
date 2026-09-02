@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
-from django.db import connection
+from clawdata.db import structured_connection
 
 
 def _rows(cursor) -> list[dict[str, Any]]:
@@ -21,7 +21,7 @@ def _decimal_string(value: Any) -> str | None:
 
 def fetch_market_daily_summary(requested_date: str) -> dict[str, Any]:
     """Return the most recent completed market session on/before a user date."""
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             """
@@ -98,7 +98,7 @@ def rank_cash_dividend_yield(*, as_of_date: str, limit: int = 10) -> dict[str, A
     for the trailing window and divides it by the requested session's close.
     """
     limit = max(1, min(int(limit), 30))
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             """

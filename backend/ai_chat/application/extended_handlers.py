@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ai_chat.application.business_semantics import interpret_business_request
 from ai_chat.application.data_authority import CLAW_FINANCIAL_PERIOD_ONLY, FINANCIAL_AUTHORITY_DISCLOSURE_VI
 from ai_chat.application.ports import (
     CorporateActionRepository,
@@ -71,16 +72,77 @@ class ValuationSnapshotHandler:
             return _clarify("valuation_snapshot", "Cần mã cổ phiếu để tra snapshot định giá.")
         if self._repository is None:
             return _disabled("valuation_snapshot")
+        requested_fields = _requested_valuation_fields(text)
+        interpretation = interpret_business_request(
+            text,
+            "market_cap" if "market_cap" in requested_fields else None,
+        )
+        business_note = interpretation.explanation_vi
         payload = self._repository.fetch_snapshot(ticker, temporal.requested_as_of)
         if not payload.get("ok"):
-            return _insufficient("valuation_snapshot", f"Chưa có snapshot định giá cho {ticker} tại thời điểm yêu cầu.")
+            message = f"Chưa có snapshot định giá cho {ticker} tại thời điểm yêu cầu."
+            if business_note:
+                message = f"{business_note}\n{message}"
+            return Answer(
+                "insufficient",
+                message,
+                "valuation_snapshot",
+                degradation="insufficient_data",
+                routing_metadata={
+                    "business_interpretation": {
+                        "concept_id": interpretation.concept_id,
+                        "source_hint": interpretation.source_hint,
+                        "source_role": interpretation.source_role,
+                        "alternatives": list(interpretation.alternatives_vi),
+                    }
+                },
+            )
         values = payload.get("values") or {}
-        claim = {"ticker": ticker, "trading_date": payload.get("trading_date"), **values}
         labels = (("market_cap", "Vốn hóa", "VND"), ("pe_ttm", "P/E TTM", "x"), ("pb", "P/B", "x"), ("sales_per_share", "Doanh thu/cổ phiếu", "VND"), ("book_value_per_share", "BVPS", "VND"), ("free_float_rate", "Free-float", "%"), ("foreign_pct", "Tỷ lệ sở hữu nước ngoài", "%"))
-        lines = [f"Snapshot định giá {ticker} tại phiên {payload.get('trading_date')}:"]
-        lines.extend(f"- {label}: {format_claim_value(values[key], unit)}" for key, label, unit in labels if values.get(key) is not None)
+        selected_labels = tuple(item for item in labels if not requested_fields or item[0] in requested_fields)
+        selected_values = {
+            key: values[key]
+            for key, _label, _unit in selected_labels
+            if values.get(key) is not None
+        }
+        if requested_fields and not selected_values:
+            return _insufficient("valuation_snapshot", f"Snapshot định giá của {ticker} không có chỉ tiêu được hỏi.")
+        claim = {"ticker": ticker, "trading_date": payload.get("trading_date"), **selected_values}
+        lines = []
+        if business_note:
+            lines.append(business_note)
+        lines.append(f"Snapshot định giá {ticker} tại phiên {payload.get('trading_date')}:")
+        lines.extend(f"- {label}: {format_claim_value(values[key], unit)}" for key, label, unit in selected_labels if values.get(key) is not None)
         evidence = (EvidenceReceipt(f"valuation:{ticker}:{payload.get('trading_date')}", "structured_valuation", str(payload.get("source")), f"{ticker} valuation {payload.get('trading_date')}", {"requested_date": temporal.requested_as_of}),)
-        return Answer("full", "\n".join(lines), "valuation_snapshot", (claim,), evidence)
+        return Answer(
+            "full",
+            "\n".join(lines),
+            "valuation_snapshot",
+            (claim,),
+            evidence,
+            routing_metadata={
+                "business_interpretation": {
+                    "concept_id": interpretation.concept_id,
+                    "source_hint": interpretation.source_hint,
+                    "source_role": interpretation.source_role,
+                    "alternatives": list(interpretation.alternatives_vi),
+                }
+            },
+        )
+
+
+def _requested_valuation_fields(text: str) -> frozenset[str]:
+    folded = str(text or "").casefold()
+    rules = (
+        ("market_cap", ("vốn hóa", "vốn hoá", "von hoa", "market cap", "market capitalization", "市值")),
+        ("pe_ttm", ("p/e", "pe ttm")),
+        ("pb", ("p/b", "price to book")),
+        ("sales_per_share", ("doanh thu/cổ phiếu", "doanh thu tren co phieu", "sales per share")),
+        ("book_value_per_share", ("bvps", "book value per share")),
+        ("free_float_rate", ("free-float", "free float")),
+        ("foreign_pct", ("sở hữu nước ngoài", "so huu nuoc ngoai", "foreign ownership")),
+    )
+    return frozenset(key for key, aliases in rules if any(alias in folded for alias in aliases))
 
 
 class ProfileComparisonHandler:

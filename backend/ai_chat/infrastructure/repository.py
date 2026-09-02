@@ -157,17 +157,30 @@ class ChatTurnRepository:
                 continue
             payload = item.request_payload or {}
             ticker = payload.get("ticker")
+            receipts = list(item.evidence.all())
             if not ticker:
-                for receipt in item.evidence.all():
+                for receipt in receipts:
                     candidate = (receipt.metadata or {}).get("ticker")
                     if candidate:
                         ticker = candidate
                         break
-            if ticker:
+            if ticker or receipts:
                 return {
-                    "ticker": str(ticker).upper(),
+                    "ticker": str(ticker).upper() if ticker else None,
                     "capability_id": item.capability,
                     "source_turn_id": str(item.id),
+                    "claims": list((item.answer_payload or {}).get("claims") or ()),
+                    "evidence": [
+                        {
+                            "evidence_id": receipt.evidence_id,
+                            "source_type": receipt.source_type,
+                            "source_ref": receipt.source_ref,
+                            "claim_scope": receipt.claim_scope,
+                            "metadata": dict(receipt.metadata or {}),
+                        }
+                        for receipt in receipts
+                        if receipt.accepted
+                    ],
                 }
         return {}
 

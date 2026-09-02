@@ -5,7 +5,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
-from django.db import connection
+from clawdata.db import structured_connection
 
 from clawdata.financial_facts import fetch_financial_facts
 
@@ -47,7 +47,7 @@ def fetch_financial_performance_summary(ticker: str, as_of: str) -> dict[str, An
 
 
 def fetch_valuation_snapshot(ticker: str, as_of: str) -> dict[str, Any]:
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             f"""
@@ -82,7 +82,7 @@ def fetch_valuation_snapshot(ticker: str, as_of: str) -> dict[str, Any]:
 
 
 def fetch_company_profile(ticker: str) -> dict[str, Any] | None:
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             """
@@ -134,7 +134,7 @@ def fetch_company_profile(ticker: str) -> dict[str, Any] | None:
 def fetch_corporate_action_history(ticker: str, as_of: str, limit: int = 20, *, action_types: tuple[str, ...] = (), fetch_all: bool = False) -> dict[str, Any]:
     limit = max(1, min(int(limit), 500))
     type_clause = "AND ca.action_type = ANY(%s)" if action_types else ""
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             f"""
@@ -194,7 +194,7 @@ def fetch_corporate_action_history(ticker: str, as_of: str, limit: int = 20, *, 
 
 def fetch_factor_ranking_snapshot(as_of: str, limit: int = 10) -> dict[str, Any]:
     limit = max(1, min(int(limit), 30))
-    with connection.cursor() as cursor:
+    with structured_connection().cursor() as cursor:
         cursor.execute("SET statement_timeout TO '8s'")
         cursor.execute(
             """
