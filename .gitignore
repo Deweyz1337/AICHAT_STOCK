@@ -50,6 +50,7 @@ test_*.py
 .playwright-cli/
 
 # Disposable Chat v2 local runtime files (evaluation reports remain trackable)
+.tmp-*.sqlite3
 output/ai_chat_local_manual.sqlite3
 output/chat_local_stdout.log
 output/chat_local_stderr.log
