@@ -138,6 +138,11 @@ class _PublishingService:
         )
 
 
+@override_settings(
+    AI_CHAT_V2_ENABLED=True,
+    AI_CHAT_V2_ASYNC_EXECUTION=True,
+    AI_CHAT_WORKER_ENABLED=True,
+)
 class AsyncWorkerTaskTests(TestCase):
     def _queued_turn(self, key: str) -> ChatTurn:
         repository = ChatTurnRepository()

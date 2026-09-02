@@ -15,6 +15,11 @@ from ai_chat.tasks import execute_chat_turn_task
 from aiagents.models import AiModelEntitlement, AiModelProfile
 
 
+@override_settings(
+    AI_CHAT_V2_ENABLED=True,
+    AI_CHAT_V2_ASYNC_EXECUTION=True,
+    AI_CHAT_WORKER_ENABLED=True,
+)
 class ChatAuthorizationResolutionTests(TestCase):
     def _user(self, email: str = "chat-auth@example.com", **flags):
         User = get_user_model()

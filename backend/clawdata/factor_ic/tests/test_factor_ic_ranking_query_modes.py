@@ -72,7 +72,10 @@ class FactorRankingQueryModeTests(SimpleTestCase):
             ]
         )
 
-        with patch("clawdata.factor_ic_queries.connection", _Connection(cursor)):
+        with patch(
+            "clawdata.factor_ic_queries.structured_connection",
+            return_value=_Connection(cursor),
+        ):
             result = fetch_factor_ranking(mode="composite", horizon=20)
 
         self.assertEqual(result["mode"], "composite")
