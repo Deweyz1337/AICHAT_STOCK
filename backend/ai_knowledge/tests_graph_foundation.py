@@ -1,0 +1,195 @@
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from django.test import SimpleTestCase
+from jsonschema import Draft202012Validator, FormatChecker
+
+from ai_knowledge.application.graph_staging import (
+    HAS_ASSOCIATE,
+    HAS_BOARD_MEMBER,
+    HAS_EXECUTIVE,
+    HAS_SUBSIDIARY,
+    authority_ref,
+    extract_relation_rows,
+    graph_candidate_eligibility,
+    identity_warning_codes,
+)
+
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTRACTS = ROOT / "contracts" / "ai_knowledge" / "v1"
+
+
+class GraphContractTests(SimpleTestCase):
+    schema_names = (
+        "graph_entity.schema.json",
+        "graph_entity_mention.schema.json",
+        "graph_relation_candidate.schema.json",
+        "graph_relation.schema.json",
+        "graph_evidence.schema.json",
+        "graph_traversal_request.schema.json",
+        "graph_traversal_trace.schema.json",
+        "graph_release_manifest.schema.json",
+    )
+
+    def test_all_graph_contracts_are_valid_draft_2020_12_schemas(self):
+        for name in self.schema_names:
+            with self.subTest(name=name):
+                schema = json.loads((CONTRACTS / name).read_text(encoding="utf-8"))
+                Draft202012Validator.check_schema(schema)
+
+    def test_graph_evidence_example_is_typed_and_valid(self):
+        schema = json.loads((CONTRACTS / "graph_evidence.schema.json").read_text(encoding="utf-8"))
+        payload = {
+            "schema": "ai-chat-graph-evidence/v1",
+            "evidence_id": str(uuid4()),
+            "relation_id": str(uuid4()),
+            "release_id": "graph-release-staged-v1",
+            "document_version_id": "sha256:" + "a" * 64,
+            "chunk_id": "chunk-001",
+            "page_start": 12,
+            "page_end": 12,
+            "source_locator": "Hội đồng quản trị",
+            "evidence_sha256": "b" * 64,
+            "access_policy_snapshot": {"policy": "local-review-only"},
+            "authorization_decision": "allowed",
+            "revocation_ref": "",
+        }
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(payload)
+
+    def test_traversal_contract_rejects_multi_hop_request(self):
+        schema = json.loads((CONTRACTS / "graph_traversal_request.schema.json").read_text(encoding="utf-8"))
+        payload = {
+            "schema": "ai-knowledge-graph-traversal-request/v1",
+            "tenant_key": "public",
+            "corpus_id": "corpus-v1",
+            "subject_id": str(uuid4()),
+            "predicate": HAS_SUBSIDIARY,
+            "as_of": "2025-12-31",
+            "max_depth": 2,
+            "max_edges": 20,
+        }
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(payload))
+        self.assertTrue(errors)
+
+
+class DeterministicGraphStagingTests(SimpleTestCase):
+    def test_fixed_allowlist_extracts_four_relation_families(self):
+        content = """
+## Hội đồng quản trị
+| Họ và tên | Chức vụ |
+|---|---|
+| Trương Gia Bình | Chủ tịch HĐQT |
+
+## Ban Tổng Giám đốc
+| Họ và tên | Chức vụ |
+|---|---|
+| Nguyễn Văn Khoa | Tổng Giám đốc |
+
+## Công ty con
+| Tên công ty | Tỷ lệ sở hữu |
+|---|---|
+| Công ty TNHH Hệ thống Thông tin FPT | 100% |
+
+## Công ty liên kết
+| Tên công ty | Tỷ lệ sở hữu |
+|---|---|
+| Công ty Cổ phần Synnex FPT | 48% |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            {row.predicate for row in rows},
+            {HAS_BOARD_MEMBER, HAS_EXECUTIVE, HAS_SUBSIDIARY, HAS_ASSOCIATE},
+        )
+        self.assertEqual(rows[0].object_name, "Trương Gia Bình")
+        subsidiary = next(row for row in rows if row.predicate == HAS_SUBSIDIARY)
+        self.assertEqual(subsidiary.attributes["ownership_percent_text"], "100")
+
+    def test_prose_outside_an_allowlisted_heading_does_not_create_candidate(self):
+        self.assertEqual(extract_relation_rows("Ông A là Chủ tịch Hội đồng quản trị."), ())
+
+    def test_company_information_matrix_extracts_board_and_executives(self):
+        content = """
+## THÔNG TIN VỀ DOANH NGHIỆP
+| **Hội đồng Quản trị** | Ông Trương Gia Bình | Chủ tịch |
+| | Ông Bùi Quang Ngọc | Phó chủ tịch |
+| | Ông Đỗ Cao Bảo | Ủy viên |
+| **Ban Tổng Giám đốc** | Ông Nguyễn Văn Khoa | Tổng Giám đốc |
+| | Ông Nguyễn Thế Phương | Phó Tổng Giám đốc |
+| **Ban Kiểm soát** | Ông Nguyễn Việt Thắng | Trưởng ban |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name) for row in rows],
+            [
+                (HAS_BOARD_MEMBER, "Ông Trương Gia Bình"),
+                (HAS_BOARD_MEMBER, "Ông Bùi Quang Ngọc"),
+                (HAS_BOARD_MEMBER, "Ông Đỗ Cao Bảo"),
+                (HAS_EXECUTIVE, "Ông Nguyễn Văn Khoa"),
+                (HAS_EXECUTIVE, "Ông Nguyễn Thế Phương"),
+            ],
+        )
+
+    def test_legacy_matrix_with_implicit_blank_first_cell_keeps_roster_scope(self):
+        content = """
+Hội đồng Quản trị | Ông Trương Gia Bình | Chủ tịch
+--- | --- | ---
+| Ông Bùi Quang Ngọc | Phó chủ tịch
+| Ông Đỗ Cao Bảo | Ủy viên
+
+Ban Tổng Giám đốc | Ông Nguyễn Văn Khoa | Tổng Giám đốc
+--- | --- | ---
+| Ông Nguyễn Thế Phương | Phó Tổng Giám đốc
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name) for row in rows],
+            [
+                (HAS_BOARD_MEMBER, "Ông Trương Gia Bình"),
+                (HAS_BOARD_MEMBER, "Ông Bùi Quang Ngọc"),
+                (HAS_BOARD_MEMBER, "Ông Đỗ Cao Bảo"),
+                (HAS_EXECUTIVE, "Ông Nguyễn Văn Khoa"),
+                (HAS_EXECUTIVE, "Ông Nguyễn Thế Phương"),
+            ],
+        )
+
+    def test_derived_authority_is_stable_under_case_and_diacritics(self):
+        self.assertEqual(
+            authority_ref("person", "Trương Gia Bình"),
+            authority_ref("person", "truong gia binh"),
+        )
+
+    def test_identity_warning_is_graph_only_and_deterministic(self):
+        warnings = identity_warning_codes(
+            {"company_name": "FPT", "tax_code": "0123456789"},
+            {"0123456789", "0101243150"},
+        )
+        self.assertEqual(warnings, ("placeholder_tax_code", "inconsistent_tax_code"))
+
+    def test_candidate_stays_ineligible_until_identity_time_and_rights_pass(self):
+        eligible, reason = graph_candidate_eligibility(
+            subject_review_status="accepted",
+            object_review_status="accepted",
+            source_lifecycle="published",
+            source_answer_acceptance="accepted",
+            source_active=True,
+            known_as_of=None,
+            access_policy_key="rights-approved-public",
+        )
+        self.assertFalse(eligible)
+        self.assertEqual(reason, "missing_known_as_of")
+        eligible, reason = graph_candidate_eligibility(
+            subject_review_status="accepted",
+            object_review_status="accepted",
+            source_lifecycle="published",
+            source_answer_acceptance="accepted",
+            source_active=True,
+            known_as_of=datetime(2025, 4, 1, tzinfo=timezone.utc),
+            access_policy_key="rights-approved-public",
+        )
+        self.assertTrue(eligible)
+        self.assertEqual(reason, "")
