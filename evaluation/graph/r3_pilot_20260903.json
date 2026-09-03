@@ -1,0 +1,22 @@
+{
+  "schema": "ai-knowledge-graph-pilot/v1",
+  "pilot_id": "r3-diversified-pilot-20260903",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "companies": [
+    {"ticker": "VCB", "diversification_bucket": "banking"},
+    {"ticker": "SSI", "diversification_bucket": "securities"},
+    {"ticker": "FPT", "diversification_bucket": "technology"},
+    {"ticker": "MWG", "diversification_bucket": "retail"},
+    {"ticker": "FRT", "diversification_bucket": "retail-technology"},
+    {"ticker": "HPG", "diversification_bucket": "industrial-materials"},
+    {"ticker": "DGC", "diversification_bucket": "chemicals"},
+    {"ticker": "VNM", "diversification_bucket": "consumer-staples"},
+    {"ticker": "SAB", "diversification_bucket": "beverages"},
+    {"ticker": "PNJ", "diversification_bucket": "consumer-discretionary"},
+    {"ticker": "REE", "diversification_bucket": "utilities-infrastructure"},
+    {"ticker": "GMD", "diversification_bucket": "logistics"},
+    {"ticker": "VHC", "diversification_bucket": "seafood-export"},
+    {"ticker": "PVD", "diversification_bucket": "oilfield-services"},
+    {"ticker": "BMP", "diversification_bucket": "construction-materials"}
+  ]
+}

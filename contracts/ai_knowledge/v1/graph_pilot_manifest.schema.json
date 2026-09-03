@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/graph-pilot-manifest/v1",
+  "title": "AI Knowledge Graph Pilot Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "pilot_id", "corpus_id", "companies"],
+  "properties": {
+    "schema": {"const": "ai-knowledge-graph-pilot/v1"},
+    "pilot_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "corpus_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "companies": {
+      "type": "array",
+      "minItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ticker", "diversification_bucket"],
+        "properties": {
+          "ticker": {"type": "string", "pattern": "^[A-Z0-9]{1,16}$"},
+          "diversification_bucket": {"type": "string", "minLength": 1, "maxLength": 80}
+        }
+      }
+    }
+  }
+}
