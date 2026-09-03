@@ -71,7 +71,7 @@ Entity identity must be reviewed before a relation can become eligible:
 .\.venv\Scripts\python.exe backend\manage.py review_graph_entity `
   <entity-id> accepted --reviewer <reviewer-id> `
   --reason-code verified_authority --reason "Verified against authority artifact" `
-  --artifact-path <artifact-path> --artifact-sha256 <sha256>
+  --artifact <graph-gate-review.json>
 ```
 
 Then review a relation candidate:
@@ -80,12 +80,58 @@ Then review a relation candidate:
 .\.venv\Scripts\python.exe backend\manage.py review_graph_candidate `
   <candidate-id> accepted --reviewer <reviewer-id> `
   --reason-code verified_relation --reason "Relation and evidence span verified" `
-  --artifact-path <artifact-path> --artifact-sha256 <sha256>
+  --artifact <graph-gate-review.json>
 ```
 
-Acceptance still fails closed when `known_as_of` is absent, the source is not
-answer-eligible, or `access_policy_key` is rights-pending/rejected. Review does
-not bypass these gates.
+Every artifact must use `ai-knowledge-graph-gate-review/v1` and exactly match
+the command's gate, target, decision, reviewer and reason. The command hashes
+the artifact; callers do not supply a trusted hash.
+
+Record the official source publication/known-as-of decision separately:
+
+```powershell
+.\.venv\Scripts\python.exe backend\manage.py review_graph_source_gate `
+  <version-id> temporal accepted --reviewer <reviewer-id> `
+  --reason-code official_publication_date --reason "Verified official publication date" `
+  --artifact <temporal-review.json>
+```
+
+An accepted temporal artifact requires a timezone-aware
+`official_known_as_of`. Record rights through the same command with gate
+`rights`; an accepted rights artifact requires an approved `access_policy_key`.
+
+Review exhaustive roster/list completeness only after every extracted row has
+been checked:
+
+```powershell
+.\.venv\Scripts\python.exe backend\manage.py review_graph_coverage `
+  <coverage-id> accepted --reviewer <reviewer-id> `
+  --reason-code roster_verified --reason "Verified complete roster" `
+  --artifact <completeness-review.json>
+```
+
+The accepted artifact's `expected_cardinality` must equal the staged extracted
+cardinality. None of these reviews bypass source lifecycle, R2 answer
+acceptance or entity/relation review gates.
+
+## Diversified data-gate pilot
+
+The versioned pilot manifest contains 15 companies across different business
+buckets:
+
+```powershell
+.\.venv\Scripts\python.exe backend\manage.py stage_graph_pilot `
+  --manifest evaluation\graph\r3_pilot_20260903.json --persist `
+  --output docs\AI_TOOLS\refactor\artifacts\r3_pilot_staging_20260903.json
+
+.\.venv\Scripts\python.exe backend\manage.py audit_graph_pilot_gates `
+  --manifest evaluation\graph\r3_pilot_20260903.json `
+  --output docs\AI_TOOLS\refactor\artifacts\r3_pilot_gate_audit_20260903.json
+```
+
+Use `--strict` on the audit only as a release gate. It is expected to fail
+while any identity, temporal, rights, relation or completeness target remains
+unreviewed.
 
 ## Reconcile a revoked or superseded source
 

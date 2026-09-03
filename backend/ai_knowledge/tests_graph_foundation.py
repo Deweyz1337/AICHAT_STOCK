@@ -34,6 +34,8 @@ class GraphContractTests(SimpleTestCase):
         "graph_traversal_request.schema.json",
         "graph_traversal_trace.schema.json",
         "graph_release_manifest.schema.json",
+        "graph_gate_review.schema.json",
+        "graph_pilot_manifest.schema.json",
     )
 
     def test_all_graph_contracts_are_valid_draft_2020_12_schemas(self):

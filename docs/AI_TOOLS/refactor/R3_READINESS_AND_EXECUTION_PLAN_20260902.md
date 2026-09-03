@@ -63,6 +63,20 @@ official source publication/`known_as_of`, full-corpus source-rights mapping and
 human candidate/completeness decisions are still required. Until those gates
 are satisfied, R3 publication and Chat exposure remain impossible by design.
 
+### 1.2 Diversified data-gate pilot (2026-09-03)
+
+The follow-on pilot manifest covers 15 companies. Deterministic staging created
+426 candidates and 51 relation-set coverage records across 11 companies; HPG,
+DGC, PNJ and VHC are explicit extraction gaps. The audit generated actionable
+queues for 275 identity entities, 27 temporal source versions, 27 rights source
+versions, 426 relation candidates and 51 completeness records. No decision was
+auto-accepted and zero candidate is eligible.
+
+Migration `0009` adds append-only temporal/rights and completeness review
+ledgers. Review commands require a hashed, command-matching evidence artifact;
+eligibility is recomputed from the latest decisions and remains fail-closed.
+See `R3_DATA_GATE_PILOT_20260903.md` for the queue and gate rules.
+
 ## 2. What exists today
 
 ### 2.1 Reusable foundation

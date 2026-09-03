@@ -126,6 +126,12 @@ Operational commands and the mandatory `--database=knowledge` migration rule
 for this two-alias local profile are documented in
 `docs/AI_TOOLS/refactor/R3_FOUNDATION_RUNBOOK_20260903.md`.
 
+The diversified data-gate pilot is tracked in
+`docs/AI_TOOLS/refactor/R3_DATA_GATE_PILOT_20260903.md`. Its first run staged
+426 candidates across 11 of 15 companies, with four explicit extraction gaps.
+All identity, official-time, rights, relation and completeness decisions remain
+pending; zero candidate is eligible and Chat R3 remains disabled.
+
 ### Stable education registry
 
 `stable_education` is a deterministic curated renderer, not an LLM fallback.

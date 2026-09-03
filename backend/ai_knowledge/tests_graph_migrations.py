@@ -13,7 +13,7 @@ class GraphMigrationRoundTripTests(TransactionTestCase):
     migrate_from = ("ai_knowledge", "0004_knowledgereviewdecision")
     migrate_to = (
         "ai_knowledge",
-        "0008_knowledgerelationcandidate_ai_kn_graph_candidate_eligible_context_and_more",
+        "0009_knowledgegraphsourcegatedecision_and_more",
     )
 
     def test_existing_r2_database_survives_graph_apply_and_rollback(self):

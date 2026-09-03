@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
@@ -15,12 +18,14 @@ from ai_knowledge.models import (
     GraphPredicate,
     GraphReleaseStatus,
     GraphReviewStatus,
+    GraphSourceGate,
     KnowledgeChunk,
     KnowledgeDocument,
     KnowledgeDocumentVersion,
     KnowledgeEntity,
     KnowledgeEntityReviewDecision,
     KnowledgeGraphRelease,
+    KnowledgeGraphSourceGateDecision,
     KnowledgeRelationCandidate,
     KnowledgeRelationReviewDecision,
     KnowledgeRelationSetCoverage,
@@ -86,6 +91,26 @@ class GraphModelConstraintTests(TestCase):
             review_status=GraphReviewStatus.ACCEPTED,
             graph_eligible=True,
         )
+
+    def setUp(self):
+        self._temp_dir = TemporaryDirectory()
+        self.addCleanup(self._temp_dir.cleanup)
+
+    def _artifact(self, *, gate, target_id, decision="accepted", reason, **extra):
+        payload = {
+            "schema": "ai-knowledge-graph-gate-review/v1",
+            "gate": gate,
+            "target_id": target_id,
+            "decision": decision,
+            "passed": decision == "accepted",
+            "reviewer_id": "reviewer-1",
+            "reason": reason,
+            "evidence_artifacts": ["test-evidence.json"],
+            **extra,
+        }
+        path = Path(self._temp_dir.name) / f"{gate}-{target_id}.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
 
     def test_unreviewed_entity_cannot_be_graph_eligible(self):
         with self.assertRaises(IntegrityError), transaction.atomic():
@@ -211,6 +236,11 @@ class GraphModelConstraintTests(TestCase):
             reviewer="reviewer-1",
             reason_code="verified_identity",
             reason="Verified identity",
+            artifact=self._artifact(
+                gate="identity",
+                target_id=str(pending.id),
+                reason="Verified identity",
+            ),
             stdout=StringIO(),
         )
         pending.refresh_from_db()
@@ -239,15 +269,42 @@ class GraphModelConstraintTests(TestCase):
             reviewer="reviewer-1",
             reason_code="relation_verified",
             reason="Verified relation",
+            artifact=self._artifact(
+                gate="relation",
+                target_id=str(candidate.id),
+                reason="Verified relation",
+            ),
             stdout=StringIO(),
         )
         candidate.refresh_from_db()
         self.assertEqual(candidate.review_status, GraphReviewStatus.ACCEPTED)
         self.assertFalse(candidate.graph_eligible)
-        self.assertEqual(candidate.ineligibility_code, "missing_known_as_of")
+        self.assertEqual(candidate.ineligibility_code, "temporal_gate_pending")
         self.assertEqual(KnowledgeRelationReviewDecision.objects.filter(candidate=candidate).count(), 1)
 
     def test_candidate_review_command_enables_fully_eligible_candidate(self):
+        KnowledgeGraphSourceGateDecision.objects.create(
+            version=self.version,
+            gate=GraphSourceGate.TEMPORAL,
+            decision=GraphReviewStatus.ACCEPTED,
+            official_known_as_of=datetime(2026, 3, 31, tzinfo=timezone.utc),
+            reviewer_id="reviewer-1",
+            reason_code="official_date",
+            reason="Verified date",
+            artifact_path="test-temporal.json",
+            artifact_sha256="8" * 64,
+        )
+        KnowledgeGraphSourceGateDecision.objects.create(
+            version=self.version,
+            gate=GraphSourceGate.RIGHTS,
+            decision=GraphReviewStatus.ACCEPTED,
+            access_policy_key="approved-test",
+            reviewer_id="reviewer-1",
+            reason_code="approved_rights",
+            reason="Verified rights",
+            artifact_path="test-rights.json",
+            artifact_sha256="9" * 64,
+        )
         candidate = KnowledgeRelationCandidate.objects.create(
             tenant_key="public",
             corpus_id="graph-test-corpus",
@@ -257,11 +314,9 @@ class GraphModelConstraintTests(TestCase):
             source_version=self.version,
             source_chunk=self.chunk,
             reporting_period_end=date(2025, 12, 31),
-            known_as_of=datetime(2026, 3, 31, tzinfo=timezone.utc),
             extraction_method="test",
             extraction_version="test/v1",
             confidence=Decimal("0.9000"),
-            access_policy_key="approved-test",
         )
         call_command(
             "review_graph_candidate",
@@ -270,6 +325,11 @@ class GraphModelConstraintTests(TestCase):
             reviewer="reviewer-1",
             reason_code="relation_verified",
             reason="Verified relation",
+            artifact=self._artifact(
+                gate="relation",
+                target_id=str(candidate.id),
+                reason="Verified relation",
+            ),
             stdout=StringIO(),
         )
         candidate.refresh_from_db()
