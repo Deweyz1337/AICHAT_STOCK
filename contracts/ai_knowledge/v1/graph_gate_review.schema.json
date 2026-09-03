@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/graph-gate-review/v1",
+  "title": "AI Knowledge Graph Gate Review v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "gate", "target_id", "decision", "passed",
+    "reviewer_id", "reason", "evidence_artifacts"
+  ],
+  "properties": {
+    "schema": {"const": "ai-knowledge-graph-gate-review/v1"},
+    "gate": {"enum": ["identity", "temporal", "rights", "relation", "completeness"]},
+    "target_id": {"type": "string", "minLength": 1, "maxLength": 160},
+    "decision": {"enum": ["accepted", "rejected"]},
+    "passed": {"type": "boolean"},
+    "reviewer_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "evidence_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1, "maxLength": 1000}
+    },
+    "official_known_as_of": {"type": "string", "format": "date-time"},
+    "access_policy_key": {"type": "string", "minLength": 1, "maxLength": 96},
+    "expected_cardinality": {"type": "integer", "minimum": 0}
+  }
+}

@@ -287,6 +287,11 @@ class GraphPredicate(models.TextChoices):
     HAS_ASSOCIATE = "HAS_ASSOCIATE", "Has associate"
 
 
+class GraphSourceGate(models.TextChoices):
+    TEMPORAL = "temporal", "Official publication / known-as-of"
+    RIGHTS = "rights", "Source rights and access"
+
+
 class KnowledgeEntity(models.Model):
     """Canonical, corpus-scoped entity used only by the offline R3 pipeline."""
 
@@ -382,6 +387,53 @@ class KnowledgeEntityReviewDecision(models.Model):
             )
         ]
         indexes = [models.Index(fields=["entity", "-created_at"], name="ai_kn_graph_entity_review")]
+
+
+class KnowledgeGraphSourceGateDecision(models.Model):
+    """Append-only temporal or rights decision for one R2 source version."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    version = models.ForeignKey(
+        KnowledgeDocumentVersion,
+        on_delete=models.PROTECT,
+        related_name="graph_source_gate_decisions",
+    )
+    gate = models.CharField(max_length=16, choices=GraphSourceGate.choices)
+    decision = models.CharField(max_length=16, choices=GraphReviewStatus.choices)
+    official_known_as_of = models.DateTimeField(null=True, blank=True)
+    access_policy_key = models.CharField(max_length=96, blank=True, default="")
+    reviewer_id = models.CharField(max_length=128)
+    reason_code = models.CharField(max_length=64)
+    reason = models.CharField(max_length=1000)
+    artifact_path = models.CharField(max_length=1000)
+    artifact_sha256 = models.CharField(max_length=64)
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_source_gate_reviews"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(decision__in=[GraphReviewStatus.ACCEPTED, GraphReviewStatus.REJECTED]),
+                name="ai_kn_graph_source_gate_terminal",
+            ),
+            models.CheckConstraint(
+                condition=~Q(gate=GraphSourceGate.TEMPORAL, decision=GraphReviewStatus.ACCEPTED)
+                | Q(official_known_as_of__isnull=False),
+                name="ai_kn_graph_temporal_accept_has_time",
+            ),
+            models.CheckConstraint(
+                condition=~Q(gate=GraphSourceGate.RIGHTS, decision=GraphReviewStatus.ACCEPTED)
+                | ~Q(access_policy_key__in=["", "rights-pending", "rights-rejected"]),
+                name="ai_kn_graph_rights_accept_has_policy",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["version", "gate", "-created_at"],
+                name="ai_kn_graph_source_gate_latest",
+            )
+        ]
 
 
 class KnowledgeEntityMention(models.Model):
@@ -612,6 +664,46 @@ class KnowledgeRelationSetCoverage(models.Model):
                 condition=Q(predicate__in=GraphPredicate.values),
                 name="ai_kn_graph_coverage_predicate",
             ),
+        ]
+
+
+class KnowledgeRelationSetReviewDecision(models.Model):
+    """Append-only review of whether a roster/list relation set is complete."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    coverage = models.ForeignKey(
+        KnowledgeRelationSetCoverage,
+        on_delete=models.PROTECT,
+        related_name="review_decisions",
+    )
+    decision = models.CharField(max_length=16, choices=GraphReviewStatus.choices)
+    expected_cardinality = models.PositiveIntegerField(null=True, blank=True)
+    reviewer_id = models.CharField(max_length=128)
+    reason_code = models.CharField(max_length=64)
+    reason = models.CharField(max_length=1000)
+    artifact_path = models.CharField(max_length=1000)
+    artifact_sha256 = models.CharField(max_length=64)
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relation_set_reviews"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(decision__in=[GraphReviewStatus.ACCEPTED, GraphReviewStatus.REJECTED]),
+                name="ai_kn_graph_set_review_terminal",
+            ),
+            models.CheckConstraint(
+                condition=~Q(decision=GraphReviewStatus.ACCEPTED)
+                | Q(expected_cardinality__isnull=False),
+                name="ai_kn_graph_set_accept_has_count",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["coverage", "-created_at"],
+                name="ai_kn_graph_set_review_latest",
+            )
         ]
 
 
