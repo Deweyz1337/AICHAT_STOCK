@@ -38,6 +38,8 @@ The handoff includes the normative specifications for all three release trains:
   `docs/AI_TOOLS/BIG_REFACTOR.md`;
 - detailed R2/R3 implementation plan:
   `docs/AI_TOOLS/refactor/R2_R3_IMPLEMENTATION_PLAN.md`;
+- current R3 readiness audit and staged execution plan:
+  `docs/AI_TOOLS/refactor/R3_READINESS_AND_EXECUTION_PLAN_20260902.md`;
 - R2 ingestion/vector plus R3 graph decisions:
   `docs/GRAPH_RAG/AI_CHAT_GRAPH_RAG_ARCHITECTURE_DECISIONS.md`;
 - current R2 release decision:
@@ -49,7 +51,7 @@ Implementation status:
 |---|---|
 | R1 deterministic Chat | Implemented locally as a provenance-preserving projection of accepted R2 typed cells |
 | R2 Document RAG / typed financial tables | Implemented against the restored local 1,103-document corpus |
-| R3 Graph relations | Specified, not production-enabled |
+| R3 Graph relations | R3.0 offline staging implemented locally; no active graph release, Chat route or production enablement |
 | R4 async deep research | Specified, not implemented or production-enabled |
 
 ## Current local R1 + R2 architecture
@@ -103,6 +105,26 @@ Current local snapshot (2026-08-31): 35,892 R1 facts across 368 tickers and 51
 metrics, derived from corpus
 `vn-financial-reports-r2-combined-wave2-20260813-v3`. The local R2 database is
 `tradingweb_knowledge_r2_evaluation_1103_20260829` on `127.0.0.1:15434`.
+
+### R3.0 offline foundation
+
+R3.0 is an offline, review-first graph staging layer derived from accepted R2
+evidence. It adds versioned graph contracts, additive PostgreSQL models,
+deterministic relation-candidate extraction, append-only entity/relation review
+decisions, relation-set completeness records, source-revocation reconciliation
+and a serving repository that admits only an active graph release. It does not
+add an R3 capability or change Chat routing.
+
+The first FPT staging exercise produced 33 deduplicated candidates across
+`HAS_BOARD_MEMBER`, `HAS_EXECUTIVE`, `HAS_SUBSIDIARY` and `HAS_ASSOCIATE`, plus
+six partial coverage records. All 25 entities and all 33 candidates remain
+pending/ineligible. There are zero published relations and zero graph releases.
+This is intentional: issuer identity, official `known_as_of`, source rights and
+human relation/completeness review must be resolved before publication.
+
+Operational commands and the mandatory `--database=knowledge` migration rule
+for this two-alias local profile are documented in
+`docs/AI_TOOLS/refactor/R3_FOUNDATION_RUNBOOK_20260903.md`.
 
 ### Stable education registry
 
