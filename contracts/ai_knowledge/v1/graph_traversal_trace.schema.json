@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/v1/graph-traversal-trace",
+  "title": "R3 traversal trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "release_id", "status", "attempted_edges", "admitted_edges", "elapsed_ms", "fallback"],
+  "properties": {
+    "schema": {"const": "ai-knowledge-graph-traversal-trace/v1"},
+    "request_id": {"type": "string", "format": "uuid"},
+    "release_id": {"type": ["string", "null"], "maxLength": 96},
+    "status": {"enum": ["complete", "partial", "insufficient", "denied", "unavailable"]},
+    "attempted_edges": {"type": "integer", "minimum": 0},
+    "admitted_edges": {"type": "integer", "minimum": 0},
+    "elapsed_ms": {"type": "integer", "minimum": 0},
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "reason"],
+      "properties": {
+        "allowed": {"type": "boolean"},
+        "reason": {"enum": ["none", "coverage_miss", "release_mismatch", "timeout", "acl_denied", "identity_ambiguity", "policy_rejection"]}
+      }
+    },
+    "relation_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "evidence_ids": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true}
+  }
+}

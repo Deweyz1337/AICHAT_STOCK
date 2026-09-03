@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/v1/graph-traversal-request",
+  "title": "Bounded R3 traversal request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tenant_key", "corpus_id", "subject_id", "predicate", "max_depth", "max_edges"],
+  "properties": {
+    "schema": {"const": "ai-knowledge-graph-traversal-request/v1"},
+    "tenant_key": {"type": "string", "minLength": 1, "maxLength": 64},
+    "corpus_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "subject_id": {"type": "string", "format": "uuid"},
+    "predicate": {"enum": ["HAS_BOARD_MEMBER", "HAS_EXECUTIVE", "HAS_SUBSIDIARY", "HAS_ASSOCIATE"]},
+    "as_of": {"type": ["string", "null"], "format": "date"},
+    "max_depth": {"const": 1},
+    "max_edges": {"type": "integer", "minimum": 1, "maximum": 100}
+  }
+}

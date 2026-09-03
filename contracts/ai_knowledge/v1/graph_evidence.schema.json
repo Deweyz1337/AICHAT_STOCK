@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/v1/graph-evidence",
+  "title": "Versioned R3 graph evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "evidence_id", "relation_id", "release_id", "document_version_id", "chunk_id", "evidence_sha256", "access_policy_snapshot"],
+  "properties": {
+    "schema": {"const": "ai-chat-graph-evidence/v1"},
+    "evidence_id": {"type": "string", "format": "uuid"},
+    "relation_id": {"type": "string", "format": "uuid"},
+    "release_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "document_version_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "chunk_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "page_start": {"type": ["integer", "null"], "minimum": 1},
+    "page_end": {"type": ["integer", "null"], "minimum": 1},
+    "source_locator": {"type": "string", "maxLength": 1000},
+    "evidence_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "access_policy_snapshot": {"type": "object"},
+    "authorization_decision": {"enum": ["allowed", "denied", "revoked"]},
+    "revocation_ref": {"type": "string", "maxLength": 128}
+  }
+}

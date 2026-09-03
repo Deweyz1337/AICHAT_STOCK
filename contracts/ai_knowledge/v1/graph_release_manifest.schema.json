@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/v1/graph-release-manifest",
+  "title": "Immutable R3 graph release manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "release_id", "tenant_key", "corpus_id", "graph_schema_version", "extractor_version", "status", "counts", "source_snapshot", "evaluation", "chat_serving_enabled"],
+  "properties": {
+    "schema": {"const": "ai-knowledge-graph-release-manifest/v1"},
+    "release_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "tenant_key": {"type": "string", "minLength": 1, "maxLength": 64},
+    "corpus_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "graph_schema_version": {"type": "string", "minLength": 1, "maxLength": 48},
+    "extractor_version": {"type": "string", "minLength": 1, "maxLength": 48},
+    "status": {"enum": ["building", "staged", "active", "retired", "failed"]},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entities", "relations", "evidence"],
+      "properties": {
+        "entities": {"type": "integer", "minimum": 0},
+        "relations": {"type": "integer", "minimum": 0},
+        "evidence": {"type": "integer", "minimum": 0}
+      }
+    },
+    "source_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r2_snapshot_fingerprint", "document_count", "active_embedding_index_id"],
+      "properties": {
+        "r2_snapshot_fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "document_count": {"type": "integer", "minimum": 1},
+        "active_embedding_index_id": {"type": ["string", "null"], "maxLength": 96}
+      }
+    },
+    "evaluation": {"type": "object"},
+    "chat_serving_enabled": {"type": "boolean"}
+  }
+}

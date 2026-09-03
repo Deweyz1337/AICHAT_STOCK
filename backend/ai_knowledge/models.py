@@ -251,3 +251,482 @@ class KnowledgeChunkEmbedding(models.Model):
             models.UniqueConstraint(fields=["index", "chunk"], name="uniq_ai_kn_index_chunk_embedding")
         ]
         indexes = [models.Index(fields=["index", "chunk"], name="ai_kn_embedding_lookup")]
+
+
+class GraphEntityType(models.TextChoices):
+    ISSUER = "issuer", "Issuer"
+    PERSON = "person", "Person"
+    ORGANIZATION = "organization", "Organization"
+
+
+class GraphReviewStatus(models.TextChoices):
+    PENDING = "pending", "Pending"
+    ACCEPTED = "accepted", "Accepted"
+    REJECTED = "rejected", "Rejected"
+
+
+class GraphReleaseStatus(models.TextChoices):
+    BUILDING = "building", "Building"
+    STAGED = "staged", "Staged"
+    ACTIVE = "active", "Active"
+    RETIRED = "retired", "Retired"
+    FAILED = "failed", "Failed"
+
+
+class GraphCompletenessStatus(models.TextChoices):
+    UNKNOWN = "unknown", "Unknown"
+    PARTIAL = "partial", "Partial"
+    COMPLETE = "complete", "Complete"
+    REJECTED = "rejected", "Rejected"
+
+
+class GraphPredicate(models.TextChoices):
+    HAS_BOARD_MEMBER = "HAS_BOARD_MEMBER", "Has board member"
+    HAS_EXECUTIVE = "HAS_EXECUTIVE", "Has executive"
+    HAS_SUBSIDIARY = "HAS_SUBSIDIARY", "Has subsidiary"
+    HAS_ASSOCIATE = "HAS_ASSOCIATE", "Has associate"
+
+
+class KnowledgeEntity(models.Model):
+    """Canonical, corpus-scoped entity used only by the offline R3 pipeline."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant_key = models.CharField(max_length=64, default="public", db_index=True)
+    corpus_id = models.CharField(max_length=96, db_index=True)
+    entity_type = models.CharField(max_length=24, choices=GraphEntityType.choices)
+    canonical_name = models.CharField(max_length=500)
+    authority_kind = models.CharField(max_length=48)
+    authority_ref = models.CharField(max_length=256)
+    graph_eligible = models.BooleanField(default=False, db_index=True)
+    review_status = models.CharField(
+        max_length=16,
+        choices=GraphReviewStatus.choices,
+        default=GraphReviewStatus.PENDING,
+        db_index=True,
+    )
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_entities"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant_key", "corpus_id", "authority_kind", "authority_ref"],
+                name="uniq_ai_kn_graph_entity_authority",
+            ),
+            models.CheckConstraint(
+                condition=Q(graph_eligible=False) | Q(review_status=GraphReviewStatus.ACCEPTED),
+                name="ai_kn_graph_entity_eligible_reviewed",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["tenant_key", "corpus_id", "entity_type", "graph_eligible"],
+                name="ai_kn_graph_entity_lookup",
+            )
+        ]
+
+
+class KnowledgeEntityAlias(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    entity = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="aliases")
+    alias = models.CharField(max_length=500)
+    alias_normalized = models.CharField(max_length=500)
+    alias_type = models.CharField(max_length=32, default="source_name")
+    language = models.CharField(max_length=16, default="vi")
+    source = models.CharField(max_length=96, default="document_metadata")
+    review_status = models.CharField(
+        max_length=16,
+        choices=GraphReviewStatus.choices,
+        default=GraphReviewStatus.PENDING,
+        db_index=True,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_entity_aliases"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["entity", "alias_normalized", "language"],
+                name="uniq_ai_kn_graph_entity_alias",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["alias_normalized", "review_status"], name="ai_kn_graph_alias_lookup")
+        ]
+
+
+class KnowledgeEntityReviewDecision(models.Model):
+    """Append-only identity review evidence; entity state alone is not authority."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    entity = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="review_decisions")
+    decision = models.CharField(max_length=16, choices=GraphReviewStatus.choices)
+    reviewer_id = models.CharField(max_length=128)
+    authority_kind_snapshot = models.CharField(max_length=48)
+    authority_ref_snapshot = models.CharField(max_length=256)
+    reason_code = models.CharField(max_length=64)
+    reason = models.CharField(max_length=1000)
+    artifact_path = models.CharField(max_length=1000, blank=True, default="")
+    artifact_sha256 = models.CharField(max_length=64, blank=True, default="")
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_entity_reviews"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(decision__in=[GraphReviewStatus.ACCEPTED, GraphReviewStatus.REJECTED]),
+                name="ai_kn_graph_entity_review_terminal",
+            )
+        ]
+        indexes = [models.Index(fields=["entity", "-created_at"], name="ai_kn_graph_entity_review")]
+
+
+class KnowledgeEntityMention(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    entity = models.ForeignKey(
+        KnowledgeEntity,
+        on_delete=models.PROTECT,
+        related_name="mentions",
+        null=True,
+        blank=True,
+    )
+    chunk = models.ForeignKey(KnowledgeChunk, on_delete=models.PROTECT, related_name="graph_mentions")
+    raw_text = models.CharField(max_length=500)
+    normalized_text = models.CharField(max_length=500)
+    start_offset = models.PositiveIntegerField(null=True, blank=True)
+    end_offset = models.PositiveIntegerField(null=True, blank=True)
+    source_locator = models.CharField(max_length=1000, blank=True, default="")
+    extraction_method = models.CharField(max_length=48)
+    extraction_version = models.CharField(max_length=48)
+    confidence = models.DecimalField(max_digits=5, decimal_places=4)
+    review_status = models.CharField(
+        max_length=16,
+        choices=GraphReviewStatus.choices,
+        default=GraphReviewStatus.PENDING,
+        db_index=True,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_entity_mentions"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(end_offset__isnull=True)
+                | Q(start_offset__isnull=True)
+                | Q(end_offset__gte=models.F("start_offset")),
+                name="ai_kn_graph_mention_offset_order",
+            )
+        ]
+        indexes = [models.Index(fields=["chunk", "review_status"], name="ai_kn_graph_mention_lookup")]
+
+
+class KnowledgeRelationCandidate(models.Model):
+    """Unpublished relation candidate. Chat must never query this table."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant_key = models.CharField(max_length=64, default="public", db_index=True)
+    corpus_id = models.CharField(max_length=96, db_index=True)
+    subject = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="subject_candidates")
+    predicate = models.CharField(max_length=64, choices=GraphPredicate.choices, db_index=True)
+    object = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="object_candidates")
+    source_version = models.ForeignKey(
+        KnowledgeDocumentVersion,
+        on_delete=models.PROTECT,
+        related_name="graph_relation_candidates",
+    )
+    source_chunk = models.ForeignKey(
+        KnowledgeChunk,
+        on_delete=models.PROTECT,
+        related_name="graph_relation_candidates",
+    )
+    reporting_period_start = models.DateField(null=True, blank=True)
+    reporting_period_end = models.DateField(null=True, blank=True)
+    valid_from = models.DateField(null=True, blank=True)
+    valid_to = models.DateField(null=True, blank=True)
+    known_as_of = models.DateTimeField(null=True, blank=True)
+    attributes = models.JSONField(default=dict, blank=True)
+    extraction_method = models.CharField(max_length=48)
+    extraction_version = models.CharField(max_length=48)
+    confidence = models.DecimalField(max_digits=5, decimal_places=4)
+    graph_eligible = models.BooleanField(default=False, db_index=True)
+    ineligibility_code = models.CharField(max_length=64, blank=True, default="")
+    review_status = models.CharField(
+        max_length=16,
+        choices=GraphReviewStatus.choices,
+        default=GraphReviewStatus.PENDING,
+        db_index=True,
+    )
+    access_policy_key = models.CharField(max_length=96, default="rights-pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relation_candidates"
+        constraints = [
+            models.UniqueConstraint(
+                fields=[
+                    "tenant_key",
+                    "corpus_id",
+                    "subject",
+                    "predicate",
+                    "object",
+                    "source_version",
+                ],
+                name="uniq_ai_kn_graph_relation_candidate",
+            ),
+            models.CheckConstraint(
+                condition=Q(valid_to__isnull=True) | Q(valid_from__isnull=True) | Q(valid_to__gte=models.F("valid_from")),
+                name="ai_kn_graph_candidate_valid_order",
+            ),
+            models.CheckConstraint(
+                condition=Q(graph_eligible=False)
+                | (Q(review_status=GraphReviewStatus.ACCEPTED) & Q(ineligibility_code="")),
+                name="ai_kn_graph_candidate_eligible_reviewed",
+            ),
+            models.CheckConstraint(
+                condition=Q(graph_eligible=False)
+                | (
+                    Q(known_as_of__isnull=False)
+                    & ~Q(access_policy_key__in=["", "rights-pending", "rights-rejected"])
+                ),
+                name="ai_kn_graph_candidate_eligible_context",
+            ),
+            models.CheckConstraint(
+                condition=~Q(subject=models.F("object")),
+                name="ai_kn_graph_candidate_no_self_edge",
+            ),
+            models.CheckConstraint(
+                condition=Q(predicate__in=GraphPredicate.values),
+                name="ai_kn_graph_candidate_predicate",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["tenant_key", "corpus_id", "predicate", "review_status", "graph_eligible"],
+                name="ai_kn_graph_candidate_lookup",
+            )
+        ]
+
+
+class KnowledgeRelationReviewDecision(models.Model):
+    """Append-only human/rule decision for one candidate."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    candidate = models.ForeignKey(
+        KnowledgeRelationCandidate,
+        on_delete=models.PROTECT,
+        related_name="review_decisions",
+    )
+    decision = models.CharField(max_length=16, choices=GraphReviewStatus.choices)
+    reviewer_id = models.CharField(max_length=128)
+    reason_code = models.CharField(max_length=64)
+    reason = models.CharField(max_length=1000)
+    artifact_path = models.CharField(max_length=1000, blank=True, default="")
+    artifact_sha256 = models.CharField(max_length=64, blank=True, default="")
+    metadata = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relation_reviews"
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(decision__in=[GraphReviewStatus.ACCEPTED, GraphReviewStatus.REJECTED]),
+                name="ai_kn_graph_review_terminal_decision",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["candidate", "-created_at"], name="ai_kn_graph_review_candidate")
+        ]
+
+
+class KnowledgeRelationCorrection(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    candidate = models.ForeignKey(
+        KnowledgeRelationCandidate,
+        on_delete=models.PROTECT,
+        related_name="corrections",
+    )
+    field_name = models.CharField(max_length=64)
+    old_value = models.JSONField(null=True, blank=True)
+    new_value = models.JSONField(null=True, blank=True)
+    actor_id = models.CharField(max_length=128)
+    reason = models.CharField(max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relation_corrections"
+        indexes = [
+            models.Index(fields=["candidate", "-created_at"], name="ai_kn_graph_corr_candidate")
+        ]
+
+
+class KnowledgeRelationSetCoverage(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant_key = models.CharField(max_length=64, default="public", db_index=True)
+    corpus_id = models.CharField(max_length=96, db_index=True)
+    subject = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="relation_set_coverage")
+    predicate = models.CharField(max_length=64, choices=GraphPredicate.choices)
+    reporting_period_start = models.DateField(null=True, blank=True)
+    reporting_period_end = models.DateField(null=True, blank=True)
+    expected_cardinality = models.PositiveIntegerField(null=True, blank=True)
+    extracted_cardinality = models.PositiveIntegerField(default=0)
+    completeness_status = models.CharField(
+        max_length=16,
+        choices=GraphCompletenessStatus.choices,
+        default=GraphCompletenessStatus.UNKNOWN,
+        db_index=True,
+    )
+    review_status = models.CharField(
+        max_length=16,
+        choices=GraphReviewStatus.choices,
+        default=GraphReviewStatus.PENDING,
+        db_index=True,
+    )
+    evidence = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relation_set_coverage"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant_key", "corpus_id", "subject", "predicate", "reporting_period_end"],
+                name="uniq_ai_kn_graph_relation_coverage",
+                nulls_distinct=False,
+            ),
+            models.CheckConstraint(
+                condition=~Q(completeness_status=GraphCompletenessStatus.COMPLETE)
+                | Q(review_status=GraphReviewStatus.ACCEPTED),
+                name="ai_kn_graph_complete_coverage_reviewed",
+            ),
+            models.CheckConstraint(
+                condition=~Q(completeness_status=GraphCompletenessStatus.COMPLETE)
+                | (
+                    Q(expected_cardinality__isnull=False)
+                    & Q(extracted_cardinality=models.F("expected_cardinality"))
+                ),
+                name="ai_kn_graph_complete_coverage_counts",
+            ),
+            models.CheckConstraint(
+                condition=Q(predicate__in=GraphPredicate.values),
+                name="ai_kn_graph_coverage_predicate",
+            ),
+        ]
+
+
+class KnowledgeGraphRelease(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    release_id = models.CharField(max_length=96, unique=True)
+    tenant_key = models.CharField(max_length=64, default="public")
+    corpus_id = models.CharField(max_length=96)
+    schema_version = models.CharField(max_length=48)
+    extractor_version = models.CharField(max_length=48)
+    manifest_sha256 = models.CharField(max_length=64, unique=True)
+    manifest = models.JSONField()
+    status = models.CharField(
+        max_length=16,
+        choices=GraphReleaseStatus.choices,
+        default=GraphReleaseStatus.BUILDING,
+        db_index=True,
+    )
+    entity_count = models.PositiveIntegerField(default=0)
+    relation_count = models.PositiveIntegerField(default=0)
+    evidence_count = models.PositiveIntegerField(default=0)
+    staged_at = models.DateTimeField(null=True, blank=True)
+    activated_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_releases"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant_key", "corpus_id"],
+                condition=Q(status=GraphReleaseStatus.ACTIVE),
+                name="uniq_ai_kn_active_graph_release",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["tenant_key", "corpus_id", "status"], name="ai_kn_graph_release_lookup")
+        ]
+
+
+class KnowledgeRelation(models.Model):
+    """Immutable reviewed edge copied into a staged or active graph release."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    release = models.ForeignKey(KnowledgeGraphRelease, on_delete=models.PROTECT, related_name="relations")
+    source_candidate = models.ForeignKey(
+        KnowledgeRelationCandidate,
+        on_delete=models.PROTECT,
+        related_name="published_relations",
+    )
+    subject = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="subject_relations")
+    predicate = models.CharField(max_length=64, choices=GraphPredicate.choices, db_index=True)
+    object = models.ForeignKey(KnowledgeEntity, on_delete=models.PROTECT, related_name="object_relations")
+    valid_from = models.DateField(null=True, blank=True)
+    valid_to = models.DateField(null=True, blank=True)
+    known_as_of = models.DateTimeField(null=True, blank=True)
+    reporting_period_end = models.DateField(null=True, blank=True)
+    attributes = models.JSONField(default=dict, blank=True)
+    access_policy_key = models.CharField(max_length=96)
+    tombstoned_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relations"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["release", "subject", "predicate", "object", "reporting_period_end"],
+                name="uniq_ai_kn_graph_release_relation",
+                nulls_distinct=False,
+            ),
+            models.CheckConstraint(
+                condition=Q(valid_to__isnull=True) | Q(valid_from__isnull=True) | Q(valid_to__gte=models.F("valid_from")),
+                name="ai_kn_graph_relation_valid_order",
+            ),
+            models.CheckConstraint(
+                condition=~Q(subject=models.F("object")),
+                name="ai_kn_graph_relation_no_self_edge",
+            ),
+            models.CheckConstraint(
+                condition=Q(predicate__in=GraphPredicate.values),
+                name="ai_kn_graph_relation_predicate",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["release", "subject", "predicate", "tombstoned_at"],
+                name="ai_kn_graph_relation_lookup",
+            )
+        ]
+
+
+class KnowledgeRelationEvidence(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    relation = models.ForeignKey(KnowledgeRelation, on_delete=models.PROTECT, related_name="evidence")
+    document_version = models.ForeignKey(
+        KnowledgeDocumentVersion,
+        on_delete=models.PROTECT,
+        related_name="graph_relation_evidence",
+    )
+    chunk = models.ForeignKey(KnowledgeChunk, on_delete=models.PROTECT, related_name="graph_relation_evidence")
+    page_start = models.PositiveIntegerField(null=True, blank=True)
+    page_end = models.PositiveIntegerField(null=True, blank=True)
+    source_locator = models.CharField(max_length=1000, blank=True, default="")
+    evidence_sha256 = models.CharField(max_length=64)
+    access_policy_snapshot = models.JSONField(default=dict)
+    revocation_ref = models.CharField(max_length=128, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "ai_knowledge_graph_relation_evidence"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["relation", "document_version", "chunk"],
+                name="uniq_ai_kn_graph_relation_evidence",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["relation", "document_version"], name="ai_kn_graph_evidence_lookup")
+        ]
