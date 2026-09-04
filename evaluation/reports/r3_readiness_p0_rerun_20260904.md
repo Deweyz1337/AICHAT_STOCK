@@ -11,8 +11,8 @@
 ## Automated checks
 
 - P0 targeted regression: 27/27 passed.
-- Full `ai_chat`: 282 passed, 2 intentionally skipped.
-- Combined `ai_chat + ai_knowledge`: 686 passed, 3 intentionally skipped.
+- Full `ai_chat`: 283 passed, 2 intentionally skipped.
+- Combined `ai_chat + ai_knowledge`: 687 passed, 3 intentionally skipped.
 - Python compile check: passed.
 - E2E catalog transport: 100/100 completed with no generic ticker/metric clarification.
 
