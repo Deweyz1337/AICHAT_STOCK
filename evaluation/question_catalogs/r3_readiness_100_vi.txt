@@ -1,0 +1,100 @@
+1. Tổng tài sản hợp nhất của [Doanh nghiệp] tại 31/12/[Năm] là bao nhiêu, thuộc trang và bảng nào?
+2. Tài sản ngắn hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+3. Tài sản dài hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+4. Tiền và các khoản tương đương tiền của [Doanh nghiệp] tại 31/12/[Năm] là bao nhiêu?
+5. Đầu tư tài chính ngắn hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+6. Phải thu ngắn hạn của khách hàng tại [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+7. Hàng tồn kho thuần của [Doanh nghiệp] tại 31/12/[Năm] là bao nhiêu?
+8. Tài sản cố định hữu hình còn lại của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+9. Xây dựng cơ bản dở dang của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+10. Tổng nợ phải trả của [Doanh nghiệp] tại 31/12/[Năm] là bao nhiêu?
+11. Nợ ngắn hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+12. Nợ dài hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+13. Phải trả người bán ngắn hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+14. Vay và nợ thuê tài chính ngắn hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+15. Vay và nợ thuê tài chính dài hạn của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+16. Vốn chủ sở hữu hợp nhất của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+17. Vốn góp của chủ sở hữu tại [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+18. Lợi nhuận sau thuế chưa phân phối của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+19. Tổng nguồn vốn của [Doanh nghiệp] có bằng tổng tài sản cuối [Năm] không?
+20. Nợ phải trả chiếm bao nhiêu phần trăm tổng tài sản của [Doanh nghiệp] cuối [Năm]?
+21. Doanh thu thuần hợp nhất của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+22. Doanh thu thuần của [Doanh nghiệp] tăng hay giảm bao nhiêu phần trăm so với năm trước?
+23. Giá vốn hàng bán của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+24. Lợi nhuận gộp của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+25. Biên lợi nhuận gộp của [Doanh nghiệp] trong [Năm] là bao nhiêu, hãy nêu các toán hạng?
+26. Doanh thu hoạt động tài chính của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+27. Chi phí tài chính của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+28. Chi phí lãi vay của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+29. Chi phí bán hàng của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+30. Chi phí quản lý doanh nghiệp của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+31. Lợi nhuận thuần từ hoạt động kinh doanh của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+32. Thu nhập khác của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+33. Chi phí khác của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+34. Lợi nhuận trước thuế của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+35. Chi phí thuế thu nhập doanh nghiệp hiện hành của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+36. Lợi nhuận sau thuế của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+37. LNST thuộc cổ đông công ty mẹ của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+38. Lợi ích của cổ đông không kiểm soát tại [Doanh nghiệp] trong [Năm] là bao nhiêu?
+39. EPS cơ bản của [Doanh nghiệp] trong [Năm] là bao nhiêu và đơn vị là gì?
+40. Chênh lệch giữa lợi nhuận trước thuế và sau thuế của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+41. Dòng tiền thuần từ hoạt động kinh doanh của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+42. Tiền chi mua sắm tài sản cố định của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+43. Tiền thu từ thanh lý tài sản cố định của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+44. Dòng tiền thuần từ hoạt động đầu tư của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+45. Tiền thu từ đi vay của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+46. Tiền trả nợ gốc vay của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+47. Cổ tức đã trả bằng tiền của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+48. Dòng tiền thuần từ hoạt động tài chính của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+49. Tiền cuối kỳ của [Doanh nghiệp] có khớp với tiền đầu kỳ cộng lưu chuyển tiền thuần không?
+50. LNST dương nhưng dòng tiền kinh doanh của [Doanh nghiệp] âm trong [Năm] hay không?
+51. Hệ số thanh toán hiện hành của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+52. Hệ số thanh toán nhanh của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+53. Tỷ lệ nợ vay trên vốn chủ sở hữu của [Doanh nghiệp] cuối [Năm] là bao nhiêu?
+54. ROA của [Doanh nghiệp] trong [Năm] là bao nhiêu nếu dùng tài sản bình quân?
+55. ROE của [Doanh nghiệp] trong [Năm] là bao nhiêu nếu dùng vốn chủ sở hữu bình quân?
+56. FCF của [Doanh nghiệp] trong [Năm] là bao nhiêu nếu tính bằng CFO trừ CAPEX?
+57. CFO trên LNST của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+58. Vòng quay hàng tồn kho của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+59. Số ngày phải thu bình quân của [Doanh nghiệp] trong [Năm] là bao nhiêu?
+60. EBITDA của [Doanh nghiệp] trong [Năm] có thể tính từ BCTC không, công thức và dữ liệu nào được dùng?
+61. Hội đồng quản trị của [Doanh nghiệp] trong báo cáo gần nhất gồm những ai và chức danh từng người?
+62. Chủ tịch Hội đồng quản trị của [Doanh nghiệp] trong báo cáo gần nhất là ai?
+63. Ban điều hành của [Doanh nghiệp] trong báo cáo gần nhất gồm những ai?
+64. Tổng giám đốc của [Doanh nghiệp] trong báo cáo gần nhất là ai?
+65. [Doanh nghiệp] có những công ty con trực tiếp nào tại cuối [Năm]?
+66. Tỷ lệ sở hữu của [Doanh nghiệp] tại từng công ty con là bao nhiêu?
+67. [Doanh nghiệp] có những công ty liên kết nào tại cuối [Năm]?
+68. Công ty liên kết nào của [Doanh nghiệp] có tỷ lệ sở hữu lớn nhất?
+69. So với báo cáo năm trước, thành viên HĐQT của [Doanh nghiệp] thay đổi như thế nào?
+70. Ai vừa đồng thời nằm trong HĐQT và ban điều hành của [Doanh nghiệp]?
+71. Thành viên HĐQT độc lập của [Doanh nghiệp] gồm những ai?
+72. Ban kiểm soát hoặc Ủy ban kiểm toán của [Doanh nghiệp] gồm những ai?
+73. Công ty con nào của [Doanh nghiệp] có tỷ lệ sở hữu dưới 100%?
+74. Trong [Năm], [Doanh nghiệp] có mua thêm hoặc thoái vốn khỏi công ty con nào không?
+75. Hãy trả lời danh sách HĐQT của [Doanh nghiệp] chỉ khi có bằng chứng cho thấy danh sách là đầy đủ.
+76. Giá đóng cửa của cổ phiếu [Doanh nghiệp] tại 31/12/[Năm] là bao nhiêu?
+77. Vốn hóa của [Doanh nghiệp] tại 31/12/[Năm] là bao nhiêu và được tính từ những toán hạng nào?
+78. P/E của [Doanh nghiệp] tại cuối [Năm] là bao nhiêu?
+79. P/B của [Doanh nghiệp] tại cuối [Năm] là bao nhiêu?
+80. EV/EBITDA của [Doanh nghiệp] tại cuối [Năm] là bao nhiêu?
+81. Lịch sử cổ tức bằng tiền của [Doanh nghiệp] trong ba năm gần nhất như thế nào?
+82. Số cổ phiếu lưu hành của [Doanh nghiệp] tại cuối [Năm] là bao nhiêu?
+83. Tỷ lệ sở hữu nước ngoài của [Doanh nghiệp] trong BCTC có phải dữ liệu thị trường hiện tại không?
+84. Định giá của [Doanh nghiệp] cao hay thấp so với các doanh nghiệp cùng ngành?
+85. Nếu BCTC không có giá cổ phiếu, hãy nói rõ thiếu nguồn thay vì suy ra vốn hóa của [Doanh nghiệp].
+86. Ý kiến kiểm toán đối với BCTC [Năm] của [Doanh nghiệp] là gì?
+87. Các vấn đề kiểm toán trọng yếu của [Doanh nghiệp] trong [Năm] là gì?
+88. Rủi ro thanh khoản của [Doanh nghiệp] được trình bày theo kỳ hạn như thế nào?
+89. [Doanh nghiệp] có cam kết vốn hoặc nghĩa vụ tiềm tàng đáng kể nào không?
+90. Các giao dịch trọng yếu với bên liên quan của [Doanh nghiệp] trong [Năm] là gì?
+91. P/E là gì và có thể dùng trực tiếp số liệu BCTC để tính tại một ngày lịch sử không?
+92. ROE là gì và vì sao nên dùng vốn chủ sở hữu bình quân của [Doanh nghiệp]?
+93. Hãy phân biệt doanh thu, dòng tiền thu và khoản phải thu của [Doanh nghiệp].
+94. Nếu không xác định được [Doanh nghiệp] hoặc kỳ báo cáo, hãy hỏi lại thay vì chọn đại một tài liệu.
+95. Nếu R1 không có số liệu nhưng BCTC có bảng phù hợp, hãy dùng R2 và giữ nguyên nguồn của [Doanh nghiệp].
+96. Con số vừa trả lời thuộc tài liệu, kỳ báo cáo và phạm vi hợp nhất nào?
+97. Hãy chỉ trang, bảng, dòng và evidence của câu trả lời trước.
+98. Câu trả lời trước đã đủ tất cả toán hạng chưa, nếu thiếu hãy hạ trạng thái trả lời.
+99. Nếu evidence trước không trực tiếp hỗ trợ claim, hãy thu hồi claim và giải thích lý do.
+100. Route nào đã được thử cho câu trước, route nào thành công và có fallback hay không?
