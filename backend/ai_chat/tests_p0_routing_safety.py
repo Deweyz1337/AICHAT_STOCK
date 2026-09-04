@@ -441,7 +441,8 @@ class AnswerObligationValidatorTests(SimpleTestCase):
             "subject": "Tổng giá vốn hàng bán và dịch vụ cung cấp / Giá vốn khác",
             "unit": "VND",
             "period": "2025-12-31",
-            "evidence_ids": ["p0:cogs-child"],
+            "claim_id": "p0:cogs-claim",
+            "source_cell_ids": ["cogs-child"],
         }
         answer = Answer(
             "full",
@@ -452,7 +453,7 @@ class AnswerObligationValidatorTests(SimpleTestCase):
                 "p0:cogs-child",
                 "typed_financial_table_cell",
                 "fixture",
-                "cogs",
+                "p0:cogs-claim",
                 {
                     "period": "2025-12-31",
                     "row_path": [

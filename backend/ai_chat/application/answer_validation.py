@@ -511,11 +511,23 @@ def _hierarchy_failures(
     for metric, indexes in metric_matches.items():
         for index in indexes:
             claim = answer.claims[index]
+            explicit_ids = tuple(str(value) for value in claim.get("evidence_ids", ()))
             receipts = [
                 evidence_by_id[evidence_id]
-                for evidence_id in claim.get("evidence_ids", ())
+                for evidence_id in explicit_ids
                 if evidence_id in evidence_by_id
             ]
+            if not receipts and claim.get("claim_id"):
+                claim_id = str(claim["claim_id"])
+                receipts = [
+                    receipt
+                    for receipt in answer.evidence
+                    if receipt.claim_scope == claim_id
+                ]
+            if not receipts and len(answer.evidence) == 1:
+                receipts = [answer.evidence[0]]
+            if not receipts and len(answer.evidence) == len(answer.claims):
+                receipts = [answer.evidence[index]]
             for receipt in receipts:
                 row_path = receipt.metadata.get("row_path")
                 if not isinstance(row_path, (list, tuple)) or len(row_path) < 2:
