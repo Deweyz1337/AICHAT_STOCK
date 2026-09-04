@@ -147,8 +147,30 @@ def _qualitative_evidence_matches_request(
     """Require the excerpt to contain the role/subtype actually requested."""
     requested = fold(text)
     evidence = fold(quote)
+    board_requested = any(
+        term in requested
+        for term in ("hoi dong quan tri", "hdqt", "board of directors")
+    )
+    executives_requested = any(
+        term in requested
+        for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
+    )
+    if board_requested and executives_requested:
+        if not (
+            any(
+                term in evidence
+                for term in ("hoi dong quan tri", "hdqt", "board of directors")
+            )
+            and any(
+                term in evidence
+                for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
+            )
+        ):
+            return False
     if intent.concept_id == "board_of_directors" and "chu tich" in requested:
         return "chu tich" in evidence
+    if intent.concept_id == "board_of_directors" and "doc lap" in requested:
+        return "doc lap" in evidence or "independent" in evidence
     if intent.concept_id == "executive_management" and "tong giam doc" in requested:
         return "tong giam doc" in evidence
     if intent.concept_id != "ownership_shareholders":
@@ -531,6 +553,21 @@ def _person_bearing_roster_row(
         if any(term in folded_cell for term in role_terms):
             continue
         words = re.findall(r"[^\W\d_]+", cell, flags=re.UNICODE)
+        organisation_terms = (
+            "cong ty",
+            "corporation",
+            "company",
+            "inc",
+            "ltd",
+            "limited",
+            "jsc",
+            "tnhh",
+        )
+        if any(
+            re.search(rf"\b{re.escape(term)}\b", folded_cell)
+            for term in organisation_terms
+        ):
+            continue
         description_terms = (
             "trach nhiem",
             "giam sat",

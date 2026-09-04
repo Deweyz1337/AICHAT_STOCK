@@ -21,8 +21,8 @@ from ai_chat.domain.intent import narrow_metric_obligations, resolve_temporal_in
 from clawdata.financial_facts import METRICS, resolve_metric_keys
 
 
-_VALIDATION_VERSION = "answer-obligation-validator/v1"
-_PUBLISHABLE_STATES = {"full", "conditional"}
+_VALIDATION_VERSION = "answer-obligation-validator/v2"
+_VALIDATABLE_STATES = {"full", "conditional", "partial"}
 
 
 def _fold(value: object) -> str:
@@ -46,6 +46,7 @@ class RequiredFacet:
 class AnswerObligation:
     metric_keys: tuple[str, ...] = ()
     facets: tuple[RequiredFacet, ...] = ()
+    required_concepts: tuple[str, ...] = ()
     operation: Literal[
         "lookup",
         "multi_lookup",
@@ -55,18 +56,22 @@ class AnswerObligation:
         "ranking",
         "breakdown",
         "list",
+        "set_intersection",
         "source_arbitration",
     ] = "lookup"
     requested_period: date | None = None
     requested_scope: Literal["consolidated", "separate"] | None = None
     qualitative_concept: str | None = None
+    completeness_required: bool = False
 
     @property
     def applicable(self) -> bool:
         return bool(
             self.metric_keys
             or self.facets
+            or self.required_concepts
             or self.qualitative_concept
+            or self.completeness_required
             or self.operation == "source_arbitration"
         )
 
@@ -80,6 +85,7 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     metrics, _unknown = resolve_metric_keys(None, user_message=text)
     metrics = narrow_metric_obligations(text, metrics)
     facets: list[RequiredFacet] = []
+    required_concepts: list[str] = []
 
     # The question asks for the EPS denominator, not EPS itself.  Treat the
     # denominator as a typed facet with a share-count unit contract.
@@ -139,14 +145,62 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
             ("tong giam doc", "chief executive", "ceo"),
         ))
 
+    if any(
+        term in folded
+        for term in (
+            "thanh vien hdqt doc lap",
+            "thanh vien doc lap",
+            "independent director",
+            "independent board member",
+        )
+    ):
+        facets.append(RequiredFacet(
+            "independent_board_member",
+            (
+                "thanh vien hdqt doc lap",
+                "thanh vien hoi dong quan tri doc lap",
+                "thanh vien doc lap",
+                "independent director",
+                "independent board member",
+            ),
+        ))
+
     qualitative = resolve_intent(text)
+    if qualitative:
+        required_concepts.append(qualitative.concept_id)
+
+    board_requested = any(
+        term in folded
+        for term in ("hoi dong quan tri", "hdqt", "board of directors")
+    )
+    executives_requested = any(
+        term in folded
+        for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
+    )
+    simultaneous_membership = board_requested and executives_requested and any(
+        term in folded for term in ("dong thoi", "vua", "both", "giao nhau")
+    )
+    if simultaneous_membership:
+        required_concepts.extend(("board_of_directors", "executive_management"))
     if qualitative and qualitative.concept_id == "board_of_directors" and any(
         phrase in folded for phrase in ("gom nhung ai", "danh sach", "thanh phan", "members")
     ):
         # A supposedly complete board roster without its chair is not complete.
         facets.append(RequiredFacet("chairman", ("chu tich", "chairman")))
 
-    operation = _operation(folded, metrics)
+    operation = "set_intersection" if simultaneous_membership else _operation(folded, metrics)
+    roster_concepts = {"board_of_directors", "executive_management", "supervisory_board"}
+    explicit_completeness = any(
+        phrase in folded
+        for phrase in (
+            "chi khi co bang chung cho thay danh sach la day du",
+            "danh sach day du",
+            "day du tat ca",
+            "complete list",
+            "only if complete",
+        )
+    )
+    roster_list = bool(set(required_concepts) & roster_concepts) and operation == "list"
     temporal = resolve_temporal_intent(text, request.known_as_of)
     requested_period = None
     if temporal.period_explicit:
@@ -163,10 +217,12 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     return AnswerObligation(
         metric_keys=tuple(dict.fromkeys(metrics)),
         facets=tuple(_deduplicate_facets(facets)),
+        required_concepts=tuple(dict.fromkeys(required_concepts)),
         operation=operation,
         requested_period=requested_period,
         requested_scope=requested_scope,
         qualitative_concept=qualitative.concept_id if qualitative else None,
+        completeness_required=explicit_completeness or roster_list,
     )
 
 
@@ -218,7 +274,7 @@ def validate_answer_obligations(request: TurnRequest, answer: Answer) -> Answer:
     previous = answer.routing_metadata.get("semantic_validation")
     if isinstance(previous, dict) and previous.get("version") == _VALIDATION_VERSION:
         return answer
-    if answer.state not in _PUBLISHABLE_STATES or not answer.claims:
+    if answer.state not in _VALIDATABLE_STATES or not answer.claims:
         return answer
     if any(claim.get("output_type") == "education" for claim in answer.claims):
         non_education = tuple(
@@ -246,12 +302,26 @@ def validate_answer_obligations(request: TurnRequest, answer: Answer) -> Answer:
             for index, subjects in enumerate(claim_texts)
             if any(_contains_phrase(subject, alias) for subject in subjects for alias in facet.aliases)
         )
+    concept_matches: dict[str, tuple[int, ...]] = {}
+    for concept in obligation.required_concepts:
+        concept_matches[concept] = tuple(
+            index
+            for index, claim in enumerate(answer.claims)
+            if str(claim.get("concept_id") or "") == concept
+        )
 
     missing_metrics = tuple(metric for metric, matches in metric_matches.items() if not matches)
     missing_facets = tuple(facet for facet, matches in facet_matches.items() if not matches)
+    missing_concepts = tuple(
+        concept for concept, matches in concept_matches.items() if not matches
+    )
     matched_indexes = {
         index
-        for matches in (*metric_matches.values(), *facet_matches.values())
+        for matches in (
+            *metric_matches.values(),
+            *facet_matches.values(),
+            *concept_matches.values(),
+        )
         for index in matches
     }
     if obligation.qualitative_concept:
@@ -277,6 +347,14 @@ def validate_answer_obligations(request: TurnRequest, answer: Answer) -> Answer:
             failures.append("missing_facets")
     elif missing_facets:
         failures.append("missing_facets")
+    if obligation.required_concepts and not any(concept_matches.values()):
+        fatal.append("concept_mismatch")
+    elif missing_concepts:
+        failures.append("missing_concepts")
+
+    hierarchy_failures = _hierarchy_failures(answer, obligation, metric_matches)
+    if hierarchy_failures:
+        fatal.append("metric_hierarchy_mismatch")
 
     unit_failures = _unit_failures(
         answer,
@@ -302,6 +380,9 @@ def validate_answer_obligations(request: TurnRequest, answer: Answer) -> Answer:
     if not _operation_satisfied(obligation, answer, metric_matches, matched_indexes):
         failures.append("operation_incomplete")
 
+    if obligation.completeness_required and not _completeness_satisfied(answer):
+        failures.append("completeness_unverified")
+
     if obligation.operation == "source_arbitration" and len(answer.evidence) < 2:
         failures.append("source_arbitration_incomplete")
 
@@ -316,6 +397,9 @@ def validate_answer_obligations(request: TurnRequest, answer: Answer) -> Answer:
         "missing_metrics": list(missing_metrics),
         "required_facets": [facet.facet_id for facet in obligation.facets],
         "missing_facets": list(missing_facets),
+        "required_concepts": list(obligation.required_concepts),
+        "missing_concepts": list(missing_concepts),
+        "completeness_required": obligation.completeness_required,
         "failures": [*fatal, *failures],
     }
     metadata = {**answer.routing_metadata, "semantic_validation": validation}
@@ -405,6 +489,48 @@ _FORBIDDEN_QUALIFIERS: dict[str, tuple[str, ...]] = {
         "nhuong ban",
     ),
 }
+
+_HIERARCHY_LEAF_FORBIDDEN: dict[str, tuple[str, ...]] = {
+    "cost_of_goods_sold": (
+        "gia von khac",
+        "gia von hang hoa da ban",
+        "gia von thanh pham da ban",
+        "gia von dich vu da cung cap",
+    ),
+}
+
+
+def _hierarchy_failures(
+    answer: Answer,
+    obligation: AnswerObligation,
+    metric_matches: dict[str, tuple[int, ...]],
+) -> tuple[str, ...]:
+    """Reject a child cell that only matched the requested parent label."""
+    evidence_by_id = {item.evidence_id: item for item in answer.evidence}
+    failures: list[str] = []
+    for metric, indexes in metric_matches.items():
+        for index in indexes:
+            claim = answer.claims[index]
+            receipts = [
+                evidence_by_id[evidence_id]
+                for evidence_id in claim.get("evidence_ids", ())
+                if evidence_id in evidence_by_id
+            ]
+            for receipt in receipts:
+                row_path = receipt.metadata.get("row_path")
+                if not isinstance(row_path, (list, tuple)) or len(row_path) < 2:
+                    continue
+                leaf = str(row_path[-1] or "").strip(" ▪•-\t")
+                leaf_subjects = (_fold(leaf),) if leaf else ()
+                forbidden_leaf = any(
+                    phrase in _fold(leaf)
+                    for phrase in _HIERARCHY_LEAF_FORBIDDEN.get(metric, ())
+                )
+                if forbidden_leaf or not leaf_subjects or not _claim_matches_metric(
+                    {"subject": leaf}, leaf_subjects, metric
+                ):
+                    failures.append(metric)
+    return tuple(dict.fromkeys(failures))
 
 
 def _claim_matches_metric(claim: dict, subjects: tuple[str, ...], metric_key: str) -> bool:
@@ -556,6 +682,17 @@ def _operation_satisfied(
     if operation == "comparison":
         matched_metrics = sum(bool(matches) for matches in metric_matches.values())
         return matched_metrics >= 2 or len(matched_indexes) >= 2
+    if operation == "set_intersection":
+        required = set(obligation.required_concepts)
+        observed = {
+            str(claim.get("concept_id") or "")
+            for claim in answer.claims
+            if claim.get("concept_id")
+        }
+        return required.issubset(observed) and any(
+            _is_derived(claim) or str(claim.get("operation") or "") == "set_intersection"
+            for claim in answer.claims
+        )
     if operation == "aggregation":
         return any(_is_derived(claim) for claim in answer.claims) or any(
             str(evidence.metadata.get("operation") or "") == "aggregation"
@@ -578,6 +715,17 @@ def _operation_satisfied(
     return True
 
 
+def _completeness_satisfied(answer: Answer) -> bool:
+    if answer.routing_metadata.get("closed") is True:
+        return True
+    if answer.routing_metadata.get("complete") is True:
+        return True
+    return any(
+        claim.get("complete") is True or claim.get("completeness_verified") is True
+        for claim in answer.claims
+    )
+
+
 def _is_derived(claim: dict) -> bool:
     operands = claim.get("operands")
     return bool(
@@ -590,14 +738,18 @@ def _is_derived(claim: dict) -> bool:
 _REASON_TEXT = {
     "metric_mismatch": "bằng chứng không khớp chỉ tiêu được hỏi",
     "facet_mismatch": "bằng chứng không khớp thành phần nghiệp vụ được hỏi",
+    "concept_mismatch": "bằng chứng không khớp loại quan hệ hoặc thực thể nghiệp vụ được hỏi",
     "missing_metrics": "còn thiếu một hoặc nhiều chỉ tiêu bắt buộc",
     "missing_facets": "còn thiếu một hoặc nhiều thành phần bắt buộc",
+    "missing_concepts": "còn thiếu một hoặc nhiều tập dữ liệu quan hệ bắt buộc",
+    "metric_hierarchy_mismatch": "ô được chọn là dòng con, không phải đúng dòng tổng được hỏi",
     "unit_mismatch": "đơn vị không phù hợp với loại chỉ tiêu",
     "period_mismatch": "kỳ của bằng chứng nằm sau kỳ người dùng yêu cầu",
     "period_not_exact": "chưa có đúng kỳ người dùng yêu cầu",
     "scope_mismatch": "phạm vi hợp nhất/riêng lẻ không khớp",
     "scope_unverified": "chưa xác minh được phạm vi hợp nhất/riêng lẻ",
     "operation_incomplete": "chưa thực hiện đủ phép tính, so sánh hoặc tổng hợp",
+    "completeness_unverified": "chưa chứng minh được danh sách là đầy đủ",
     "source_arbitration_incomplete": "chưa có đủ nguồn và lý do để lựa chọn nguồn ưu tiên",
 }
 

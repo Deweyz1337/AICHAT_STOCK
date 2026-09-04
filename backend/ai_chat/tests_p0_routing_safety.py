@@ -6,6 +6,7 @@ from ai_chat.application.executor import DeterministicExecutor
 from ai_chat.application.answer_validation import validate_answer_obligations
 from ai_chat.application.qualitative_documents import (
     QUALITATIVE_INTENTS,
+    _extractor_features,
     _qualitative_evidence_matches_request,
 )
 from ai_chat.application.service import ChatApplicationService
@@ -198,6 +199,36 @@ class R2SemanticGuardTests(SimpleTestCase):
                 "| Ông Doãn Tới | Tổng Giám đốc |",
             )
         )
+
+    def test_independent_role_and_compound_roster_require_direct_evidence(self):
+        intents = {intent.concept_id: intent for intent in QUALITATIVE_INTENTS}
+        self.assertFalse(
+            _qualitative_evidence_matches_request(
+                "Thành viên HĐQT độc lập của BMP gồm những ai?",
+                intents["board_of_directors"],
+                "| Ông A | Chủ tịch |\n| Bà B | Thành viên |",
+            )
+        )
+        self.assertFalse(
+            _qualitative_evidence_matches_request(
+                "Ai vừa đồng thời nằm trong HĐQT và ban điều hành của PVD?",
+                intents["executive_management"],
+                "| Ông A | Tổng Giám đốc |",
+            )
+        )
+
+    def test_company_related_to_chairman_is_not_a_board_member_row(self):
+        intents = {intent.concept_id: intent for intent in QUALITATIVE_INTENTS}
+        quote = "| Coast Beacon Inc. | Công ty liên quan của Chủ tịch Hội đồng Quản trị |"
+
+        features = _extractor_features(
+            quote,
+            quote,
+            intents["board_of_directors"],
+        )
+
+        self.assertEqual(features["member_rows"], 0)
+        self.assertFalse(features["supported"])
 
 
 class AnswerObligationValidatorTests(SimpleTestCase):
@@ -404,6 +435,169 @@ class AnswerObligationValidatorTests(SimpleTestCase):
 
         self.assertEqual(result.state, "full")
         self.assertTrue(result.routing_metadata["semantic_validation"]["passed"])
+
+    def test_child_cost_row_cannot_answer_total_cost_of_goods_sold(self):
+        claim = {
+            "subject": "Tổng giá vốn hàng bán và dịch vụ cung cấp / Giá vốn khác",
+            "unit": "VND",
+            "period": "2025-12-31",
+            "evidence_ids": ["p0:cogs-child"],
+        }
+        answer = Answer(
+            "full",
+            "Giá vốn: 151 tỷ VND",
+            "document_explanation",
+            (claim,),
+            (EvidenceReceipt(
+                "p0:cogs-child",
+                "typed_financial_table_cell",
+                "fixture",
+                "cogs",
+                {
+                    "period": "2025-12-31",
+                    "row_path": [
+                        "Tổng giá vốn hàng bán và dịch vụ cung cấp",
+                        "Giá vốn khác",
+                    ],
+                },
+            ),),
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest("Giá vốn hàng bán của VNM trong 2025 là bao nhiêu?", "p0-cogs-child"),
+            answer,
+        )
+
+        self.assertEqual(result.state, "insufficient")
+        self.assertIn(
+            "metric_hierarchy_mismatch",
+            result.routing_metadata["semantic_validation"]["failures"],
+        )
+
+    def test_board_executive_intersection_needs_both_sets_and_operation(self):
+        answer = Answer(
+            "full",
+            "Ban Tổng Giám đốc: Ông A",
+            "document_explanation",
+            ({
+                "concept_id": "executive_management",
+                "quote": "| Ông A | Tổng Giám đốc |",
+            },),
+            (EvidenceReceipt(
+                "p0:executives",
+                "document_chunk",
+                "fixture",
+                "executive_management",
+                {"concept_id": "executive_management"},
+            ),),
+            routing_metadata={"closed": True},
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest(
+                "Ai vừa đồng thời nằm trong HĐQT và ban điều hành của PVD?",
+                "p0-intersection",
+            ),
+            answer,
+        )
+
+        self.assertEqual(result.state, "partial")
+        validation = result.routing_metadata["semantic_validation"]
+        self.assertEqual(validation["operation"], "set_intersection")
+        self.assertIn("board_of_directors", validation["missing_concepts"])
+        self.assertIn("operation_incomplete", validation["failures"])
+
+    def test_independent_board_member_requires_independent_role_evidence(self):
+        answer = Answer(
+            "full",
+            "Hội đồng quản trị: Ông A - Chủ tịch; Bà B - Thành viên",
+            "document_explanation",
+            ({
+                "concept_id": "board_of_directors",
+                "quote": "| Ông A | Chủ tịch |\n| Bà B | Thành viên |",
+            },),
+            (EvidenceReceipt(
+                "p0:board",
+                "document_chunk",
+                "fixture",
+                "board_of_directors",
+                {"concept_id": "board_of_directors"},
+            ),),
+            routing_metadata={"closed": True},
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest("Thành viên HĐQT độc lập của BMP gồm những ai?", "p0-independent"),
+            answer,
+        )
+
+        self.assertEqual(result.state, "partial")
+        self.assertIn(
+            "independent_board_member",
+            result.routing_metadata["semantic_validation"]["missing_facets"],
+        )
+
+    def test_partial_irrelevant_related_party_row_is_rejected(self):
+        answer = Answer(
+            "partial",
+            "| Coast Beacon Inc. | Công ty liên quan của Chủ tịch Hội đồng Quản trị |",
+            "document_explanation",
+            ({
+                "concept_id": "related_parties",
+                "quote": "| Coast Beacon Inc. | Công ty liên quan của Chủ tịch Hội đồng Quản trị |",
+            },),
+            (EvidenceReceipt(
+                "p0:related-party",
+                "document_chunk",
+                "fixture",
+                "related_parties",
+                {"concept_id": "related_parties"},
+            ),),
+            routing_metadata={"closed": False},
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest(
+                "Hãy trả lời danh sách HĐQT của VHC chỉ khi có bằng chứng cho thấy danh sách là đầy đủ.",
+                "p0-complete-board",
+            ),
+            answer,
+        )
+
+        self.assertEqual(result.state, "insufficient")
+        validation = result.routing_metadata["semantic_validation"]
+        self.assertIn("board_of_directors", validation["missing_concepts"])
+        self.assertIn("concept_mismatch", validation["failures"])
+
+    def test_incomplete_current_roster_stays_partial_with_explicit_reason(self):
+        answer = Answer(
+            "partial",
+            "Ban Tổng Giám đốc: Ông A; Ông B đã miễn nhiệm",
+            "document_explanation",
+            ({
+                "concept_id": "executive_management",
+                "quote": "| Ông A | Tổng Giám đốc |\n| Ông B | Miễn nhiệm |",
+            },),
+            (EvidenceReceipt(
+                "p0:management",
+                "document_chunk",
+                "fixture",
+                "executive_management",
+                {"concept_id": "executive_management"},
+            ),),
+            routing_metadata={"closed": False},
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest("Ban điều hành của SSI trong báo cáo gần nhất gồm những ai?", "p0-roster"),
+            answer,
+        )
+
+        self.assertEqual(result.state, "partial")
+        self.assertIn(
+            "completeness_unverified",
+            result.routing_metadata["semantic_validation"]["failures"],
+        )
 
 
 class MacroImpactSafetyTests(SimpleTestCase):

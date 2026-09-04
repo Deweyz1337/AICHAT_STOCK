@@ -242,6 +242,7 @@ class ChatApplicationService:
                     coverage.append(fallback_candidate.coverage)
                     plan_version = "coverage-first-v2"
                     confidence = min(confidence, fallback_candidate.authority_score)
+                selected_routes = list(dict.fromkeys(selected_routes))
                 answer = replace(
                     answer,
                     routing_metadata={
