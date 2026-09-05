@@ -384,52 +384,89 @@ class FinancialTableExecutor:
         plan: FinancialQueryPlanV2,
         request: ResolvedExecutionRequest,
     ) -> ExecutionResult:
+        operator = request.aggregation or "sum"
         if len(request.operands) < 2:
             return self._resolved_result(
                 plan,
                 status=ExecutionStatus.INSUFFICIENT_EVIDENCE,
                 operands=request.operands,
                 values=(),
-                reason="aggregation_missing_operand",
+                reason=f"{operator}_missing_operand",
                 steps=(),
             )
         direct = tuple(
             self._resolved_value(operand)
             for operand in request.operands
         )
-        if not self._compatible_values(direct):
+        if not self._compatible_for_operator(operator, direct):
             return self._resolved_result(
                 plan,
                 status=ExecutionStatus.REVIEW_REQUIRED,
                 operands=request.operands,
                 values=direct,
-                reason="aggregation_incompatible_operands",
+                reason=f"{operator}_incompatible_operands",
                 steps=(),
             )
+        divisor = (
+            direct[1]
+            if operator == "ratio" and len(direct) == 2
+            else direct[0]
+            if operator == "growth_rate" and len(direct) == 2
+            else None
+        )
+        if divisor is not None:
+            try:
+                zero_divisor = Decimal(divisor.normalized_value) == 0
+            except InvalidOperation:
+                zero_divisor = False
+            if zero_divisor:
+                return self._resolved_result(
+                    plan,
+                    status=ExecutionStatus.INSUFFICIENT_EVIDENCE,
+                    operands=request.operands,
+                    values=direct,
+                    reason="division_by_zero",
+                    steps=(),
+                )
         try:
-            total = sum(
-                (Decimal(value.normalized_value) for value in direct),
-                Decimal("0"),
+            result_number = self._calculate(
+                operator,
+                tuple(
+                    Decimal(value.normalized_value)
+                    for value in direct
+                ),
             )
-        except (InvalidOperation, ValueError):
+        except (
+            DivisionByZero,
+            InvalidOperation,
+            ValueError,
+            ZeroDivisionError,
+        ):
             return self._resolved_result(
                 plan,
-                status=ExecutionStatus.EXECUTION_FAILED,
+                status=ExecutionStatus.REVIEW_REQUIRED,
                 operands=request.operands,
                 values=direct,
-                reason="aggregation_non_numeric_operand",
+                reason=f"{operator}_non_numeric_operand",
                 steps=(),
             )
+        output_unit = (
+            "percentage"
+            if operator == "growth_rate"
+            else "ratio"
+            if operator == "ratio"
+            else direct[0].unit
+        )
         derived = ExecutionValue(
             value_id=_stable_id(
-                "aggregation",
+                operator,
                 *(value.value_id for value in direct),
             ),
-            normalized_value=str(total),
-            unit=direct[0].unit,
-            period=direct[0].period,
+            normalized_value=str(result_number),
+            unit=output_unit,
+            period=direct[-1].period,
             scope=direct[0].scope,
-            measure=direct[0].measure,
+            measure=operator,
             source_cell_ids=tuple(
                 operand.coordinate.cell.cell_id
                 for operand in request.operands
@@ -444,13 +481,31 @@ class FinancialTableExecutor:
             reason="",
             steps=(
                 ExecutionStep(
-                    operator="sum",
+                    operator=operator,
                     input_ids=derived.source_cell_ids,
                     output_ids=(derived.value_id,),
-                    detail="Summed the complete resolved operand set.",
+                    detail=(
+                        "Executed a Decimal-safe operation over the complete "
+                        "resolved operand set."
+                    ),
                 ),
             ),
         )
+
+    @staticmethod
+    def _compatible_for_operator(
+        operator: str,
+        values: tuple[ExecutionValue, ...],
+    ) -> bool:
+        if len({value.scope for value in values}) > 1:
+            return False
+        if operator == "ratio":
+            return True
+        if len({value.unit for value in values}) > 1:
+            return False
+        if operator == "growth_rate":
+            return len({value.measure for value in values}) <= 1
+        return True
 
     @staticmethod
     def _compatible_values(values: tuple[ExecutionValue, ...]) -> bool:
@@ -1071,15 +1126,27 @@ class FinancialTableExecutor:
     ) -> Decimal:
         if operator == "sum":
             return sum(numbers, Decimal(0))
+        if operator == "maximum":
+            if not numbers:
+                raise InvalidOperation
+            return max(numbers)
+        if operator == "minimum":
+            if not numbers:
+                raise InvalidOperation
+            return min(numbers)
+        if operator == "reconciliation":
+            if len(numbers) < 2:
+                raise InvalidOperation
+            return numbers[0] - sum(numbers[1:], Decimal(0))
         if len(numbers) != 2:
             raise InvalidOperation
         first, second = numbers
         if operator == "difference":
             return second - first
         if operator == "ratio":
-            return second / first
+            return first / second
         if operator == "growth_rate":
-            return (second - first) / abs(first)
+            return ((second - first) / abs(first)) * Decimal("100")
         if operator == "percentage_point_change":
             return second - first
         raise InvalidOperation

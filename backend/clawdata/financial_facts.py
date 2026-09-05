@@ -29,6 +29,7 @@ class FinancialMetric:
     unit: str = "VND"
     operand_keys: tuple[str, ...] = ()
     formula: str | None = None
+    parent_key: str | None = None
 
 
 METRICS: tuple[FinancialMetric, ...] = (
@@ -43,25 +44,25 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("operating_profit", "Lợi nhuận hoạt động", ("lợi nhuận hoạt động", "operating profit"), "statement", "income_statement", "isb40"),
     FinancialMetric("brokerage_revenue", "Doanh thu môi giới", ("doanh thu môi giới", "brokerage revenue"), "statement", "income_statement", "iss42"),
     FinancialMetric("total_assets", "Tổng tài sản", ("tổng tài sản", "total assets", "总资产"), "statement", "balance_sheet", "bsa53"),
-    FinancialMetric("current_assets", "Tài sản ngắn hạn", ("tài sản ngắn hạn", "current assets"), "statement", "balance_sheet", "bsa1"),
-    FinancialMetric("short_term_investments", "Đầu tư tài chính ngắn hạn", ("đầu tư tài chính ngắn hạn", "đầu tư ngắn hạn", "short-term financial investments"), "statement", "balance_sheet", "bsa5"),
-    FinancialMetric("short_term_receivables", "Các khoản phải thu ngắn hạn", ("các khoản phải thu ngắn hạn", "short-term receivables"), "statement", "balance_sheet", "bsa8"),
-    FinancialMetric("trade_receivables", "Phải thu khách hàng", ("phải thu khách hàng", "phải thu ngắn hạn của khách hàng", "trade receivables", "khoản phải thu khách hàng"), "statement", "balance_sheet", "bsa9"),
-    FinancialMetric("doubtful_receivables_allowance", "Dự phòng phải thu ngắn hạn khó đòi", ("dự phòng phải thu khó đòi", "dự phòng nợ phải thu khó đòi", "allowance for doubtful receivables"), "statement", "balance_sheet", "bsa14"),
-    FinancialMetric("net_inventories", "Hàng tồn kho thuần", ("hàng tồn kho", "hàng tồn kho thuần", "net inventories", "inventory"), "statement", "balance_sheet", "bsa15"),
-    FinancialMetric("inventory_at_cost", "Hàng tồn kho theo giá gốc", ("hàng tồn kho theo giá gốc", "inventories at cost"), "statement", "balance_sheet", "bsa16"),
-    FinancialMetric("inventory_allowance", "Dự phòng giảm giá hàng tồn kho", ("dự phòng giảm giá hàng tồn kho", "inventory allowance", "allowance for decline in inventories"), "statement", "balance_sheet", "bsa17"),
-    FinancialMetric("non_current_assets", "Tài sản dài hạn", ("tài sản dài hạn", "non-current assets"), "statement", "balance_sheet", "bsa23"),
-    FinancialMetric("fixed_assets", "Tài sản cố định", ("tài sản cố định", "fixed assets"), "statement", "balance_sheet", "bsa29"),
-    FinancialMetric("tangible_fixed_assets_net", "TSCĐ hữu hình còn lại", ("giá trị còn lại tài sản cố định hữu hình", "giá trị tài sản cố định hữu hình còn lại", "tscđ hữu hình còn lại", "net tangible fixed assets"), "statement", "balance_sheet", "bsa30"),
-    FinancialMetric("tangible_fixed_assets_cost", "Nguyên giá TSCĐ hữu hình", ("nguyên giá", "nguyên giá tài sản cố định hữu hình", "nguyên giá tscđ hữu hình", "tangible fixed assets cost"), "statement", "balance_sheet", "bsa31"),
-    FinancialMetric("tangible_fixed_assets_depreciation", "Hao mòn lũy kế TSCĐ hữu hình", ("hao mòn lũy kế", "hao mòn lũy kế tài sản cố định hữu hình", "khấu hao lũy kế tscđ hữu hình", "accumulated depreciation"), "statement", "balance_sheet", "bsa32"),
+    FinancialMetric("current_assets", "Tài sản ngắn hạn", ("tài sản ngắn hạn", "current assets"), "statement", "balance_sheet", "bsa1", parent_key="total_assets"),
+    FinancialMetric("short_term_investments", "Đầu tư tài chính ngắn hạn", ("đầu tư tài chính ngắn hạn", "đầu tư ngắn hạn", "short-term financial investments"), "statement", "balance_sheet", "bsa5", parent_key="current_assets"),
+    FinancialMetric("short_term_receivables", "Các khoản phải thu ngắn hạn", ("các khoản phải thu ngắn hạn", "short-term receivables"), "statement", "balance_sheet", "bsa8", parent_key="current_assets"),
+    FinancialMetric("trade_receivables", "Phải thu khách hàng", ("phải thu khách hàng", "phải thu ngắn hạn của khách hàng", "trade receivables", "khoản phải thu khách hàng"), "statement", "balance_sheet", "bsa9", parent_key="short_term_receivables"),
+    FinancialMetric("doubtful_receivables_allowance", "Dự phòng phải thu ngắn hạn khó đòi", ("dự phòng phải thu khó đòi", "dự phòng nợ phải thu khó đòi", "allowance for doubtful receivables"), "statement", "balance_sheet", "bsa14", parent_key="short_term_receivables"),
+    FinancialMetric("net_inventories", "Hàng tồn kho thuần", ("hàng tồn kho", "hàng tồn kho thuần", "net inventories", "inventory"), "statement", "balance_sheet", "bsa15", parent_key="current_assets"),
+    FinancialMetric("inventory_at_cost", "Hàng tồn kho theo giá gốc", ("hàng tồn kho theo giá gốc", "inventories at cost"), "statement", "balance_sheet", "bsa16", parent_key="net_inventories"),
+    FinancialMetric("inventory_allowance", "Dự phòng giảm giá hàng tồn kho", ("dự phòng giảm giá hàng tồn kho", "inventory allowance", "allowance for decline in inventories"), "statement", "balance_sheet", "bsa17", parent_key="net_inventories"),
+    FinancialMetric("non_current_assets", "Tài sản dài hạn", ("tài sản dài hạn", "non-current assets"), "statement", "balance_sheet", "bsa23", parent_key="total_assets"),
+    FinancialMetric("fixed_assets", "Tài sản cố định", ("tài sản cố định", "fixed assets"), "statement", "balance_sheet", "bsa29", parent_key="non_current_assets"),
+    FinancialMetric("tangible_fixed_assets_net", "TSCĐ hữu hình còn lại", ("giá trị còn lại tài sản cố định hữu hình", "giá trị tài sản cố định hữu hình còn lại", "tscđ hữu hình còn lại", "net tangible fixed assets"), "statement", "balance_sheet", "bsa30", parent_key="fixed_assets"),
+    FinancialMetric("tangible_fixed_assets_cost", "Nguyên giá TSCĐ hữu hình", ("nguyên giá", "nguyên giá tài sản cố định hữu hình", "nguyên giá tscđ hữu hình", "tangible fixed assets cost"), "statement", "balance_sheet", "bsa31", parent_key="tangible_fixed_assets_net"),
+    FinancialMetric("tangible_fixed_assets_depreciation", "Hao mòn lũy kế TSCĐ hữu hình", ("hao mòn lũy kế", "hao mòn lũy kế tài sản cố định hữu hình", "khấu hao lũy kế tscđ hữu hình", "accumulated depreciation"), "statement", "balance_sheet", "bsa32", parent_key="tangible_fixed_assets_net"),
     FinancialMetric("total_liabilities", "Tổng nợ phải trả", ("tổng nợ", "nợ phải trả", "total liabilities"), "statement", "balance_sheet", "bsa54"),
-    FinancialMetric("current_liabilities", "Nợ ngắn hạn", ("nợ ngắn hạn", "current liabilities"), "statement", "balance_sheet", "bsa55"),
-    FinancialMetric("short_term_borrowings_and_leases", "Vay và nợ thuê tài chính ngắn hạn", ("vay và nợ thuê tài chính ngắn hạn", "short-term borrowings and finance lease liabilities"), "statement", "balance_sheet", "bsa56"),
-    FinancialMetric("trade_payables", "Phải trả người bán ngắn hạn", ("phải trả người bán", "phải trả người bán ngắn hạn", "trade payables"), "statement", "balance_sheet", "bsa57"),
-    FinancialMetric("customer_advances", "Người mua trả tiền trước ngắn hạn", ("người mua trả tiền trước", "khách hàng trả tiền trước", "advances from customers"), "statement", "balance_sheet", "bsa58"),
-    FinancialMetric("non_current_liabilities", "Nợ dài hạn", ("nợ dài hạn", "non-current liabilities"), "statement", "balance_sheet", "bsa67"),
+    FinancialMetric("current_liabilities", "Nợ ngắn hạn", ("nợ ngắn hạn", "current liabilities"), "statement", "balance_sheet", "bsa55", parent_key="total_liabilities"),
+    FinancialMetric("short_term_borrowings_and_leases", "Vay và nợ thuê tài chính ngắn hạn", ("vay và nợ thuê tài chính ngắn hạn", "short-term borrowings and finance lease liabilities"), "statement", "balance_sheet", "bsa56", parent_key="current_liabilities"),
+    FinancialMetric("trade_payables", "Phải trả người bán ngắn hạn", ("phải trả người bán", "phải trả người bán ngắn hạn", "trade payables"), "statement", "balance_sheet", "bsa57", parent_key="current_liabilities"),
+    FinancialMetric("customer_advances", "Người mua trả tiền trước ngắn hạn", ("người mua trả tiền trước", "khách hàng trả tiền trước", "advances from customers"), "statement", "balance_sheet", "bsa58", parent_key="current_liabilities"),
+    FinancialMetric("non_current_liabilities", "Nợ dài hạn", ("nợ dài hạn", "non-current liabilities"), "statement", "balance_sheet", "bsa67", parent_key="total_liabilities"),
     FinancialMetric("equity", "Vốn chủ sở hữu", ("vốn chủ sở hữu", "equity", "shareholders equity"), "statement", "balance_sheet", "bsa78"),
     FinancialMetric("contributed_capital", "Vốn góp của chủ sở hữu", ("vốn góp của chủ sở hữu", "vốn góp", "contributed capital"), "statement", "balance_sheet", "bsa80"),
     FinancialMetric("retained_earnings", "Lợi nhuận chưa phân phối", ("lợi nhuận chưa phân phối", "lợi nhuận sau thuế chưa phân phối", "retained earnings"), "statement", "balance_sheet", "bsa90"),
@@ -84,7 +85,7 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("gross_profit", "Lợi nhuận gộp", ("lợi nhuận gộp", "gross profit"), "statement", "income_statement", "isa5"),
     FinancialMetric("financial_income", "Thu nhập tài chính", ("doanh thu hoạt động tài chính", "thu nhập tài chính", "financial income"), "statement", "income_statement", "isa6"),
     FinancialMetric("financial_expenses", "Chi phí tài chính", ("chi phí tài chính", "financial expenses", "finance costs"), "statement", "income_statement", "isa7"),
-    FinancialMetric("interest_expense", "Chi phí lãi vay", ("chi phí lãi vay", "interest expense"), "statement", "income_statement", "isa8"),
+    FinancialMetric("interest_expense", "Chi phí lãi vay", ("chi phí lãi vay", "interest expense"), "statement", "income_statement", "isa8", parent_key="financial_expenses"),
     FinancialMetric("selling_expenses", "Chi phí bán hàng", ("chi phí bán hàng", "selling expenses"), "statement", "income_statement", "isa9"),
     FinancialMetric("administrative_expenses", "Chi phí quản lý doanh nghiệp", ("chi phí quản lý doanh nghiệp", "chi phí quản lý", "general and administrative expenses", "g&a"), "statement", "income_statement", "isa10"),
     FinancialMetric("corporate_operating_profit", "Lợi nhuận từ hoạt động kinh doanh", ("lợi nhuận từ hoạt động kinh doanh", "lợi nhuận thuần từ hoạt động kinh doanh", "corporate operating profit"), "statement", "income_statement", "isa11"),
@@ -129,6 +130,28 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("ev_ebitda", "EV/EBITDA", ("ev/ebitda", "ev ebitda"), "ratio", ratio_column="ev_ebitda", unit="x"),
 )
 _BY_KEY = {item.key: item for item in METRICS}
+
+
+def metric_descendant_keys(metric_key: str) -> tuple[str, ...]:
+    """Return governed descendants in stable registry order.
+
+    The registry stores only direct parents. Traversal is bounded by the
+    registry size and fails closed if malformed metadata introduces a cycle.
+    """
+    if metric_key not in _BY_KEY:
+        return ()
+    descendants: list[str] = []
+    frontier = [metric_key]
+    visited = {metric_key}
+    while frontier:
+        parent = frontier.pop(0)
+        for metric in METRICS:
+            if metric.parent_key != parent or metric.key in visited:
+                continue
+            visited.add(metric.key)
+            descendants.append(metric.key)
+            frontier.append(metric.key)
+    return tuple(descendants)
 
 # Bounded business-language families map broad investor concepts to governed
 # metric keys. They never expose raw columns or let an LLM construct SQL.

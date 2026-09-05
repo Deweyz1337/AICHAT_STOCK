@@ -208,15 +208,40 @@ class GroundedAnswerRenderer:
                 degradation=execution.reason,
             )
         if execution.status != ExecutionStatus.READY:
-            return GroundedAnswer(
-                state="insufficient",
-                text=(
+            reason = execution.reason or execution.status.value
+            if reason.endswith("_missing_operand"):
+                text = (
+                    "Thiếu ít nhất một toán hạng đã được kiểm chứng để thực "
+                    "hiện phép tính yêu cầu."
+                )
+            elif reason == "ambiguous_period":
+                text = (
+                    "Các toán hạng chưa xác định được cùng kỳ hoặc thứ tự kỳ "
+                    "để thực hiện phép tính."
+                )
+            elif reason == "incomplete_set":
+                text = (
+                    "Danh sách nguồn chưa được chứng minh là đầy đủ nên chưa "
+                    "thể thực hiện phép tập hợp hoặc xếp hạng."
+                )
+            elif reason == "division_by_zero":
+                text = (
+                    "Mẫu số bằng 0; phép chia không tạo được kết quả tài chính "
+                    "hợp lệ."
+                )
+            elif execution.status == ExecutionStatus.UNSUPPORTED_OPERATION:
+                text = "Phép toán yêu cầu chưa được hỗ trợ bởi executor hiện tại."
+            else:
+                text = (
                     "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo "
                     "đã được lập chỉ mục."
-                ),
+                )
+            return GroundedAnswer(
+                state="insufficient",
+                text=text,
                 claims=(),
                 evidence=(),
-                degradation=execution.reason or execution.status.value,
+                degradation=reason,
             )
         claims = ledger.publishable
         if not claims:

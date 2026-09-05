@@ -18,7 +18,11 @@ from typing import Iterable, Literal
 from ai_chat.application.qualitative_documents import resolve_intent
 from ai_chat.domain.contracts import Answer, EvidenceReceipt, TurnRequest
 from ai_chat.domain.intent import narrow_metric_obligations, resolve_temporal_intent
-from clawdata.financial_facts import METRICS, resolve_metric_keys
+from clawdata.financial_facts import (
+    METRICS,
+    metric_descendant_keys,
+    resolve_metric_keys,
+)
 
 
 _VALIDATION_VERSION = "answer-obligation-validator/v2"
@@ -57,6 +61,7 @@ class AnswerObligation:
         "breakdown",
         "list",
         "set_intersection",
+        "set_difference",
         "source_arbitration",
     ] = "lookup"
     requested_period: date | None = None
@@ -177,10 +182,13 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
         term in folded
         for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
     )
-    simultaneous_membership = board_requested and executives_requested and any(
+    difference_membership = board_requested and executives_requested and any(
+        term in folded for term in ("khong dong thoi", "ngoai", "tru", "set difference")
+    )
+    simultaneous_membership = not difference_membership and board_requested and executives_requested and any(
         term in folded for term in ("dong thoi", "vua", "both", "giao nhau")
     )
-    if simultaneous_membership:
+    if simultaneous_membership or difference_membership:
         required_concepts.extend(("board_of_directors", "executive_management"))
     if qualitative and qualitative.concept_id == "board_of_directors" and any(
         phrase in folded for phrase in ("gom nhung ai", "danh sach", "thanh phan", "members")
@@ -188,7 +196,11 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
         # A supposedly complete board roster without its chair is not complete.
         facets.append(RequiredFacet("chairman", ("chu tich", "chairman")))
 
-    operation = "set_intersection" if simultaneous_membership else _operation(folded, metrics)
+    operation = (
+        "set_difference" if difference_membership
+        else "set_intersection" if simultaneous_membership
+        else _operation(folded, metrics)
+    )
     roster_concepts = {"board_of_directors", "executive_management", "supervisory_board"}
     explicit_completeness = any(
         phrase in folded
@@ -534,11 +546,19 @@ def _hierarchy_failures(
                     continue
                 leaf = str(row_path[-1] or "").strip(" ▪•-\t")
                 leaf_subjects = (_fold(leaf),) if leaf else ()
-                forbidden_leaf = any(
+                governed_descendant = any(
+                    _claim_matches_metric(
+                        {"subject": leaf},
+                        leaf_subjects,
+                        descendant_key,
+                    )
+                    for descendant_key in metric_descendant_keys(metric)
+                )
+                legacy_unregistered_child = any(
                     phrase in _fold(leaf)
                     for phrase in _HIERARCHY_LEAF_FORBIDDEN.get(metric, ())
                 )
-                if forbidden_leaf or not leaf_subjects or not _claim_matches_metric(
+                if governed_descendant or legacy_unregistered_child or not leaf_subjects or not _claim_matches_metric(
                     {"subject": leaf}, leaf_subjects, metric
                 ):
                     failures.append(metric)
@@ -694,7 +714,7 @@ def _operation_satisfied(
     if operation == "comparison":
         matched_metrics = sum(bool(matches) for matches in metric_matches.values())
         return matched_metrics >= 2 or len(matched_indexes) >= 2
-    if operation == "set_intersection":
+    if operation in {"set_intersection", "set_difference"}:
         required = set(obligation.required_concepts)
         observed = {
             str(claim.get("concept_id") or "")
@@ -702,7 +722,7 @@ def _operation_satisfied(
             if claim.get("concept_id")
         }
         return required.issubset(observed) and any(
-            _is_derived(claim) or str(claim.get("operation") or "") == "set_intersection"
+            _is_derived(claim) or str(claim.get("operation") or "") == operation
             for claim in answer.claims
         )
     if operation == "aggregation":
@@ -715,6 +735,8 @@ def _operation_satisfied(
             term in _fold(answer.text) for term in ("lon nhat", "cao nhat", "thap nhat", "xep hang")
         )
     if operation in {"breakdown", "list"}:
+        if operation == "list" and answer.routing_metadata.get("complete") is True and matched_indexes:
+            return True
         if len(matched_indexes) >= 2:
             return True
         quote = "\n".join(str(claim.get("quote") or "") for claim in answer.claims)

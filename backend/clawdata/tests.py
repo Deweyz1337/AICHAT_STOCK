@@ -10,7 +10,12 @@ from clawdata.financial_field_registry import (
     build_registry_from_rows,
     normalize_field_code,
 )
-from clawdata.financial_facts import fetch_financial_facts, resolve_metric_keys
+from clawdata.financial_facts import (
+    METRICS,
+    fetch_financial_facts,
+    metric_descendant_keys,
+    resolve_metric_keys,
+)
 from clawdata.chat_macro_facts import fetch_macro_series_snapshot
 from clawdata.chat_market_facts import fetch_market_daily_summary
 from clawdata.middleware import ApiSessionGateMiddleware
@@ -64,6 +69,23 @@ from clawdata.queries import (
 
 
 class FinancialFactsTemporalPrecisionTests(SimpleTestCase):
+    def test_metric_registry_parent_links_are_valid_and_acyclic(self):
+        by_key = {metric.key: metric for metric in METRICS}
+        self.assertTrue(all(
+            metric.parent_key is None or metric.parent_key in by_key
+            for metric in METRICS
+        ))
+        for metric in METRICS:
+            self.assertNotIn(metric.key, metric_descendant_keys(metric.key))
+
+    def test_metric_registry_exposes_statement_hierarchy(self):
+        self.assertEqual(
+            metric_descendant_keys("net_inventories"),
+            ("inventory_at_cost", "inventory_allowance"),
+        )
+        self.assertIn("trade_receivables", metric_descendant_keys("total_assets"))
+        self.assertIn("interest_expense", metric_descendant_keys("financial_expenses"))
+
     def test_generic_vietnamese_revenue_alias_resolves_to_governed_metric(self):
         metric_keys, unknown = resolve_metric_keys(None, user_message="Doanh thu của FPT quý gần nhất")
         self.assertEqual(metric_keys, ["operating_revenue"])

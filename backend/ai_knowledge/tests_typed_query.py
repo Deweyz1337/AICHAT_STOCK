@@ -123,6 +123,47 @@ class FinancialQueryPlannerV2Tests(SimpleTestCase):
             {"opening", "closing"},
         )
 
+    def test_compiles_derived_questions_to_explicit_decimal_operators(self):
+        cases = (
+            (
+                "Doanh thu FPT năm 2025 tăng bao nhiêu phần trăm so với năm trước?",
+                "growth_rate",
+            ),
+            (
+                "CFO trên LNST của FPT năm 2025 là bao nhiêu?",
+                "ratio",
+            ),
+            (
+                "Tiền cuối kỳ có khớp với tiền đầu kỳ cộng lưu chuyển tiền thuần không?",
+                "reconciliation",
+            ),
+            (
+                "Công ty nào có tỷ lệ cao nhất?",
+                "maximum",
+            ),
+        )
+
+        for query, operator in cases:
+            with self.subTest(query=query):
+                plan = self.planner.plan(
+                    query,
+                    QueryPlanningContext(ticker="FPT"),
+                )
+                self.assertEqual(
+                    plan.operation,
+                    FinancialOperation.AGGREGATION,
+                )
+                self.assertEqual(plan.aggregation, operator)
+
+    def test_named_ratio_metric_remains_a_lookup(self):
+        plan = self.planner.plan(
+            "ROE của TCB năm 2025 là bao nhiêu?",
+            QueryPlanningContext(ticker="TCB"),
+        )
+
+        self.assertNotEqual(plan.operation, FinancialOperation.AGGREGATION)
+        self.assertEqual(plan.aggregation, "")
+
     def test_maps_common_vn100_note_topics_and_keeps_generic_row_query(self):
         cases = (
             ("Tiền mặt của BWE quý 1/2026", "cash_and_cash_equivalents"),

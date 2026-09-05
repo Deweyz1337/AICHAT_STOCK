@@ -516,6 +516,53 @@ def _row_dimensions(
     return tuple(constraints)
 
 
+def _calculation_operator(folded: str) -> str:
+    if any(
+        phrase in folded
+        for phrase in (
+            "tang hay giam bao nhieu phan tram",
+            "bao nhieu phan tram so voi",
+            "toc do tang",
+            "toc do giam",
+            "phan tram thay doi",
+        )
+    ):
+        return "growth_rate"
+    if any(
+        phrase in folded
+        for phrase in (
+            "co khop voi",
+            "doi chieu tong",
+            "co bang tong",
+            "reconcile",
+        )
+    ):
+        return "reconciliation"
+    if any(
+        phrase in folded
+        for phrase in (
+            "chenh lech giua",
+            "hieu giua",
+        )
+    ):
+        return "difference"
+    if any(
+        phrase in folded
+        for phrase in (
+            " tren lnst",
+            " tren von chu so huu",
+            " chia cho ",
+            " ty le giua ",
+        )
+    ):
+        return "ratio"
+    if any(phrase in folded for phrase in ("lon nhat", "cao nhat", "maximum")):
+        return "maximum"
+    if any(phrase in folded for phrase in ("nho nhat", "thap nhat", "minimum")):
+        return "minimum"
+    return ""
+
+
 class FinancialQueryPlannerV2:
     version = FINANCIAL_QUERY_PLANNER_VERSION
 
@@ -749,11 +796,24 @@ class FinancialQueryPlannerV2:
             }
             for constraint in row_dimensions
         )
-        if (
+        calculation_operator = _calculation_operator(folded)
+        comparison_requested = (
             "so sanh" in semantic_query
             or "doi chieu" in semantic_query
             or natural_comparison
+        )
+        force_temporal_comparison = (
+            comparison_requested
+            and compares_opening_and_closing
+            and "co khop voi" not in folded
+        )
+        if calculation_operator and not force_temporal_comparison and not (
+            calculation_operator == "difference"
+            and comparison_requested
         ):
+            operation = FinancialOperation.AGGREGATION
+            answer_shape = AnswerShape.AGGREGATE
+        elif comparison_requested:
             operation = FinancialOperation.COMPARISON
             answer_shape = AnswerShape.COMPARISON
         elif summary_requested:
@@ -1063,7 +1123,9 @@ class FinancialQueryPlannerV2:
             position=position,
             unit_preference=unit_preference,
             aggregation=(
-                "sum" if operation == FinancialOperation.AGGREGATION else ""
+                (calculation_operator or "sum")
+                if operation == FinancialOperation.AGGREGATION
+                else ""
             ),
             required_fields=("ticker", "table_family"),
             missing_dimensions=missing_dimensions,

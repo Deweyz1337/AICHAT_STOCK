@@ -475,6 +475,40 @@ class AnswerObligationValidatorTests(SimpleTestCase):
             result.routing_metadata["semantic_validation"]["failures"],
         )
 
+    def test_governed_descendant_cannot_answer_total_assets(self):
+        answer = Answer(
+            "full",
+            "Tổng tài sản: 100 tỷ VND",
+            "document_explanation",
+            ({
+                "subject": "Tổng tài sản / Phải thu khách hàng",
+                "unit": "VND",
+                "period": "2025-12-31",
+                "claim_id": "p0:asset-child-claim",
+            },),
+            (EvidenceReceipt(
+                "p0:asset-child",
+                "typed_financial_table_cell",
+                "fixture",
+                "p0:asset-child-claim",
+                {
+                    "period": "2025-12-31",
+                    "row_path": ["Tổng tài sản", "Phải thu khách hàng"],
+                },
+            ),),
+        )
+
+        result = validate_answer_obligations(
+            TurnRequest("Tổng tài sản của FPT năm 2025 là bao nhiêu?", "p0-asset-child"),
+            answer,
+        )
+
+        self.assertEqual(result.state, "insufficient")
+        self.assertIn(
+            "metric_hierarchy_mismatch",
+            result.routing_metadata["semantic_validation"]["failures"],
+        )
+
     def test_board_executive_intersection_needs_both_sets_and_operation(self):
         answer = Answer(
             "full",

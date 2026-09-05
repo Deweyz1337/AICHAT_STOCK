@@ -3,8 +3,16 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
+from ai_chat.application.evidence_operations import (
+    NumericOperand,
+    OperationStatus,
+    SetOperand,
+    execute_numeric_operation,
+    execute_set_intersection,
+)
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
 from ai_knowledge.application.ports import RetrievalFilter
 
@@ -214,7 +222,33 @@ def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: t
             hit_candidates = [i for i in hit_candidates if _safe_office_anchor(folded_lines[i])]
     # TOC/contents pages mention every heading but do not contain evidence.
     hit_candidates = [i for i in hit_candidates if not any(marker in folded_lines[i] for marker in ("muc luc", "noi dung", "table of contents"))]
-    hit = hit_candidates[0] if hit_candidates else None
+    def anchor_score(index: int) -> tuple[int, int]:
+        line = folded_lines[index]
+        normalized_heading = re.sub(
+            r"^[#*|\s\d.)-]+|[#*|\s-]+$",
+            "",
+            line,
+        ).strip()
+        exact_heading = any(
+            normalized_heading == fold(alias)
+            for alias in (*intent.aliases, *intent.headings)
+        )
+        following = lines[index + 1 : index + 12]
+        structured_following = sum(
+            bool(
+                "|" in candidate
+                or re.match(r"\s*(?:[-*•]|\d+[.)])\s+", candidate)
+            )
+            for candidate in following
+        )
+        return (
+            (40 if exact_heading else 0)
+            + (10 if lines[index].lstrip().startswith("#") else 0)
+            + min(structured_following, 8),
+            -index,
+        )
+
+    hit = max(hit_candidates, key=anchor_score) if hit_candidates else None
     if hit is None:
         return None
     start = hit
@@ -253,6 +287,171 @@ def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: t
     return quote or None
 
 
+def _requests_set_intersection(text: str) -> bool:
+    value = fold(text)
+    board = any(term in value for term in ("hoi dong quan tri", "hdqt", "board of directors"))
+    executives = any(term in value for term in ("ban dieu hanh", "ban tong giam doc", "executive management"))
+    return board and executives and any(
+        term in value for term in ("dong thoi", "vua", "giao nhau", "both")
+    )
+
+
+def _requested_extreme(text: str) -> str | None:
+    value = fold(text)
+    if any(term in value for term in ("lon nhat", "cao nhat", "maximum", "max")):
+        return "maximum"
+    if any(term in value for term in ("nho nhat", "thap nhat", "minimum", "min")):
+        return "minimum"
+    return None
+
+
+def _markdown_rows(quote: str) -> tuple[tuple[str, ...], ...]:
+    rows = []
+    for line in quote.splitlines():
+        if "|" not in line:
+            continue
+        cells = tuple(
+            cell.strip().strip("*").strip()
+            for cell in line.strip().strip("|").split("|")
+        )
+        if not cells or all(not cell for cell in cells):
+            continue
+        if all(re.fullmatch(r"\s*:?-{3,}:?\s*", cell or "---") for cell in cells):
+            continue
+        rows.append(cells)
+    return tuple(rows)
+
+
+def _percentage(value: str) -> Decimal | None:
+    surface = re.sub(r"[^0-9,.-]", "", str(value or ""))
+    if not surface:
+        return None
+    if "," in surface:
+        surface = surface.replace(".", "").replace(",", ".")
+    try:
+        return Decimal(surface)
+    except InvalidOperation:
+        return None
+
+
+def _ranking_operands(
+    quote: str,
+    *,
+    period: str,
+    evidence_id: str,
+) -> tuple[tuple[NumericOperand, ...], bool]:
+    rows = _markdown_rows(quote)
+    header_index = next(
+        (
+            index
+            for index, row in enumerate(rows)
+            if any(
+                term in fold(cell)
+                for cell in row
+                for term in ("ty le so huu", "ownership percentage", "ownership %")
+            )
+        ),
+        None,
+    )
+    if header_index is None:
+        return (), False
+    header = rows[header_index]
+    percentage_index = next(
+        index
+        for index, cell in enumerate(header)
+        if any(term in fold(cell) for term in ("ty le so huu", "ownership percentage", "ownership %"))
+    )
+    name_index = next(
+        (
+            index
+            for index, cell in enumerate(header)
+            if any(term in fold(cell) for term in ("ten", "cong ty", "company", "associate", "subsidiary"))
+        ),
+        0,
+    )
+    operands = []
+    has_total = False
+    for row in rows[header_index + 1 :]:
+        if max(name_index, percentage_index) >= len(row):
+            continue
+        label = re.sub(
+            r"^\s*\d+[.)]\s*",
+            "",
+            row[name_index],
+        ).strip()
+        folded_label = fold(label)
+        if folded_label in {"tong", "tong cong", "total"}:
+            has_total = True
+            continue
+        value = _percentage(row[percentage_index])
+        if not label or value is None:
+            continue
+        operands.append(
+            NumericOperand.create(
+                f"row-{len(operands) + 1}",
+                label,
+                value,
+                unit="percentage",
+                period=period,
+                evidence_ids=(evidence_id,),
+            )
+        )
+    return tuple(operands), has_total
+
+
+def _roster_members(quote: str, intent: QualitativeIntent) -> tuple[str, ...]:
+    role_pattern = re.compile(
+        r"\b(?:ong|ba|mr|mrs|ms|chu tich|pho chu tich|thanh vien|"
+        r"tong giam doc|pho tong giam doc|giam doc|truong ban)\b"
+    )
+    members = []
+    organisation_terms = ("cong ty", "company", "corporation", "tnhh", "jsc", "ltd")
+    role_terms = ("chu tich", "pho chu tich", "thanh vien", "tong giam doc", "giam doc", "truong ban")
+    for line in quote.splitlines():
+        folded_line = fold(line)
+        if not _person_bearing_roster_row(line, folded_line, role_pattern, intent):
+            continue
+        if "|" in line:
+            cells = [
+                cell.strip(" *")
+                for cell in line.strip().strip("|").split("|")
+            ]
+        else:
+            bullet = re.sub(
+                r"^\s*(?:[-*•]|\d+[.)])\s+",
+                "",
+                line,
+            )
+            cells = [re.split(r"\s+(?:[-–—])\s+", bullet, maxsplit=1)[0]]
+        for cell in cells:
+            candidate = re.sub(
+                r"^(?:ông|bà|mr\.?|mrs\.?|ms\.?)\s+",
+                "",
+                cell,
+                flags=re.IGNORECASE,
+            ).strip()
+            folded_candidate = fold(candidate)
+            words = re.findall(r"[^\W\d_]+", candidate, flags=re.UNICODE)
+            if not 2 <= len(words) <= 7:
+                continue
+            if any(term in folded_candidate for term in organisation_terms):
+                continue
+            if any(
+                fold(alias) in folded_candidate
+                for alias in intent.aliases
+            ):
+                continue
+            if any(
+                term == folded_candidate or folded_candidate.startswith(term + " ")
+                for term in role_terms
+            ):
+                continue
+            if candidate not in members:
+                members.append(candidate)
+            break
+    return tuple(members)
+
+
 class ExtractiveDocumentAdapter:
     """Deterministic qualitative retrieval over eligible page chunks."""
 
@@ -261,6 +460,12 @@ class ExtractiveDocumentAdapter:
         self.corpus_id = corpus_id
 
     def answer(self, text: str, *, ticker: str, auth: AuthorizationContext) -> Answer:
+        if _requests_set_intersection(text):
+            return self._answer_set_intersection(
+                text,
+                ticker=ticker,
+                auth=auth,
+            )
         intent = resolve_intent(text)
         if intent is None:
             return Answer("insufficient", "Chưa xác định được loại thông tin định tính cần tra cứu trong BCTC.", "document_explanation", degradation="qualitative_intent_unknown")
@@ -345,23 +550,363 @@ class ExtractiveDocumentAdapter:
         # One best structured block keeps narrative mentions and TOC hits
         # from being mixed into a supposedly authoritative answer.
         chunk, quote, _score, features, state = candidates[0]
+        extreme = _requested_extreme(text)
+        if extreme and intent.concept_id in {"associates", "subsidiaries"}:
+            return _compose_ranking_answer(
+                intent,
+                ticker,
+                chunk,
+                quote,
+                features,
+                operation=extreme,
+            )
         return _compose_extractive_answer(
             intent, ticker, chunk, quote, features, state=state
         )
 
+    def _answer_set_intersection(
+        self,
+        text: str,
+        *,
+        ticker: str,
+        auth: AuthorizationContext,
+    ) -> Answer:
+        intents = {
+            intent.concept_id: intent for intent in QUALITATIVE_INTENTS
+        }
+        candidate_sets = {}
+        for concept_id in ("board_of_directors", "executive_management"):
+            intent = intents[concept_id]
+            candidates = self._candidates_for_intent(
+                text,
+                intent,
+                ticker=ticker,
+                auth=auth,
+            )
+            if not candidates:
+                return Answer(
+                    "insufficient",
+                    "Thiếu một trong hai danh sách HĐQT hoặc ban điều hành đã được kiểm chứng.",
+                    "document_explanation",
+                    degradation="missing_operand",
+                    routing_metadata={
+                        "operation": "set_intersection",
+                        "missing_concept": concept_id,
+                    },
+                )
+            candidate_sets[concept_id] = candidates
 
-def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state="full"):
-    offset_start = chunk.content.find(quote)
-    if offset_start < 0:
-        return Answer("insufficient", "Không xác định được vị trí bằng chứng trong chunk.", "document_explanation", degradation="invalid_evidence_offset")
-    # The evidence table caps IDs at 160 characters. A SHA-256 version ID and
-    # SHA-256 chunk ID cannot both fit alongside the intent; the full version
-    # remains in immutable metadata while this stable key uses the bounded
-    # concept and chunk identity.
+        periods = set(
+            str(item[0].period_end)
+            for candidates in candidate_sets.values()
+            for item in candidates
+        )
+        common_periods = tuple(
+            sorted(
+                period
+                for period in periods
+                if all(
+                    any(str(item[0].period_end) == period for item in candidates)
+                    for candidates in candidate_sets.values()
+                )
+            )
+        )
+        if not common_periods:
+            return Answer(
+                "insufficient",
+                "Hai danh sách được tìm thấy nhưng không cùng kỳ báo cáo.",
+                "document_explanation",
+                degradation="ambiguous_period",
+                routing_metadata={"operation": "set_intersection"},
+            )
+        selected_period = common_periods[-1]
+        selected = {}
+        for concept_id, candidates in candidate_sets.items():
+            same_period = [
+                item
+                for item in candidates
+                if str(item[0].period_end) == selected_period
+            ]
+            same_period.sort(key=lambda item: item[2], reverse=True)
+            selected[concept_id] = same_period[0]
+
+        operands = []
+        claims = []
+        receipts = []
+        for concept_id, (chunk, quote, _score, features, _state) in selected.items():
+            intent = intents[concept_id]
+            evidence_id = f"qualitative:{intent.concept_id}:{chunk.chunk_id}"
+            members = _roster_members(quote, intent)
+            complete = bool(features.get("closed"))
+            operands.append(
+                SetOperand(
+                    operand_id=concept_id,
+                    label=concept_id,
+                    members=members,
+                    period=selected_period,
+                    evidence_ids=(evidence_id,),
+                    complete=complete,
+                )
+            )
+            claims.append(
+                {
+                    "claim_type": "observed",
+                    "concept_id": concept_id,
+                    "ticker": ticker.upper(),
+                    "period": selected_period,
+                    "members": list(members),
+                    "quote": quote,
+                    "complete": complete,
+                    "evidence_ids": [evidence_id],
+                }
+            )
+            receipts.append(
+                _qualitative_receipt(
+                    intent,
+                    ticker,
+                    chunk,
+                    quote,
+                )
+            )
+        result = execute_set_intersection(operands)
+        if not result.ready:
+            return Answer(
+                "partial" if result.status == OperationStatus.INCOMPLETE_SET else "insufficient",
+                (
+                    "Đã tìm thấy dữ liệu liên quan nhưng chưa chứng minh được cả hai "
+                    "danh sách là đầy đủ tại cùng kỳ."
+                ),
+                "document_explanation",
+                claims=tuple(claims),
+                evidence=tuple(receipts),
+                degradation=result.reason,
+                routing_metadata={
+                    "operation": "set_intersection",
+                    "operation_status": result.status.value,
+                    "complete": False,
+                },
+            )
+        claims.append(
+            {
+                "claim_type": "derived",
+                "concept_id": "set_intersection",
+                "ticker": ticker.upper(),
+                "period": result.period,
+                "operation": result.operation,
+                "formula": result.formula,
+                "operands": list(result.source_operand_ids),
+                "members": list(result.members),
+                "complete": True,
+                "evidence_ids": list(result.evidence_ids),
+            }
+        )
+        names = ", ".join(result.members) if result.members else "không có thành viên trùng"
+        return Answer(
+            "full",
+            f"Thành viên đồng thời thuộc HĐQT và ban điều hành của {ticker.upper()} tại kỳ {result.period}: {names}.",
+            "document_explanation",
+            claims=tuple(claims),
+            evidence=tuple(receipts),
+            routing_metadata={
+                "operation": "set_intersection",
+                "operation_status": result.status.value,
+                "complete": True,
+                "extractor": "qualitative-operation/v1",
+            },
+        )
+
+    def _candidates_for_intent(
+        self,
+        text: str,
+        intent: QualitativeIntent,
+        *,
+        ticker: str,
+        auth: AuthorizationContext,
+    ) -> list[tuple]:
+        from ai_chat.infrastructure.knowledge import (
+            _requested_consolidation,
+            _requested_document_period,
+            _requested_report_type,
+        )
+
+        period = _requested_document_period(text)
+        filters = RetrievalFilter(
+            tenant_key=auth.tenant_key,
+            corpus_id=self.corpus_id,
+            ticker=ticker,
+            period_end=period,
+            report_type=_requested_report_type(text),
+            consolidated=_requested_consolidation(text),
+            answer_eligible_only=True,
+        )
+        search = getattr(self.repository, "search_text", None)
+        if not callable(search):
+            return []
+        chunks = []
+        seen = set()
+        for alias in sorted(intent.aliases, key=lambda item: -len(item)):
+            for chunk in search(alias, filters, limit=20):
+                if chunk.chunk_id not in seen:
+                    seen.add(chunk.chunk_id)
+                    chunks.append(chunk)
+        candidates = []
+        direct_request = f"{intent.aliases[0]} gồm những ai"
+        for chunk in chunks:
+            quote = _bounded_quote(
+                chunk.content,
+                intent,
+                (),
+                _fallback_aliases(intent, ()),
+            )
+            if not quote or _is_toc(chunk.content, quote):
+                continue
+            features = _extractor_features(chunk.content, quote, intent)
+            if (
+                not features["supported"]
+                or not _qualitative_evidence_matches_request(
+                    direct_request,
+                    intent,
+                    quote,
+                )
+            ):
+                continue
+            state = "full" if features["closed"] else "partial"
+            candidates.append(
+                (
+                    chunk,
+                    quote,
+                    _candidate_quality(chunk.content, quote, intent, features),
+                    features,
+                    state,
+                )
+            )
+        return candidates
+
+
+def _compose_ranking_answer(
+    intent,
+    ticker,
+    chunk,
+    quote,
+    features,
+    *,
+    operation,
+):
     evidence_id = f"qualitative:{intent.concept_id}:{chunk.chunk_id}"
-    claim = {"concept_id": intent.concept_id, "ticker": ticker.upper(), "quote": quote, "document_version_id": chunk.document_version_id, "page_start": chunk.page_start, "page_end": chunk.page_end}
+    operands, has_total = _ranking_operands(
+        quote,
+        period=str(chunk.period_end),
+        evidence_id=evidence_id,
+    )
+    complete = bool(features.get("closed")) or has_total
+    if not complete:
+        base = _compose_extractive_answer(
+            intent,
+            ticker,
+            chunk,
+            quote,
+            features,
+            state="partial",
+        )
+        return Answer(
+            base.state,
+            base.text,
+            base.capability_id,
+            base.claims,
+            base.evidence,
+            degradation="incomplete_set",
+            routing_metadata={
+                **base.routing_metadata,
+                "operation": operation,
+                "operation_status": OperationStatus.INCOMPLETE_SET.value,
+                "complete": False,
+            },
+        )
+    result = execute_numeric_operation(operation, operands)
+    if not result.ready:
+        base = _compose_extractive_answer(
+            intent,
+            ticker,
+            chunk,
+            quote,
+            features,
+            state="partial",
+        )
+        return Answer(
+            "partial",
+            base.text,
+            base.capability_id,
+            base.claims,
+            base.evidence,
+            degradation=result.reason,
+            routing_metadata={
+                **base.routing_metadata,
+                "operation": operation,
+                "operation_status": result.status.value,
+                "complete": complete,
+            },
+        )
+    selected = tuple(
+        operand for operand in operands
+        if operand.operand_id in result.selected_operand_ids
+    )
+    observed_claims = tuple(
+        {
+            "claim_type": "observed",
+            "concept_id": intent.concept_id,
+            "ticker": ticker.upper(),
+            "subject": operand.label,
+            "value": str(operand.value),
+            "unit": operand.unit,
+            "period": operand.period,
+            "complete": complete,
+            "quote": quote,
+        }
+        for operand in operands
+    )
+    derived = {
+        "claim_type": "derived",
+        "concept_id": intent.concept_id,
+        "ticker": ticker.upper(),
+        "subject": ", ".join(operand.label for operand in selected),
+        "value": str(result.value),
+        "unit": result.unit,
+        "period": result.period,
+        "operation": result.operation,
+        "formula": result.formula,
+        "operands": list(result.source_operand_ids),
+        "complete": True,
+    }
+    direction = "lớn nhất" if operation == "maximum" else "nhỏ nhất"
+    names = ", ".join(operand.label for operand in selected)
+    rendered_value = format(result.value, "f").replace(".", ",")
+    return Answer(
+        "full",
+        (
+            f"Công ty có tỷ lệ sở hữu {direction} của {ticker.upper()} tại kỳ "
+            f"{result.period}: {names} ({rendered_value}%)."
+        ),
+        "document_explanation",
+        claims=(*observed_claims, derived),
+        evidence=(
+            _qualitative_receipt(intent, ticker, chunk, quote),
+        ),
+        routing_metadata={
+            "document_intent": intent.concept_id,
+            "extractor": "qualitative-operation/v1",
+            "operation": result.operation,
+            "operation_status": result.status.value,
+            "complete": True,
+            **features,
+        },
+    )
+
+
+def _qualitative_receipt(intent, ticker, chunk, quote):
+    offset_start = chunk.content.find(quote)
+    evidence_id = f"qualitative:{intent.concept_id}:{chunk.chunk_id}"
     chunk_metadata = dict(getattr(chunk, "metadata", None) or {})
-    receipt = EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, {
+    return EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, {
         "ticker": ticker.upper(),
         "concept_id": intent.concept_id,
         "document_version_id": chunk.document_version_id,
@@ -383,6 +928,18 @@ def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state=
         "extractor": "qualitative-extractive/v1",
         "quote": quote,
     })
+
+
+def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state="full"):
+    offset_start = chunk.content.find(quote)
+    if offset_start < 0:
+        return Answer("insufficient", "Không xác định được vị trí bằng chứng trong chunk.", "document_explanation", degradation="invalid_evidence_offset")
+    # The evidence table caps IDs at 160 characters. A SHA-256 version ID and
+    # SHA-256 chunk ID cannot both fit alongside the intent; the full version
+    # remains in immutable metadata while this stable key uses the bounded
+    # concept and chunk identity.
+    claim = {"concept_id": intent.concept_id, "ticker": ticker.upper(), "quote": quote, "document_version_id": chunk.document_version_id, "page_start": chunk.page_start, "page_end": chunk.page_end}
+    receipt = _qualitative_receipt(intent, ticker, chunk, quote)
     text_answer = f"Kỳ báo cáo {chunk.period_end}: {quote}"
     return Answer(state, text_answer, "document_explanation", (claim,), (receipt,), degradation=("partial_structured_block" if state == "partial" else None), routing_metadata={"document_intent": intent.concept_id, "extractor": "qualitative-extractive/v1", **features})
 
@@ -436,7 +993,11 @@ def _candidate_quality(
     if intent.concept_id not in roster_intents:
         return score
 
-    folded_quote = fold(quote)
+    quote_start = content.find(quote)
+    context = content[
+        max(0, quote_start - 320) : quote_start + len(quote) + 120
+    ]
+    folded_quote = fold(context)
     incidental_roster_context = (
         "thu lao",
         "luong",

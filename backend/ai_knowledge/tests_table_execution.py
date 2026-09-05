@@ -565,6 +565,151 @@ class FinancialReasoningExecutorTests(FinancialLookupExecutorTests):
         self.assertEqual(result.cells, ())
         self.assertIn("operand", result.reason)
 
+    def test_resolved_percentage_change_is_decimal_safe_and_evidence_bound(self):
+        table = self._table(
+            "inventory_items.md",
+            table_id="inventory-growth",
+            ticker="PNJ",
+            family="inventory",
+        )
+        cell = next(
+            item for item in table.cells
+            if item.status == TypedValueStatus.NUMERIC
+        )
+        prior = replace(
+            cell,
+            cell_id="growth-prior",
+            period="2024-12-31",
+            normalized_value="100",
+            scaled_value="100",
+        )
+        current = replace(
+            cell,
+            cell_id="growth-current",
+            period="2025-12-31",
+            normalized_value="125",
+            scaled_value="125",
+        )
+        plan = replace(
+            self.planner.plan(
+                "Hàng tồn kho PNJ năm 2025",
+                QueryPlanningContext(ticker="PNJ"),
+            ),
+            operation=FinancialOperation.AGGREGATION,
+            aggregation="growth_rate",
+        )
+        resolution = CoordinateResolution(
+            status=ResolutionStatus.RESOLVED,
+            resolved=(
+                self._resolved("prior", table, prior),
+                self._resolved("current", table, current),
+            ),
+        )
+
+        result = self.executor.execute_resolved(plan, resolution)
+
+        self.assertEqual(result.status, ExecutionStatus.READY)
+        self.assertEqual(result.values[-1].normalized_value, "25.00")
+        self.assertEqual(result.values[-1].unit, "percentage")
+        self.assertEqual(
+            result.values[-1].source_cell_ids,
+            ("growth-prior", "growth-current"),
+        )
+        self.assertEqual(result.trace.steps[-1].operator, "growth_rate")
+
+    def test_resolved_ratio_allows_distinct_metric_units(self):
+        table = self._table(
+            "inventory_items.md",
+            table_id="ratio-table",
+            ticker="PNJ",
+            family="inventory",
+        )
+        cell = next(
+            item for item in table.cells
+            if item.status == TypedValueStatus.NUMERIC
+        )
+        numerator = replace(
+            cell,
+            cell_id="ratio-numerator",
+            measure="operating_cash_flow",
+            normalized_value="300",
+            scaled_value="300",
+        )
+        denominator = replace(
+            cell,
+            cell_id="ratio-denominator",
+            measure="net_income_after_tax",
+            normalized_value="200",
+            scaled_value="200",
+        )
+        plan = replace(
+            self.planner.plan(
+                "CFO trên LNST của PNJ",
+                QueryPlanningContext(ticker="PNJ"),
+            ),
+            operation=FinancialOperation.AGGREGATION,
+            aggregation="ratio",
+        )
+        resolution = CoordinateResolution(
+            status=ResolutionStatus.RESOLVED,
+            resolved=(
+                self._resolved("numerator", table, numerator),
+                self._resolved("denominator", table, denominator),
+            ),
+        )
+
+        result = self.executor.execute_resolved(plan, resolution)
+
+        self.assertEqual(result.status, ExecutionStatus.READY)
+        self.assertEqual(result.values[-1].normalized_value, "1.5")
+        self.assertEqual(result.values[-1].unit, "ratio")
+
+    def test_reconciliation_returns_residual_not_a_boolean_guess(self):
+        table = self._table(
+            "inventory_items.md",
+            table_id="reconciliation-table",
+            ticker="PNJ",
+            family="inventory",
+        )
+        cell = next(
+            item for item in table.cells
+            if item.status == TypedValueStatus.NUMERIC
+        )
+        values = ("100", "60", "40")
+        operands = tuple(
+            self._resolved(
+                f"operand-{index}",
+                table,
+                replace(
+                    cell,
+                    cell_id=f"reconciliation-{index}",
+                    normalized_value=value,
+                    scaled_value=value,
+                ),
+            )
+            for index, value in enumerate(values, start=1)
+        )
+        plan = replace(
+            self.planner.plan(
+                "Đối chiếu tổng hàng tồn kho PNJ",
+                QueryPlanningContext(ticker="PNJ"),
+            ),
+            operation=FinancialOperation.AGGREGATION,
+            aggregation="reconciliation",
+        )
+
+        result = self.executor.execute_resolved(
+            plan,
+            CoordinateResolution(
+                status=ResolutionStatus.RESOLVED,
+                resolved=operands,
+            ),
+        )
+
+        self.assertEqual(result.status, ExecutionStatus.READY)
+        self.assertEqual(result.values[-1].normalized_value, "0")
+        self.assertEqual(result.trace.steps[-1].operator, "reconciliation")
+
     def test_resolved_table_summary_publishes_bounded_same_table_cells(self):
         table = self._table(
             "inventory_items.md",
