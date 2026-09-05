@@ -1,0 +1,89 @@
+{
+  "schema": "ai-knowledge-graph-release-receipt/v1",
+  "release_id": "r3-fpt-initial-20260905-v1",
+  "status": "active",
+  "activated_at": "2026-09-05T10:30:28.472295+07:00",
+  "environment": "local-development",
+  "branch": "r3-corpus-release-dev",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "corpus_snapshot": {
+    "document_count": 1103,
+    "r2_snapshot_fingerprint": "sha256:e8a2a9301fb744bdaf05798247ec165c1371ce670f2c9a6ff14242f17f89ff78",
+    "active_embedding_index_id": null
+  },
+  "backup": {
+    "path": "pgdata/imports/pre-r3-fpt-release-20260905.pg18.dump",
+    "size_bytes": 1232847240,
+    "sha256": "98bee1236778ab7919b1794803a06870c20b07efd8e48d65573266fde2f49d0b",
+    "tracked_by_git": false
+  },
+  "review": {
+    "plan": "evaluation/graph/r3_fpt_initial_review_20260905.json",
+    "plan_sha256": "130d8386599f07a7bf55918fbbca5af7d7d22c436d40f7b7fcae824614c3c2ce",
+    "reviewer_id": "codex-local-review-20260905",
+    "identity_decisions": 23,
+    "temporal_decisions": 2,
+    "rights_decisions": 2,
+    "relation_decisions": 21,
+    "completeness_decisions": 4,
+    "all_selected_relation_sets_complete": true
+  },
+  "release": {
+    "manifest_sha256": "81f769e4ec3b16e7c1fd7468e79e2e6fd797a5fee30e0be07e58dc2e8dd72b64",
+    "entity_count": 23,
+    "relation_count": 21,
+    "evidence_count": 21,
+    "relation_set_count": 4,
+    "predicates": {
+      "HAS_BOARD_MEMBER": 7,
+      "HAS_EXECUTIVE": 3,
+      "HAS_SUBSIDIARY": 7,
+      "HAS_ASSOCIATE": 4
+    },
+    "periods": [
+      "2025-12-31",
+      "2026-03-31"
+    ]
+  },
+  "verification": {
+    "django_tests_passed": 39,
+    "django_system_check": "passed",
+    "migration_check": "no_changes_detected",
+    "postgresql_smoke_cases": [
+      {
+        "query": "Hội đồng quản trị của FPT năm 2025 gồm những ai?",
+        "coverage": true,
+        "state": "full",
+        "result_count": 7
+      },
+      {
+        "query": "Ban Tổng Giám đốc của FPT năm 2025 gồm những ai?",
+        "coverage": true,
+        "state": "full",
+        "result_count": 3
+      },
+      {
+        "query": "Các công ty con của FPT tại ngày 31/03/2026 là gì?",
+        "coverage": true,
+        "state": "full",
+        "result_count": 7
+      },
+      {
+        "query": "Các công ty liên kết của FPT tại ngày 31/03/2026 là gì?",
+        "coverage": true,
+        "state": "full",
+        "result_count": 4
+      }
+    ]
+  },
+  "source_references": [
+    "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/march/20260319---fpt---audited-consolidated-financial-statements-for-2025.pdf",
+    "https://fpt.com/en/ir/information-disclosures"
+  ],
+  "limitations": [
+    "Release đầu tiên chỉ phục vụ bốn tập quan hệ FPT đã đóng và kiểm chứng; các candidate khác vẫn chưa được publish.",
+    "Hai issuer node FPT theo từng kỳ chưa được merge vật lý; runtime disambiguate bằng predicate và coverage COMPLETE của release ACTIVE.",
+    "Quyền truy cập approved-test chỉ dành cho môi trường phát triển cục bộ, không xác nhận quyền tái phân phối công khai.",
+    "R3 graph không phụ thuộc vector embedding index; active_embedding_index_id có thể null trong release này."
+  ]
+}
