@@ -16,6 +16,7 @@ from datetime import date
 from typing import Iterable, Literal
 
 from ai_chat.application.qualitative_documents import resolve_intent
+from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_chat.domain.contracts import Answer, EvidenceReceipt, TurnRequest
 from ai_chat.domain.intent import narrow_metric_obligations, resolve_temporal_intent
 from clawdata.financial_facts import (
@@ -65,6 +66,8 @@ class AnswerObligation:
         "source_arbitration",
     ] = "lookup"
     requested_period: date | None = None
+    requested_period_from: date | None = None
+    requested_period_to: date | None = None
     requested_scope: Literal["consolidated", "separate"] | None = None
     qualitative_concept: str | None = None
     completeness_required: bool = False
@@ -215,7 +218,17 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     roster_list = bool(set(required_concepts) & roster_concepts) and operation == "list"
     temporal = resolve_temporal_intent(text, request.known_as_of)
     requested_period = None
-    if temporal.period_explicit:
+    requested_period_from = None
+    requested_period_to = None
+    qualitative_period = (
+        resolve_qualitative_report_period(text)
+        if qualitative is not None
+        else None
+    )
+    if qualitative_period is not None and qualitative_period.mode == "year_window":
+        requested_period_from = qualitative_period.period_from
+        requested_period_to = qualitative_period.period_to
+    elif temporal.period_explicit:
         requested_period = date.fromisoformat(temporal.requested_as_of)
     elif bare_year := re.search(r"(?<!\d)(20\d{2})(?!\d)", folded):
         requested_period = date(int(bare_year.group(1)), 12, 31)
@@ -232,6 +245,8 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
         required_concepts=tuple(dict.fromkeys(required_concepts)),
         operation=operation,
         requested_period=requested_period,
+        requested_period_from=requested_period_from,
+        requested_period_to=requested_period_to,
         requested_scope=requested_scope,
         qualitative_concept=qualitative.concept_id if qualitative else None,
         completeness_required=explicit_completeness or roster_list,
@@ -377,7 +392,12 @@ def validate_answer_obligations(request: TurnRequest, answer: Answer) -> Answer:
     if unit_failures:
         fatal.append("unit_mismatch")
 
-    period_result = _period_result(answer, obligation.requested_period)
+    period_result = _period_result(
+        answer,
+        obligation.requested_period,
+        obligation.requested_period_from,
+        obligation.requested_period_to,
+    )
     if period_result == "future":
         fatal.append("period_mismatch")
     elif period_result in {"prior", "unknown"}:
@@ -661,12 +681,23 @@ def _parse_date(value: object) -> date | None:
         return None
 
 
-def _period_result(answer: Answer, requested: date | None) -> str:
-    if requested is None:
+def _period_result(
+    answer: Answer,
+    requested: date | None,
+    requested_from: date | None = None,
+    requested_to: date | None = None,
+) -> str:
+    if requested is None and (requested_from is None or requested_to is None):
         return "not_requested"
     periods = _claim_periods(answer)
     if not periods:
         return "unknown"
+    if requested_from is not None and requested_to is not None:
+        if all(requested_from <= period <= requested_to for period in periods):
+            return "exact"
+        if any(period > requested_to for period in periods):
+            return "future"
+        return "prior"
     if all(period == requested for period in periods):
         return "exact"
     if any(period > requested for period in periods):

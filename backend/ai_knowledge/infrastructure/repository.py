@@ -226,6 +226,10 @@ class DjangoKnowledgeSearchRepository:
             queryset = queryset.filter(
                 version__document__period_end__gte=filters.period_end_from
             )
+        if filters.period_end_to:
+            queryset = queryset.filter(
+                version__document__period_end__lte=filters.period_end_to
+            )
         if filters.report_type:
             queryset = queryset.filter(version__document__report_type=filters.report_type)
         if filters.consolidated is not None:

@@ -8,6 +8,7 @@ from datetime import date, datetime
 from django.conf import settings
 
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
+from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_knowledge.application.answering import FinancialNoteAnswerComposerV1
 from ai_knowledge.application.cell_evidence import extract_table_cell_evidence
 from ai_knowledge.application.cell_selection import FinancialNoteCellSelectorV1
@@ -636,11 +637,14 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             search = getattr(self.repository, "search_text", None)
             if not callable(search):
                 return None
+            selection = resolve_qualitative_report_period(query)
             filters = RetrievalFilter(
                 tenant_key=tenant_key,
                 corpus_id=self.corpus_id,
                 ticker=str(ticker).upper(),
-                period_end=_requested_document_period(query),
+                period_end=selection.exact,
+                period_end_from=selection.period_from,
+                period_end_to=selection.period_to,
                 report_type=_requested_report_type(query),
                 consolidated=_requested_consolidation(query),
                 answer_eligible_only=True,

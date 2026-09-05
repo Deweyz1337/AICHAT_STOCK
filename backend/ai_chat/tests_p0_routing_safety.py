@@ -335,6 +335,36 @@ class AnswerObligationValidatorTests(SimpleTestCase):
         self.assertEqual(result.state, "partial")
         self.assertIn("period_not_exact", result.routing_metadata["semantic_validation"]["failures"])
 
+    def test_qualitative_year_accepts_latest_verified_period_inside_year(self):
+        quote = "Công ty con: Công ty TNHH Chứng khoán ACB — 100%."
+        result = validate_answer_obligations(
+            TurnRequest("Các công ty con của ACB ở năm 2026 là gì?", "p0-year-window"),
+            Answer(
+                "partial",
+                quote,
+                "document_explanation",
+                ({
+                    "concept_id": "subsidiaries",
+                    "quote": quote,
+                    "period": "2026-03-31",
+                    "evidence_ids": ["p0:year-window"],
+                },),
+                (EvidenceReceipt(
+                    "p0:year-window",
+                    "document_chunk",
+                    "fixture",
+                    "subsidiaries",
+                    {"period_end": "2026-03-31"},
+                ),),
+                degradation="partial_structured_block",
+            ),
+        )
+
+        self.assertNotIn(
+            "period_not_exact",
+            result.routing_metadata["semantic_validation"]["failures"],
+        )
+
     def test_compound_qualitative_question_cannot_drop_key_audit_matters(self):
         quote = "Ý kiến của Kiểm toán viên: Báo cáo phản ánh trung thực và hợp lý."
         claim = {

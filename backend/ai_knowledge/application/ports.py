@@ -22,6 +22,7 @@ class RetrievalFilter:
     answer_eligible_only: bool = False
     section_types: tuple[str, ...] = ()
     period_end_from: date | None = None
+    period_end_to: date | None = None
     latest_period_only: bool = False
 
 

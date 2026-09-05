@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -13,6 +14,7 @@ from ai_chat.application.evidence_operations import (
     execute_numeric_operation,
     execute_set_intersection,
 )
+from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
 from ai_knowledge.application.ports import RetrievalFilter
 
@@ -476,19 +478,18 @@ class ExtractiveDocumentAdapter:
                 "document_explanation",
                 degradation="qualitative_operation_unsupported",
             )
-        period = None
         # The caller supplies a canonical period parser through this small
         # local import to avoid coupling the registry to the V2 planner.
-        from ai_chat.infrastructure.knowledge import _requested_document_period, _requested_report_type, _requested_consolidation
-        period = _requested_document_period(text)
-        if period is None:
-            generic_year = re.search(r"\bnam\s+(20\d{2})\b", fold(text))
-            if generic_year:
-                from datetime import date
-                period = date(int(generic_year.group(1)), 12, 31)
+        from ai_chat.infrastructure.knowledge import _requested_consolidation, _requested_report_type
+
+        selection = resolve_qualitative_report_period(text)
+        period = selection.exact
+        period_from = selection.period_from
+        period_to = selection.period_to
         filters = RetrievalFilter(
             tenant_key=auth.tenant_key, corpus_id=self.corpus_id, ticker=ticker,
             period_end=period, report_type=_requested_report_type(text),
+            period_end_from=period_from, period_end_to=period_to,
             consolidated=_requested_consolidation(text), answer_eligible_only=True,
         )
         chunks = []
@@ -541,6 +542,12 @@ class ExtractiveDocumentAdapter:
                         state,
                     )
                 )
+        if period_from is not None and period_to is not None:
+            candidates = [
+                item
+                for item in candidates
+                if period_from <= date.fromisoformat(str(item[0].period_end)) <= period_to
+            ]
         if not candidates:
             return Answer("insufficient", "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.", "document_explanation", degradation="qualitative_no_evidence")
         if period is None:

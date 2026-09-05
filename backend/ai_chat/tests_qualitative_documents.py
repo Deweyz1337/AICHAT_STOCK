@@ -58,6 +58,75 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
         self.assertEqual(repo.filters[0][1].tenant_key, "tenant-a")
         self.assertEqual(repo.filters[0][1].period_end.isoformat(), "2025-12-31")
 
+    def test_natural_year_selects_latest_available_period_inside_that_year(self):
+        class Repo:
+            def __init__(self):
+                self.filters = []
+
+            def search_text(self, query, filters, *, limit=20):
+                self.filters.append(filters)
+                content = (
+                    "## Danh sách công ty con\n"
+                    "| Tên công ty con | Tỷ lệ góp vốn |\n"
+                    "|---|---|\n"
+                    "| Công ty TNHH Chứng khoán ACB | 100% |"
+                )
+                return (
+                    SimpleNamespace(chunk_id="2025", document_version_id="v1", period_end="2025-12-31", page_start=1, page_end=1, content=content),
+                    SimpleNamespace(chunk_id="2026-q1", document_version_id="v2", period_end="2026-03-31", page_start=1, page_end=1, content=content),
+                    SimpleNamespace(chunk_id="2026-q2", document_version_id="v3", period_end="2026-06-30", page_start=1, page_end=1, content=content),
+                    SimpleNamespace(chunk_id="2027", document_version_id="v4", period_end="2027-03-31", page_start=1, page_end=1, content=content),
+                )
+
+        repo = Repo()
+        answer = ExtractiveDocumentAdapter(repo, corpus_id="c").answer(
+            "Các công ty con của ACB ở năm 2026 là gì?",
+            ticker="ACB",
+            auth=self.auth,
+        )
+
+        self.assertEqual(repo.filters[0].period_end_from.isoformat(), "2026-01-01")
+        self.assertEqual(repo.filters[0].period_end_to.isoformat(), "2026-12-31")
+        self.assertIsNone(repo.filters[0].period_end)
+        self.assertIn("2026-06-30", answer.text)
+        self.assertEqual(answer.evidence[0].metadata["period_end"], "2026-06-30")
+
+    def test_no_period_selects_latest_published_matching_report(self):
+        class Repo:
+            def search_text(self, query, filters, *, limit=20):
+                content = (
+                    "## Danh sách công ty con\n"
+                    "| Tên công ty con | Tỷ lệ góp vốn |\n"
+                    "|---|---|\n"
+                    "| Công ty TNHH Chứng khoán ACB | 100% |"
+                )
+                return (
+                    SimpleNamespace(chunk_id="old", document_version_id="v1", period_end="2025-12-31", page_start=1, page_end=1, content=content),
+                    SimpleNamespace(chunk_id="new", document_version_id="v2", period_end="2026-03-31", page_start=1, page_end=1, content=content),
+                )
+
+        answer = ExtractiveDocumentAdapter(Repo(), corpus_id="c").answer(
+            "Các công ty con của ACB là gì?",
+            ticker="ACB",
+            auth=self.auth,
+        )
+
+        self.assertIn("2026-03-31", answer.text)
+        self.assertEqual(answer.evidence[0].metadata["period_end"], "2026-03-31")
+
+    def test_concrete_qualitative_date_is_an_exact_report_period(self):
+        repo = _Repo("## Danh sách công ty con\n| Công ty con | Tỷ lệ |\n| ACB Securities | 100% |")
+
+        ExtractiveDocumentAdapter(repo, corpus_id="c").answer(
+            "Các công ty con của ACB tại ngày 31/03/2026 là gì?",
+            ticker="ACB",
+            auth=self.auth,
+        )
+
+        self.assertEqual(repo.filters[0][1].period_end.isoformat(), "2026-03-31")
+        self.assertIsNone(repo.filters[0][1].period_end_from)
+        self.assertIsNone(repo.filters[0][1].period_end_to)
+
     def test_graph_relations_are_compiled_before_document_qualitative_fallback(self):
         compiler = ObligationCompiler()
         relationship_questions = (
