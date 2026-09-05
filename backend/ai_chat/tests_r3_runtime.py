@@ -86,6 +86,29 @@ class R3RoutingTests(TestCase):
         self.assertEqual(obligation.relation_predicates, (GraphPredicate.HAS_SUBSIDIARY,))
         self.assertEqual(obligation.operation, "complete_set")
 
+    def test_relationship_list_ending_in_la_gi_is_not_misclassified_as_education(self):
+        cases = (
+            (
+                "Các công ty con của FPT tại ngày 31/03/2026 là gì?",
+                GraphPredicate.HAS_SUBSIDIARY,
+            ),
+            (
+                "Các công ty liên kết của FPT tại ngày 31/03/2026 là gì?",
+                GraphPredicate.HAS_ASSOCIATE,
+            ),
+        )
+        for text, predicate in cases:
+            with self.subTest(text=text):
+                obligations = ObligationCompiler().compile(
+                    TurnRequest(text=text, idempotency_key="r3-list", ticker="FPT"),
+                    tickers=("FPT",),
+                )
+                self.assertEqual(len(obligations), 1)
+                self.assertEqual(obligations[0].kind, "relationship")
+                self.assertEqual(obligations[0].relation_predicates, (predicate,))
+                self.assertEqual(obligations[0].operation, "complete_set")
+                self.assertEqual(obligations[0].period, "31/03/2026")
+
     def test_relationship_followup_inherits_predicate_from_verified_context(self):
         decision = AutomaticRoutePlanner(CoverageResolver(
             document_probe=lambda _obligation: True,
@@ -407,6 +430,41 @@ class R3ActiveReleaseAdapterTests(TestCase):
         self.assertIn("Trương Gia Bình", verified.text)
         self.assertTrue(verified.claims[0]["complete"])
         self.assertEqual(verified.claims[0]["verification_status"], "verified")
+
+    def test_duplicate_issuer_is_disambiguated_by_requested_complete_set(self):
+        duplicate = KnowledgeEntity.objects.create(
+            tenant_key="public",
+            corpus_id="r3-runtime",
+            entity_type=GraphEntityType.ISSUER,
+            canonical_name="CÔNG TY CỔ PHẦN FPT",
+            authority_kind="document_metadata_ticker",
+            authority_ref="ticker:FPT",
+            review_status=GraphReviewStatus.ACCEPTED,
+            graph_eligible=True,
+            metadata={"ticker": "FPT"},
+        )
+        KnowledgeEntityAlias.objects.create(
+            entity=duplicate,
+            alias="FPT",
+            alias_normalized="fpt",
+            alias_type="ticker",
+            review_status=GraphReviewStatus.PENDING,
+        )
+
+        subject_id = self.adapter.repository.resolve_subject_id(
+            tenant_key="public",
+            corpus_id="r3-runtime",
+            ticker="FPT",
+            predicates=(GraphPredicate.HAS_BOARD_MEMBER,),
+        )
+
+        self.assertEqual(subject_id, str(self.subject.id))
+        self.assertTrue(
+            self.adapter.probe_coverage(
+                self._obligation(GraphPredicate.HAS_BOARD_MEMBER),
+                tenant_key="public",
+            )
+        )
 
     def test_incomplete_coverage_never_claims_a_complete_roster(self):
         coverage = KnowledgeRelationSetCoverage.objects.get(

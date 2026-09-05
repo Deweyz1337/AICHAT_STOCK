@@ -55,6 +55,8 @@ class ActiveGraphRepository:
         tenant_key: str,
         corpus_id: str,
         ticker: str,
+        predicates: tuple[str, ...] = (),
+        as_of: date | None = None,
     ) -> str | None:
         normalized = fold_text(ticker)
         aliases = (
@@ -70,9 +72,6 @@ class ActiveGraphRepository:
             .values_list("entity_id", flat=True)
             .distinct()
         )
-        identifiers = list(aliases[:2])
-        if len(identifiers) == 1:
-            return str(identifiers[0])
         metadata_matches = list(
             KnowledgeEntity.objects.using(self.database_alias)
             .filter(
@@ -85,7 +84,27 @@ class ActiveGraphRepository:
             )
             .values_list("id", flat=True)[:2]
         )
-        return str(metadata_matches[0]) if len(metadata_matches) == 1 else None
+        identifiers = tuple(dict.fromkeys(str(value) for value in (*aliases, *metadata_matches)))
+        if len(identifiers) == 1:
+            return identifiers[0]
+        if not predicates:
+            return None
+
+        supported = [
+            subject_id
+            for subject_id in identifiers
+            if all(
+                self.complete_relation_set(
+                    tenant_key=tenant_key,
+                    corpus_id=corpus_id,
+                    subject_id=subject_id,
+                    predicate=predicate,
+                    as_of=as_of,
+                )
+                for predicate in predicates
+            )
+        ]
+        return supported[0] if len(supported) == 1 else None
 
     def has_active_release(self, *, tenant_key: str, corpus_id: str) -> bool:
         return KnowledgeRelation.objects.using(self.database_alias).filter(

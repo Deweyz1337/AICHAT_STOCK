@@ -32,6 +32,18 @@ AI_CHAT_R2_DOCUMENT_ENABLED = (
     os.getenv("AI_CHAT_R2_DOCUMENT_ENABLED", "true").casefold()
     in {"1", "true", "yes", "on"}
 )
+AI_CHAT_R3_RELATIONSHIP_ENABLED = (
+    os.getenv("AI_CHAT_R3_RELATIONSHIP_ENABLED", "true").casefold()
+    in {"1", "true", "yes", "on"}
+)
+AI_CHAT_R3_ALLOWED_ACCESS_POLICIES = tuple(
+    item.strip()
+    for item in os.getenv(
+        "AI_CHAT_R3_ALLOWED_ACCESS_POLICIES",
+        "rights-approved-public,authenticated-financial-report,approved-test",
+    ).split(",")
+    if item.strip()
+)
 AI_KNOWLEDGE_TYPED_TABLE_QA_V2_ENABLED = (
     os.getenv(
         "AI_KNOWLEDGE_TYPED_TABLE_QA_V2_ENABLED",

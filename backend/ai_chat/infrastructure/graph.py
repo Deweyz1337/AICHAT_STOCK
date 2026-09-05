@@ -89,17 +89,19 @@ class DjangoRelationshipKnowledgeRepository:
         predicates = tuple(obligation.relation_predicates)
         if not ticker or not predicates:
             return False
+        as_of = _period(obligation.period)
         subject_id = self.repository.resolve_subject_id(
             tenant_key=tenant_key,
             corpus_id=self.corpus_id,
             ticker=ticker,
+            predicates=predicates,
+            as_of=as_of,
         )
         if subject_id is None or not self.repository.has_active_release(
             tenant_key=tenant_key,
             corpus_id=self.corpus_id,
         ):
             return False
-        as_of = _period(obligation.period)
         exhaustive = obligation.fetch_all or obligation.operation in _EXHAUSTIVE_OPERATIONS
         periods: list[date | None] = []
         for predicate in predicates:
@@ -141,12 +143,15 @@ class DjangoRelationshipKnowledgeRepository:
         auth: AuthorizationContext,
         obligation: Obligation,
     ) -> Answer | None:
+        predicates = tuple(obligation.relation_predicates)
+        as_of = _period(obligation.period)
         subject_id = self.repository.resolve_subject_id(
             tenant_key=auth.tenant_key,
             corpus_id=self.corpus_id,
             ticker=ticker,
+            predicates=predicates,
+            as_of=as_of,
         )
-        predicates = tuple(obligation.relation_predicates)
         if subject_id is None or not predicates:
             return None
         if obligation.operation == "temporal_diff":
@@ -157,7 +162,6 @@ class DjangoRelationshipKnowledgeRepository:
                 degradation="temporal_operands_required",
             )
 
-        as_of = _period(obligation.period)
         exhaustive = obligation.fetch_all or obligation.operation in _EXHAUSTIVE_OPERATIONS
         edges_by_predicate: dict[str, tuple[PublishedGraphEdge, ...]] = {}
         complete_by_predicate: dict[str, bool] = {}

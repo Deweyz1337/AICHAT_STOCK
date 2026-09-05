@@ -61,7 +61,12 @@ class ObligationCompiler:
     def compile(self, request: TurnRequest, *, tickers: tuple[str, ...] = ()) -> tuple[Obligation, ...]:
         text, lowered = request.text.strip(), _fold(request.text)
         obligations: list[Obligation] = []
-        if any(token in lowered for token in ("la gi", "what is", "define", "dinh nghia")):
+        relation_predicates = self._relationship_predicates(lowered)
+        if not relation_predicates:
+            relation_predicates = self._context_relationship_predicates(request)
+        if not relation_predicates and any(
+            token in lowered for token in ("la gi", "what is", "define", "dinh nghia")
+        ):
             obligations.append(Obligation("education-1", "education", concept_id=self._concept(lowered), operation="define", query_text=text))
         corporate = any(token in lowered for token in ("co tuc", "cổ tức", "corporate action", "chia co tuc", "quyen mua", "phat hanh"))
         if corporate:
@@ -72,9 +77,6 @@ class ObligationCompiler:
         # governed concept policy decides whether a BCTC can directly answer
         # the concept or is only supporting evidence.
         policy = policy_for_concept(concept)
-        relation_predicates = self._relationship_predicates(lowered)
-        if not relation_predicates:
-            relation_predicates = self._context_relationship_predicates(request)
         document_obligation = self._looks_document(lowered) and (
             policy is None or policy.document_answer_supported
         )
@@ -174,6 +176,8 @@ class ObligationCompiler:
         if any(term in lowered for term in (
             "toan bo", "day du", "danh sach", "liet ke", "gom nhung ai",
             "co nhung ai", "co nhung cong ty", "co nhung cty", "tach truc tiep",
+            "cac cong ty con", "nhung cong ty con", "cac cong ty lien ket",
+            "nhung cong ty lien ket",
             "complete list", "all subsidiaries",
         )):
             return "complete_set"
