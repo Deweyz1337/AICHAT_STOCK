@@ -1,0 +1,25 @@
+{
+  "schema": "ai-chat-r3-router-catalog-evaluation/v1",
+  "catalog": "D:\\VSCode\\AICHAT_STOCK\\evaluation\\question_catalogs\\r3_graph_readiness_240_vi.jsonl",
+  "total": 240,
+  "expected_graph": 224,
+  "graph_candidate_present": 224,
+  "missing_graph_count": 0,
+  "route_counts": {
+    "R1": 11,
+    "R2": 27,
+    "R3": 239
+  },
+  "operation_counts": {
+    "complete_set": 70,
+    "coordinate": 27,
+    "count_compare": 8,
+    "define": 10,
+    "lookup": 100,
+    "set_difference": 39,
+    "set_intersection": 10,
+    "temporal_diff": 13
+  },
+  "missing_graph": [],
+  "note": "This evaluates obligation compilation and candidate routing with simulated exact R2/R3 coverage. It does not claim that a real graph release or source gate passed."
+}

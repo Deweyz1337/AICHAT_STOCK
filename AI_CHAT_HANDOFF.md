@@ -51,10 +51,10 @@ Implementation status:
 |---|---|
 | R1 deterministic Chat | Implemented locally as a provenance-preserving projection of accepted R2 typed cells |
 | R2 Document RAG / typed financial tables | Implemented against the restored local 1,103-document corpus |
-| R3 Graph relations | R3.0 offline staging implemented locally; no active graph release, Chat route or production enablement |
+| R3 Graph relations | Online Chat runtime implemented behind a local feature gate; real corpus still has no approved active graph release |
 | R4 async deep research | Specified, not implemented or production-enabled |
 
-## Current local R1 + R2 architecture
+## Current local R1 + R2 + R3 architecture
 
 The active development profile is strictly local-only:
 
@@ -66,6 +66,13 @@ User query
               (exact numeric facts; no LLM)
        -> R2: published ai_knowledge chunks / typed tables
               (document and qualitative evidence)
+       -> R3: reviewed relations from one immutable active graph release
+              (identity, temporal, rights, evidence and completeness gates)
+  -> typed operand normalization
+       (numeric cells/rows or complete qualitative sets + evidence IDs)
+  -> deterministic operation kernel
+       (sum/difference, percentage change, ratio, min/max,
+        reconciliation, set intersection and temporal diff)
   -> P0 answer-obligation validator
        (metric + operation + period + scope + unit + required operands)
   -> verified claims + evidence receipts
@@ -101,19 +108,65 @@ unit is missing or incompatible. Fully unrelated candidates are removed and
 returned as `insufficient`; relevant but incomplete results are downgraded to
 `partial`. The validator is fail-closed and never upgrades an answer state.
 
+### P1 deterministic operation and coverage layer
+
+P1 executes calculations only after evidence has been resolved into typed
+operands. Every operand carries a stable ID, normalized value or member set,
+period, unit/scope and the evidence IDs from which it was obtained. The
+operation result records its operator, formula, source operand IDs and evidence
+IDs; the renderer never asks an LLM to perform arithmetic or infer a set
+intersection.
+
+- R2 numeric tables use the persistent `typed-financial-table/v2` contract.
+- Qualitative Markdown blocks are first parsed into `NumericOperand` or
+  `SetOperand`; raw formatted text is not the computational result.
+- Supported numeric operations include sum/difference, percentage change,
+  ratio, minimum/maximum, reconciliation and temporal difference. Complete
+  qualitative rosters additionally support deterministic set intersection.
+- Failure is typed as `missing_operand`, `ambiguous_period`,
+  `incompatible_unit`, `incomplete_set`, `division_by_zero`,
+  `non_numeric_operand` or `unsupported_operation`, then rendered as an
+  explicit abstention rather than a generic clarification.
+- Named canonical ratios such as ROE remain ordinary metric lookups. The ratio
+  executor is selected only for an explicit computed relationship such as
+  `CFO trên LNST`.
+
+The governed registry currently contains 95 canonical metrics: 68 statement
+line items across balance sheet, income statement and cash flow, 21 stored
+ratios, and 6 derived metrics with declared operands/formulas. Governed
+statement components additionally declare `parent_key`; traversal is tested
+for valid parents and cycles, and P0 rejects a descendant row when the user
+asked for its parent total. This is distinct from the 51 metrics present in the
+current R1 projection: projection coverage depends on what the accepted local
+corpus actually contains.
+
+P1 verification and before/after evidence are recorded in
+`evaluation/reports/r3_readiness_p1_operations_20260904.md`.
+
 Current local snapshot (2026-08-31): 35,892 R1 facts across 368 tickers and 51
 metrics, derived from corpus
 `vn-financial-reports-r2-combined-wave2-20260813-v3`. The local R2 database is
 `tradingweb_knowledge_r2_evaluation_1103_20260829` on `127.0.0.1:15434`.
 
-### R3.0 offline foundation
+### R3 graph foundation and gated Chat runtime
 
-R3.0 is an offline, review-first graph staging layer derived from accepted R2
-evidence. It adds versioned graph contracts, additive PostgreSQL models,
-deterministic relation-candidate extraction, append-only entity/relation review
-decisions, relation-set completeness records, source-revocation reconciliation
-and a serving repository that admits only an active graph release. It does not
-add an R3 capability or change Chat routing.
+R3 starts with an offline, review-first graph staging layer derived from
+accepted R2 evidence. It adds versioned graph contracts, additive PostgreSQL
+models, deterministic relation-candidate extraction, append-only entity and
+relation review decisions, relation-set completeness records, source-revocation
+reconciliation and a serving repository that admits only an active graph
+release.
+
+The Chat runtime now includes a gated `relationship_graph` capability and a
+coverage-aware R3 adapter. The obligation compiler recognizes board,
+management, subsidiary and associate/joint-venture predicates plus complete
+lists, counts, intersections and differences. Exact R3 coverage outranks an R2
+document fallback. If graph coverage is absent, R2 may answer from eligible
+documents; classification and voting-rights questions may deliberately execute
+an R3+R2 fusion plan. An exhaustive answer is never labelled complete unless
+the accepted relation-set gate confirms its cardinality. The runtime is enabled
+only when `AI_CHAT_R3_RELATIONSHIP_ENABLED` is true and still fails closed when
+there is no active graph release.
 
 The first FPT staging exercise produced 33 deduplicated candidates across
 `HAS_BOARD_MEMBER`, `HAS_EXECUTIVE`, `HAS_SUBSIDIARY` and `HAS_ASSOCIATE`, plus
@@ -130,7 +183,14 @@ The diversified data-gate pilot is tracked in
 `docs/AI_TOOLS/refactor/R3_DATA_GATE_PILOT_20260903.md`. Its first run staged
 426 candidates across 11 of 15 companies, with four explicit extraction gaps.
 All identity, official-time, rights, relation and completeness decisions remain
-pending; zero candidate is eligible and Chat R3 remains disabled.
+pending; zero candidate is eligible, so the real corpus cannot yet produce an
+R3 answer even when the local runtime feature flag is enabled.
+
+Runtime verification is recorded in
+`evaluation/reports/r3_runtime_implementation_20260905.md`. The simulated
+coverage evaluation routes all 224/224 graph-expected questions in the
+240-question catalog to an R3 candidate. This is router coverage, not proof that
+the pending real candidates passed review or can be published.
 
 ### Stable education registry
 
