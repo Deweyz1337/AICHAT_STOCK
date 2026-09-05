@@ -4,7 +4,7 @@ import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Iterable
 
@@ -30,6 +30,20 @@ _HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 _TABLE_SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
 _SPACE_RE = re.compile(r"\s+")
 _PERCENT_RE = re.compile(r"(?P<value>\d{1,3}(?:[.,]\d+)?)\s*%")
+_NUMERIC_DATE_RE = re.compile(r"(?<!\d)(?P<day>\d{1,2})[/-](?P<month>\d{1,2})[/-](?P<year>20\d{2})(?!\d)")
+_VI_DATE_RE = re.compile(
+    r"ngay\s+(?P<day>\d{1,2})\s+thang\s+(?P<month>\d{1,2})\s+nam\s+(?P<year>20\d{2})",
+    re.IGNORECASE,
+)
+_MARKDOWN_EMPHASIS_RE = re.compile(r"^(?:\*\*|__)(.+?)(?:\*\*|__)$")
+_ORGANIZATION_FOOTNOTE_RE = re.compile(
+    r"\s*(?:\*+\s*)?\((?:i{1,4}|iv|v|vi{0,3}|thuyet\s+minh.+?)\)\s*\**$",
+    re.IGNORECASE,
+)
+_PERSON_BULLET_RE = re.compile(
+    r"^(?:[-*+]\s+)(?P<name>(?:Ông|Bà|Mr\.?|Ms\.?|Mrs\.?)\s+.+?)\s+-\s+(?P<role>.+)$",
+    re.IGNORECASE,
+)
 
 
 def fold_text(value: str) -> str:
@@ -61,7 +75,7 @@ class ExtractedRelationRow:
 
 
 def _section_predicate(heading: str) -> tuple[str, str] | None:
-    value = fold_text(heading)
+    value = fold_text(_strip_markdown_emphasis(heading))
     if "hoi dong quan tri" in value:
         return HAS_BOARD_MEMBER, "person"
     if any(term in value for term in ("ban tong giam doc", "ban dieu hanh", "ban giam doc")):
@@ -70,6 +84,82 @@ def _section_predicate(heading: str) -> tuple[str, str] | None:
         return HAS_ASSOCIATE, "organization"
     if "cong ty con" in value:
         return HAS_SUBSIDIARY, "organization"
+    if any(term in value for term in ("co cau to chuc", "cau truc doanh nghiep", "cau truc tap doan")):
+        return HAS_SUBSIDIARY, "organization"
+    return None
+
+
+def _strip_markdown_emphasis(value: str) -> str:
+    stripped = value.strip()
+    match = _MARKDOWN_EMPHASIS_RE.match(stripped)
+    return match.group(1).strip() if match else stripped
+
+
+def _plain_heading(line: str) -> bool:
+    value = _strip_markdown_emphasis(line)
+    if not value or "|" in value or len(value) > 180:
+        return False
+    letters = [char for char in value if char.isalpha()]
+    if not letters:
+        return False
+    return value == value.upper()
+
+
+def _semantic_boundary_heading(line: str) -> bool:
+    """Return true only for headings that actually end a relation section.
+
+    OCR/Markdown exports repeat uppercase company names and report titles on
+    every page. Treating every uppercase line as a boundary silently drops
+    continuation rows, so the allowlist is intentionally semantic.
+    """
+
+    value = fold_text(_strip_markdown_emphasis(line))
+    return any(term in value for term in (
+        "ban kiem soat",
+        "uy ban kiem toan",
+        "nguoi dai dien theo phap luat",
+        "kiem toan vien",
+        "trach nhiem cua ban tong giam doc",
+        "trach nhiem cua hoi dong quan tri",
+        "bao cao cua ban tong giam doc",
+        "bao cao kiem toan doc lap",
+        "y kien cua kiem toan vien",
+    ))
+
+
+def _clean_object_name(value: str) -> str:
+    cleaned = value.strip(" .;:-")
+    while True:
+        reduced = _ORGANIZATION_FOOTNOTE_RE.sub("", cleaned).strip(" .;:-")
+        if reduced == cleaned:
+            return cleaned
+        cleaned = reduced
+
+
+def _looks_organization_name(value: str) -> bool:
+    folded = fold_text(value)
+    if len(folded) < 4 or not any(character.isalpha() for character in folded):
+        return False
+    if folded in {"khong", "khong co", "none", "n a"}:
+        return False
+    if re.fullmatch(r"[\d\s.,()%+\-/]+", value.strip()):
+        return False
+    return not any(term in folded for term in ("tien luong cua", "thu lao cua", "tong cong"))
+
+
+def _organization_group(cells: list[str], raw_line: str) -> tuple[str, str | None] | None:
+    """Recognize group labels without mistaking an entity name for a label."""
+
+    nonempty = [cell for cell in cells if cell.strip()]
+    if len(nonempty) != 1 and "**" not in raw_line:
+        return None
+    value = fold_text(" ".join(nonempty))
+    if "cong ty lien ket" in value or "cong ty lien doanh" in value:
+        return HAS_ASSOCIATE, None
+    if "cong ty con truc tiep" in value or "so huu truc tiep" in value:
+        return HAS_SUBSIDIARY, "direct"
+    if "cong ty con gian tiep" in value or "so huu gian tiep" in value:
+        return HAS_SUBSIDIARY, "indirect"
     return None
 
 
@@ -108,7 +198,11 @@ def _table_spec(cells: list[str], object_type: str) -> _TableSpec | None:
     folded = [fold_text(cell) for cell in cells]
     if object_type == "person":
         name_index = next(
-            (index for index, value in enumerate(folded) if "ho va ten" in value or value == "ho ten"),
+            (
+                index
+                for index, value in enumerate(folded)
+                if "ho va ten" in value or value in {"ho ten", "thanh vien"}
+            ),
             None,
         )
         role_index = next(
@@ -124,7 +218,13 @@ def _table_spec(cells: list[str], object_type: str) -> _TableSpec | None:
         (
             index
             for index, value in enumerate(folded)
-            if any(term in value for term in ("ten cong ty", "ten don vi", "ten doanh nghiep", "khoan dau tu"))
+            if value == "ten" or any(
+                term in value
+                for term in (
+                    "ten cong ty", "ten don vi", "ten doanh nghiep", "khoan dau tu",
+                    "cong ty con", "cong ty lien ket", "cong ty duoc dau tu",
+                )
+            )
         ),
         None,
     )
@@ -136,17 +236,47 @@ def _attributes(
     object_name: str,
     object_type: str,
     table_spec: _TableSpec,
+    relation_scope: str | None = None,
 ) -> dict[str, str]:
     values: dict[str, str] = {}
     if object_type == "person" and table_spec.role_index is not None and table_spec.role_index < len(cells):
         role = cells[table_spec.role_index].strip()
         if role:
             values["role"] = role
+        temporal_text = " | ".join(
+            cell.strip()
+            for index, cell in enumerate(cells)
+            if index not in {table_spec.name_index, table_spec.role_index} and cell.strip()
+        )
+        if temporal_text:
+            values["temporal_text"] = temporal_text
+            values.update(_temporal_bounds(temporal_text))
     if object_type == "organization":
         percent = next((_PERCENT_RE.search(cell) for cell in cells if _PERCENT_RE.search(cell)), None)
         if percent:
             values["ownership_percent_text"] = percent.group("value").replace(",", ".")
+        if relation_scope:
+            values["relation_scope"] = relation_scope
     return values
+
+
+def _temporal_bounds(value: str) -> dict[str, str]:
+    dates: list[date] = []
+    for pattern, candidate in ((_NUMERIC_DATE_RE, value), (_VI_DATE_RE, fold_text(value))):
+        for match in pattern.finditer(candidate):
+            try:
+                dates.append(date(int(match.group("year")), int(match.group("month")), int(match.group("day"))))
+            except ValueError:
+                continue
+    if not dates:
+        return {}
+    folded = fold_text(value)
+    output: dict[str, str] = {}
+    if any(term in folded for term in ("bo nhiem", "tu ngay", "ke tu", "bat dau")):
+        output["valid_from"] = dates[0].isoformat()
+    if any(term in folded for term in ("mien nhiem", "den ngay", "het nhiem ky", "tu nhiem", "thoi giu")):
+        output["valid_to"] = dates[-1].isoformat()
+    return output
 
 
 def _person_predicate(role: str) -> str | None:
@@ -178,14 +308,55 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
     current: tuple[str, str] | None = None
     table_spec: _TableSpec | None = None
     matrix_predicate: str | None = None
+    relation_scope: str | None = None
     rows: list[ExtractedRelationRow] = []
     for raw_line in content.splitlines():
         line = raw_line.strip()
         heading = _HEADING_RE.match(line)
         if heading:
-            current = _section_predicate(heading.group(1))
+            heading_text = heading.group(1)
+            current = _section_predicate(heading_text)
             table_spec = None
+            matrix_predicate = None
+            relation_scope = (
+                "indirect" if current and "gian tiep" in fold_text(heading_text)
+                else "direct" if current and "truc tiep" in fold_text(heading_text)
+                else None
+            )
             continue
+        if _plain_heading(line):
+            identified_section = _section_predicate(line)
+            if identified_section is not None:
+                current = identified_section
+                table_spec = None
+                matrix_predicate = None
+                relation_scope = (
+                    "indirect" if "gian tiep" in fold_text(line)
+                    else "direct" if "truc tiep" in fold_text(line)
+                    else None
+                )
+                continue
+            if _semantic_boundary_heading(line):
+                current = None
+                table_spec = None
+                matrix_predicate = None
+                relation_scope = None
+                continue
+        if current is not None and current[1] == "person":
+            bullet = _PERSON_BULLET_RE.match(line)
+            if bullet:
+                name = bullet.group("name").strip(" .;:-")
+                role = bullet.group("role").strip()
+                attributes = {"role": role, **_temporal_bounds(role)}
+                rows.append(ExtractedRelationRow(
+                    predicate=current[0],
+                    object_type="person",
+                    object_name=name,
+                    attributes=attributes,
+                    raw_line=raw_line,
+                    confidence=Decimal("0.8000"),
+                ))
+                continue
         cells = _table_cells(line)
         if len(cells) >= 3:
             first = fold_text(cells[0])
@@ -239,31 +410,74 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
         if current is None:
             continue
         if len(cells) < 2:
-            table_spec = None
+            # Page breaks and repeated report headers commonly occur inside a
+            # continued Markdown table. Preserve the last explicit table
+            # schema until a semantic boundary or a new table header appears.
             continue
         predicate, object_type = current
+        if object_type == "organization":
+            group = _organization_group(cells, raw_line)
+            if group is not None:
+                predicate, relation_scope = group
+                current = (predicate, "organization")
+                table_spec = None
+                continue
         if all(_TABLE_SEPARATOR_RE.match(cell.replace(" ", "")) for cell in cells if cell):
             continue
+        candidate_spec = _table_spec(cells, object_type)
+        row_has_measure = any(
+            _PERCENT_RE.search(cell)
+            or bool(re.fullmatch(r"[\s\d.,()%+\-/]+", cell.strip()))
+            for index, cell in enumerate(cells)
+            if index != candidate_spec.name_index
+        ) if candidate_spec is not None else False
+        if candidate_spec is not None and (table_spec is None or not row_has_measure):
+            table_spec = candidate_spec
+            continue
         if table_spec is None:
-            table_spec = _table_spec(cells, object_type)
+            if object_type == "person" and len(cells) >= 2:
+                object_name = cells[0].strip(" .;:-")
+                role = cells[1].strip()
+                folded_name = fold_text(object_name)
+                if (
+                    len(folded_name) >= 4
+                    and not _TABLE_SEPARATOR_RE.match(folded_name.replace(" ", ""))
+                    and "**" not in object_name
+                    and any(prefix in folded_name.split()[:1] for prefix in ("ong", "ba", "mr", "ms", "mrs"))
+                ):
+                    temporal_text = " | ".join(cell.strip() for cell in cells[2:] if cell.strip())
+                    attributes = {"role": role}
+                    if temporal_text:
+                        attributes["temporal_text"] = temporal_text
+                        attributes.update(_temporal_bounds(temporal_text))
+                    rows.append(ExtractedRelationRow(
+                        predicate=predicate,
+                        object_type=object_type,
+                        object_name=object_name,
+                        attributes=attributes,
+                        raw_line=raw_line,
+                        confidence=Decimal("0.7500"),
+                    ))
             continue
         if table_spec.name_index >= len(cells):
             table_spec = None
             continue
         object_name = cells[table_spec.name_index].strip(" .;:-")
+        if object_type == "organization":
+            object_name = _clean_object_name(object_name)
         folded_name = fold_text(object_name)
         if (
             len(folded_name) < 4
             or folded_name in {"khong", "khong co", "none", "n a"}
             or "**" in object_name
             or any(term in folded_name for term in ("tien luong cua", "thu lao cua", "tong cong"))
+            or (object_type == "organization" and not _looks_organization_name(object_name))
         ):
             continue
-        attributes = _attributes(cells, object_name, object_type, table_spec)
+        attributes = _attributes(cells, object_name, object_type, table_spec, relation_scope)
         if object_type == "person":
-            predicate = _person_predicate(attributes.get("role", ""))
-            if predicate is None:
-                continue
+            inferred_predicate = _person_predicate(attributes.get("role", ""))
+            predicate = inferred_predicate or current[0]
         rows.append(
             ExtractedRelationRow(
                 predicate=predicate,

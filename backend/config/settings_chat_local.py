@@ -21,6 +21,18 @@ AI_CHAT_R2_DOCUMENT_ENABLED = (
     in {"1", "true", "yes", "on"}
 )
 AI_CHAT_R2_ALLOWED_PLANS = ("free", "premium", "enterprise", "internal")
+AI_CHAT_R3_RELATIONSHIP_ENABLED = (
+    os.getenv("AI_CHAT_R3_RELATIONSHIP_ENABLED", "true").casefold()
+    in {"1", "true", "yes", "on"}
+)
+AI_CHAT_R3_ALLOWED_ACCESS_POLICIES = tuple(
+    item.strip()
+    for item in os.getenv(
+        "AI_CHAT_R3_ALLOWED_ACCESS_POLICIES",
+        "rights-approved-public,authenticated-financial-report,approved-test",
+    ).split(",")
+    if item.strip()
+)
 AI_KNOWLEDGE_CORPUS_ID = os.getenv(
     "AI_KNOWLEDGE_CORPUS_ID",
     "vn100-r2-local-pilot-20260821-v1",

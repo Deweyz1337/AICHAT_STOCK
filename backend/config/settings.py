@@ -472,6 +472,17 @@ AI_CHAT_R2_ALLOWED_PLANS = tuple(
     for item in os.getenv("AI_CHAT_R2_ALLOWED_PLANS", "premium,enterprise,internal").split(",")
     if item.strip()
 )
+AI_CHAT_R3_RELATIONSHIP_ENABLED = os.getenv(
+    "AI_CHAT_R3_RELATIONSHIP_ENABLED", "false"
+).lower() in ("1", "true", "yes", "on")
+AI_CHAT_R3_ALLOWED_ACCESS_POLICIES = tuple(
+    item.strip()
+    for item in os.getenv(
+        "AI_CHAT_R3_ALLOWED_ACCESS_POLICIES",
+        "rights-approved-public",
+    ).split(",")
+    if item.strip()
+)
 # Cross-product provider capacity. Zero keeps the limiter disabled for backward
 # compatibility; production templates enable bounded consumer pools.
 AI_LLM_GLOBAL_INFLIGHT = int(os.getenv("AI_LLM_GLOBAL_INFLIGHT", "0"))

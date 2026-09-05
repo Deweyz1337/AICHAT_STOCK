@@ -165,6 +165,61 @@ Ban Tổng Giám đốc | Ông Nguyễn Văn Khoa | Tổng Giám đốc
             authority_ref("person", "truong gia binh"),
         )
 
+    def test_page_headers_do_not_break_organization_table_continuations(self):
+        content = """
+## Công ty con
+| Tên công ty | Tỷ lệ sở hữu |
+|---|---|
+| Công ty Một | 100% |
+TẬP ĐOÀN MẪU
+BÁO CÁO TÀI CHÍNH HỢP NHẤT
+| Công ty Hai | 90% |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual([row.object_name for row in rows], ["Công ty Một", "Công ty Hai"])
+
+    def test_bold_structure_heading_and_relation_groups_are_supported(self):
+        content = """
+**CẤU TRÚC DOANH NGHIỆP**
+| **Công ty con trực tiếp** | |
+| Tên | Tỷ lệ sở hữu |
+|---|---|
+| Công ty Con | 100% |
+| **Công ty liên doanh** | |
+| Tên | Tỷ lệ sở hữu |
+|---|---|
+| Công ty Liên doanh Mẫu | 45% |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name, row.attributes.get("relation_scope")) for row in rows],
+            [
+                (HAS_SUBSIDIARY, "Công ty Con", "direct"),
+                (HAS_ASSOCIATE, "Công ty Liên doanh Mẫu", None),
+            ],
+        )
+
+    def test_accounting_values_are_not_organization_names_and_footnotes_are_removed(self):
+        content = """
+## Công ty liên kết
+| Tên công ty | Giá trị |
+|---|---|
+| Công ty REE Digital *(i)* | 100 |
+| (1.234.567) | 200 |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual([row.object_name for row in rows], ["Công ty REE Digital"])
+
+    def test_written_vietnamese_dates_are_extracted_from_roles(self):
+        content = """
+## Hội đồng quản trị
+| Họ và tên | Chức vụ | Thời gian |
+|---|---|---|
+| Ông A Nguyễn | Thành viên HĐQT | Bổ nhiệm ngày 2 tháng 4 năm 2025 |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(rows[0].attributes["valid_from"], "2025-04-02")
+
     def test_identity_warning_is_graph_only_and_deterministic(self):
         warnings = identity_warning_codes(
             {"company_name": "FPT", "tax_code": "0123456789"},

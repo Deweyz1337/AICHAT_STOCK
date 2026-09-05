@@ -12,7 +12,7 @@ from ai_chat.domain.intent import (
     resolve_temporal_intent,
 )
 from ai_chat.application.ports import (
-    CorporateActionRepository, DocumentKnowledgeRepository,
+    CorporateActionRepository, DocumentKnowledgeRepository, RelationshipKnowledgeRepository,
     FactorRankingRepository, FactorRepository,
     FinancialRepository, MacroRepository, MarketRepository,
     MarketSnapshotRepository, PerformanceRepository, ProfileRepository,
@@ -79,6 +79,7 @@ class DeterministicExecutor:
         corporate_action_repository: CorporateActionRepository | None = None,
         factor_ranking_repository: FactorRankingRepository | None = None,
         document_repository: DocumentKnowledgeRepository | None = None,
+        relationship_repository: RelationshipKnowledgeRepository | None = None,
         education_resolver: EducationResolver | None = None,
     ):
         self._financial = financial_repository
@@ -93,6 +94,7 @@ class DeterministicExecutor:
         self._corporate_action_handler = CorporateActionHistoryHandler(corporate_action_repository)
         self._factor_ranking_handler = FactorRankingHandler(factor_ranking_repository)
         self._document = document_repository
+        self._relationship = relationship_repository
         self._education = education_resolver or default_education_resolver()
         universe = getattr(financial_repository, "ticker_universe", None)
         configured_universe = universe if callable(universe) else getattr(financial_repository, "_ticker_overrides", {}).keys()
@@ -105,6 +107,11 @@ class DeterministicExecutor:
                 structured_probe=(
                     getattr(financial_repository, "probe_coverage", None)
                     if callable(getattr(financial_repository, "probe_coverage", None))
+                    else None
+                ),
+                relationship_probe=(
+                    getattr(relationship_repository, "probe_coverage", None)
+                    if callable(getattr(relationship_repository, "probe_coverage", None))
                     else None
                 ),
             )
@@ -162,20 +169,70 @@ class DeterministicExecutor:
             requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker
         else:
             route_id, requires_ticker = route.route_id, route.requires_ticker
-        if effective_plan is not None and any(candidate.route_id == "R2" and candidate.coverage == "none" for candidate in effective_plan.candidates):
+        selected_pairs = {
+            (step.obligation_id, step.route_id) for step in (effective_plan.steps if effective_plan else ())
+        }
+        selected_routes = {step.route_id for step in (effective_plan.steps if effective_plan else ())}
+        if effective_plan is not None and any(
+            candidate.route_id == "R2"
+            and candidate.coverage == "none"
+            and (candidate.obligation_id, candidate.route_id) in selected_pairs
+            for candidate in effective_plan.candidates
+        ) and "R3" not in selected_routes:
             return Answer(
                 state="insufficient",
                 capability_id="document_explanation",
                 text="Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
                 degradation="insufficient_data",
             )
-        if effective_plan is not None and any(step.route_id in {"R3", "R4"} for step in effective_plan.steps):
+        if effective_plan is not None and any(step.route_id == "R4" for step in effective_plan.steps):
             return Answer(
                 state="out_of_scope",
                 capability_id=request.capability_id or "unknown",
                 text="Capability nghiên cứu/quan hệ chưa được bật trong runtime này.",
                 degradation="capability_clarification",
             )
+        if effective_plan is not None and any(step.route_id == "R3" for step in effective_plan.steps):
+            relationship_obligation = next(
+                (
+                    obligation
+                    for obligation in effective_plan.obligations
+                    if obligation.kind == "relationship"
+                ),
+                None,
+            )
+            if ticker is None:
+                return Answer(
+                    state="clarify",
+                    capability_id="relationship_graph",
+                    text="Cần mã cổ phiếu cụ thể để truy vấn quan hệ doanh nghiệp.",
+                    degradation="clarify",
+                )
+            if self._relationship is None or relationship_obligation is None:
+                relationship_answer = Answer(
+                    state="insufficient",
+                    capability_id="relationship_graph",
+                    text="R3 chưa có graph read-model được bật trong runtime này.",
+                    degradation="graph_runtime_disabled",
+                )
+            else:
+                relationship_answer = self._relationship.answer(
+                    text,
+                    ticker=ticker,
+                    auth=auth,
+                    obligation=relationship_obligation,
+                ) or Answer(
+                    state="insufficient",
+                    capability_id="relationship_graph",
+                    text="Chưa có bằng chứng quan hệ đủ điều kiện trong graph release đang active.",
+                    degradation="no_active_graph_evidence",
+                )
+            if "R2" in selected_routes:
+                return self._compose_relationship_document(
+                    relationship_answer,
+                    self._execute_document(text, ticker, auth),
+                )
+            return relationship_answer
         if route_id == "R2" and not requires_ticker:
             document_answer = self._execute_document(text, ticker, auth)
             # The compiler may produce an education obligation alongside the
@@ -764,6 +821,56 @@ class DeterministicExecutor:
             capability_id="document_explanation",
             text="Chưa tìm thấy bằng chứng phù hợp trong tài liệu đã lập chỉ mục.",
             degradation="insufficient_data",
+        )
+
+    @staticmethod
+    def _compose_relationship_document(graph: Answer, document: Answer) -> Answer:
+        useful_states = {"full", "conditional", "partial"}
+        graph_useful = graph.state in useful_states and bool(graph.evidence)
+        document_useful = document.state in useful_states and bool(document.evidence)
+        if not graph_useful and not document_useful:
+            return Answer(
+                state="insufficient",
+                capability_id="relationship_graph",
+                text=f"R3: {graph.text}\n\nR2: {document.text}",
+                degradation="relationship_document_fusion_insufficient",
+                routing_metadata={
+                    "operation": "relationship_document_fusion",
+                    "component_states": {"R3": graph.state, "R2": document.state},
+                },
+            )
+        evidence: dict[str, EvidenceReceipt] = {}
+        for receipt in (*graph.evidence, *document.evidence):
+            evidence.setdefault(receipt.evidence_id, receipt)
+        claims: list[dict[str, Any]] = []
+        seen_claims: set[str] = set()
+        for claim in (*graph.claims, *document.claims):
+            key = repr(claim)
+            if key not in seen_claims:
+                seen_claims.add(key)
+                claims.append(claim)
+        complete = graph_useful and document_useful and graph.state in {"full", "conditional"} and document.state in {"full", "conditional"}
+        sections = []
+        if graph_useful:
+            sections.append(f"Quan hệ R3:\n{graph.text}")
+        if document_useful:
+            sections.append(f"Bằng chứng thuyết minh R2:\n{document.text}")
+        if not graph_useful:
+            sections.append(f"Giới hạn R3: {graph.text}")
+        if not document_useful:
+            sections.append(f"Giới hạn R2: {document.text}")
+        return Answer(
+            state="full" if complete else "partial",
+            capability_id="relationship_graph",
+            text="\n\n".join(sections),
+            claims=tuple(claims),
+            evidence=tuple(evidence.values()),
+            degradation=None if complete else "relationship_document_fusion_partial",
+            routing_metadata={
+                "operation": "relationship_document_fusion",
+                "complete": complete,
+                "component_states": {"R3": graph.state, "R2": document.state},
+            },
         )
 
     @staticmethod

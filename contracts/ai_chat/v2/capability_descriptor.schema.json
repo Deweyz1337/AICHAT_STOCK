@@ -37,7 +37,7 @@
     "release_train": {"enum": ["R1", "R2", "R3", "R4", "DEFERRED"]},
     "exposure": {"enum": ["internal_only", "closed_beta", "public", "gated", "disabled"]},
     "execution_mode": {"enum": ["sync", "async"]},
-    "source_class": {"enum": ["curated", "structured", "document", "web", "research"]},
+    "source_class": {"enum": ["curated", "structured", "document", "graph", "web", "research"]},
     "owner": {"type": "string", "minLength": 1},
     "personas": {
       "type": "array",

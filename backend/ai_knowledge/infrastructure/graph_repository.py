@@ -4,15 +4,20 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Callable
 
-from django.db.models import Prefetch, Q
+from django.db.models import F, Prefetch, Q
 
 from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
+    GraphCompletenessStatus,
     GraphReleaseStatus,
     GraphReviewStatus,
+    KnowledgeEntity,
+    KnowledgeEntityAlias,
     KnowledgeRelationEvidence,
     KnowledgeRelation,
+    KnowledgeRelationSetCoverage,
 )
+from ai_knowledge.application.graph_staging import fold_text
 
 
 @dataclass(frozen=True)
@@ -22,6 +27,8 @@ class PublishedGraphEdge:
     subject_id: str
     predicate: str
     object_id: str
+    object_name: str
+    object_aliases: tuple[str, ...]
     valid_from: date | None
     valid_to: date | None
     known_as_of: datetime | None
@@ -42,6 +49,113 @@ class ActiveGraphRepository:
         self.database_alias = database_alias or knowledge_database_alias()
         self.access_allowed = access_allowed or (lambda policy_key: False)
 
+    def resolve_subject_id(
+        self,
+        *,
+        tenant_key: str,
+        corpus_id: str,
+        ticker: str,
+    ) -> str | None:
+        normalized = fold_text(ticker)
+        aliases = (
+            KnowledgeEntityAlias.objects.using(self.database_alias)
+            .filter(
+                entity__tenant_key=tenant_key,
+                entity__corpus_id=corpus_id,
+                entity__entity_type="issuer",
+                entity__graph_eligible=True,
+                entity__review_status=GraphReviewStatus.ACCEPTED,
+                alias_normalized=normalized,
+            )
+            .values_list("entity_id", flat=True)
+            .distinct()
+        )
+        identifiers = list(aliases[:2])
+        if len(identifiers) == 1:
+            return str(identifiers[0])
+        metadata_matches = list(
+            KnowledgeEntity.objects.using(self.database_alias)
+            .filter(
+                tenant_key=tenant_key,
+                corpus_id=corpus_id,
+                entity_type="issuer",
+                graph_eligible=True,
+                review_status=GraphReviewStatus.ACCEPTED,
+                metadata__ticker=str(ticker).upper(),
+            )
+            .values_list("id", flat=True)[:2]
+        )
+        return str(metadata_matches[0]) if len(metadata_matches) == 1 else None
+
+    def has_active_release(self, *, tenant_key: str, corpus_id: str) -> bool:
+        return KnowledgeRelation.objects.using(self.database_alias).filter(
+            release__tenant_key=tenant_key,
+            release__corpus_id=corpus_id,
+            release__status=GraphReleaseStatus.ACTIVE,
+            tombstoned_at__isnull=True,
+        ).exists()
+
+    def complete_relation_set(
+        self,
+        *,
+        tenant_key: str,
+        corpus_id: str,
+        subject_id: str,
+        predicate: str,
+        as_of: date | None,
+    ) -> bool:
+        coverages = KnowledgeRelationSetCoverage.objects.using(self.database_alias).filter(
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            subject_id=subject_id,
+            predicate=predicate,
+            completeness_status=GraphCompletenessStatus.COMPLETE,
+            review_status=GraphReviewStatus.ACCEPTED,
+            expected_cardinality__isnull=False,
+        )
+        if as_of is not None:
+            coverages = coverages.filter(
+                Q(reporting_period_end__isnull=True) | Q(reporting_period_end__lte=as_of)
+            )
+        coverage = coverages.order_by("-reporting_period_end", "-created_at").first()
+        if coverage is None or coverage.expected_cardinality != coverage.extracted_cardinality:
+            return False
+        active_count = len(self.find_one_hop(
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            subject_id=subject_id,
+            predicate=predicate,
+            as_of=as_of,
+            reporting_period_end=coverage.reporting_period_end,
+            limit=100,
+        ))
+        return active_count == coverage.expected_cardinality
+
+    def latest_complete_period(
+        self,
+        *,
+        tenant_key: str,
+        corpus_id: str,
+        subject_id: str,
+        predicate: str,
+        as_of: date | None,
+    ) -> date | None:
+        coverages = KnowledgeRelationSetCoverage.objects.using(self.database_alias).filter(
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            subject_id=subject_id,
+            predicate=predicate,
+            completeness_status=GraphCompletenessStatus.COMPLETE,
+            review_status=GraphReviewStatus.ACCEPTED,
+            expected_cardinality=F("extracted_cardinality"),
+        )
+        if as_of is not None:
+            coverages = coverages.filter(
+                Q(reporting_period_end__isnull=True) | Q(reporting_period_end__lte=as_of)
+            )
+        coverage = coverages.order_by("-reporting_period_end", "-created_at").first()
+        return coverage.reporting_period_end if coverage is not None else None
+
     def find_one_hop(
         self,
         *,
@@ -50,6 +164,7 @@ class ActiveGraphRepository:
         subject_id: str,
         predicate: str,
         as_of: date | None,
+        reporting_period_end: date | None = None,
         limit: int = 50,
     ) -> tuple[PublishedGraphEdge, ...]:
         if limit < 1 or limit > 100:
@@ -85,6 +200,7 @@ class ActiveGraphRepository:
             .exclude(source_candidate__access_policy_key__in=("", "rights-pending", "rights-rejected"))
             .select_related("release", "subject", "object")
             .prefetch_related(
+                "object__aliases",
                 Prefetch(
                     "evidence",
                     queryset=KnowledgeRelationEvidence.objects.using(self.database_alias)
@@ -99,16 +215,22 @@ class ActiveGraphRepository:
                 )
             )
             .distinct()
-            .order_by("object__canonical_name", "id")
+            .order_by("object__canonical_name", "-reporting_period_end", "id")
         )
         if as_of is not None:
             relations = relations.filter(
                 Q(valid_from__isnull=True) | Q(valid_from__lte=as_of),
                 Q(valid_to__isnull=True) | Q(valid_to__gte=as_of),
             )
+        if reporting_period_end is not None:
+            relations = relations.filter(reporting_period_end=reporting_period_end)
         admitted = []
+        seen_objects: set[str] = set()
         for relation in relations[: limit * 2]:
             if not self.access_allowed(relation.access_policy_key):
+                continue
+            object_key = str(relation.object_id)
+            if reporting_period_end is None and object_key in seen_objects:
                 continue
             evidence = tuple(
                 {
@@ -132,6 +254,10 @@ class ActiveGraphRepository:
                     subject_id=str(relation.subject_id),
                     predicate=relation.predicate,
                     object_id=str(relation.object_id),
+                    object_name=relation.object.canonical_name,
+                    object_aliases=tuple(
+                        alias.alias for alias in relation.object.aliases.all()
+                    ),
                     valid_from=relation.valid_from,
                     valid_to=relation.valid_to,
                     known_as_of=relation.known_as_of,
@@ -140,6 +266,7 @@ class ActiveGraphRepository:
                     evidence=evidence,
                 )
             )
+            seen_objects.add(object_key)
             if len(admitted) == limit:
                 break
         return tuple(admitted)

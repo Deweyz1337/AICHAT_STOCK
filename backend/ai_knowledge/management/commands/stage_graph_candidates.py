@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from datetime import date
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -219,6 +220,16 @@ class Command(BaseCommand):
                     defaults={
                         "source_chunk": chunk,
                         "reporting_period_end": document.period_end,
+                        "valid_from": (
+                            date.fromisoformat(extracted.attributes["valid_from"])
+                            if extracted.attributes.get("valid_from")
+                            else None
+                        ),
+                        "valid_to": (
+                            date.fromisoformat(extracted.attributes["valid_to"])
+                            if extracted.attributes.get("valid_to")
+                            else None
+                        ),
                         "known_as_of": metadata.get("official_published_at") or metadata.get("known_as_of"),
                         "attributes": {**extracted.attributes, "raw_line": extracted.raw_line},
                         "extraction_method": "deterministic_table",

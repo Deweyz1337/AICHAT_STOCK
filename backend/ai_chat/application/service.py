@@ -36,11 +36,17 @@ class ChatApplicationService:
         configured_universe = universe if callable(universe) else getattr(financial, "_ticker_overrides", {}).keys()
         self.entity_resolver = EntityResolver(configured_universe or None)
         document = getattr(executor, "_document", None)
+        relationship = getattr(executor, "_relationship", None)
         self.route_planner = AutomaticRoutePlanner(
             CoverageResolver(
                 document_probe=(getattr(document, "probe_coverage", None) if document is not None else None),
                 corpus_snapshot=getattr(document, "corpus_id", None) if document is not None else None,
                 structured_probe=(getattr(financial, "probe_coverage", None) if financial is not None else None),
+                relationship_probe=(
+                    getattr(relationship, "probe_coverage", None)
+                    if relationship is not None
+                    else None
+                ),
             )
         )
 
@@ -188,16 +194,27 @@ class ChatApplicationService:
             )
             planner = self.route_planner
             document_probe = getattr(getattr(self.executor, "_document", None), "probe_coverage", None)
-            if callable(document_probe):
+            relationship_probe = getattr(getattr(self.executor, "_relationship", None), "probe_coverage", None)
+            if callable(document_probe) or callable(relationship_probe):
                 def probe(obligation):
+                    if not callable(document_probe):
+                        return None
                     try:
                         return document_probe(obligation, tenant_key=auth.tenant_key)
                     except TypeError:
                         return document_probe(obligation)
+                def graph_probe(obligation):
+                    if not callable(relationship_probe):
+                        return None
+                    try:
+                        return relationship_probe(obligation, tenant_key=auth.tenant_key)
+                    except TypeError:
+                        return relationship_probe(obligation)
                 planner = AutomaticRoutePlanner(CoverageResolver(
-                    probe,
+                    probe if callable(document_probe) else None,
                     getattr(getattr(self.executor, "_document", None), "corpus_id", None),
                     structured_probe=getattr(getattr(self.executor, "_financial", None), "probe_coverage", None),
+                    relationship_probe=graph_probe if callable(relationship_probe) else None,
                 ))
             route = planner.plan(
                 request,

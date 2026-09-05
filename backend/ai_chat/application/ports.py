@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-from ai_chat.domain.contracts import Answer, AuthorizationContext, TurnRequest
+from ai_chat.domain.contracts import Answer, AuthorizationContext, Obligation, TurnRequest
 
 
 class TurnRepository(Protocol):
@@ -92,6 +92,26 @@ class DocumentKnowledgeRepository(Protocol):
         *,
         ticker: str,
         auth: AuthorizationContext,
+    ) -> Answer | None: ...
+
+
+class RelationshipKnowledgeRepository(Protocol):
+    corpus_id: str
+
+    def probe_coverage(
+        self,
+        obligation: Obligation,
+        *,
+        tenant_key: str = "public",
+    ) -> bool | None: ...
+
+    def answer(
+        self,
+        text: str,
+        *,
+        ticker: str,
+        auth: AuthorizationContext,
+        obligation: Obligation,
     ) -> Answer | None: ...
 
 

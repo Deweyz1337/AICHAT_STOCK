@@ -38,8 +38,17 @@ def _document_repository():
     return DjangoFinancialNoteKnowledgeRepository()
 
 
+def _relationship_repository():
+    if not getattr(settings, "AI_CHAT_R3_RELATIONSHIP_ENABLED", False):
+        return None
+    from ai_chat.infrastructure.graph import DjangoRelationshipKnowledgeRepository
+
+    return DjangoRelationshipKnowledgeRepository()
+
+
 def build_chat_service() -> ChatApplicationService:
     document_repository = _document_repository()
+    relationship_repository = _relationship_repository()
     if getattr(settings, "AI_CHAT_LOCAL_STRUCTURED_R1", False):
         from ai_chat.infrastructure.local_structured import LocalStructuredFinancialRepository
 
@@ -50,6 +59,7 @@ def build_chat_service() -> ChatApplicationService:
                 )
             ),
             document_repository=document_repository,
+            relationship_repository=relationship_repository,
         )
     elif getattr(settings, "AI_CHAT_LOCAL_FIXTURES", False):
         from ai_chat.infrastructure.local_fixtures import fixture_service_components
@@ -80,6 +90,7 @@ def build_chat_service() -> ChatApplicationService:
             corporate_action_repository=corporate_action,
             factor_ranking_repository=factor_ranking,
             document_repository=document_repository,
+            relationship_repository=relationship_repository,
         )
     else:
         executor = DeterministicExecutor(
@@ -95,6 +106,7 @@ def build_chat_service() -> ChatApplicationService:
             corporate_action_repository=ClawdataCorporateActionRepository(),
             factor_ranking_repository=ClawdataFactorRankingRepository(),
             document_repository=document_repository,
+            relationship_repository=relationship_repository,
         )
     document_allowed_plans = (
         frozenset(

@@ -284,7 +284,12 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
                 and descriptor.status == "gated"
                 and getattr(settings, "AI_CHAT_R2_DOCUMENT_ENABLED", False)
             )
-            if descriptor.status != "enabled" and not gated_document_enabled:
+            gated_graph_enabled = (
+                descriptor.capability_id == "relationship_graph"
+                and descriptor.status == "gated"
+                and getattr(settings, "AI_CHAT_R3_RELATIONSHIP_ENABLED", False)
+            )
+            if descriptor.status != "enabled" and not gated_document_enabled and not gated_graph_enabled:
                 return _private_response(JsonResponse({"error": {"code": "CAPABILITY_DISABLED", "message": "Capability is not enabled for R1."}}, status=404))
     except ValueError as exc:
         return _private_response(JsonResponse({"error": {"code": str(exc) or "INVALID_REQUEST"}}, status=400))
@@ -577,16 +582,20 @@ def _runtime_catalog(service_plan: str | None) -> list[dict[str, object]]:
         for item in catalog:
             if item["status"] == "enabled":
                 item["status"] = "disabled"
-    elif (
-        getattr(settings, "AI_CHAT_R2_DOCUMENT_ENABLED", False)
-        and service_plan in getattr(
-            settings,
-            "AI_CHAT_R2_ALLOWED_PLANS",
-            ("premium", "enterprise", "internal"),
+    else:
+        r2_enabled = (
+            getattr(settings, "AI_CHAT_R2_DOCUMENT_ENABLED", False)
+            and service_plan in getattr(
+                settings,
+                "AI_CHAT_R2_ALLOWED_PLANS",
+                ("premium", "enterprise", "internal"),
+            )
         )
-    ):
+        r3_enabled = getattr(settings, "AI_CHAT_R3_RELATIONSHIP_ENABLED", False)
         for item in catalog:
-            if item["capability_id"] == "document_explanation" and item["status"] == "gated":
+            if r2_enabled and item["capability_id"] == "document_explanation" and item["status"] == "gated":
+                item["status"] = "enabled"
+            if r3_enabled and item["capability_id"] == "relationship_graph" and item["status"] == "gated":
                 item["status"] = "enabled"
     return catalog
 

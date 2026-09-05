@@ -30,6 +30,15 @@ data_authorities:
     cache_allowed: false
     embedding_allowed: false
     serving_status: disabled
+  graph:
+    owner: data
+    authority: active graph release after identity, temporal, rights, relation-evidence, and completeness gates
+    classification: public
+    license_status: approval_required
+    display_source: true
+    cache_allowed: false
+    embedding_allowed: false
+    serving_status: gated
   web:
     owner: data
     authority: trusted search adapter after source and licensing gate

@@ -27,6 +27,7 @@ class Obligation:
     action_types: tuple[str, ...] = ()
     fetch_all: bool = False
     query_text: str = ""
+    relation_predicates: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

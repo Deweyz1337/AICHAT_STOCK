@@ -30,6 +30,17 @@ CATALOG: tuple[CapabilityDescriptor, ...] = (
         release_train="R2",
     ),
     CapabilityDescriptor(
+        "relationship_graph",
+        "v1",
+        "Quan hệ doanh nghiệp đã kiểm chứng",
+        "gated",
+        "sync",
+        "graph",
+        "data",
+        max_steps=4,
+        release_train="R3",
+    ),
+    CapabilityDescriptor(
         "current_news",
         "v1",
         "Tin tức hiện tại",

@@ -58,14 +58,22 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
         self.assertEqual(repo.filters[0][1].tenant_key, "tenant-a")
         self.assertEqual(repo.filters[0][1].period_end.isoformat(), "2025-12-31")
 
-    def test_all_registered_intents_are_document_requests(self):
+    def test_graph_relations_are_compiled_before_document_qualitative_fallback(self):
         compiler = ObligationCompiler()
-        for question in (
-            "HĐQT của ACB gồm ai", "Ban Tổng Giám đốc ACB gồm ai", "Ban kiểm soát ACB gồm ai",
-            "người đại diện theo pháp luật ACB", "đơn vị kiểm toán ACB",
-            "ý kiến kiểm toán ACB", "công ty con của ACB", "cổ đông ACB",
+        relationship_questions = (
+            "HĐQT của ACB gồm ai",
+            "Ban Tổng Giám đốc ACB gồm ai",
+            "công ty con của ACB",
+        )
+        document_questions = (
+            "Ban kiểm soát ACB gồm ai", "người đại diện theo pháp luật ACB",
+            "đơn vị kiểm toán ACB", "ý kiến kiểm toán ACB", "cổ đông ACB",
             "địa chỉ ACB", "chính sách kế toán ACB", "bên liên quan ACB",
-        ):
+        )
+        for question in relationship_questions:
+            obligations = compiler.compile(TurnRequest(question, "x"), tickers=("ACB",))
+            self.assertEqual(obligations[-1].kind, "relationship", question)
+        for question in document_questions:
             obligations = compiler.compile(TurnRequest(question, "x"), tickers=("ACB",))
             self.assertEqual(obligations[-1].kind, "document_fact", question)
 
@@ -113,11 +121,16 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
         self.assertIn("KPMG", auditor.text)
         self.assertNotIn("Trụ sở", auditor.text)
 
-    def test_new_registry_aliases_route_to_r2_without_bctc_keyword(self):
+    def test_registry_aliases_route_to_graph_or_document_by_authority(self):
         planner = AutomaticRoutePlanner()
-        for question in ("kiểm toán viên của ACB", "trụ sở ACB", "ban điều hành ACB"):
+        for question in ("kiểm toán viên của ACB", "trụ sở ACB"):
             decision = planner.plan(TurnRequest(question, "x", ticker="ACB"), has_ticker=True)
             self.assertEqual(decision.route_id, "R2", question)
+        decision = planner.plan(
+            TurnRequest("ban điều hành ACB", "x", ticker="ACB"),
+            has_ticker=True,
+        )
+        self.assertEqual(decision.route_id, "R3")
 
     def test_toc_and_narrative_do_not_beat_structured_evidence(self):
         class Repo:

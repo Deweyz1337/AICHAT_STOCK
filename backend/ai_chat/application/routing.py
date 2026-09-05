@@ -72,16 +72,112 @@ class ObligationCompiler:
         # governed concept policy decides whether a BCTC can directly answer
         # the concept or is only supporting evidence.
         policy = policy_for_concept(concept)
+        relation_predicates = self._relationship_predicates(lowered)
+        if not relation_predicates:
+            relation_predicates = self._context_relationship_predicates(request)
         document_obligation = self._looks_document(lowered) and (
             policy is None or policy.document_answer_supported
         )
-        if not corporate and self._looks_structured(lowered) and not document_obligation:
+        if not corporate and relation_predicates:
+            operation = self._relationship_operation(lowered, relation_predicates)
+            obligations.append(Obligation(
+                "relationship-1",
+                "relationship",
+                tickers,
+                concept_id="relationship_graph",
+                period=self._period(text),
+                operation=operation,
+                evidence_requirement="any_authoritative",
+                fetch_all=operation in {"complete_set", "set_intersection", "set_difference", "count_compare", "temporal_diff"},
+                query_text=text,
+                relation_predicates=relation_predicates,
+            ))
+        elif not corporate and self._looks_structured(lowered) and not document_obligation:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, concept_id=concept, evidence_requirement="structured", query_text=text))
-        if document_obligation:
+        if (
+            document_obligation and not relation_predicates
+        ) or (
+            relation_predicates and self._requires_relationship_document_fusion(lowered)
+        ):
             obligations.append(Obligation("document-1", "document_fact", tickers, concept_id=concept, operation="coordinate", evidence_requirement="document", period=self._period(text), query_text=text))
         if not obligations:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, evidence_requirement="structured", query_text=text))
         return tuple(obligations)
+
+    @staticmethod
+    def _relationship_predicates(lowered: str) -> tuple[str, ...]:
+        markers = (
+            ("HAS_BOARD_MEMBER", ("hoi dong quan tri", "hdqt", "board of directors")),
+            ("HAS_EXECUTIVE", ("ban tong giam doc", "ban dieu hanh", "tong giam doc", "executive management", "ceo")),
+            ("HAS_SUBSIDIARY", ("cong ty con", "cty con", "subsidiary", "subsidiaries")),
+            ("HAS_ASSOCIATE", ("cong ty lien ket", "cty lien ket", "cong ty lien doanh", "cty lien doanh", "lien doanh lien ket", "associate", "joint venture")),
+        )
+        direct = tuple(
+            predicate
+            for predicate, aliases in markers
+            if any(alias in lowered for alias in aliases)
+        )
+        if direct:
+            return direct
+        if any(term in lowered for term in ("giu vai tro gi", "dang giu vai tro", "vai tro gi tai")):
+            return "HAS_BOARD_MEMBER", "HAS_EXECUTIVE"
+        if (
+            "quan he giua" in lowered
+            and any(term in lowered for term in ("phan loai", "cong ty con", "lien ket"))
+        ) or any(term in lowered for term in (
+            "xep don vi nay vao nhom nao",
+            "xep cong ty nay vao nhom nao",
+            "quyen bieu quyet",
+        )):
+            return "HAS_SUBSIDIARY", "HAS_ASSOCIATE"
+        if "co cau dieu hanh" in lowered:
+            return "HAS_EXECUTIVE",
+        return ()
+
+    @staticmethod
+    def _requires_relationship_document_fusion(lowered: str) -> bool:
+        return any(term in lowered for term in (
+            "phan loai",
+            "xep don vi nay vao nhom nao",
+            "xep cong ty nay vao nhom nao",
+            "quyen bieu quyet",
+            "ngay lap bao cao",
+            "theo thuyet minh",
+        ))
+
+    @staticmethod
+    def _context_relationship_predicates(request: TurnRequest) -> tuple[str, ...]:
+        context = request.context if isinstance(request.context, dict) else {}
+        if context.get("capability_id") != "relationship_graph":
+            return ()
+        allowed = {"HAS_BOARD_MEMBER", "HAS_EXECUTIVE", "HAS_SUBSIDIARY", "HAS_ASSOCIATE"}
+        predicates: list[str] = []
+        for claim in context.get("claims") or ():
+            value = str(claim.get("predicate") or "") if isinstance(claim, dict) else ""
+            for candidate in value.replace("&", " ").split():
+                if candidate in allowed and candidate not in predicates:
+                    predicates.append(candidate)
+        return tuple(predicates)
+
+    @staticmethod
+    def _relationship_operation(lowered: str, predicates: tuple[str, ...]) -> str:
+        if any(term in lowered for term in ("khong dong thoi", "ngoai", "tru", "set difference")):
+            return "set_difference"
+        if len(predicates) > 1 and any(
+            term in lowered for term in ("dong thoi", "vua", "giao nhau", "both", "intersection")
+        ):
+            return "set_intersection"
+        if any(term in lowered for term in ("nhieu hon", "bao nhieu nguoi", "bao nhieu cong ty", "dem", "count")):
+            return "count_compare" if len(predicates) > 1 else "count"
+        if any(term in lowered for term in ("thay doi", "phan biet", "bo nhiem", "mien nhiem", "tu nhiem", "gia nhap", "roi hdqt")):
+            return "temporal_diff"
+        if any(term in lowered for term in (
+            "toan bo", "day du", "danh sach", "liet ke", "gom nhung ai",
+            "co nhung ai", "co nhung cong ty", "co nhung cty", "tach truc tiep",
+            "complete list", "all subsidiaries",
+        )):
+            return "complete_set"
+        return "lookup"
 
     @staticmethod
     def _looks_document(lowered: str) -> bool:
@@ -120,9 +216,11 @@ class CoverageResolver:
         corpus_snapshot: str | None = None,
         *,
         structured_probe: Callable[[Obligation], bool | None] | None = None,
+        relationship_probe: Callable[[Obligation], bool | None] | None = None,
     ):
         self.document_probe = document_probe
         self.structured_probe = structured_probe
+        self.relationship_probe = relationship_probe
         self.corpus_snapshot = corpus_snapshot
 
     def candidates(self, obligation: Obligation) -> tuple[CandidateRoute, ...]:
@@ -133,7 +231,36 @@ class CoverageResolver:
         if obligation.kind == "research":
             return (CandidateRoute(obligation.obligation_id, "R4", "directional_outlook", "none", 0.0, "runtime_gated"),)
         if obligation.kind == "relationship":
-            return (CandidateRoute(obligation.obligation_id, "R3", None, "none", 0.0, "runtime_unavailable"),)
+            graph_coverage = self.relationship_probe(obligation) if self.relationship_probe else None
+            graph_state = "exact" if graph_coverage is True else "none" if graph_coverage is False else "unknown"
+            candidates = [CandidateRoute(
+                obligation.obligation_id,
+                "R3",
+                "relationship_graph",
+                graph_state,
+                1.0 if graph_state == "exact" else 0.35 if graph_state == "unknown" else 0.0,
+                "graph_relation_covered" if graph_state == "exact" else "graph_relation_unavailable",
+                self.corpus_snapshot,
+            )]
+            if self.document_probe is not None:
+                document_coverage = self.document_probe(replace(
+                    obligation,
+                    kind="document_fact",
+                    concept_id=None,
+                    operation="coordinate",
+                    evidence_requirement="document",
+                ))
+                document_state = "exact" if document_coverage is True else "none" if document_coverage is False else "unknown"
+                candidates.append(CandidateRoute(
+                    obligation.obligation_id,
+                    "R2",
+                    "document_explanation",
+                    document_state,
+                    0.85 if document_state == "exact" else 0.45 if document_state == "unknown" else 0.0,
+                    "relationship_document_fallback_covered" if document_state == "exact" else "relationship_document_fallback_unresolved",
+                    self.corpus_snapshot,
+                ))
+            return tuple(candidates)
         concept_policy = policy_for_concept(obligation.concept_id)
         capability = (
             "corporate_action_history"
@@ -228,9 +355,25 @@ class AutomaticRoutePlanner:
                 plan = ExecutionPlan("coverage-first-v1", "explicit_debug", (document,), (ExecutionStep("step-1", document.obligation_id, "R2", "document_explanation"),), (candidate,), confidence=0.9, corpus_snapshot=self.coverage.corpus_snapshot)
                 return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", not has_ticker, plan)
             if route_id in {"R3", "R4"}:
-                document = Obligation("gated-1", "research" if route_id == "R4" else "relationship")
-                candidate = self.coverage.candidates(document)[0]
-                plan = ExecutionPlan("coverage-first-v1", "explicit_debug", (document,), (ExecutionStep("step-1", document.obligation_id, route_id, request.capability_id),), (candidate,), confidence=0.0)
+                compiled = self.compiler.compile(
+                    request,
+                    tickers=self.entities.resolve_tickers(request.text, request.ticker),
+                )
+                obligation = next(
+                    (
+                        item for item in compiled
+                        if item.kind == ("research" if route_id == "R4" else "relationship")
+                    ),
+                    Obligation("gated-1", "research" if route_id == "R4" else "relationship"),
+                )
+                candidate = next(
+                    (
+                        item for item in self.coverage.candidates(obligation)
+                        if item.route_id == route_id
+                    ),
+                    CandidateRoute(obligation.obligation_id, route_id, request.capability_id, "none", 0.0, "runtime_gated"),
+                )
+                plan = ExecutionPlan("coverage-first-v2", "explicit_debug", (obligation,), (ExecutionStep("step-1", obligation.obligation_id, route_id, request.capability_id),), (candidate,), confidence=candidate.authority_score)
                 return RouteDecision(route_id, request.capability_id, "runtime_gated", "explicit", False, plan)
             return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", False)
         tickers = self.entities.resolve_tickers(request.text, request.ticker)
