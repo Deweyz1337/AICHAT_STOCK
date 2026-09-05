@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/en/ir/information-disclosures",
+    "version:sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+    "source-file:FPT_BCTC_HN_Q1_2026.pdf",
+    "chunk:4d9b34527358ce0e2ffa137fc79d8990c2fccb301d5a7f73b7b154e96f434bb4",
+    "page:30-30"
+  ],
+  "expected_cardinality": 4,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Bảng công ty liên kết là một bảng đóng chứa đúng 4 hàng; extractor thu đủ 4/4 hàng.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "6399a78e-9c4d-4f73-abcc-8e78c886d3be"
+}

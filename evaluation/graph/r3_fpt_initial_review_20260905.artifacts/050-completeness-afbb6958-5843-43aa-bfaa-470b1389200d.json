@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/en/ir/information-disclosures",
+    "version:sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+    "source-file:FPT_BCTC_HN_Q1_2026.pdf",
+    "chunk:7a91de942d9f225ed761b8bf536bfc2613d0726d433b0d2d9b6ed42b3920b76e",
+    "page:29-29"
+  ],
+  "expected_cardinality": 7,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Bảng công ty con nêu rõ phạm vi hợp nhất tại 31/03/2026 và chứa đúng 7 hàng; extractor thu đủ 7/7 hàng trước tiêu đề mục công ty liên kết.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "afbb6958-5843-43aa-bfaa-470b1389200d"
+}

@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/march/20260319---fpt---audited-consolidated-financial-statements-for-2025.pdf",
+    "version:sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+    "source-file:FPT_BCTC_HN_2025_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "Cho phép sử dụng nội bộ trong môi trường phát triển cục bộ từ corpus do người dùng cung cấp và nguồn công bố công khai của FPT; không xác nhận quyền tái phân phối công khai.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-fpt-initial-review-20260905",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "codex-local-review-20260905",
+  "identity_reason": "Tên pháp nhân và cá nhân được chấp nhận trong phạm vi tài liệu FPT đã chọn, dựa trên đúng hàng của bảng nguồn; quyết định này không suy rộng thành định danh toàn cục ngoài corpus.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "Cho phép sử dụng nội bộ trong môi trường phát triển cục bộ từ corpus do người dùng cung cấp và nguồn công bố công khai của FPT; không xác nhận quyền tái phân phối công khai.",
+  "sources": [
+    {
+      "version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+      "official_url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/march/20260319---fpt---audited-consolidated-financial-statements-for-2025.pdf",
+      "official_known_as_of": "2026-03-19T23:59:59+07:00",
+      "temporal_reason": "FPT công bố báo cáo tài chính hợp nhất kiểm toán năm 2025 ngày 19/03/2026; dùng cuối ngày theo múi giờ Việt Nam vì nguồn chỉ nêu ngày.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31",
+          "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+          "expected_cardinality": 7,
+          "relation_reason": "Quan hệ và chức danh khớp nguyên văn một hàng trong bảng Thông tin về doanh nghiệp, trang 4 của báo cáo FPT 2025.",
+          "completeness_reason": "Mục Hội đồng Quản trị là một khối bảng đóng gồm đúng 7 hàng trước khi chuyển sang Ban Tổng Giám đốc; extractor thu đủ 7/7 hàng."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31",
+          "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+          "expected_cardinality": 3,
+          "relation_reason": "Quan hệ và chức danh khớp nguyên văn một hàng trong bảng Thông tin về doanh nghiệp, trang 4 của báo cáo FPT 2025.",
+          "completeness_reason": "Mục Ban Tổng Giám đốc là một khối bảng đóng gồm đúng 3 hàng trước khi chuyển sang Ban Kiểm soát; extractor thu đủ 3/3 hàng."
+        }
+      ]
+    },
+    {
+      "version_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+      "official_url": "https://fpt.com/en/ir/information-disclosures",
+      "official_known_as_of": "2026-04-24T23:59:59+07:00",
+      "temporal_reason": "Danh mục công bố thông tin chính thức của FPT ghi báo cáo tài chính hợp nhất quý I/2026 được cập nhật ngày 24/04/2026; dùng cuối ngày theo múi giờ Việt Nam.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "7a91de942d9f225ed761b8bf536bfc2613d0726d433b0d2d9b6ed42b3920b76e",
+          "expected_cardinality": 7,
+          "relation_reason": "Quan hệ, tên công ty và tỷ lệ sở hữu khớp một hàng trong bảng chi tiết công ty con tại 31/03/2026, trang 29.",
+          "completeness_reason": "Bảng công ty con nêu rõ phạm vi hợp nhất tại 31/03/2026 và chứa đúng 7 hàng; extractor thu đủ 7/7 hàng trước tiêu đề mục công ty liên kết."
+        },
+        {
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "4d9b34527358ce0e2ffa137fc79d8990c2fccb301d5a7f73b7b154e96f434bb4",
+          "expected_cardinality": 4,
+          "relation_reason": "Quan hệ, tên công ty và tỷ lệ sở hữu khớp một hàng trong bảng đầu tư vào công ty liên kết, trang 30.",
+          "completeness_reason": "Bảng công ty liên kết là một bảng đóng chứa đúng 4 hàng; extractor thu đủ 4/4 hàng."
+        }
+      ]
+    }
+  ]
+}

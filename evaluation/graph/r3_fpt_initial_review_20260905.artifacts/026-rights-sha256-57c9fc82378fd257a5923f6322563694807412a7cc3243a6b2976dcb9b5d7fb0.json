@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/en/ir/information-disclosures",
+    "version:sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+    "source-file:FPT_BCTC_HN_Q1_2026.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "Cho phép sử dụng nội bộ trong môi trường phát triển cục bộ từ corpus do người dùng cung cấp và nguồn công bố công khai của FPT; không xác nhận quyền tái phân phối công khai.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0"
+}

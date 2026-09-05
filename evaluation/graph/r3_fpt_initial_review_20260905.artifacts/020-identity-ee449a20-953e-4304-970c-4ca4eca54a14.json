@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:4d9b34527358ce0e2ffa137fc79d8990c2fccb301d5a7f73b7b154e96f434bb4",
+    "https://fpt.com/en/ir/information-disclosures",
+    "page:30-30",
+    "source-file:FPT_BCTC_HN_Q1_2026.pdf",
+    "version:sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Tên pháp nhân và cá nhân được chấp nhận trong phạm vi tài liệu FPT đã chọn, dựa trên đúng hàng của bảng nguồn; quyết định này không suy rộng thành định danh toàn cục ngoài corpus.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "ee449a20-953e-4304-970c-4ca4eca54a14"
+}

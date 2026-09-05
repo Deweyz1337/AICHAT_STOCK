@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/march/20260319---fpt---audited-consolidated-financial-statements-for-2025.pdf",
+    "version:sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+    "source-file:FPT_BCTC_HN_2025_KT.pdf",
+    "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+    "page:4-4"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Quan hệ và chức danh khớp nguyên văn một hàng trong bảng Thông tin về doanh nghiệp, trang 4 của báo cáo FPT 2025.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "3e0ecda3-5f8e-4533-9c30-551ec1080c59"
+}

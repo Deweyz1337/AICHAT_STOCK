@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/en/ir/information-disclosures",
+    "version:sha256:57c9fc82378fd257a5923f6322563694807412a7cc3243a6b2976dcb9b5d7fb0",
+    "source-file:FPT_BCTC_HN_Q1_2026.pdf",
+    "chunk:4d9b34527358ce0e2ffa137fc79d8990c2fccb301d5a7f73b7b154e96f434bb4",
+    "page:30-30"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Quan hệ, tên công ty và tỷ lệ sở hữu khớp một hàng trong bảng đầu tư vào công ty liên kết, trang 30.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "88716014-ea45-40ab-bef0-7b3e26cc2546"
+}

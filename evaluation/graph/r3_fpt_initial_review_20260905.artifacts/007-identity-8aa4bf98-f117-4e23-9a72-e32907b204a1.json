@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+    "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/march/20260319---fpt---audited-consolidated-financial-statements-for-2025.pdf",
+    "page:4-4",
+    "source-file:FPT_BCTC_HN_2025_KT.pdf",
+    "version:sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Tên pháp nhân và cá nhân được chấp nhận trong phạm vi tài liệu FPT đã chọn, dựa trên đúng hàng của bảng nguồn; quyết định này không suy rộng thành định danh toàn cục ngoài corpus.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "8aa4bf98-f117-4e23-9a72-e32907b204a1"
+}

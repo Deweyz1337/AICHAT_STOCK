@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2026/march/20260319---fpt---audited-consolidated-financial-statements-for-2025.pdf",
+    "version:sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+    "source-file:FPT_BCTC_HN_2025_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-03-19T23:59:59+07:00",
+  "passed": true,
+  "reason": "FPT công bố báo cáo tài chính hợp nhất kiểm toán năm 2025 ngày 19/03/2026; dùng cuối ngày theo múi giờ Việt Nam vì nguồn chỉ nêu ngày.",
+  "reviewer_id": "codex-local-review-20260905",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+}
