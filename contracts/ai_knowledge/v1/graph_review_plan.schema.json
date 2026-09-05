@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradingweb.local/contracts/ai-knowledge/v1/graph-review-plan",
+  "title": "Exact R3 graph review plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "plan_id", "tenant_key", "corpus_id", "reviewer_id",
+    "identity_reason", "rights_policy", "rights_scope", "rights_reason", "sources"
+  ],
+  "properties": {
+    "schema": {"const": "ai-knowledge-graph-review-plan/v1"},
+    "plan_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "tenant_key": {"type": "string", "minLength": 1, "maxLength": 64},
+    "corpus_id": {"type": "string", "minLength": 1, "maxLength": 96},
+    "reviewer_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "identity_reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "rights_policy": {"type": "string", "minLength": 1, "maxLength": 96},
+    "rights_scope": {"type": "string", "minLength": 1, "maxLength": 200},
+    "rights_reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version_id", "official_url", "official_known_as_of",
+          "temporal_reason", "relation_sets"
+        ],
+        "properties": {
+          "version_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "official_url": {"type": "string", "format": "uri"},
+          "official_known_as_of": {"type": "string", "format": "date-time"},
+          "temporal_reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "relation_sets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "predicate", "reporting_period_end", "chunk_id",
+                "expected_cardinality", "relation_reason", "completeness_reason"
+              ],
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "HAS_BOARD_MEMBER", "HAS_EXECUTIVE", "HAS_SUBSIDIARY", "HAS_ASSOCIATE"
+                  ]
+                },
+                "reporting_period_end": {"type": "string", "format": "date"},
+                "chunk_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "expected_cardinality": {"type": "integer", "minimum": 1},
+                "relation_reason": {"type": "string", "minLength": 1, "maxLength": 1000},
+                "completeness_reason": {"type": "string", "minLength": 1, "maxLength": 1000}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
