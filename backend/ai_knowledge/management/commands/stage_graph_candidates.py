@@ -250,7 +250,7 @@ class Command(BaseCommand):
                     "chunk_id": chunk.chunk_id,
                 }
             for (subject_id, predicate, period_end), values in coverage_groups.items():
-                KnowledgeRelationSetCoverage.objects.using(alias).update_or_create(
+                coverage, created = KnowledgeRelationSetCoverage.objects.using(alias).get_or_create(
                     tenant_key=rows[0][0].tenant_key,
                     corpus_id=rows[0][0].corpus_id,
                     subject_id=subject_id,
@@ -263,5 +263,37 @@ class Command(BaseCommand):
                         "review_status": GraphReviewStatus.PENDING,
                         "evidence": list(values["evidence"].values()),
                     },
+                )
+                if created:
+                    continue
+                extracted_cardinality = len(values["objects"])
+                if coverage.review_status == GraphReviewStatus.ACCEPTED:
+                    if (
+                        coverage.completeness_status != GraphCompletenessStatus.COMPLETE
+                        or coverage.expected_cardinality != extracted_cardinality
+                    ):
+                        raise CommandError(
+                            "reviewed coverage drift detected for "
+                            f"{predicate}/{period_end}: expected "
+                            f"{coverage.expected_cardinality}, extracted {extracted_cardinality}; "
+                            "reconcile and review the relation set before restaging"
+                        )
+                    # A repeated staging run must never downgrade or rewrite a
+                    # terminal completeness decision.
+                    continue
+                coverage.extracted_cardinality = extracted_cardinality
+                coverage.expected_cardinality = None
+                coverage.completeness_status = GraphCompletenessStatus.PARTIAL
+                coverage.review_status = GraphReviewStatus.PENDING
+                coverage.evidence = list(values["evidence"].values())
+                coverage.save(
+                    using=alias,
+                    update_fields=[
+                        "extracted_cardinality",
+                        "expected_cardinality",
+                        "completeness_status",
+                        "review_status",
+                        "evidence",
+                    ],
                 )
         return created_candidates

@@ -5,6 +5,7 @@ from decimal import Decimal
 from io import StringIO
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -49,7 +50,10 @@ class GraphReleaseCommandTests(TestCase):
             content_sha256="3" * 64,
             source_uri="urn:sha256:" + "2" * 64,
             source_file="FPT.pdf",
-            source_metadata={},
+            source_metadata={
+                "company_name": "Công ty Cổ phần FPT",
+                "tax_code": "0101248141",
+            },
             page_count=1,
             parser_version="test",
             normalizer_version="test",
@@ -75,8 +79,8 @@ class GraphReleaseCommandTests(TestCase):
             corpus_id="release-test-corpus",
             entity_type=GraphEntityType.ISSUER,
             canonical_name="Công ty Cổ phần FPT",
-            authority_kind="reviewed_registry",
-            authority_ref="tax:0101248141",
+            authority_kind="document_metadata_tax_code",
+            authority_ref="tax_code:0101248141",
             review_status=GraphReviewStatus.ACCEPTED,
             graph_eligible=True,
             metadata={"ticker": "FPT"},
@@ -188,3 +192,114 @@ class GraphReleaseCommandTests(TestCase):
                 activate=True,
                 stdout=StringIO(),
             )
+
+    def test_all_eligible_builds_one_corpus_release_without_ticker_arguments(self):
+        output = StringIO()
+        call_command(
+            "publish_graph_release",
+            release_id="r3-corpus-release-test-v1",
+            corpus_id="release-test-corpus",
+            all_eligible=True,
+            stdout=output,
+        )
+
+        payload = json.loads(output.getvalue())["manifest"]
+        self.assertEqual(payload["selection"]["tickers"], ["FPT"])
+        self.assertEqual(payload["evaluation"]["requested_tickers"], ["FPT"])
+
+    def test_manifest_reports_requested_tickers_that_have_no_eligible_relations(self):
+        manifest = {
+            "schema": "ai-knowledge-graph-pilot/v1",
+            "pilot_id": "release-selection-test",
+            "corpus_id": "release-test-corpus",
+            "companies": [
+                {"ticker": "FPT", "diversification_bucket": "technology"},
+                {"ticker": "ACB", "diversification_bucket": "banking"},
+            ],
+        }
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "selection.json"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            output = StringIO()
+            call_command(
+                "publish_graph_release",
+                release_id="r3-manifest-release-test-v1",
+                corpus_id="release-test-corpus",
+                manifest=path,
+                stdout=output,
+            )
+
+        payload = json.loads(output.getvalue())["manifest"]
+        self.assertEqual(payload["selection"]["tickers"], ["FPT"])
+        self.assertEqual(payload["evaluation"]["requested_tickers"], ["ACB", "FPT"])
+        self.assertEqual(
+            payload["evaluation"]["excluded_tickers_without_eligible_relations"],
+            ["ACB"],
+        )
+
+    def test_replace_active_is_atomic_from_the_runtime_pointer_perspective(self):
+        self._command(activate=True)
+        output = StringIO()
+        call_command(
+            "publish_graph_release",
+            release_id="r3-release-test-v2",
+            corpus_id="release-test-corpus",
+            all_eligible=True,
+            activate=True,
+            replace_active=True,
+            stdout=output,
+        )
+
+        old = KnowledgeGraphRelease.objects.get(release_id="r3-release-test-v1")
+        new = KnowledgeGraphRelease.objects.get(release_id="r3-release-test-v2")
+        self.assertEqual(old.status, GraphReleaseStatus.RETIRED)
+        self.assertEqual(new.status, GraphReleaseStatus.ACTIVE)
+        self.assertEqual(
+            KnowledgeGraphRelease.objects.filter(status=GraphReleaseStatus.ACTIVE).count(),
+            1,
+        )
+        self.assertIn('"activated": true', output.getvalue())
+
+    def test_replace_active_requires_activation(self):
+        with self.assertRaisesMessage(CommandError, "--replace-active requires --activate"):
+            call_command(
+                "publish_graph_release",
+                release_id="r3-release-test-v2",
+                corpus_id="release-test-corpus",
+                all_eligible=True,
+                replace_active=True,
+                stdout=StringIO(),
+            )
+
+    def test_restaging_preserves_reviewed_complete_coverage(self):
+        call_command(
+            "stage_graph_candidates",
+            corpus_id="release-test-corpus",
+            ticker="FPT",
+            persist=True,
+            stdout=StringIO(),
+        )
+
+        self.coverage.refresh_from_db()
+        self.assertEqual(self.coverage.review_status, GraphReviewStatus.ACCEPTED)
+        self.assertEqual(self.coverage.completeness_status, GraphCompletenessStatus.COMPLETE)
+        self.assertEqual(self.coverage.expected_cardinality, 1)
+
+    def test_restaging_fails_closed_when_reviewed_cardinality_drifts(self):
+        self.chunk.content = """
+Hội đồng quản trị | Ông Trương Gia Bình | Chủ tịch
+| Ông Bùi Quang Ngọc | Thành viên HĐQT
+"""
+        self.chunk.save(update_fields=["content"])
+
+        with self.assertRaisesMessage(CommandError, "reviewed coverage drift detected"):
+            call_command(
+                "stage_graph_candidates",
+                corpus_id="release-test-corpus",
+                ticker="FPT",
+                persist=True,
+                stdout=StringIO(),
+            )
+        self.coverage.refresh_from_db()
+        self.assertEqual(self.coverage.review_status, GraphReviewStatus.ACCEPTED)
+        self.assertEqual(self.coverage.expected_cardinality, 1)

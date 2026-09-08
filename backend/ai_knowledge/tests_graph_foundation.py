@@ -159,6 +159,47 @@ Ban Tổng Giám đốc | Ông Nguyễn Văn Khoa | Tổng Giám đốc
             ],
         )
 
+    def test_html_break_matrix_is_split_into_aligned_person_relations(self):
+        content = """
+## THÔNG TIN VỀ DOANH NGHIỆP
+| Hội đồng Quản trị | Bà Nguyễn A<br>Ông Trần B | Chủ tịch<br>Thành viên |
+| Ban Tổng Giám đốc | Ông Lê C<br>Bà Phạm D | Tổng Giám đốc<br>Phó Tổng Giám đốc |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name, row.attributes["role"]) for row in rows],
+            [
+                (HAS_BOARD_MEMBER, "Bà Nguyễn A", "Chủ tịch"),
+                (HAS_BOARD_MEMBER, "Ông Trần B", "Thành viên"),
+                (HAS_EXECUTIVE, "Ông Lê C", "Tổng Giám đốc"),
+                (HAS_EXECUTIVE, "Bà Phạm D", "Phó Tổng Giám đốc"),
+            ],
+        )
+
+    def test_html_break_matrix_with_mismatched_columns_fails_closed(self):
+        content = """
+## THÔNG TIN VỀ DOANH NGHIỆP
+| Hội đồng Quản trị | Bà Nguyễn A<br>Ông Trần B | Chủ tịch |
+"""
+        self.assertEqual(extract_relation_rows(content), ())
+
+    def test_title_case_bold_headings_change_person_relation_scope(self):
+        content = """
+### HỘI ĐỒNG QUẢN TRỊ VÀ BAN TỔNG GIÁM ĐỐC
+**Hội đồng Quản trị**
+* Bà Nguyễn A - Chủ tịch
+**Ban Tổng Giám đốc**
+* Ông Trần B - Tổng Giám đốc
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name) for row in rows],
+            [
+                (HAS_BOARD_MEMBER, "Bà Nguyễn A"),
+                (HAS_EXECUTIVE, "Ông Trần B"),
+            ],
+        )
+
     def test_derived_authority_is_stable_under_case_and_diacritics(self):
         self.assertEqual(
             authority_ref("person", "Trương Gia Bình"),

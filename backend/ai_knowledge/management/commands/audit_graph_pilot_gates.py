@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
@@ -14,16 +15,6 @@ from ai_knowledge.models import (
     KnowledgeRelationCandidate,
     KnowledgeRelationSetCoverage,
 )
-
-
-def _latest_source_gate(version_id: int, gate: str, alias: str):
-    return (
-        KnowledgeGraphSourceGateDecision.objects.using(alias)
-        .filter(version_id=version_id, gate=gate)
-        .order_by("-created_at", "-id")
-        .first()
-    )
-
 
 class Command(BaseCommand):
     help = "Audit identity, temporal, rights, relation and completeness gates for a diversified graph pilot."
@@ -43,23 +34,46 @@ class Command(BaseCommand):
             raise CommandError("unsupported pilot manifest schema")
         alias = knowledge_database_alias()
         corpus_id = str(manifest.get("corpus_id") or "")
+        manifest_companies = manifest.get("companies") or []
+        tickers = [str(company.get("ticker") or "").upper().strip() for company in manifest_companies]
+        all_candidates = list(
+            KnowledgeRelationCandidate.objects.using(alias)
+            .filter(corpus_id=corpus_id, source_version__document__ticker__in=tickers)
+            .select_related("subject", "object", "source_version", "source_version__document")
+        )
+        candidates_by_ticker = defaultdict(list)
+        versions = {}
+        for candidate in all_candidates:
+            candidates_by_ticker[candidate.source_version.document.ticker].append(candidate)
+            versions[candidate.source_version_id] = candidate.source_version
+        version_ids = set(versions)
+        source_gate_by_key = {}
+        for decision in (
+            KnowledgeGraphSourceGateDecision.objects.using(alias)
+            .filter(
+                version_id__in=version_ids,
+                gate__in=(GraphSourceGate.TEMPORAL, GraphSourceGate.RIGHTS),
+            )
+            .order_by("version_id", "gate", "-created_at", "-id")
+        ):
+            source_gate_by_key.setdefault((decision.version_id, decision.gate), decision)
+        all_subject_ids = {candidate.subject_id for candidate in all_candidates}
+        coverage_by_subject = defaultdict(list)
+        for row in KnowledgeRelationSetCoverage.objects.using(alias).filter(
+            corpus_id=corpus_id,
+            subject_id__in=all_subject_ids,
+        ):
+            coverage_by_subject[row.subject_id].append(row)
+
         companies = []
-        for company in manifest.get("companies") or []:
+        for company in manifest_companies:
             ticker = str(company.get("ticker") or "").upper().strip()
-            candidates = list(
-                KnowledgeRelationCandidate.objects.using(alias)
-                .filter(corpus_id=corpus_id, source_version__document__ticker=ticker)
-                .select_related("subject", "object", "source_version")
-            )
+            candidates = candidates_by_ticker[ticker]
             version_ids = sorted({item.source_version_id for item in candidates})
-            versions = {item.source_version_id: item.source_version for item in candidates}
-            temporal = [_latest_source_gate(version_id, GraphSourceGate.TEMPORAL, alias) for version_id in version_ids]
-            rights = [_latest_source_gate(version_id, GraphSourceGate.RIGHTS, alias) for version_id in version_ids]
+            temporal = [source_gate_by_key.get((version_id, GraphSourceGate.TEMPORAL)) for version_id in version_ids]
+            rights = [source_gate_by_key.get((version_id, GraphSourceGate.RIGHTS)) for version_id in version_ids]
             subject_ids = {item.subject_id for item in candidates}
-            coverage = list(
-                KnowledgeRelationSetCoverage.objects.using(alias)
-                .filter(corpus_id=corpus_id, subject_id__in=subject_ids)
-            )
+            coverage = [row for subject_id in subject_ids for row in coverage_by_subject[subject_id]]
             gate_status = {
                 "identity": bool(candidates) and all(
                     item.subject.graph_eligible

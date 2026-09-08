@@ -98,6 +98,7 @@ def build_graph_release(
     graph_schema_version: str = "v1",
     extractor_version: str = "graph-candidate-extractor/v1",
     activate: bool = False,
+    replace_active: bool = False,
 ) -> GraphReleaseBuild:
     normalized_tickers = tuple(sorted({str(value).upper().strip() for value in tickers if str(value).strip()}))
     normalized_periods = tuple(sorted(set(periods)))
@@ -105,6 +106,8 @@ def build_graph_release(
         raise GraphReleaseError("release_id is required and must be at most 96 characters")
     if not normalized_tickers:
         raise GraphReleaseError("at least one ticker is required")
+    if replace_active and not activate:
+        raise GraphReleaseError("replace_active requires activate=True")
 
     candidates = KnowledgeRelationCandidate.objects.using(database_alias).filter(
         tenant_key=tenant_key,
@@ -127,6 +130,7 @@ def build_graph_release(
             "subject",
             "object",
             "source_version",
+            "source_version__document",
             "source_chunk",
         ).order_by("reporting_period_end", "predicate", "object__canonical_name", "id")
     )
@@ -136,6 +140,8 @@ def build_graph_release(
         raise GraphReleaseError("eligible selection contains a candidate without known_as_of")
     if any(candidate.access_policy_key in {"", "rights-pending", "rights-rejected"} for candidate in selected):
         raise GraphReleaseError("eligible selection contains an unapproved access policy")
+    included_tickers = tuple(sorted({candidate.source_version.document.ticker for candidate in selected}))
+    excluded_tickers = tuple(sorted(set(normalized_tickers) - set(included_tickers)))
 
     groups: dict[tuple[str, str, date | None], list[KnowledgeRelationCandidate]] = {}
     relation_keys: set[tuple[str, str, str, date | None]] = set()
@@ -218,7 +224,10 @@ def build_graph_release(
             ),
         },
         "selection": {
-            "tickers": list(normalized_tickers),
+            # A release manifest describes data that is actually present, not
+            # merely the requested batch. This prevents a partially reviewed
+            # wave from appearing to cover issuers that contributed no edge.
+            "tickers": list(included_tickers),
             "periods": [value.isoformat() for value in normalized_periods],
             "candidate_ids": list(candidate_ids),
             "coverage_ids": list(coverage_ids),
@@ -227,6 +236,8 @@ def build_graph_release(
             "all_candidates_reviewed_and_eligible": True,
             "all_relation_sets_reviewed_and_complete": True,
             "relation_set_count": len(selected_coverage),
+            "requested_tickers": list(normalized_tickers),
+            "excluded_tickers_without_eligible_relations": list(excluded_tickers),
         },
         "chat_serving_enabled": activate,
     }
@@ -253,7 +264,10 @@ def build_graph_release(
             .first()
         )
         if active is not None:
-            raise GraphReleaseError(f"active graph release already exists: {active.release_id}")
+            if not replace_active:
+                raise GraphReleaseError(f"active graph release already exists: {active.release_id}")
+            active.status = GraphReleaseStatus.RETIRED
+            active.save(using=database_alias, update_fields=["status"])
 
         now = timezone.now()
         release = KnowledgeGraphRelease.objects.using(database_alias).create(
