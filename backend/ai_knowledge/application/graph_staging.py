@@ -143,6 +143,8 @@ def _looks_organization_name(value: str) -> bool:
         return False
     if folded in {"khong", "khong co", "none", "n a"}:
         return False
+    if re.match(r"^(?:tai ngay|so du dau|so du cuoi|lai tu|lo tu|co tuc tu|phan lai|phan lo|thoai von dau tu)\b", folded):
+        return False
     if re.fullmatch(r"[\d\s.,()%+\-/]+", value.strip()):
         return False
     return not any(term in folded for term in ("tien luong cua", "thu lao cua", "tong cong"))

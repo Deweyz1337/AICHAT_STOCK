@@ -9,6 +9,17 @@ from ai_chat.domain.contracts import Answer, EvidenceReceipt
 
 
 class RouteEvidenceTelemetryTests(SimpleTestCase):
+    def test_catalog_preserves_explicit_empty_contributor_list(self):
+        import importlib.util
+        from pathlib import Path
+        path = Path(__file__).resolve().parents[2] / "scripts" / "run_r3_live_catalog.py"
+        spec = importlib.util.spec_from_file_location("r3_catalog_telemetry_test", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        answer = {"state": "full", "routing": {"answering_routes": []}, "evidence": [{"id": "e1"}]}
+        self.assertEqual(module.observed_routes(answer, "relationship_graph")["answering"], [])
+        self.assertEqual(module.observed_routes({"state": "full"}, "relationship_graph")["answering"], [])
+
     def answer(self, route, *, state="full", evidence=True):
         return Answer(
             state=state, text=route,

@@ -80,6 +80,16 @@ class GraphContractTests(SimpleTestCase):
 
 
 class DeterministicGraphStagingTests(SimpleTestCase):
+    def test_investment_movement_labels_are_not_organization_names(self):
+        from ai_knowledge.application.graph_staging import _looks_organization_name
+        for label in ("Tại ngày 31 tháng 12 năm 2024", "Lãi từ công ty liên kết",
+                      "Số dư đầu năm", "Lỗ từ công ty liên kết",
+                      "Thoái vốn đầu tư vào công ty liên kết trong năm"):
+            with self.subTest(label=label):
+                self.assertFalse(_looks_organization_name(label))
+        self.assertTrue(_looks_organization_name("Công ty TNHH Mai Thiên Thanh"))
+        self.assertTrue(_looks_organization_name("PVD-Expro"))
+
     def test_fixed_allowlist_extracts_four_relation_families(self):
         content = """
 ## Hội đồng quản trị

@@ -1,0 +1,46 @@
+{
+  "model": "glm-5.3-flash",
+  "synthetic_only": true,
+  "results": [
+    {
+      "query": "Hội đồng quản trị FPT tại 31/12/2025 gồm những ai?",
+      "status": "ok",
+      "confidence": 0.95,
+      "usage": {
+        "input_tokens": 435,
+        "output_tokens": 311
+      },
+      "kinds": [
+        "relationship"
+      ],
+      "seconds": 4.61
+    },
+    {
+      "query": "Doanh thu FRT năm 2025 là bao nhiêu?",
+      "status": "ok",
+      "confidence": 0.95,
+      "usage": {
+        "input_tokens": 430,
+        "output_tokens": 209
+      },
+      "kinds": [
+        "structured_fact"
+      ],
+      "seconds": 3.922
+    },
+    {
+      "query": "So sánh công ty con của FPT và FRT tại 31/03/2026.",
+      "status": "ok",
+      "confidence": 0.9,
+      "usage": {
+        "input_tokens": 441,
+        "output_tokens": 634
+      },
+      "kinds": [
+        "relationship",
+        "relationship"
+      ],
+      "seconds": 14.609
+    }
+  ]
+}

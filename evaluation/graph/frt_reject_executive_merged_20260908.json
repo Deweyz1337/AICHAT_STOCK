@@ -1,0 +1,13 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "relation",
+  "target_id": "1c473ad5-55d9-4ae3-9ef5-347dfea4f7c9",
+  "decision": "rejected",
+  "passed": false,
+  "reviewer_id": "codex-source-review-20260908",
+  "reason": "Source row contains multiple named people separated by HTML breaks; the merged object is not one person.",
+  "evidence_artifacts": [
+    "chunk:58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+    "version:sha256:788c80ae395c6c5a3933e7af9e3ff88bf37bd67683761015cf832abec95aafe1"
+  ]
+}

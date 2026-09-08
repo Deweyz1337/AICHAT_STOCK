@@ -54,7 +54,7 @@ def observed_routes(answer: dict[str, Any], capability_id: str | None) -> dict[s
     fallback_route = CAPABILITY_ROUTE.get(capability_id, "R1") if capability_id else None
     if not attempted and fallback_route:
         attempted = [fallback_route]
-    if not answering and answer.get("state") in {"full", "conditional", "partial"} and fallback_route:
+    if "answering_routes" not in routing and answer.get("evidence") and answer.get("state") in {"full", "conditional", "partial"} and fallback_route:
         answering = [fallback_route]
     return {
         "attempted": list(dict.fromkeys(attempted)),
