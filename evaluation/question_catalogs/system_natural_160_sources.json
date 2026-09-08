@@ -1,0 +1,305 @@
+{
+  "ACB25": {
+    "ticker": "ACB",
+    "sector": "banking",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/ACB__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "3917f66ae644271371a7f112464d669e4ed016f20bcc0a70e16fbf2669615bcf",
+    "reviewed_markdown_line_ranges": [
+      [
+        1936,
+        2013
+      ]
+    ],
+    "anchor": "425.070.500",
+    "anchor_line": 1957,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "ACB26Q1": {
+    "ticker": "ACB",
+    "sector": "banking",
+    "period_end": "2026-03-31",
+    "consolidated": true,
+    "report_type": "QUARTERLY",
+    "path": "data/ai_knowledge/vn100_markdown/ACB__2026-03-31__HN__QUARTERLY.md",
+    "sha256": "6d02c743f6e183300296f3f7b205391cd56af0e0f6f18d67333969677870943e",
+    "reviewed_markdown_line_ranges": [
+      [
+        360,
+        379
+      ]
+    ],
+    "anchor": "06/GPHĐKD",
+    "anchor_line": 372,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "SSI25": {
+    "ticker": "SSI",
+    "sector": "securities",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/SSI__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb",
+    "reviewed_markdown_line_ranges": [
+      [
+        144,
+        191
+      ],
+      [
+        1630,
+        1679
+      ],
+      [
+        2754,
+        2815
+      ]
+    ],
+    "anchor": "23.527.706.400",
+    "anchor_line": 1710,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "MWG25": {
+    "ticker": "MWG",
+    "sector": "retail",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/MWG__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "18b670d0de6cc75e97bb41a1326fa75c6b6be12ec32a0e1bcb7976abda8cf058",
+    "reviewed_markdown_line_ranges": [
+      [
+        1058,
+        1117
+      ]
+    ],
+    "anchor": "27.266.851.974.258",
+    "anchor_line": 246,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "VNM25": {
+    "ticker": "VNM",
+    "sector": "dairy",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/VNM__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "4c23497178e7a76ea544f289c1ff52e835746742a17eb643101ead60caf10801",
+    "reviewed_markdown_line_ranges": [
+      [
+        431,
+        478
+      ],
+      [
+        590,
+        615
+      ],
+      [
+        666,
+        713
+      ],
+      [
+        908,
+        916
+      ],
+      [
+        1168,
+        1204
+      ]
+    ],
+    "anchor": "8.668.137.048.520",
+    "anchor_line": 460,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "REE25": {
+    "ticker": "REE",
+    "sector": "infrastructure_energy",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/REE__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "43bf5ce1be843cb9fd8d7b84d28f8307d9bfe1338f903b87cc8930f007853d58",
+    "reviewed_markdown_line_ranges": [
+      [
+        320,
+        320
+      ],
+      [
+        455,
+        519
+      ],
+      [
+        538,
+        561
+      ]
+    ],
+    "anchor": "2.710.883.355.362",
+    "anchor_line": 472,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "GMD25": {
+    "ticker": "GMD",
+    "sector": "ports_logistics",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/GMD__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "49ba2a84ca255afdbe0895bf8c1f9d1d7af29e746332cbfb42ecd8a44d6253d6",
+    "reviewed_markdown_line_ranges": [
+      [
+        602,
+        691
+      ]
+    ],
+    "anchor": "46,00% | 46,00% | 54,00% | 54,00%",
+    "anchor_line": 619,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "PVD25": {
+    "ticker": "PVD",
+    "sector": "drilling_services",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/PVD__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "41f91c51ec1e8e0d954c13ec1ef46a01ab675c20dd0bd3650b92e3fd62f8746a",
+    "reviewed_markdown_line_ranges": [
+      [
+        480,
+        540
+      ]
+    ],
+    "anchor": "PT PVD Indo | 40/100",
+    "anchor_line": 518,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "HPG25": {
+    "ticker": "HPG",
+    "sector": "steel",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/HPG__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "3f1c993df61fc76696de7e6eb2750a5e06689f18f4fd8a24d150f18c96d0bffc",
+    "reviewed_markdown_line_ranges": [
+      [
+        463,
+        504
+      ],
+      [
+        532,
+        552
+      ],
+      [
+        1169,
+        1208
+      ]
+    ],
+    "anchor": "8.300.890.304.205",
+    "anchor_line": 232,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "BVH25": {
+    "ticker": "BVH",
+    "sector": "insurance",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/BVH__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "8b9ba48f1d1770488c6fe8ff2bce209ecc0177cd9d000b417d98608a47f2da1e",
+    "reviewed_markdown_line_ranges": [
+      [
+        785,
+        868
+      ],
+      [
+        1289,
+        1353
+      ]
+    ],
+    "anchor": "1.000.000.000.000",
+    "anchor_line": 835,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "DPM25": {
+    "ticker": "DPM",
+    "sector": "fertilizer",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/DPM__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "7bf1fd88749cdb555c94bd9cea8a3aad12d3e8b14ba624db527c977066174df8",
+    "reviewed_markdown_line_ranges": [
+      [
+        211,
+        213
+      ],
+      [
+        1025,
+        1069
+      ]
+    ],
+    "anchor": "863.220.978.143",
+    "anchor_line": 1032,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "VHC25": {
+    "ticker": "VHC",
+    "sector": "seafood",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/VHC__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "d1d02d60f45e09694d648faacafb57c3ac5a2cc7fc174a2601d735520909dadb",
+    "reviewed_markdown_line_ranges": [
+      [
+        144,
+        144
+      ],
+      [
+        990,
+        1034
+      ]
+    ],
+    "anchor": "2.608.925.552",
+    "anchor_line": 1019,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  },
+  "FPT25": {
+    "ticker": "FPT",
+    "sector": "technology",
+    "period_end": "2025-12-31",
+    "consolidated": true,
+    "report_type": "ANNUAL_AUDITED",
+    "path": "data/ai_knowledge/vn100_markdown/FPT__2025-12-31__HN__ANNUAL_AUDITED.md",
+    "sha256": "584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+    "reviewed_markdown_line_ranges": [
+      [
+        161,
+        186
+      ],
+      [
+        480,
+        545
+      ]
+    ],
+    "anchor": "49,52% | 80,15%",
+    "anchor_line": 496,
+    "review_level": "converted_markdown_sections_read_not_pdf_verified",
+    "serving_eligibility": "must_check_active_published_acceptance_at_run_time"
+  }
+}

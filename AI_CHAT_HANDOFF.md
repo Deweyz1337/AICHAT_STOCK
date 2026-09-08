@@ -30,6 +30,44 @@ refactor them.
 Trading Agents remain a separate product/runtime. Do not make `ai_chat` import
 `aiagents`.
 
+## Option B semantic planner (chatbot only)
+
+Option B adds one optional OpenAI-compatible call before the coverage router:
+
+```text
+natural-language query
+  -> deterministic entity resolver
+  -> chatbot semantic planner (LLM): typed obligations only
+  -> local schema/allowlist/confidence validator
+  -> deterministic coverage router selects R1/R2/R3/R4
+  -> existing evidence engines, operation kernel and answer validator
+```
+
+The model does not answer the finance question, select an `R`, query Trading
+Agents, or bypass publication/evidence gates. Invalid JSON, unknown tickers,
+unsupported operations, low confidence and provider failures fall back to the
+existing deterministic compiler. Explicit capabilities bypass the planner.
+
+Configuration uses only `AI_CHAT_SEMANTIC_PLANNER_*`; it never falls back to
+`AI_LLM_*` or `OPENAI_COMPATIBLE_API_KEY`, which belong to Trading Agents.
+Start in `shadow` mode to record the candidate plan without changing routing,
+then use `primary` after the routing evaluation passes:
+
+```dotenv
+AI_CHAT_SEMANTIC_PLANNER_ENABLED=true
+AI_CHAT_SEMANTIC_PLANNER_MODE=shadow
+AI_CHAT_SEMANTIC_PLANNER_BASE_URL=https://example.invalid/v1
+AI_CHAT_SEMANTIC_PLANNER_API_KEY=replace-locally
+AI_CHAT_SEMANTIC_PLANNER_MODEL=oc/deepseek-v4-flash-free
+AI_CHAT_SEMANTIC_PLANNER_TIMEOUT_SEC=30
+AI_CHAT_SEMANTIC_PLANNER_MAX_OUTPUT_TOKENS=2048
+AI_CHAT_SEMANTIC_PLANNER_MIN_CONFIDENCE=0.75
+```
+
+Do not commit the real API key. Usage tokens are stored with the chat turn;
+cost remains unknown/NULL because a private gateway has no governed public
+price table.
+
 ## R2, R3 and R4 specifications
 
 The handoff includes the normative specifications for all three release trains:
@@ -51,7 +89,7 @@ Implementation status:
 |---|---|
 | R1 deterministic Chat | Implemented locally as a provenance-preserving projection of accepted R2 typed cells |
 | R2 Document RAG / typed financial tables | Implemented against the restored local 1,103-document corpus |
-| R3 Graph relations | Online Chat runtime implemented behind a local feature gate; real corpus still has no approved active graph release |
+| R3 Graph relations | Online runtime enabled locally; one immutable FPT pilot release is active, while the diversified multi-issuer wave is still awaiting gate review |
 | R4 async deep research | Specified, not implemented or production-enabled |
 
 ## Current local R1 + R2 + R3 architecture
@@ -168,12 +206,13 @@ the accepted relation-set gate confirms its cardinality. The runtime is enabled
 only when `AI_CHAT_R3_RELATIONSHIP_ENABLED` is true and still fails closed when
 there is no active graph release.
 
-The first FPT staging exercise produced 33 deduplicated candidates across
-`HAS_BOARD_MEMBER`, `HAS_EXECUTIVE`, `HAS_SUBSIDIARY` and `HAS_ASSOCIATE`, plus
-six partial coverage records. All 25 entities and all 33 candidates remain
-pending/ineligible. There are zero published relations and zero graph releases.
-This is intentional: issuer identity, official `known_as_of`, source rights and
-human relation/completeness review must be resolved before publication.
+The first reviewed FPT release, `r3-fpt-initial-20260905-v1`, is active in the
+local development database. It contains 21 evidence-bound relations across
+four complete sets: seven board members, three executives, seven subsidiaries
+and four associates. This is a pilot, not corpus-wide coverage. A relationship
+query for another issuer can therefore be correctly classified as R3 while R3
+still has no eligible edge for that issuer; the runtime then tries an eligible
+R2 document fallback and otherwise abstains.
 
 Operational commands and the mandatory `--database=knowledge` migration rule
 for this two-alias local profile are documented in
@@ -182,9 +221,27 @@ for this two-alias local profile are documented in
 The diversified data-gate pilot is tracked in
 `docs/AI_TOOLS/refactor/R3_DATA_GATE_PILOT_20260903.md`. Its first run staged
 426 candidates across 11 of 15 companies, with four explicit extraction gaps.
-All identity, official-time, rights, relation and completeness decisions remain
-pending; zero candidate is eligible, so the real corpus cannot yet produce an
-R3 answer even when the local runtime feature flag is enabled.
+Outside the reviewed FPT subset, identity, official-time, rights, relation and
+completeness decisions remain pending. Batch staging is therefore not equivalent
+to publication.
+
+Release publication is corpus-oriented rather than ticker-oriented. The
+publisher accepts a versioned company-wave manifest or `--all-eligible`, records
+only issuers that actually contribute fully reviewed relations, reports requested
+issuers that were excluded, and can atomically retire the prior active pointer
+while activating a new immutable release. Per-ticker arguments remain only as a
+diagnostic/backward-compatible selection mechanism.
+
+Routing telemetry now separates `attempted_routes`,
+`coverage_qualified_routes` and `answering_routes`. The legacy
+`selected_routes` field remains an alias of attempted routes. This prevents an
+R3 attempt with zero evidence from being counted as an R3 answer.
+
+The current deterministic extractor is `financial-relations-table/v2`. It
+handles aligned HTML `<br>` roster columns and title-case bold Markdown section
+boundaries, both observed in the FRT corpus. Batch staging now records per-ticker
+errors instead of aborting the entire wave, and restaging cannot overwrite a
+reviewed complete coverage row. Cardinality drift aborts fail-closed.
 
 Runtime verification is recorded in
 `evaluation/reports/r3_runtime_implementation_20260905.md`. The simulated

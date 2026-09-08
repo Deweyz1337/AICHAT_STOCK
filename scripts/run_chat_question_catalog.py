@@ -301,12 +301,37 @@ def main() -> int:
         help="Comma-separated published ticker pool",
     )
     parser.add_argument("--year", default="2025")
+    parser.add_argument(
+        "--case-numbers",
+        help="Optional comma-separated numbered cases to rerun",
+    )
+    parser.add_argument(
+        "--delay-sec",
+        type=float,
+        default=2.5,
+        help="Delay between LLM-backed turns to stay below provider burst limits",
+    )
     parser.add_argument("--output-dir", type=Path, default=Path("output/ai_chat_eval"))
     args = parser.parse_args()
 
     numbered, variants = parse_catalog(args.catalog)
     if len(numbered) != 100:
         raise SystemExit(f"expected 100 numbered questions, found {len(numbered)}")
+    if args.case_numbers:
+        try:
+            requested = {
+                int(value.strip())
+                for value in args.case_numbers.split(",")
+                if value.strip()
+            }
+        except ValueError as exc:
+            raise SystemExit("--case-numbers must contain integers") from exc
+        available = {number for number, _template in numbered}
+        missing = requested - available
+        if not requested or missing:
+            raise SystemExit(f"invalid --case-numbers; missing={sorted(missing)}")
+        numbered = [item for item in numbered if item[0] in requested]
+        variants = []
     ticker_pool = tuple(
         dict.fromkeys(
             ticker.strip().upper()
@@ -323,7 +348,7 @@ def main() -> int:
 
     run_id = datetime.now().strftime("%Y%m%dT%H%M%S")
     results: list[dict[str, Any]] = []
-    for number, template in numbered:
+    for position, (number, template) in enumerate(numbered, 1):
         ticker = ticker_for_case(number, ticker_pool)
         if number >= 96:
             # Provenance follow-ups must start from a claim that is known to
@@ -338,6 +363,8 @@ def main() -> int:
                 ensure_ticker=True,
             )
             seed = run_turn(client, contextual_seed)
+            if args.delay_sec > 0:
+                time.sleep(args.delay_sec)
             conversation_id = seed.get("conversation_id")
             text = materialize(
                 template,
@@ -367,6 +394,21 @@ def main() -> int:
                 "result": result,
             }
         )
+        if position % 10 == 0 or position == len(numbered):
+            planner_statuses = Counter(
+                str(row["result"].get("routing", {}).get("semantic_planner", {}).get("status"))
+                for row in results
+            )
+            print(json.dumps({
+                "progress": f"{position}/{len(numbered)}",
+                "completed": sum(
+                    row["result"].get("checks", {}).get("transport_completed", False)
+                    for row in results
+                ),
+                "semantic_planner_statuses": dict(planner_statuses),
+            }, ensure_ascii=False), flush=True)
+        if args.delay_sec > 0:
+            time.sleep(args.delay_sec)
     for index, template in enumerate(variants, start=1):
         # Keep the entity fixed only for the four paraphrases: this subgroup
         # measures wording consistency, so changing the company would confound it.
@@ -388,6 +430,8 @@ def main() -> int:
                 "result": run_turn(client, text),
             }
         )
+        if args.delay_sec > 0:
+            time.sleep(args.delay_sec)
 
     for row in results:
         add_local_registry_diagnostics(row)

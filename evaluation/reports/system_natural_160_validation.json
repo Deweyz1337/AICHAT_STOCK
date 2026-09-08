@@ -1,0 +1,44 @@
+{
+  "catalog_count": 160,
+  "single_turn_count": 140,
+  "multi_turn_count": 20,
+  "conversation_groups": 5,
+  "source_documents": 13,
+  "source_companies": 12,
+  "source_sectors": 12,
+  "group_counts": {
+    "A": 12,
+    "B": 16,
+    "C": 20,
+    "D": 16,
+    "E": 16,
+    "F": 12,
+    "G": 16,
+    "H": 10,
+    "I": 10,
+    "J": 12,
+    "K": 20
+  },
+  "route_policy_counts": {
+    "E": 13,
+    "S": 29,
+    "D": 38,
+    "G": 32,
+    "F": 13,
+    "C": 8,
+    "M": 10,
+    "R": 6,
+    "P": 11
+  },
+  "gold_maturity_counts": {
+    "contract_only": 35,
+    "source_anchored": 29,
+    "requires_gold_review": 96
+  },
+  "exact_normalized_duplicates": 0,
+  "existing_catalog_exact_matches": [],
+  "near_text_pairs_for_semantic_review": [],
+  "semantic_dedup_limit": "Text similarity is not semantic proof. Intentional regression and context variations require human review.",
+  "numeric_anchor_and_arithmetic_checks": "passed",
+  "chat_evaluation": "not_run"
+}
