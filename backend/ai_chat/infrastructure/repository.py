@@ -245,17 +245,33 @@ class ChatTurnRepository:
         )
         for sequence, event_type, payload in events:
             ChatEvent.objects.get_or_create(turn=turn, sequence=sequence, defaults={"event_type": event_type, "payload": payload})
+        semantic = answer.routing_metadata.get("semantic_planner")
+        semantic = semantic if isinstance(semantic, dict) else {}
+        semantic_called = bool(semantic.get("called"))
+        semantic_usage = semantic.get("usage")
+        semantic_usage = semantic_usage if isinstance(semantic_usage, dict) else {}
         ChatUsageLedger.objects.get_or_create(
             turn=turn,
             entry_type=ChatUsageLedger.EntryType.SETTLE,
             defaults={
                 "capability": answer.capability_id,
-                "llm_calls": 0,
+                "llm_calls": 1 if semantic_called else 0,
                 "tool_calls": 1 if answer.evidence else 0,
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "cost_usd": 0,
-                "pricing_snapshot": {"policy": "deterministic_r1", "currency": "USD"},
+                "input_tokens": semantic_usage.get("input_tokens") if semantic_called else 0,
+                "output_tokens": semantic_usage.get("output_tokens") if semantic_called else 0,
+                # A private OpenAI-compatible gateway has no governed public
+                # price table. Unknown cost must remain NULL, never fake zero.
+                "cost_usd": None if semantic_called else 0,
+                "pricing_snapshot": (
+                    {
+                        "policy": "custom_endpoint_cost_unknown",
+                        "provider": semantic.get("provider"),
+                        "model": semantic.get("model"),
+                        "currency": "USD",
+                    }
+                    if semantic_called
+                    else {"policy": "deterministic_r1", "currency": "USD"}
+                ),
             },
         )
         return turn

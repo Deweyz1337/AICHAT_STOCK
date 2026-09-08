@@ -34,6 +34,16 @@ class TurnRepository(Protocol):
     ) -> Any: ...
 
 
+class SemanticPlanner(Protocol):
+    """Optional language-model port used only to compile natural language.
+
+    Implementations must return typed obligations; they never select a release
+    train or produce an answer.
+    """
+
+    def plan(self, request: TurnRequest, *, tickers: tuple[str, ...]): ...
+
+
 class FinancialRepository(Protocol):
     def resolve_metric_keys(self, text: str) -> tuple[list[str], list[str]]: ...
 

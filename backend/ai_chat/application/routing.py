@@ -348,7 +348,13 @@ class AutomaticRoutePlanner:
     def __init__(self, coverage_resolver: CoverageResolver | None = None):
         self.coverage, self.compiler, self.entities = coverage_resolver or CoverageResolver(), ObligationCompiler(), EntityResolver()
 
-    def plan(self, request: TurnRequest, *, has_ticker: bool) -> RouteDecision:
+    def plan(
+        self,
+        request: TurnRequest,
+        *,
+        has_ticker: bool,
+        obligations_override: tuple[Obligation, ...] | None = None,
+    ) -> RouteDecision:
         if request.capability_id:
             descriptor = get_capability(request.capability_id)
             route_id = descriptor.release_train if descriptor else "R1"
@@ -381,7 +387,7 @@ class AutomaticRoutePlanner:
                 return RouteDecision(route_id, request.capability_id, "runtime_gated", "explicit", False, plan)
             return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", False)
         tickers = self.entities.resolve_tickers(request.text, request.ticker)
-        obligations = self.compiler.compile(request, tickers=tickers)
+        obligations = obligations_override or self.compiler.compile(request, tickers=tickers)
         candidates = tuple(candidate for obligation in obligations for candidate in self.coverage.candidates(obligation))
         coverage_rank = {"exact": 3, "partial": 2, "unknown": 1, "none": 0}
         selected = tuple(

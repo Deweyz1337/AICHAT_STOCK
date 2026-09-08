@@ -134,6 +134,9 @@ class ResultAwareFallbackTests(SimpleTestCase):
         self.assertFalse(hasattr(turn, "failure"))
         self.assertEqual(turn.answer.text, "R2 document answer")
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R1", "R2"])
+        self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R1", "R2"])
+        self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R1", "R2"])
+        self.assertEqual(turn.answer.routing_metadata["answering_routes"], ["R2"])
         self.assertEqual(turn.answer.routing_metadata["plan_version"], "coverage-first-v2")
         self.assertEqual(turn.answer.routing_metadata["fallback_from"]["state"], "insufficient")
         self.assertEqual(document.answer_calls, 1)
@@ -151,6 +154,9 @@ class ResultAwareFallbackTests(SimpleTestCase):
         turn = service.run(AUTH, _Turn())
         self.assertEqual(turn.answer.state, "insufficient")
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R1"])
+        self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R1"])
+        self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R1"])
+        self.assertEqual(turn.answer.routing_metadata["answering_routes"], [])
         self.assertEqual(document.answer_calls, 0)
 
 

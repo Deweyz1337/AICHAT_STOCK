@@ -242,6 +242,10 @@ class RoutingMetadataContractTests(SimpleTestCase):
             {
                 "plan_version",
                 "selected_routes",
+                "attempted_routes",
+                "coverage_qualified_routes",
+                "answering_routes",
+                "route_candidates",
                 "reason_codes",
                 "coverage",
                 "confidence",
@@ -249,6 +253,9 @@ class RoutingMetadataContractTests(SimpleTestCase):
             },
         )
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R2"])
+        self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R2"])
+        self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R2"])
+        self.assertEqual(turn.answer.routing_metadata["answering_routes"], ["R2"])
         self.assertEqual(turn.answer.routing_metadata["coverage"], ["exact"])
         self.assertTrue(turn.answer.routing_metadata["semantic_validation"]["passed"])
 

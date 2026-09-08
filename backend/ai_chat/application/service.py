@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+from dataclasses import replace
+import inspect
+
 from ai_chat.application.executor import DeterministicExecutor
 from ai_chat.application.business_semantics import resolve_business_concept
+from ai_chat.application.catalog import get_capability
 from ai_chat.application.failures import ApplicationFailure
-from ai_chat.application.ports import TurnRepository
+from ai_chat.application.ports import SemanticPlanner, TurnRepository
 from ai_chat.application.routing import AutomaticRoutePlanner, CoverageResolver, EntityResolver
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
 from ai_chat.application.answer_validation import validate_answer_obligations
@@ -16,8 +20,64 @@ from ai_chat.domain.contracts import (
     Obligation,
     TurnRequest,
 )
-from dataclasses import replace
-import inspect
+
+
+_USEFUL_ANSWER_STATES = {"full", "conditional", "partial"}
+
+
+def _route_observability(route, answer, fallback_candidate):
+    """Separate planned attempts, data-qualified routes and actual contributors.
+
+    ``selected_routes`` historically meant execution-plan steps, even when a
+    route had zero coverage. Keep it as a compatibility alias, but expose the
+    three meanings explicitly so an attempted R3 is not reported as an R3
+    answer.
+    """
+
+    plan = route.execution_plan
+    attempted = [step.route_id for step in (plan.steps if plan else ())]
+    if fallback_candidate is not None:
+        attempted.append(fallback_candidate.route_id)
+    attempted = list(dict.fromkeys(attempted))
+
+    candidates = list(plan.candidates if plan else ())
+    if fallback_candidate is not None:
+        candidates.append(fallback_candidate)
+    qualified = list(dict.fromkeys(
+        candidate.route_id
+        for candidate in candidates
+        if candidate.coverage in {"exact", "partial"}
+    ))
+
+    component_states = answer.routing_metadata.get("component_states") or {}
+    if isinstance(component_states, dict) and component_states:
+        answering = [
+            route_id
+            for route_id in ("R1", "R2", "R3", "R4")
+            if component_states.get(route_id) in _USEFUL_ANSWER_STATES
+        ]
+    elif answer.state in _USEFUL_ANSWER_STATES:
+        descriptor = get_capability(answer.capability_id)
+        answer_route = descriptor.release_train if descriptor is not None else None
+        answering = [answer_route] if answer_route in {"R1", "R2", "R3", "R4"} else []
+    else:
+        answering = []
+
+    return {
+        "selected_routes": attempted,
+        "attempted_routes": attempted,
+        "coverage_qualified_routes": qualified,
+        "answering_routes": answering,
+        "route_candidates": [
+            {
+                "obligation_id": candidate.obligation_id,
+                "route_id": candidate.route_id,
+                "coverage": candidate.coverage,
+                "reason_code": candidate.reason_code,
+            }
+            for candidate in candidates
+        ],
+    }
 
 
 class ChatApplicationService:
@@ -27,10 +87,16 @@ class ChatApplicationService:
         executor: DeterministicExecutor,
         *,
         document_allowed_plans: frozenset[str] | None = None,
+        semantic_planner: SemanticPlanner | None = None,
+        semantic_planner_mode: str = "shadow",
+        semantic_planner_min_confidence: float = 0.75,
     ):
         self.repository = repository
         self.executor = executor
         self.document_allowed_plans = document_allowed_plans
+        self.semantic_planner = semantic_planner
+        self.semantic_planner_mode = semantic_planner_mode
+        self.semantic_planner_min_confidence = semantic_planner_min_confidence
         financial = getattr(executor, "_financial", None)
         universe = getattr(financial, "ticker_universe", None)
         configured_universe = universe if callable(universe) else getattr(financial, "_ticker_overrides", {}).keys()
@@ -192,6 +258,50 @@ class ChatApplicationService:
                 locale=payload.get("locale"),
                 context=context,
             )
+            resolved_tickers = self.entity_resolver.resolve_tickers(
+                request.text,
+                request.ticker,
+            )
+            semantic_obligations = None
+            semantic_metadata = None
+            if self.semantic_planner is not None:
+                semantic_metadata = {
+                    "mode": self.semantic_planner_mode,
+                    "called": False,
+                    "status": "bypassed_explicit",
+                    "provider": getattr(self.semantic_planner, "provider", "unknown"),
+                    "model": getattr(self.semantic_planner, "model", "unknown"),
+                }
+                if not request.capability_id:
+                    semantic_metadata["called"] = True
+                    try:
+                        semantic_result = self.semantic_planner.plan(
+                            request,
+                            tickers=resolved_tickers,
+                        )
+                        semantic_metadata.update({
+                            "confidence": semantic_result.confidence,
+                            "obligation_kinds": [
+                                obligation.kind
+                                for obligation in semantic_result.obligations
+                            ],
+                            "usage": semantic_result.usage,
+                        })
+                        if self.semantic_planner_mode == "shadow":
+                            semantic_metadata["status"] = "shadow"
+                        elif semantic_result.clarification:
+                            semantic_metadata["status"] = "fallback_clarification"
+                        elif semantic_result.confidence < self.semantic_planner_min_confidence:
+                            semantic_metadata["status"] = "fallback_low_confidence"
+                        else:
+                            semantic_metadata["status"] = "selected"
+                            semantic_obligations = semantic_result.obligations
+                    except Exception as exc:
+                        # Option B is an enrichment boundary. Provider outages,
+                        # malformed JSON and schema violations fall back to the
+                        # deterministic compiler instead of failing the turn.
+                        semantic_metadata["status"] = "fallback_error"
+                        semantic_metadata["error_type"] = str(exc)[:80] or type(exc).__name__
             planner = self.route_planner
             document_probe = getattr(getattr(self.executor, "_document", None), "probe_coverage", None)
             relationship_probe = getattr(getattr(self.executor, "_relationship", None), "probe_coverage", None)
@@ -218,7 +328,8 @@ class ChatApplicationService:
                 ))
             route = planner.plan(
                 request,
-                has_ticker=bool(request.ticker or text_tickers),
+                has_ticker=bool(resolved_tickers or text_tickers),
+                obligations_override=semantic_obligations,
             )
             document_requested = (
                 route.route_id == "R2" and not route.requires_ticker
@@ -248,27 +359,32 @@ class ChatApplicationService:
             if fallback_candidate is not None:
                 answer = validate_answer_obligations(request, answer)
             if route.execution_plan is not None:
-                selected_routes = [step.route_id for step in route.execution_plan.steps]
                 reason_codes = [candidate.reason_code for candidate in route.execution_plan.candidates]
                 coverage = [candidate.coverage for candidate in route.execution_plan.candidates]
                 plan_version = route.execution_plan.version
                 confidence = route.execution_plan.confidence
                 if fallback_candidate is not None:
-                    selected_routes.append(fallback_candidate.route_id)
                     reason_codes.append(fallback_candidate.reason_code)
                     coverage.append(fallback_candidate.coverage)
                     plan_version = "coverage-first-v2"
                     confidence = min(confidence, fallback_candidate.authority_score)
-                selected_routes = list(dict.fromkeys(selected_routes))
                 answer = replace(
                     answer,
                     routing_metadata={
                         **answer.routing_metadata,
                         "plan_version": plan_version,
-                        "selected_routes": selected_routes,
+                        **_route_observability(route, answer, fallback_candidate),
                         "reason_codes": reason_codes,
                         "coverage": coverage,
                         "confidence": confidence,
+                    },
+                )
+            if semantic_metadata is not None:
+                answer = replace(
+                    answer,
+                    routing_metadata={
+                        **answer.routing_metadata,
+                        "semantic_planner": semantic_metadata,
                     },
                 )
             if request.capability_id and answer.capability_id != request.capability_id:
