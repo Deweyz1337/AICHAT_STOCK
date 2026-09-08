@@ -1,0 +1,19 @@
+{
+  "version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+  "stored_source_sha256": "3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+  "official_listing_date": "2026-04-28",
+  "results": [
+    {
+      "scope": "separate",
+      "url": "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_rieng_Q1_2026_ec028fd8db.pdf",
+      "sha256": "772a30c50e6f50588ad1b9cd60a7944b32baa0e47cb2a46f052ebfa40bfd0d63",
+      "matches_stored_source": false
+    },
+    {
+      "scope": "consolidated",
+      "url": "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf",
+      "sha256": "df1b442e39e378a7de9c5906dbe9533cc529dbab7a354eb61112705c04e34160",
+      "matches_stored_source": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "official_roster_visually_confirmed_stored_binary_unmatched",
+  "listing_url": "https://frt.vn/quan-he-co-dong",
+  "listing_filter": "BÁO CÁO TÀI CHÍNH / 2026",
+  "listing_date": "2026-04-28",
+  "registration_number_from_footer": "0311609355",
+  "stored_version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+  "sources": [
+    {
+      "scope": "separate",
+      "url": "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_rieng_Q1_2026_ec028fd8db.pdf"
+    },
+    {
+      "scope": "consolidated",
+      "url": "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf"
+    }
+  ],
+  "visual_review": {
+    "official_page_1": "Disclosure explicitly confirms publication on 2026-04-28",
+    "official_page_3": "Separate and consolidated covers clearly identify their respective scopes",
+    "official_page_4": "Both PDFs contain the same five board members and four executives; matches the stored roster chunk including 2026-03-02 appointment",
+    "scope_wording_conclusion": "Company-only wording on the common roster page does not establish a scope misclassification",
+    "stored_pdf_available_in_handoff_download": false
+  },
+  "hash_evidence": "evaluation/reports/frt_source_hash_check_20260908.json",
+  "gate_changes_applied": false
+}
