@@ -284,7 +284,7 @@ def _person_predicate(role: str) -> str | None:
     value = fold_text(role)
     if any(term in value for term in ("hoi dong quan tri", "hdqt", "chu tich", "thanh vien hd", "uy vien")):
         return HAS_BOARD_MEMBER
-    if any(
+    if "tgd" in value.split() or any(
         term in value
         for term in (
             "tong giam doc",
@@ -314,13 +314,19 @@ def _parallel_person_cells(name_cell: str, role_cell: str) -> tuple[tuple[str, s
     PDF-to-Markdown converters sometimes collapse a multi-row two-column table
     into one row whose name and role cells contain parallel ``<br>`` lists.
     Keeping the combined string creates a fake person entity. A mismatched
-    column count is ambiguous and therefore yields no candidate.
+    column count yields no candidate, except for one person's parenthesized
+    temporal role continuation with an explicit, parseable date.
     """
 
     names = tuple(part.strip(" .;:-") for part in _HTML_BREAK_RE.split(name_cell) if part.strip(" .;:-"))
     roles = tuple(part.strip() for part in _HTML_BREAK_RE.split(role_cell) if part.strip())
     if len(names) == 1 and len(roles) == 1:
         return ((names[0], roles[0]),)
+    if len(names) == 1 and len(roles) > 1 and all(
+        part.startswith("(") and part.endswith(")") and _temporal_bounds(part)
+        for part in roles[1:]
+    ):
+        return ((names[0], " ".join(roles)),)
     if len(names) > 1 and len(names) == len(roles):
         return tuple(zip(names, roles, strict=True))
     return ()
@@ -548,6 +554,10 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                         confidence=Decimal("0.7000"),
                     ))
                 continue
+            object_name, role = parallel[0]
+            attributes["role"] = role
+            for key, value in _temporal_bounds(role).items():
+                attributes.setdefault(key, value)
             inferred_predicate = _person_predicate(attributes.get("role", ""))
             predicate = inferred_predicate or current[0]
         rows.append(

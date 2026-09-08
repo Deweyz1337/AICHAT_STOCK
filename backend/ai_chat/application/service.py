@@ -50,13 +50,18 @@ def _route_observability(route, answer, fallback_candidate):
     ))
 
     component_states = answer.routing_metadata.get("component_states") or {}
+    final_evidence_ids = {receipt.evidence_id for receipt in answer.evidence}
+    component_evidence = answer.routing_metadata.get("component_evidence_ids") or {}
+    component_evidence = component_evidence if isinstance(component_evidence, dict) else {}
     if isinstance(component_states, dict) and component_states:
         answering = [
             route_id
             for route_id in ("R1", "R2", "R3", "R4")
             if component_states.get(route_id) in _USEFUL_ANSWER_STATES
+            and answer.state in _USEFUL_ANSWER_STATES
+            and final_evidence_ids.intersection(component_evidence.get(route_id) or [])
         ]
-    elif answer.state in _USEFUL_ANSWER_STATES:
+    elif answer.state in _USEFUL_ANSWER_STATES and final_evidence_ids:
         descriptor = get_capability(answer.capability_id)
         answer_route = descriptor.release_train if descriptor is not None else None
         answering = [answer_route] if answer_route in {"R1", "R2", "R3", "R4"} else []

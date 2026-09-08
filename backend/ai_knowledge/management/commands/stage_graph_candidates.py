@@ -250,7 +250,7 @@ class Command(BaseCommand):
                     "chunk_id": chunk.chunk_id,
                 }
             for (subject_id, predicate, period_end), values in coverage_groups.items():
-                coverage, created = KnowledgeRelationSetCoverage.objects.using(alias).get_or_create(
+                coverage, created = KnowledgeRelationSetCoverage.objects.using(alias).select_for_update().get_or_create(
                     tenant_key=rows[0][0].tenant_key,
                     corpus_id=rows[0][0].corpus_id,
                     subject_id=subject_id,
@@ -268,14 +268,27 @@ class Command(BaseCommand):
                     continue
                 extracted_cardinality = len(values["objects"])
                 if coverage.review_status == GraphReviewStatus.ACCEPTED:
+                    reviewed_objects = {
+                        str(object_id)
+                        for object_id in KnowledgeRelationCandidate.objects.using(alias).filter(
+                            tenant_key=coverage.tenant_key,
+                            corpus_id=coverage.corpus_id,
+                            subject_id=subject_id,
+                            predicate=predicate,
+                            reporting_period_end=period_end,
+                            review_status=GraphReviewStatus.ACCEPTED,
+                        ).values_list("object_id", flat=True)
+                    }
                     if (
                         coverage.completeness_status != GraphCompletenessStatus.COMPLETE
                         or coverage.expected_cardinality != extracted_cardinality
+                        or reviewed_objects != values["objects"]
                     ):
                         raise CommandError(
                             "reviewed coverage drift detected for "
                             f"{predicate}/{period_end}: expected "
                             f"{coverage.expected_cardinality}, extracted {extracted_cardinality}; "
+                            "reviewed identity membership must match exactly; "
                             "reconcile and review the relation set before restaging"
                         )
                     # A repeated staging run must never downgrade or rewrite a

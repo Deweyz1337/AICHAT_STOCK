@@ -183,6 +183,33 @@ Ban Tổng Giám đốc | Ông Nguyễn Văn Khoa | Tổng Giám đốc
 """
         self.assertEqual(extract_relation_rows(content), ())
 
+    def test_html_break_single_person_keeps_temporal_role_continuation(self):
+        for html_break in ("<br>", "<br/>", "<BR />"):
+            with self.subTest(html_break=html_break):
+                rows = extract_relation_rows(
+                    "| Ban Tổng Giám đốc | Ông Lê C | Phó Tổng Giám đốc"
+                    + html_break + "(từ ngày 01/03/2026) |"
+                )
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0].object_name, "Ông Lê C")
+                self.assertEqual(rows[0].attributes["valid_from"], "2026-03-01")
+                self.assertIn("(từ ngày 01/03/2026)", rows[0].attributes["role"])
+
+    def test_html_break_single_name_multiple_roles_remains_ambiguous(self):
+        self.assertEqual(extract_relation_rows(
+            "| Ban Tổng Giám đốc | Ông Lê C | Tổng Giám đốc<br>Phó Tổng Giám đốc |"
+        ), ())
+
+    def test_standard_table_keeps_abbreviated_role_and_appointment_date(self):
+        rows = extract_relation_rows(
+            "## Ban Tổng Giám đốc\n| Họ và tên | Chức vụ |\n|---|---|\n"
+            "| Ông Lê C | Phó TGĐ<br>(từ ngày 01/03/2026) |"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].predicate, HAS_EXECUTIVE)
+        self.assertEqual(rows[0].attributes["valid_from"], "2026-03-01")
+        self.assertEqual(rows[0].attributes["role"], "Phó TGĐ (từ ngày 01/03/2026)")
+
     def test_title_case_bold_headings_change_person_relation_scope(self):
         content = """
 ### HỘI ĐỒNG QUẢN TRỊ VÀ BAN TỔNG GIÁM ĐỐC

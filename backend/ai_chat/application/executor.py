@@ -837,14 +837,16 @@ class DeterministicExecutor:
                 routing_metadata={
                     "operation": "relationship_document_fusion",
                     "component_states": {"R3": graph.state, "R2": document.state},
+                    "component_evidence_ids": {"R3": [], "R2": []},
                 },
             )
         evidence: dict[str, EvidenceReceipt] = {}
-        for receipt in (*graph.evidence, *document.evidence):
+        contributors = [answer for answer, useful in ((graph, graph_useful), (document, document_useful)) if useful]
+        for receipt in (receipt for answer in contributors for receipt in answer.evidence):
             evidence.setdefault(receipt.evidence_id, receipt)
         claims: list[dict[str, Any]] = []
         seen_claims: set[str] = set()
-        for claim in (*graph.claims, *document.claims):
+        for claim in (claim for answer in contributors for claim in answer.claims):
             key = repr(claim)
             if key not in seen_claims:
                 seen_claims.add(key)
@@ -870,6 +872,10 @@ class DeterministicExecutor:
                 "operation": "relationship_document_fusion",
                 "complete": complete,
                 "component_states": {"R3": graph.state, "R2": document.state},
+                "component_evidence_ids": {
+                    "R3": [receipt.evidence_id for receipt in graph.evidence] if graph_useful else [],
+                    "R2": [receipt.evidence_id for receipt in document.evidence] if document_useful else [],
+                },
             },
         )
 

@@ -11,6 +11,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 from jsonschema import Draft202012Validator, FormatChecker
+from ai_knowledge.application.graph_staging import authority_ref
 
 from ai_knowledge.models import (
     AcceptanceStatus,
@@ -272,6 +273,9 @@ class GraphReleaseCommandTests(TestCase):
             )
 
     def test_restaging_preserves_reviewed_complete_coverage(self):
+        self.person.authority_kind = "derived_document_name"
+        self.person.authority_ref = authority_ref("person", self.person.canonical_name)
+        self.person.save(update_fields=["authority_kind", "authority_ref"])
         call_command(
             "stage_graph_candidates",
             corpus_id="release-test-corpus",
@@ -284,6 +288,41 @@ class GraphReleaseCommandTests(TestCase):
         self.assertEqual(self.coverage.review_status, GraphReviewStatus.ACCEPTED)
         self.assertEqual(self.coverage.completeness_status, GraphCompletenessStatus.COMPLETE)
         self.assertEqual(self.coverage.expected_cardinality, 1)
+        self.assertEqual(KnowledgeRelationCandidate.objects.count(), 1)
+        self.assertEqual(KnowledgeRelationCandidate.objects.get().object_id, self.person.id)
+
+    def test_restaging_rejects_same_count_different_identity_and_rolls_back(self):
+        self.chunk.content = "Hội đồng quản trị | Ông Bùi Quang Ngọc | Chủ tịch"
+        self.chunk.save(update_fields=["content"])
+        entity_count = KnowledgeEntity.objects.count()
+        with self.assertRaisesMessage(CommandError, "identity membership"):
+            call_command(
+                "stage_graph_candidates", corpus_id="release-test-corpus",
+                ticker="FPT", persist=True, stdout=StringIO(),
+            )
+        self.assertEqual(KnowledgeEntity.objects.count(), entity_count)
+        self.assertEqual(KnowledgeRelationCandidate.objects.count(), 1)
+        self.coverage.refresh_from_db()
+        self.assertEqual(self.coverage.review_status, GraphReviewStatus.ACCEPTED)
+        self.assertEqual(self.coverage.expected_cardinality, 1)
+
+    def test_restaging_does_not_equate_same_name_with_reviewed_identity(self):
+        with self.assertRaisesMessage(CommandError, "identity membership"):
+            call_command(
+                "stage_graph_candidates", corpus_id="release-test-corpus",
+                ticker="FPT", persist=True, stdout=StringIO(),
+            )
+        self.assertEqual(KnowledgeRelationCandidate.objects.count(), 1)
+
+    def test_restaging_fails_when_reviewed_membership_is_missing(self):
+        self.candidate.graph_eligible = False
+        self.candidate.review_status = GraphReviewStatus.PENDING
+        self.candidate.save(update_fields=["graph_eligible", "review_status"])
+        with self.assertRaisesMessage(CommandError, "identity membership"):
+            call_command(
+                "stage_graph_candidates", corpus_id="release-test-corpus",
+                ticker="FPT", persist=True, stdout=StringIO(),
+            )
 
     def test_restaging_fails_closed_when_reviewed_cardinality_drifts(self):
         self.chunk.content = """
