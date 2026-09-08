@@ -47,3 +47,13 @@ Code and tests for VHC blank-column financial tables were delegated to Luna high
 as requested. The first full suite passed (766 total, 763 passed, three skipped),
 but live pilot verification found two new BMP movement-label false positives.
 They were returned to Luna for stricter inferred-name handling before acceptance.
+
+Final Luna high revision requires explicit legal-entity naming evidence for
+inferred unlabeled organization columns. Named-header abbreviation behavior is
+preserved. Final live dry-run: 842 candidates, zero errors; VHC has one correct
+Mai Thien Thanh associate, BMP has 45 candidates (the previous OCR garbage
+`\\\\ S \\ G D Z Z` is also removed), and PNJ remains at zero.
+This is not a claim of full precision review or complete recall.
+
+Final full suite: 768 tests total, 765 passed, three skipped. No corpus staging,
+gate acceptance or graph publication was performed in this follow-up.

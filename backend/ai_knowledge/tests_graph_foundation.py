@@ -288,6 +288,48 @@ BÁO CÁO TÀI CHÍNH HỢP NHẤT
         rows = extract_relation_rows(content)
         self.assertEqual([row.object_name for row in rows], ["Công ty REE Digital"])
 
+    def test_blank_first_column_financial_associate_table_extracts_only_company_rows(self):
+        content = """
+#### (c) Đầu tư góp vốn vào công ty liên kết
+| | 2024 | 2023 |
+|---|---|---|
+| | Giá trị ghi sổ VND | Giá trị ghi sổ VND |
+| Công ty TNHH Mai Thiên Thanh | 13.539.921.717 | 11.300.521.640 |
+| | Giá trị VND |
+|---|---|
+| Tại ngày 31 tháng 12 năm 2023 | 11.300.521.640 |
+| Lãi từ công ty liên kết | 2.000.000.000 |
+| Thoái vốn đầu tư vào công ty liên kết trong năm | (1.000.000.000) |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name) for row in rows],
+            [(HAS_ASSOCIATE, "Công ty TNHH Mai Thiên Thanh")],
+        )
+
+    def test_blank_first_column_financial_movement_labels_fail_closed(self):
+        for year, label in (
+            ("2024", "Phần chia lỗ trong công ty liên kết"),
+            ("2025", "Phần chia lãi/(lỗ) trong công ty liên kết"),
+        ):
+            with self.subTest(year=year):
+                content = f"""
+#### (c) Đầu tư góp vốn vào công ty liên kết
+| | {year} | {int(year) - 1} |
+|---|---|---|
+| | Giá trị ghi sổ VND | Giá trị ghi sổ VND |
+| {label} | 1.000.000.000 | 2.000.000.000 |
+"""
+                self.assertEqual(extract_relation_rows(content), ())
+
+    def test_named_organization_header_keeps_abbreviated_company_names(self):
+        rows = extract_relation_rows(
+            "## Công ty liên kết\n"
+            "| Tên công ty | Tỷ lệ sở hữu |\n|---|---|\n"
+            "| PVD-Expro | 45% |\n"
+        )
+        self.assertEqual([row.object_name for row in rows], ["PVD-Expro"])
+
     def test_written_vietnamese_dates_are_extracted_from_roles(self):
         content = """
 ## Hội đồng quản trị

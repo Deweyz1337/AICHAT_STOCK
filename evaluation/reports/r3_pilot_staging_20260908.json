@@ -1822,17 +1822,26 @@
       "ticker": "GMD"
     },
     {
-      "candidate_row_count": 0,
-      "candidate_samples": [],
+      "candidate_row_count": 1,
+      "candidate_samples": [
+        {
+          "chunk_id": "ceba81326d486af373baa42d2125eedfdd56354e57e57d6f69a431a5686cc6ec",
+          "object_name": "Công ty TNHH Mai Thiên Thanh",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
       "chat_serving_enabled": false,
       "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
       "diversification_bucket": "seafood-export",
       "dry_run": true,
-      "duplicate_row_count": 0,
+      "duplicate_row_count": 1,
       "identity_warnings": [],
       "persisted_candidate_count": 0,
-      "predicate_counts": {},
-      "raw_extracted_row_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 1
+      },
+      "raw_extracted_row_count": 2,
       "schema": "ai-knowledge-graph-staging-result/v1",
       "ticker": "VHC"
     },
@@ -2010,7 +2019,7 @@
       "ticker": "PVD"
     },
     {
-      "candidate_row_count": 46,
+      "candidate_row_count": 45,
       "candidate_samples": [
         {
           "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
@@ -2076,12 +2085,6 @@
           "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
           "object_name": "Ông Phùng Hữu Luận",
           "predicate": "HAS_EXECUTIVE",
-          "reporting_period_end": "2024-12-31"
-        },
-        {
-          "chunk_id": "c5a8300009155286b456f7a1292225224405cbb7255dea82c2c60c61fa6089ba",
-          "object_name": "\\\\ S \\ G D Z Z",
-          "predicate": "HAS_ASSOCIATE",
           "reporting_period_end": "2024-12-31"
         },
         {
@@ -2161,6 +2164,12 @@
           "object_name": "Ông Nguyễn Hoàng Ngân",
           "predicate": "HAS_BOARD_MEMBER",
           "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "bc3bcb3fad216d09d2f03d22b106093c824aa5ab71047c95c51fee85d89429a7",
+          "object_name": "Ông Krit Bunnag",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
         }
       ],
       "chat_serving_enabled": false,
@@ -2171,12 +2180,11 @@
       "identity_warnings": [],
       "persisted_candidate_count": 0,
       "predicate_counts": {
-        "HAS_ASSOCIATE": 1,
         "HAS_BOARD_MEMBER": 17,
         "HAS_EXECUTIVE": 14,
         "HAS_SUBSIDIARY": 14
       },
-      "raw_extracted_row_count": 46,
+      "raw_extracted_row_count": 45,
       "schema": "ai-knowledge-graph-staging-result/v1",
       "ticker": "BMP"
     }

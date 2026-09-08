@@ -28,6 +28,7 @@ ALLOWED_PREDICATES = frozenset(
 
 _HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
 _TABLE_SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
+_FINANCIAL_YEAR_HEADER_RE = re.compile(r"^(?:nam\s+)?20\d{2}$")
 _SPACE_RE = re.compile(r"\s+")
 _PERCENT_RE = re.compile(r"(?P<value>\d{1,3}(?:[.,]\d+)?)\s*%")
 _NUMERIC_DATE_RE = re.compile(r"(?<!\d)(?P<day>\d{1,2})[/-](?P<month>\d{1,2})[/-](?P<year>20\d{2})(?!\d)")
@@ -39,6 +40,10 @@ _MARKDOWN_EMPHASIS_RE = re.compile(r"^(?:\*\*|__)(.+?)(?:\*\*|__)$")
 _ORGANIZATION_FOOTNOTE_RE = re.compile(
     r"\s*(?:\*+\s*)?\((?:i{1,4}|iv|v|vi{0,3}|thuyet\s+minh.+?)\)\s*\**$",
     re.IGNORECASE,
+)
+_ORGANIZATION_LEGAL_NAME_RE = re.compile(
+    r"^(?:cong ty\s+(?:tnhh|co phan|jsc|ltd|limited|corporation|corp)\b|"
+    r"(?:tnhh|co phan|jsc|ltd|limited|corporation|corp)\b)"
 )
 _PERSON_BULLET_RE = re.compile(
     r"^(?:[-*+]\s+)(?P<name>(?:Ông|Bà|Mr\.?|Ms\.?|Mrs\.?)\s+.+?)\s+-\s+(?P<role>.+)$",
@@ -150,6 +155,12 @@ def _looks_organization_name(value: str) -> bool:
     return not any(term in folded for term in ("tien luong cua", "thu lao cua", "tong cong"))
 
 
+def _has_explicit_organization_name_evidence(value: str) -> bool:
+    """Require a legal-entity marker for names inferred from unlabeled columns."""
+
+    return bool(_ORGANIZATION_LEGAL_NAME_RE.match(fold_text(value)))
+
+
 def _organization_group(cells: list[str], raw_line: str) -> tuple[str, str | None] | None:
     """Recognize group labels without mistaking an entity name for a label."""
 
@@ -195,6 +206,7 @@ def _is_header_or_separator(cells: list[str]) -> bool:
 class _TableSpec:
     name_index: int
     role_index: int | None = None
+    organization_name_evidence_required: bool = False
 
 
 def _table_spec(cells: list[str], object_type: str) -> _TableSpec | None:
@@ -231,7 +243,20 @@ def _table_spec(cells: list[str], object_type: str) -> _TableSpec | None:
         ),
         None,
     )
-    return _TableSpec(name_index=name_index) if name_index is not None else None
+    if name_index is not None:
+        return _TableSpec(name_index=name_index)
+    if (
+        object_type == "organization"
+        and len(folded) >= 2
+        and not folded[0]
+        and all(_FINANCIAL_YEAR_HEADER_RE.fullmatch(value) for value in folded[1:])
+    ):
+        # Some financial-note tables omit the organization-column label and
+        # start with a blank cell before the reporting-year headers. Infer the
+        # name column only from that explicit header shape; arbitrary tables
+        # must not default to their first cell.
+        return _TableSpec(name_index=0, organization_name_evidence_required=True)
+    return None
 
 
 def _attributes(
@@ -536,7 +561,16 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
             or folded_name in {"khong", "khong co", "none", "n a"}
             or "**" in object_name
             or any(term in folded_name for term in ("tien luong cua", "thu lao cua", "tong cong"))
-            or (object_type == "organization" and not _looks_organization_name(object_name))
+            or (
+                object_type == "organization"
+                and (
+                    not _looks_organization_name(object_name)
+                    or (
+                        table_spec.organization_name_evidence_required
+                        and not _has_explicit_organization_name_evidence(object_name)
+                    )
+                )
+            )
         ):
             continue
         attributes = _attributes(cells, object_name, object_type, table_spec, relation_scope)
