@@ -1,0 +1,20 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:405287eab82059866f10303c2b91cfad79bf3f9d14eec0a32d0352f8b9703d22",
+    "chunk:9168b3f95f94d57d9299b2cd0752e1375be25de27f135614fc044d0185ee4179",
+    "chunk:bf2904bf6c3b2a1d443e3d639dbb4663dc08288a4a590b4fd903b01bd0b54028",
+    "page:15-15",
+    "page:16-16",
+    "page:17-17",
+    "source-file:VID_BCTC_HN_2024_KT.pdf",
+    "urn:sha256:e03d1f904fc5c1ca301fe557bcc246c2653bf0114158c1c108f5c84c663a64f1",
+    "version:sha256:13363759c447a2c4b036da101d3894bd917dd1145ea908f321388d0d0fd7ac34"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=CÔNG TY CỔ PHẦN ĐẦU TƯ PHÁT TRIỂN THƯƠNG MẠI VIỄN ĐÔNG; ticker=VID; version=sha256:13363759c447a2c4b036da101d3894bd917dd1145ea908f321388d0d0fd7ac34; source identity blockers absent",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "417a92e9-589b-44ea-bbf4-66baed119639"
+}

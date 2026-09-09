@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:sha256:5f08a184b6c7ec828355fa191ce40ab966f40364a8c18d50418a6497fccdc07f",
+    "version:sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4",
+    "source-file:BAF_BCTC_HN_2024_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2025-03-28T00:00:00+07:00",
+  "passed": true,
+  "reason": "Main read disclosure chunk:98168c58d91eac0eb0bb290c40bdfdf6812a7ce4202a6b265588ef9e60b68598; explicit website publication date 2025-03-28 for the matching consolidated report. Not inferred from audit/signature date.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4"
+}

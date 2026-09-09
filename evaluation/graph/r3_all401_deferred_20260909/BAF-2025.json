@@ -1,0 +1,34 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=Công ty Cổ phần Nông nghiệp BAF Việt Nam; ticker=BAF; version=sha256:54b4f379c6aac92270c269c5e4e765d504ffb56901eb4922ec367283943ee7d3; source identity blockers absent",
+  "plan_id": "r3-all401-reviewed-baf-2025-20260909",
+  "reviewer_id": "pending-source-identity-review-NOT-APPROVED",
+  "rights_policy": "approved-test",
+  "rights_reason": "User-provided DB/Markdown; approved local-development-only chatbot evaluation. No production, external redistribution or model transmission authorized.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-30T00:00:00+07:00",
+      "official_url": "urn:sha256:85ff8b010ae3d0ecf740759d1dc3c7bde7ff969d6224848df2d92dba7439b454",
+      "relation_sets": [
+        {
+          "chunk_ids": [
+            "5e01caabbd60edb13b455bd02634f25aa1a7699886702b3357fb73fd2b2fe833",
+            "cae4ae99248d7dac4551cb95687934b761ec0d4b094c29811d1a39deb5619309",
+            "dc12cf2f3e8bae8642514ac784ad985a21ce48570c5da7c72699229dbb1db4cf",
+            "fe04e0ce6c4407d4c00843cbcf36955a7798ad6d712b0ad9751ecf62c0fa5fff"
+          ],
+          "completeness_reason": "Main independently read all selected ordered source chunks and their closing headings. Source explicitly states 29 subsidiaries at 2025-12-31; consecutive rows (1)-(29) on pages15-17 followed by section2 on page18. Current-year ownership/voting checked; retain source-local legal names and do not merge changed LLC/JSC identities.",
+          "expected_cardinality": 29,
+          "predicate": "HAS_SUBSIDIARY",
+          "relation_reason": "Source explicitly states 29 subsidiaries at 2025-12-31; consecutive rows (1)-(29) on pages15-17 followed by section2 on page18. Current-year ownership/voting checked; retain source-local legal names and do not merge changed LLC/JSC identities.",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "Main read disclosure chunk:11635de449fb2ea7afe2d1f43745abb5c7fa47e0b452c12315dd8294efaed52f; explicit website publication date 2026-03-30 for the matching consolidated report. Not inferred from audit/signature date.",
+      "version_id": "sha256:54b4f379c6aac92270c269c5e4e765d504ffb56901eb4922ec367283943ee7d3"
+    }
+  ],
+  "tenant_key": "public"
+}

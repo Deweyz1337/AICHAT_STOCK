@@ -1,0 +1,33 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=CÔNG TY CỔ PHẦN TẬP ĐOÀN CƠ KHÍ CÔNG NGHỆ CAO SIBA; ticker=SBG; version=sha256:4c691fc0cb25012fa8ef1394394b0412e1f2a840fc79382b30f4c9b8fbc98a06; source identity blockers absent",
+  "plan_id": "r3-all401-reviewed-sbg-2024-20260909",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User-provided DB/Markdown; approved local-development-only chatbot evaluation. No production, external redistribution or model transmission authorized.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-31T00:00:00+07:00",
+      "official_url": "urn:sha256:c52e6527c50f2f83905415a183576eeb91d9401630205431b3498e90f8acd38f",
+      "relation_sets": [
+        {
+          "chunk_ids": [
+            "b26bb11ce435ff840002d2502563f5ac209ba49d8cf5487fae3033d50c6be83a",
+            "7e252dffe219c6b06c07305dad9b0dd8b17827d5a228e76896f8ccfd47201a3e",
+            "4757aceaf73597b12436db488b580b6d4b94fc1abac61399b5b118c2098b6490"
+          ],
+          "completeness_reason": "Main independently read all selected ordered source chunks and their closing headings. Source explicitly includes consolidated level1 VMECO Bac Lieu100% and level2 Stemkos Viet Nam99.99%; pages15-16 closed by sectionII. Scope includes direct and indirect subsidiaries, not two direct investments.",
+          "expected_cardinality": 2,
+          "predicate": "HAS_SUBSIDIARY",
+          "relation_reason": "Source explicitly includes consolidated level1 VMECO Bac Lieu100% and level2 Stemkos Viet Nam99.99%; pages15-16 closed by sectionII. Scope includes direct and indirect subsidiaries, not two direct investments.",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "Main read disclosure chunk:5ac3c9d6f773204fe15173042a3289664bc79bcee6e155f5ff8a1c2fadc0272b; explicit website publication date 2025-03-31 for the matching consolidated report. Not inferred from audit/signature date.",
+      "version_id": "sha256:4c691fc0cb25012fa8ef1394394b0412e1f2a840fc79382b30f4c9b8fbc98a06"
+    }
+  ],
+  "tenant_key": "public"
+}

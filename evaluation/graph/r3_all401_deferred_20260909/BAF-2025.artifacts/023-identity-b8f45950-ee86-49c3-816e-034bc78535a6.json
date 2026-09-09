@@ -1,0 +1,22 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:5e01caabbd60edb13b455bd02634f25aa1a7699886702b3357fb73fd2b2fe833",
+    "chunk:cae4ae99248d7dac4551cb95687934b761ec0d4b094c29811d1a39deb5619309",
+    "chunk:dc12cf2f3e8bae8642514ac784ad985a21ce48570c5da7c72699229dbb1db4cf",
+    "chunk:fe04e0ce6c4407d4c00843cbcf36955a7798ad6d712b0ad9751ecf62c0fa5fff",
+    "page:15-15",
+    "page:16-16",
+    "page:17-17",
+    "page:18-18",
+    "source-file:BAF_BCTC_HN_2025_KT.pdf",
+    "urn:sha256:85ff8b010ae3d0ecf740759d1dc3c7bde7ff969d6224848df2d92dba7439b454",
+    "version:sha256:54b4f379c6aac92270c269c5e4e765d504ffb56901eb4922ec367283943ee7d3"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=Công ty Cổ phần Nông nghiệp BAF Việt Nam; ticker=BAF; version=sha256:54b4f379c6aac92270c269c5e4e765d504ffb56901eb4922ec367283943ee7d3; source identity blockers absent",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "b8f45950-ee86-49c3-816e-034bc78535a6"
+}

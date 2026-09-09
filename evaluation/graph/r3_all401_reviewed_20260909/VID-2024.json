@@ -1,0 +1,33 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=CÔNG TY CỔ PHẦN ĐẦU TƯ PHÁT TRIỂN THƯƠNG MẠI VIỄN ĐÔNG; ticker=VID; version=sha256:13363759c447a2c4b036da101d3894bd917dd1145ea908f321388d0d0fd7ac34; source identity blockers absent",
+  "plan_id": "r3-all401-reviewed-vid-2024-20260909",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User-provided DB/Markdown; approved local-development-only chatbot evaluation. No production, external redistribution or model transmission authorized.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-28T00:00:00+07:00",
+      "official_url": "urn:sha256:e03d1f904fc5c1ca301fe557bcc246c2653bf0114158c1c108f5c84c663a64f1",
+      "relation_sets": [
+        {
+          "chunk_ids": [
+            "9168b3f95f94d57d9299b2cd0752e1375be25de27f135614fc044d0185ee4179",
+            "405287eab82059866f10303c2b91cfad79bf3f9d14eec0a32d0352f8b9703d22",
+            "bf2904bf6c3b2a1d443e3d639dbb4663dc08288a4a590b4fd903b01bd0b54028"
+          ],
+          "completeness_reason": "Main independently read all selected ordered source chunks and their closing headings. Source explicitly states five associates. Section1.5.b starts with An Tuong Viet on page15 and continues four rows on page16; closed by section2. Excludes the separate Giay Toan Luc subsidiary and executive/KTT roster. Source interest and voting percentages differ; preserve their separate semantics.",
+          "expected_cardinality": 5,
+          "predicate": "HAS_ASSOCIATE",
+          "relation_reason": "Source explicitly states five associates. Section1.5.b starts with An Tuong Viet on page15 and continues four rows on page16; closed by section2. Excludes the separate Giay Toan Luc subsidiary and executive/KTT roster. Source interest and voting percentages differ; preserve their separate semantics.",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "Main read disclosure chunk:b8ba302d85aae4d8329aac3dc6179fd217dbd12f4fb8d31167ba8213cc01ad4a; explicit website publication date 2025-03-28 for the matching consolidated report. Not inferred from audit/signature date.",
+      "version_id": "sha256:13363759c447a2c4b036da101d3894bd917dd1145ea908f321388d0d0fd7ac34"
+    }
+  ],
+  "tenant_key": "public"
+}

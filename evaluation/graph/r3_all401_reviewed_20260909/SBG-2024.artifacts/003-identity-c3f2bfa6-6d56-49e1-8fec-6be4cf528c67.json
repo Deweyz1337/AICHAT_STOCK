@@ -1,0 +1,20 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:4757aceaf73597b12436db488b580b6d4b94fc1abac61399b5b118c2098b6490",
+    "chunk:7e252dffe219c6b06c07305dad9b0dd8b17827d5a228e76896f8ccfd47201a3e",
+    "chunk:b26bb11ce435ff840002d2502563f5ac209ba49d8cf5487fae3033d50c6be83a",
+    "page:15-15",
+    "page:16-16",
+    "page:17-17",
+    "source-file:SBG_BCTC_HN_2024_KT.pdf",
+    "urn:sha256:c52e6527c50f2f83905415a183576eeb91d9401630205431b3498e90f8acd38f",
+    "version:sha256:4c691fc0cb25012fa8ef1394394b0412e1f2a840fc79382b30f4c9b8fbc98a06"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=CÔNG TY CỔ PHẦN TẬP ĐOÀN CƠ KHÍ CÔNG NGHỆ CAO SIBA; ticker=SBG; version=sha256:4c691fc0cb25012fa8ef1394394b0412e1f2a840fc79382b30f4c9b8fbc98a06; source identity blockers absent",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "c3f2bfa6-6d56-49e1-8fec-6be4cf528c67"
+}

@@ -1,0 +1,20 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:234d0e50e26f298101acdf9b95a241a436e7ea61254cf28464d3dcbd3ff3b4bd",
+    "chunk:4a8008b4f118719992d25f7014258b536bcc59aa346c08cc32d4af95c4dd5df8",
+    "chunk:dabab67567690ed2df80458e128e4407175e4880e0588e950667c860d5925290",
+    "page:15-15",
+    "page:16-16",
+    "page:17-17",
+    "source-file:BAF_BCTC_HN_2024_KT.pdf",
+    "urn:sha256:5f08a184b6c7ec828355fa191ce40ab966f40364a8c18d50418a6497fccdc07f",
+    "version:sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=CÔNG TY CỔ PHẦN NÔNG NGHIỆP BAF VIỆT NAM; ticker=BAF; version=sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4; source identity blockers absent",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "6f44db9c-c0dc-4292-928f-c7e97f2c2ab7"
+}

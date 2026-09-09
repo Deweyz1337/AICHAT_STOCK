@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:sha256:c52e6527c50f2f83905415a183576eeb91d9401630205431b3498e90f8acd38f",
+    "version:sha256:4c691fc0cb25012fa8ef1394394b0412e1f2a840fc79382b30f4c9b8fbc98a06",
+    "source-file:SBG_BCTC_HN_2024_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User-provided DB/Markdown; approved local-development-only chatbot evaluation. No production, external redistribution or model transmission authorized.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:4c691fc0cb25012fa8ef1394394b0412e1f2a840fc79382b30f4c9b8fbc98a06"
+}

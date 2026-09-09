@@ -1,0 +1,33 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main source-reviewed issuer, ticker, disclosure and report headings: issuer=CÔNG TY CỔ PHẦN NÔNG NGHIỆP BAF VIỆT NAM; ticker=BAF; version=sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4; source identity blockers absent",
+  "plan_id": "r3-all401-reviewed-baf-2024-20260909",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User-provided DB/Markdown; approved local-development-only chatbot evaluation. No production, external redistribution or model transmission authorized.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-28T00:00:00+07:00",
+      "official_url": "urn:sha256:5f08a184b6c7ec828355fa191ce40ab966f40364a8c18d50418a6497fccdc07f",
+      "relation_sets": [
+        {
+          "chunk_ids": [
+            "4a8008b4f118719992d25f7014258b536bcc59aa346c08cc32d4af95c4dd5df8",
+            "234d0e50e26f298101acdf9b95a241a436e7ea61254cf28464d3dcbd3ff3b4bd",
+            "dabab67567690ed2df80458e128e4407175e4880e0588e950667c860d5925290"
+          ],
+          "completeness_reason": "Main independently read all selected ordered source chunks and their closing headings. Source explicitly states 22 subsidiaries at 2024-12-31; consecutive rows (1)-(22) on pages15-16, followed by section2 on page17. Current-year ownership and voting columns checked against source; do not use comparative-year values.",
+          "expected_cardinality": 22,
+          "predicate": "HAS_SUBSIDIARY",
+          "relation_reason": "Source explicitly states 22 subsidiaries at 2024-12-31; consecutive rows (1)-(22) on pages15-16, followed by section2 on page17. Current-year ownership and voting columns checked against source; do not use comparative-year values.",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "Main read disclosure chunk:98168c58d91eac0eb0bb290c40bdfdf6812a7ce4202a6b265588ef9e60b68598; explicit website publication date 2025-03-28 for the matching consolidated report. Not inferred from audit/signature date.",
+      "version_id": "sha256:d39e058842f27e423a3728e910b0f13c21ce12e99057447467f86f9fb405c2c4"
+    }
+  ],
+  "tenant_key": "public"
+}
