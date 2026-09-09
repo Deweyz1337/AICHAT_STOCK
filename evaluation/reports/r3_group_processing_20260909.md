@@ -175,3 +175,33 @@ three live smoke cases (HRC, MSB and VPD) answer through R3 with full state and
 evidence. The exact TNEX-of-MSB ownership question is unchanged. Evidence:
 output/ai_chat_eval/r3_group_fixes_subject_verified_20260909/r3_live_20260909T170054.json.
 B.AI remains disabled and has not been tested in this checkpoint.
+
+## Economical batch execution adopted
+
+Use deterministic local DB/scripts for discovery, grouping, exact matching and
+repeat checks. Reuse existing audit artifacts; do not launch another corpus
+scan or model review unless the relevant source, candidate state or policy
+changed. Apply one verified root-cause correction across its eligible batch.
+Use Luna high for necessary code/tests and bounded ambiguous-source review;
+do not repeatedly dispatch agents to inspect unchanged cases. Keep B.AI off.
+Run focused tests while iterating and the full relevant suite at integration
+boundaries. These rules reduce duplicate work, not the source-review gates.
+
+The first batch under this workflow filled missing role dates in 279 pending
+candidates, appending 297 field-level correction records. The frozen plan was
+sha256:018ce89059b60b2ea3ee1e7717ce9a67452900c874dc749bc0d6a89546a681be
+under policy r3-role-date-reconciliation-v2-lock-and-scope-guards.
+Preflight and writes occur within one transaction with row locks; tenant,
+corpus, identity, extraction and source evidence must still match the plan.
+No reviewed status, canonical entity, source publication date or release was
+changed. This is candidate repair, not approval or new publication.
+
+Evidence:
+- output/ai_chat_eval/r3_role_date_reconciliation/guarded_economy_20260909.json
+- output/ai_chat_eval/r3_role_date_reconciliation/after_economy_apply_20260909.json
+
+The post-apply all-401 scan inspected the same 9,443 role candidates and proposed
+zero remaining corrections under this rule. Thus the batch does not reappear
+as new work on a repeat run. Conflicting dates and ambiguous rows remain outside
+the automatic correction scope. Main reran all nine focused role-date tests
+successfully; the worker's integration run reported 821 tests, 3 skipped.
