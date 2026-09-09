@@ -1,0 +1,35 @@
+{
+  "schema": "ai-knowledge-r3-reviewed-mutation-manifest/v1",
+  "policy_version": "r3-all-company-pipeline-v1",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "tenant_key": "public",
+  "reviewer_id": "sol-high-independent-review-20260909",
+  "approval_id": "sol-publish-reviewed-selection-277-61-37-20260909-v4",
+  "actions": [],
+  "publish": {
+    "reviewed": true,
+    "approved": true,
+    "release_id": "r3-all401-reviewed-20260909-v4",
+    "replace_active": true,
+    "selection": {
+      "selection_fingerprint": "sha256:aaf1caf983661a7b58de459935d3660a5dcac54dc3b2cfc0e114d322eed3230d",
+      "preview_manifest_sha256": "9f6b28c817198203ac71494f490edb51445cba50d904e95c841cffea2f4fc493",
+      "immutable_release_fingerprint": "sha256:38a4454b3878f2b2ca51ca5155f49e543a4cc387a87636ad5f1c8e8908305380",
+      "candidate_count": 277,
+      "coverage_count": 61,
+      "ticker_count": 37,
+      "tickers": [
+        "ACC", "ADP", "AFX", "AGG", "ASP", "BAF", "BHN", "CHP", "DHC", "DLG",
+        "DXS", "EIB", "EVE", "FCM", "FPT", "FRT", "HRC", "HTG", "MHC", "MSB",
+        "ORS", "PC1", "QNP", "SBG", "STK", "SVT", "TBC", "TDW", "TIX", "TMS",
+        "TMT", "TNC", "TNI", "VFG", "VID", "VNG", "VPD"
+      ],
+      "source_snapshot": {
+        "active_embedding_index_id": null,
+        "document_count": 1103,
+        "r2_snapshot_fingerprint": "sha256:e8a2a9301fb744bdaf05798247ec165c1371ce670f2c9a6ff14242f17f89ff78"
+      }
+    }
+  },
+  "manifest_sha256": "1c7949939d19a1af859a143530e8ba54d48fa42dbc0de063d7e4831f6d613f03"
+}
