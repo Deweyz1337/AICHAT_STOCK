@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:40a997884826d306ed15cd2d86c47c006b9c66bb58cc57dc668741120943bfbe",
+    "page:8-8",
+    "source-file:TMT_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:3c0c7361b95144169d9123d8aa7b80fe133cbb3c46dfe225751f3091505b8e5c",
+    "version:sha256:946b4973dac7c8f365fde3a84b2fe7c1e2147276e466e6b8d8b84039ab7b88ba"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=Công ty Cổ phần ô tô TMT; ticker=TMT; disclosure_chunk=3c0c7361b95144169d9123d8aa7b80fe133cbb3c46dfe225751f3091505b8e5c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "7c50a56e-bd84-43fa-90c1-5fe7062b4642"
+}

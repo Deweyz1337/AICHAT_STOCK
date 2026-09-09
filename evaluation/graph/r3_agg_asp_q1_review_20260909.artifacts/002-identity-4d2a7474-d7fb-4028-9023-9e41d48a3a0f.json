@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:30e637fb0de19b8f255b266ff5defe4c311b0798c726d60449b787b74e673ae9",
+    "page:10-10",
+    "source-file:d014.pdf",
+    "urn:local-md:chunk:4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364",
+    "version:sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Issuer identities and each named officer were independently matched against the supplied Markdown disclosure and closed governance rosters. AGG issuer/ticker appears in disclosure chunk 4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364; ASP issuer/ticker and tax code 0303224471 appear in its source. This approves document-scoped identities only, not a global merge.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "4d2a7474-d7fb-4028-9023-9e41d48a3a0f"
+}

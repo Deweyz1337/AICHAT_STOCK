@@ -1,0 +1,61 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-adp-afx-review-20260909",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "codex-local-md-source-review",
+  "identity_reason": "Issuer names/tickers and document-scoped officers were matched directly against local disclosure and roster chunks. ADP tax code 0302066222 and AFX tax code 1600194461 are stated in those sources. This review does not merge identities globally or correct source spellings.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "User explicitly authorizes review and publication of the supplied DB for local chatbot testing. No public redistribution, production deployment or sending source documents to B.AI is authorized by this artifact.",
+  "sources": [
+    {
+      "version_id": "sha256:01c5b7122f17c380fb37fb50798782204db2d6245f36ec5df75e3ec42c4f7f59",
+      "official_url": "urn:local-md:chunk:3e8432d18fad16df35574cc3c5d8cf282ca09cf5ff9c1a67b79b8efff35616c0",
+      "official_known_as_of": "2026-04-20T23:59:59+07:00",
+      "temporal_reason": "Inspected local disclosure explicitly identifies ADP Q1 2026 financial statements and states website publication on 20/04/2026. Use end of day because disclosure time is absent. No local activation or signature timestamp is substituted; no external website verification was performed.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "176be4c523bbc908907b92c42e494fdca80665377e0019fa8ee79d0050260da9",
+          "expected_cardinality": 7,
+          "relation_reason": "Source lists Nguyen Thi Nhung (chair), Tran Buu Tri (deputy chair), Le Dinh Quang, Vo Hong Ha, Vo Thi Bich Ngoc, Nguyen Thi Minh Sau and Tong Truong Thinh (last two independent). All seven names and roles match DB read-back. Honorifics occupy a separate source column; no dates are given for these roles.",
+          "completeness_reason": "Seven literal board rows before the Ban Giam doc heading. The next page was also checked: chunk 7e3e2ffa3ab19e3c65213c9366b39f3e52f30eb16edf2eb90b2d255f3fcb4113 begins separate audit-committee, legal-representative and chief-accountant sections, not more board rows."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "176be4c523bbc908907b92c42e494fdca80665377e0019fa8ee79d0050260da9",
+          "expected_cardinality": 2,
+          "relation_reason": "The dedicated Ban Giam doc table lists Le Dinh Quang (permanent deputy general director) and Vo Hong Ha (deputy general director), matching both DB candidates. No general director is invented.",
+          "completeness_reason": "Two literal executive-table rows. Next source chunk 7e3e2ffa3ab19e3c65213c9366b39f3e52f30eb16edf2eb90b2d255f3fcb4113 starts audit committee and separately lists chief accountant, confirming no continued Ban Giam doc rows. Completeness refers to the disclosed Ban Giam doc roster."
+        }
+      ]
+    },
+    {
+      "version_id": "sha256:51a8eb86fde583fe7d37215cbcb9c8e23a63da1bc62afe5f72fc34630504682e",
+      "official_url": "urn:local-md:chunk:687d276a4a6ee0dab92b31cf28aa67aa60f5c9469ce09f5a8471f7b096e2a158",
+      "official_known_as_of": "2026-03-20T23:59:59+07:00",
+      "temporal_reason": "Local disclosure explicitly identifies AFX audited statements for the financial year ended 31 December 2025 and states website publication on 20/03/2026. Use end of disclosure day. The source URI identifies inspected Markdown, not a newly fetched PDF.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31",
+          "chunk_id": "35f33efb977d243a2afcad2440a9b105ac2ae4a9358981366696dd0e7e679e3c",
+          "expected_cardinality": 5,
+          "relation_reason": "Five source board entries match: Dang Quang Thai (chair), Tang Vu Giang, Nguyen Thu Ha, Tran Huu Dat and Hoang D.Quan (independent). The last name's exact source spelling is preserved. No explicit role dates appear.",
+          "completeness_reason": "Five literal rows in the dedicated board table before Ban Kiem soat. Supervisory board members are not counted as board members; all board candidates match the closed source roster."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31",
+          "chunk_id": "35f33efb977d243a2afcad2440a9b105ac2ae4a9358981366696dd0e7e679e3c",
+          "expected_cardinality": 4,
+          "relation_reason": "Executive table lists Tang Vu Giang (general director), Thai Minh Ngoc, Bui Trong Dan and Phung Trong Kien (deputies). Read-back verifies Dan start 2025-07-02 and Kien start 2025-12-10, exactly as stated; all four roles apply by period-end.",
+          "completeness_reason": "Four literal executive rows between the executive and legal-representative headings. Independent source names and row count match the entire candidate set, with both appointment dates retained."
+        }
+      ]
+    }
+  ]
+}

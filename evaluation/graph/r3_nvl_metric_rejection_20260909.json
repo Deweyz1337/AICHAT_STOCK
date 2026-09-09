@@ -1,0 +1,16 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "relation",
+  "target_id": "0cebfaea-95eb-4b6a-a1bd-713d729b6193",
+  "decision": "rejected",
+  "passed": false,
+  "reviewer_id": "codex-db-source-review",
+  "reason": "Dividends received is an investment movement metric, not an associate company; verified against the local NVL Q1 Markdown source.",
+  "evidence_artifacts": [
+    "local-db:tradingweb_knowledge_r2_evaluation_1103_20260829/ai_knowledge_chunks/639f533cf0fe380c886ae4275f48e4417d92e0c8c94394f7c85a5a2b977cb199"
+  ],
+  "source_version_pk": "a9e0e810-f53f-467b-bc41-ead5372f8deb",
+  "source_section": "5(d) investment movements in joint ventures and associates",
+  "scope": "local-development-only",
+  "source_modified": false
+}

@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=CÔNG TY CỔ PHẦN MHC; ticker=MHC; disclosure_chunk=49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave4-MHC-de9bd6194b04f838",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-28T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c",
+      "relation_sets": [
+        {
+          "chunk_id": "1aa713655e856e3ff3ddaed4de8f91ab487863e7603b2a571433262da8a2712d",
+          "completeness_reason": "chunk:1aa713655e856e3ff3ddaed4de8f91ab487863e7603b2a571433262da8a2712d; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Ông Lê Việt Dũng, Ông Nguyễn Đức Lợi, Ông Phạm Bá Huy; coverage has no extra candidates",
+          "expected_cardinality": 3,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "chunk:1aa713655e856e3ff3ddaed4de8f91ab487863e7603b2a571433262da8a2712d; literal_rows=3; candidates=3; names=Ông Lê Việt Dũng, Ông Nguyễn Đức Lợi, Ông Phạm Bá Huy; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c; explicit sentence contains the unique disclosure date 2025-03-28; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected the local disclosure chunk; source-stated date only, no external-site verification",
+      "version_id": "sha256:de9bd6194b04f838656ead6cab1f15e0523e18607419968bcf202df75dd84379"
+    }
+  ],
+  "tenant_key": "public"
+}

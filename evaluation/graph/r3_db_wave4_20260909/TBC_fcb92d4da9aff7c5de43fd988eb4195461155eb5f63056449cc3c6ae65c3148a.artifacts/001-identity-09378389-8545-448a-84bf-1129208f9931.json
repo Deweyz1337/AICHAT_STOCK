@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:aade97b23d87b49c3636c590e965434d98565161eea382e5f66bf1641a93e72a",
+    "page:5-5",
+    "source-file:TBC_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c",
+    "version:sha256:fcb92d4da9aff7c5de43fd988eb4195461155eb5f63056449cc3c6ae65c3148a"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=Công ty Cổ phần Thủy điện Thác Bà; ticker=TBC; disclosure_chunk=d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "09378389-8545-448a-84bf-1129208f9931"
+}

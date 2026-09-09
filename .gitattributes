@@ -1,3 +1,6 @@
 # Large source datasets required by backfill/recovery scripts.
 backend/data/fiinprox_*.jsonl filter=lfs diff=lfs merge=lfs -text
 backend/data/fiinprox_*.csv filter=lfs diff=lfs merge=lfs -text
+
+# Preserve canonical LF bytes for graph review plans and their JSON artifacts.
+evaluation/graph/**/*.json eol=lf

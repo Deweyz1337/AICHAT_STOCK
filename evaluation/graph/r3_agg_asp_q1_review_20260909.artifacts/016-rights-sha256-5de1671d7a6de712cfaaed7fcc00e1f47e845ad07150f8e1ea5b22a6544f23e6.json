@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364",
+    "version:sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6",
+    "source-file:d014.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "The user explicitly requests processing and publication of the supplied DB for local chatbot testing. No public redistribution, production use or sending source text to B.AI is approved by this review.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6"
+}

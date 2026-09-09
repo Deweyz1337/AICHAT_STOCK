@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:7aa66aaf2b3f079a8e4182ec0a7f6b80a78a84cbe760d86e2ad934fa0de1ef63",
+    "page:4-4",
+    "source-file:TMS_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:9f869a0bdf3a2b3d05ccd17ffb51eea777d2166616e16a7cb132c393a092b846",
+    "version:sha256:61a9397f154e4a3809fd9d8e93e33701dfab99d02d672ad6f7d547e6b471acd1"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=Công ty Cổ phần Transimex; ticker=TMS; disclosure_chunk=9f869a0bdf3a2b3d05ccd17ffb51eea777d2166616e16a7cb132c393a092b846; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2978fad4-7d9c-4c82-a258-18818e76b35f"
+}

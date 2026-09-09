@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:8ce955181f0e4a9592e421d11b7bf9525bb6e644829c4ef0c616ad0b0bf3b9bc",
+    "page:8-8",
+    "source-file:EIB_BCTC_HN_Q1_2026.pdf",
+    "urn:local-md:chunk:455af79740a4aba1eb55a0c57953b627e547716c88c1e80e3ba3afe1b268b012",
+    "version:sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=NGÂN HÀNG TMCP XUẤT NHẬP KHẨU VIỆT NAM; ticker=EIB; disclosure_chunk=455af79740a4aba1eb55a0c57953b627e547716c88c1e80e3ba3afe1b268b012; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "d1f113b8-4fe6-4cd3-abfd-9ee913ef4d1d"
+}

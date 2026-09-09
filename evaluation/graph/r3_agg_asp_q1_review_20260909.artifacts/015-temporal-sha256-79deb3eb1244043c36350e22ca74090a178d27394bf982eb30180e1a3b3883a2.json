@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:ca46dc51d1f56a7f0db57f29210550efeaf8026e0810b441f0fe0d2e8a4a6c32",
+    "version:sha256:79deb3eb1244043c36350e22ca74090a178d27394bf982eb30180e1a3b3883a2",
+    "source-file:d020.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-04-29T23:59:59+07:00",
+  "passed": true,
+  "reason": "Local disclosure explicitly names ASP, its separate and consolidated Q1 2026 statements, and website publication on 29/04/2026. Use end of that day because no disclosure time is specified. Local ingestion timestamps and digital-signature timestamps were not substituted for publication.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:79deb3eb1244043c36350e22ca74090a178d27394bf982eb30180e1a3b3883a2"
+}

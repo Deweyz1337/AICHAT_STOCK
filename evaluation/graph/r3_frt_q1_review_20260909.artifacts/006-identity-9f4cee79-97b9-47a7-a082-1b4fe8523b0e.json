@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+    "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf",
+    "page:4-4",
+    "source-file:FRT_BCTC_HN_Q1_2026.pdf",
+    "version:sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Document-scoped identities verified against the issuer name and the individual board/executive entries on PDF page 4 of the official Vietnamese Q1 report. No global identity merge is asserted.",
+  "reviewer_id": "local-source-review-20260909",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "9f4cee79-97b9-47a7-a082-1b4fe8523b0e"
+}

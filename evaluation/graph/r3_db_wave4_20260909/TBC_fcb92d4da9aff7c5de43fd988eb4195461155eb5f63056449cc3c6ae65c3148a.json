@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=Công ty Cổ phần Thủy điện Thác Bà; ticker=TBC; disclosure_chunk=d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave4-TBC-fcb92d4da9aff7c5",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-19T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c",
+      "relation_sets": [
+        {
+          "chunk_id": "aade97b23d87b49c3636c590e965434d98565161eea382e5f66bf1641a93e72a",
+          "completeness_reason": "chunk:aade97b23d87b49c3636c590e965434d98565161eea382e5f66bf1641a93e72a; closed_single_chunk_roster; literal_rows=4; candidates=4; exact_normalized_names=Ông Bùi Hoàng, Ông Nguyễn Mạnh Cường, Ông Nguyễn Thanh Hải, Ông Nguyễn Văn Quyền; coverage has no extra candidates",
+          "expected_cardinality": 4,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "chunk:aade97b23d87b49c3636c590e965434d98565161eea382e5f66bf1641a93e72a; literal_rows=4; candidates=4; names=Ông Bùi Hoàng, Ông Nguyễn Mạnh Cường, Ông Nguyễn Thanh Hải, Ông Nguyễn Văn Quyền; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c; explicit sentence contains the unique disclosure date 2025-03-19; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected the local disclosure chunk; source-stated date only, no external-site verification",
+      "version_id": "sha256:fcb92d4da9aff7c5de43fd988eb4195461155eb5f63056449cc3c6ae65c3148a"
+    }
+  ],
+  "tenant_key": "public"
+}

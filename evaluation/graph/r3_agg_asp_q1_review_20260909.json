@@ -1,0 +1,61 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-agg-asp-q1-review-20260909",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "codex-local-md-source-review",
+  "identity_reason": "Issuer identities and each named officer were independently matched against the supplied Markdown disclosure and closed governance rosters. AGG issuer/ticker appears in disclosure chunk 4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364; ASP issuer/ticker and tax code 0303224471 appear in its source. This approves document-scoped identities only, not a global merge.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "The user explicitly requests processing and publication of the supplied DB for local chatbot testing. No public redistribution, production use or sending source text to B.AI is approved by this review.",
+  "sources": [
+    {
+      "version_id": "sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6",
+      "official_url": "urn:local-md:chunk:4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364",
+      "official_known_as_of": "2026-04-24T23:59:59+07:00",
+      "temporal_reason": "The supplied disclosure explicitly identifies AGG Q1 2026 separate and consolidated statements and states website publication on 24/04/2026. Use end of day because no disclosure time is supplied. This is source-stated publication evidence in inspected local Markdown, not an external website check or substitution of the signature timestamp.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "30e637fb0de19b8f255b266ff5defe4c311b0798c726d60449b787b74e673ae9",
+          "expected_cardinality": 3,
+          "relation_reason": "Source board roster lists Nguyen Ba Sang as chair, Le Duy Binh as independent member, Do Le Hung as independent member and audit committee chair. All three names and roles match DB read-back; no explicit appointment or departure dates are present.",
+          "completeness_reason": "Exactly three board rows in the closed table before BAN DIEU HANH, described as members during the period and at preparation. Independent source row count matches the entire candidate group. No remuneration table was used."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "30e637fb0de19b8f255b266ff5defe4c311b0798c726d60449b787b74e673ae9",
+          "expected_cardinality": 2,
+          "relation_reason": "Source BAN DIEU HANH explicitly lists Nguyen Mai Giang as deputy general director and Nguyen Thanh Chau as chief accountant. Both names and roles match DB read-back. The source itself places the chief accountant in this roster.",
+          "completeness_reason": "Exactly two executive rows before the legal-representative heading; no other executive entries in this disclosed table. Independent source row count matches the entire candidate group."
+        }
+      ]
+    },
+    {
+      "version_id": "sha256:79deb3eb1244043c36350e22ca74090a178d27394bf982eb30180e1a3b3883a2",
+      "official_url": "urn:local-md:chunk:ca46dc51d1f56a7f0db57f29210550efeaf8026e0810b441f0fe0d2e8a4a6c32",
+      "official_known_as_of": "2026-04-29T23:59:59+07:00",
+      "temporal_reason": "Local disclosure explicitly names ASP, its separate and consolidated Q1 2026 statements, and website publication on 29/04/2026. Use end of that day because no disclosure time is specified. Local ingestion timestamps and digital-signature timestamps were not substituted for publication.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "2e81c34fc0b141f29303df3519fc6869d2b6c260b309b21dce450080f1dc6027",
+          "expected_cardinality": 5,
+          "relation_reason": "The board roster lists Tomohiko Kawamoto (chair), Kobayashi Naoki, Nitta Kazufuku (independent), Sakamoto Shinichiro and Kentaro Jimba (independent). Exact source names and roles match the DB. No explicit appointment/departure dates are given.",
+          "completeness_reason": "Exactly five board rows before the audit committee section. The two audit-committee entries are not additional board members. The source states these members served throughout the period and through preparation."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31",
+          "chunk_id": "2e81c34fc0b141f29303df3519fc6869d2b6c260b309b21dce450080f1dc6027",
+          "expected_cardinality": 3,
+          "relation_reason": "Executive table explicitly lists Kobayashi Naoki (general director), Sakamoto Shinichiro and Tran Duy Luan (deputy general directors). All names and roles match DB read-back.",
+          "completeness_reason": "Exactly three executive rows between the executive and subsequent-events headings. The source states membership throughout the period and at preparation; no additional rows or temporal changes appear in this closed roster."
+        }
+      ]
+    }
+  ]
+}

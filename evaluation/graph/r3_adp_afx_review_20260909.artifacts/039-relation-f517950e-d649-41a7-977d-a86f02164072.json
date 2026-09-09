@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:3e8432d18fad16df35574cc3c5d8cf282ca09cf5ff9c1a67b79b8efff35616c0",
+    "version:sha256:01c5b7122f17c380fb37fb50798782204db2d6245f36ec5df75e3ec42c4f7f59",
+    "source-file:d011.pdf",
+    "chunk:176be4c523bbc908907b92c42e494fdca80665377e0019fa8ee79d0050260da9",
+    "page:6-6"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Source lists Nguyen Thi Nhung (chair), Tran Buu Tri (deputy chair), Le Dinh Quang, Vo Hong Ha, Vo Thi Bich Ngoc, Nguyen Thi Minh Sau and Tong Truong Thinh (last two independent). All seven names and roles match DB read-back. Honorifics occupy a separate source column; no dates are given for these roles.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "f517950e-d649-41a7-977d-a86f02164072"
+}

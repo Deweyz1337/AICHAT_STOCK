@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364",
+    "version:sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6",
+    "source-file:d014.pdf",
+    "chunk:30e637fb0de19b8f255b266ff5defe4c311b0798c726d60449b787b74e673ae9",
+    "page:10-10"
+  ],
+  "expected_cardinality": 3,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Exactly three board rows in the closed table before BAN DIEU HANH, described as members during the period and at preparation. Independent source row count matches the entire candidate group. No remuneration table was used.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "d3d8fa47-eaac-4948-9ea0-64447e355295"
+}

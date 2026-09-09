@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:6926cae6156cd029e6799e590c24521c49c53e062a624d8e6fc44c93d2ecdc54",
+    "page:6-6",
+    "source-file:TMT_BCTC_HN_Q1_2026.pdf",
+    "urn:local-md:chunk:7fcc89dd50e05aa762d7c64b7d6c7170e2c5eb17f8c5ef8ee7516a07d133d36c",
+    "version:sha256:afffdd4c062dcd856e37c6ff8f26dcdf63acad12c4c05e3e5b9e1b5d24517072"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=CÔNG TY CỔ PHẦN Ô TÔ TMT; ticker=TMT; disclosure_chunk=7fcc89dd50e05aa762d7c64b7d6c7170e2c5eb17f8c5ef8ee7516a07d133d36c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "7c50a56e-bd84-43fa-90c1-5fe7062b4642"
+}

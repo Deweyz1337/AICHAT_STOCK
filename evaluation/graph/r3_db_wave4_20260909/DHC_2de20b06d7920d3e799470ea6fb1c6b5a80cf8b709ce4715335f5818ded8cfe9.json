@@ -1,0 +1,37 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=Công ty Cổ phần Đông Hải Bến Tre; ticker=DHC; disclosure_chunk=1247fa89fd0bfbdff99efe5eca5acaa2f7fd66a389803ca94c48c51f02661c86; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave4-DHC-2de20b06d7920d3e",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-30T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:1247fa89fd0bfbdff99efe5eca5acaa2f7fd66a389803ca94c48c51f02661c86",
+      "relation_sets": [
+        {
+          "chunk_id": "7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd",
+          "completeness_reason": "chunk:7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Dương Thành Công, Ông Lê Bá Phương, Ông Lương Văn Thành, Ông Marco Martinelli, Ông Nguyễn Thanh Nghĩa; coverage has no extra candidates",
+          "expected_cardinality": 5,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "chunk:7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd; literal_rows=5; candidates=5; names=Ông Dương Thành Công, Ông Lê Bá Phương, Ông Lương Văn Thành, Ông Marco Martinelli, Ông Nguyễn Thanh Nghĩa; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd",
+          "completeness_reason": "chunk:7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Bà Hồ Thị Song Ngọc, Ông Lê Bá Phương, Ông Lương Văn Thành; coverage has no extra candidates",
+          "expected_cardinality": 3,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "chunk:7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd; literal_rows=3; candidates=3; names=Bà Hồ Thị Song Ngọc, Ông Lê Bá Phương, Ông Lương Văn Thành; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:1247fa89fd0bfbdff99efe5eca5acaa2f7fd66a389803ca94c48c51f02661c86; explicit sentence contains the unique disclosure date 2026-03-30; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected the local disclosure chunk; source-stated date only, no external-site verification",
+      "version_id": "sha256:2de20b06d7920d3e799470ea6fb1c6b5a80cf8b709ce4715335f5818ded8cfe9"
+    }
+  ],
+  "tenant_key": "public"
+}

@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1c00350e4e7dc2f4129a0f4f217d6908b36bed8127874d397316137828356cc0",
+    "version:sha256:f05ab3b54fd22c8bec6c23367fac66f997f2429f17db74e519d6b8511e6af48d",
+    "source-file:TBC__2025-12-31__HN__annual_audited_financial_statement__e37ffa8727d2.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-03-13T23:59:59.999999+07:00",
+  "passed": true,
+  "reason": "disclosure_chunk:1c00350e4e7dc2f4129a0f4f217d6908b36bed8127874d397316137828356cc0; explicit sentence contains the unique disclosure date 2026-03-13; end-of-day +07:00; source text period and issuer/ticker agree; independently checked local disclosure, not externally verified",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:f05ab3b54fd22c8bec6c23367fac66f997f2429f17db74e519d6b8511e6af48d"
+}

@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:3e8432d18fad16df35574cc3c5d8cf282ca09cf5ff9c1a67b79b8efff35616c0",
+    "version:sha256:01c5b7122f17c380fb37fb50798782204db2d6245f36ec5df75e3ec42c4f7f59",
+    "source-file:d011.pdf",
+    "chunk:176be4c523bbc908907b92c42e494fdca80665377e0019fa8ee79d0050260da9",
+    "page:6-6"
+  ],
+  "expected_cardinality": 7,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Seven literal board rows before the Ban Giam doc heading. The next page was also checked: chunk 7e3e2ffa3ab19e3c65213c9366b39f3e52f30eb16edf2eb90b2d255f3fcb4113 begins separate audit-committee, legal-representative and chief-accountant sections, not more board rows.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "3571c0e9-674e-4351-96d9-4275cbf0b212"
+}

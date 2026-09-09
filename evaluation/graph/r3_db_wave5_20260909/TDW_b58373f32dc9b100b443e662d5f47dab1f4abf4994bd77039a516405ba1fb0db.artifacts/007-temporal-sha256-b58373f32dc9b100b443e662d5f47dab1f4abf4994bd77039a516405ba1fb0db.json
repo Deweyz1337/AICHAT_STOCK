@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:e6ecd52901de172ba96a25aa9f029fc5d5f021966cc8732baa78ae6453d746f2",
+    "version:sha256:b58373f32dc9b100b443e662d5f47dab1f4abf4994bd77039a516405ba1fb0db",
+    "source-file:TDW_BCTC_2025_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-03-30T23:59:59.999999+07:00",
+  "passed": true,
+  "reason": "disclosure_chunk:e6ecd52901de172ba96a25aa9f029fc5d5f021966cc8732baa78ae6453d746f2; explicit sentence contains the unique disclosure date 2026-03-30; end-of-day +07:00; source text period and issuer/ticker agree; independently checked local disclosure, not externally verified",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:b58373f32dc9b100b443e662d5f47dab1f4abf4994bd77039a516405ba1fb0db"
+}

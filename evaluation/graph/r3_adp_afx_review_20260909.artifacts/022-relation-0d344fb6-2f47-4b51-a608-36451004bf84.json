@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:687d276a4a6ee0dab92b31cf28aa67aa60f5c9469ce09f5a8471f7b096e2a158",
+    "version:sha256:51a8eb86fde583fe7d37215cbcb9c8e23a63da1bc62afe5f72fc34630504682e",
+    "source-file:AFX_BCTC_2025_KT.pdf",
+    "chunk:35f33efb977d243a2afcad2440a9b105ac2ae4a9358981366696dd0e7e679e3c",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Executive table lists Tang Vu Giang (general director), Thai Minh Ngoc, Bui Trong Dan and Phung Trong Kien (deputies). Read-back verifies Dan start 2025-07-02 and Kien start 2025-12-10, exactly as stated; all four roles apply by period-end.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "0d344fb6-2f47-4b51-a608-36451004bf84"
+}

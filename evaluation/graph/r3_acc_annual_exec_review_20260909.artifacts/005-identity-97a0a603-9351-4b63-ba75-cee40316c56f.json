@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:113c95817f5a70bc7fe38bb6a3680625800f89c99cd70b9efcab0622be5a8e3e",
+    "page:4-4",
+    "source-file:ACC_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:951357351d68dd4db239868eb525acc155f66db9c36723af50307c7781b3a369",
+    "version:sha256:c1201b074770eaa0b2ce99c997494908415fc10a532dd87b9f92d4f5644510fd"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Document-scoped issuer and five executive identities were matched directly against the supplied ACC annual Markdown, chunk 113c95817f5a70bc7fe38bb6a3680625800f89c99cd70b9efcab0622be5a8e3e. No cross-document or global identity merge is asserted.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "97a0a603-9351-4b63-ba75-cee40316c56f"
+}

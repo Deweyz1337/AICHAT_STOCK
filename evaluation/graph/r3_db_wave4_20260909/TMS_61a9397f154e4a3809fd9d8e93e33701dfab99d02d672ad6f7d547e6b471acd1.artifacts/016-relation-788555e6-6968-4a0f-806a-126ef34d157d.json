@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:9f869a0bdf3a2b3d05ccd17ffb51eea777d2166616e16a7cb132c393a092b846",
+    "version:sha256:61a9397f154e4a3809fd9d8e93e33701dfab99d02d672ad6f7d547e6b471acd1",
+    "source-file:TMS_BCTC_HN_2024_KT.pdf",
+    "chunk:7aa66aaf2b3f079a8e4182ec0a7f6b80a78a84cbe760d86e2ad934fa0de1ef63",
+    "page:4-4"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "chunk:7aa66aaf2b3f079a8e4182ec0a7f6b80a78a84cbe760d86e2ad934fa0de1ef63; literal_rows=7; candidates=7; names=Ông Bùi Minh Tuấn, Ông Bùi Tuấn Ngọc, Ông Charvanin Bunditkitsada, Ông Huỳnh An Trung, Ông Lê Duy Hiệp, Ông Toshiyuki Matsuda, Ông Võ Hoàng Giang; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "788555e6-6968-4a0f-806a-126ef34d157d"
+}

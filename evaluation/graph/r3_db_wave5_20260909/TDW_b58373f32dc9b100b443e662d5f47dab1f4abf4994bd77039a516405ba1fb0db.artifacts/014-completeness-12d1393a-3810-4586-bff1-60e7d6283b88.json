@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:e6ecd52901de172ba96a25aa9f029fc5d5f021966cc8732baa78ae6453d746f2",
+    "version:sha256:b58373f32dc9b100b443e662d5f47dab1f4abf4994bd77039a516405ba1fb0db",
+    "source-file:TDW_BCTC_2025_KT.pdf",
+    "chunk:7c5c0b0f66a4dbcbe966f2121be17a5ebd43cfe252b309760320e51c0b051054",
+    "page:5-5"
+  ],
+  "expected_cardinality": 5,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "chunk:7c5c0b0f66a4dbcbe966f2121be17a5ebd43cfe252b309760320e51c0b051054; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Cao Hữu Lộc, Ông Nguyễn Công Minh, Ông Nguyễn Công Thành, Ông Phạm Huỳnh Bá Đạt, Ông Trần Hưng Thành; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "12d1393a-3810-4586-bff1-60e7d6283b88"
+}

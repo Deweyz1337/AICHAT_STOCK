@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf",
+    "version:sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+    "source-file:FRT_BCTC_HN_Q1_2026.pdf",
+    "chunk:94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+    "page:4-4"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Five separate board entries match the official Q1 PDF page 4: Nguyen Bach Diep, Trinh Hoa Giang, Le Hong Viet, Hoang Trung Kien, Nguyen Dac Viet Dung; roles match each entry.",
+  "reviewer_id": "local-source-review-20260909",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "08b13e7f-6ae7-4429-b6de-5d2ab2ac5208"
+}

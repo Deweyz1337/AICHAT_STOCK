@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:2945cf5b8ff914ef1feee240cfbb5b4a17f119d4a2a2f88443692fa9bad7032f",
+    "page:9-9",
+    "source-file:EVE_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:b00dcd1e41f6432a99e25c410c38db0ab37586a8514b4e698f23dd94f473e192",
+    "version:sha256:aa5f08a4be4a70d63d21108f75633889d836fa31b34c036858883b541c6a8f77"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=Công ty cổ phần Everpia; ticker=EVE; disclosure_chunk=b00dcd1e41f6432a99e25c410c38db0ab37586a8514b4e698f23dd94f473e192; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "e46b8359-62bb-4785-9acb-97442be73ef5"
+}

@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:951357351d68dd4db239868eb525acc155f66db9c36723af50307c7781b3a369",
+    "version:sha256:c1201b074770eaa0b2ce99c997494908415fc10a532dd87b9f92d4f5644510fd",
+    "source-file:ACC_BCTC_HN_2025_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-03-30T23:59:59+07:00",
+  "passed": true,
+  "reason": "Local source disclosure chunk 951357351d68dd4db239868eb525acc155f66db9c36723af50307c7781b3a369 explicitly says the separate and consolidated 2025 statements were disclosed on the issuer website on 30/3/2026. Use end of that day because the disclosure time is unspecified. The source reference is the inspected local Markdown, not an externally fetched PDF; local ingestion timestamps and signature time were not substituted.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:c1201b074770eaa0b2ce99c997494908415fc10a532dd87b9f92d4f5644510fd"
+}

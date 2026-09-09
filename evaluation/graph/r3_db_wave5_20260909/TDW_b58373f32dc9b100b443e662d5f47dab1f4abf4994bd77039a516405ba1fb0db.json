@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=CÔNG TY CỔ PHẦN CẤP NƯỚC THỦ ĐỨC; ticker=TDW; disclosure_chunk=e6ecd52901de172ba96a25aa9f029fc5d5f021966cc8732baa78ae6453d746f2; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave5-TDW-b58373f32dc9b100",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-30T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:e6ecd52901de172ba96a25aa9f029fc5d5f021966cc8732baa78ae6453d746f2",
+      "relation_sets": [
+        {
+          "chunk_id": "7c5c0b0f66a4dbcbe966f2121be17a5ebd43cfe252b309760320e51c0b051054",
+          "completeness_reason": "chunk:7c5c0b0f66a4dbcbe966f2121be17a5ebd43cfe252b309760320e51c0b051054; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Cao Hữu Lộc, Ông Nguyễn Công Minh, Ông Nguyễn Công Thành, Ông Phạm Huỳnh Bá Đạt, Ông Trần Hưng Thành; coverage has no extra candidates",
+          "expected_cardinality": 5,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "chunk:7c5c0b0f66a4dbcbe966f2121be17a5ebd43cfe252b309760320e51c0b051054; literal_rows=5; candidates=5; names=Ông Cao Hữu Lộc, Ông Nguyễn Công Minh, Ông Nguyễn Công Thành, Ông Phạm Huỳnh Bá Đạt, Ông Trần Hưng Thành; each candidate raw_line equals one literal row; source explicitly includes chief accountant within Ban Dieu Hanh, consistent with AGG reviewed governance scope",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:e6ecd52901de172ba96a25aa9f029fc5d5f021966cc8732baa78ae6453d746f2; explicit sentence contains the unique disclosure date 2026-03-30; end-of-day +07:00; source text period and issuer/ticker agree; independently checked local disclosure, not externally verified",
+      "version_id": "sha256:b58373f32dc9b100b443e662d5f47dab1f4abf4994bd77039a516405ba1fb0db"
+    }
+  ],
+  "tenant_key": "public"
+}

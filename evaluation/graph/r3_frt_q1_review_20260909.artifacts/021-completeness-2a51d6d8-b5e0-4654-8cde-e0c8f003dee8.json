@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf",
+    "version:sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+    "source-file:FRT_BCTC_HN_Q1_2026.pdf",
+    "chunk:94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+    "page:4-4"
+  ],
+  "expected_cardinality": 5,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Closed board roster contains five entries before the executive heading. This review applies only to the Q1 roster, not annual remuneration tables.",
+  "reviewer_id": "local-source-review-20260909",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2a51d6d8-b5e0-4654-8cde-e0c8f003dee8"
+}

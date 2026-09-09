@@ -1,0 +1,25 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-acc-annual-exec-review-20260909",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "codex-local-md-source-review",
+  "identity_reason": "Document-scoped issuer and five executive identities were matched directly against the supplied ACC annual Markdown, chunk 113c95817f5a70bc7fe38bb6a3680625800f89c99cd70b9efcab0622be5a8e3e. No cross-document or global identity merge is asserted.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "User explicitly authorizes processing and publishing the supplied DB for local chatbot testing. This approval covers local test use only, not external distribution, production or sending source content to B.AI.",
+  "sources": [{
+    "version_id": "sha256:c1201b074770eaa0b2ce99c997494908415fc10a532dd87b9f92d4f5644510fd",
+    "official_url": "urn:local-md:chunk:951357351d68dd4db239868eb525acc155f66db9c36723af50307c7781b3a369",
+    "official_known_as_of": "2026-03-30T23:59:59+07:00",
+    "temporal_reason": "Local source disclosure chunk 951357351d68dd4db239868eb525acc155f66db9c36723af50307c7781b3a369 explicitly says the separate and consolidated 2025 statements were disclosed on the issuer website on 30/3/2026. Use end of that day because the disclosure time is unspecified. The source reference is the inspected local Markdown, not an externally fetched PDF; local ingestion timestamps and signature time were not substituted.",
+    "relation_sets": [{
+      "predicate": "HAS_EXECUTIVE",
+      "reporting_period_end": "2025-12-31",
+      "chunk_id": "113c95817f5a70bc7fe38bb6a3680625800f89c99cd70b9efcab0622be5a8e3e",
+      "expected_cardinality": 5,
+      "relation_reason": "Five executive entries match the source: Nguyen Trong Tung, Ngo Anh Quan, Nguyen Duc Thuan, Pham Huu Nguyen and Nguyen Thi Thuy Van. DB read-back preserves Tung start 2025-12-11, Quan end 2025-12-11 and Thuan end 2026-02-26; two deputy roles have no explicit dates.",
+      "completeness_reason": "The closed executive table has five entries between the executive heading and responsibilities heading. This is the complete disclosed annual roster including departures, not a claim all five held office at period-end; valid_from and valid_to remain necessary for time-specific answers. Board and associate sets are not approved by this review."
+    }]
+  }]
+}

@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:1aa713655e856e3ff3ddaed4de8f91ab487863e7603b2a571433262da8a2712d",
+    "page:6-6",
+    "source-file:MHC_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c",
+    "version:sha256:de9bd6194b04f838656ead6cab1f15e0523e18607419968bcf202df75dd84379"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=CÔNG TY CỔ PHẦN MHC; ticker=MHC; disclosure_chunk=49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "d643b42a-3a49-4742-905d-bea84895ca30"
+}

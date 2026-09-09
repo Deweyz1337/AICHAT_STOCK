@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf",
+    "version:sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+    "source-file:FRT_BCTC_HN_Q1_2026.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User requested local chatbot testing and publication of the supplied corpus. Approval is limited to this local development graph and public issuer disclosures; it does not authorize public redistribution.",
+  "reviewer_id": "local-source-review-20260909",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc"
+}

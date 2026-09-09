@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:455af79740a4aba1eb55a0c57953b627e547716c88c1e80e3ba3afe1b268b012",
+    "version:sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0",
+    "source-file:EIB_BCTC_HN_Q1_2026.pdf",
+    "chunk:8ce955181f0e4a9592e421d11b7bf9525bb6e644829c4ef0c616ad0b0bf3b9bc",
+    "page:8-8"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "chunk:8ce955181f0e4a9592e421d11b7bf9525bb6e644829c4ef0c616ad0b0bf3b9bc; literal_rows=5; candidates=5; names=Bà Phạm Thị Huyền Trang, Bà Đỗ Hà Phương, Ông Hoàng Thế Hưng, Ông Nguyễn Cảnh Anh, Ông Phạm Tuấn Anh; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2ea50d99-2157-4b36-8e7b-586e1f090e20"
+}

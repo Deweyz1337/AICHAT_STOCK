@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1247fa89fd0bfbdff99efe5eca5acaa2f7fd66a389803ca94c48c51f02661c86",
+    "version:sha256:2de20b06d7920d3e799470ea6fb1c6b5a80cf8b709ce4715335f5818ded8cfe9",
+    "source-file:DHC_BCTC_HN_2025_KT.pdf",
+    "chunk:7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "chunk:7b17f250463c8818c31a121728be019414e72c65363a144944330cc6b54b02fd; literal_rows=5; candidates=5; names=Ông Dương Thành Công, Ông Lê Bá Phương, Ông Lương Văn Thành, Ông Marco Martinelli, Ông Nguyễn Thanh Nghĩa; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "95e5f6e4-5aeb-4aeb-a791-a6eb3c4b1fea"
+}

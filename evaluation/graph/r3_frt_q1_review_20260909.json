@@ -1,0 +1,35 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-frt-q1-review-20260909",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "local-source-review-20260909",
+  "identity_reason": "Document-scoped identities verified against the issuer name and the individual board/executive entries on PDF page 4 of the official Vietnamese Q1 report. No global identity merge is asserted.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "User requested local chatbot testing and publication of the supplied corpus. Approval is limited to this local development graph and public issuer disclosures; it does not authorize public redistribution.",
+  "sources": [{
+    "version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc",
+    "official_url": "https://cdn.frt.vn/cms/20260428_FRT_Bao_cao_tai_chinh_hop_nhat_Q1_2026_d4254b975e.pdf",
+    "official_known_as_of": "2026-04-28T23:59:59+07:00",
+    "temporal_reason": "Official IR listing and the PDF page 1 disclosure explicitly identify publication on 28 April 2026; use end of day because no precise publication time is supplied. Handoff manifest identifies the stored source hash as Markdown, not the PDF binary. Source roster matched visually on PDF page 4.",
+    "relation_sets": [
+      {
+        "predicate": "HAS_BOARD_MEMBER",
+        "reporting_period_end": "2026-03-31",
+        "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+        "expected_cardinality": 5,
+        "relation_reason": "Five separate board entries match the official Q1 PDF page 4: Nguyen Bach Diep, Trinh Hoa Giang, Le Hong Viet, Hoang Trung Kien, Nguyen Dac Viet Dung; roles match each entry.",
+        "completeness_reason": "Closed board roster contains five entries before the executive heading. This review applies only to the Q1 roster, not annual remuneration tables."
+      },
+      {
+        "predicate": "HAS_EXECUTIVE",
+        "reporting_period_end": "2026-03-31",
+        "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+        "expected_cardinality": 4,
+        "relation_reason": "Four executive entries match the official Q1 PDF page 4: Hoang Trung Kien, Nguyen Viet Anh, Nguyen Do Quyen, Nguyen Anh Nguyen. Nguyen Anh Nguyen appointment is explicitly 02/03/2026 and must remain in candidate validity attributes.",
+        "completeness_reason": "Closed executive roster contains four entries before the responsibilities heading. All four are in office by 31 March 2026; this does not assert four members at 31 December 2025."
+      }
+    ]
+  }]
+}

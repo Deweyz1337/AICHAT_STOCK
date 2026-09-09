@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=CÔNG TY CỔ PHẦN Ô TÔ TMT; ticker=TMT; disclosure_chunk=7fcc89dd50e05aa762d7c64b7d6c7170e2c5eb17f8c5ef8ee7516a07d133d36c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave4-TMT-afffdd4c062dcd85",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-04-29T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:7fcc89dd50e05aa762d7c64b7d6c7170e2c5eb17f8c5ef8ee7516a07d133d36c",
+      "relation_sets": [
+        {
+          "chunk_id": "6926cae6156cd029e6799e590c24521c49c53e062a624d8e6fc44c93d2ecdc54",
+          "completeness_reason": "chunk:6926cae6156cd029e6799e590c24521c49c53e062a624d8e6fc44c93d2ecdc54; closed_single_chunk_roster; literal_rows=7; candidates=7; exact_normalized_names=Ông Bùi Quang Huy, Ông Bùi Quốc Công, Ông Bùi Quốc Hưng, Ông Bùi Tiến Đạt, Ông Bùi Văn Hữu, Ông Mai Tiến, Ông Vũ Đình Phóng; coverage has no extra candidates",
+          "expected_cardinality": 7,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "chunk:6926cae6156cd029e6799e590c24521c49c53e062a624d8e6fc44c93d2ecdc54; literal_rows=7; candidates=7; names=Ông Bùi Quang Huy, Ông Bùi Quốc Công, Ông Bùi Quốc Hưng, Ông Bùi Tiến Đạt, Ông Bùi Văn Hữu, Ông Mai Tiến, Ông Vũ Đình Phóng; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2026-03-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:7fcc89dd50e05aa762d7c64b7d6c7170e2c5eb17f8c5ef8ee7516a07d133d36c; explicit sentence contains the unique disclosure date 2026-04-29; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected the local disclosure chunk; source-stated date only, no external-site verification",
+      "version_id": "sha256:afffdd4c062dcd856e37c6ff8f26dcdf63acad12c4c05e3e5b9e1b5d24517072"
+    }
+  ],
+  "tenant_key": "public"
+}

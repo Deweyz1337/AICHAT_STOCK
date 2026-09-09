@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:7fcc89dd50e05aa762d7c64b7d6c7170e2c5eb17f8c5ef8ee7516a07d133d36c",
+    "version:sha256:afffdd4c062dcd856e37c6ff8f26dcdf63acad12c4c05e3e5b9e1b5d24517072",
+    "source-file:TMT_BCTC_HN_Q1_2026.pdf",
+    "chunk:6926cae6156cd029e6799e590c24521c49c53e062a624d8e6fc44c93d2ecdc54",
+    "page:6-6"
+  ],
+  "expected_cardinality": 7,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "chunk:6926cae6156cd029e6799e590c24521c49c53e062a624d8e6fc44c93d2ecdc54; closed_single_chunk_roster; literal_rows=7; candidates=7; exact_normalized_names=Ông Bùi Quang Huy, Ông Bùi Quốc Công, Ông Bùi Quốc Hưng, Ông Bùi Tiến Đạt, Ông Bùi Văn Hữu, Ông Mai Tiến, Ông Vũ Đình Phóng; coverage has no extra candidates",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "bc555e62-e2fd-4514-969e-c618f81bfa01"
+}

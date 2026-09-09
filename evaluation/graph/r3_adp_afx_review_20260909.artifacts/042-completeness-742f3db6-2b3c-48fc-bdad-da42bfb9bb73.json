@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:687d276a4a6ee0dab92b31cf28aa67aa60f5c9469ce09f5a8471f7b096e2a158",
+    "version:sha256:51a8eb86fde583fe7d37215cbcb9c8e23a63da1bc62afe5f72fc34630504682e",
+    "source-file:AFX_BCTC_2025_KT.pdf",
+    "chunk:35f33efb977d243a2afcad2440a9b105ac2ae4a9358981366696dd0e7e679e3c",
+    "page:5-5"
+  ],
+  "expected_cardinality": 4,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Four literal executive rows between the executive and legal-representative headings. Independent source names and row count match the entire candidate set, with both appointment dates retained.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "742f3db6-2b3c-48fc-bdad-da42bfb9bb73"
+}

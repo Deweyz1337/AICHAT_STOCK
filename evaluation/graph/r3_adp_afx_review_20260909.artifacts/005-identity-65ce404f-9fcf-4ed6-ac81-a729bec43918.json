@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:35f33efb977d243a2afcad2440a9b105ac2ae4a9358981366696dd0e7e679e3c",
+    "page:5-5",
+    "source-file:AFX_BCTC_2025_KT.pdf",
+    "urn:local-md:chunk:687d276a4a6ee0dab92b31cf28aa67aa60f5c9469ce09f5a8471f7b096e2a158",
+    "version:sha256:51a8eb86fde583fe7d37215cbcb9c8e23a63da1bc62afe5f72fc34630504682e"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Issuer names/tickers and document-scoped officers were matched directly against local disclosure and roster chunks. ADP tax code 0302066222 and AFX tax code 1600194461 are stated in those sources. This review does not merge identities globally or correct source spellings.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "65ce404f-9fcf-4ed6-ac81-a729bec43918"
+}

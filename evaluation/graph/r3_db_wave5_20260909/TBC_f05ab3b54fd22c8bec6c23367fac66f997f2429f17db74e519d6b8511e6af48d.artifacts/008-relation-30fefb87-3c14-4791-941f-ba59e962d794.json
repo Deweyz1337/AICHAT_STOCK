@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1c00350e4e7dc2f4129a0f4f217d6908b36bed8127874d397316137828356cc0",
+    "version:sha256:f05ab3b54fd22c8bec6c23367fac66f997f2429f17db74e519d6b8511e6af48d",
+    "source-file:TBC__2025-12-31__HN__annual_audited_financial_statement__e37ffa8727d2.pdf",
+    "chunk:53505ec1ec09a716379c9f794aae1a42e3fa74618b5fc1b4e0fb65a9cfd9832f",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "chunk:53505ec1ec09a716379c9f794aae1a42e3fa74618b5fc1b4e0fb65a9cfd9832f; literal_rows=4; candidates=4; names=Ông Bùi Hoàng, Ông Nguyễn Mạnh Cường, Ông Nguyễn Thanh Hải, Ông Nguyễn Văn Quyền; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "30fefb87-3c14-4791-941f-ba59e962d794"
+}

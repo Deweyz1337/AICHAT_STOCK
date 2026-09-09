@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:951357351d68dd4db239868eb525acc155f66db9c36723af50307c7781b3a369",
+    "version:sha256:c1201b074770eaa0b2ce99c997494908415fc10a532dd87b9f92d4f5644510fd",
+    "source-file:ACC_BCTC_HN_2025_KT.pdf",
+    "chunk:113c95817f5a70bc7fe38bb6a3680625800f89c99cd70b9efcab0622be5a8e3e",
+    "page:4-4"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Five executive entries match the source: Nguyen Trong Tung, Ngo Anh Quan, Nguyen Duc Thuan, Pham Huu Nguyen and Nguyen Thi Thuy Van. DB read-back preserves Tung start 2025-12-11, Quan end 2025-12-11 and Thuan end 2026-02-26; two deputy roles have no explicit dates.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "32860b17-093f-4670-ba22-a05952fad735"
+}

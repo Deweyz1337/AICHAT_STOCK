@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=NGÂN HÀNG TMCP XUẤT NHẬP KHẨU VIỆT NAM; ticker=EIB; disclosure_chunk=455af79740a4aba1eb55a0c57953b627e547716c88c1e80e3ba3afe1b268b012; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave4-EIB-577e9a032809834e",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-04-28T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:455af79740a4aba1eb55a0c57953b627e547716c88c1e80e3ba3afe1b268b012",
+      "relation_sets": [
+        {
+          "chunk_id": "8ce955181f0e4a9592e421d11b7bf9525bb6e644829c4ef0c616ad0b0bf3b9bc",
+          "completeness_reason": "chunk:8ce955181f0e4a9592e421d11b7bf9525bb6e644829c4ef0c616ad0b0bf3b9bc; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Bà Phạm Thị Huyền Trang, Bà Đỗ Hà Phương, Ông Hoàng Thế Hưng, Ông Nguyễn Cảnh Anh, Ông Phạm Tuấn Anh; coverage has no extra candidates",
+          "expected_cardinality": 5,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "chunk:8ce955181f0e4a9592e421d11b7bf9525bb6e644829c4ef0c616ad0b0bf3b9bc; literal_rows=5; candidates=5; names=Bà Phạm Thị Huyền Trang, Bà Đỗ Hà Phương, Ông Hoàng Thế Hưng, Ông Nguyễn Cảnh Anh, Ông Phạm Tuấn Anh; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2026-03-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:455af79740a4aba1eb55a0c57953b627e547716c88c1e80e3ba3afe1b268b012; explicit sentence contains the unique disclosure date 2026-04-28; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected the local disclosure chunk; source-stated date only, no external-site verification",
+      "version_id": "sha256:577e9a032809834e813bf199e2bc64132c9a9945731ab6cd221c595006e3c3f0"
+    }
+  ],
+  "tenant_key": "public"
+}

@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c",
+    "version:sha256:fcb92d4da9aff7c5de43fd988eb4195461155eb5f63056449cc3c6ae65c3148a",
+    "source-file:TBC_BCTC_HN_2024_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:fcb92d4da9aff7c5de43fd988eb4195461155eb5f63056449cc3c6ae65c3148a"
+}

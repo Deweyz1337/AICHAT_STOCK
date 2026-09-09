@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c",
+    "version:sha256:fcb92d4da9aff7c5de43fd988eb4195461155eb5f63056449cc3c6ae65c3148a",
+    "source-file:TBC_BCTC_HN_2024_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2025-03-19T23:59:59.999999+07:00",
+  "passed": true,
+  "reason": "disclosure_chunk:d23bc19c58809b54fff4fe1b6dd48d2d5ef9f5b90aa08a34dd3ca8d70291f51c; explicit sentence contains the unique disclosure date 2025-03-19; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected the local disclosure chunk; source-stated date only, no external-site verification",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:fcb92d4da9aff7c5de43fd988eb4195461155eb5f63056449cc3c6ae65c3148a"
+}

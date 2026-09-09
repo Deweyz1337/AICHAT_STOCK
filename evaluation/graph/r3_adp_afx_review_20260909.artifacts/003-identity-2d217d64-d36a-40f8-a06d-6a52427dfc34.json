@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:176be4c523bbc908907b92c42e494fdca80665377e0019fa8ee79d0050260da9",
+    "page:6-6",
+    "source-file:d011.pdf",
+    "urn:local-md:chunk:3e8432d18fad16df35574cc3c5d8cf282ca09cf5ff9c1a67b79b8efff35616c0",
+    "version:sha256:01c5b7122f17c380fb37fb50798782204db2d6245f36ec5df75e3ec42c4f7f59"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Issuer names/tickers and document-scoped officers were matched directly against local disclosure and roster chunks. ADP tax code 0302066222 and AFX tax code 1600194461 are stated in those sources. This review does not merge identities globally or correct source spellings.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2d217d64-d36a-40f8-a06d-6a52427dfc34"
+}

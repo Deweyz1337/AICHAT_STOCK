@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:b00dcd1e41f6432a99e25c410c38db0ab37586a8514b4e698f23dd94f473e192",
+    "version:sha256:aa5f08a4be4a70d63d21108f75633889d836fa31b34c036858883b541c6a8f77",
+    "source-file:EVE_BCTC_HN_2024_KT.pdf",
+    "chunk:2945cf5b8ff914ef1feee240cfbb5b4a17f119d4a2a2f88443692fa9bad7032f",
+    "page:9-9"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "chunk:2945cf5b8ff914ef1feee240cfbb5b4a17f119d4a2a2f88443692fa9bad7032f; literal_rows=3; candidates=3; names=Ông Cho Yong Hwan, Ông Lee Jae Eun, Ông Yu Sung Dae; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-with-independent-luna-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "b99b66df-56aa-49a1-b436-84a734cb97b8"
+}

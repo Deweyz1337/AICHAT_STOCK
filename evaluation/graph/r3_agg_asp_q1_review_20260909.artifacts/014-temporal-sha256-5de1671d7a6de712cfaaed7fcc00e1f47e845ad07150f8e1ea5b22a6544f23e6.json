@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:4ac16fd60b24fc1096a371ec47698657e03b81912ee620c5e24a886f9b45c364",
+    "version:sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6",
+    "source-file:d014.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-04-24T23:59:59+07:00",
+  "passed": true,
+  "reason": "The supplied disclosure explicitly identifies AGG Q1 2026 separate and consolidated statements and states website publication on 24/04/2026. Use end of day because no disclosure time is supplied. This is source-stated publication evidence in inspected local Markdown, not an external website check or substitution of the signature timestamp.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:5de1671d7a6de712cfaaed7fcc00e1f47e845ad07150f8e1ea5b22a6544f23e6"
+}

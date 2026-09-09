@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:ca46dc51d1f56a7f0db57f29210550efeaf8026e0810b441f0fe0d2e8a4a6c32",
+    "version:sha256:79deb3eb1244043c36350e22ca74090a178d27394bf982eb30180e1a3b3883a2",
+    "source-file:d020.pdf",
+    "chunk:2e81c34fc0b141f29303df3519fc6869d2b6c260b309b21dce450080f1dc6027",
+    "page:6-6"
+  ],
+  "expected_cardinality": 3,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Exactly three executive rows between the executive and subsequent-events headings. The source states membership throughout the period and at preparation; no additional rows or temporal changes appear in this closed roster.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "853f793d-d397-4dcf-9d06-c4e336ac4a41"
+}

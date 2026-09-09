@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:687d276a4a6ee0dab92b31cf28aa67aa60f5c9469ce09f5a8471f7b096e2a158",
+    "version:sha256:51a8eb86fde583fe7d37215cbcb9c8e23a63da1bc62afe5f72fc34630504682e",
+    "source-file:AFX_BCTC_2025_KT.pdf",
+    "chunk:35f33efb977d243a2afcad2440a9b105ac2ae4a9358981366696dd0e7e679e3c",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Five source board entries match: Dang Quang Thai (chair), Tang Vu Giang, Nguyen Thu Ha, Tran Huu Dat and Hoang D.Quan (independent). The last name's exact source spelling is preserved. No explicit role dates appear.",
+  "reviewer_id": "codex-local-md-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "167e3602-5c53-41f2-85f9-b79a0e101156"
+}

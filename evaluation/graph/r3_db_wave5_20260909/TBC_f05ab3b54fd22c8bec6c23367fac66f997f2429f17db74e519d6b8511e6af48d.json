@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=Công ty cổ phần Thủy điện Thác Bà; ticker=TBC; disclosure_chunk=1c00350e4e7dc2f4129a0f4f217d6908b36bed8127874d397316137828356cc0; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-db-reviewed-wave5-TBC-f05ab3b54fd22c8b",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-13T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:1c00350e4e7dc2f4129a0f4f217d6908b36bed8127874d397316137828356cc0",
+      "relation_sets": [
+        {
+          "chunk_id": "53505ec1ec09a716379c9f794aae1a42e3fa74618b5fc1b4e0fb65a9cfd9832f",
+          "completeness_reason": "chunk:53505ec1ec09a716379c9f794aae1a42e3fa74618b5fc1b4e0fb65a9cfd9832f; closed_single_chunk_roster; literal_rows=4; candidates=4; exact_normalized_names=Ông Bùi Hoàng, Ông Nguyễn Mạnh Cường, Ông Nguyễn Thanh Hải, Ông Nguyễn Văn Quyền; coverage has no extra candidates",
+          "expected_cardinality": 4,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "chunk:53505ec1ec09a716379c9f794aae1a42e3fa74618b5fc1b4e0fb65a9cfd9832f; literal_rows=4; candidates=4; names=Ông Bùi Hoàng, Ông Nguyễn Mạnh Cường, Ông Nguyễn Thanh Hải, Ông Nguyễn Văn Quyền; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:1c00350e4e7dc2f4129a0f4f217d6908b36bed8127874d397316137828356cc0; explicit sentence contains the unique disclosure date 2026-03-13; end-of-day +07:00; source text period and issuer/ticker agree; independently checked local disclosure, not externally verified",
+      "version_id": "sha256:f05ab3b54fd22c8bec6c23367fac66f997f2429f17db74e519d6b8511e6af48d"
+    }
+  ],
+  "tenant_key": "public"
+}
