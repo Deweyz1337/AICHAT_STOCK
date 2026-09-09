@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:d9904688182e29d4a6f9222750a7b63f3dd66897b543d5ffdec8e22e218bbd91",
+    "version:sha256:bcea02e7597f10753728ecd6322e3747cab7b424bbfa7a72d3e5c479c6841c1c",
+    "source-file:TNC_BCTC_2025_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:bcea02e7597f10753728ecd6322e3747cab7b424bbfa7a72d3e5c479c6841c1c"
+}

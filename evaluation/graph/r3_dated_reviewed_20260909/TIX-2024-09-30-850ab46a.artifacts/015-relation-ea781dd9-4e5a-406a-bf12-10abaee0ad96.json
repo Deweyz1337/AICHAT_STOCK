@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78",
+    "version:sha256:850ab46ab60dcbe41b194137531a9ea639afad9695d236c11144822d4909a375",
+    "source-file:TIX_BCTC_2024_KT.pdf",
+    "chunk:7dd4dad1d5a34c33850d1a7f2f0cc03bdbe10f79798e471a498a23c604bd1c31",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:7dd4dad1d5a34c33850d1a7f2f0cc03bdbe10f79798e471a498a23c604bd1c31; literal_rows=6; candidates=6; names=Bà Nguyễn Thị Thu Giang, Bà Trần Thị Thanh Nhàn, Ông La Ngọc Thông, Ông Nguyễn Minh Tâm, Ông Phan Ngọc Liêm, Ông Trần Quang Trường; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "ea781dd9-4e5a-406a-bf12-10abaee0ad96"
+}

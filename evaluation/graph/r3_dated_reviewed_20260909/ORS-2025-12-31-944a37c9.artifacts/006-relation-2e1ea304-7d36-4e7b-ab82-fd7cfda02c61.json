@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1db8897fdad32e1677877fbff8c879db483478a9631fd5875ea50fc1a02ce787",
+    "version:sha256:944a37c9c787b571de10ad96ffc794be37fab81f5d692cff2d40c0b6a2db9ad8",
+    "source-file:ORS_BCTC_2025_KT.pdf",
+    "chunk:1be99e3c73cb416d289ebbb4b72e391a5a0081067df547a90990c388a44f209f",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:1be99e3c73cb416d289ebbb4b72e391a5a0081067df547a90990c388a44f209f; literal_rows=2; candidates=2; names=Bà Bùi Thị Thanh Trà, Bà Đặng Sĩ Thùy Tâm; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2e1ea304-7d36-4e7b-ab82-fd7cfda02c61"
+}

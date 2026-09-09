@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c",
+    "version:sha256:745f47e667850aedf85c52b1c21d5e0fdf1ed2b40cbf4757ed5130ae69f3f70b",
+    "source-file:HTG_BCTC_HN_2025_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:745f47e667850aedf85c52b1c21d5e0fdf1ed2b40cbf4757ed5130ae69f3f70b"
+}

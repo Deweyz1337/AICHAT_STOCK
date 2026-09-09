@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:44915664c835578d5bb36c53c74500463876cf1dfdfc69667393d6758fb684d0",
+    "page:7-7",
+    "source-file:DXS_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:ee0e98d29b469f858d28abe0334e08444d3cfde488a46af534987e275c54e4f9",
+    "version:sha256:43eabb02858380e13d7989daf7b8f891c5db1b9b3c8ba13721e28055c080441e"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=Công ty Cổ phần Dịch vụ Bất động sản Đất Xanh; ticker=DXS; disclosure_chunk=ee0e98d29b469f858d28abe0334e08444d3cfde488a46af534987e275c54e4f9; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "68eb2d0c-deec-41ad-a55c-221c8ff68ab0"
+}

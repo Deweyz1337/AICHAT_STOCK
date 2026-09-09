@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:8a18ab91aced183a6f511082b8754c149c144c487e237d5630dfc32a953346dd",
+    "version:sha256:bde565d822dfa6c6fa0acbbdac71feda28494c5f63a8ef624b4cf3da49549ccf",
+    "source-file:FCM_BCTC_HN_2024_KT.pdf",
+    "chunk:b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main compared every source name and role with all stored candidates for this predicate: Phan Khắc Long; Trần Vũ Anh Tuấn; Đặng Kiện Hùng; Phạm Trung Thành; Hoàng Kim Anh. No appointment or dismissal date in these rows. Separate board, audit/supervisory and executive headings retained.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2ce0d1d0-5a93-4f06-90f8-0fb921170c28"
+}

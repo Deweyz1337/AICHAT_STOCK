@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=Công ty Cổ phần Dịch vụ Bất động sản Đất Xanh; ticker=DXS; disclosure_chunk=ee0e98d29b469f858d28abe0334e08444d3cfde488a46af534987e275c54e4f9; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-context-20260909-DXS-43eabb02858380e1",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-31T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:ee0e98d29b469f858d28abe0334e08444d3cfde488a46af534987e275c54e4f9",
+      "relation_sets": [
+        {
+          "chunk_id": "44915664c835578d5bb36c53c74500463876cf1dfdfc69667393d6758fb684d0",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:44915664c835578d5bb36c53c74500463876cf1dfdfc69667393d6758fb684d0; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Hà Đức Hiếu, Ông Nguyễn Trường Sơn, Ông Phạm Anh Khôi, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; coverage has no extra candidates",
+          "expected_cardinality": 5,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:44915664c835578d5bb36c53c74500463876cf1dfdfc69667393d6758fb684d0; literal_rows=5; candidates=5; names=Ông Hà Đức Hiếu, Ông Nguyễn Trường Sơn, Ông Phạm Anh Khôi, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "Main read exact website disclosure date and annual/quarterly period from source. disclosure_chunk:ee0e98d29b469f858d28abe0334e08444d3cfde488a46af534987e275c54e4f9; explicit sentence contains the unique disclosure date 2025-03-31; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:43eabb02858380e13d7989daf7b8f891c5db1b9b3c8ba13721e28055c080441e"
+    }
+  ],
+  "tenant_key": "public"
+}

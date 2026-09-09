@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read source disclosure and full roster chunks; issuer=CÔNG TY CỔ PHẦN KHỬ TRÙNG VIỆT NAM; ticker=VFG; disclosure_chunk=5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-all401-reviewed-vfg-2024-20260909",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-27T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c",
+      "relation_sets": [
+        {
+          "chunk_id": "bec08f484504d484c8512a0af3543a595eac47b3be81de80ea49749b27fff276",
+          "completeness_reason": "Main read opening and closing headings and complete source rows. chunk:bec08f484504d484c8512a0af3543a595eac47b3be81de80ea49749b27fff276; closed_single_chunk_roster; literal_rows=4; candidates=4; exact_normalized_names=Bà Nguyễn Bạch Tuyết, Ông Trương Công Cứ, Ông Trần Văn Dũng, Ông Đào Xuân Trọng; coverage has no extra candidates",
+          "expected_cardinality": 4,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main source-verified exact names and roles, separated governance headings. chunk:bec08f484504d484c8512a0af3543a595eac47b3be81de80ea49749b27fff276; literal_rows=4; candidates=4; names=Bà Nguyễn Bạch Tuyết, Ông Trương Công Cứ, Ông Trần Văn Dũng, Ông Đào Xuân Trọng; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c; explicit sentence contains the unique disclosure date 2025-03-27; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:8108f776dae4984f4c27662d4914d308b229654ee6b907132302cf62abac5550"
+    }
+  ],
+  "tenant_key": "public"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "d21aa775-a875-4d77-acaf-3b12587b4ab6",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main independently read the complete SVT executive roster and verified the exact Unicode-preserving name Ông Bùi Quang Khoa and source role Tổng Giám đốc. This verifies the named source participant; no canonical name overwrite or additional cross-company identity claim is made.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:f8e446535b3c9ed89b0bab8582b3fcaa2a84e5ad5618101ac8d6fc747fbe3072",
+    "urn:local-md:chunk:025bd699ab409a3b4897f650fa11bcf6b35127d30f0d275c1847b9f23689368e"
+  ]
+}

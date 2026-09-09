@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:1be99e3c73cb416d289ebbb4b72e391a5a0081067df547a90990c388a44f209f",
+    "page:5-5",
+    "source-file:ORS_BCTC_2025_KT.pdf",
+    "urn:local-md:chunk:1db8897fdad32e1677877fbff8c879db483478a9631fd5875ea50fc1a02ce787",
+    "version:sha256:944a37c9c787b571de10ad96ffc794be37fab81f5d692cff2d40c0b6a2db9ad8"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN CHỨNG KHOÁN TIÊN PHONG; ticker=ORS; disclosure_chunk=1db8897fdad32e1677877fbff8c879db483478a9631fd5875ea50fc1a02ce787; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "174bb203-a35f-408e-9929-a48bb08bb1af"
+}

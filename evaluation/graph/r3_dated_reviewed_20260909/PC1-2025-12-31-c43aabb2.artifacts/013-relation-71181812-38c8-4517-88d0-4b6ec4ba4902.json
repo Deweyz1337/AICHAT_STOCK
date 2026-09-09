@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:d2f53224be5bd7e5f8b21546a7f1fa0c152c721bd799698266f3eddc6536d81c",
+    "version:sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896",
+    "source-file:PC1_BCTC_HN_2025_KT.pdf",
+    "chunk:8003f1a0f829ce36e56c8d42735287f069567177ca76649d6e5bffcff779ce6f",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:8003f1a0f829ce36e56c8d42735287f069567177ca76649d6e5bffcff779ce6f; literal_rows=8; candidates=8; names=Ông Nguyễn Minh Đệ, Ông Nguyễn Nhật Tân, Ông Nguyễn Thế Vũ, Ông Trịnh Ngọc Anh, Ông Trịnh Quang Thành, Ông Võ Hồng Quang, Ông Vũ Ánh Dương, Ông Đặng Quốc Tưởng; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "71181812-38c8-4517-88d0-4b6ec4ba4902"
+}

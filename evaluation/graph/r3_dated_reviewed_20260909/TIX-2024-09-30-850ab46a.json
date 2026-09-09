@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN SẢN XUẤT KINH DOANH XUẤT NHẬP KHẨU DỊCH VỤ VÀ ĐẦU TƯ TÂN BÌNH; ticker=TIX; disclosure_chunk=e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-dated-20260909-TIX-850ab46ab60dcbe4",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2024-12-02T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78",
+      "relation_sets": [
+        {
+          "chunk_id": "7dd4dad1d5a34c33850d1a7f2f0cc03bdbe10f79798e471a498a23c604bd1c31",
+          "completeness_reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:7dd4dad1d5a34c33850d1a7f2f0cc03bdbe10f79798e471a498a23c604bd1c31; closed_single_chunk_roster; literal_rows=6; candidates=6; exact_normalized_names=Bà Nguyễn Thị Thu Giang, Bà Trần Thị Thanh Nhàn, Ông La Ngọc Thông, Ông Nguyễn Minh Tâm, Ông Phan Ngọc Liêm, Ông Trần Quang Trường; coverage has no extra candidates",
+          "expected_cardinality": 6,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:7dd4dad1d5a34c33850d1a7f2f0cc03bdbe10f79798e471a498a23c604bd1c31; literal_rows=6; candidates=6; names=Bà Nguyễn Thị Thu Giang, Bà Trần Thị Thanh Nhàn, Ông La Ngọc Thông, Ông Nguyễn Minh Tâm, Ông Phan Ngọc Liêm, Ông Trần Quang Trường; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-09-30"
+        }
+      ],
+      "temporal_reason": "Main read and verified explicit website publication and matching reporting period. disclosure_chunk:e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78; explicit sentence contains the unique disclosure date 2024-12-02; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:850ab46ab60dcbe41b194137531a9ea639afad9695d236c11144822d4909a375"
+    }
+  ],
+  "tenant_key": "public"
+}

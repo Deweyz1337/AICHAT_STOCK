@@ -1,0 +1,5 @@
+{"id":"R3-ALL401-BHN-BOARD-2025","question":"Hội đồng quản trị của BHN tại ngày 31/12/2025 gồm những ai?","expected_cardinality":7,"as_of":"2026-09-09","expected_route":"R3","expected_outcome":"answer_if_verified","language":"vi"}
+{"id":"R3-ALL401-BHN-EXEC-2025","question":"Ban điều hành của BHN tại ngày 31/12/2025 gồm những ai?","expected_cardinality":5,"as_of":"2026-09-09","expected_route":"R3","expected_outcome":"answer_if_verified","language":"vi"}
+{"id":"R3-ALL401-MSB-BOARD-2025","question":"Hội đồng quản trị của MSB tại ngày 31/12/2025 gồm những ai?","expected_cardinality":7,"as_of":"2026-09-09","expected_route":"R3","expected_outcome":"answer_if_verified","language":"vi"}
+{"id":"R3-ALL401-MSB-SUB-2025","question":"Công ty con TNEX của MSB tại ngày 31/12/2025 có tỷ lệ sở hữu bao nhiêu?","expected_cardinality":1,"as_of":"2026-09-09","expected_route":"R3","expected_outcome":"answer_if_verified","language":"vi"}
+{"id":"R3-ALL401-VFG-EXEC-2024","question":"Ban điều hành của VFG tại ngày 31/12/2024 gồm những ai?","expected_cardinality":4,"as_of":"2026-09-09","expected_route":"R3","expected_outcome":"answer_if_verified","language":"vi"}

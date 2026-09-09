@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=Công ty Cổ phần Sản xuất Kinh doanh Xuất Nhập khẩu Dịch vụ và Đầu tư Tân Bình; ticker=TIX; disclosure_chunk=9a2f4b612a480f5b4c75f35635aa044543b5380033aac61a5f51af024711f037; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-dated-20260909-TIX-310417c8cb8d5991",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-12-02T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:9a2f4b612a480f5b4c75f35635aa044543b5380033aac61a5f51af024711f037",
+      "relation_sets": [
+        {
+          "chunk_id": "6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8",
+          "completeness_reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Bà Lê Nguyễn Hướng Dương, Ông Nguyễn Đình Minh Triết, Ông Trần Quang Trường; coverage has no extra candidates",
+          "expected_cardinality": 3,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8; literal_rows=3; candidates=3; names=Bà Lê Nguyễn Hướng Dương, Ông Nguyễn Đình Minh Triết, Ông Trần Quang Trường; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-09-30"
+        }
+      ],
+      "temporal_reason": "Main read and verified explicit website publication and matching reporting period. disclosure_chunk:9a2f4b612a480f5b4c75f35635aa044543b5380033aac61a5f51af024711f037; explicit sentence contains the unique disclosure date 2025-12-02; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:310417c8cb8d5991cc146f08c7a78c21638770088ddcf75786e5634830e88375"
+    }
+  ],
+  "tenant_key": "public"
+}

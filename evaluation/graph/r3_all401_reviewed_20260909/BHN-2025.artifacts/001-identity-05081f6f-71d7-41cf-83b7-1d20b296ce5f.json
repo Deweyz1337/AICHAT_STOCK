@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:66ff78b76b01fdcccc876dee969827e0af1e5cfa95091a37ac883c16df802b36",
+    "page:4-4",
+    "source-file:BHN_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:1496c736c81030d00234400b39a1b24aa4520309000a20b1e8e8fb25f1d91f0c",
+    "version:sha256:9669f849bdd732cdbc2b0abbb162576a1aa712e43d4b53c9dda04cb917c060cd"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main source read: disclosure names issuer HABECO and ticker BHN; chunk66ff78b76b01fdcccc876dee969827e0af1e5cfa95091a37ac883c16df802b36 explicitly bridges registration0103025268 issued2008-06-16 to amended registration0101376672 dated2025-08-01 for the same issuer. No metadata or shared entity identity overwritten. All12 candidate names checked exactly against source.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "05081f6f-71d7-41cf-83b7-1d20b296ce5f"
+}

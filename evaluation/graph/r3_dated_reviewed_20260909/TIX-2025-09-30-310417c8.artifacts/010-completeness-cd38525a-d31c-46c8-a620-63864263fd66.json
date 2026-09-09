@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:9a2f4b612a480f5b4c75f35635aa044543b5380033aac61a5f51af024711f037",
+    "version:sha256:310417c8cb8d5991cc146f08c7a78c21638770088ddcf75786e5634830e88375",
+    "source-file:TIX_BCTC_2025_KT.pdf",
+    "chunk:6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8",
+    "page:6-6"
+  ],
+  "expected_cardinality": 3,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Bà Lê Nguyễn Hướng Dương, Ông Nguyễn Đình Minh Triết, Ông Trần Quang Trường; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "cd38525a-d31c-46c8-a620-63864263fd66"
+}

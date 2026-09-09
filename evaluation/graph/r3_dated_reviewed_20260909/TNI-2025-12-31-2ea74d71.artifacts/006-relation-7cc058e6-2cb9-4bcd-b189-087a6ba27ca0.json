@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:b6a04bb475477d34800ec188641418ff2e44b94ba13d89a75538a7e52203f080",
+    "version:sha256:2ea74d711ac23f53f7fabbda2039df8340d69ec98f351cc931a7d929ab6fa40f",
+    "source-file:TNI_BCTC_HN_2025_KT.pdf",
+    "chunk:ceeb0f74c6d96ce657de80273b193af313236065fd2eeccfca756ee225130e7b",
+    "page:4-4"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:ceeb0f74c6d96ce657de80273b193af313236065fd2eeccfca756ee225130e7b; literal_rows=2; candidates=2; names=Bà Đoàn Thị Thu Thủy, Ông Nguyễn Mạnh Lâm; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "7cc058e6-2cb9-4bcd-b189-087a6ba27ca0"
+}

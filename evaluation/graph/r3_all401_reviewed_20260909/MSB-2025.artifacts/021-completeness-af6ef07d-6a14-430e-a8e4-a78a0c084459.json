@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e",
+    "version:sha256:3c30c726b7804f306ceb09d7e0eb07bb1b79f3fe4b1d858fbfee2341a74e0983",
+    "source-file:MSB_BCTC_HN_2025_KT.pdf",
+    "chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc",
+    "page:5-5"
+  ],
+  "expected_cardinality": 7,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read opening and closing headings and complete source rows. chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc; closed_single_chunk_roster; literal_rows=7; candidates=7; exact_normalized_names=Bà Lê Thị Liên, Ông Nguyễn Hoàng An, Ông Nguyễn Hoàng Linh, Ông Trần Anh Tuấn, Ông Trần Xuân Quảng, Ông Tạ Ngọc Đa, Ông Võ Tấn Long; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "af6ef07d-6a14-430e-a8e4-a78a0c084459"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-main-source-reviewed-ghc-2025-20260909",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "pending-source-identity-review-NOT-APPROVED",
+  "identity_reason": "Main read disclosure chunk:88abdd7d09e44c1392ed41e1025d520269a81425aaf656eefe7c3b4de1b3a04a explicitly identifying GHC, Công ty Cổ phần Thủy điện Gia Lai, matching report year 2025. Main read full roster chunk:4c028fcead42a76427ac3b96990b8b076aa1b57bb343226c6f575aeadefa6626 and verified all candidate Unicode names and roles. No canonical identity overwrite.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "User-provided DB/Markdown used only for local chatbot evaluation. No public redistribution or external-model transfer inferred.",
+  "sources": [
+    {
+      "version_id": "sha256:038f43920ce543a5c1be6c9bc0c106a97808019c6927496fb23a2f4aa8933971",
+      "official_url": "urn:local-md:chunk:88abdd7d09e44c1392ed41e1025d520269a81425aaf656eefe7c3b4de1b3a04a",
+      "official_known_as_of": "2026-03-19T23:59:59.999999+07:00",
+      "temporal_reason": "Main read explicit website disclosure sentence dated 2026-03-19, same issuer and audited annual report 2025. The roster states during the year and at report preparation; same-version disclosure anchors the year even though it is not repeated in roster heading.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "expected_cardinality": 5,
+          "reporting_period_end": "2025-12-31",
+          "chunk_id": "4c028fcead42a76427ac3b96990b8b076aa1b57bb343226c6f575aeadefa6626",
+          "relation_reason": "Main compared every source name and role with all stored candidates for this predicate: Nguyễn Thái Hà; Võ Hoàng Vinh; Nguyễn Phong Phú; Phạm Thành Tuấn Anh; Lê Thái Bình. No appointment or dismissal date in these rows. Separate board, audit/supervisory and executive headings retained.",
+          "completeness_reason": "Main read complete 5-row roster under dedicated heading in chunk:4c028fcead42a76427ac3b96990b8b076aa1b57bb343226c6f575aeadefa6626, closed by the next governance/legal-representative heading. All 5 stored candidates match exact source rows and no extra candidate was observed."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "expected_cardinality": 3,
+          "reporting_period_end": "2025-12-31",
+          "chunk_id": "4c028fcead42a76427ac3b96990b8b076aa1b57bb343226c6f575aeadefa6626",
+          "relation_reason": "Main compared every source name and role with all stored candidates for this predicate: Trần Danh Bảo; Châu Tiểu Phụng; Lê Quang Quốc Dũng. No appointment or dismissal date in these rows. Separate board, audit/supervisory and executive headings retained.",
+          "completeness_reason": "Main read complete 3-row roster under dedicated heading in chunk:4c028fcead42a76427ac3b96990b8b076aa1b57bb343226c6f575aeadefa6626, closed by the next governance/legal-representative heading. All 3 stored candidates match exact source rows and no extra candidate was observed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "72372880-9122-4914-9ce1-1d1f29d36e67",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main independently verified the exact source name Ông Bùi Quang Minh in both VID and SVT 2024 rosters, with roles respectively Tổng Giám đốc and Giám đốc đầu tư phát triển. Existing authority is derived_document_name, not a personal legal identifier. This decision verifies the source-named participant for these company-scoped relations; it neither merges records nor certifies a unique real-world person across companies.",
+  "evidence_artifacts": [
+    "chunk:2667f23f56c5464bf5b6ee443186334aa2b7f51c7922285209aefa0b12e1b0ee",
+    "chunk:025bd699ab409a3b4897f650fa11bcf6b35127d30f0d275c1847b9f23689368e",
+    "chunk:b8ba302d85aae4d8329aac3dc6179fd217dbd12f4fb8d31167ba8213cc01ad4a",
+    "chunk:f8e446535b3c9ed89b0bab8582b3fcaa2a84e5ad5618101ac8d6fc747fbe3072"
+  ]
+}

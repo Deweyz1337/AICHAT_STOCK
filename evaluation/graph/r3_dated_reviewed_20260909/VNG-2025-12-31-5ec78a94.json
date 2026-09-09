@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN DU LỊCH THÀNH THÀNH CÔNG; ticker=VNG; disclosure_chunk=8c045f3fc328b6f573664bfb639f3166bd415b2c0b4f433ca24bb234bb483077; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-dated-20260909-VNG-5ec78a94af0a8c24",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-31T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:8c045f3fc328b6f573664bfb639f3166bd415b2c0b4f433ca24bb234bb483077",
+      "relation_sets": [
+        {
+          "chunk_id": "860ea8931cbd3667cbb3e47d327d7e8bb4a8c24588247da307cfa6def6a107d5",
+          "completeness_reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:860ea8931cbd3667cbb3e47d327d7e8bb4a8c24588247da307cfa6def6a107d5; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Ông Lê Đức Trí, Ông Nguyễn Quốc Việt, Ông Nguyễn Văn Học; coverage has no extra candidates",
+          "expected_cardinality": 3,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:860ea8931cbd3667cbb3e47d327d7e8bb4a8c24588247da307cfa6def6a107d5; literal_rows=3; candidates=3; names=Ông Lê Đức Trí, Ông Nguyễn Quốc Việt, Ông Nguyễn Văn Học; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "Main read and verified explicit website publication and matching reporting period. disclosure_chunk:8c045f3fc328b6f573664bfb639f3166bd415b2c0b4f433ca24bb234bb483077; explicit sentence contains the unique disclosure date 2026-03-31; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:5ec78a94af0a8c243ee1aa0e4bf6c963d21366105d38488c4371b0751a6499e1"
+    }
+  ],
+  "tenant_key": "public"
+}

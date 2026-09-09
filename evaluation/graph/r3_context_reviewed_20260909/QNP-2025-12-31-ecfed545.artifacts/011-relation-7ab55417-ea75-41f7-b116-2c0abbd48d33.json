@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:bd37bbe7741b005aa1cfde31455652651f330c00c51653f1d2c3a07c037b3921",
+    "version:sha256:ecfed54500df5ffcafd10a0bc57910eadaca1ba3717917e5993fa606a43fe21e",
+    "source-file:QNP_BCTC_HN_2025_KT.pdf",
+    "chunk:54c73b208b77c94301e0def8c197192a0ce37d8998a2423bf9e0d35d7be2c24b",
+    "page:6-6"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:54c73b208b77c94301e0def8c197192a0ce37d8998a2423bf9e0d35d7be2c24b; literal_rows=4; candidates=4; names=Ông Hồ Liên Nam, Ông Lê Hồng Quân, Ông Trần Vũ Thanh Quang, Ông Đặng Văn Hòa; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "7ab55417-ea75-41f7-b116-2c0abbd48d33"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "73309892-4c88-493d-8922-b1a73b212a97",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main independently read the complete CHP executive roster and verified the exact Unicode-preserving name Ông Lê Quý Anh Tuấn and source role Tổng Giám đốc. This verifies the named source participant; no canonical name overwrite or additional cross-company identity claim is made.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1873b74ed5d91e4d026a020672b8be4399d94d412f3e5b50b1d6934b29051c98",
+    "urn:local-md:chunk:7d7c312661294d7b455728c9560fcd1e7c4a785fd3530477b528152bae4a6f6c"
+  ]
+}

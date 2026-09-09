@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:9a2f4b612a480f5b4c75f35635aa044543b5380033aac61a5f51af024711f037",
+    "version:sha256:310417c8cb8d5991cc146f08c7a78c21638770088ddcf75786e5634830e88375",
+    "source-file:TIX_BCTC_2025_KT.pdf",
+    "chunk:6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8",
+    "page:6-6"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:6748947a16d0ca499b382cf856b08a24737838c91bd62aabc8607a9abf77e6f8; literal_rows=3; candidates=3; names=Bà Lê Nguyễn Hướng Dương, Ông Nguyễn Đình Minh Triết, Ông Trần Quang Trường; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "1380ae84-5d1c-485b-afa2-00d5e5e904b1"
+}

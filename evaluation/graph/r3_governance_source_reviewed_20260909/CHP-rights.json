@@ -1,0 +1,15 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "rights",
+  "target_id": "sha256:f45b67e3539e4cd475094e97e0ad5241ac536ae9a3721ee12ce1fccd78162950",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "User-provided DB/Markdown is approved only for local-development chatbot evaluation. No production publication, public redistribution or external-model data transfer is authorized by this gate.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1873b74ed5d91e4d026a020672b8be4399d94d412f3e5b50b1d6934b29051c98",
+    "urn:local-md:chunk:7d7c312661294d7b455728c9560fcd1e7c4a785fd3530477b528152bae4a6f6c",
+    "policy-scope:local-development-only"
+  ],
+  "access_policy_key": "approved-test"
+}

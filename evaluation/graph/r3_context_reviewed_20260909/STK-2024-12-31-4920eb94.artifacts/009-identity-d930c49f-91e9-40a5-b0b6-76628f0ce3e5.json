@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854",
+    "page:5-5",
+    "source-file:STK_BCTC_HN_2024_KT.pdf",
+    "urn:local-md:chunk:dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f",
+    "version:sha256:4920eb94d707ef2884d1dd4639aa9b6c5a30cf185cfd1093b34820946ea548b2"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=Công ty Cổ phần Sợi Thế Kỷ; ticker=STK; disclosure_chunk=dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "d930c49f-91e9-40a5-b0b6-76628f0ce3e5"
+}

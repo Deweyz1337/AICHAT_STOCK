@@ -1,0 +1,15 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "2fb7e636-d3c9-485d-960e-b3dbc76e6696",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main read disclosure issuer/ticker and source company registration paragraph for DLG: Công ty Cổ phần Tập đoàn Đức Long Gia Lai. Body registration 5900415863 matches disclosure digital identity. No canonical identity is overwritten.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:21157f222df40dc67c9f852f9949f15a511fee018bd2647d874677f7d963ae53",
+    "urn:local-md:chunk:cd6fd459da4aa894f6766dc9ff89079f0827d6ab8f14c6a0e0ae1a0966e42539",
+    "urn:local-md:chunk:725868367b31dd9d3d4ea7df0248a42d952accc23196d3b7fa1e4949e1ae7781",
+    "chunk:611c01698935e79835b51284f012eeb8bde4d1b20df4f954de6bbe1f5f33ba4c"
+  ]
+}

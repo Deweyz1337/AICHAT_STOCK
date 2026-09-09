@@ -1,0 +1,14 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "d3533815-133a-4c8a-9970-2b389a3ebecc",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main read disclosure issuer/ticker and source company registration paragraph for CHP: Công ty Cổ phần Thủy điện Miền Trung. Source explicitly links old registration 3203000503 to amended registration 0400477830. No canonical identity is overwritten.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1873b74ed5d91e4d026a020672b8be4399d94d412f3e5b50b1d6934b29051c98",
+    "urn:local-md:chunk:7d7c312661294d7b455728c9560fcd1e7c4a785fd3530477b528152bae4a6f6c",
+    "chunk:6170fee815a5f90f43b1e0c701c210bd3e7ca5d713f6302dd876489a6982b98c"
+  ]
+}

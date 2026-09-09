@@ -1,0 +1,37 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-all401-reviewed-bhn-2025-20260909",
+  "reviewer_id": "codex-main-source-review",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "User-provided DB/Markdown for local chatbot evaluation only; no external model transfer or production redistribution.",
+  "identity_reason": "Main source read: disclosure names issuer HABECO and ticker BHN; chunk66ff78b76b01fdcccc876dee969827e0af1e5cfa95091a37ac883c16df802b36 explicitly bridges registration0103025268 issued2008-06-16 to amended registration0101376672 dated2025-08-01 for the same issuer. No metadata or shared entity identity overwritten. All12 candidate names checked exactly against source.",
+  "sources": [
+    {
+      "version_id": "sha256:9669f849bdd732cdbc2b0abbb162576a1aa712e43d4b53c9dda04cb917c060cd",
+      "official_url": "urn:local-md:chunk:1496c736c81030d00234400b39a1b24aa4520309000a20b1e8e8fb25f1d91f0c",
+      "official_known_as_of": "2026-03-26T23:59:59.999999+07:00",
+      "temporal_reason": "Main read disclosure chunk1496c736c81030d00234400b39a1b24aa4520309000a20b1e8e8fb25f1d91f0c: explicit website publication2026-03-26 for consolidated annual2025. Date-only evidence represented conservatively at end of day.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "chunk_id": "66ff78b76b01fdcccc876dee969827e0af1e5cfa95091a37ac883c16df802b36",
+          "reporting_period_end": "2025-12-31",
+          "expected_cardinality": 7,
+          "relation_reason": "Main checked all 7 names/roles in dedicated HĐQT table; source states roster during year and through report preparation, no per-row departures or changes.",
+          "completeness_reason": "Dedicated HĐQT heading; exactly 7 rows, closed by next governance heading. Excludes supervisory board and legal-representative duplicate rows."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "chunk_id": "66ff78b76b01fdcccc876dee969827e0af1e5cfa95091a37ac883c16df802b36",
+          "reporting_period_end": "2025-12-31",
+          "expected_cardinality": 5,
+          "relation_reason": "Main checked all 5 names/roles in dedicated Ban Tổng Giám đốc table; source states roster during year and through report preparation, no per-row departures or changes.",
+          "completeness_reason": "Dedicated Ban Tổng Giám đốc heading; exactly 5 rows, closed by next governance heading. Excludes supervisory board and legal-representative duplicate rows."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:bec08f484504d484c8512a0af3543a595eac47b3be81de80ea49749b27fff276",
+    "page:4-4",
+    "source-file:VFG__2024-12-31__HN__annual_audited_financial_statement__2d75636c9913.pdf",
+    "urn:local-md:chunk:5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c",
+    "version:sha256:8108f776dae4984f4c27662d4914d308b229654ee6b907132302cf62abac5550"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN KHỬ TRÙNG VIỆT NAM; ticker=VFG; disclosure_chunk=5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "d46bfb12-3c85-4773-b495-e51abd8ba5a1"
+}

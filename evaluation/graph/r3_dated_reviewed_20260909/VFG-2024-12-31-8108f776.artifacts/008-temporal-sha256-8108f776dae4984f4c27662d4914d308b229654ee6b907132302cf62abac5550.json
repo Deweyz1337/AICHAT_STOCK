@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c",
+    "version:sha256:8108f776dae4984f4c27662d4914d308b229654ee6b907132302cf62abac5550",
+    "source-file:VFG__2024-12-31__HN__annual_audited_financial_statement__2d75636c9913.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2025-03-27T23:59:59.999999+07:00",
+  "passed": true,
+  "reason": "Main read and verified explicit website publication and matching reporting period. disclosure_chunk:5b1df132a50941404cade00f70c625f76d39ea21754fa589aad48a6b5f27270c; explicit sentence contains the unique disclosure date 2025-03-27; end-of-day +07:00; source text period and issuer/ticker agree",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:8108f776dae4984f4c27662d4914d308b229654ee6b907132302cf62abac5550"
+}

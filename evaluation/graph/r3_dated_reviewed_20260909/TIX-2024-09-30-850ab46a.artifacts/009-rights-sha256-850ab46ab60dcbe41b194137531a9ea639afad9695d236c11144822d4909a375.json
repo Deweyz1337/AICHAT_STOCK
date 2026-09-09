@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78",
+    "version:sha256:850ab46ab60dcbe41b194137531a9ea639afad9695d236c11144822d4909a375",
+    "source-file:TIX_BCTC_2024_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:850ab46ab60dcbe41b194137531a9ea639afad9695d236c11144822d4909a375"
+}

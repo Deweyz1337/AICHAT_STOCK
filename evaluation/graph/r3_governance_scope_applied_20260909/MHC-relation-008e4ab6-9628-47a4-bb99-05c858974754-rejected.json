@@ -1,0 +1,14 @@
+{
+  "decision": "rejected",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1aa713655e856e3ff3ddaed4de8f91ab487863e7603b2a571433262da8a2712d",
+    "urn:local-md:chunk:49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c",
+    "source-version:sha256:de9bd6194b04f838656ead6cab1f15e0523e18607419968bcf202df75dd84379"
+  ],
+  "gate": "relation",
+  "passed": false,
+  "reason": "Reject only the explicitly non-executive source role in the reviewed roster; preserve the candidate row for audit.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "008e4ab6-9628-47a4-bb99-05c858974754"
+}

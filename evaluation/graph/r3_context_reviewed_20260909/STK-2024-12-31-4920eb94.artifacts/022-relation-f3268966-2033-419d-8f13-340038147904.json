@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f",
+    "version:sha256:4920eb94d707ef2884d1dd4639aa9b6c5a30cf185cfd1093b34820946ea548b2",
+    "source-file:STK_BCTC_HN_2024_KT.pdf",
+    "chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854; literal_rows=3; candidates=3; names=Bà Nguyễn Phương Chi, Ông Phan Như Bích, Ông Đặng Triệu Hòa; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "f3268966-2033-419d-8f13-340038147904"
+}

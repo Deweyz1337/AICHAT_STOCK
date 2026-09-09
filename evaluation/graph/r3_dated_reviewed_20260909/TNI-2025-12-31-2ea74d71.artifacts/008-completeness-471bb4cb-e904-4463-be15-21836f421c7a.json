@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:b6a04bb475477d34800ec188641418ff2e44b94ba13d89a75538a7e52203f080",
+    "version:sha256:2ea74d711ac23f53f7fabbda2039df8340d69ec98f351cc931a7d929ab6fa40f",
+    "source-file:TNI_BCTC_HN_2025_KT.pdf",
+    "chunk:ceeb0f74c6d96ce657de80273b193af313236065fd2eeccfca756ee225130e7b",
+    "page:4-4"
+  ],
+  "expected_cardinality": 2,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:ceeb0f74c6d96ce657de80273b193af313236065fd2eeccfca756ee225130e7b; closed_single_chunk_roster; literal_rows=2; candidates=2; exact_normalized_names=Bà Đoàn Thị Thu Thủy, Ông Nguyễn Mạnh Lâm; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "471bb4cb-e904-4463-be15-21836f421c7a"
+}

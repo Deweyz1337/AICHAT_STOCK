@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:8a18ab91aced183a6f511082b8754c149c144c487e237d5630dfc32a953346dd",
+    "version:sha256:bde565d822dfa6c6fa0acbbdac71feda28494c5f63a8ef624b4cf3da49549ccf",
+    "source-file:FCM_BCTC_HN_2024_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2025-03-31T23:59:59.999999+07:00",
+  "passed": true,
+  "reason": "Main read explicit website disclosure sentence dated 2025-03-31, same issuer and audited annual report 2024. The roster states during the year and at report preparation; same-version disclosure anchors the year even though it is not repeated in roster heading.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:bde565d822dfa6c6fa0acbbdac71feda28494c5f63a8ef624b4cf3da49549ccf"
+}

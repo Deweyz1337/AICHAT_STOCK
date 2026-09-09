@@ -1,0 +1,37 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=CÔNG TY CỔ PHẦN DỊCH VỤ BẤT ĐỘNG SẢN ĐẤT XANH; ticker=DXS; disclosure_chunk=f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-context-20260909-DXS-503a1fa2520b07c0",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-04-29T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526",
+      "relation_sets": [
+        {
+          "chunk_id": "b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Hà Đức Hiếu, Ông Lê Đặng Quốc Hùng, Ông Nguyễn Trường Sơn, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; coverage has no extra candidates",
+          "expected_cardinality": 5,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b; literal_rows=5; candidates=5; names=Ông Hà Đức Hiếu, Ông Lê Đặng Quốc Hùng, Ông Nguyễn Trường Sơn, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b; closed_single_chunk_roster; literal_rows=2; candidates=2; exact_normalized_names=Ông Nguyễn Hoàng Đức, Ông Trần Quốc Thịnh; coverage has no extra candidates",
+          "expected_cardinality": 2,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b; literal_rows=2; candidates=2; names=Ông Nguyễn Hoàng Đức, Ông Trần Quốc Thịnh; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2026-03-31"
+        }
+      ],
+      "temporal_reason": "Main read exact website disclosure date and annual/quarterly period from source. disclosure_chunk:f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526; explicit sentence contains the unique disclosure date 2026-04-29; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595"
+    }
+  ],
+  "tenant_key": "public"
+}

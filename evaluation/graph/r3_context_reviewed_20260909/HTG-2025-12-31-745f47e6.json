@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=Tổng công ty cổ phần Dệt May Hòa Thọ; ticker=HTG; disclosure_chunk=1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-context-20260909-HTG-745f47e667850aed",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-12T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c",
+      "relation_sets": [
+        {
+          "chunk_id": "1859d2680ae2e1427e8db840c0f0bf765f80446b78b57ca032939e219e666b25",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:1859d2680ae2e1427e8db840c0f0bf765f80446b78b57ca032939e219e666b25; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Bà Trần Tường Anh, Ông Lê Quốc Ân, Ông Nguyễn Ngọc Bình, Ông Nguyễn Văn Hải, Ông Nguyễn Đức Trị; coverage has no extra candidates",
+          "expected_cardinality": 5,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:1859d2680ae2e1427e8db840c0f0bf765f80446b78b57ca032939e219e666b25; literal_rows=5; candidates=5; names=Bà Trần Tường Anh, Ông Lê Quốc Ân, Ông Nguyễn Ngọc Bình, Ông Nguyễn Văn Hải, Ông Nguyễn Đức Trị; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "Main read exact website disclosure date and annual/quarterly period from source. disclosure_chunk:1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c; explicit sentence contains the unique disclosure date 2026-03-12; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:745f47e667850aedf85c52b1c21d5e0fdf1ed2b40cbf4757ed5130ae69f3f70b"
+    }
+  ],
+  "tenant_key": "public"
+}

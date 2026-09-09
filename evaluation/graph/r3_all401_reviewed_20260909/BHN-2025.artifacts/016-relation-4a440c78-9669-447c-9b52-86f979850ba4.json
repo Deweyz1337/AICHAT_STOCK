@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1496c736c81030d00234400b39a1b24aa4520309000a20b1e8e8fb25f1d91f0c",
+    "version:sha256:9669f849bdd732cdbc2b0abbb162576a1aa712e43d4b53c9dda04cb917c060cd",
+    "source-file:BHN_BCTC_HN_2025_KT.pdf",
+    "chunk:66ff78b76b01fdcccc876dee969827e0af1e5cfa95091a37ac883c16df802b36",
+    "page:4-4"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main checked all 7 names/roles in dedicated HĐQT table; source states roster during year and through report preparation, no per-row departures or changes.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "4a440c78-9669-447c-9b52-86f979850ba4"
+}

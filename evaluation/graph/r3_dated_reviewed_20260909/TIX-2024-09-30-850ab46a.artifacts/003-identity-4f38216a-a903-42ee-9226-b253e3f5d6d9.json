@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:7dd4dad1d5a34c33850d1a7f2f0cc03bdbe10f79798e471a498a23c604bd1c31",
+    "page:5-5",
+    "source-file:TIX_BCTC_2024_KT.pdf",
+    "urn:local-md:chunk:e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78",
+    "version:sha256:850ab46ab60dcbe41b194137531a9ea639afad9695d236c11144822d4909a375"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN SẢN XUẤT KINH DOANH XUẤT NHẬP KHẨU DỊCH VỤ VÀ ĐẦU TƯ TÂN BÌNH; ticker=TIX; disclosure_chunk=e0fd23bc08c6e3fbfaa19de2475e2b1501763a566deb707253aa18294280fe78; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "4f38216a-a903-42ee-9226-b253e3f5d6d9"
+}

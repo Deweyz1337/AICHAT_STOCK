@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e",
+    "version:sha256:3c30c726b7804f306ceb09d7e0eb07bb1b79f3fe4b1d858fbfee2341a74e0983",
+    "source-file:MSB_BCTC_HN_2025_KT.pdf",
+    "chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc",
+    "page:5-5"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main source-verified exact names and roles, separated governance headings. chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc; literal_rows=7; candidates=7; names=Bà Lê Thị Liên, Ông Nguyễn Hoàng An, Ông Nguyễn Hoàng Linh, Ông Trần Anh Tuấn, Ông Trần Xuân Quảng, Ông Tạ Ngọc Đa, Ông Võ Tấn Long; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "8cde42b0-fb6d-412a-83dc-d5466616f9de"
+}

@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c",
+    "version:sha256:745f47e667850aedf85c52b1c21d5e0fdf1ed2b40cbf4757ed5130ae69f3f70b",
+    "source-file:HTG_BCTC_HN_2025_KT.pdf",
+    "chunk:1859d2680ae2e1427e8db840c0f0bf765f80446b78b57ca032939e219e666b25",
+    "page:3-3"
+  ],
+  "expected_cardinality": 5,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:1859d2680ae2e1427e8db840c0f0bf765f80446b78b57ca032939e219e666b25; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Bà Trần Tường Anh, Ông Lê Quốc Ân, Ông Nguyễn Ngọc Bình, Ông Nguyễn Văn Hải, Ông Nguyễn Đức Trị; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "14b2d2bf-aebc-4b58-bf19-326100fad852"
+}

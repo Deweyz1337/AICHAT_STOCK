@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:860ea8931cbd3667cbb3e47d327d7e8bb4a8c24588247da307cfa6def6a107d5",
+    "page:4-4",
+    "source-file:VNG_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:8c045f3fc328b6f573664bfb639f3166bd415b2c0b4f433ca24bb234bb483077",
+    "version:sha256:5ec78a94af0a8c243ee1aa0e4bf6c963d21366105d38488c4371b0751a6499e1"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN DU LỊCH THÀNH THÀNH CÔNG; ticker=VNG; disclosure_chunk=8c045f3fc328b6f573664bfb639f3166bd415b2c0b4f433ca24bb234bb483077; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "33271393-d337-4345-b1cf-c7a50f8f5c7e"
+}

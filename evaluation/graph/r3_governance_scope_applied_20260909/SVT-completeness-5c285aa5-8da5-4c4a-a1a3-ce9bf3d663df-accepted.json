@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:025bd699ab409a3b4897f650fa11bcf6b35127d30f0d275c1847b9f23689368e",
+    "urn:local-md:chunk:f8e446535b3c9ed89b0bab8582b3fcaa2a84e5ad5618101ac8d6fc747fbe3072",
+    "source-version:sha256:3facadae8c59d546ed16b77ae480181e4c05df530c091e31962c506e39609ef3"
+  ],
+  "expected_cardinality": 3,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Rebased exact source roster after 1 explicit non-executive exclusions; literal source rows retained=3; rejected candidate rows remain auditable.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "5c285aa5-8da5-4c4a-a1a3-ce9bf3d663df"
+}

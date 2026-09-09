@@ -1,0 +1,37 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read source disclosure and full roster chunks; issuer=Ngân hàng Thương mại Cổ phần Hàng Hải Việt Nam; ticker=MSB; disclosure_chunk=3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-all401-reviewed-msb-2025-20260909",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-31T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e",
+      "relation_sets": [
+        {
+          "chunk_id": "ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc",
+          "completeness_reason": "Main read opening and closing headings and complete source rows. chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc; closed_single_chunk_roster; literal_rows=7; candidates=7; exact_normalized_names=Bà Lê Thị Liên, Ông Nguyễn Hoàng An, Ông Nguyễn Hoàng Linh, Ông Trần Anh Tuấn, Ông Trần Xuân Quảng, Ông Tạ Ngọc Đa, Ông Võ Tấn Long; coverage has no extra candidates",
+          "expected_cardinality": 7,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "Main source-verified exact names and roles, separated governance headings. chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc; literal_rows=7; candidates=7; names=Bà Lê Thị Liên, Ông Nguyễn Hoàng An, Ông Nguyễn Hoàng Linh, Ông Trần Anh Tuấn, Ông Trần Xuân Quảng, Ông Tạ Ngọc Đa, Ông Võ Tấn Long; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "92c3a00cb9748f80360c83977bcc7f22538042d1f9a228863c12791031f58770",
+          "completeness_reason": "Main read opening and closing headings and complete source rows. chunk:92c3a00cb9748f80360c83977bcc7f22538042d1f9a228863c12791031f58770; closed_single_chunk_roster; literal_rows=1; candidates=1; exact_normalized_names=Công ty Tài chính TNHH MTV TNEX (\"TNEX FINANCE\"); coverage has no extra candidates",
+          "expected_cardinality": 1,
+          "predicate": "HAS_SUBSIDIARY",
+          "relation_reason": "Main source-verified exact names and roles, separated governance headings. chunk:92c3a00cb9748f80360c83977bcc7f22538042d1f9a228863c12791031f58770; literal_rows=1; candidates=1; names=Công ty Tài chính TNHH MTV TNEX (\"TNEX FINANCE\"); each candidate raw_line equals one literal row Source explicitly one TNEX subsidiary owned100%; excludes bank branches and transaction offices.",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e; explicit sentence contains the unique disclosure date 2026-03-31; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:3c30c726b7804f306ceb09d7e0eb07bb1b79f3fe4b1d858fbfee2341a74e0983"
+    }
+  ],
+  "tenant_key": "public"
+}

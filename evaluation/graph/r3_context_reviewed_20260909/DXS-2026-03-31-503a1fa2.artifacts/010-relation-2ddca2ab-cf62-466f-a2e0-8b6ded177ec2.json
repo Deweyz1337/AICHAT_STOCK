@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526",
+    "version:sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+    "source-file:DXS_BCTC_HN_Q1_2026.pdf",
+    "chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b",
+    "page:6-6"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b; literal_rows=5; candidates=5; names=Ông Hà Đức Hiếu, Ông Lê Đặng Quốc Hùng, Ông Nguyễn Trường Sơn, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "2ddca2ab-cf62-466f-a2e0-8b6ded177ec2"
+}

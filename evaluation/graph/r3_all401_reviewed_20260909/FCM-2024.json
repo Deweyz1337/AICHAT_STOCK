@@ -1,0 +1,37 @@
+{
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "plan_id": "r3-main-source-reviewed-fcm-2024-20260909",
+  "tenant_key": "public",
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "reviewer_id": "codex-main-source-review",
+  "identity_reason": "Main read disclosure chunk:8a18ab91aced183a6f511082b8754c149c144c487e237d5630dfc32a953346dd explicitly identifying FCM, Công ty Cổ phần Khoáng sản FECON, matching report year 2024. Main read full roster chunk:b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c and verified all candidate Unicode names and roles. No canonical identity overwrite.",
+  "rights_policy": "approved-test",
+  "rights_scope": "local-development-only",
+  "rights_reason": "User-provided DB/Markdown used only for local chatbot evaluation. No public redistribution or external-model transfer inferred.",
+  "sources": [
+    {
+      "version_id": "sha256:bde565d822dfa6c6fa0acbbdac71feda28494c5f63a8ef624b4cf3da49549ccf",
+      "official_url": "urn:local-md:chunk:8a18ab91aced183a6f511082b8754c149c144c487e237d5630dfc32a953346dd",
+      "official_known_as_of": "2025-03-31T23:59:59.999999+07:00",
+      "temporal_reason": "Main read explicit website disclosure sentence dated 2025-03-31, same issuer and audited annual report 2024. The roster states during the year and at report preparation; same-version disclosure anchors the year even though it is not repeated in roster heading.",
+      "relation_sets": [
+        {
+          "predicate": "HAS_BOARD_MEMBER",
+          "expected_cardinality": 5,
+          "reporting_period_end": "2024-12-31",
+          "chunk_id": "b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c",
+          "relation_reason": "Main compared every source name and role with all stored candidates for this predicate: Phan Khắc Long; Trần Vũ Anh Tuấn; Đặng Kiện Hùng; Phạm Trung Thành; Hoàng Kim Anh. No appointment or dismissal date in these rows. Separate board, audit/supervisory and executive headings retained.",
+          "completeness_reason": "Main read complete 5-row roster under dedicated heading in chunk:b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c, closed by the next governance/legal-representative heading. All 5 stored candidates match exact source rows and no extra candidate was observed."
+        },
+        {
+          "predicate": "HAS_EXECUTIVE",
+          "expected_cardinality": 3,
+          "reporting_period_end": "2024-12-31",
+          "chunk_id": "b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c",
+          "relation_reason": "Main compared every source name and role with all stored candidates for this predicate: Phạm Trung Thành; Lương Anh Kiêm; Cao Văn Thái. No appointment or dismissal date in these rows. Separate board, audit/supervisory and executive headings retained.",
+          "completeness_reason": "Main read complete 3-row roster under dedicated heading in chunk:b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c, closed by the next governance/legal-representative heading. All 3 stored candidates match exact source rows and no extra candidate was observed."
+        }
+      ]
+    }
+  ]
+}

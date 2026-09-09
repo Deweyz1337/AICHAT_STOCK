@@ -1,0 +1,37 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=Công ty Cổ phần Sợi Thế Kỷ; ticker=STK; disclosure_chunk=dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-context-20260909-STK-4920eb94d707ef28",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-10T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f",
+      "relation_sets": [
+        {
+          "chunk_id": "d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854; closed_single_chunk_roster; literal_rows=7; candidates=7; exact_normalized_names=Bà Cao Thị Quế Anh, Bà Đặng Mỹ Linh, Ông Chen Che Jen, Ông Nguyễn Quốc Hương, Ông Võ Quang Long, Ông Đặng Hướng Cường, Ông Đặng Triệu Hòa; coverage has no extra candidates",
+          "expected_cardinality": 7,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854; literal_rows=7; candidates=7; names=Bà Cao Thị Quế Anh, Bà Đặng Mỹ Linh, Ông Chen Che Jen, Ông Nguyễn Quốc Hương, Ông Võ Quang Long, Ông Đặng Hướng Cường, Ông Đặng Triệu Hòa; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Bà Nguyễn Phương Chi, Ông Phan Như Bích, Ông Đặng Triệu Hòa; coverage has no extra candidates",
+          "expected_cardinality": 3,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854; literal_rows=3; candidates=3; names=Bà Nguyễn Phương Chi, Ông Phan Như Bích, Ông Đặng Triệu Hòa; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "Main read exact website disclosure date and annual/quarterly period from source. disclosure_chunk:dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f; explicit sentence contains the unique disclosure date 2025-03-10; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:4920eb94d707ef2884d1dd4639aa9b6c5a30cf185cfd1093b34820946ea548b2"
+    }
+  ],
+  "tenant_key": "public"
+}

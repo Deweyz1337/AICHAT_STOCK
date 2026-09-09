@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526",
+    "version:sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595",
+    "source-file:DXS_BCTC_HN_Q1_2026.pdf",
+    "chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b",
+    "page:6-6"
+  ],
+  "expected_cardinality": 5,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Hà Đức Hiếu, Ông Lê Đặng Quốc Hùng, Ông Nguyễn Trường Sơn, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "1acf9bba-c9db-4d07-a5d6-ebec1f898770"
+}

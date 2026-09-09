@@ -1,0 +1,14 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "temporal",
+  "target_id": "sha256:3facadae8c59d546ed16b77ae480181e4c05df530c091e31962c506e39609ef3",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main read the explicit website publication statement for SVT, reporting period 2024-12-31; official date 2025-03-28 uses conservative Vietnam end-of-day. This is not the ingestion or digital-signature timestamp.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:f8e446535b3c9ed89b0bab8582b3fcaa2a84e5ad5618101ac8d6fc747fbe3072",
+    "urn:local-md:chunk:025bd699ab409a3b4897f650fa11bcf6b35127d30f0d275c1847b9f23689368e"
+  ],
+  "official_known_as_of": "2025-03-28T23:59:59.999999+07:00"
+}

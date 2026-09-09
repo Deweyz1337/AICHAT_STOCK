@@ -1,0 +1,15 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:d9904688182e29d4a6f9222750a7b63f3dd66897b543d5ffdec8e22e218bbd91",
+    "version:sha256:bcea02e7597f10753728ecd6322e3747cab7b424bbfa7a72d3e5c479c6841c1c",
+    "source-file:TNC_BCTC_2025_KT.pdf"
+  ],
+  "gate": "temporal",
+  "official_known_as_of": "2026-03-26T23:59:59.999999+07:00",
+  "passed": true,
+  "reason": "Main read exact website disclosure date and annual/quarterly period from source. disclosure_chunk:d9904688182e29d4a6f9222750a7b63f3dd66897b543d5ffdec8e22e218bbd91; explicit sentence contains the unique disclosure date 2026-03-26; end-of-day +07:00; source text period and issuer/ticker agree",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:bcea02e7597f10753728ecd6322e3747cab7b424bbfa7a72d3e5c479c6841c1c"
+}

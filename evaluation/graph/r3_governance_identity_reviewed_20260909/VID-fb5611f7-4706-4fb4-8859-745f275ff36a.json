@@ -1,0 +1,13 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "fb5611f7-4706-4fb4-8859-745f275ff36a",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main independently read the complete VID executive roster and verified the exact Unicode-preserving name Bà Nguyễn Thị Thu and source role Phó Tổng Giám đốc. This verifies the named source participant; no canonical name overwrite or additional cross-company identity claim is made.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:b8ba302d85aae4d8329aac3dc6179fd217dbd12f4fb8d31167ba8213cc01ad4a",
+    "urn:local-md:chunk:2667f23f56c5464bf5b6ee443186334aa2b7f51c7922285209aefa0b12e1b0ee"
+  ]
+}

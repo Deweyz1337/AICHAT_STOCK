@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:b2e8854e0e8498f70be98070e592f100a43b7cef3ebbf2ae396d314b8df75e6b",
+    "page:6-6",
+    "source-file:DXS_BCTC_HN_Q1_2026.pdf",
+    "urn:local-md:chunk:f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526",
+    "version:sha256:503a1fa2520b07c0345744f88f5a050c5329d6b8e36753a1334f05b864eaf595"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=CÔNG TY CỔ PHẦN DỊCH VỤ BẤT ĐỘNG SẢN ĐẤT XANH; ticker=DXS; disclosure_chunk=f12d6d00e1c42166f9fb1d4a614bd128c45465636b2a4fd298cd73e9d2cfc526; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "68eb2d0c-deec-41ad-a55c-221c8ff68ab0"
+}

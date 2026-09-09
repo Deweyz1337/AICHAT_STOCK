@@ -1,0 +1,14 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:7d7c312661294d7b455728c9560fcd1e7c4a785fd3530477b528152bae4a6f6c",
+    "urn:local-md:chunk:1873b74ed5d91e4d026a020672b8be4399d94d412f3e5b50b1d6934b29051c98",
+    "source-version:sha256:f45b67e3539e4cd475094e97e0ad5241ac536ae9a3721ee12ce1fccd78162950"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Accept only the remaining exact source roster rows after the reviewed non-executive exclusions.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "da707c13-e8ed-49b2-8dcb-c7e104dfb6a6"
+}

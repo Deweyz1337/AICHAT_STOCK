@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:8a18ab91aced183a6f511082b8754c149c144c487e237d5630dfc32a953346dd",
+    "version:sha256:bde565d822dfa6c6fa0acbbdac71feda28494c5f63a8ef624b4cf3da49549ccf",
+    "source-file:FCM_BCTC_HN_2024_KT.pdf",
+    "chunk:b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c",
+    "page:5-5"
+  ],
+  "expected_cardinality": 5,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read complete 5-row roster under dedicated heading in chunk:b9e94a10bf6285ae86ab4f51ee11a1bd18f761b36d0736792208c6c74e45394c, closed by the next governance/legal-representative heading. All 5 stored candidates match exact source rows and no extra candidate was observed.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "525b90df-9421-4b50-bd7c-37905b7f34e2"
+}

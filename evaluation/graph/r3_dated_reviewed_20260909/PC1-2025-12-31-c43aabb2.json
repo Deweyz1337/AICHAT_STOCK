@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=Công ty Cổ phần Tập đoàn PC1; ticker=PC1; disclosure_chunk=d2f53224be5bd7e5f8b21546a7f1fa0c152c721bd799698266f3eddc6536d81c; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-dated-20260909-PC1-c43aabb2f34defa7",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-03-31T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:d2f53224be5bd7e5f8b21546a7f1fa0c152c721bd799698266f3eddc6536d81c",
+      "relation_sets": [
+        {
+          "chunk_id": "8003f1a0f829ce36e56c8d42735287f069567177ca76649d6e5bffcff779ce6f",
+          "completeness_reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:8003f1a0f829ce36e56c8d42735287f069567177ca76649d6e5bffcff779ce6f; closed_single_chunk_roster; literal_rows=8; candidates=8; exact_normalized_names=Ông Nguyễn Minh Đệ, Ông Nguyễn Nhật Tân, Ông Nguyễn Thế Vũ, Ông Trịnh Ngọc Anh, Ông Trịnh Quang Thành, Ông Võ Hồng Quang, Ông Vũ Ánh Dương, Ông Đặng Quốc Tưởng; coverage has no extra candidates",
+          "expected_cardinality": 8,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:8003f1a0f829ce36e56c8d42735287f069567177ca76649d6e5bffcff779ce6f; literal_rows=8; candidates=8; names=Ông Nguyễn Minh Đệ, Ông Nguyễn Nhật Tân, Ông Nguyễn Thế Vũ, Ông Trịnh Ngọc Anh, Ông Trịnh Quang Thành, Ông Võ Hồng Quang, Ông Vũ Ánh Dương, Ông Đặng Quốc Tưởng; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "Main read and verified explicit website publication and matching reporting period. disclosure_chunk:d2f53224be5bd7e5f8b21546a7f1fa0c152c721bd799698266f3eddc6536d81c; explicit sentence contains the unique disclosure date 2026-03-31; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896"
+    }
+  ],
+  "tenant_key": "public"
+}

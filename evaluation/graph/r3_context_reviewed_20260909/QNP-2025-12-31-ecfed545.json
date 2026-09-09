@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=CÔNG TY CỔ PHẦN CẢNG QUY NHƠN; ticker=QNP; disclosure_chunk=bd37bbe7741b005aa1cfde31455652651f330c00c51653f1d2c3a07c037b3921; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-context-20260909-QNP-ecfed54500df5ffc",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-02-26T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:bd37bbe7741b005aa1cfde31455652651f330c00c51653f1d2c3a07c037b3921",
+      "relation_sets": [
+        {
+          "chunk_id": "54c73b208b77c94301e0def8c197192a0ce37d8998a2423bf9e0d35d7be2c24b",
+          "completeness_reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:54c73b208b77c94301e0def8c197192a0ce37d8998a2423bf9e0d35d7be2c24b; closed_single_chunk_roster; literal_rows=4; candidates=4; exact_normalized_names=Ông Hồ Liên Nam, Ông Lê Hồng Quân, Ông Trần Vũ Thanh Quang, Ông Đặng Văn Hòa; coverage has no extra candidates",
+          "expected_cardinality": 4,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main read every role/name row and separated governance headings; source bounds were cross-checked in the read-only Luna review. chunk:54c73b208b77c94301e0def8c197192a0ce37d8998a2423bf9e0d35d7be2c24b; literal_rows=4; candidates=4; names=Ông Hồ Liên Nam, Ông Lê Hồng Quân, Ông Trần Vũ Thanh Quang, Ông Đặng Văn Hòa; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "Main read exact website disclosure date and annual/quarterly period from source. disclosure_chunk:bd37bbe7741b005aa1cfde31455652651f330c00c51653f1d2c3a07c037b3921; explicit sentence contains the unique disclosure date 2026-02-26; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:ecfed54500df5ffcafd10a0bc57910eadaca1ba3717917e5993fa606a43fe21e"
+    }
+  ],
+  "tenant_key": "public"
+}

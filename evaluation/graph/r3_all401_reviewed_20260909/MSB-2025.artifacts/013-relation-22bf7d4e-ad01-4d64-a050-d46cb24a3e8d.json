@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e",
+    "version:sha256:3c30c726b7804f306ceb09d7e0eb07bb1b79f3fe4b1d858fbfee2341a74e0983",
+    "source-file:MSB_BCTC_HN_2025_KT.pdf",
+    "chunk:92c3a00cb9748f80360c83977bcc7f22538042d1f9a228863c12791031f58770",
+    "page:16-16"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "Main source-verified exact names and roles, separated governance headings. chunk:92c3a00cb9748f80360c83977bcc7f22538042d1f9a228863c12791031f58770; literal_rows=1; candidates=1; names=Công ty Tài chính TNHH MTV TNEX (\"TNEX FINANCE\"); each candidate raw_line equals one literal row Source explicitly one TNEX subsidiary owned100%; excludes bank branches and transaction offices.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "22bf7d4e-ad01-4d64-a050-d46cb24a3e8d"
+}

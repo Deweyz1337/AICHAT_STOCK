@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:1859d2680ae2e1427e8db840c0f0bf765f80446b78b57ca032939e219e666b25",
+    "page:3-3",
+    "source-file:HTG_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c",
+    "version:sha256:745f47e667850aedf85c52b1c21d5e0fdf1ed2b40cbf4757ed5130ae69f3f70b"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=Tổng công ty cổ phần Dệt May Hòa Thọ; ticker=HTG; disclosure_chunk=1214fd064b3be3ea25a5a3a74ef4996811e66b3b085b11aa3d4c59cbf3fb585c; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "29280387-9f76-4f3c-8334-5fb0095d927b"
+}

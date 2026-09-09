@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:dc9616f2f78ede641415e86ba9eea87aba876c95fc434c638c4e1892d0ec224f",
+    "version:sha256:4920eb94d707ef2884d1dd4639aa9b6c5a30cf185cfd1093b34820946ea548b2",
+    "source-file:STK_BCTC_HN_2024_KT.pdf",
+    "chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854",
+    "page:5-5"
+  ],
+  "expected_cardinality": 3,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:d8fbeaddf306076633507fb63a82fcc356ca78395c88b02c1d530e6ccafe4854; closed_single_chunk_roster; literal_rows=3; candidates=3; exact_normalized_names=Bà Nguyễn Phương Chi, Ông Phan Như Bích, Ông Đặng Triệu Hòa; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "6803ae81-9789-4dc1-9873-9767fd121612"
+}

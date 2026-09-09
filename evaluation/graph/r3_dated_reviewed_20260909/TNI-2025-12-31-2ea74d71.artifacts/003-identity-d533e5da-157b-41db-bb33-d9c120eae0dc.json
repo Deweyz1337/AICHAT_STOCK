@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:ceeb0f74c6d96ce657de80273b193af313236065fd2eeccfca756ee225130e7b",
+    "page:4-4",
+    "source-file:TNI_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:b6a04bb475477d34800ec188641418ff2e44b94ba13d89a75538a7e52203f080",
+    "version:sha256:2ea74d711ac23f53f7fabbda2039df8340d69ec98f351cc931a7d929ab6fa40f"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN TẬP ĐOÀN THÀNH NAM; ticker=TNI; disclosure_chunk=b6a04bb475477d34800ec188641418ff2e44b94ba13d89a75538a7e52203f080; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "d533e5da-157b-41db-bb33-d9c120eae0dc"
+}

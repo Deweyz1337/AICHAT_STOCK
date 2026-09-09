@@ -1,0 +1,14 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "ad141285-a89d-42e8-a1ee-af5d937fee53",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main independently read the complete MHC executive roster and verified the exact Unicode-preserving name Ông Nguyễn Đức Lợi and source role Tổng Giám đốc. This verifies the named source participant; no canonical name overwrite or additional cross-company identity claim is made.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:49dedf8a0b4c72d4e58fb0b4babd044c60905461c4a900430112e4635429849c",
+    "urn:local-md:chunk:1aa713655e856e3ff3ddaed4de8f91ab487863e7603b2a571433262da8a2712d",
+    "urn:local-md:chunk:4e864a4ace46c03287d91a5b20e83c68f6aab15bddc47e1f49880cd3475b01a5"
+  ]
+}

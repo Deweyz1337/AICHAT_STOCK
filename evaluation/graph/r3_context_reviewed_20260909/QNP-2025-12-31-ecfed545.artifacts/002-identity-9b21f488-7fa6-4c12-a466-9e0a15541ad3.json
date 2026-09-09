@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:54c73b208b77c94301e0def8c197192a0ce37d8998a2423bf9e0d35d7be2c24b",
+    "page:6-6",
+    "source-file:QNP_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:bd37bbe7741b005aa1cfde31455652651f330c00c51653f1d2c3a07c037b3921",
+    "version:sha256:ecfed54500df5ffcafd10a0bc57910eadaca1ba3717917e5993fa606a43fe21e"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main read complete issuer disclosure and source roster/company context after independent Luna review. issuer=CÔNG TY CỔ PHẦN CẢNG QUY NHƠN; ticker=QNP; disclosure_chunk=bd37bbe7741b005aa1cfde31455652651f330c00c51653f1d2c3a07c037b3921; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "9b21f488-7fa6-4c12-a466-9e0a15541ad3"
+}

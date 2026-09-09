@@ -1,0 +1,17 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:ee0e98d29b469f858d28abe0334e08444d3cfde488a46af534987e275c54e4f9",
+    "version:sha256:43eabb02858380e13d7989daf7b8f891c5db1b9b3c8ba13721e28055c080441e",
+    "source-file:DXS_BCTC_HN_2024_KT.pdf",
+    "chunk:44915664c835578d5bb36c53c74500463876cf1dfdfc69667393d6758fb684d0",
+    "page:7-7"
+  ],
+  "expected_cardinality": 5,
+  "gate": "completeness",
+  "passed": true,
+  "reason": "Main read full closed roster, independently matching the reviewed literal membership. chunk:44915664c835578d5bb36c53c74500463876cf1dfdfc69667393d6758fb684d0; closed_single_chunk_roster; literal_rows=5; candidates=5; exact_normalized_names=Ông Hà Đức Hiếu, Ông Nguyễn Trường Sơn, Ông Phạm Anh Khôi, Ông Trần Quốc Thịnh, Ông Trần Thanh Tân; coverage has no extra candidates",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "86c0ac45-594e-4ec1-8ce8-6d581744e147"
+}

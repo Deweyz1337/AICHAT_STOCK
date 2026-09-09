@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:ab846fdbbd10c47f547ccf3b2837cec0693b44f63702f61859adefd8e98c68cc",
+    "page:5-5",
+    "source-file:MSB_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e",
+    "version:sha256:3c30c726b7804f306ceb09d7e0eb07bb1b79f3fe4b1d858fbfee2341a74e0983"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read source disclosure and full roster chunks; issuer=Ngân hàng Thương mại Cổ phần Hàng Hải Việt Nam; ticker=MSB; disclosure_chunk=3959b458b0a114d2894c7e84b6f5e8281cab0d9a8e5a302bfc5a51bae7835a4e; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "07df9762-4b36-4116-9c52-81e2bbd546ed"
+}

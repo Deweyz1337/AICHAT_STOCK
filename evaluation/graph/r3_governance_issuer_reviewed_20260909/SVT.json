@@ -1,0 +1,14 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "identity",
+  "target_id": "6ed39e83-cbf0-4fb0-addc-e22dcb8a9a44",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main read disclosure issuer/ticker and source company registration paragraph for SVT: Công ty Cổ phần Công nghệ Sài Gòn Viễn Đông. Body registration 0300716891 matches disclosure digital identity and repeated company note. No canonical identity is overwritten.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:f8e446535b3c9ed89b0bab8582b3fcaa2a84e5ad5618101ac8d6fc747fbe3072",
+    "urn:local-md:chunk:025bd699ab409a3b4897f650fa11bcf6b35127d30f0d275c1847b9f23689368e",
+    "chunk:3f8f344da91382051fb884e173a693ff4a254d128f8f77d9dc73fd9dcf1d2482"
+  ]
+}

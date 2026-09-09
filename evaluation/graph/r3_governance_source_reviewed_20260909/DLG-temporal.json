@@ -1,0 +1,15 @@
+{
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "gate": "temporal",
+  "target_id": "sha256:3e5988008139f788026ea78b55c9085370ab3938d5c4c5c7ddcbf98d9b7eebc8",
+  "decision": "accepted",
+  "passed": true,
+  "reviewer_id": "codex-main-source-review",
+  "reason": "Main read the explicit website publication statement for DLG, reporting period 2025-12-31; official date 2026-03-30 uses conservative Vietnam end-of-day. This is not the ingestion or digital-signature timestamp.",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:21157f222df40dc67c9f852f9949f15a511fee018bd2647d874677f7d963ae53",
+    "urn:local-md:chunk:cd6fd459da4aa894f6766dc9ff89079f0827d6ab8f14c6a0e0ae1a0966e42539",
+    "urn:local-md:chunk:725868367b31dd9d3d4ea7df0248a42d952accc23196d3b7fa1e4949e1ae7781"
+  ],
+  "official_known_as_of": "2026-03-30T23:59:59.999999+07:00"
+}

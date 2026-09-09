@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:8003f1a0f829ce36e56c8d42735287f069567177ca76649d6e5bffcff779ce6f",
+    "page:5-5",
+    "source-file:PC1_BCTC_HN_2025_KT.pdf",
+    "urn:local-md:chunk:d2f53224be5bd7e5f8b21546a7f1fa0c152c721bd799698266f3eddc6536d81c",
+    "version:sha256:c43aabb2f34defa7bd81101530e58a822c76325bc8fa260a9703a529c0f74896"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=Công ty Cổ phần Tập đoàn PC1; ticker=PC1; disclosure_chunk=d2f53224be5bd7e5f8b21546a7f1fa0c152c721bd799698266f3eddc6536d81c; no canonical identity overwrite.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "ee15a85f-816d-4aa0-9270-126747ef00aa"
+}

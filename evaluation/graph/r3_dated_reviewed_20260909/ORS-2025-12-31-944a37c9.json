@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "Main independently read the exact roster, issuer disclosure and matching source company information. issuer=CÔNG TY CỔ PHẦN CHỨNG KHOÁN TIÊN PHONG; ticker=ORS; disclosure_chunk=1db8897fdad32e1677877fbff8c879db483478a9631fd5875ea50fc1a02ce787; no canonical identity overwrite.",
+  "plan_id": "r3-main-reviewed-dated-20260909-ORS-944a37c9c787b571",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2026-02-13T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:1db8897fdad32e1677877fbff8c879db483478a9631fd5875ea50fc1a02ce787",
+      "relation_sets": [
+        {
+          "chunk_id": "1be99e3c73cb416d289ebbb4b72e391a5a0081067df547a90990c388a44f209f",
+          "completeness_reason": "Main read all rows and closing boundary, separately from other governance bodies. chunk:1be99e3c73cb416d289ebbb4b72e391a5a0081067df547a90990c388a44f209f; closed_single_chunk_roster; literal_rows=2; candidates=2; exact_normalized_names=Bà Bùi Thị Thanh Trà, Bà Đặng Sĩ Thùy Tâm; coverage has no extra candidates",
+          "expected_cardinality": 2,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "Main compared source roles and appointment/dismissal dates with stored valid_from/valid_to. chunk:1be99e3c73cb416d289ebbb4b72e391a5a0081067df547a90990c388a44f209f; literal_rows=2; candidates=2; names=Bà Bùi Thị Thanh Trà, Bà Đặng Sĩ Thùy Tâm; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "temporal_reason": "Main read and verified explicit website publication and matching reporting period. disclosure_chunk:1db8897fdad32e1677877fbff8c879db483478a9631fd5875ea50fc1a02ce787; explicit sentence contains the unique disclosure date 2026-02-13; end-of-day +07:00; source text period and issuer/ticker agree",
+      "version_id": "sha256:944a37c9c787b571de10ad96ffc794be37fab81f5d692cff2d40c0b6a2db9ad8"
+    }
+  ],
+  "tenant_key": "public"
+}
