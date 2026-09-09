@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=CÔNG TY CỔ PHẦN CAO SU HÒA BÌNH; ticker=HRC; disclosure_chunk=daafda27b09fd8dcbdbb553cd581b59b16e27a1f49de7a4cff5c7a484b04b2ac; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-group-temporal-issuer-HRC-0c2cee3d4747671e",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-25T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:daafda27b09fd8dcbdbb553cd581b59b16e27a1f49de7a4cff5c7a484b04b2ac",
+      "relation_sets": [
+        {
+          "chunk_id": "9fb0b3a6a0b9df7103ea967b186b85a117a9a0be3447d66b40abd751bc154333",
+          "completeness_reason": "chunk:9fb0b3a6a0b9df7103ea967b186b85a117a9a0be3447d66b40abd751bc154333; closed_single_chunk_roster; literal_rows=2; candidates=2; exact_normalized_names=Ông Nguyễn Chơn Cường, Ông Vũ Quang Khải; coverage has no extra candidates",
+          "expected_cardinality": 2,
+          "predicate": "HAS_EXECUTIVE",
+          "relation_reason": "chunk:9fb0b3a6a0b9df7103ea967b186b85a117a9a0be3447d66b40abd751bc154333; literal_rows=2; candidates=2; names=Ông Nguyễn Chơn Cường, Ông Vũ Quang Khải; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:daafda27b09fd8dcbdbb553cd581b59b16e27a1f49de7a4cff5c7a484b04b2ac; explicit sentence contains the unique disclosure date 2025-03-25; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected local disclosure and roster; source-stated date, not external verification",
+      "version_id": "sha256:0c2cee3d4747671ec5400fca8a97052042cff9810c9d4faa38d59ef29bb40d38"
+    }
+  ],
+  "tenant_key": "public"
+}

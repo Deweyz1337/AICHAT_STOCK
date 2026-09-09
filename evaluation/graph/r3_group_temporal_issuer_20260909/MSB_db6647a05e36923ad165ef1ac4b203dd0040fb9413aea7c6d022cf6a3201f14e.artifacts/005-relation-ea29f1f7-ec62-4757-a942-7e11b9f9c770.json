@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1670757772419e1a61b0bddfd1450fd53922f199d8f631a5fffd7fba6f3e8f1f",
+    "version:sha256:db6647a05e36923ad165ef1ac4b203dd0040fb9413aea7c6d022cf6a3201f14e",
+    "source-file:MSB_BCTC_HN_2024_KT.pdf",
+    "chunk:7cdd8b083de9793e39f5abfcfa084be554b4fa869d6e3af70d7b015c58b7bcc7",
+    "page:16-16"
+  ],
+  "gate": "relation",
+  "passed": true,
+  "reason": "chunk:7cdd8b083de9793e39f5abfcfa084be554b4fa869d6e3af70d7b015c58b7bcc7; literal_rows=1; candidates=1; names=Công ty Tài chính TNHH MTV TNEX (\"TNEX FINANCE\"); each candidate raw_line equals one literal row",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "ea29f1f7-ec62-4757-a942-7e11b9f9c770"
+}

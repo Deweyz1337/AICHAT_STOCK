@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=Ngân hàng Thương mại Cổ phần Hàng Hải Việt Nam; ticker=MSB; disclosure_chunk=1670757772419e1a61b0bddfd1450fd53922f199d8f631a5fffd7fba6f3e8f1f; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-group-temporal-issuer-MSB-db6647a05e36923a",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-31T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:1670757772419e1a61b0bddfd1450fd53922f199d8f631a5fffd7fba6f3e8f1f",
+      "relation_sets": [
+        {
+          "chunk_id": "7cdd8b083de9793e39f5abfcfa084be554b4fa869d6e3af70d7b015c58b7bcc7",
+          "completeness_reason": "chunk:7cdd8b083de9793e39f5abfcfa084be554b4fa869d6e3af70d7b015c58b7bcc7; closed_single_chunk_roster; literal_rows=1; candidates=1; exact_normalized_names=Công ty Tài chính TNHH MTV TNEX (\"TNEX FINANCE\"); coverage has no extra candidates",
+          "expected_cardinality": 1,
+          "predicate": "HAS_SUBSIDIARY",
+          "relation_reason": "chunk:7cdd8b083de9793e39f5abfcfa084be554b4fa869d6e3af70d7b015c58b7bcc7; literal_rows=1; candidates=1; names=Công ty Tài chính TNHH MTV TNEX (\"TNEX FINANCE\"); each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:1670757772419e1a61b0bddfd1450fd53922f199d8f631a5fffd7fba6f3e8f1f; explicit sentence contains the unique disclosure date 2025-03-31; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected local disclosure and roster; source-stated date, not external verification",
+      "version_id": "sha256:db6647a05e36923ad165ef1ac4b203dd0040fb9413aea7c6d022cf6a3201f14e"
+    }
+  ],
+  "tenant_key": "public"
+}

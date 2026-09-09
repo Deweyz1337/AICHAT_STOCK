@@ -1,0 +1,29 @@
+{
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "identity_reason": "issuer=CÔNG TY CỔ PHẦN PHÁT TRIỂN ĐIỆN LỰC VIỆT NAM; ticker=VPD; disclosure_chunk=05e592168495e71ba8af724f33de8d53d241b8ff071133077b5684e679e3bb28; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "plan_id": "r3-group-temporal-issuer-VPD-e2cb4732f504c35f",
+  "reviewer_id": "codex-main-source-review",
+  "rights_policy": "approved-test",
+  "rights_reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "rights_scope": "local-development-only",
+  "schema": "ai-knowledge-graph-review-plan/v1",
+  "sources": [
+    {
+      "official_known_as_of": "2025-03-28T23:59:59.999999+07:00",
+      "official_url": "urn:local-md:chunk:05e592168495e71ba8af724f33de8d53d241b8ff071133077b5684e679e3bb28",
+      "relation_sets": [
+        {
+          "chunk_id": "948648ba89575a4eaaf22eba32b848b41d91c058ea43efa5436a0ac2c13fba3e",
+          "completeness_reason": "chunk:948648ba89575a4eaaf22eba32b848b41d91c058ea43efa5436a0ac2c13fba3e; closed_single_chunk_roster; literal_rows=8; candidates=8; exact_normalized_names=Ông Naruomi Samejima, Ông Nguyễn Hoàng Đạo, Ông Nguyễn Loãn, Ông Nguyễn Đăng Khương, Ông Ngô Quốc Huy, Ông Trần Văn Được, Ông Yoshiyuki Ueda, Ông Đỗ Đức Hùng; coverage has no extra candidates",
+          "expected_cardinality": 8,
+          "predicate": "HAS_BOARD_MEMBER",
+          "relation_reason": "chunk:948648ba89575a4eaaf22eba32b848b41d91c058ea43efa5436a0ac2c13fba3e; literal_rows=8; candidates=8; names=Ông Naruomi Samejima, Ông Nguyễn Hoàng Đạo, Ông Nguyễn Loãn, Ông Nguyễn Đăng Khương, Ông Ngô Quốc Huy, Ông Trần Văn Được, Ông Yoshiyuki Ueda, Ông Đỗ Đức Hùng; each candidate raw_line equals one literal row",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "temporal_reason": "disclosure_chunk:05e592168495e71ba8af724f33de8d53d241b8ff071133077b5684e679e3bb28; explicit sentence contains the unique disclosure date 2025-03-28; end-of-day +07:00; source text period and issuer/ticker agree; main independently inspected local disclosure and roster; source-stated date, not external verification",
+      "version_id": "sha256:e2cb4732f504c35fa4bb37a8c71f30dde9e717388f2ecd362618e168a7dcbfe9"
+    }
+  ],
+  "tenant_key": "public"
+}

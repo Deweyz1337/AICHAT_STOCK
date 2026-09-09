@@ -1,0 +1,16 @@
+{
+  "access_policy_key": "approved-test",
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "urn:local-md:chunk:1670757772419e1a61b0bddfd1450fd53922f199d8f631a5fffd7fba6f3e8f1f",
+    "version:sha256:db6647a05e36923ad165ef1ac4b203dd0040fb9413aea7c6d022cf6a3201f14e",
+    "source-file:MSB_BCTC_HN_2024_KT.pdf",
+    "policy-scope:local-development-only"
+  ],
+  "gate": "rights",
+  "passed": true,
+  "reason": "User explicitly authorized approved-test for local-development-only review artifacts; no public redistribution approval is inferred.",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "sha256:db6647a05e36923ad165ef1ac4b203dd0040fb9413aea7c6d022cf6a3201f14e"
+}

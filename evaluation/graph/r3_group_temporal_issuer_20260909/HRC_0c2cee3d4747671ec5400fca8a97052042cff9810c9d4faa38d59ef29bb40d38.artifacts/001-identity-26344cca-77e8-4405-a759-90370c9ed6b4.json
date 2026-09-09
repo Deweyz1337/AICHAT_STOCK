@@ -1,0 +1,16 @@
+{
+  "decision": "accepted",
+  "evidence_artifacts": [
+    "chunk:9fb0b3a6a0b9df7103ea967b186b85a117a9a0be3447d66b40abd751bc154333",
+    "page:4-4",
+    "source-file:HRC_BCTC_2024_KT.pdf",
+    "urn:local-md:chunk:daafda27b09fd8dcbdbb553cd581b59b16e27a1f49de7a4cff5c7a484b04b2ac",
+    "version:sha256:0c2cee3d4747671ec5400fca8a97052042cff9810c9d4faa38d59ef29bb40d38"
+  ],
+  "gate": "identity",
+  "passed": true,
+  "reason": "issuer=CÔNG TY CỔ PHẦN CAO SU HÒA BÌNH; ticker=HRC; disclosure_chunk=daafda27b09fd8dcbdbb553cd581b59b16e27a1f49de7a4cff5c7a484b04b2ac; source metadata company_name and ticker match the same Markdown source; no identity warnings",
+  "reviewer_id": "codex-main-source-review",
+  "schema": "ai-knowledge-graph-gate-review/v1",
+  "target_id": "26344cca-77e8-4405-a759-90370c9ed6b4"
+}
