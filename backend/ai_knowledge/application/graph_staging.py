@@ -39,6 +39,7 @@ _VI_DATE_RE = re.compile(
 _TEMPORAL_CLAUSE_RE = re.compile(r"(?:<br\s*/?>|\||;|,|\n)", re.IGNORECASE)
 _PARENTHETICAL_RE = re.compile(r"\(([^()]*)\)")
 _MARKDOWN_EMPHASIS_RE = re.compile(r"^(?:\*\*|__)(.+?)(?:\*\*|__)$")
+_SINGLE_MARKDOWN_EMPHASIS_RE = re.compile(r"^\*(?!\*)(.+?)(?<!\*)\*\s*$")
 _ORGANIZATION_FOOTNOTE_RE = re.compile(
     r"\s*(?:\*+\s*)?\((?:i{1,4}|iv|v|vi{0,3}|thuyet\s+minh.+?)\)\s*\**$",
     re.IGNORECASE,
@@ -114,8 +115,6 @@ def _section_predicate(heading: str) -> tuple[str, str] | None:
     if "cong ty lien ket" in value or "cong ty lien doanh" in value:
         return HAS_ASSOCIATE, "organization"
     if "cong ty con" in value:
-        return HAS_SUBSIDIARY, "organization"
-    if any(term in value for term in ("co cau to chuc", "cau truc doanh nghiep", "cau truc tap doan")):
         return HAS_SUBSIDIARY, "organization"
     return None
 
@@ -283,6 +282,89 @@ def _table_spec(cells: list[str], object_type: str) -> _TableSpec | None:
         # name column only from that explicit header shape; arbitrary tables
         # must not default to their first cell.
         return _TableSpec(name_index=0, organization_name_evidence_required=True)
+    return None
+
+
+def _organization_scope_marker(line: str) -> tuple[str, str | None] | None:
+    """Recognize organization-table labels that are not Markdown headings.
+
+    Financial-report exports commonly use one-star emphasis for labels such as
+    ``*Danh sách các công ty liên kết:*`` and prose labels for branch tables.
+    Without handling those labels, the previous organization scope leaked into
+    the next table and turned associates or branches into subsidiaries.
+    """
+
+    stripped = line.strip()
+    emphasized = _SINGLE_MARKDOWN_EMPHASIS_RE.match(stripped)
+    value = emphasized.group(1).strip() if emphasized else stripped
+    folded = fold_text(value)
+    if not emphasized and not any(
+        folded.startswith(prefix)
+        for prefix in (
+            "thong tin ve cong ty",
+            "thong tin chi tiet ve cong ty",
+            "danh sach cac cong ty",
+            "danh sach cong ty",
+        )
+    ):
+        return None
+    if "cong ty lien ket" in folded or "cong ty lien doanh" in folded:
+        return HAS_ASSOCIATE, None
+    if "cong ty con gian tiep" in folded or "so huu gian tiep" in folded:
+        return HAS_SUBSIDIARY, "indirect"
+    if "cong ty con truc tiep" in folded or "so huu truc tiep" in folded:
+        return HAS_SUBSIDIARY, "direct"
+    if "cong ty con" in folded:
+        return HAS_SUBSIDIARY, None
+    return None
+
+
+def _is_organization_scope_boundary(line: str) -> bool:
+    folded = fold_text(line)
+    return any(
+        phrase in folded
+        for phrase in (
+            "thong tin ve cac chi nhanh",
+            "thong tin ve chi nhanh",
+            "danh sach cac chi nhanh",
+            "thong tin ve cac van phong dai dien",
+            "danh sach cac van phong dai dien",
+        )
+    )
+
+
+def organization_source_scope(*, content: str, raw_line: str = "", candidate_name: str = "") -> str | None:
+    """Return the nearest explicit organization-table scope for a source row.
+
+    This is evidence classification only.  It does not approve a candidate or
+    infer a relationship when a source scope is absent.
+    """
+
+    lines = content.splitlines()
+    target = str(raw_line or "").strip()
+    if not target or "\n" in target or "\r" in target:
+        return None
+    matching_indexes = [index for index, line in enumerate(lines) if line.strip() == target]
+    if len(matching_indexes) != 1:
+        return None
+    row_index = matching_indexes[0]
+    for index in range(row_index, -1, -1):
+        line = lines[index]
+        if _is_organization_scope_boundary(line):
+            return "branch"
+        folded_line = fold_text(line)
+        if "ten cong ty lien ket" in folded_line or "ten cong ty lien doanh" in folded_line:
+            return "associate"
+        if "ten cong ty con" in folded_line:
+            return "subsidiary"
+        marker = _organization_scope_marker(line)
+        if marker is not None:
+            return "associate" if marker[0] == HAS_ASSOCIATE else "subsidiary"
+        heading = _HEADING_RE.match(line.strip())
+        if heading:
+            return None
+        if _plain_heading(line):
+            return None
     return None
 
 
@@ -582,6 +664,13 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
     rows: list[ExtractedRelationRow] = []
     for raw_line in content.splitlines():
         line = raw_line.strip()
+        if _is_organization_scope_boundary(line):
+            current = None
+            table_spec = None
+            matrix_predicate = None
+            relation_scope = None
+            last_person_row_index = None
+            continue
         heading = _HEADING_RE.match(line)
         if heading:
             heading_text = heading.group(1)
@@ -593,6 +682,17 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                 else "direct" if current and "truc tiep" in fold_text(heading_text)
                 else None
             )
+            last_person_row_index = None
+            continue
+        organization_marker = _organization_scope_marker(line)
+        if organization_marker is not None and (
+            _SINGLE_MARKDOWN_EMPHASIS_RE.match(line)
+            or "|" not in line
+        ):
+            current = (organization_marker[0], "organization")
+            table_spec = None
+            matrix_predicate = None
+            relation_scope = organization_marker[1]
             last_person_row_index = None
             continue
         emphasized = _MARKDOWN_EMPHASIS_RE.match(line)
@@ -681,6 +781,31 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
             # A continuation is valid only on the immediately following line;
             # unrelated text, rows, and blank lines must break the association.
             last_person_row_index = None
+        if current is None and len(cells) >= 2:
+            group = _organization_group(cells, raw_line)
+            if group is not None:
+                current = (group[0], "organization")
+                table_spec = None
+                matrix_predicate = None
+                relation_scope = group[1]
+                continue
+            header_text = " ".join(fold_text(cell) for cell in cells)
+            if "ten cong ty lien ket" in header_text or "ten cong ty lien doanh" in header_text:
+                current = (HAS_ASSOCIATE, "organization")
+                table_spec = _table_spec(cells, "organization")
+                matrix_predicate = None
+                relation_scope = None
+                continue
+            if "ten cong ty con" in header_text:
+                current = (HAS_SUBSIDIARY, "organization")
+                table_spec = _table_spec(cells, "organization")
+                matrix_predicate = None
+                relation_scope = (
+                    "indirect" if "gian tiep" in header_text
+                    else "direct" if "truc tiep" in header_text
+                    else None
+                )
+                continue
         if len(cells) == 2:
             matrix_label = fold_text(cells[0])
             inline_predicate = (
