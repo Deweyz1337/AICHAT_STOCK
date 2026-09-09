@@ -26,7 +26,7 @@ ALLOWED_PREDICATES = frozenset(
     }
 )
 
-_HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
+_HEADING_RE = re.compile(r"^#{1,6}\s*(.+?)\s*$")
 _TABLE_SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
 _FINANCIAL_YEAR_HEADER_RE = re.compile(r"^(?:nam\s+)?20\d{2}$")
 _SPACE_RE = re.compile(r"\s+")
@@ -36,6 +36,8 @@ _VI_DATE_RE = re.compile(
     r"ngay\s+(?P<day>\d{1,2})\s+thang\s+(?P<month>\d{1,2})\s+nam\s+(?P<year>20\d{2})",
     re.IGNORECASE,
 )
+_TEMPORAL_CLAUSE_RE = re.compile(r"(?:<br\s*/?>|\||;|,|\n)", re.IGNORECASE)
+_PARENTHETICAL_RE = re.compile(r"\(([^()]*)\)")
 _MARKDOWN_EMPHASIS_RE = re.compile(r"^(?:\*\*|__)(.+?)(?:\*\*|__)$")
 _ORGANIZATION_FOOTNOTE_RE = re.compile(
     r"\s*(?:\*+\s*)?\((?:i{1,4}|iv|v|vi{0,3}|thuyet\s+minh.+?)\)\s*\**$",
@@ -49,6 +51,10 @@ _PERSON_BULLET_RE = re.compile(
     r"^(?:[-*+]\s+)(?P<name>(?:Ông|Bà|Mr\.?|Ms\.?|Mrs\.?)\s+.+?)\s+-\s+(?P<role>.+)$",
     re.IGNORECASE,
 )
+_PERSON_INLINE_RE = re.compile(
+    r"^(?P<name>(?:Ông|Bà|Mr\.?|Ms\.?|Mrs\.?)\s+.+?)\s+-\s+(?P<role>.+)$",
+    re.IGNORECASE,
+)
 _HTML_BREAK_RE = re.compile(r"\s*<br\s*/?>\s*", re.IGNORECASE)
 
 
@@ -56,6 +62,11 @@ def fold_text(value: str) -> str:
     normalized = unicodedata.normalize("NFKD", value.casefold().replace("đ", "d"))
     ascii_text = "".join(char for char in normalized if not unicodedata.combining(char))
     return _SPACE_RE.sub(" ", re.sub(r"[^a-z0-9%]+", " ", ascii_text)).strip()
+
+
+def _normalize_temporal_text(value: str) -> str:
+    normalized = unicodedata.normalize("NFKD", value.casefold().replace("đ", "d"))
+    return "".join(char for char in normalized if not unicodedata.combining(char))
 
 
 def authority_ref(entity_type: str, canonical_name: str) -> str:
@@ -82,9 +93,23 @@ class ExtractedRelationRow:
 
 def _section_predicate(heading: str) -> tuple[str, str] | None:
     value = fold_text(_strip_markdown_emphasis(heading))
+    governing_body_hits = sum(
+        (
+            "hoi dong quan tri" in value,
+            any(term in value for term in ("ban tong giam doc", "ban dieu hanh", "ban giam doc", "tong giam doc")),
+            "ban kiem soat" in value,
+        )
+    )
+    if governing_body_hits > 1:
+        # A heading such as a remuneration note's
+        # ``Hội đồng quản trị, Ban Tổng Giám đốc và Ban Kiểm soát`` names a
+        # mixed population, not a board roster. Keep the section ungoverned
+        # until an explicit dedicated body heading or role-bearing row sets a
+        # narrower relation scope.
+        return None
     if "hoi dong quan tri" in value:
         return HAS_BOARD_MEMBER, "person"
-    if any(term in value for term in ("ban tong giam doc", "ban dieu hanh", "ban giam doc")):
+    if any(term in value for term in ("ban tong giam doc", "ban dieu hanh", "ban giam doc", "tong giam doc")):
         return HAS_EXECUTIVE, "person"
     if "cong ty lien ket" in value or "cong ty lien doanh" in value:
         return HAS_ASSOCIATE, "organization"
@@ -151,6 +176,8 @@ def _looks_organization_name(value: str) -> bool:
     if re.match(r"^(?:tai ngay|so du dau|so du cuoi|lai tu|lo tu|co tuc tu|phan lai|phan lo|thoai von dau tu)\b", folded):
         return False
     if re.fullmatch(r"[\d\s.,()%+\-/]+", value.strip()):
+        return False
+    if any(pattern in folded for pattern in _ASSOCIATE_MOVEMENT_LABELS):
         return False
     return not any(term in folded for term in ("tien luong cua", "thu lao cua", "tong cong"))
 
@@ -278,7 +305,7 @@ def _attributes(
         )
         if temporal_text:
             values["temporal_text"] = temporal_text
-            values.update(_temporal_bounds(temporal_text))
+            values.update(_role_aware_temporal_bounds(role, temporal_text))
     if object_type == "organization":
         percent = next((_PERCENT_RE.search(cell) for cell in cells if _PERCENT_RE.search(cell)), None)
         if percent:
@@ -288,22 +315,59 @@ def _attributes(
     return values
 
 
+def _extract_dates(value: str) -> list[date]:
+    candidates: list[tuple[int, date]] = []
+    normalized = _normalize_temporal_text(value)
+    for match in _NUMERIC_DATE_RE.finditer(normalized):
+        try:
+            candidates.append((
+                match.start(),
+                date(
+                    int(match.group("year")),
+                    int(match.group("month")),
+                    int(match.group("day")),
+                ),
+            ))
+        except ValueError:
+            continue
+    for match in _VI_DATE_RE.finditer(normalized):
+        try:
+            candidates.append((
+                match.start(),
+                date(
+                    int(match.group("year")),
+                    int(match.group("month")),
+                    int(match.group("day")),
+                ),
+            ))
+        except ValueError:
+            continue
+    candidates.sort(key=lambda value: value[0])
+    return [item[1] for item in candidates]
+
+
 def _temporal_bounds(value: str) -> dict[str, str]:
-    dates: list[date] = []
-    for pattern, candidate in ((_NUMERIC_DATE_RE, value), (_VI_DATE_RE, fold_text(value))):
-        for match in pattern.finditer(candidate):
-            try:
-                dates.append(date(int(match.group("year")), int(match.group("month")), int(match.group("day"))))
-            except ValueError:
-                continue
-    if not dates:
-        return {}
-    folded = fold_text(value)
+    clauses = tuple(part.strip() for part in _TEMPORAL_CLAUSE_RE.split(value) if part.strip())
+    if not clauses:
+        clauses = (value.strip(),)
+
+    from_dates: list[str] = []
+    to_dates: list[str] = []
+    for clause in clauses:
+        folded = _normalize_temporal_text(clause)
+        dates = _extract_dates(clause)
+        if not dates:
+            continue
+        if any(term in folded for term in _TEMPORAL_START_KEYWORDS):
+            from_dates.append(dates[0].isoformat())
+        if any(term in folded for term in _TEMPORAL_END_KEYWORDS) and not _RESIGNATION_REQUEST_RE.search(folded):
+            to_dates.append(dates[-1].isoformat())
+
     output: dict[str, str] = {}
-    if any(term in folded for term in ("bo nhiem", "tu ngay", "ke tu", "bat dau")):
-        output["valid_from"] = dates[0].isoformat()
-    if any(term in folded for term in ("mien nhiem", "den ngay", "het nhiem ky", "tu nhiem", "thoi giu")):
-        output["valid_to"] = dates[-1].isoformat()
+    if from_dates:
+        output["valid_from"] = from_dates[0]
+    if to_dates:
+        output["valid_to"] = to_dates[-1]
     return output
 
 
@@ -323,6 +387,129 @@ def _person_predicate(role: str) -> str | None:
     ):
         return HAS_EXECUTIVE
     return None
+
+
+_ROLE_REFERENCE_TERMS = (
+    "hoi dong quan tri",
+    "hdqt",
+    "chu tich",
+    "thanh vien",
+    "pho tgd",
+    "tong giam doc",
+    "giam doc",
+    "ke toan truong",
+    "ban dieu hanh",
+    "truong ban",
+)
+_ROLE_TEMPORAL_WORDS = frozenset(
+    {
+        "bo",
+        "nhiem",
+        "mien",
+        "ngay",
+        "thang",
+        "nam",
+        "tu",
+        "ke",
+        "bat",
+        "dau",
+        "den",
+        "het",
+        "ky",
+        "thoi",
+        "giu",
+    }
+)
+_TEMPORAL_START_KEYWORDS = ("bo nhiem", "tu ngay", "ke tu", "bat dau", "hieu luc tu")
+_TEMPORAL_END_KEYWORDS = ("mien nhiem", "tu niem", "den ngay", "het nhiem ky", "tu nhiem", "thoi giu", "chuyen giao")
+_RESIGNATION_REQUEST_RE = re.compile(r"don\s+xin\s+tu\s+(?:nhiem|niem)", re.IGNORECASE)
+_ASSOCIATE_MOVEMENT_LABELS = (
+    "tai ngay",
+    "so du dau",
+    "so du cuoi",
+    "lai tu",
+    "lo tu",
+    "co tuc tu",
+    "phan lai",
+    "phan lo",
+    "thoai von dau tu",
+    "tien luong cua",
+    "thu lao cua",
+    "tong cong",
+    "gop them von",
+    "tang do thay doi phuong phap hop nhat",
+    "phan loi nhuan cua tap doan trong ket qua kinh doanh cua cong ty lien ket",
+    "co tuc nhan duoc",
+    "tang giam khac",
+    "tang (giam) khac",
+    "gop von vao cong ty lien ket",
+)
+
+
+def _role_signature(value: str) -> str:
+    """Return the leading role while ignoring temporal wording and dates."""
+
+    # A roster may render the current and former roles as
+    # ``Current role (from date) and Former role (to date)``. The first role
+    # is the one represented by the row; later role text must not widen it.
+    value = value.split("(", 1)[0]
+    tokens = (
+        token
+        for token in fold_text(value).split()
+        if token not in _ROLE_TEMPORAL_WORDS and not token.isdigit()
+    )
+    return " ".join(tokens)
+
+
+def _role_aware_temporal_text(role: str, temporal_text: str) -> str:
+    """Exclude only explicitly different-role parenthetical qualifiers.
+
+    The original qualifier remains in ``temporal_text``. This filtered value is
+    used only for derived bounds, so a former role's end date cannot become the
+    current role's end date while the source wording remains auditable.
+    """
+
+    current_signature = _role_signature(role)
+    if not current_signature:
+        return temporal_text
+
+    def keep_or_remove(match: re.Match[str]) -> str:
+        qualifier = match.group(1)
+        folded = fold_text(qualifier)
+        if not any(term in folded for term in _ROLE_REFERENCE_TERMS):
+            segment_prefix = fold_text(temporal_text[: match.start()])
+            if " va " in segment_prefix:
+                segment_prefix = segment_prefix.rsplit(" va ", 1)[-1]
+            if " and " in segment_prefix:
+                segment_prefix = segment_prefix.rsplit(" and ", 1)[-1]
+            segment_signature = _role_signature(segment_prefix)
+            if segment_signature and segment_signature != current_signature:
+                return ""
+            return match.group(0)
+        if _role_signature(qualifier) != current_signature:
+            return ""
+        return match.group(0)
+
+    return _PARENTHETICAL_RE.sub(keep_or_remove, temporal_text)
+
+
+def _role_aware_temporal_bounds(role: str, temporal_text: str) -> dict[str, str]:
+    """Derive current-role bounds without losing raw temporal qualifiers."""
+
+    bounds = _temporal_bounds(_role_aware_temporal_text(role, role))
+    if temporal_text:
+        bounds.update(_temporal_bounds(_role_aware_temporal_text(role, temporal_text)))
+    return bounds
+
+
+def _person_attributes(role: str, temporal_text: str = "") -> dict[str, str]:
+    attributes = {"role": role}
+    if temporal_text:
+        attributes["temporal_text"] = temporal_text
+        attributes.update(_role_aware_temporal_bounds(role, temporal_text))
+    else:
+        attributes.update(_role_aware_temporal_bounds(role, ""))
+    return attributes
 
 
 def _role_matches_matrix(role: str, predicate: str) -> bool:
@@ -359,6 +546,26 @@ def _parallel_person_cells(name_cell: str, role_cell: str) -> tuple[tuple[str, s
     return ()
 
 
+def _inline_person_cells(value: str) -> tuple[tuple[str, str], ...]:
+    """Parse aligned honorific/name-role entries from one matrix cell."""
+
+    pairs = []
+    for part in _HTML_BREAK_RE.split(value):
+        match = _PERSON_INLINE_RE.match(part.strip())
+        if match:
+            pairs.append((match.group("name").strip(" .;:-"), match.group("role").strip()))
+    return tuple(pairs)
+
+
+def _person_temporal_continuation(cells: list[str]) -> str | None:
+    """Recognize a date-bearing continuation row with no name or role."""
+
+    if len(cells) < 3 or cells[0].strip() or cells[1].strip():
+        return None
+    temporal_text = " | ".join(cell.strip() for cell in cells[2:] if cell.strip())
+    return temporal_text if _temporal_bounds(temporal_text) else None
+
+
 def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
     """Extract conservative table-row candidates from governed relation sections.
 
@@ -371,6 +578,7 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
     table_spec: _TableSpec | None = None
     matrix_predicate: str | None = None
     relation_scope: str | None = None
+    last_person_row_index: int | None = None
     rows: list[ExtractedRelationRow] = []
     for raw_line in content.splitlines():
         line = raw_line.strip()
@@ -385,6 +593,7 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                 else "direct" if current and "truc tiep" in fold_text(heading_text)
                 else None
             )
+            last_person_row_index = None
             continue
         emphasized = _MARKDOWN_EMPHASIS_RE.match(line)
         if emphasized:
@@ -399,12 +608,14 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                     else "direct" if "truc tiep" in fold_text(emphasized_text)
                     else None
                 )
+                last_person_row_index = None
                 continue
             if _semantic_boundary_heading(emphasized_text):
                 current = None
                 table_spec = None
                 matrix_predicate = None
                 relation_scope = None
+                last_person_row_index = None
                 continue
         if _plain_heading(line):
             identified_section = _section_predicate(line)
@@ -417,19 +628,21 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                     else "direct" if "truc tiep" in fold_text(line)
                     else None
                 )
+                last_person_row_index = None
                 continue
             if _semantic_boundary_heading(line):
                 current = None
                 table_spec = None
                 matrix_predicate = None
                 relation_scope = None
+                last_person_row_index = None
                 continue
         if current is not None and current[1] == "person":
             bullet = _PERSON_BULLET_RE.match(line)
             if bullet:
                 name = bullet.group("name").strip(" .;:-")
                 role = bullet.group("role").strip()
-                attributes = {"role": role, **_temporal_bounds(role)}
+                attributes = _person_attributes(role)
                 rows.append(ExtractedRelationRow(
                     predicate=current[0],
                     object_type="person",
@@ -438,8 +651,69 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                     raw_line=raw_line,
                     confidence=Decimal("0.8000"),
                 ))
+                last_person_row_index = len(rows) - 1
                 continue
         cells = _table_cells(line)
+        if current is not None and current[1] == "person":
+            temporal_continuation = _person_temporal_continuation(cells)
+            if temporal_continuation is not None and last_person_row_index is not None:
+                previous = rows[last_person_row_index]
+                attributes = dict(previous.attributes)
+                previous_temporal = attributes.get("temporal_text")
+                attributes["temporal_text"] = " | ".join(
+                    value for value in (previous_temporal, temporal_continuation) if value
+                )
+                attributes.update(
+                    _role_aware_temporal_bounds(
+                        attributes.get("role", ""),
+                        temporal_continuation,
+                    )
+                )
+                rows[last_person_row_index] = ExtractedRelationRow(
+                    predicate=previous.predicate,
+                    object_type=previous.object_type,
+                    object_name=previous.object_name,
+                    attributes=attributes,
+                    raw_line=f"{previous.raw_line}\n{raw_line}",
+                    confidence=previous.confidence,
+                )
+                continue
+            # A continuation is valid only on the immediately following line;
+            # unrelated text, rows, and blank lines must break the association.
+            last_person_row_index = None
+        if len(cells) == 2:
+            matrix_label = fold_text(cells[0])
+            inline_predicate = (
+                HAS_BOARD_MEMBER if "hoi dong quan tri" in matrix_label
+                else HAS_EXECUTIVE if any(
+                    term in matrix_label for term in ("ban tong giam doc", "ban dieu hanh", "ban giam doc")
+                )
+                else None
+            )
+            if inline_predicate is not None:
+                current = (inline_predicate, "person")
+                matrix_predicate = inline_predicate
+                table_spec = None
+                appended = False
+                for object_name, role in _inline_person_cells(cells[1]):
+                    if (
+                        len(fold_text(object_name)) >= 4
+                        and _role_matches_matrix(role, inline_predicate)
+                    ):
+                        rows.append(
+                            ExtractedRelationRow(
+                                predicate=inline_predicate,
+                                object_type="person",
+                                object_name=object_name,
+                                attributes=_person_attributes(role),
+                                raw_line=raw_line,
+                                confidence=Decimal("0.8500"),
+                            )
+                        )
+                        appended = True
+                if appended:
+                    last_person_row_index = len(rows) - 1
+                    continue
         if len(cells) >= 3:
             first = fold_text(cells[0])
             if "hoi dong quan tri" in first:
@@ -464,13 +738,14 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                                 predicate=matrix_predicate,
                                 object_type="person",
                                 object_name=split_name,
-                                attributes={"role": split_role, **_temporal_bounds(split_role)},
+                                attributes=_person_attributes(split_role),
                                 raw_line=raw_line,
                                 confidence=Decimal("0.8500"),
                             )
                         )
                         appended = True
                 if appended:
+                    last_person_row_index = len(rows) - 1
                     continue
         elif matrix_predicate and len(cells) == 2:
             object_name = cells[0].strip(" .;:-")
@@ -489,13 +764,14 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                             predicate=matrix_predicate,
                             object_type="person",
                             object_name=split_name,
-                            attributes={"role": split_role, **_temporal_bounds(split_role)},
+                            attributes=_person_attributes(split_role),
                             raw_line=raw_line,
                             confidence=Decimal("0.8500"),
                         )
                     )
                     appended = True
             if appended:
+                last_person_row_index = len(rows) - 1
                 continue
         if current is None:
             continue
@@ -526,6 +802,22 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
             continue
         if table_spec is None:
             if object_type == "person" and len(cells) >= 2:
+                if len(cells) >= 3 and fold_text(cells[0]) in {"ong", "ba", "mr", "ms", "mrs"}:
+                    object_name = f"{cells[0].strip()} {cells[1].strip()}".strip(" .;:-")
+                    role = cells[2].strip()
+                    if _role_matches_matrix(role, predicate):
+                        temporal_text = " | ".join(cell.strip() for cell in cells[3:] if cell.strip())
+                        attributes = _person_attributes(role, temporal_text)
+                        rows.append(ExtractedRelationRow(
+                            predicate=predicate,
+                            object_type=object_type,
+                            object_name=object_name,
+                            attributes=attributes,
+                            raw_line=raw_line,
+                            confidence=Decimal("0.7500"),
+                        ))
+                        last_person_row_index = len(rows) - 1
+                    continue
                 object_name = cells[0].strip(" .;:-")
                 role = cells[1].strip()
                 folded_name = fold_text(object_name)
@@ -536,10 +828,7 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                     and any(prefix in folded_name.split()[:1] for prefix in ("ong", "ba", "mr", "ms", "mrs"))
                 ):
                     temporal_text = " | ".join(cell.strip() for cell in cells[2:] if cell.strip())
-                    attributes = {"role": role}
-                    if temporal_text:
-                        attributes["temporal_text"] = temporal_text
-                        attributes.update(_temporal_bounds(temporal_text))
+                    attributes = _person_attributes(role, temporal_text)
                     rows.append(ExtractedRelationRow(
                         predicate=predicate,
                         object_type=object_type,
@@ -548,6 +837,7 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                         raw_line=raw_line,
                         confidence=Decimal("0.7500"),
                     ))
+                    last_person_row_index = len(rows) - 1
             continue
         if table_spec.name_index >= len(cells):
             table_spec = None
@@ -585,10 +875,11 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                         predicate=inferred_predicate or current[0],
                         object_type=object_type,
                         object_name=split_name,
-                        attributes={"role": split_role, **_temporal_bounds(split_role)},
+                        attributes=_person_attributes(split_role),
                         raw_line=raw_line,
                         confidence=Decimal("0.7000"),
                     ))
+                last_person_row_index = len(rows) - 1
                 continue
             object_name, role = parallel[0]
             attributes["role"] = role
@@ -606,6 +897,8 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                 confidence=Decimal("0.7000"),
             )
         )
+        if object_type == "person":
+            last_person_row_index = len(rows) - 1
     return tuple(rows)
 
 

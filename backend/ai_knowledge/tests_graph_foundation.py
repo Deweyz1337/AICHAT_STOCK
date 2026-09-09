@@ -84,11 +84,32 @@ class DeterministicGraphStagingTests(SimpleTestCase):
         from ai_knowledge.application.graph_staging import _looks_organization_name
         for label in ("Tại ngày 31 tháng 12 năm 2024", "Lãi từ công ty liên kết",
                       "Số dư đầu năm", "Lỗ từ công ty liên kết",
+                      "Tăng do thay đổi phương pháp hợp nhất tại FTEL",
+                      "Phần lợi nhuận của Tập đoàn trong kết quả kinh doanh của công ty liên kết",
+                      "Cổ tức nhận được",
+                      "Tăng/(giảm) khác",
                       "Thoái vốn đầu tư vào công ty liên kết trong năm"):
             with self.subTest(label=label):
                 self.assertFalse(_looks_organization_name(label))
         self.assertTrue(_looks_organization_name("Công ty TNHH Mai Thiên Thanh"))
         self.assertTrue(_looks_organization_name("PVD-Expro"))
+
+    def test_fpt_associate_movement_rows_do_not_leak_as_organizations(self):
+        content = """
+### (c) Đầu tư góp vốn vào công ty liên kết
+| | 2026 | 2025 |
+|---|---|---|
+| **Số dư đầu kỳ** | 10 | 10 |
+| Công ty TNHH Mai Thiên Thanh | 13.539.921.717 | 11.300.521.640 |
+| Tăng do thay đổi phương pháp hợp nhất tại FTEL | 5.157.899.799.701 | 5.157.899.799.701 |
+| Phần lợi nhuận của Tập đoàn trong kết quả kinh doanh của công ty liên kết | 666.841.270.147 | 658.024.835.314 |
+| Cổ tức nhận được | (903.988.870) | (171.133.791.000) |
+| Tăng/(giảm) khác | 530.646.770 | 684.341.652.231 |
+| **Số dư cuối kỳ** | 9.410.217.695.173 | 3.581.128.517.425 |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual([row.object_name for row in rows], ["Công ty TNHH Mai Thiên Thanh"])
+
 
     def test_fixed_allowlist_extracts_four_relation_families(self):
         content = """
@@ -145,6 +166,125 @@ class DeterministicGraphStagingTests(SimpleTestCase):
                 (HAS_EXECUTIVE, "Ông Nguyễn Thế Phương"),
             ],
         )
+
+    def test_mixed_governing_body_remuneration_does_not_assert_board_membership(self):
+        content = """
+### Thù lao Hội đồng quản trị, Ban Tổng Giám đốc và Ban Kiểm soát
+| | Quý 1/2026 VND | Quý 1/2025 VND |
+|---|---:|---:|
+| **Tổng thu nhập của Hội đồng quản trị, Ban Tổng Giám đốc và Ban kiểm soát** | 162.572.389 | 140.000.000 |
+| Ông Nguyễn Văn A | 20.000.000 | 10.000.000 |
+| Bà Nguyễn Thị B | 30.000.000 | 15.000.000 |
+| Ông Nguyễn Văn C | 40.000.000 | 20.000.000 |
+| Bà Nguyễn Thị D | 50.000.000 | 25.000.000 |
+| Ông Nguyễn Văn E | 12.572.389 | 6.000.000 |
+| Ông Nguyễn Văn F | 10.000.000 | 5.000.000 |
+"""
+        self.assertEqual(extract_relation_rows(content), ())
+
+    def test_mixed_parent_heading_allows_explicit_board_and_executive_subheadings(self):
+        content = """
+### HỘI ĐỒNG QUẢN TRỊ, BAN TỔNG GIÁM ĐỐC VÀ BAN KIỂM SOÁT
+**Hội đồng Quản trị**
+* Bà Nguyễn A - Chủ tịch
+**Ban Tổng Giám đốc**
+* Ông Nguyễn B - Tổng Giám đốc
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name) for row in rows],
+            [(HAS_BOARD_MEMBER, "Bà Nguyễn A"), (HAS_EXECUTIVE, "Ông Nguyễn B")],
+        )
+
+    def test_standalone_executive_heading_without_space_after_hashes_is_supported(self):
+        rows = extract_relation_rows(
+            "### Ban Kiểm soát\n"
+            "####4.3 Tổng Giám đốc\n"
+            "| Bà Tang, Shu-Chuan | Tổng Giám đốc | 03/04/2023 |\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].predicate, HAS_EXECUTIVE)
+        self.assertEqual(rows[0].object_name, "Bà Tang, Shu-Chuan")
+        self.assertEqual(rows[0].attributes["role"], "Tổng Giám đốc")
+
+    def test_mixed_remuneration_person_row_with_numeric_role_is_skipped(self):
+        content = """
+### Thù lao Hội đồng quản trị, Ban Tổng Giám đốc và Ban Kiểm soát
+| | Quý 1/2026 VND | Quý 1/2025 VND |
+|---|---:|---:|
+| Bà Tang, Shu Chuan (Tổng Giám đốc) | 180000000 | 170000000 |
+"""
+        self.assertEqual(extract_relation_rows(content), ())
+
+    def test_two_cell_board_matrix_splits_inline_html_roster_and_keeps_temporal_role(self):
+        content = """
+### THÔNG TIN VỀ DOANH NGHIỆP
+| **Hội đồng Quản trị** | Bà Nguyễn A - Chủ tịch (từ ngày 01/03/2025)<br>Ông Trần B - Thành viên |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name, row.attributes["role"]) for row in rows],
+            [
+                (HAS_BOARD_MEMBER, "Bà Nguyễn A", "Chủ tịch (từ ngày 01/03/2025)"),
+                (HAS_BOARD_MEMBER, "Ông Trần B", "Thành viên"),
+            ],
+        )
+        self.assertEqual(rows[0].attributes["valid_from"], "2025-03-01")
+
+    def test_honorific_column_is_joined_only_under_governed_person_sections(self):
+        content = """
+#### Hội đồng Quản trị
+| Bà | Cao Thị Ngọc Dung | Chủ tịch | Bổ nhiệm ngày 03/03/2025 |
+#### Ban Tổng Giám đốc
+| Ông | Nguyễn Văn Mẫu | Tổng Giám đốc | Miễn nhiệm ngày 08/05/2026 |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(
+            [(row.predicate, row.object_name) for row in rows],
+            [
+                (HAS_BOARD_MEMBER, "Bà Cao Thị Ngọc Dung"),
+                (HAS_EXECUTIVE, "Ông Nguyễn Văn Mẫu"),
+            ],
+        )
+        self.assertEqual(rows[0].attributes["valid_from"], "2025-03-03")
+        self.assertEqual(rows[1].attributes["valid_to"], "2026-05-08")
+
+    def test_audit_committee_two_cell_matrix_does_not_merge_into_board(self):
+        content = """
+#### Hội đồng Quản trị
+| **Ban Kiểm soát** | Bà Kiểm Toán - Trưởng ban<br>Ông Kiểm Soát - Thành viên |
+"""
+        self.assertEqual(extract_relation_rows(content), ())
+
+    def test_blank_person_row_continuation_merges_appointment_and_removal_dates(self):
+        content = """
+#### Hội đồng Quản trị
+| | | |
+| --- | --- | --- |
+| Ông Đào Hữu Duy Anh | Phó Chủ tịch HĐQT | Bổ nhiệm ngày 03/03/2025 |
+| | | Miễn nhiệm ngày 08/05/2026 |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].object_name, "Ông Đào Hữu Duy Anh")
+        self.assertEqual(rows[0].attributes["valid_from"], "2025-03-03")
+        self.assertEqual(rows[0].attributes["valid_to"], "2026-05-08")
+        self.assertIn("Miễn nhiệm ngày 08/05/2026", rows[0].attributes["temporal_text"])
+
+    def test_blank_person_date_after_unrelated_text_does_not_attach_to_previous_row(self):
+        content = """
+#### Hội đồng Quản trị
+| | | |
+| --- | --- | --- |
+| Ông Đào Hữu Duy Anh | Phó Chủ tịch HĐQT | Bổ nhiệm ngày 03/03/2025 |
+Một đoạn văn bản không liên quan nằm giữa các dòng của bảng.
+| | | Miễn nhiệm ngày 08/05/2026 |
+"""
+        rows = extract_relation_rows(content)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].object_name, "Ông Đào Hữu Duy Anh")
+        self.assertEqual(rows[0].attributes["valid_from"], "2025-03-03")
+        self.assertNotIn("valid_to", rows[0].attributes)
 
     def test_legacy_matrix_with_implicit_blank_first_cell_keeps_roster_scope(self):
         content = """
@@ -339,6 +479,72 @@ BÁO CÁO TÀI CHÍNH HỢP NHẤT
 """
         rows = extract_relation_rows(content)
         self.assertEqual(rows[0].attributes["valid_from"], "2025-04-02")
+
+    def test_former_role_parenthetical_end_does_not_end_current_executive_role(self):
+        qualifier = "Bổ nhiệm ngày 17 tháng 10 năm 2024 (Phó Tổng Giám đốc đến ngày 16 tháng 10 năm 2024)"
+        rows = extract_relation_rows(
+            "## Ban Điều hành\n"
+            f"| Ông Nguyễn Trần Mạnh Trung | Tổng Giám đốc | {qualifier} | 1.910 | 1.789 |\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].attributes["valid_from"], "2024-10-17")
+        self.assertNotIn("valid_to", rows[0].attributes)
+        self.assertIn(qualifier, rows[0].attributes["temporal_text"])
+
+    def test_ctg_bullet_former_role_end_does_not_end_current_executive_role(self):
+        role = "Tổng Giám đốc (từ ngày 17 tháng 10 năm 2024) và Phó Tổng Giám đốc (đến ngày 16 tháng 10 năm 2024)"
+        rows = extract_relation_rows(
+            "## Ban Điều hành\n"
+            f"- Ông Nguyễn Trần Mạnh Trung - {role}\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].attributes["valid_from"], "2024-10-17")
+        self.assertNotIn("valid_to", rows[0].attributes)
+        self.assertEqual(rows[0].attributes["role"], role)
+
+    def test_same_role_parenthetical_end_remains_a_current_role_bound(self):
+        qualifier = "Bổ nhiệm ngày 17 tháng 10 năm 2024 (Tổng Giám đốc đến ngày 31 tháng 12 năm 2025)"
+        rows = extract_relation_rows(
+            "## Ban Điều hành\n"
+            f"| Ông Nguyễn Trần Mạnh Trung | Tổng Giám đốc | {qualifier} |\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].attributes["valid_from"], "2024-10-17")
+        self.assertEqual(rows[0].attributes["valid_to"], "2025-12-31")
+        self.assertIn(qualifier, rows[0].attributes["temporal_text"])
+
+    def test_appointment_then_resignation_request_is_not_a_confirmed_end(self):
+        rows = extract_relation_rows(
+            "## Hội đồng Quản trị\n"
+            "| Họ và tên | Chức vụ | Thời gian |\n"
+            "| Ông Nguyễn Văn B | Thành viên | "
+            "Bổ nhiệm ngày 22 tháng 04 năm 2022<br>(Đã có đơn xin từ nhiệm ngày 12/06/2025) |\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].attributes["valid_from"], "2022-04-22")
+        self.assertNotIn("valid_to", rows[0].attributes)
+        self.assertIn("Đã có đơn xin từ nhiệm ngày 12/06/2025", rows[0].attributes["temporal_text"])
+
+    def test_resignation_request_without_parenthesis_is_not_a_confirmed_end(self):
+        rows = extract_relation_rows(
+            "## Hội đồng Quản trị\n"
+            "| Họ và tên | Chức vụ | Thời gian |\n"
+            "| Ông Nguyễn Văn B | Thành viên | "
+            "Đã có đơn xin từ nhiệm ngày 12/06/2025 |\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn("valid_to", rows[0].attributes)
+
+    def test_reversed_appointment_and_departure_clauses_bind_to_right_dates(self):
+        rows = extract_relation_rows(
+            "## Hội đồng Quản trị\n"
+            "| Họ và tên | Chức vụ | Thời gian |\n"
+            "| Bà Nguyễn Thị C | Thành viên | "
+            "Miễn nhiệm ngày 16/01/2025<br>Bổ nhiệm từ ngày 17/06/2024 |\n"
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0].attributes["valid_from"], "2024-06-17")
+        self.assertEqual(rows[0].attributes["valid_to"], "2025-01-16")
 
     def test_identity_warning_is_graph_only_and_deterministic(self):
         warnings = identity_warning_codes(
