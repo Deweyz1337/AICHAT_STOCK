@@ -2,7 +2,11 @@ from types import SimpleNamespace
 
 from django.test import SimpleTestCase
 
-from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter
+from ai_chat.application.qualitative_documents import (
+    ExtractiveDocumentAdapter,
+    is_supported_qualitative_request,
+    resolve_intent,
+)
 from ai_chat.application.routing import ObligationCompiler
 from ai_chat.application.routing import AutomaticRoutePlanner
 from ai_chat.domain.contracts import TurnRequest
@@ -165,6 +169,11 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
         self.assertEqual(resolve_intent("đơn vị kiểm toán ACB").concept_id, "auditor")
         self.assertEqual(resolve_intent("ý kiến kiểm toán ACB").concept_id, "audit_opinion")
 
+    def test_ban_giam_doc_is_supported_executive_roster_intent(self):
+        question = "Ban Giám đốc của ADP tại ngày 31/03/2026 gồm những ai?"
+        self.assertEqual(resolve_intent(question).concept_id, "executive_management")
+        self.assertTrue(is_supported_qualitative_request(question))
+
     def test_acb_like_company_information_table_ignores_toc_and_uses_address_synonym(self):
         content = (
             "| NỘI DUNG | TRANG |\n|---|---|\n| Hội đồng quản trị | 5 |\n\n"
@@ -200,6 +209,10 @@ class QualitativeDocumentAdapterTests(SimpleTestCase):
             has_ticker=True,
         )
         self.assertEqual(decision.route_id, "R3")
+        self.assertEqual(
+            resolve_intent("người điều hành ACB gồm ai").concept_id,
+            "executive_management",
+        )
 
     def test_toc_and_narrative_do_not_beat_structured_evidence(self):
         class Repo:

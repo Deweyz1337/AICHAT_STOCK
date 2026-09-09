@@ -73,6 +73,62 @@ class R3RoutingTests(TestCase):
         )
         self.assertEqual(decision.route_id, "R2")
 
+    def test_executive_alias_compiles_as_complete_executive_relationship(self):
+        obligation = ObligationCompiler().compile(
+            TurnRequest(
+                text="Danh sách người điều hành của ACC tại ngày31/12/2025 gồm những ai?",
+                idempotency_key="r3-executive-alias",
+                ticker="ACC",
+            ),
+            tickers=("ACC",),
+        )[0]
+        self.assertEqual(obligation.kind, "relationship")
+        self.assertEqual(obligation.relation_predicates, (GraphPredicate.HAS_EXECUTIVE,))
+        self.assertEqual(obligation.operation, "complete_set")
+        self.assertEqual(obligation.period, "31/12/2025")
+
+    def test_ban_giam_doc_alias_compiles_and_routes_as_executive_relationship(self):
+        request = TurnRequest(
+            text="Ban Giám đốc của ADP tại ngày 31/03/2026 gồm những ai?",
+            idempotency_key="r3-ban-giam-doc",
+            ticker="ADP",
+        )
+        obligation = ObligationCompiler().compile(request, tickers=("ADP",))[0]
+        self.assertEqual(obligation.kind, "relationship")
+        self.assertEqual(obligation.relation_predicates, (GraphPredicate.HAS_EXECUTIVE,))
+        self.assertEqual(obligation.operation, "complete_set")
+        self.assertEqual(obligation.period, "31/03/2026")
+
+        decision = AutomaticRoutePlanner(CoverageResolver(
+            relationship_probe=lambda _obligation: True,
+            document_probe=lambda _obligation: True,
+        )).plan(request, has_ticker=True)
+        self.assertEqual(decision.route_id, "R3")
+        self.assertEqual(decision.execution_plan.steps[0].capability_id, "relationship_graph")
+
+    def test_slash_quarter_period_compiles_to_quarter_end(self):
+        obligation = ObligationCompiler().compile(
+            TurnRequest(
+                text="Hội đồng quản trị của FRT tại quý 1/2026 gồm những ai?",
+                idempotency_key="r3-quarter-slash",
+                ticker="FRT",
+            ),
+            tickers=("FRT",),
+        )[0]
+        self.assertEqual(obligation.kind, "relationship")
+        self.assertEqual(obligation.period, "2026-03-31")
+
+    def test_unknown_factual_question_is_not_promoted_to_r3(self):
+        decision = AutomaticRoutePlanner().plan(
+            TurnRequest(
+                text="Một câu hỏi thực tế bất kỳ của ACC?",
+                idempotency_key="r3-unknown-factual",
+                ticker="ACC",
+            ),
+            has_ticker=True,
+        )
+        self.assertNotEqual(decision.route_id, "R3")
+
     def test_informal_subsidiary_alias_routes_to_r3(self):
         decision = AutomaticRoutePlanner(CoverageResolver(
             document_probe=lambda _obligation: True,

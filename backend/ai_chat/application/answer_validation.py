@@ -183,7 +183,7 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     )
     executives_requested = any(
         term in folded
-        for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
+        for term in ("ban dieu hanh", "ban tong giam doc", "ban giam doc", "executive management")
     )
     difference_membership = board_requested and executives_requested and any(
         term in folded for term in ("khong dong thoi", "ngoai", "tru", "set difference")
@@ -225,7 +225,9 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
         if qualitative is not None
         else None
     )
-    if qualitative_period is not None and qualitative_period.mode == "year_window":
+    if qualitative_period is not None and qualitative_period.mode == "exact":
+        requested_period = qualitative_period.exact
+    elif qualitative_period is not None and qualitative_period.mode == "year_window":
         requested_period_from = qualitative_period.period_from
         requested_period_to = qualitative_period.period_to
     elif temporal.period_explicit:

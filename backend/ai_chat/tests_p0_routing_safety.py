@@ -371,6 +371,39 @@ class AnswerObligationValidatorTests(SimpleTestCase):
             result.routing_metadata["semantic_validation"]["failures"],
         )
 
+    def test_qualitative_slash_quarter_is_exact_quarter_end(self):
+        quote = "Hội đồng quản trị: Bà Nguyễn Bạch Điệp — Chủ tịch."
+        result = validate_answer_obligations(
+            TurnRequest(
+                "Hội đồng quản trị của FRT tại quý 1/2026 gồm những ai?",
+                "p0-quarter-slash",
+            ),
+            Answer(
+                "full",
+                quote,
+                "relationship_graph",
+                ({
+                    "concept_id": "board_of_directors",
+                    "quote": quote,
+                    "period": "2026-03-31",
+                    "evidence_ids": ["p0:quarter-slash"],
+                },),
+                (EvidenceReceipt(
+                    "p0:quarter-slash",
+                    "graph_relation",
+                    "fixture",
+                    "board_of_directors",
+                    {"period_end": "2026-03-31"},
+                ),),
+                routing_metadata={"complete": True},
+            ),
+        )
+        self.assertEqual(result.state, "full")
+        self.assertNotIn(
+            "period_not_exact",
+            result.routing_metadata["semantic_validation"]["failures"],
+        )
+
     def test_compound_qualitative_question_cannot_drop_key_audit_matters(self):
         quote = "Ý kiến của Kiểm toán viên: Báo cáo phản ánh trung thực và hợp lý."
         claim = {

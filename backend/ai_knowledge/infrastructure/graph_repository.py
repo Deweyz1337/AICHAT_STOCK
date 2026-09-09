@@ -144,7 +144,10 @@ class ActiveGraphRepository:
             corpus_id=corpus_id,
             subject_id=subject_id,
             predicate=predicate,
-            as_of=as_of,
+            # Completeness belongs to the disclosed roster for this reporting
+            # period. A former member remains part of that source roster even
+            # when an as-of snapshot correctly filters the edge out.
+            as_of=None,
             reporting_period_end=coverage.reporting_period_end,
             limit=100,
         ))

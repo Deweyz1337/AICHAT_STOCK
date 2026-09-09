@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from calendar import monthrange
 from dataclasses import dataclass, replace
+from datetime import date
 from typing import Callable, Literal
 
 from ai_chat.application.catalog import get_capability
@@ -110,7 +112,7 @@ class ObligationCompiler:
     def _relationship_predicates(lowered: str) -> tuple[str, ...]:
         markers = (
             ("HAS_BOARD_MEMBER", ("hoi dong quan tri", "hdqt", "board of directors")),
-            ("HAS_EXECUTIVE", ("ban tong giam doc", "ban dieu hanh", "tong giam doc", "executive management", "ceo")),
+            ("HAS_EXECUTIVE", ("ban tong giam doc", "ban dieu hanh", "ban giam doc", "nguoi dieu hanh", "tong giam doc", "executive management", "ceo")),
             ("HAS_SUBSIDIARY", ("cong ty con", "cty con", "subsidiary", "subsidiaries")),
             ("HAS_ASSOCIATE", ("cong ty lien ket", "cty lien ket", "cong ty lien doanh", "cty lien doanh", "lien doanh lien ket", "associate", "joint venture")),
         )
@@ -209,7 +211,16 @@ class ObligationCompiler:
 
     @staticmethod
     def _period(text: str) -> str | None:
-        match = re.search(r"\b(\d{1,2}[/-]\d{1,2}[/-]\d{4}|20\d{2})\b", text)
+        normalized = _fold(text)
+        quarter = re.search(
+            r"(?<![a-z0-9])(?:quy|q)\s*([1-4])\s*(?:/?\s*(?:nam\s*)?)?(20\d{2})(?!\d)",
+            normalized,
+        )
+        if quarter:
+            quarter_number, year = int(quarter.group(1)), int(quarter.group(2))
+            month = quarter_number * 3
+            return date(year, month, monthrange(year, month)[1]).isoformat()
+        match = re.search(r"(?<!\d)(\d{1,2}[/-]\d{1,2}[/-]\d{4}|20\d{2})(?!\d)", text)
         return match.group(1) if match else None
 
 

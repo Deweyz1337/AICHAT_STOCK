@@ -40,7 +40,7 @@ class QualitativeIntent:
 # (especially live-price/recommendation questions) from being sent to BCTC.
 QUALITATIVE_INTENTS: tuple[QualitativeIntent, ...] = (
     QualitativeIntent("board_of_directors", ("hội đồng quản trị", "hoi dong quan tri", "hđqt", "hdqt", "board of directors"), ("hoi dong quan tri",)),
-    QualitativeIntent("executive_management", ("ban tổng giám đốc", "ban tong giam doc", "ban điều hành", "ban dieu hanh", "tổng giám đốc", "tong giam doc", "executive management"), ("ban tong giam doc", "ban dieu hanh"), ("hoi dong quan tri",)),
+    QualitativeIntent("executive_management", ("ban tổng giám đốc", "ban tong giam doc", "ban điều hành", "ban dieu hanh", "ban giám đốc", "ban giam doc", "người điều hành", "nguoi dieu hanh", "tổng giám đốc", "tong giam doc", "executive management"), ("ban tong giam doc", "ban dieu hanh", "ban giam doc"), ("hoi dong quan tri",)),
     QualitativeIntent("supervisory_board", ("ban kiểm soát", "ban kiem soat", "bks", "supervisory board"), ("ban kiem soat",), ("hoi dong quan tri",)),
     QualitativeIntent("legal_representative", ("người đại diện theo pháp luật", "nguoi dai dien theo phap luat", "người đại diện pháp luật", "nguoi dai dien phap luat", "legal representative"), ("nguoi dai dien",)),
     QualitativeIntent("auditor", ("đơn vị kiểm toán", "don vi kiem toan", "công ty kiểm toán", "cong ty kiem toan", "kiểm toán viên", "kiem toan vien", "auditor"), ("kiem toan",), document_aliases=("đơn vị kiểm toán", "don vi kiem toan", "công ty kiểm toán", "cong ty kiem toan", "kiểm toán viên", "kiem toan vien")),
@@ -163,7 +163,7 @@ def _qualitative_evidence_matches_request(
     )
     executives_requested = any(
         term in requested
-        for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
+        for term in ("ban dieu hanh", "ban tong giam doc", "ban giam doc", "executive management")
     )
     if board_requested and executives_requested:
         if not (
@@ -173,7 +173,7 @@ def _qualitative_evidence_matches_request(
             )
             and any(
                 term in evidence
-                for term in ("ban dieu hanh", "ban tong giam doc", "executive management")
+                for term in ("ban dieu hanh", "ban tong giam doc", "ban giam doc", "executive management")
             )
         ):
             return False
@@ -260,7 +260,7 @@ def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: t
         start = hit - 1
     end = min(len(lines), hit + 1)
     in_table = "|" in lines[hit]
-    table_boundaries = ("ban kiem soat", "ban tong giam doc", "ban dieu hanh", "hoi dong quan tri")
+    table_boundaries = ("ban kiem soat", "ban tong giam doc", "ban dieu hanh", "ban giam doc", "hoi dong quan tri")
     for i in range(hit + 1, len(lines)):
         folded = folded_lines[i]
         if in_table and "|" not in lines[i]:
@@ -292,7 +292,7 @@ def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: t
 def _requests_set_intersection(text: str) -> bool:
     value = fold(text)
     board = any(term in value for term in ("hoi dong quan tri", "hdqt", "board of directors"))
-    executives = any(term in value for term in ("ban dieu hanh", "ban tong giam doc", "executive management"))
+    executives = any(term in value for term in ("ban dieu hanh", "ban tong giam doc", "ban giam doc", "executive management"))
     return board and executives and any(
         term in value for term in ("dong thoi", "vua", "giao nhau", "both")
     )
@@ -1041,7 +1041,7 @@ def _extractor_features(content: str, quote: str, intent: QualitativeIntent) -> 
     end = content.find(quote) + len(quote)
     remainder = fold(content[end:])
     closed = bool(remainder.strip()) and bool(
-        re.search(r"\n\s*(?:#|\d+(?:\.\d+)*[.)]|\|\s*\*\*[^|]+\*\*\s*\||\|\s*(?:ban kiem soat|ban tong giam doc|ban dieu hanh)\b)", remainder)
+        re.search(r"\n\s*(?:#|\d+(?:\.\d+)*[.)]|\|\s*\*\*[^|]+\*\*\s*\||\|\s*(?:ban kiem soat|ban tong giam doc|ban dieu hanh|ban giam doc)\b)", remainder)
     )
     concept = intent.concept_id
     singleton_value_rows = _singleton_value_rows(lines, intent)
