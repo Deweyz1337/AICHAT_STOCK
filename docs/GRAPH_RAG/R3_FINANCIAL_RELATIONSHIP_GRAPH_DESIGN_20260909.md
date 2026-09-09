@@ -413,10 +413,10 @@ Tài liệu repo được dùng để xác định ranh giới hiện có, khôn
 - [BIG_REFACTOR — R3a/R3b và release gates](../AI_TOOLS/BIG_REFACTOR.md).
 - [Decision & Trust — quyền, authority, publication và failure semantics](../AI_TOOLS/AI_CHAT_DECISION_AND_TRUST_SPEC.md).
 - [GraphRAG architecture — quan hệ tài chính, pháp lý và quy trình rộng hơn pilot](AI_CHAT_GRAPH_RAG_ARCHITECTURE_DECISIONS.md).
-- [ADR R3 foundation — bốn predicate của pilot](../AI_TOOLS/refactor/ADR_R3_FOUNDATION_20260903.md).
+- [ADR R3 foundation — bốn predicate của pilot](https://github.com/Deweyz1337/AICHAT_STOCK/blob/5bebeda05992036ad8371ddd38611998d5de0583/docs/AI_TOOLS/refactor/ADR_R3_FOUNDATION_20260903.md) — tham chiếu phiên bản nhánh pipeline, chưa tích hợp vào main cùng bộ thiết kế này.
 - [R2/R3 implementation plan — hybrid retrieval và promotion](../AI_TOOLS/refactor/R2_R3_IMPLEMENTATION_PLAN.md).
 - [R2 typed financial table QA — tọa độ số liệu và execution xác định](../superpowers/specs/2026-07-24-r2-typed-financial-table-qa-design.md).
-- [Pipeline hiện có — cơ chế review và publish cần bảo toàn](../R3_ALL_COMPANY_PIPELINE.md).
+- [Pipeline hiện có — cơ chế review và publish cần bảo toàn](https://github.com/Deweyz1337/AICHAT_STOCK/blob/5bebeda05992036ad8371ddd38611998d5de0583/docs/R3_ALL_COMPANY_PIPELINE.md) — tham chiếu phiên bản nhánh pipeline, chưa tích hợp vào main cùng bộ thiết kế này.
 
 Nguồn tham khảo công khai: mô thức graph + text retrieval từ [Microsoft GraphRAG Local Search](https://microsoft.github.io/graphrag/query/local_search/); tư duy ghi nguồn, hoạt động tạo dữ liệu và chủ thể tham gia phù hợp với mục tiêu của [W3C PROV](https://www.w3.org/TR/prov-overview/). Không yêu cầu tích hợp thư viện Microsoft, RDF/OWL hay tuân thủ PROV đầy đủ; schema này là đề xuất riêng cho dự án, chưa được benchmark và không phải diễn giải chuẩn mực kế toán/pháp lý có thẩm quyền.
 
