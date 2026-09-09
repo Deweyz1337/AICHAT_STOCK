@@ -15,6 +15,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
+    KnowledgeChunk,
     KnowledgeDocumentVersion,
     KnowledgeEntityReviewDecision,
     KnowledgeGraphSourceGateDecision,
@@ -26,6 +27,88 @@ from ai_knowledge.models import (
 
 
 REVIEW_SCHEMA = "ai-knowledge-graph-gate-review/v1"
+
+
+def relation_set_chunk_ids(relation_set: dict) -> list[str]:
+    """Return the explicitly selected chunks, enforcing the v1 compatibility rule."""
+
+    has_singular = "chunk_id" in relation_set
+    has_plural = "chunk_ids" in relation_set
+    if has_singular == has_plural:
+        raise CommandError("relation set must contain exactly one of chunk_id or chunk_ids")
+    if has_singular:
+        chunk_ids = [relation_set["chunk_id"]]
+    else:
+        chunk_ids = relation_set["chunk_ids"]
+        if not isinstance(chunk_ids, list) or not chunk_ids:
+            raise CommandError("relation set chunk_ids must be a non-empty list")
+        if len(chunk_ids) != len(set(chunk_ids)):
+            raise CommandError("relation set chunk_ids must be unique")
+    return [str(chunk_id) for chunk_id in chunk_ids]
+
+
+def validate_relation_set_chunks(
+    relation_set: dict,
+    chunks: list[object],
+    *,
+    version_id: str,
+) -> tuple[list[str], list[object]]:
+    """Validate chunk existence/version before resolving any candidate rows."""
+
+    selected_chunk_ids = relation_set_chunk_ids(relation_set)
+    by_id = {str(getattr(chunk, "chunk_id")): chunk for chunk in chunks}
+    missing_chunk_ids = [chunk_id for chunk_id in selected_chunk_ids if chunk_id not in by_id]
+    if missing_chunk_ids:
+        raise CommandError(
+            "relation set references nonexistent source chunk(s): "
+            + ",".join(missing_chunk_ids)
+        )
+    selected_chunks = [by_id[chunk_id] for chunk_id in selected_chunk_ids]
+    mixed_version_chunk_ids = [
+        str(getattr(chunk, "chunk_id"))
+        for chunk in selected_chunks
+        if str(getattr(chunk, "version_id")) != str(version_id)
+    ]
+    if mixed_version_chunk_ids:
+        raise CommandError(
+            "relation set references source chunk(s) from another version: "
+            + ",".join(mixed_version_chunk_ids)
+        )
+    return selected_chunk_ids, selected_chunks
+
+
+def validate_multichunk_candidate_completeness(
+    selected_candidates: list[object],
+    all_period_candidates: list[object],
+    *,
+    selected_chunk_ids: list[str],
+    expected_cardinality: int,
+) -> None:
+    """Reject a plural-chunk plan if any same-period candidate was omitted.
+
+    Legacy singular ``chunk_id`` plans intentionally keep their prior exact-
+    chunk resolution behavior; this stronger all-period guard is for the new
+    ``chunk_ids`` mode only.
+    """
+
+    selected_ids = {str(getattr(candidate, "id")) for candidate in selected_candidates}
+    all_ids = {str(getattr(candidate, "id")) for candidate in all_period_candidates}
+    if selected_ids != all_ids:
+        omitted = sorted(all_ids - selected_ids)
+        raise CommandError(
+            "multi-chunk relation set omits candidate(s) from the same "
+            "version/predicate/period: " + ",".join(omitted)
+        )
+    if len(selected_candidates) != expected_cardinality:
+        raise CommandError(
+            "multi-chunk candidate cardinality mismatch: "
+            f"expected={expected_cardinality} resolved={len(selected_candidates)}"
+        )
+    selected_sources = {
+        str(getattr(candidate, "source_chunk_id")) for candidate in selected_candidates
+    }
+    if not selected_sources.issubset(set(selected_chunk_ids)):
+        raise CommandError("multi-chunk relation set resolved a candidate outside selected chunks")
 
 
 def _canonical_json(value: object) -> bytes:
@@ -175,6 +258,17 @@ class Command(BaseCommand):
             )
 
             for relation_set in source["relation_sets"]:
+                selected_chunk_ids = relation_set_chunk_ids(relation_set)
+                all_selected_chunks = list(
+                    KnowledgeChunk.objects.using(database_alias)
+                    .filter(chunk_id__in=selected_chunk_ids)
+                    .only("chunk_id", "version_id", "page_start", "page_end")
+                )
+                selected_chunk_ids, selected_chunks = validate_relation_set_chunks(
+                    relation_set,
+                    all_selected_chunks,
+                    version_id=str(version.id),
+                )
                 period = date.fromisoformat(relation_set["reporting_period_end"])
                 candidates = list(
                     KnowledgeRelationCandidate.objects.using(database_alias)
@@ -182,7 +276,7 @@ class Command(BaseCommand):
                         tenant_key=tenant_key,
                         corpus_id=corpus_id,
                         source_version=version,
-                        source_chunk_id=relation_set["chunk_id"],
+                        source_chunk_id__in=selected_chunk_ids,
                         predicate=relation_set["predicate"],
                         reporting_period_end=period,
                     )
@@ -190,6 +284,24 @@ class Command(BaseCommand):
                     .order_by("object__canonical_name", "id")
                 )
                 expected = relation_set["expected_cardinality"]
+                if "chunk_ids" in relation_set:
+                    all_period_candidates = list(
+                        KnowledgeRelationCandidate.objects.using(database_alias)
+                        .filter(
+                            tenant_key=tenant_key,
+                            corpus_id=corpus_id,
+                            source_version=version,
+                            predicate=relation_set["predicate"],
+                            reporting_period_end=period,
+                        )
+                        .only("id", "source_chunk_id")
+                    )
+                    validate_multichunk_candidate_completeness(
+                        candidates,
+                        all_period_candidates,
+                        selected_chunk_ids=selected_chunk_ids,
+                        expected_cardinality=expected,
+                    )
                 if len(candidates) != expected:
                     raise CommandError(
                         "candidate cardinality mismatch for "
@@ -214,11 +326,19 @@ class Command(BaseCommand):
                     raise CommandError(
                         f"coverage extracted cardinality differs from plan: {coverage.id}"
                     )
+                if (
+                    coverage.expected_cardinality is not None
+                    and coverage.expected_cardinality != expected
+                ):
+                    raise CommandError(
+                        f"coverage expected cardinality differs from plan: {coverage.id}"
+                    )
                 coverage_ids.add(str(coverage.id))
-                set_evidence = source_evidence + [
-                    f"chunk:{relation_set['chunk_id']}",
-                    f"page:{candidates[0].source_chunk.page_start}-{candidates[0].source_chunk.page_end}",
-                ]
+                chunk_evidence = []
+                for chunk in selected_chunks:
+                    chunk_evidence.append(f"chunk:{chunk.chunk_id}")
+                    chunk_evidence.append(f"page:{chunk.page_start}-{chunk.page_end}")
+                set_evidence = source_evidence + chunk_evidence
                 entities[str(subject.id)].update(set_evidence)
                 for candidate in candidates:
                     candidate_id = str(candidate.id)

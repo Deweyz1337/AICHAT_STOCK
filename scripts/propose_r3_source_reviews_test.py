@@ -19,6 +19,9 @@ from propose_r3_source_reviews import (  # noqa: E402
     inspect_roster_table,
     _make_plan,
     _plan_filename,
+    _contiguous_disclosure_context,
+    _source_identity_blockers,
+    _source_temporal,
     normalize_identity_name,
     period_context_ok,
     publication_date_sanity,
@@ -53,6 +56,79 @@ class ProposalRuleTests(unittest.TestCase):
         )
         self.assertTrue(ok)
         self.assertEqual(reason, "quarter_period_label_in_source")
+
+    def test_expanded_vietnamese_disclosure_date_is_explicit_proof(self):
+        matches = disclosure_matches(
+            "Thông tin này đã được công bố trên trang công ty vào ngày 07 tháng 03 năm 2025."
+        )
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0][0], date(2025, 3, 7))
+
+    def test_period_context_uses_nearby_disclosure_pages_not_distant_annual_body(self):
+        chunks = [
+            SimpleNamespace(ordinal=0, chunk_id="a", content="BÁO CÁO TÀI CHÍNH NĂM 2025"),
+            SimpleNamespace(ordinal=1, chunk_id="b", content="Thông tin này đã được công bố vào ngày 30/03/2026."),
+            SimpleNamespace(ordinal=2, chunk_id="c", content="Tài liệu đính kèm."),
+            SimpleNamespace(ordinal=3, chunk_id="d", content="QUÝ I NĂM 2025"),
+        ]
+        context = _contiguous_disclosure_context(chunks, chunks[1], radius=1)
+        ok, reason = period_context_ok(context, date(2025, 12, 31), "annual_audited_financial_statement")
+        self.assertTrue(ok)
+        self.assertNotIn("QUÝ I", context)
+        self.assertEqual(reason, "annual_period_label_in_source")
+
+    def test_disclosure_context_stops_at_first_ordinal_gap(self):
+        chunks = [
+            SimpleNamespace(ordinal=0, chunk_id="a", content="issuer page"),
+            SimpleNamespace(ordinal=2, chunk_id="b", content="disclosure page"),
+            SimpleNamespace(ordinal=4, chunk_id="c", content="must not be reached"),
+        ]
+        context = _contiguous_disclosure_context(chunks, chunks[1], radius=2)
+        self.assertEqual(context, "disclosure page")
+
+    def test_disclosure_context_rejects_mixed_version_neighbors(self):
+        chunks = [
+            SimpleNamespace(version_id="v2", ordinal=0, chunk_id="a", content="wrong version"),
+            SimpleNamespace(version_id="v1", ordinal=1, chunk_id="b", content="disclosure page"),
+            SimpleNamespace(version_id="v1", ordinal=2, chunk_id="c", content="same version"),
+        ]
+        context = _contiguous_disclosure_context(chunks, chunks[1], radius=1)
+        self.assertNotIn("wrong version", context)
+        self.assertIn("same version", context)
+
+    def test_disclosure_context_stops_at_unrelated_section_heading(self):
+        chunks = [
+            SimpleNamespace(ordinal=0, chunk_id="a", content="issuer page"),
+            SimpleNamespace(ordinal=1, chunk_id="b", content="disclosure page"),
+            SimpleNamespace(ordinal=2, chunk_id="c", content="## BAN TỔNG GIÁM ĐỐC\nseparate section"),
+            SimpleNamespace(ordinal=3, chunk_id="d", content="distant body"),
+        ]
+        context = _contiguous_disclosure_context(chunks, chunks[1], radius=2)
+        self.assertNotIn("separate section", context)
+        self.assertNotIn("distant body", context)
+
+    def test_issuer_cp_and_hoa_alias_requires_source_identifier_corroboration(self):
+        version = SimpleNamespace(
+            source_metadata={
+                "company_name": "Công ty Cổ phần Hòa Bình",
+                "ticker": "HBA",
+                "tax_code": "0101234567",
+            },
+            document=SimpleNamespace(ticker="HBA"),
+        )
+        context = (
+            "CTCP Hoà Bình\nMST: 0101234567\nMã CK: HBA\n"
+            "Thông tin này đã được công bố vào ngày 30/03/2026."
+        )
+        blockers = _source_identity_blockers(version, {"0101234567"}, context)
+        self.assertNotIn("issuer_name_not_found_in_disclosure", blockers)
+        self.assertNotIn("ticker_not_explicit_in_disclosure", blockers)
+        uncorroborated = _source_identity_blockers(
+            version,
+            {"0101234567"},
+            "CTCP Hoà Bình. Thông tin này đã được công bố vào ngày 30/03/2026.",
+        )
+        self.assertIn("issuer_name_not_found_in_disclosure", uncorroborated)
 
 
     def test_aat_mixed_roster_heading_is_blocked(self):
@@ -181,6 +257,15 @@ class ProposalRuleTests(unittest.TestCase):
             publication_date_sanity(date(2026, 9, 10), date(2025, 12, 31), today=date(2026, 9, 9)),
             (False, "disclosure_date_in_future"),
         )
+
+    def test_temporal_gate_keeps_publication_sanity_blocker_when_period_is_valid(self):
+        content = "BÁO CÁO TÀI CHÍNH NĂM 2025\nThông tin này đã được công bố vào ngày 30/12/2025."
+        chunk = SimpleNamespace(version_id=1, ordinal=0, chunk_id="a", content=content)
+        version = SimpleNamespace(
+            document=SimpleNamespace(period_end=date(2025, 12, 31), report_type="annual_audited_financial_statement"),
+        )
+        _chunk, _published, blockers, _sentence, _context = _source_temporal(version, [chunk])
+        self.assertIn("disclosure_date_before_report_end", blockers)
 
     def test_proposer_has_no_db_write_or_external_ai_path(self):
         source = (SCRIPTS / "propose_r3_source_reviews.py").read_text(encoding="utf-8")

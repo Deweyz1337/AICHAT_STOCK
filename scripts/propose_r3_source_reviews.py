@@ -62,6 +62,11 @@ _DISCLOSURE_RE = re.compile(
     r"(?P<day>\d{1,2})[/-](?P<month>\d{1,2})[/-](?P<year>20\d{2})",
     re.IGNORECASE,
 )
+_DISCLOSURE_VI_RE = re.compile(
+    r"thông\s+tin\s+này[^.!?]{0,600}?công\s+bố[^.!?]{0,200}?vào\s+"
+    r"ngày\s+(?P<day>\d{1,2})\s+tháng\s+(?P<month>\d{1,2})\s+năm\s+(?P<year>20\d{2})",
+    re.IGNORECASE,
+)
 _HEADING_RE = re.compile(r"^#{1,6}\s*(?P<text>.+?)\s*$")
 _BOLD_HEADING_RE = re.compile(r"^(?:\*\*|__)(?P<text>.+?)(?:\*\*|__)\s*$")
 _SEPARATOR_RE = re.compile(r"^:?-{3,}:?$")
@@ -135,7 +140,12 @@ def disclosure_matches(content: str) -> list[tuple[date, str]]:
     """Return exact disclosure sentences, with no metadata/date fallback."""
 
     matches: list[tuple[date, str]] = []
-    for match in _DISCLOSURE_RE.finditer(content):
+    raw_matches = [
+        (match.start(), match)
+        for pattern in (_DISCLOSURE_RE, _DISCLOSURE_VI_RE)
+        for match in pattern.finditer(content)
+    ]
+    for _start, match in sorted(raw_matches, key=lambda item: item[0]):
         parsed = _parse_date_match(match)
         if parsed is not None:
             matches.append((parsed, match.group(0).strip()))
@@ -616,42 +626,134 @@ def _source_identity_blockers(version: Any, ticker_tax_codes: Iterable[str], dis
     company_name = str(metadata.get("company_name") or "").strip()
     if metadata_ticker != ticker:
         blockers.append("metadata_ticker_mismatch")
-    if not company_name or normalize_identity_name(company_name) not in normalize_identity_name(disclosure_content):
+    issuer_context = normalize_identity_name(disclosure_content)
+    company_exact = bool(company_name) and normalize_identity_name(company_name) in issuer_context
+    ticker_explicit = bool(ticker) and bool(
+        re.search(rf"(?<![A-Z0-9]){re.escape(ticker)}(?![A-Z0-9])", disclosure_content, re.IGNORECASE)
+    )
+    tax_code = str(metadata.get("tax_code") or "").strip()
+    tax_code_explicit = bool(tax_code) and bool(
+        re.search(rf"(?<!\d){re.escape(tax_code)}(?!\d)", disclosure_content)
+    )
+    alias_context = _normalize_issuer_alias(disclosure_content)
+    alias_company = _normalize_issuer_alias(company_name)
+    alias_corroborated = ticker_explicit or tax_code_explicit
+    if not company_exact and not (company_name and alias_company in alias_context and alias_corroborated):
         blockers.append("issuer_name_not_found_in_disclosure")
-    if not re.search(rf"(?<![A-Z0-9]){re.escape(ticker)}(?![A-Z0-9])", disclosure_content, re.IGNORECASE):
+    if not ticker_explicit:
         blockers.append("ticker_not_explicit_in_disclosure")
     return sorted(set(blockers))
+
+
+def _normalize_issuer_alias(value: str) -> str:
+    """Normalize only issuer abbreviations and the known Hòa/Hoà spelling pair."""
+
+    value = normalize_identity_name(value)
+    value = value.replace("hoà", "hòa")
+    value = re.sub(r"\bctcp\b", "công ty cp", value)
+    value = re.sub(r"\bc\s*p\b", "cp", value)
+    value = re.sub(r"\bcổ phần\b", "cp", value)
+    return " ".join(value.split())
+
+
+def _contiguous_disclosure_context(
+    chunks: Sequence[Any],
+    disclosure_chunk: Any,
+    *,
+    radius: int = 2,
+) -> str:
+    """Use only nearby same-version pages as supporting disclosure context."""
+
+    disclosure_version = getattr(disclosure_chunk, "version_id", None)
+    if disclosure_version is None:
+        same_version = list(chunks)
+    else:
+        same_version = [
+            chunk
+            for chunk in chunks
+            if getattr(chunk, "version_id", None) == disclosure_version
+        ]
+    ordered = sorted(
+        same_version,
+        key=lambda chunk: (int(getattr(chunk, "ordinal", 0)), str(getattr(chunk, "chunk_id", ""))),
+    )
+    disclosure_id = str(getattr(disclosure_chunk, "chunk_id", ""))
+    index = next(
+        (position for position, chunk in enumerate(ordered) if str(getattr(chunk, "chunk_id", "")) == disclosure_id),
+        None,
+    )
+    if index is None:
+        return str(getattr(disclosure_chunk, "content", ""))
+    selected = [ordered[index]]
+    anchor_ordinal = int(getattr(ordered[index], "ordinal", 0))
+    by_ordinal = {int(getattr(chunk, "ordinal", 0)): chunk for chunk in ordered}
+    for direction in (-1, 1):
+        current_ordinal = anchor_ordinal
+        for _distance in range(radius):
+            next_ordinal = current_ordinal + direction
+            neighbor = by_ordinal.get(next_ordinal)
+            if neighbor is None or _is_unrelated_context_section(neighbor):
+                break
+            selected.append(neighbor)
+            current_ordinal = next_ordinal
+    return "\n\n".join(str(getattr(chunk, "content", "")) for chunk in sorted(selected, key=lambda chunk: int(getattr(chunk, "ordinal", 0))))
+
+
+def _is_unrelated_context_section(chunk: Any) -> bool:
+    """Keep a nearby page from crossing into an unrelated Markdown section."""
+
+    content = str(getattr(chunk, "content", ""))
+    headings = [
+        match.group("text")
+        for line in content.splitlines()
+        for match in (_HEADING_RE.match(line), _BOLD_HEADING_RE.match(line))
+        if match
+    ]
+    if not headings:
+        return False
+    related_terms = (
+        "cong bo thong tin",
+        "periodic information",
+        "bao cao tai chinh",
+        "financial statement",
+        "thong tin nay",
+        "quy ",
+        "nam ",
+        "year ",
+    )
+    return any(not any(term in _fold(heading) for term in related_terms) for heading in headings)
 
 
 def _source_temporal(
     version: Any,
     chunks: Sequence[Any],
-) -> tuple[Any | None, date | None, list[str], str | None]:
+) -> tuple[Any | None, date | None, list[str], str | None, str]:
     matches: list[tuple[Any, date, str]] = []
     for chunk in chunks:
         for parsed, sentence in disclosure_matches(str(getattr(chunk, "content", ""))):
             matches.append((chunk, parsed, sentence))
     distinct_dates = {item[1] for item in matches}
     if not matches:
-        return None, None, ["explicit_disclosure_sentence_missing"], None
+        return None, None, ["explicit_disclosure_sentence_missing"], None, ""
     if len(distinct_dates) != 1:
-        return None, None, ["explicit_disclosure_date_not_unique"], None
+        return None, None, ["explicit_disclosure_date_not_unique"], None, ""
     if len({str(getattr(item[0], "chunk_id", "")) for item in matches}) != 1:
-        return None, None, ["disclosure_sentence_chunk_not_unique"], None
+        return None, None, ["disclosure_sentence_chunk_not_unique"], None, ""
     chunk, published_date, sentence = matches[0]
+    context = _contiguous_disclosure_context(chunks, chunk)
     document = getattr(version, "document", None)
     period_end = getattr(document, "period_end", None)
     report_type = str(getattr(document, "report_type", ""))
     if not isinstance(period_end, date):
-        return None, None, ["source_period_missing"], None
+        return None, None, ["source_period_missing"], None, context
     blockers: list[str] = []
     publication_ok, publication_code = publication_date_sanity(published_date, period_end)
     if not publication_ok and publication_code:
         blockers.append(publication_code)
-    period_ok, period_code = period_context_ok(str(getattr(chunk, "content", "")), period_end, report_type)
-    blockers = [] if period_ok else [period_code]
-    blockers.extend(_source_identity_blockers(version, (), str(getattr(chunk, "content", ""))))
-    return chunk, published_date, sorted(set(blockers)), sentence
+    period_ok, period_code = period_context_ok(context, period_end, report_type)
+    if not period_ok:
+        blockers.append(period_code)
+    return chunk, published_date, sorted(set(blockers)), sentence, context
 
 
 def _relation_group_review(
@@ -895,10 +997,29 @@ def _load_read_only_inputs(alias: str, corpus_id: str, tickers: set[str] | None)
             .order_by("source_version_id", "predicate", "reporting_period_end", "object__canonical_name", "id")
         )
         candidate_chunk_ids = {str(candidate.source_chunk_id) for candidate in candidates}
-        chunk_query = KnowledgeChunk.objects.using(alias).filter(version_id__in=version_ids).filter(
+        seed_query = KnowledgeChunk.objects.using(alias).filter(version_id__in=version_ids).filter(
             Q(content__icontains="thông tin này") | Q(chunk_id__in=sorted(candidate_chunk_ids))
         )
-        chunks = list(chunk_query.order_by("version_id", "ordinal", "chunk_id"))
+        seed_chunks = list(seed_query.order_by("version_id", "ordinal", "chunk_id"))
+        ranges_by_version: defaultdict[str, list[tuple[int, int]]] = defaultdict(list)
+        for chunk in seed_chunks:
+            ordinal = int(chunk.ordinal)
+            ranges_by_version[str(chunk.version_id)].append((max(0, ordinal - 2), ordinal + 2))
+        neighbor_query = Q()
+        for version_pk, ranges in ranges_by_version.items():
+            merged: list[list[int]] = []
+            for start, end in sorted(ranges):
+                if merged and start <= merged[-1][1] + 1:
+                    merged[-1][1] = max(merged[-1][1], end)
+                else:
+                    merged.append([start, end])
+            for start, end in merged:
+                neighbor_query |= Q(version_id=version_pk, ordinal__gte=start, ordinal__lte=end)
+        chunks = list(
+            KnowledgeChunk.objects.using(alias)
+            .filter(neighbor_query)
+            .order_by("version_id", "ordinal", "chunk_id")
+        ) if ranges_by_version else []
         subject_ids = sorted({_entity_id(candidate.subject) for candidate in candidates})
         coverages = list(
             KnowledgeRelationSetCoverage.objects.using(alias).filter(
@@ -944,9 +1065,9 @@ def build_proposals(inputs: dict[str, Any]) -> tuple[list[dict[str, Any]], list[
         relation_blockers: dict[str, list[str]] = {}
         metadata = _metadata(version.source_metadata)
         source_chunks = chunks_by_version.get(str(version.id), [])
-        disclosure_chunk, published_date, temporal_blockers, _sentence = _source_temporal(version, source_chunks)
+        disclosure_chunk, published_date, temporal_blockers, _sentence, disclosure_context = _source_temporal(version, source_chunks)
         source_blockers.update(temporal_blockers)
-        source_blockers.update(_source_identity_blockers(version, tax_codes_by_ticker[str(version.document.ticker)], str(getattr(disclosure_chunk, "content", "")) if disclosure_chunk else ""))
+        source_blockers.update(_source_identity_blockers(version, tax_codes_by_ticker[str(version.document.ticker)], disclosure_context))
         if version.lifecycle != "published":
             source_blockers.add("source_not_published")
         if version.answer_acceptance != "accepted":
