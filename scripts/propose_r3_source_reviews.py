@@ -36,6 +36,7 @@ DEFAULT_OUTPUT_DIR = Path("output/ai_chat_eval/r3_source_review_proposals/ALL401
 SCHEMA = "ai-knowledge-graph-review-plan/v1"
 RESULT_SCHEMA = "ai-knowledge-r3-source-review-proposal-result/v1"
 REVIEWER_ID = "codex-local-source-review-luna-high"
+POLICY_VERSION = "r3-source-review-v2-disclosure-date-spacing"
 RIGHTS_POLICY = "approved-test"
 RIGHTS_SCOPE = "local-development-only"
 VIETNAM_TZ = timezone(timedelta(hours=7))
@@ -59,7 +60,7 @@ _VI_DATE_RE = re.compile(
 )
 _DISCLOSURE_RE = re.compile(
     r"thông\s+tin\s+này[^.!?]{0,600}?công\s+bố[^.!?]{0,200}?vào\s+ngày\s+"
-    r"(?P<day>\d{1,2})[/-](?P<month>\d{1,2})[/-](?P<year>20\d{2})",
+    r"(?P<day>\d{1,2})\s*[/-]\s*(?P<month>\d{1,2})\s*[/-]\s*(?P<year>20\d{2})",
     re.IGNORECASE,
 )
 _DISCLOSURE_VI_RE = re.compile(
@@ -936,6 +937,7 @@ def _blocker_payload(version: Any, blockers: Sequence[str], relation_blockers: d
     return {
         "schema": "ai-knowledge-r3-source-review-blockers/v1",
         "proposal_status": "blocked",
+        "policy_version": POLICY_VERSION,
         "ticker": str(getattr(document, "ticker", "")),
         "version_id": str(getattr(version, "version_id", "")),
         "tenant_key": str(getattr(document, "tenant_key", "")),
@@ -1206,6 +1208,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     tickers_seen = {str(version.document.ticker) for version in inputs["versions"]}
     result = {
         "schema": RESULT_SCHEMA,
+        "policy_version": POLICY_VERSION,
         "proposal_status": "ready_with_blockers" if blockers else "ready",
         "mode": "read-only-db-dry-run",
         "database": {"alias": alias, "host": EXPECTED_DB_HOST, "port": EXPECTED_DB_PORT, "name": EXPECTED_DB_NAME},

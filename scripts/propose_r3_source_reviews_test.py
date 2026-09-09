@@ -64,6 +64,20 @@ class ProposalRuleTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0][0], date(2025, 3, 7))
 
+    def test_disclosure_date_accepts_spaces_around_slashes_and_attachment_phrase(self):
+        matches = disclosure_matches(
+            "Thông tin này và tài liệu kèm theo đã được công bố trên website "
+            "của Công ty vào ngày 17 / 04/ 2026."
+        )
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0][0], date(2026, 4, 17))
+
+    def test_signature_date_is_still_not_an_explicit_disclosure(self):
+        self.assertEqual(
+            disclosure_matches("Thông tin này được ký ngày 29 / 04/ 2026."),
+            [],
+        )
+
     def test_period_context_uses_nearby_disclosure_pages_not_distant_annual_body(self):
         chunks = [
             SimpleNamespace(ordinal=0, chunk_id="a", content="BÁO CÁO TÀI CHÍNH NĂM 2025"),
