@@ -1,0 +1,245 @@
+"""Focused, DB-free tests for the bounded R3 source-review proposer."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+from types import SimpleNamespace
+
+
+SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from propose_r3_source_reviews import (  # noqa: E402
+    disclosure_matches,
+    end_of_day_vietnam,
+    inspect_roster_table,
+    _make_plan,
+    _plan_filename,
+    normalize_identity_name,
+    period_context_ok,
+    publication_date_sanity,
+    _assert_fresh_output_dir,
+)
+
+
+class ProposalRuleTests(unittest.TestCase):
+    def test_wrong_report_period_abs2025_first_page_says_semiannual2026(self):
+        content = (
+            "ABS2025\n"
+            "BÁO CÁO TÀI CHÍNH BÁN NIÊN NĂM 2026\n"
+            "Thông tin này đã được công bố vào ngày 30/08/2026."
+        )
+        ok, reason = period_context_ok(content, date(2025, 12, 31), "annual_audited_financial_statement")
+        self.assertFalse(ok)
+        self.assertEqual(reason, "source_report_period_conflicts_with_annual")
+
+    def test_wrong_actual_period_wins_over_comparative_exact_date(self):
+        content = (
+            "BÁO CÁO TÀI CHÍNH BÁN NIÊN NĂM 2026; số liệu so sánh ngày 31/12/2025."
+        )
+        ok, reason = period_context_ok(content, date(2025, 12, 31), "annual_audited_financial_statement")
+        self.assertFalse(ok)
+        self.assertEqual(reason, "source_report_period_conflicts_with_annual")
+
+    def test_roman_quarter_context_is_accepted(self):
+        ok, reason = period_context_ok(
+            "BÁO CÁO TÀI CHÍNH QUÝ I NĂM 2026",
+            date(2026, 3, 31),
+            "quarterly_financial_statement",
+        )
+        self.assertTrue(ok)
+        self.assertEqual(reason, "quarter_period_label_in_source")
+
+
+    def test_aat_mixed_roster_heading_is_blocked(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ, BAN ĐIỀU HÀNH VÀ BAN KIỂM SOÁT
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông A | Chủ tịch |
+| Bà B | Tổng Giám đốc |
+"""
+        result = inspect_roster_table(content, "HAS_BOARD_MEMBER")
+        self.assertFalse(result.ok)
+        self.assertIn("mixed_body_heading", result.blockers)
+
+
+    def test_metrics_table_is_not_a_roster(self):
+        content = """## Chỉ tiêu tài chính
+| Chỉ tiêu | Năm nay | Năm trước |
+| --- | ---: | ---: |
+| Doanh thu | 10 | 9 |
+| Lợi nhuận | 2 | 1 |
+"""
+        result = inspect_roster_table(content, "HAS_EXECUTIVE")
+        self.assertFalse(result.ok)
+        self.assertIn("dedicated_single_roster_table_required", result.blockers)
+
+
+    def test_missing_disclosure_date_is_not_replaced_by_metadata_or_signature_date(self):
+        content = (
+            "CÔNG TY CỔ PHẦN ABS; mã chứng khoán ABS; năm 2025.\n"
+            "Đại diện ký tên ngày 01/04/2026.\n"
+            "created_at: 2026-04-02T00:00:00Z"
+        )
+        self.assertEqual(disclosure_matches(content), [])
+
+
+    def test_strict_blank_header_person_roster_is_allowed_only_for_honorific_two_cell_rows(self):
+        content = """**HỘI ĐỒNG QUẢN TRỊ**
+| | |
+| --- | --- |
+| Ông Nguyễn Văn A | Chủ tịch |
+| Bà Trần Thị B | Thành viên |
+**BAN ĐIỀU HÀNH**
+"""
+        result = inspect_roster_table(content, "HAS_BOARD_MEMBER")
+        self.assertTrue(result.ok)
+        self.assertEqual([row.normalized_name for row in result.rows], [
+            "nguyễn văn a",
+            "trần thị b",
+        ])
+
+    def test_identity_normalization_preserves_diacritics_after_honorific(self):
+        self.assertEqual(normalize_identity_name("Ông  Tuân"), "tuân")
+        self.assertNotEqual(normalize_identity_name("Ông Tuân"), normalize_identity_name("Ông Tuấn"))
+
+    def test_accent_collapsed_roster_collision_is_blocked(self):
+        content = """## BAN ĐIỀU HÀNH
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Tuân | Giám đốc |
+| Ông Tuấn | Phó Giám đốc |
+## HỘI ĐỒNG QUẢN TRỊ
+"""
+        result = inspect_roster_table(content, "HAS_EXECUTIVE")
+        self.assertFalse(result.ok)
+        self.assertIn("accent_collapsed_identity_collision", result.blockers)
+
+
+    def test_blank_header_person_roster_rejects_non_honorific_rows(self):
+        content = """## BAN ĐIỀU HÀNH
+| | |
+| --- | --- |
+| Nguyen Van A | Tổng Giám đốc |
+"""
+        result = inspect_roster_table(content, "HAS_EXECUTIVE")
+        self.assertFalse(result.ok)
+        self.assertIn("blank_header_person_name_not_honorific", result.blockers)
+
+
+    def test_date_bearing_person_rows_are_fail_closed(self):
+        content = """## BAN ĐIỀU HÀNH
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Văn A | Tổng Giám đốc từ ngày 01/01/2025 |
+"""
+        result = inspect_roster_table(content, "HAS_EXECUTIVE")
+        self.assertFalse(result.ok)
+        self.assertIn("date_bearing_person_blocked", result.blockers)
+
+    def test_truncated_roster_with_page_continuation_has_no_closing_boundary(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Văn A | Chủ tịch |
+<!-- page: 2; source: page_002.png -->
+| Bà Trần Thị B | Thành viên |
+"""
+        result = inspect_roster_table(content, "HAS_BOARD_MEMBER")
+        self.assertFalse(result.ok)
+        self.assertIn("roster_closing_boundary_missing", result.blockers)
+
+    def test_bmc_ancestor_remuneration_context_blocks_child_board_roster(self):
+        content = """## THU NHẬP CỦA CÁC THÀNH VIÊN QUẢN LÝ CHỦ CHỐT QUÝ 1 NĂM 2026
+### HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ | ĐVT | Thù lao | Tiền lương |
+| --- | --- | --- | ---: | ---: |
+| Ông Nguyễn Văn A | Chủ tịch | VNĐ | 1 | 2 |
+### BAN ĐIỀU HÀNH
+"""
+        result = inspect_roster_table(content, "HAS_BOARD_MEMBER")
+        self.assertFalse(result.ok)
+        self.assertIn("ancestor_remuneration_or_movement_context", result.blockers)
+        self.assertIn("monetary_or_remuneration_column_header", result.blockers)
+
+
+    def test_aware_vietnam_end_of_day(self):
+        value = end_of_day_vietnam(date(2026, 3, 31))
+        self.assertEqual(value.isoformat(), "2026-03-31T23:59:59.999999+07:00")
+        self.assertIsNotNone(value.tzinfo)
+
+    def test_publication_date_must_be_after_report_end_and_not_in_future(self):
+        self.assertEqual(
+            publication_date_sanity(date(2025, 12, 30), date(2025, 12, 31), today=date(2026, 9, 9)),
+            (False, "disclosure_date_before_report_end"),
+        )
+        self.assertEqual(
+            publication_date_sanity(date(2026, 9, 10), date(2025, 12, 31), today=date(2026, 9, 9)),
+            (False, "disclosure_date_in_future"),
+        )
+
+    def test_proposer_has_no_db_write_or_external_ai_path(self):
+        source = (SCRIPTS / "propose_r3_source_reviews.py").read_text(encoding="utf-8")
+        for forbidden in ("call_command", "requests", "openai", ".save(", ".create("):
+            self.assertNotIn(forbidden, source)
+        self.assertIn("SET TRANSACTION READ ONLY", source)
+
+    def test_output_root_refuses_existing_audit_history(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as root:
+            output = Path(root) / "prior-run"
+            output.mkdir()
+            (output / "readiness.json").write_text("{}", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                _assert_fresh_output_dir(output)
+
+    def test_emitted_plan_is_exact_review_plan_schema(self):
+        content = "Thông tin này đã được công bố trên trang công ty vào ngày 31/03/2026."
+        disclosure = SimpleNamespace(
+            chunk_id="c" * 64,
+            content=content,
+            content_sha256="a" * 64,
+        )
+        document = SimpleNamespace(
+            tenant_key="public",
+            corpus_id="test-corpus",
+            ticker="ASP",
+            period_end=date(2026, 3, 31),
+            report_type="quarterly_financial_statement",
+        )
+        version = SimpleNamespace(version_id="sha256:" + "b" * 64, document=document)
+        plan = _make_plan(
+            version=version,
+            disclosure_chunk=disclosure,
+            published_date=date(2026, 3, 31),
+            relation_sets=[
+                {
+                    "predicate": "HAS_BOARD_MEMBER",
+                    "reporting_period_end": "2026-03-31",
+                    "chunk_id": "c" * 64,
+                    "expected_cardinality": 1,
+                    "relation_reason": "chunk:c; names=Ông A; literal_rows=1; candidates=1",
+                    "completeness_reason": "chunk:c; names=Ông A; literal_rows=1; candidates=1",
+                }
+            ],
+            issuer_name="Công ty ASP",
+        )
+        import json
+        from jsonschema import Draft202012Validator, FormatChecker
+
+        schema = json.loads(
+            (Path(__file__).resolve().parents[1] / "contracts/ai_knowledge/v1/graph_review_plan.schema.json").read_text(encoding="utf-8")
+        )
+        errors = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(plan))
+        self.assertEqual(errors, [])
+        self.assertEqual(_plan_filename(plan), "ASP_" + "b" * 64 + ".json")
+        self.assertEqual(plan["sources"][0]["official_url"], "urn:local-md:chunk:" + "c" * 64)
+
+
+if __name__ == "__main__":
+    unittest.main()

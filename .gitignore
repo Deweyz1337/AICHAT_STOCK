@@ -60,6 +60,8 @@ output/event_title_i18n/
 # Evaluator runs are local/CI artifacts. Release evidence is force-added only
 # when a versioned spec explicitly references that exact file.
 output/ai_chat_eval/
+# Confidential R3 review exports; keep the narrower legacy path ignored too.
+output/r3_review/
 output/pdf/r2_fixture_audit_20260720/
 output/ai_knowledge_backup/
 output/ai_knowledge_eval/
