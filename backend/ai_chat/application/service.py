@@ -25,6 +25,25 @@ from ai_chat.domain.contracts import (
 _USEFUL_ANSWER_STATES = {"full", "conditional", "partial"}
 
 
+def _select_request_ticker(
+    *,
+    payload_ticker,
+    current_text_tickers,
+    text_tickers,
+    legacy_text_tickers,
+    document_probe_available,
+    context_ticker,
+):
+    """Select the issuer ticker while preserving bounded legacy fallbacks."""
+    if payload_ticker:
+        return payload_ticker
+    if current_text_tickers:
+        return current_text_tickers[0]
+    if text_tickers:
+        return legacy_text_tickers[0] if document_probe_available else None
+    return context_ticker
+
+
 def _route_observability(route, answer, fallback_candidate):
     """Separate planned attempts, data-qualified routes and actual contributors.
 
@@ -238,21 +257,19 @@ class ChatApplicationService:
             context_reader = getattr(self.repository, "conversation_context", None)
             context = context_reader(turn) if callable(context_reader) else {}
             current_text_tickers = self.entity_resolver.resolve_tickers(turn.input_text)
-            # Preserve the legacy contract where a ticker explicitly present
-            # in free text is extracted by the executor; inject only a
-            # normalized lowercase symbol that the legacy parser would miss.
+            # Prefer a known-universe issuer subject (for example, "TNEX của
+            # MSB") over the legacy textual token order; retain the legacy
+            # fallback for text-only symbols when no subject is resolvable.
             legacy_text_tickers = DeterministicExecutor._extract_tickers(turn.input_text)
             document_probe_available = callable(getattr(getattr(self.executor, "_document", None), "probe_coverage", None))
-            if payload_ticker:
-                normalized_text_ticker = payload_ticker
-            elif text_tickers:
-                normalized_text_ticker = (
-                    legacy_text_tickers[0] if document_probe_available else None
-                )
-            elif current_text_tickers:
-                normalized_text_ticker = current_text_tickers[0]
-            else:
-                normalized_text_ticker = context.get("ticker")
+            normalized_text_ticker = _select_request_ticker(
+                payload_ticker=payload_ticker,
+                current_text_tickers=current_text_tickers,
+                text_tickers=text_tickers,
+                legacy_text_tickers=legacy_text_tickers,
+                document_probe_available=document_probe_available,
+                context_ticker=context.get("ticker"),
+            )
             request = TurnRequest(
                 text=turn.input_text,
                 idempotency_key=turn.idempotency_key,

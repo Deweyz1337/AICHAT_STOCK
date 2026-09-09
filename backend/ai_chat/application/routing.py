@@ -17,6 +17,10 @@ DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "ba
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
 DOCUMENT_QUALITATIVE_MARKERS = qualitative_route_markers()
 _TICKER_RE = re.compile(r"(?<!\w)([A-Za-z]{2,5})(?!\w)")
+# A bounded issuer-subject cue.  This remains usable when the optional
+# financial ticker-universe lookup is unavailable; graph coverage still has
+# to prove the parsed subject before any answer can be produced.
+_POSSESSIVE_SUBJECT_TICKER_RE = re.compile(r"\b(?i:của|cua|of)\s+([A-Z]{2,5})\b")
 
 
 def _fold(value: str) -> str:
@@ -55,7 +59,13 @@ class EntityResolver:
         self.normalizer = InputNormalizer(universe, legacy_uppercase=legacy_uppercase)
 
     def resolve_tickers(self, text: str, explicit: str | None = None) -> tuple[str, ...]:
-        values = ((explicit,) if explicit else ()) + self.normalizer.tickers(text)
+        detected = self.normalizer.tickers(text)
+        subject = tuple(
+            token.upper()
+            for match in _POSSESSIVE_SUBJECT_TICKER_RE.finditer(self.normalizer.text(text))
+            for token in (match.group(1),)
+        )
+        values = ((explicit,) if explicit else ()) + subject + detected
         return tuple(dict.fromkeys(str(value).upper() for value in values if value))
 
 
