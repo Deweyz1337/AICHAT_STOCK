@@ -36,7 +36,7 @@ DEFAULT_OUTPUT_DIR = Path("output/ai_chat_eval/r3_source_review_proposals/ALL401
 SCHEMA = "ai-knowledge-graph-review-plan/v1"
 RESULT_SCHEMA = "ai-knowledge-r3-source-review-proposal-result/v1"
 REVIEWER_ID = "codex-local-source-review-luna-high"
-POLICY_VERSION = "r3-source-review-v2-disclosure-date-spacing"
+POLICY_VERSION = "r3-source-review-v5-period-scope-registration-identity-governance-heading"
 RIGHTS_POLICY = "approved-test"
 RIGHTS_SCOPE = "local-development-only"
 VIETNAM_TZ = timezone(timedelta(hours=7))
@@ -102,6 +102,22 @@ _REMUNERATION_TERMS = (
     "management fee",
 )
 _HONORIFIC_RE = re.compile(r"^(?:ông|bà|mr\.?|ms\.?|mrs\.?)\s+", re.IGNORECASE)
+_REGISTRATION_LABEL_RE = re.compile(
+    r"\b(?:mst|msdn|m\s+s\s+d\s+n|ma\s+so\s+thue|ma\s+so\s+doanh\s+nghiep|"
+    r"gcndkdn|giay\s+chung\s+nhan\s+dang\s+ky\s+(?:doanh\s+nghiep|kinh\s+doanh))\b"
+)
+_REGISTRATION_CODE_RE = re.compile(r"\b\d{10,14}\b")
+_NON_EFFECTIVE_ROLE_DATE_RE = re.compile(
+    r"\b(?:nop\s+don|xin|du\s+kien)\b[^|\n]{0,120}\b"
+    r"(?:tu\s+nhiem|mien\s+nhiem|bo\s+nhiem|nhan\s+chuc)\b"
+)
+_END_ONLY_ROLE_DATE_RE = re.compile(
+    r"\b(?:mien\s+nhiem|tu\s+nhiem|thoi\s+giu|chuyen\s+giao)\b"
+    r"[^|\n]{0,80}\btu\s+ngay\b"
+)
+_REAPPOINTMENT_ROLE_DATE_RE = re.compile(
+    r"\b(?:bau\s+lai|tai\s+bo\s+nhiem|bo\s+nhiem\s+lai|reappointed)\b"
+)
 
 
 def normalize_name(value: str) -> str:
@@ -189,19 +205,20 @@ def period_context_ok(content: str, period_end: date, report_type: str) -> tuple
     """Check report-period context in source text, including wrong-period traps."""
 
     folded = _fold(content)
+    report_period_context = _report_period_context(content)
     year = str(period_end.year)
     if year not in folded:
         return False, "source_report_period_year_missing"
 
     conflicting = (
-        "semiannual" in folded
-        or "ban nien" in folded
-        or "6 thang" in folded
-        or "quarterly" in folded
+        "semiannual" in report_period_context
+        or "ban nien" in report_period_context
+        or "6 thang" in report_period_context
+        or "quarterly" in report_period_context
     )
     if report_type == "annual_audited_financial_statement":
         conflicting = conflicting or bool(
-            re.search(r"\bquy\s+(?:[1-4]|i{1,3}|iv)\b", folded)
+            re.search(r"\bquy\s+(?:[1-4]|i{1,3}|iv)\b", report_period_context)
         )
         if conflicting:
             return False, "source_report_period_conflicts_with_annual"
@@ -235,6 +252,25 @@ def period_context_ok(content: str, period_end: date, report_type: str) -> tuple
     return False, "unsupported_report_type"
 
 
+def _report_period_context(content: str) -> str:
+    """Return only text anchored to a report heading/label.
+
+    Dates in appointment, authorization, and signature prose must not turn
+    otherwise explicit annual/quarterly report labels into conflicting periods.
+    Keep a small forward window so a heading and its following period line are
+    treated as one source assertion.
+    """
+
+    lines = str(content).splitlines()
+    windows: list[str] = []
+    for index, line in enumerate(lines):
+        folded = _fold(line)
+        if "bao cao tai chinh" not in folded and "financial statement" not in folded:
+            continue
+        windows.extend(_fold(value) for value in lines[index : index + 3])
+    return " ".join(windows)
+
+
 def _cells(line: str) -> list[str]:
     if "|" not in line:
         return []
@@ -255,6 +291,8 @@ def _heading_families(heading: str) -> set[str]:
         families.add("board")
     if any(term in value for term in ("ban tong giam doc", "ban dieu hanh", "ban giam doc")):
         families.add("executive")
+    if "ke toan truong" in value:
+        families.add("accounting")
     if "ban kiem soat" in value or "kiem soat" in value:
         families.add("control")
     if "cong ty lien ket" in value or "cong ty lien doanh" in value:
@@ -411,6 +449,7 @@ def inspect_roster_table(
     expected_period_end: date | None = None,
     report_type: str | None = None,
     chunk_id: str | None = None,
+    period_context: str | None = None,
 ) -> RosterInspection:
     """Independently enumerate one closed, governed Markdown roster table."""
 
@@ -457,6 +496,8 @@ def inspect_roster_table(
     families = _heading_families(heading)
     if len(families & {"board", "executive", "associate", "subsidiary", "control"}) != 1:
         blockers.add("mixed_body_heading")
+    if expected_family == "executive" and "accounting" in families:
+        blockers.add("combined_executive_accounting_heading")
     if families & {"remuneration", "movement"}:
         blockers.add("remuneration_or_movement_table")
     context_families = set().union(*(_heading_families(value) for value in heading_context)) if heading_context else set()
@@ -481,8 +522,9 @@ def inspect_roster_table(
         name_index, qualifier_index, header_blockers = _header_indexes(headers, predicate)
     blockers.update(header_blockers)
     if expected_period_end is not None:
+        period_source = content if period_context is None else f"{period_context}\n{content}"
         period_ok, period_code = period_context_ok(
-            content,
+            period_source,
             expected_period_end,
             report_type
             or (
@@ -609,6 +651,142 @@ def _candidate_version_id(candidate: Any) -> str:
     )
 
 
+def _date_value(value: Any) -> date | None:
+    if value in (None, ""):
+        return None
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        return None
+
+
+def _strict_date_value(value: Any) -> tuple[bool, date | None]:
+    """Parse optional ISO dates without collapsing malformed values to missing."""
+
+    if value in (None, ""):
+        return True, None
+    if isinstance(value, date):
+        return True, value
+    try:
+        return True, date.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        return False, None
+
+
+def _date_bearing_person_rows_verified(
+    *,
+    content: str,
+    predicate: str,
+    candidates: Sequence[Any],
+    inspection: RosterInspection,
+) -> bool:
+    """Allow dated person rows only after the current parser proves exact bounds.
+
+    The proposer remains fail-closed: a dedicated closed roster is eligible for
+    this exception only when every dated literal row maps to exactly one
+    Unicode-exact parser row and both parser-derived bounds equal the stored
+    candidate bounds.  Parser ambiguity, role ambiguity, missing bounds, or an
+    existing inspection blocker keeps the original date blocker.
+    """
+
+    if predicate not in PERSON_PREDICATES:
+        return False
+    if set(inspection.blockers) - {"date_bearing_person_blocked"}:
+        return False
+
+    from ai_knowledge.application.graph_staging import extract_relation_rows
+
+    parsed_rows = tuple(
+        row
+        for row in extract_relation_rows(content)
+        if row.predicate == predicate and row.object_type == "person"
+    )
+
+    def identity(value: str) -> str:
+        return normalize_identity_name(value)
+
+    dated_literal_rows = tuple(
+        row
+        for row in inspection.rows
+        if _DATE_RE.search(row.raw_line) or _VI_DATE_RE.search(row.raw_line)
+    )
+    candidate_by_raw_line: defaultdict[str, list[Any]] = defaultdict(list)
+    for candidate in candidates:
+        raw_line = str(_candidate_attributes(candidate).get("raw_line") or "")
+        if raw_line:
+            candidate_by_raw_line[raw_line].append(candidate)
+
+    for literal in dated_literal_rows:
+        matching_candidates = candidate_by_raw_line.get(literal.raw_line, [])
+        if len(matching_candidates) != 1:
+            return False
+    checked_candidates: set[int] = set()
+    for index, candidate in enumerate(candidates):
+        attributes = _candidate_attributes(candidate)
+        raw_line = str(attributes.get("raw_line") or "")
+        has_literal_date = any(row.raw_line == raw_line for row in dated_literal_rows)
+        raw_from = getattr(candidate, "valid_from", None)
+        raw_to = getattr(candidate, "valid_to", None)
+        if raw_from in (None, ""):
+            raw_from = attributes.get("valid_from")
+        if raw_to in (None, ""):
+            raw_to = attributes.get("valid_to")
+        from_valid, candidate_from = _strict_date_value(raw_from)
+        to_valid, candidate_to = _strict_date_value(raw_to)
+        if not from_valid or not to_valid:
+            return False
+        if candidate_from is None and candidate_to is None and not has_literal_date:
+            continue
+        role_text = f"{raw_line} {attributes.get('role') or ''}"
+        if (
+            _NON_EFFECTIVE_ROLE_DATE_RE.search(_fold(role_text))
+            or _END_ONLY_ROLE_DATE_RE.search(_fold(role_text))
+            or _REAPPOINTMENT_ROLE_DATE_RE.search(_fold(role_text))
+        ):
+            return False
+        raw_line = str(attributes.get("raw_line") or "")
+        candidate_name = _candidate_name(candidate)
+        matching_parser_rows = tuple(
+            row
+            for row in parsed_rows
+            if row.raw_line == raw_line and identity(row.object_name) == identity(candidate_name)
+        )
+        if len(matching_parser_rows) != 1:
+            return False
+        # The same person must not have multiple parser interpretations/roles.
+        all_person_rows_for_name = tuple(
+            row for row in parsed_rows if identity(row.object_name) == identity(candidate_name)
+        )
+        if len(all_person_rows_for_name) != 1:
+            return False
+        parser_row = matching_parser_rows[0]
+        candidate_role = str(attributes.get("role") or "")
+        parser_role = str(parser_row.attributes.get("role") or "")
+        if not candidate_role or not parser_role or identity(candidate_role) != identity(parser_role):
+            return False
+        parser_from_valid, parser_from = _strict_date_value(parser_row.attributes.get("valid_from"))
+        parser_to_valid, parser_to = _strict_date_value(parser_row.attributes.get("valid_to"))
+        if not parser_from_valid or not parser_to_valid:
+            return False
+        if (candidate_from, candidate_to) != (parser_from, parser_to):
+            return False
+        if has_literal_date and parser_from is None and parser_to is None:
+            return False
+        checked_candidates.add(index)
+
+    return bool(dated_literal_rows) and len(checked_candidates) == len(
+        {index for index, candidate in enumerate(candidates) if (
+            any(row.raw_line == str(_candidate_attributes(candidate).get("raw_line") or "") for row in dated_literal_rows)
+            or getattr(candidate, "valid_from", None) not in (None, "")
+            or getattr(candidate, "valid_to", None) not in (None, "")
+            or _candidate_attributes(candidate).get("valid_from") not in (None, "")
+            or _candidate_attributes(candidate).get("valid_to") not in (None, "")
+        )}
+    )
+
+
 def _chunk_content_hash(chunk: Any) -> str:
     content = str(getattr(chunk, "content", ""))
     stored = str(getattr(chunk, "content_sha256", ""))
@@ -616,7 +794,63 @@ def _chunk_content_hash(chunk: Any) -> str:
     return computed if computed == stored else ""
 
 
-def _source_identity_blockers(version: Any, ticker_tax_codes: Iterable[str], disclosure_content: str) -> list[str]:
+def _registration_identifiers(content: str) -> set[str]:
+    """Extract only issuer-registration codes following explicit labels."""
+
+    identifiers: set[str] = set()
+    for line in str(content).splitlines():
+        folded = _fold(line)
+        for label in _REGISTRATION_LABEL_RE.finditer(folded):
+            match = _REGISTRATION_CODE_RE.search(folded, label.end(), label.end() + 96)
+            if match:
+                identifiers.add(match.group(0))
+    return identifiers
+
+
+def _issuer_body_registration_identifiers(content: str, company_name: str) -> set[str]:
+    """Read registration labels near the issuer, excluding license/other-company rows."""
+
+    issuer_alias = _normalize_issuer_alias(company_name)
+    if not issuer_alias:
+        return set()
+    identifiers: set[str] = set()
+    lines = str(content).splitlines()
+    for index, line in enumerate(lines):
+        folded = _fold(line)
+        if not _REGISTRATION_LABEL_RE.search(folded):
+            continue
+        nearby = _normalize_issuer_alias(" ".join(lines[max(0, index - 3) : index + 1]))
+        if issuer_alias not in nearby:
+            continue
+        identifiers.update(_registration_identifiers(line))
+    return identifiers
+
+
+def _has_explicit_registration_bridge(content: str, identifiers: Iterable[str]) -> bool:
+    """Accept multiple issuer codes only when the source explicitly links them."""
+
+    folded = _fold(content)
+    values = sorted(set(str(value) for value in identifiers))
+    bridge_terms = ("thay doi", "dieu chinh", "cap nhat", "thay the")
+    for left_index, left in enumerate(values):
+        for right in values[left_index + 1 :]:
+            left_positions = [match.start() for match in re.finditer(re.escape(left), folded)]
+            right_positions = [match.start() for match in re.finditer(re.escape(right), folded)]
+            for left_pos in left_positions:
+                for right_pos in right_positions:
+                    start, end = sorted((left_pos, right_pos))
+                    if end - start <= 600 and any(term in folded[start : end + len(right)] for term in bridge_terms):
+                        return True
+    return False
+
+
+def _source_identity_blockers(
+    version: Any,
+    ticker_tax_codes: Iterable[str],
+    disclosure_content: str,
+    *,
+    source_content: str = "",
+) -> list[str]:
     from ai_knowledge.application.graph_staging import identity_warning_codes
 
     metadata = _metadata(getattr(version, "source_metadata", {}))
@@ -643,6 +877,12 @@ def _source_identity_blockers(version: Any, ticker_tax_codes: Iterable[str], dis
         blockers.append("issuer_name_not_found_in_disclosure")
     if not ticker_explicit:
         blockers.append("ticker_not_explicit_in_disclosure")
+    body_identifiers = _issuer_body_registration_identifiers(source_content, company_name)
+    disclosure_identifiers = _registration_identifiers(disclosure_content)
+    if disclosure_identifiers and body_identifiers and disclosure_identifiers != body_identifiers:
+        combined = f"{disclosure_content}\n{source_content}"
+        if not _has_explicit_registration_bridge(combined, disclosure_identifiers | body_identifiers):
+            blockers.append("source_registration_identifier_conflict")
     return sorted(set(blockers))
 
 
@@ -765,6 +1005,7 @@ def _relation_group_review(
     candidates: Sequence[Any],
     chunks_by_id: dict[str, Any],
     coverage_by_key: dict[tuple[str, str, date], Sequence[Any]],
+    period_context: str | None = None,
 ) -> tuple[dict[str, Any] | None, list[str]]:
     blockers: set[str] = set()
     if predicate not in ALLOWED_PREDICATES:
@@ -812,11 +1053,36 @@ def _relation_group_review(
             expected_period_end=period_end,
             report_type=str(getattr(getattr(version, "document", None), "report_type", "")),
             chunk_id=str(getattr(chunk, "chunk_id", "")),
+            period_context=period_context,
         )
         if chunk is not None
         else RosterInspection(False, None, (), ("candidate_source_chunk_missing",))
     )
     blockers.update(inspection.blockers)
+    dated_person_rows_verified = (
+        "date_bearing_person_blocked" in blockers
+        and _date_bearing_person_rows_verified(
+            content=str(getattr(chunk, "content", "")),
+            predicate=predicate,
+            candidates=candidates,
+            inspection=inspection,
+        )
+    )
+    if dated_person_rows_verified:
+        blockers.discard("date_bearing_person_blocked")
+    if predicate in PERSON_PREDICATES:
+        role_date_text = " ".join(
+            f"{_candidate_attributes(candidate).get('raw_line') or ''} "
+            f"{_candidate_attributes(candidate).get('role') or ''}"
+            for candidate in candidates
+        )
+        folded_role_date_text = _fold(role_date_text)
+        if _NON_EFFECTIVE_ROLE_DATE_RE.search(folded_role_date_text):
+            blockers.add("role_date_request_not_effective")
+        if _END_ONLY_ROLE_DATE_RE.search(folded_role_date_text):
+            blockers.add("role_date_end_only_semantics_ambiguous")
+        if _REAPPOINTMENT_ROLE_DATE_RE.search(folded_role_date_text):
+            blockers.add("role_date_reappointment_semantics_ambiguous")
     literal_names = [row.normalized_name for row in inspection.rows]
     candidate_names = [normalize_identity_name(_candidate_name(candidate)) for candidate in candidates]
     candidate_folded_to_strict: defaultdict[str, set[str]] = defaultdict(set)
@@ -850,7 +1116,7 @@ def _relation_group_review(
             or getattr(candidate, "valid_to", None)
             or _DATE_RE.search(raw_line)
             or _VI_DATE_RE.search(raw_line)
-        ):
+        ) and not dated_person_rows_verified:
             blockers.add("date_bearing_person_blocked")
 
     key = (_entity_id(subject), predicate, period_end)
@@ -1069,7 +1335,15 @@ def build_proposals(inputs: dict[str, Any]) -> tuple[list[dict[str, Any]], list[
         source_chunks = chunks_by_version.get(str(version.id), [])
         disclosure_chunk, published_date, temporal_blockers, _sentence, disclosure_context = _source_temporal(version, source_chunks)
         source_blockers.update(temporal_blockers)
-        source_blockers.update(_source_identity_blockers(version, tax_codes_by_ticker[str(version.document.ticker)], disclosure_context))
+        source_text = "\n\n".join(str(getattr(chunk, "content", "")) for chunk in source_chunks)
+        source_blockers.update(
+            _source_identity_blockers(
+                version,
+                tax_codes_by_ticker[str(version.document.ticker)],
+                disclosure_context,
+                source_content=source_text,
+            )
+        )
         if version.lifecycle != "published":
             source_blockers.add("source_not_published")
         if version.answer_acceptance != "accepted":
@@ -1122,6 +1396,7 @@ def build_proposals(inputs: dict[str, Any]) -> tuple[list[dict[str, Any]], list[
                 candidates=group,
                 chunks_by_id=chunks_by_id,
                 coverage_by_key=coverage_by_key,
+                period_context=disclosure_context,
             )
             if relation_set is None:
                 relation_blockers[group_key] = group_blockers

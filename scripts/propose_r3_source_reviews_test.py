@@ -21,10 +21,13 @@ from propose_r3_source_reviews import (  # noqa: E402
     _plan_filename,
     _contiguous_disclosure_context,
     _source_identity_blockers,
+    _registration_identifiers,
     _source_temporal,
     normalize_identity_name,
     period_context_ok,
     publication_date_sanity,
+    _date_bearing_person_rows_verified,
+    _relation_group_review,
     _assert_fresh_output_dir,
 )
 
@@ -47,6 +50,15 @@ class ProposalRuleTests(unittest.TestCase):
         ok, reason = period_context_ok(content, date(2025, 12, 31), "annual_audited_financial_statement")
         self.assertFalse(ok)
         self.assertEqual(reason, "source_report_period_conflicts_with_annual")
+
+    def test_unrelated_six_month_appointment_date_does_not_conflict_with_annual_report(self):
+        content = (
+            "BÁO CÁO TÀI CHÍNH NĂM 2025\n"
+            "Người được ủy quyền ký báo cáo theo giấy ủy quyền ngày 8 tháng 6 năm 2024."
+        )
+        ok, reason = period_context_ok(content, date(2025, 12, 31), "annual_audited_financial_statement")
+        self.assertTrue(ok)
+        self.assertEqual(reason, "annual_period_label_in_source")
 
     def test_roman_quarter_context_is_accepted(self):
         ok, reason = period_context_ok(
@@ -144,6 +156,53 @@ class ProposalRuleTests(unittest.TestCase):
         )
         self.assertIn("issuer_name_not_found_in_disclosure", uncorroborated)
 
+    def test_source_registration_identifier_conflict_blocks_without_explicit_bridge(self):
+        version = SimpleNamespace(
+            source_metadata={"company_name": "Công ty Cổ phần Issuer", "ticker": "ABC", "tax_code": "1111111111"},
+            document=SimpleNamespace(ticker="ABC"),
+        )
+        blockers = _source_identity_blockers(
+            version,
+            {"1111111111"},
+            "Công ty Cổ phần Issuer; mã chứng khoán ABC; MSDN: 1111111111",
+            source_content="Công ty Cổ phần Issuer\nGCNĐKDN số 2222222222",
+        )
+        self.assertIn("source_registration_identifier_conflict", blockers)
+
+    def test_matching_registration_identifier_ignores_investment_and_other_company_numbers(self):
+        version = SimpleNamespace(
+            source_metadata={"company_name": "Công ty Cổ phần Issuer", "ticker": "ABC", "tax_code": "1111111111"},
+            document=SimpleNamespace(ticker="ABC"),
+        )
+        blockers = _source_identity_blockers(
+            version,
+            {"1111111111"},
+            "Công ty Cổ phần Issuer; mã chứng khoán ABC; MSDN: 1111111111",
+            source_content=(
+                "Công ty Cổ phần Issuer\nGCNĐKDN số 1111111111\n"
+                "Giấy phép đầu tư số 9999999999\n\n"
+                "### Công ty khác\nGCNĐKDN số 3333333333"
+            ),
+        )
+        self.assertNotIn("source_registration_identifier_conflict", blockers)
+        self.assertEqual(_registration_identifiers("Giấy phép đầu tư số 9999999999"), set())
+
+    def test_explicit_registration_change_bridge_is_not_an_unresolved_conflict(self):
+        version = SimpleNamespace(
+            source_metadata={"company_name": "Công ty Cổ phần Issuer", "ticker": "ABC", "tax_code": "1111111111"},
+            document=SimpleNamespace(ticker="ABC"),
+        )
+        blockers = _source_identity_blockers(
+            version,
+            {"1111111111"},
+            "Công ty Cổ phần Issuer; mã chứng khoán ABC; MSDN: 1111111111",
+            source_content=(
+                "Công ty Cổ phần Issuer\n"
+                "GCNĐKDN số 1111111111 thay đổi điều chỉnh sang số 2222222222"
+            ),
+        )
+        self.assertNotIn("source_registration_identifier_conflict", blockers)
+
 
     def test_aat_mixed_roster_heading_is_blocked(self):
         content = """## HỘI ĐỒNG QUẢN TRỊ, BAN ĐIỀU HÀNH VÀ BAN KIỂM SOÁT
@@ -155,6 +214,28 @@ class ProposalRuleTests(unittest.TestCase):
         result = inspect_roster_table(content, "HAS_BOARD_MEMBER")
         self.assertFalse(result.ok)
         self.assertIn("mixed_body_heading", result.blockers)
+
+    def test_combined_executive_and_chief_accountant_heading_is_blocked(self):
+        content = """## BAN GIÁM ĐỐC VÀ KẾ TOÁN TRƯỞNG
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông A | Giám đốc |
+| Ông B | Kế toán trưởng |
+## Ghi chú
+"""
+        result = inspect_roster_table(content, "HAS_EXECUTIVE")
+        self.assertFalse(result.ok)
+        self.assertIn("combined_executive_accounting_heading", result.blockers)
+
+    def test_ban_dieu_hanh_heading_remains_valid_without_accounting_family(self):
+        content = """## BAN ĐIỀU HÀNH
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông A | Giám đốc |
+## Ghi chú
+"""
+        result = inspect_roster_table(content, "HAS_EXECUTIVE")
+        self.assertTrue(result.ok)
 
 
     def test_metrics_table_is_not_a_roster(self):
@@ -230,6 +311,216 @@ class ProposalRuleTests(unittest.TestCase):
         result = inspect_roster_table(content, "HAS_EXECUTIVE")
         self.assertFalse(result.ok)
         self.assertIn("date_bearing_person_blocked", result.blockers)
+
+    def test_date_bearing_person_row_is_allowed_when_parser_bounds_match_candidate(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Thành viên (miễn nhiệm ngày 25/04/2024) |
+## BAN ĐIỀU HÀNH
+"""
+        raw_line = "| Ông Nguyễn Thanh Tùng | Thành viên (miễn nhiệm ngày 25/04/2024) |"
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            valid_from=None,
+            valid_to=date(2024, 4, 25),
+            object=SimpleNamespace(canonical_name="Nguyễn Thanh Tùng"),
+            attributes={"raw_line": raw_line, "role": "Thành viên (miễn nhiệm ngày 25/04/2024)"},
+        )
+        inspection = inspect_roster_table(content, "HAS_BOARD_MEMBER", chunk_id="c")
+        self.assertIn("date_bearing_person_blocked", inspection.blockers)
+        self.assertTrue(
+            _date_bearing_person_rows_verified(
+                content=content,
+                predicate="HAS_BOARD_MEMBER",
+                candidates=[candidate],
+                inspection=inspection,
+            )
+        )
+
+    def test_date_bearing_person_row_rejects_mismatched_stored_bound(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Thành viên (miễn nhiệm ngày 25/04/2024) |
+## BAN ĐIỀU HÀNH
+"""
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            valid_from=None,
+            valid_to=date(2024, 4, 26),
+            object=SimpleNamespace(canonical_name="Nguyễn Thanh Tùng"),
+            attributes={
+                "raw_line": "| Ông Nguyễn Thanh Tùng | Thành viên (miễn nhiệm ngày 25/04/2024) |",
+                "role": "Thành viên (miễn nhiệm ngày 25/04/2024)",
+            },
+        )
+        inspection = inspect_roster_table(content, "HAS_BOARD_MEMBER", chunk_id="c")
+        self.assertFalse(
+            _date_bearing_person_rows_verified(
+                content=content,
+                predicate="HAS_BOARD_MEMBER",
+                candidates=[candidate],
+                inspection=inspection,
+            )
+        )
+
+    def test_stored_bound_without_literal_date_still_requires_exact_parser_bounds_and_role(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Thành viên |
+## BAN ĐIỀU HÀNH
+"""
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            valid_from=None,
+            valid_to=date(2024, 4, 25),
+            object=SimpleNamespace(canonical_name="Nguyễn Thanh Tùng"),
+            attributes={"raw_line": "| Ông Nguyễn Thanh Tùng | Thành viên |", "role": "Sai vai trò"},
+        )
+        inspection = inspect_roster_table(content, "HAS_BOARD_MEMBER", chunk_id="c")
+        self.assertFalse(
+            _date_bearing_person_rows_verified(
+                content=content,
+                predicate="HAS_BOARD_MEMBER",
+                candidates=[candidate],
+                inspection=inspection,
+            )
+        )
+
+    def test_malformed_stored_bound_is_not_treated_as_missing(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Thành viên |
+## BAN ĐIỀU HÀNH
+"""
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            valid_from=None,
+            valid_to="not-a-date",
+            object=SimpleNamespace(canonical_name="Nguyễn Thanh Tùng"),
+            attributes={"raw_line": "| Ông Nguyễn Thanh Tùng | Thành viên |", "role": "Thành viên"},
+        )
+        inspection = inspect_roster_table(content, "HAS_BOARD_MEMBER", chunk_id="c")
+        self.assertFalse(
+            _date_bearing_person_rows_verified(
+                content=content,
+                predicate="HAS_BOARD_MEMBER",
+                candidates=[candidate],
+                inspection=inspection,
+            )
+        )
+
+    def test_relation_review_emits_draftable_set_after_exact_dated_row_check(self):
+        content = """BÁO CÁO TÀI CHÍNH NĂM 2024
+**Hội đồng Quản trị**
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Thành viên độc lập (miễn nhiệm ngày 25 tháng 4 năm 2024) |
+**Ban Tổng Giám đốc**
+"""
+        import hashlib
+
+        chunk = SimpleNamespace(
+            chunk_id="c" * 64,
+            content=content,
+            content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
+        )
+        subject = SimpleNamespace(id="issuer-1", entity_type="issuer", review_status="pending", canonical_name="Issuer")
+        obj = SimpleNamespace(entity_type="person", review_status="pending", canonical_name="Nguyễn Thanh Tùng")
+        version = SimpleNamespace(
+            version_id="sha256:" + "v" * 64,
+            source_metadata={"company_name": "Issuer"},
+            document=SimpleNamespace(report_type="annual_audited_financial_statement"),
+        )
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            review_status="pending",
+            predicate="HAS_BOARD_MEMBER",
+            subject=subject,
+            object=obj,
+            source_version=SimpleNamespace(version_id=version.version_id),
+            source_chunk=chunk,
+            valid_from=None,
+            valid_to=date(2024, 4, 25),
+            attributes={
+                "raw_line": "| Ông Nguyễn Thanh Tùng | Thành viên độc lập (miễn nhiệm ngày 25 tháng 4 năm 2024) |",
+                "role": "Thành viên độc lập (miễn nhiệm ngày 25 tháng 4 năm 2024)",
+            },
+        )
+        coverage = SimpleNamespace(
+            subject=subject,
+            predicate="HAS_BOARD_MEMBER",
+            reporting_period_end=date(2024, 12, 31),
+            extracted_cardinality=1,
+            expected_cardinality=1,
+        )
+        relation_set, blockers = _relation_group_review(
+            version=version,
+            predicate="HAS_BOARD_MEMBER",
+            period_end=date(2024, 12, 31),
+            candidates=[candidate],
+            chunks_by_id={chunk.chunk_id: chunk},
+            coverage_by_key={("issuer-1", "HAS_BOARD_MEMBER", date(2024, 12, 31)): [coverage]},
+        )
+        self.assertEqual(blockers, [])
+        self.assertIsNotNone(relation_set)
+
+    def test_resignation_application_date_does_not_prove_effective_valid_to(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Đã nộp đơn từ nhiệm ngày 24/03/2025 |
+## BAN ĐIỀU HÀNH
+"""
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            valid_from=None,
+            valid_to=date(2025, 3, 24),
+            object=SimpleNamespace(canonical_name="Nguyễn Thanh Tùng"),
+            attributes={
+                "raw_line": "| Ông Nguyễn Thanh Tùng | Đã nộp đơn từ nhiệm ngày 24/03/2025 |",
+                "role": "Đã nộp đơn từ nhiệm ngày 24/03/2025",
+            },
+        )
+        inspection = inspect_roster_table(content, "HAS_BOARD_MEMBER", chunk_id="c")
+        self.assertFalse(
+            _date_bearing_person_rows_verified(
+                content=content,
+                predicate="HAS_BOARD_MEMBER",
+                candidates=[candidate],
+                inspection=inspection,
+            )
+        )
+
+    def test_dismissal_from_date_does_not_prove_appointment_start(self):
+        content = """## HỘI ĐỒNG QUẢN TRỊ
+| Họ và tên | Chức vụ |
+| --- | --- |
+| Ông Nguyễn Thanh Tùng | Miễn nhiệm từ ngày 08/01/2024 |
+## BAN ĐIỀU HÀNH
+"""
+        candidate = SimpleNamespace(
+            id="candidate-1",
+            valid_from=date(2024, 1, 8),
+            valid_to=date(2024, 1, 8),
+            object=SimpleNamespace(canonical_name="Nguyễn Thanh Tùng"),
+            attributes={
+                "raw_line": "| Ông Nguyễn Thanh Tùng | Miễn nhiệm từ ngày 08/01/2024 |",
+                "role": "Miễn nhiệm từ ngày 08/01/2024",
+            },
+        )
+        inspection = inspect_roster_table(content, "HAS_BOARD_MEMBER", chunk_id="c")
+        self.assertFalse(
+            _date_bearing_person_rows_verified(
+                content=content,
+                predicate="HAS_BOARD_MEMBER",
+                candidates=[candidate],
+                inspection=inspection,
+            )
+        )
 
     def test_truncated_roster_with_page_continuation_has_no_closing_boundary(self):
         content = """## HỘI ĐỒNG QUẢN TRỊ
