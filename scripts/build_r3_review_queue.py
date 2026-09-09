@@ -388,13 +388,19 @@ def _proposal_source_blockers(proposal_dir: Path) -> dict[str, list[dict[str, st
 
 
 def _db_cases(alias: str, corpus_id: str, tenant_key: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    from django.db import connections
-    from ai_knowledge.models import KnowledgeDocument, KnowledgeRelationCandidate, KnowledgeRelationSetCoverage
+    from django.db import connections, transaction
 
     connection = connections[alias]
     connection.ensure_connection()
-    with connection.cursor() as cursor:
-        cursor.execute("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY")
+    with transaction.atomic(using=alias):
+        with connection.cursor() as cursor:
+            cursor.execute("SET TRANSACTION READ ONLY")
+        return _db_cases_read_only(alias, corpus_id, tenant_key)
+
+
+def _db_cases_read_only(alias: str, corpus_id: str, tenant_key: str) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    from ai_knowledge.models import KnowledgeDocument, KnowledgeRelationCandidate, KnowledgeRelationSetCoverage
+
     base = {"tenant_key": tenant_key, "corpus_id": corpus_id}
     ticker_count = KnowledgeDocument.objects.using(alias).filter(**base).values("ticker").distinct().count()
     candidates = list(KnowledgeRelationCandidate.objects.using(alias).filter(**base).select_related("subject", "object", "source_version", "source_chunk", "source_version__document").order_by("source_version_id", "predicate", "reporting_period_end", "id"))

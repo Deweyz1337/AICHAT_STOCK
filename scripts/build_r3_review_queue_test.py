@@ -6,6 +6,8 @@ import sys
 import unittest
 import json
 import tempfile
+import types
+from unittest.mock import patch
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -25,6 +27,7 @@ from build_r3_review_queue import (  # noqa: E402
     _proposal_cases,
     current_accepted_set_guard,
 )
+import build_r3_review_queue as queue_module  # noqa: E402
 
 
 class ReviewQueueRuleTests(unittest.TestCase):
@@ -54,6 +57,47 @@ class ReviewQueueRuleTests(unittest.TestCase):
         self.assertEqual(key, "v1|HAS_EXECUTIVE|2025-12-31")
         self.assertEqual(make_case_id(key), make_case_id(key))
         self.assertNotEqual(make_case_id(key), make_case_id("v1|HAS_EXECUTIVE|2024-12-31"))
+
+    def test_db_case_read_phase_uses_transaction_local_read_only(self):
+        statements = []
+
+        class Cursor:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def execute(self, statement):
+                statements.append(statement)
+
+        class Connection:
+            def ensure_connection(self):
+                pass
+
+            def cursor(self):
+                return Cursor()
+
+        class Atomic:
+            def __enter__(self):
+                statements.append("BEGIN")
+                return self
+
+            def __exit__(self, *args):
+                statements.append("END")
+                return False
+
+        fake_db = types.ModuleType("django.db")
+        fake_db.connections = {"knowledge": Connection()}
+        fake_db.transaction = types.SimpleNamespace(atomic=lambda using: Atomic())
+        with patch.dict(sys.modules, {"django.db": fake_db}):
+            with patch.object(queue_module, "_db_cases_read_only", return_value=([], {"ticker_count": 401})):
+                result = queue_module._db_cases("knowledge", "corpus", "public")
+        self.assertEqual(result[1]["ticker_count"], 401)
+        self.assertIn("SET TRANSACTION READ ONLY", statements)
+        self.assertNotIn("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY", statements)
+        self.assertEqual(statements[0], "BEGIN")
+        self.assertEqual(statements[-1], "END")
 
     def test_root_cause_has_one_primary_and_sorted_secondary_codes(self):
         primary, secondary = classify_primary_root_cause([

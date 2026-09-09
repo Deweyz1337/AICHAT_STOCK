@@ -572,15 +572,21 @@ def activate_verified_release(
     normalized_tickers = tuple(sorted({str(value).upper().strip() for value in tickers if str(value).strip()}))
     with transaction.atomic(using=alias):
         eligible = KnowledgeRelationCandidate.objects.using(alias).filter(
-            tenant_key=tenant_key, corpus_id=corpus_id,
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
             source_version__document__ticker__in=normalized_tickers,
-            review_status=GraphReviewStatus.ACCEPTED, graph_eligible=True,
-            subject__review_status=GraphReviewStatus.ACCEPTED, subject__graph_eligible=True,
-            object__review_status=GraphReviewStatus.ACCEPTED, object__graph_eligible=True,
+            review_status=GraphReviewStatus.ACCEPTED,
+            graph_eligible=True,
+            subject__review_status=GraphReviewStatus.ACCEPTED,
+            subject__graph_eligible=True,
+            object__review_status=GraphReviewStatus.ACCEPTED,
+            object__graph_eligible=True,
             source_version__lifecycle=KnowledgeDocumentVersion.Lifecycle.PUBLISHED,
             source_version__answer_acceptance=AcceptanceStatus.ACCEPTED,
             source_version__is_active=True,
-        ).select_for_update().order_by("reporting_period_end", "predicate", "object__canonical_name", "id")
+        ).select_for_update().order_by(
+            "reporting_period_end", "predicate", "object__canonical_name", "id"
+        )
         locked = list(eligible)
         if tuple(str(row.id) for row in locked) != expected_ids:
             raise PipelineError("eligible candidate selection changed before activation")
@@ -594,22 +600,33 @@ def activate_verified_release(
         predicates = {row.predicate for row in locked}
         periods = {row.reporting_period_end for row in locked}
         list(KnowledgeRelationSetCoverage.objects.using(alias).filter(
-            tenant_key=tenant_key, corpus_id=corpus_id, subject_id__in=subject_ids,
-            predicate__in=predicates, reporting_period_end__in=periods,
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            subject_id__in=subject_ids,
+            predicate__in=predicates,
+            reporting_period_end__in=periods,
             review_status=GraphReviewStatus.ACCEPTED,
             completeness_status=GraphCompletenessStatus.COMPLETE,
         ).select_for_update())
         current_preview = build_graph_release(
-            database_alias=alias, release_id=release_id, tenant_key=tenant_key,
-            corpus_id=corpus_id, tickers=normalized_tickers, activate=False,
+            database_alias=alias,
+            release_id=release_id,
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            tickers=normalized_tickers,
+            activate=False,
         )
         if tuple(current_preview.candidate_ids) != expected_ids or tuple(current_preview.coverage_ids) != expected_coverage_ids:
             raise PipelineError("release candidate or coverage selection changed before activation")
         if _immutable_release_fingerprint(current_preview.manifest) != _immutable_release_fingerprint(expected_preview.manifest):
             raise PipelineError("release source selection changed before activation")
         activated = build_graph_release(
-            database_alias=alias, release_id=release_id, tenant_key=tenant_key,
-            corpus_id=corpus_id, tickers=normalized_tickers, activate=True,
+            database_alias=alias,
+            release_id=release_id,
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            tickers=normalized_tickers,
+            activate=True,
             replace_active=replace_active,
         )
         if tuple(activated.candidate_ids) != expected_ids or tuple(activated.coverage_ids) != expected_coverage_ids:

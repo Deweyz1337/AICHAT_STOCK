@@ -303,10 +303,37 @@ class OrchestratorRuntimeCLIRegressions(unittest.TestCase):
                 self.exit_args = (exc_type, exc_value)
                 return False
 
+        class Cursor:
+            def __init__(self, statements):
+                self.statements = statements
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def execute(self, statement):
+                self.statements.append(statement)
+
+            def fetchone(self):
+                return ("off",)
+
+        class Connection:
+            in_atomic_block = False
+
+            def __init__(self):
+                self.statements = []
+
+            def cursor(self):
+                return Cursor(self.statements)
+
         atomic = Atomic()
         fake_transaction = types.SimpleNamespace(atomic=lambda **_kwargs: atomic)
         fake_db = types.ModuleType("django.db")
         fake_db.transaction = fake_transaction
+        connection = Connection()
+        fake_db.connections = {"knowledge": connection}
 
         candidate = SimpleNamespace(
             id="candidate-1",
@@ -369,6 +396,7 @@ class OrchestratorRuntimeCLIRegressions(unittest.TestCase):
                 )
 
         self.assertEqual(calls, [False, True])
+        self.assertEqual(connection.statements, [])
         self.assertIsNotNone(atomic.exit_args)
         self.assertIs(atomic.exit_args[0], pipeline.PipelineError)
 
