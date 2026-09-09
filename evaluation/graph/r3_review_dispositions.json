@@ -1,0 +1,131 @@
+{
+  "schema": "ai-knowledge-r3-review-dispositions/v1",
+  "schema_version": 1,
+  "dispositions": [
+    {
+      "case_id": "r3q-8e14ebfa580ae76388b8c0d4",
+      "case_key": "sha256:13363759c447a2c4b036da101d3894bd917dd1145ea908f321388d0d0fd7ac34|HAS_EXECUTIVE|2024-12-31",
+      "ticker": "VID",
+      "status": "deferred",
+      "primary_group": "governance_scope",
+      "fingerprint": "sha256:960b7b2652828847dfaa88cacad0cdd775cc39b00aa88a549cbcace86cc5dd46",
+      "policy_version": "r3-review-queue-v1",
+      "recorded_at": "2026-09-09T09:44:46Z",
+      "reviewer_id": "codex-main-source-review",
+      "reason": "The source heading combines executive management and chief accountant; reconcile the three-person proposal before executive approval.",
+      "expected_db_state": {
+        "accepted_complete_set": false,
+        "candidate_count": 3,
+        "coverage_completeness_status": "partial",
+        "coverage_expected_cardinality": null,
+        "coverage_extracted_cardinality": 3,
+        "coverage_id": "fba5b19d-8ffe-4776-9f53-b56b736a5dc0",
+        "coverage_review_status": "pending",
+        "relation_group_candidate_count": 3
+      },
+      "artifact": "evaluation/reports/r3_group_processing_20260909.md",
+      "next_action": "Implement source-scoped governance candidate reconciliation and review supported executive subset with corrected completeness evidence.",
+      "unblock_condition": "Reopen when source/candidate/coverage evidence changes or governance processing rule version changes; do not re-review an identical whole-table draft."
+    },
+    {
+      "case_id": "r3q-86031f369978b273bf412416",
+      "case_key": "sha256:3e5988008139f788026ea78b55c9085370ab3938d5c4c5c7ddcbf98d9b7eebc8|HAS_EXECUTIVE|2025-12-31",
+      "ticker": "DLG",
+      "status": "deferred",
+      "primary_group": "governance_scope",
+      "fingerprint": "sha256:661cb30797456a537dc92cda18399e939b2e1444a04173fde15d487adc018564",
+      "policy_version": "r3-review-queue-v1",
+      "recorded_at": "2026-09-09T09:44:46Z",
+      "reviewer_id": "codex-main-source-review",
+      "reason": "The proposed executive roster includes a finance-accounting department head without an executive title; source heading alone is insufficient.",
+      "expected_db_state": {
+        "accepted_complete_set": false,
+        "candidate_count": 4,
+        "coverage_completeness_status": "partial",
+        "coverage_expected_cardinality": null,
+        "coverage_extracted_cardinality": 4,
+        "coverage_id": "b82ea5fc-24f3-4a0f-a9df-55f332ad2885",
+        "coverage_review_status": "pending",
+        "relation_group_candidate_count": 4
+      },
+      "artifact": "evaluation/reports/r3_group_processing_20260909.md",
+      "next_action": "Implement source-scoped governance candidate reconciliation and review supported executive subset with corrected completeness evidence.",
+      "unblock_condition": "Reopen when source/candidate/coverage evidence changes or governance processing rule version changes; do not re-review an identical whole-table draft."
+    },
+    {
+      "case_id": "r3q-8db6b69b4c4137f998812f5a",
+      "case_key": "sha256:3facadae8c59d546ed16b77ae480181e4c05df530c091e31962c506e39609ef3|HAS_EXECUTIVE|2024-12-31",
+      "ticker": "SVT",
+      "status": "deferred",
+      "primary_group": "governance_scope",
+      "fingerprint": "sha256:70536ad655a92b897be8e812aac653e8ee97bd70cb85be206de70d8cca7d7154",
+      "policy_version": "r3-review-queue-v1",
+      "recorded_at": "2026-09-09T09:44:46Z",
+      "reviewer_id": "codex-main-source-review",
+      "reason": "The source heading combines executive management and chief accountant; the four-person proposal requires predicate/scope reconciliation.",
+      "expected_db_state": {
+        "accepted_complete_set": false,
+        "candidate_count": 4,
+        "coverage_completeness_status": "partial",
+        "coverage_expected_cardinality": null,
+        "coverage_extracted_cardinality": 4,
+        "coverage_id": "5c285aa5-8da5-4c4a-a1a3-ce9bf3d663df",
+        "coverage_review_status": "pending",
+        "relation_group_candidate_count": 4
+      },
+      "artifact": "evaluation/reports/r3_group_processing_20260909.md",
+      "next_action": "Implement source-scoped governance candidate reconciliation and review supported executive subset with corrected completeness evidence.",
+      "unblock_condition": "Reopen when source/candidate/coverage evidence changes or governance processing rule version changes; do not re-review an identical whole-table draft."
+    },
+    {
+      "case_id": "r3q-54096bdecf65c51897bf6dff",
+      "case_key": "sha256:de9bd6194b04f838656ead6cab1f15e0523e18607419968bcf202df75dd84379|HAS_EXECUTIVE|2024-12-31",
+      "ticker": "MHC",
+      "status": "deferred",
+      "primary_group": "governance_scope",
+      "fingerprint": "sha256:9f55083d0a68e5dd1503fae950181f9a0886a0583e4da7556df9ca89d547bb42",
+      "policy_version": "r3-review-queue-v1",
+      "recorded_at": "2026-09-09T09:44:46Z",
+      "reviewer_id": "codex-main-source-review",
+      "reason": "The proposed executive roster includes a board chair/legal representative without an executive title; board-only set already published.",
+      "expected_db_state": {
+        "accepted_complete_set": false,
+        "candidate_count": 3,
+        "coverage_completeness_status": "partial",
+        "coverage_expected_cardinality": null,
+        "coverage_extracted_cardinality": 3,
+        "coverage_id": "d3704ed0-764e-4fde-89f7-1a2c42ebfeac",
+        "coverage_review_status": "pending",
+        "relation_group_candidate_count": 3
+      },
+      "artifact": "evaluation/reports/r3_group_processing_20260909.md",
+      "next_action": "Implement source-scoped governance candidate reconciliation and review supported executive subset with corrected completeness evidence.",
+      "unblock_condition": "Reopen when source/candidate/coverage evidence changes or governance processing rule version changes; do not re-review an identical whole-table draft."
+    },
+    {
+      "case_id": "r3q-3976d404f6b3b4d9c4e5cba2",
+      "case_key": "sha256:f45b67e3539e4cd475094e97e0ad5241ac536ae9a3721ee12ce1fccd78162950|HAS_EXECUTIVE|2025-12-31",
+      "ticker": "CHP",
+      "status": "deferred",
+      "primary_group": "governance_scope",
+      "fingerprint": "sha256:f9218d3e478a38768e0261d477b589ca5937a2e260791cb194cc972a7b8f7360",
+      "policy_version": "r3-review-queue-v1",
+      "recorded_at": "2026-09-09T09:44:46Z",
+      "reviewer_id": "codex-main-source-review",
+      "reason": "The source heading combines executive management and chief accountant; the four-person proposal cannot yet prove executive-only scope.",
+      "expected_db_state": {
+        "accepted_complete_set": false,
+        "candidate_count": 4,
+        "coverage_completeness_status": "partial",
+        "coverage_expected_cardinality": null,
+        "coverage_extracted_cardinality": 4,
+        "coverage_id": "0cd7536f-9e0b-4dc4-9ba9-9e176efbe1fa",
+        "coverage_review_status": "pending",
+        "relation_group_candidate_count": 4
+      },
+      "artifact": "evaluation/reports/r3_group_processing_20260909.md",
+      "next_action": "Implement source-scoped governance candidate reconciliation and review supported executive subset with corrected completeness evidence.",
+      "unblock_condition": "Reopen when source/candidate/coverage evidence changes or governance processing rule version changes; do not re-review an identical whole-table draft."
+    }
+  ]
+}
