@@ -4,6 +4,7 @@ import {
   getChatV2Capabilities,
   getChatV2Skills,
   listChatV2Conversations,
+  createChatV2Turn,
 } from "../src/lib/api/aiChatV2";
 import { useAuthStore } from "../src/lib/store/authStore";
 
@@ -82,6 +83,59 @@ try {
 
   await assert.rejects(getChatV2Skills());
   assert.equal(sessionRetryCalls, 3);
+
+  let guestRequests = 0;
+  let guestBootstraps = 0;
+  useAuthStore.setState({ accessToken: null, refreshToken: async () => { throw new Error('Guests must not refresh JWT'); } });
+  globalThis.fetch = async (input, init) => {
+    assert.equal(authorization(init), null);
+    assert.equal(init?.credentials, 'include');
+    if (String(input).endsWith('/capabilities')) {
+      guestBootstraps += 1;
+      return json({ capabilities: [] });
+    }
+    guestRequests += 1;
+    if (guestRequests <= 2) return json({ error: { code: 'UNAUTHENTICATED' } }, 401);
+    return String(input).endsWith('/skills') ? json({ skills: [] }) : json({ conversations: [] });
+  };
+  await Promise.all([getChatV2Skills(), listChatV2Conversations()]);
+  assert.equal(guestBootstraps, 1, 'concurrent guest failures share one bootstrap');
+  assert.equal(guestRequests, 4);
+
+  let boundedGuestCalls = 0;
+  globalThis.fetch = async (input) => {
+    boundedGuestCalls += 1;
+    return String(input).endsWith('/capabilities')
+      ? json({ capabilities: [] })
+      : json({ error: { code: 'UNAUTHENTICATED' } }, 401);
+  };
+  await assert.rejects(getChatV2Skills());
+  assert.equal(boundedGuestCalls, 3, 'guest recovery retries only once');
+
+  const originalTurn = { text: 'Follow up', conversation_id: 'previous-owner-conversation', idempotency_key: 'stable-request' };
+  let turnRequests = 0;
+  globalThis.fetch = async (input, init) => {
+    if (String(input).endsWith('/capabilities')) return json({ capabilities: [] });
+    turnRequests += 1;
+    assert.equal(init?.body, JSON.stringify(originalTurn), 'recovery preserves conversation and input');
+    assert.equal(new Headers(init?.headers).get('Idempotency-Key'), originalTurn.idempotency_key);
+    return turnRequests === 1
+      ? json({ error: { code: 'UNAUTHENTICATED' } }, 401)
+      : json({ error: { code: 'NOT_FOUND' } }, 404);
+  };
+  await assert.rejects(createChatV2Turn(originalTurn), (error: unknown) => (error as { status: number }).status === 404);
+  assert.equal(turnRequests, 2, 'ownership failure is surfaced without creating a replacement conversation');
+
+  let invalidBearerCalls = 0;
+  useAuthStore.setState({ accessToken: 'invalid', refreshToken: async () => null });
+  globalThis.fetch = async (input, init) => {
+    invalidBearerCalls += 1;
+    assert.equal(authorization(init), 'Bearer invalid');
+    assert.match(String(input), /\/skills$/);
+    return json({ error: { code: 'UNAUTHENTICATED' } }, 401);
+  };
+  await assert.rejects(getChatV2Skills());
+  assert.equal(invalidBearerCalls, 1, 'invalid bearer never downgrades to guest');
 } finally {
   globalThis.fetch = originalFetch;
   useAuthStore.setState({

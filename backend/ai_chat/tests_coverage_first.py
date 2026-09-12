@@ -52,6 +52,7 @@ class _Document:
             ({
                 "ticker": ticker,
                 "metric": "customer_loans",
+                "value": "1000000",
                 "period": "2026-03-31",
                 "unit": "VND",
             },),
@@ -93,6 +94,15 @@ class CoverageFirstPlannerContractTests(SimpleTestCase):
         decision = self.planner().plan(self.request("P/E là gì?"), has_ticker=False)
         self.assertEqual((decision.route_id, decision.capability_id), ("R1", "stable_education"))
         self.assert_plan_invariants(decision)
+
+    def test_lookup_verb_does_not_add_valid_tra_symbol(self):
+        resolver = EntityResolver({"TRA", "DGW"})
+        for verb in ("Tra cứu", "tra cuu", "TRA CỨU"):
+            with self.subTest(verb=verb):
+                self.assertEqual(resolver.resolve_tickers(f"{verb} tài liệu: doanh thu DGW"), ("DGW",))
+        self.assertEqual(resolver.resolve_tickers("Tra cứu doanh thu của TRA và DGW"), ("TRA", "DGW"))
+        self.assertEqual(resolver.resolve_tickers("Doanh thu của tra?"), ("TRA",))
+        self.assertEqual(resolver.resolve_tickers("Tra cứu tài liệu", explicit="TRA"), ("TRA",))
 
     def test_roe_fpt_is_structured_r1(self):
         decision = self.planner().plan(self.request("ROE của FPT?"), has_ticker=True)
@@ -266,6 +276,10 @@ class RoutingMetadataContractTests(SimpleTestCase):
                 "coverage",
                 "confidence",
                 "semantic_validation",
+                "execution_contract",
+                "component_states",
+                "obligation_results",
+                "operation_failures",
             },
         )
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R2"])

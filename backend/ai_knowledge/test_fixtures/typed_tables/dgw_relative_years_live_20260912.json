@@ -1,0 +1,4029 @@
+[
+  {
+    "document": {
+      "ticker": "DGW",
+      "period_end": "2026-03-31",
+      "report_type": "quarterly_financial_statement",
+      "consolidated": true,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "tenant_key": "public"
+    },
+    "version": {
+      "version_id": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276",
+      "source_uri": "urn:sha256:e5ab7e2a3a73d6e492d8600a4a0ab71cc7d0b11b396ff2cdaa601e6211a14f5b",
+      "source_file": "DGW_BCTC_HN_Q1_2026.pdf",
+      "source_sha256": "03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276",
+      "source_metadata": {
+        "job_id": "DGW_BCTC_HN_Q1_2026_q1-2026-hopnhat-full",
+        "schema": "bctc-full-md/v1",
+        "ticker": "DGW",
+        "language": "vi",
+        "tax_code": "0302861742",
+        "page_count": 40,
+        "period_end": "2026-03-31",
+        "report_type": "quarterly_financial_statement",
+        "source_file": "DGW_BCTC_HN_Q1_2026.pdf",
+        "company_name": "Công ty Cổ phần Thế Giới Số",
+        "consolidated": true,
+        "period_label": "Cho năm tài chính kết thúc ngày 31 tháng 03 năm 2026",
+        "report_title": "Báo cáo tài chính hợp nhất",
+        "transcription": "full",
+        "raw_identity_metadata": {
+          "ticker": "DGW",
+          "period_end": "2026-03-31",
+          "report_type": "quarterly_financial_statement",
+          "consolidated": true
+        }
+      }
+    },
+    "page": 8,
+    "content": "<!-- page: 8; source: page_008.png; printed_page: 6 -->\n\nCÔNG TY CỔ PHẦN THẾ GIỚI SỐ\nĐịa chỉ: Tầng 15, Tòa nhà Etown Central, số 11 Đoàn Văn Bơ, Phường Xóm Chiếu, Tp. Hồ Chí Minh, Việt Nam\nBÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT\nCho kỳ tài chính quý kết thúc ngày 31 tháng 03 năm 2026\n\nB02-DN/HN\n\n## BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT\nĐơn vị tính: VND\n\n| CHỈ TIÊU | Mã số | Thuyết minh | QUÝ 1 - Năm nay | QUÝ 1 - Năm trước |\n| :--- | :---: | :---: | :---: | :---: |\n| 1. Doanh thu bán hàng và cung cấp dịch vụ | 01 | 22.1 | 8,613,230,690,036 | 5,574,849,606,573 |\n| 2. Các khoản giảm trừ doanh thu | 02 | 22.1 | (113,048,216,191) | (55,532,905,210) |\n| 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ | 10 | 22.1 | 8,500,182,474,845 | 5,519,316,701,363 |\n| 4. Giá vốn hàng bán | 11 | 23. | (7,696,772,601,834) | (5,038,591,228,140) |\n| 5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ | 20 | | 803,409,873,011 | 480,725,473,223 |\n| 6. Doanh thu hoạt động tài chính | 22 | 22.2 | 73,880,719,533 | 51,315,006,435 |\n| 7. Chi phí tài chính | 23 | 24. | (83,077,298,153) | (104,322,331,032) |\n| Trong đó: chi phí lãi vay | 24 | | (49,909,623,855) | (27,424,302,462) |\n| 8. Phần lãi (lỗ) trong công ty liên doanh, liên kết | 21.2 | | (796,839,727) | 85,657,319 |\n| 9. Chi phí bán hàng | 25 | 25. | (493,568,222,163) | (236,797,923,707) |\n| 10. Chi phí quản lý doanh nghiệp | 26 | 25. | (53,857,199,144) | (55,341,692,076) |\n| 11. Lợi nhuận thuần từ hoạt động kinh doanh | 30 | | 245,991,233,357 | 135,664,190,162 |\n| 12. Thu nhập khác | 31 | 26. | 12,549,771,579 | 3,257,557,723 |\n| 13. Chi phí khác | 32 | 26. | (1,799,424,368) | (1,815,705,726) |\n| 14. Lợi nhuận khác | 40 | 26. | 10,750,347,211 | 1,441,851,997 |\n| 15. Tổng lợi nhuận kế toán trước thuế | 50 | | 256,741,580,568 | 137,106,042,159 |\n| 16. Chi phí thuế thu nhập doanh nghiệp hiện hành | 51 | 28.1 | (66,936,647,447) | 2,284,128,766 |\n| 17. Chi phí thuế thu nhập doanh nghiệp hoãn lại | 52 | 28.1 | 12,078,603,766 | (33,000,291,901) |\n| 18. Lợi nhuận sau thuế thu nhập doanh nghiệp | 60 | | 201,883,536,887 | 106,389,879,024 |\n| 19. Lợi nhuận sau thuế của công ty mẹ | 61 | | 200,217,309,339 | 105,923,271,254 |\n| 20. Lợi nhuận sau thuế của cổ đông không kiểm soát | 62 | | 1,666,227,548 | 466,607,770 |\n| 21. Lão cơ bản và suy giảm trên mỗi cổ phiếu | 70 | | 905 | 482 |\n\nTP. Hồ Chí Minh, ngày 24 tháng 04 năm 2026\n\nTrần Quế Lâm\nNgười lập biểu\n\nVũ Thị Mai Hân\nKế toán trưởng\n\nĐặng Kiện Phương\nTổng Giám Đốc\n\n---\nDigitally signed by CÔNG TY CỔ PHẦN THẾ GIỚI SỐ\nDN: OID.0.9.2342.19200300.100.1.1=MST:0302861742, CN=CÔNG TY CỔ PHẦN THẾ GIỚI SỐ, L=Quận 4, S=Thành phố Hồ Chí Minh, C=VN\nReason: I am the author of this document\nLocation:\nDate: 2026.04.24 18:31:25+07'00'\nFoxit PDF Reader Version: 2023.2.0\n",
+    "table": {
+      "unit": "VND",
+      "cells": [
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "93832185e4588891449af31f5d324d99884d2ddcf4a56e84218814f064c2de49",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "01",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 15,
+          "column_index": 1,
+          "scaled_value": "1",
+          "normalized_value": "1"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "1db02e9bea8d6706857d9a5c79a50d0ba790d7b69cfaaf0720ab89f2de260bf3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "22.1",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 15,
+          "column_index": 2,
+          "scaled_value": "22.1",
+          "normalized_value": "22.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "08af646cf1cd457b36e064ab8a029f6600fc0a16afcdcfa5700463db3de6ea57",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "8,613,230,690,036",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 15,
+          "column_index": 3,
+          "scaled_value": "8613230690036",
+          "normalized_value": "8613230690036"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "f1577f9cbd27cf14ed68676050d97810410733ca0398dcb8ce55793763f7d7b2",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "5,574,849,606,573",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 15,
+          "column_index": 4,
+          "scaled_value": "5574849606573",
+          "normalized_value": "5574849606573"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "d4b356eb0d1b76ff700abecb5d5949b3a6e0aa17cb3641232e717dca7b473086",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "02",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 16,
+          "column_index": 1,
+          "scaled_value": "2",
+          "normalized_value": "2"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "c25414427c36d4c0f2ea70f9b85febf43a67cf471daeda56d7fff7e3cb0e6534",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "22.1",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 16,
+          "column_index": 2,
+          "scaled_value": "22.1",
+          "normalized_value": "22.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "c7280243d02dbf90ddeaf966998aaa0380cbaf869c46e280955d8effffea7d6a",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "(113,048,216,191)",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 16,
+          "column_index": 3,
+          "scaled_value": "-113048216191",
+          "normalized_value": "-113048216191"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "7384d1183418788a8ca8daee893eec20aefcce4d7a9218b709d3d18aa82c5812",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "(55,532,905,210)",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 16,
+          "column_index": 4,
+          "scaled_value": "-55532905210",
+          "normalized_value": "-55532905210"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "9a6b182a86f9940e24ac03a53fcbf8211b95b309965ce18eb2e0ac56c73bb1a3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "10",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 17,
+          "column_index": 1,
+          "scaled_value": "10",
+          "normalized_value": "10"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "78fb2e2e63f9345c8e9ab35fdf9c0e49d892beaace1395f6fdae3a9dbf6ce029",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "22.1",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 17,
+          "column_index": 2,
+          "scaled_value": "22.1",
+          "normalized_value": "22.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "6889e56275a1a495760917791f77688b1c7cf64b32e0eeb8da359f2b508c01b9",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "8,500,182,474,845",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 17,
+          "column_index": 3,
+          "scaled_value": "8500182474845",
+          "normalized_value": "8500182474845"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "90e2b22497f270f86753417fe380e80faee1fdbff8859491daeb8308e6574ceb",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "5,519,316,701,363",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 17,
+          "column_index": 4,
+          "scaled_value": "5519316701363",
+          "normalized_value": "5519316701363"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "1d55c0bd19781481ea1ce27279d4fa17991a6304a0f7c465daa9f6aab38ebe2e",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "4. Giá vốn hàng bán"
+          ],
+          "raw_value": "11",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 18,
+          "column_index": 1,
+          "scaled_value": "11",
+          "normalized_value": "11"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "742afdd82dba8e7b77b8dd823f8528e9a71e480056f0277620c1b5bd1f5a261c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "4. Giá vốn hàng bán"
+          ],
+          "raw_value": "23.",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 18,
+          "column_index": 2,
+          "scaled_value": "23",
+          "normalized_value": "23"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "546df87e607fb715681bdbac2a791b4f966f7672051eae4536ec26230dcff78f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "4. Giá vốn hàng bán"
+          ],
+          "raw_value": "(7,696,772,601,834)",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 18,
+          "column_index": 3,
+          "scaled_value": "-7696772601834",
+          "normalized_value": "-7696772601834"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "675faa0a27e7225c16d8d434546c73177d6f20543607235c11b3460b6de4f48d",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "4. Giá vốn hàng bán"
+          ],
+          "raw_value": "(5,038,591,228,140)",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 18,
+          "column_index": 4,
+          "scaled_value": "-5038591228140",
+          "normalized_value": "-5038591228140"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "180e699c1c6e0e1bacfbc01f0c1f55714fe910f6d0da3e405c02f387b4b535f7",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "20",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 19,
+          "column_index": 1,
+          "scaled_value": "20",
+          "normalized_value": "20"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "8857500f428ea0496a6aa249ec9ca0c7c88ba7a30034a709cc437f5df95239b3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 19,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "7e51b35dabe15e57215d47c2bf347abf3cea062c019c93d183e1202f0fbbc5b7",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "803,409,873,011",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 19,
+          "column_index": 3,
+          "scaled_value": "803409873011",
+          "normalized_value": "803409873011"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "fe27d89b6a4c498b43a5523ab13cfddfaa372534d4d99268253017de05acde01",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "480,725,473,223",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 19,
+          "column_index": 4,
+          "scaled_value": "480725473223",
+          "normalized_value": "480725473223"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "8395921dd5e9ec3fabd7380a9da7a680b8cd0286ff4a5cf953c05d42fcc39ef3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "22",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 20,
+          "column_index": 1,
+          "scaled_value": "22",
+          "normalized_value": "22"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "6b5db93fbfeb6eb7a3847238870fa85c7abf6f4f67e7a69495dc1421f1ce3c59",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "22.2",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 20,
+          "column_index": 2,
+          "scaled_value": "22.2",
+          "normalized_value": "22.2"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "54f9ab10ecfda60891570260b710b178d636329cc0004b291d6ce2fb4d318a22",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "73,880,719,533",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 20,
+          "column_index": 3,
+          "scaled_value": "73880719533",
+          "normalized_value": "73880719533"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "020e22f5b26a154c9e0d468d723eeac35c17505cb188b05897b00cc967a20372",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "51,315,006,435",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 20,
+          "column_index": 4,
+          "scaled_value": "51315006435",
+          "normalized_value": "51315006435"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "24542aa02921952e0d94d000caad4433fd61da667ea05ca81b3479db814146a4",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "23",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 21,
+          "column_index": 1,
+          "scaled_value": "23",
+          "normalized_value": "23"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "c59be10a7e0264e2f084586b1ab5523f8ce9d8e8c1d9e40022fe25f073591f4b",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "24.",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 21,
+          "column_index": 2,
+          "scaled_value": "24",
+          "normalized_value": "24"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "cb8602d2bbee1df8eb8ce4eaa474f0b3e98b6b37b43d081de8df5f97efb830b7",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "(83,077,298,153)",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 21,
+          "column_index": 3,
+          "scaled_value": "-83077298153",
+          "normalized_value": "-83077298153"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "19d01e9dffb52ab3f9b9f9180caa4648549017c2aeb1b3426c942c51f817cf16",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "(104,322,331,032)",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 21,
+          "column_index": 4,
+          "scaled_value": "-104322331032",
+          "normalized_value": "-104322331032"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "f6422f68763c7faef0a3631cb5201cd9de9653ef469343c1a90d64e4b95b8088",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "Trong đó: chi phí lãi vay"
+          ],
+          "raw_value": "24",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 22,
+          "column_index": 1,
+          "scaled_value": "24",
+          "normalized_value": "24"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "df3fe1fedf8c7f0f4ca579da4df83243337f3c554db229358e12716c95c22d03",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "Trong đó: chi phí lãi vay"
+          ],
+          "raw_value": "",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 22,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "799888638aca1525bc4c50bb353d3af6270831e941f6384ba5cb625f1a080d29",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "Trong đó: chi phí lãi vay"
+          ],
+          "raw_value": "(49,909,623,855)",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 22,
+          "column_index": 3,
+          "scaled_value": "-49909623855",
+          "normalized_value": "-49909623855"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "7a67cb1c7d8c3286a42cacd56604b2fe7b4592f46b67ce965d86c6cfa1fd8d23",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "Trong đó: chi phí lãi vay"
+          ],
+          "raw_value": "(27,424,302,462)",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 22,
+          "column_index": 4,
+          "scaled_value": "-27424302462",
+          "normalized_value": "-27424302462"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "7020d267df185a5091d0650780a483de92aaf0055eaca85438094690752c9b95",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "8. Phần lãi (lỗ) trong công ty liên doanh, liên kết"
+          ],
+          "raw_value": "21.2",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 23,
+          "column_index": 1,
+          "scaled_value": "21.2",
+          "normalized_value": "21.2"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "f86cb2a9a24e4496c3383414ab7f713f256481b0cef80b9ac91de280e0c490e7",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "8. Phần lãi (lỗ) trong công ty liên doanh, liên kết"
+          ],
+          "raw_value": "",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 23,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "135d4f0a527a0d5828d615f52c520422d7113cfa2d0079cf882f389fc38aef61",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "8. Phần lãi (lỗ) trong công ty liên doanh, liên kết"
+          ],
+          "raw_value": "(796,839,727)",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 23,
+          "column_index": 3,
+          "scaled_value": "-796839727",
+          "normalized_value": "-796839727"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "cbe469c983dfe068e81741895426c93270349e589b6ea62d5b86bda8b74a5f97",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "8. Phần lãi (lỗ) trong công ty liên doanh, liên kết"
+          ],
+          "raw_value": "85,657,319",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 23,
+          "column_index": 4,
+          "scaled_value": "85657319",
+          "normalized_value": "85657319"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "d4eddfcb1a97a829e3d869eb72984c688772d20043b3512b3499bd5ffe23aac9",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "25",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 24,
+          "column_index": 1,
+          "scaled_value": "25",
+          "normalized_value": "25"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "9018f8158c97cb0e853ef02d1240845d5b7197531f75152d59a1cf81776a1f82",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "25.",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 24,
+          "column_index": 2,
+          "scaled_value": "25",
+          "normalized_value": "25"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "182dddd58d0341108e4681cee30dfca53008c2dc40e09d094aa03665548f8782",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "(493,568,222,163)",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 24,
+          "column_index": 3,
+          "scaled_value": "-493568222163",
+          "normalized_value": "-493568222163"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "c8f3585f45ed873bcc7c146a0220d8bcf25463e85ddad8453d3ef741ea24e0ea",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "(236,797,923,707)",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 24,
+          "column_index": 4,
+          "scaled_value": "-236797923707",
+          "normalized_value": "-236797923707"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "3dae9d765bff24d6d691b1c9d299722cf6c67f8ad95ded57ae7e9f4fc630377c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "26",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 25,
+          "column_index": 1,
+          "scaled_value": "26",
+          "normalized_value": "26"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "d8fb4db45c4ac83074a7f1f4cd9fc8f9e4fd8959d3d446d82dd7eff4b06fde50",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "25.",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 25,
+          "column_index": 2,
+          "scaled_value": "25",
+          "normalized_value": "25"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "54be9641fcd02ad6ff705623c69f1604f1037c30218b317aad58923fbd126da6",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "(53,857,199,144)",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 25,
+          "column_index": 3,
+          "scaled_value": "-53857199144",
+          "normalized_value": "-53857199144"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "a2be15814584d0c16489ec0ba59658e5e2e4748acbf7cc30eac48c3ffc6d1d43",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "(55,341,692,076)",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 25,
+          "column_index": 4,
+          "scaled_value": "-55341692076",
+          "normalized_value": "-55341692076"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "2ae6209346b219e0d987f0d652ab26b53bf605bb954eb479df3f52ea98717978",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "30",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 26,
+          "column_index": 1,
+          "scaled_value": "30",
+          "normalized_value": "30"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "17535dd63243adbc574fca8470c98ef6ec91e6f065356b537f47d0f6c244c4ce",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 26,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "79bed29d2625092ed232f67b64350e45b8a3e46fffd6e2fc85edd2d17da49943",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "245,991,233,357",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 26,
+          "column_index": 3,
+          "scaled_value": "245991233357",
+          "normalized_value": "245991233357"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "550ce1b5d7bb0ccd1a481c822a2566fba7461156154136fca80a50f762e68e42",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "135,664,190,162",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 26,
+          "column_index": 4,
+          "scaled_value": "135664190162",
+          "normalized_value": "135664190162"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "a5629302f7aeaf87352ae35fa134423068cf10fe83887d8d4071f5980f3dd5a8",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "31",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 27,
+          "column_index": 1,
+          "scaled_value": "31",
+          "normalized_value": "31"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "c81264190b9fbe11f8f292ff1e90be8bdc2212dbb8f8fceb7598451471974507",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "26.",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 27,
+          "column_index": 2,
+          "scaled_value": "26",
+          "normalized_value": "26"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "f1c46184ccd06b3f610620f54f08a6a6452447403ac0d73f59d6207af2eff7a3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "12,549,771,579",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 27,
+          "column_index": 3,
+          "scaled_value": "12549771579",
+          "normalized_value": "12549771579"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "0000a4bee01e91d109a9ab9885af35b5932bf6df14e446db4c6111f7cd5d75a0",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "3,257,557,723",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 27,
+          "column_index": 4,
+          "scaled_value": "3257557723",
+          "normalized_value": "3257557723"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "c1966eef091ce8247249651466669c4bf64dda9f2e9aae3e0cf04a98a76bd0b2",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "13. Chi phí khác"
+          ],
+          "raw_value": "32",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 28,
+          "column_index": 1,
+          "scaled_value": "32",
+          "normalized_value": "32"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "bc24881db0e2d91289238ea0548f75d2ce0b0965370253b1884bb1bbabaf560c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "13. Chi phí khác"
+          ],
+          "raw_value": "26.",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 28,
+          "column_index": 2,
+          "scaled_value": "26",
+          "normalized_value": "26"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "943292f153cb3a564f0f8d5c578b49e8f487c326a366932059bc7a79196695e9",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "13. Chi phí khác"
+          ],
+          "raw_value": "(1,799,424,368)",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 28,
+          "column_index": 3,
+          "scaled_value": "-1799424368",
+          "normalized_value": "-1799424368"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "224bfbc6feb3df267acef2afaa182a054f3584fe66be6b07ec673d61cd353265",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "13. Chi phí khác"
+          ],
+          "raw_value": "(1,815,705,726)",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 28,
+          "column_index": 4,
+          "scaled_value": "-1815705726",
+          "normalized_value": "-1815705726"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "af90dedada68f8585a8dd9aa6c11880596251f4d41fd4e583d9e6bfb091563c6",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "40",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 29,
+          "column_index": 1,
+          "scaled_value": "40",
+          "normalized_value": "40"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "55c4a3e99627c57257919934940fd7b075a6cde958d70e087ab9c9c6d2be62b8",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "26.",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 29,
+          "column_index": 2,
+          "scaled_value": "26",
+          "normalized_value": "26"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "ab25c1e8c0e7cada8b80f4155d26fa44e5cd82e8c84257d218e1113a181bc357",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "10,750,347,211",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 29,
+          "column_index": 3,
+          "scaled_value": "10750347211",
+          "normalized_value": "10750347211"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "81113a29e9d45788be07caf1aac6f206ae59c4d585534708efc0ae1ff688411f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "1,441,851,997",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 29,
+          "column_index": 4,
+          "scaled_value": "1441851997",
+          "normalized_value": "1441851997"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "a0ce3101fc80d654eebf5f01dbc0decaab887783b0ae69d5a9713fd9b9a5f8ae",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "50",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 30,
+          "column_index": 1,
+          "scaled_value": "50",
+          "normalized_value": "50"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "8a3a409ff9c9582694b57fa56771596cc0886d0a2c254234a78d1eb04239ac4a",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 30,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "2fb87b95051548df9d9bf4d7ac8d21a2d9a4972d1a965efc26a20e7775d90164",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "256,741,580,568",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 30,
+          "column_index": 3,
+          "scaled_value": "256741580568",
+          "normalized_value": "256741580568"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "035290edc39e7f7a6ca80d652afaa9559299abbd717956a7e88f5fa4ec58d41c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "137,106,042,159",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 30,
+          "column_index": 4,
+          "scaled_value": "137106042159",
+          "normalized_value": "137106042159"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "6bc1b2360688a35b982c69fb6d01458c5f5aa8b40c75ae64a52826b7680fe80f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "16. Chi phí thuế thu nhập doanh nghiệp hiện hành"
+          ],
+          "raw_value": "51",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 31,
+          "column_index": 1,
+          "scaled_value": "51",
+          "normalized_value": "51"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "f8c3033aae52add2f799126a90dd3d9630aed1317db1c8a36c29d15803f5d167",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "16. Chi phí thuế thu nhập doanh nghiệp hiện hành"
+          ],
+          "raw_value": "28.1",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 31,
+          "column_index": 2,
+          "scaled_value": "28.1",
+          "normalized_value": "28.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "99ee2922d0f3b87b9bc039015f7241e444fe24d7ecd7b9e44d5f34257c8a4d96",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "16. Chi phí thuế thu nhập doanh nghiệp hiện hành"
+          ],
+          "raw_value": "(66,936,647,447)",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 31,
+          "column_index": 3,
+          "scaled_value": "-66936647447",
+          "normalized_value": "-66936647447"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "f69b0b4e4246a10d30dac6a377138c471a3bd1617add0b8e885d26c580c3d80c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "16. Chi phí thuế thu nhập doanh nghiệp hiện hành"
+          ],
+          "raw_value": "2,284,128,766",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 31,
+          "column_index": 4,
+          "scaled_value": "2284128766",
+          "normalized_value": "2284128766"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "78c4c864db7c844cfa9ac81fddf773e2a6089558bc163a09f95de00b7a79a0a8",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+          ],
+          "raw_value": "52",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 32,
+          "column_index": 1,
+          "scaled_value": "52",
+          "normalized_value": "52"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "a1bb797a9ed950fcaca94d7f62af1aff7f82713c10512c208959af4d828a721f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+          ],
+          "raw_value": "28.1",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 32,
+          "column_index": 2,
+          "scaled_value": "28.1",
+          "normalized_value": "28.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "b5d299a9394cbc6c21f1c5f3373826cc06adad409b4c1c4a81a88b0edaccb871",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+          ],
+          "raw_value": "12,078,603,766",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 32,
+          "column_index": 3,
+          "scaled_value": "12078603766",
+          "normalized_value": "12078603766"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "cee82a5d96ba27d6295f3821f1d8df7e1d201c7dc04da10037fdd6a350f21093",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+          ],
+          "raw_value": "(33,000,291,901)",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 32,
+          "column_index": 4,
+          "scaled_value": "-33000291901",
+          "normalized_value": "-33000291901"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "a91d0215fda2995ba5f00a49ff868cdd8f82b67c070ad641a2fa44d75dbaaf95",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "18. Lợi nhuận sau thuế thu nhập doanh nghiệp"
+          ],
+          "raw_value": "60",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 33,
+          "column_index": 1,
+          "scaled_value": "60",
+          "normalized_value": "60"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "8ccbb335ba7c354deb22c8626ed37f9c54621c8efdfe447197ec86bb6ece715d",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "18. Lợi nhuận sau thuế thu nhập doanh nghiệp"
+          ],
+          "raw_value": "",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 33,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "8edb8e8bfe8e04d385e571db1f7e2027d1f83a7a333c017b6bdaed5974c18104",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "18. Lợi nhuận sau thuế thu nhập doanh nghiệp"
+          ],
+          "raw_value": "201,883,536,887",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 33,
+          "column_index": 3,
+          "scaled_value": "201883536887",
+          "normalized_value": "201883536887"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "c863cb359bc7c7c7dbe68f7d92062b15ba0f11d182370d63f236ff88867709fc",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "18. Lợi nhuận sau thuế thu nhập doanh nghiệp"
+          ],
+          "raw_value": "106,389,879,024",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 33,
+          "column_index": 4,
+          "scaled_value": "106389879024",
+          "normalized_value": "106389879024"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "4739191f00007775ea49bf10e1428bd45349400224db59c6be3892060f2f2318",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "19. Lợi nhuận sau thuế của công ty mẹ"
+          ],
+          "raw_value": "61",
+          "row_index": 21,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 34,
+          "column_index": 1,
+          "scaled_value": "61",
+          "normalized_value": "61"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "e9e7b70cfca84ecc45faa25d4966bf8c1c6428f74a14e3bee330feb19a258d58",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "19. Lợi nhuận sau thuế của công ty mẹ"
+          ],
+          "raw_value": "",
+          "row_index": 21,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 34,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "475fae6a08d3f428fb6789b9e54041097296f38d79ce0282e96c186f197c4b18",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "19. Lợi nhuận sau thuế của công ty mẹ"
+          ],
+          "raw_value": "200,217,309,339",
+          "row_index": 21,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 34,
+          "column_index": 3,
+          "scaled_value": "200217309339",
+          "normalized_value": "200217309339"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "0dde23c357a987fa6abf461b528fe30f28e9b60b56fe28631bd6a443731eee15",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "19. Lợi nhuận sau thuế của công ty mẹ"
+          ],
+          "raw_value": "105,923,271,254",
+          "row_index": 21,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 34,
+          "column_index": 4,
+          "scaled_value": "105923271254",
+          "normalized_value": "105923271254"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "3cab1627910e37b8e9d653fe0ab028a67f1cef76f31a03e23d27c5ed085c58a5",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20. Lợi nhuận sau thuế của cổ đông không kiểm soát"
+          ],
+          "raw_value": "62",
+          "row_index": 22,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 35,
+          "column_index": 1,
+          "scaled_value": "62",
+          "normalized_value": "62"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "ad816ccbb433f73de093dff6bbe5e6237f1913a664949bd18b695247f84240ac",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20. Lợi nhuận sau thuế của cổ đông không kiểm soát"
+          ],
+          "raw_value": "",
+          "row_index": 22,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 35,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "96b6e504e3c93a0cc6ef61def242edddbf39a04485ee51ba843112188319ae66",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20. Lợi nhuận sau thuế của cổ đông không kiểm soát"
+          ],
+          "raw_value": "1,666,227,548",
+          "row_index": 22,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 35,
+          "column_index": 3,
+          "scaled_value": "1666227548",
+          "normalized_value": "1666227548"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "a5eb01e77feaa938be1d512ee7ad537eca2aa6f029f930700d5fd36b72bc7c2b",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20. Lợi nhuận sau thuế của cổ đông không kiểm soát"
+          ],
+          "raw_value": "466,607,770",
+          "row_index": 22,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 35,
+          "column_index": 4,
+          "scaled_value": "466607770",
+          "normalized_value": "466607770"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "291681e1407789d1965d8e967767af3fda01d9e7b9204846ef426ac3ac0418bd",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21. Lão cơ bản và suy giảm trên mỗi cổ phiếu"
+          ],
+          "raw_value": "70",
+          "row_index": 23,
+          "confidence": 1.0,
+          "column_path": [
+            "Mã số"
+          ],
+          "source_line": 36,
+          "column_index": 1,
+          "scaled_value": "70",
+          "normalized_value": "70"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "reference_only",
+          "cell_id": "e2c2c4ead076d9e8308465577aa29b68611a900ff8daa6ed958e5b6b0ad6a49d",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21. Lão cơ bản và suy giảm trên mỗi cổ phiếu"
+          ],
+          "raw_value": "",
+          "row_index": 23,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 36,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "f215b722b40c7fe33eb590973387fb5d9ecd3ca6b93493cd069ba833b569aba0",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21. Lão cơ bản và suy giảm trên mỗi cổ phiếu"
+          ],
+          "raw_value": "905",
+          "row_index": 23,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "source_line": 36,
+          "column_index": 3,
+          "scaled_value": "905",
+          "normalized_value": "905"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2026-03-31",
+          "status": "numeric",
+          "cell_id": "0de0cdfdb1852bedf58573d2d7457be5855cca43b67f19cb6f8b0beeb6a93b8a",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21. Lão cơ bản và suy giảm trên mỗi cổ phiếu"
+          ],
+          "raw_value": "482",
+          "row_index": 23,
+          "confidence": 1.0,
+          "column_path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "source_line": 36,
+          "column_index": 4,
+          "scaled_value": "482",
+          "normalized_value": "482"
+        }
+      ],
+      "ticker": "DGW",
+      "currency": "VND",
+      "row_axis": [
+        {
+          "kind": "row",
+          "path": [
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "role": "dimension",
+          "label": "1. Doanh thu bán hàng và cung cấp dịch vụ",
+          "axis_id": "d583d3b8eb81b1cc1f3ea79dbf854a58ed9960bdefe139b31240e6046065e660",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "role": "dimension",
+          "label": "2. Các khoản giảm trừ doanh thu",
+          "axis_id": "5976961f77195332e1e72c9cedb0b190069d08c192d00fe3d270f3df9dc4d881",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "role": "dimension",
+          "label": "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ",
+          "axis_id": "1c97362715ca63e1bfab7857ca327a1218100047a4d9faae28af0d3271d1b7f9",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "4. Giá vốn hàng bán"
+          ],
+          "role": "dimension",
+          "label": "4. Giá vốn hàng bán",
+          "axis_id": "73dcb3ab4c6a21b025e2b722afc4433b6d55f28274f066829b0f4fb6c833256e",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "role": "dimension",
+          "label": "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ",
+          "axis_id": "2799cc06a48d3a992a92e94821359ccbe8933822ed208e1d39b7208d9704289a",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "role": "dimension",
+          "label": "6. Doanh thu hoạt động tài chính",
+          "axis_id": "a13897fbf572392d75bedd82d19739701051111c3a2b4d675b2a6c1e9df1a925",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "7. Chi phí tài chính"
+          ],
+          "role": "dimension",
+          "label": "7. Chi phí tài chính",
+          "axis_id": "94bda5c83bc1ac1e01e6cda1c92ef20819c849dde4b335d53956e96b45cbe13b",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "Trong đó: chi phí lãi vay"
+          ],
+          "role": "dimension",
+          "label": "Trong đó: chi phí lãi vay",
+          "axis_id": "0cf9bb6a0b72b7946bdbfc090be9f708ba034a2ad496607d5366aab3f73f6c41",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "8. Phần lãi (lỗ) trong công ty liên doanh, liên kết"
+          ],
+          "role": "dimension",
+          "label": "8. Phần lãi (lỗ) trong công ty liên doanh, liên kết",
+          "axis_id": "2ea97169b9d6fad5a42d1ccf262425b79179e898e05a189ef0bbf1218045b26c",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "9. Chi phí bán hàng"
+          ],
+          "role": "dimension",
+          "label": "9. Chi phí bán hàng",
+          "axis_id": "e496bb85fe81f44bca6b6aa811cdd534d03be9411dc204a2be79ede300c7058f",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "role": "dimension",
+          "label": "10. Chi phí quản lý doanh nghiệp",
+          "axis_id": "c8e0513da701356522cdf490ef9f48fd3c7d21a0baa802693037f5fadcd2909c",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "role": "dimension",
+          "label": "11. Lợi nhuận thuần từ hoạt động kinh doanh",
+          "axis_id": "177086719c31a72516d7efe8a59f4aca5a108722b4118e6f4c2c58c1b2d98dd3",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "12. Thu nhập khác"
+          ],
+          "role": "dimension",
+          "label": "12. Thu nhập khác",
+          "axis_id": "02b87ec06145a525881158199d964f4a49137ab90f46ed3845b8019da55301d6",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "13. Chi phí khác"
+          ],
+          "role": "dimension",
+          "label": "13. Chi phí khác",
+          "axis_id": "88add8fc0f2259527d5c846c98ed48f083d156e8903c10404e7bd2b501eb5cd3",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "14. Lợi nhuận khác"
+          ],
+          "role": "dimension",
+          "label": "14. Lợi nhuận khác",
+          "axis_id": "09106b45c9b5da9b9607218c6506df27642f044a4eeb9e404e69beeb84e35ead",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "role": "dimension",
+          "label": "15. Tổng lợi nhuận kế toán trước thuế",
+          "axis_id": "12609484b736063472771f99ea0cada6b3cc9bfac40101a1fc32ff90688d1233",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "16. Chi phí thuế thu nhập doanh nghiệp hiện hành"
+          ],
+          "role": "dimension",
+          "label": "16. Chi phí thuế thu nhập doanh nghiệp hiện hành",
+          "axis_id": "492709042fee4ec4f8d346f9c9a9237468c190cba0d6ce4dfedda0038aaa983b",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại"
+          ],
+          "role": "dimension",
+          "label": "17. Chi phí thuế thu nhập doanh nghiệp hoãn lại",
+          "axis_id": "0c2b4ac98768156a352e34ac490e6f1217a246f834cbbb6472c13ebfa059e489",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "18. Lợi nhuận sau thuế thu nhập doanh nghiệp"
+          ],
+          "role": "dimension",
+          "label": "18. Lợi nhuận sau thuế thu nhập doanh nghiệp",
+          "axis_id": "d9752e777236912333fd112e6a6f6137e293357cd1296fc2a57847fe3f0c5efd",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "19. Lợi nhuận sau thuế của công ty mẹ"
+          ],
+          "role": "dimension",
+          "label": "19. Lợi nhuận sau thuế của công ty mẹ",
+          "axis_id": "863f6f21e3f629907d95d279950346a84c471e5fad54a30f1cad74854934bafd",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "20. Lợi nhuận sau thuế của cổ đông không kiểm soát"
+          ],
+          "role": "dimension",
+          "label": "20. Lợi nhuận sau thuế của cổ đông không kiểm soát",
+          "axis_id": "eee5f98a73682719cf225a5793f10389f1a552a76aab9148e78975e4fa88979b",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "21. Lão cơ bản và suy giảm trên mỗi cổ phiếu"
+          ],
+          "role": "dimension",
+          "label": "21. Lão cơ bản và suy giảm trên mỗi cổ phiếu",
+          "axis_id": "979311dc9b63a3175fa6148cfa4ac98b3f4c035eff93309a39ce1218d3c1a201",
+          "confidence": 1.0
+        }
+      ],
+      "table_id": "1af495fb11725d1e75eef0c2e70afce51ad285abedc983e2ae62513ddfed0b86",
+      "note_title": "BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT",
+      "searchable": true,
+      "column_axis": [
+        {
+          "kind": "column",
+          "path": [
+            "Mã số"
+          ],
+          "role": "label",
+          "label": "Mã số",
+          "axis_id": "a343e97b31d4b6a350087dffc6bd0231eb87224284bad37f5069db1a39b31436",
+          "confidence": 1.0
+        },
+        {
+          "kind": "column",
+          "path": [
+            "Thuyết minh"
+          ],
+          "role": "label",
+          "label": "Thuyết minh",
+          "axis_id": "c196124ce6327c6d44d7bce5b6409d7e523fe3b57e0e001f22a84616013d68a9",
+          "confidence": 1.0
+        },
+        {
+          "kind": "column",
+          "path": [
+            "QUÝ 1 - Năm nay"
+          ],
+          "role": "label",
+          "label": "QUÝ 1 - Năm nay",
+          "axis_id": "b057180fa6c3320306ae7831e7c18a78be3f3d3ec13e216b5ec5bdf62b919a0e",
+          "confidence": 1.0
+        },
+        {
+          "kind": "column",
+          "path": [
+            "QUÝ 1 - Năm trước"
+          ],
+          "role": "label",
+          "label": "QUÝ 1 - Năm trước",
+          "axis_id": "63cf3d7447b6994bc52ea94f59989e1d18ea9c7d9cce572bb0a1767a4c7c6de4",
+          "confidence": 1.0
+        }
+      ],
+      "note_number": "",
+      "report_type": "quarterly_financial_statement",
+      "table_title": "BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT",
+      "unit_source": "explicit_near_table",
+      "consolidated": true,
+      "header_depth": 1,
+      "table_family": "income_statement",
+      "report_period": "2026-03-31",
+      "parser_version": "canonical-financial-table-parser/v2",
+      "schema_version": "typed-financial-table/v2",
+      "source_locator": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276:page:8:lines:13-36",
+      "industry_profile": "unknown",
+      "validation_issues": [],
+      "document_version_id": "sha256:03ed9985c0020986a55d7d96a92f763120ad411340333cd0f271458b5d328276"
+    }
+  },
+  {
+    "document": {
+      "ticker": "DGW",
+      "period_end": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "tenant_key": "public"
+    },
+    "version": {
+      "version_id": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1",
+      "source_uri": "urn:sha256:af9ba846184f005303de6112c03c73b25a852da50e0162464243888daffce689",
+      "source_file": "DGW_BCTC_HN_2025_KT.pdf",
+      "source_sha256": "42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1",
+      "source_metadata": {
+        "job_id": "DGW_BCTC_HN_2025_KT_nam-2025-kiemtoan-hopnhat-full",
+        "schema": "bctc-full-md/v1",
+        "ticker": "DGW",
+        "language": "vi",
+        "tax_code": "0302861742",
+        "page_count": 50,
+        "period_end": "2025-12-31",
+        "report_type": "annual_audited_financial_statement",
+        "source_file": "DGW_BCTC_HN_2025_KT.pdf",
+        "company_name": "Công ty Cổ phần Thế Giới Số",
+        "consolidated": true,
+        "period_label": "Cho năm tài chính kết thúc ngày 31 tháng 12 năm 2025",
+        "report_title": "Báo cáo tài chính hợp nhất",
+        "transcription": "full",
+        "raw_identity_metadata": {
+          "ticker": "DGW",
+          "period_end": "2025-12-31",
+          "report_type": "annual_audited_financial_statement",
+          "consolidated": true
+        }
+      }
+    },
+    "page": 10,
+    "content": "<!-- page: 10; source: page_010.png; printed_page: 8 -->\n\nCông ty Cổ phần Thế Giới Số\nB02-DN/HN\n\n## BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT\ncho năm tài chính kết thúc ngày 31 tháng 12 năm 2025\n\nĐơn vị: VND\n\n| Mã số | CHỈ TIÊU | Thuyết minh | Năm nay | Năm trước |\n| :--- | :--- | :---: | :--- | :--- |\n| 01 | 1. Doanh thu bán hàng và cung cấp dịch vụ | 22.1 | 27.242.826.032.601 | 22.561.138.071.715 |\n| 02 | 2. Các khoản giảm trừ doanh thu | 22.1 | (611.280.262.354) | (482.305.929.549) |\n| 10 | 3. Doanh thu thuần về bán hàng và cung cấp dịch vụ | 22.1 | 26.631.545.770.247 | 22.078.832.142.166 |\n| 11 | 4. Giá vốn hàng bán và dịch vụ cung cấp | 23 | (24.320.550.712.820) | (20.023.348.736.267) |\n| 20 | 5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ | | 2.310.995.057.427 | 2.055.483.405.899 |\n| 21 | 6. Doanh thu hoạt động tài chính | 22.2 | 264.415.037.965 | 191.523.696.921 |\n| 22 | 7. Chi phí tài chính | 25 | (317.285.550.590) | (162.847.478.137) |\n| 23 | - Trong đó: Chi phí lãi vay | | (138.276.822.812) | (96.102.142.900) |\n| 24 | 8. Phần lãi trong công ty liên kết | 15 | 2.499.657.818 | 1.295.427.468 |\n| 25 | 9. Chi phí bán hàng | 24 | (1.368.530.734.060) | (1.284.703.148.478) |\n| 26 | 10. Chi phí quản lý doanh nghiệp | 24 | (224.313.930.431) | (244.263.029.014) |\n| 30 | 11. Lợi nhuận thuần từ hoạt động kinh doanh | | 667.779.538.129 | 556.888.874.659 |\n| 31 | 12. Thu nhập khác | 26 | 36.357.518.682 | 21.876.282.047 |\n| 32 | 13. Chi phí khác | 26 | (15.047.152.641) | (9.414.383.954) |\n| 40 | 14. Lợi nhuận khác | | 21.310.366.041 | 12.461.898.093 |\n| 50 | 15. Tổng lợi nhuận kế toán trước thuế | | 689.089.904.170 | 568.950.772.752 |\n| 51 | 16. Chi phí thuế TNDN hiện hành | 28.1 | (173.900.781.264) | (142.724.165.244) |\n| 52 | 17. Thu nhập thuế TNDN hoãn lại | 28.3 | 39.708.036.712 | 22.320.702.746 |\n| 60 | 18. Lợi nhuận sau thuế TNDN | | 554.897.159.618 | 448.547.310.254 |\n\n---\n",
+    "table": {
+      "unit": "VND",
+      "cells": [
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "c6deefcb4fe7c75d7e42d77b2a6d7f8cda6839337267ae23da8f03105e30c5d8",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "01",
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "22.1",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 13,
+          "column_index": 2,
+          "scaled_value": "22.1",
+          "normalized_value": "22.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "2e5109dce176c5b822a91ed2bf4fff10d070577c00c1911ee55270ad492f1016",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "01",
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "27.242.826.032.601",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 13,
+          "column_index": 3,
+          "scaled_value": "27242826032601",
+          "normalized_value": "27242826032601"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "3f06a13fd4f4f64000c19b5524ba3523218e0149dc4165c8b7c9a197f7861a7a",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "01",
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "22.561.138.071.715",
+          "row_index": 2,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 13,
+          "column_index": 4,
+          "scaled_value": "22561138071715",
+          "normalized_value": "22561138071715"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "85ef6a33620a0fff693df90a0f0c40073156af7f511e9fd070758a7a2490b84c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "02",
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "22.1",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 14,
+          "column_index": 2,
+          "scaled_value": "22.1",
+          "normalized_value": "22.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "d78771c52fb586e54ecd2b151b6280cf4f3de5cf327adcdeee44de942a6bba13",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "02",
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "(611.280.262.354)",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 14,
+          "column_index": 3,
+          "scaled_value": "-611280262354",
+          "normalized_value": "-611280262354"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "2adfe38dac85725ef892c11d18e9774f79785accf7e18e26023e686eb10a7dfb",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "02",
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "raw_value": "(482.305.929.549)",
+          "row_index": 3,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 14,
+          "column_index": 4,
+          "scaled_value": "-482305929549",
+          "normalized_value": "-482305929549"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "336d60de0c40721885e3852803415da2a7e6a26df91aa6fa82884ea491dd04a7",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10",
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "22.1",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 15,
+          "column_index": 2,
+          "scaled_value": "22.1",
+          "normalized_value": "22.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "6ad9ebc825ddf66a50542d35a740cb5267b9f8bd1809e9ef314f03bb7601279c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10",
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "26.631.545.770.247",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 15,
+          "column_index": 3,
+          "scaled_value": "26631545770247",
+          "normalized_value": "26631545770247"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "df5c27755072542ed5619fb6d2b386b03e0f2c71cb2b3a0acefb81e00b45a18c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "10",
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "22.078.832.142.166",
+          "row_index": 4,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 15,
+          "column_index": 4,
+          "scaled_value": "22078832142166",
+          "normalized_value": "22078832142166"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "3c965afa87c6466014463c4f3fee6446778ea108f7e09a9c5747eea6a7987a8e",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11",
+            "4. Giá vốn hàng bán và dịch vụ cung cấp"
+          ],
+          "raw_value": "23",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 16,
+          "column_index": 2,
+          "scaled_value": "23",
+          "normalized_value": "23"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "c737037db32e1a009bbf285f760189f50c24a919e63a2865b759cfc9b5a3bc31",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11",
+            "4. Giá vốn hàng bán và dịch vụ cung cấp"
+          ],
+          "raw_value": "(24.320.550.712.820)",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 16,
+          "column_index": 3,
+          "scaled_value": "-24320550712820",
+          "normalized_value": "-24320550712820"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "9460ac9cadc375eb76cb0d45104f708086afb071ec228b129c80f11c2478ca2d",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "11",
+            "4. Giá vốn hàng bán và dịch vụ cung cấp"
+          ],
+          "raw_value": "(20.023.348.736.267)",
+          "row_index": 5,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 16,
+          "column_index": 4,
+          "scaled_value": "-20023348736267",
+          "normalized_value": "-20023348736267"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "ef6172e45fcea010ca091dcb6720964a3faece2e9c920b855707e45abddef490",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20",
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 17,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "b380f15fcc8a8f721c17bef3b65ebd47b41d1ca6d85e26699f82be281a408142",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20",
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "2.310.995.057.427",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 17,
+          "column_index": 3,
+          "scaled_value": "2310995057427",
+          "normalized_value": "2310995057427"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "c65ff1d8e5ceb28b57dc0a9d0a9371256c2a1f7f6f05ac7c7bb97e1bf0cf5385",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "20",
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "raw_value": "2.055.483.405.899",
+          "row_index": 6,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 17,
+          "column_index": 4,
+          "scaled_value": "2055483405899",
+          "normalized_value": "2055483405899"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "ef1f718bf8cba14271ee3d694e3f75450a52abc65725ed2d451ed790c79cbb9e",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21",
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "22.2",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 18,
+          "column_index": 2,
+          "scaled_value": "22.2",
+          "normalized_value": "22.2"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "2ec66fc7e8e1e727c9a2d8b64699292927aaff3a356228414c88abd6b0949ef1",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21",
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "264.415.037.965",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 18,
+          "column_index": 3,
+          "scaled_value": "264415037965",
+          "normalized_value": "264415037965"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "d716b3da5f711b05497c235f4b48483d605246083fbadfd928aaa78fffef0b1c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "21",
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "raw_value": "191.523.696.921",
+          "row_index": 7,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 18,
+          "column_index": 4,
+          "scaled_value": "191523696921",
+          "normalized_value": "191523696921"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "66f41bb6060bd4797b5b656ef720bbeb6ba367aa6abccae8b7a7011df36fa2c4",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "22",
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "25",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 19,
+          "column_index": 2,
+          "scaled_value": "25",
+          "normalized_value": "25"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "7aac297c093b00222a2ca5dc3b8bf9143f77de5d7889ca609b901e95032fdaef",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "22",
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "(317.285.550.590)",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 19,
+          "column_index": 3,
+          "scaled_value": "-317285550590",
+          "normalized_value": "-317285550590"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "bd2b0f77e30a98247d63872599e49f791cf23292ed3e63da3dccdec8a4b66abf",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "22",
+            "7. Chi phí tài chính"
+          ],
+          "raw_value": "(162.847.478.137)",
+          "row_index": 8,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 19,
+          "column_index": 4,
+          "scaled_value": "-162847478137",
+          "normalized_value": "-162847478137"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "ecb53418ea0e30c39784345722ada42211051e582a568639b473c5c82021bd23",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "23",
+            "- Trong đó: Chi phí lãi vay"
+          ],
+          "raw_value": "",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 20,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "2b58af68023941aa676813db280521386d66f4dbe7c71ef4ca8b9dec7197962c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "23",
+            "- Trong đó: Chi phí lãi vay"
+          ],
+          "raw_value": "(138.276.822.812)",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 20,
+          "column_index": 3,
+          "scaled_value": "-138276822812",
+          "normalized_value": "-138276822812"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "095b0265b6885240a2098faf914a5e5804aedaad0793bb19153b6446deae61dc",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "23",
+            "- Trong đó: Chi phí lãi vay"
+          ],
+          "raw_value": "(96.102.142.900)",
+          "row_index": 9,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 20,
+          "column_index": 4,
+          "scaled_value": "-96102142900",
+          "normalized_value": "-96102142900"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "0056bd85acaae18f84ec264eecd34454ecf16686a8863dd345dd4d193ee132c2",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "24",
+            "8. Phần lãi trong công ty liên kết"
+          ],
+          "raw_value": "15",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 21,
+          "column_index": 2,
+          "scaled_value": "15",
+          "normalized_value": "15"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "cb669aca3a8d46da8c6e9b9cd2bc3fa8a85ad3e7091ed0763398028c0729b72d",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "24",
+            "8. Phần lãi trong công ty liên kết"
+          ],
+          "raw_value": "2.499.657.818",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 21,
+          "column_index": 3,
+          "scaled_value": "2499657818",
+          "normalized_value": "2499657818"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "151a3895c0552452d50ab6a7c925d89d439630d7323e1e12d936d7682ddea030",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "24",
+            "8. Phần lãi trong công ty liên kết"
+          ],
+          "raw_value": "1.295.427.468",
+          "row_index": 10,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 21,
+          "column_index": 4,
+          "scaled_value": "1295427468",
+          "normalized_value": "1295427468"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "542170eb53391efb986d8991ad1f566b5c882fcf653b75588d2d2c63231b33a4",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "25",
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "24",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 22,
+          "column_index": 2,
+          "scaled_value": "24",
+          "normalized_value": "24"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "76c586306988c18c425d66bbffc94e1dfb83a913faadcdc412a389290624344a",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "25",
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "(1.368.530.734.060)",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 22,
+          "column_index": 3,
+          "scaled_value": "-1368530734060",
+          "normalized_value": "-1368530734060"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "aaa966b2430a372cce66b2aa5835f3e0f55d8f3896bfc20432e8da6c55857348",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "25",
+            "9. Chi phí bán hàng"
+          ],
+          "raw_value": "(1.284.703.148.478)",
+          "row_index": 11,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 22,
+          "column_index": 4,
+          "scaled_value": "-1284703148478",
+          "normalized_value": "-1284703148478"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "f2991252c9f775e6ed2a016bcf79c4a880827bf911e1386d1a6f174975b43af6",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "26",
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "24",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 23,
+          "column_index": 2,
+          "scaled_value": "24",
+          "normalized_value": "24"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "8ed85441b6b0bcc0453a523dbb8c97c82b7c306d79243a01bcb1ddc0620cd8b0",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "26",
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "(224.313.930.431)",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 23,
+          "column_index": 3,
+          "scaled_value": "-224313930431",
+          "normalized_value": "-224313930431"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "c3e9c1fec2b41016810f4bcccd1253ae8affc74d5e52a692eb91238c2d0fda5f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "26",
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "raw_value": "(244.263.029.014)",
+          "row_index": 12,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 23,
+          "column_index": 4,
+          "scaled_value": "-244263029014",
+          "normalized_value": "-244263029014"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "7b55a1cb49031c5faf373f9f898954e62d5553581d1f52360791aaeb120c374f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "30",
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 24,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "8c3d4b7257336e6c1e74131c33fc99833c173fac34439107184fb04c5fdc8de9",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "30",
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "667.779.538.129",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 24,
+          "column_index": 3,
+          "scaled_value": "667779538129",
+          "normalized_value": "667779538129"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "8bdb0b6a72728da5b43fec46d9ff468f63889f712a85c7b45912f644745d9a44",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "30",
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "raw_value": "556.888.874.659",
+          "row_index": 13,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 24,
+          "column_index": 4,
+          "scaled_value": "556888874659",
+          "normalized_value": "556888874659"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "8ec8142d55ac10ab5c47df285723036e00eaf9af5e73162a34cf975b43897eb0",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "31",
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "26",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 25,
+          "column_index": 2,
+          "scaled_value": "26",
+          "normalized_value": "26"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "a25bc53c338d212353759cca4c20d8ef0a95a68fd94110ae9bf90cc48de93351",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "31",
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "36.357.518.682",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 25,
+          "column_index": 3,
+          "scaled_value": "36357518682",
+          "normalized_value": "36357518682"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "484e953f04354753a756894c22addf3f533f7b5390be72fcc178511efb1025f0",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "31",
+            "12. Thu nhập khác"
+          ],
+          "raw_value": "21.876.282.047",
+          "row_index": 14,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 25,
+          "column_index": 4,
+          "scaled_value": "21876282047",
+          "normalized_value": "21876282047"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "327685d2309f1ca9ab01a38638d9218da970d22d9713afa146a117e2011c9a82",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "32",
+            "13. Chi phí khác"
+          ],
+          "raw_value": "26",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 26,
+          "column_index": 2,
+          "scaled_value": "26",
+          "normalized_value": "26"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "eba99b4f9501956c8aaba67bcd2ab5dea33f266f8d4427cde0a6a2bfe73faa4c",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "32",
+            "13. Chi phí khác"
+          ],
+          "raw_value": "(15.047.152.641)",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 26,
+          "column_index": 3,
+          "scaled_value": "-15047152641",
+          "normalized_value": "-15047152641"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "63969708f22625bba92f95fa858066e7d29632cb343e96740195fea8f290970b",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "32",
+            "13. Chi phí khác"
+          ],
+          "raw_value": "(9.414.383.954)",
+          "row_index": 15,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 26,
+          "column_index": 4,
+          "scaled_value": "-9414383954",
+          "normalized_value": "-9414383954"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "9e283b22567351dbf4c01a6b97e508e88d1b990d240e9e8c5404abb71ca41104",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "40",
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 27,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "7f8c3c9ace634fee65539cf5f963ea6dddd024bad4097fa9586ef8304b6df1b7",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "40",
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "21.310.366.041",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 27,
+          "column_index": 3,
+          "scaled_value": "21310366041",
+          "normalized_value": "21310366041"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "451879c018be5c56d43929979a7f7bff72ebefe5dac7907a596badfbc5942ffa",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "40",
+            "14. Lợi nhuận khác"
+          ],
+          "raw_value": "12.461.898.093",
+          "row_index": 16,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 27,
+          "column_index": 4,
+          "scaled_value": "12461898093",
+          "normalized_value": "12461898093"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "31928ac43b6ce6275f75708b246e1998e5ab2dd54cf3451f4c5d49d4d4ce7e55",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "50",
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 28,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "a52d34739b078c83edbb9bd7e4647e2672f1f12ed111bbb6502ef44d849268d2",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "50",
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "689.089.904.170",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 28,
+          "column_index": 3,
+          "scaled_value": "689089904170",
+          "normalized_value": "689089904170"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "2a91aaaa389fbb32f95d1ec70ad4554575cdd6d100e25c13bd8b847a650fcb71",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "50",
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "raw_value": "568.950.772.752",
+          "row_index": 17,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 28,
+          "column_index": 4,
+          "scaled_value": "568950772752",
+          "normalized_value": "568950772752"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "49f0533a8ab78085a7d5afe6ce3017395e07f303d22db9a2179893ab0cb72aca",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "51",
+            "16. Chi phí thuế TNDN hiện hành"
+          ],
+          "raw_value": "28.1",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 29,
+          "column_index": 2,
+          "scaled_value": "28.1",
+          "normalized_value": "28.1"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "069c498e290b5b87437cef3a892ef3b60fb59c7f6667a1352e8e0b66d1765b5f",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "51",
+            "16. Chi phí thuế TNDN hiện hành"
+          ],
+          "raw_value": "(173.900.781.264)",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 29,
+          "column_index": 3,
+          "scaled_value": "-173900781264",
+          "normalized_value": "-173900781264"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "873ad33e5ab198edb097f9069c565cd3e3984e1ca424d4f597967d828e0056d3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "51",
+            "16. Chi phí thuế TNDN hiện hành"
+          ],
+          "raw_value": "(142.724.165.244)",
+          "row_index": 18,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 29,
+          "column_index": 4,
+          "scaled_value": "-142724165244",
+          "normalized_value": "-142724165244"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "121ecd6367e5ce6afb9a804b725fc089bd10441f5383fb9df5fa595de4b87126",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "52",
+            "17. Thu nhập thuế TNDN hoãn lại"
+          ],
+          "raw_value": "28.3",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 30,
+          "column_index": 2,
+          "scaled_value": "28.3",
+          "normalized_value": "28.3"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "e21f9265dcfbf154df89c1c4c3b3ac3fd1be9a34245e16304c907cdd15090de0",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "52",
+            "17. Thu nhập thuế TNDN hoãn lại"
+          ],
+          "raw_value": "39.708.036.712",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 30,
+          "column_index": 3,
+          "scaled_value": "39708036712",
+          "normalized_value": "39708036712"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "b526e38d1f563f33360f8162435be3a0e671d95e85d1d726bf1016638cc54ba3",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "52",
+            "17. Thu nhập thuế TNDN hoãn lại"
+          ],
+          "raw_value": "22.320.702.746",
+          "row_index": 19,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 30,
+          "column_index": 4,
+          "scaled_value": "22320702746",
+          "normalized_value": "22320702746"
+        },
+        {
+          "role": "reference",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "reference_only",
+          "cell_id": "8ce1c2f5d28f22bea1f46d0bd7608fd4b6bb7676077e9b229a1df136a819fcb2",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "60",
+            "18. Lợi nhuận sau thuế TNDN"
+          ],
+          "raw_value": "",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "Thuyết minh"
+          ],
+          "source_line": 31,
+          "column_index": 2,
+          "scaled_value": "",
+          "normalized_value": ""
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "e459175d2262c90769e58ce5b1681ee8cd2bcdbc77c207e70ba7a63092b9218e",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "60",
+            "18. Lợi nhuận sau thuế TNDN"
+          ],
+          "raw_value": "554.897.159.618",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm nay"
+          ],
+          "source_line": 31,
+          "column_index": 3,
+          "scaled_value": "554897159618",
+          "normalized_value": "554897159618"
+        },
+        {
+          "role": "data",
+          "unit": "VND",
+          "period": "2025-12-31",
+          "status": "numeric",
+          "cell_id": "c66533bbbbf285f94df4feeedca322961218a0e728acfc6acc6d363bae4c74bd",
+          "measure": "value",
+          "currency": "VND",
+          "position": "",
+          "row_path": [
+            "60",
+            "18. Lợi nhuận sau thuế TNDN"
+          ],
+          "raw_value": "448.547.310.254",
+          "row_index": 20,
+          "confidence": 1.0,
+          "column_path": [
+            "Năm trước"
+          ],
+          "source_line": 31,
+          "column_index": 4,
+          "scaled_value": "448547310254",
+          "normalized_value": "448547310254"
+        }
+      ],
+      "ticker": "DGW",
+      "currency": "VND",
+      "row_axis": [
+        {
+          "kind": "row",
+          "path": [
+            "01",
+            "1. Doanh thu bán hàng và cung cấp dịch vụ"
+          ],
+          "role": "dimension",
+          "label": "1. Doanh thu bán hàng và cung cấp dịch vụ",
+          "axis_id": "7259c0164850323f3e764e9d829ffb47078f46e07962c169aca1fed458608f55",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "02",
+            "2. Các khoản giảm trừ doanh thu"
+          ],
+          "role": "dimension",
+          "label": "2. Các khoản giảm trừ doanh thu",
+          "axis_id": "e42da4ff8bb1fae1c7a67aa908877489cd70f42b59e9abffcd8793e15b2116a6",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "10",
+            "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ"
+          ],
+          "role": "dimension",
+          "label": "3. Doanh thu thuần về bán hàng và cung cấp dịch vụ",
+          "axis_id": "56cab804fb9ddb12d6c10b0a585768447d99b52a4fa05c793cf9e8d2c7ee672d",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "11",
+            "4. Giá vốn hàng bán và dịch vụ cung cấp"
+          ],
+          "role": "dimension",
+          "label": "4. Giá vốn hàng bán và dịch vụ cung cấp",
+          "axis_id": "68abd894af2d47106152b1cf9bd6fde4d8fbea9bd0cd67dd7066dbb4495e34d7",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "20",
+            "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ"
+          ],
+          "role": "dimension",
+          "label": "5. Lợi nhuận gộp về bán hàng và cung cấp dịch vụ",
+          "axis_id": "f2118ee0cb68fabb8334562fc3749dea84197cf9ef07e3fc50c7590003a495e3",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "21",
+            "6. Doanh thu hoạt động tài chính"
+          ],
+          "role": "dimension",
+          "label": "6. Doanh thu hoạt động tài chính",
+          "axis_id": "08cf3e44eabff89b8eaada2f8974c5989443668a29d05075bb88c2e4648a8fd9",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "22",
+            "7. Chi phí tài chính"
+          ],
+          "role": "dimension",
+          "label": "7. Chi phí tài chính",
+          "axis_id": "fbdc342b7be7c06b0b34853548f808b1350a292448ffa7d0c2f7e88f5ee5ffb9",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "23",
+            "- Trong đó: Chi phí lãi vay"
+          ],
+          "role": "dimension",
+          "label": "- Trong đó: Chi phí lãi vay",
+          "axis_id": "cacc92bf74c66d565f30fc9ccffb7a66ca77cbd9b9f64feebeeb5fafba2162ab",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "24",
+            "8. Phần lãi trong công ty liên kết"
+          ],
+          "role": "dimension",
+          "label": "8. Phần lãi trong công ty liên kết",
+          "axis_id": "1a77f607f9ed4eb3338bd597c9d3672cffb136f11c1c2f9907069e7195ead73c",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "25",
+            "9. Chi phí bán hàng"
+          ],
+          "role": "dimension",
+          "label": "9. Chi phí bán hàng",
+          "axis_id": "632fb39bf34e9284c504857c7689245b82ff2ba6aebfb2cc2ee67f595ad22630",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "26",
+            "10. Chi phí quản lý doanh nghiệp"
+          ],
+          "role": "dimension",
+          "label": "10. Chi phí quản lý doanh nghiệp",
+          "axis_id": "cba9e8e54e59fec7107d86c81da17b81a8492df5b44fcf54552aa62c997a31c9",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "30",
+            "11. Lợi nhuận thuần từ hoạt động kinh doanh"
+          ],
+          "role": "dimension",
+          "label": "11. Lợi nhuận thuần từ hoạt động kinh doanh",
+          "axis_id": "880c5a47e7bcb25c30f821a5aad8d0fe7d3df6a05c6fa391b253f06650731c8c",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "31",
+            "12. Thu nhập khác"
+          ],
+          "role": "dimension",
+          "label": "12. Thu nhập khác",
+          "axis_id": "ac7d5473600ff6a866403d37b9a6c4d02ea4d86d383f1f1196e7ebac5987ff22",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "32",
+            "13. Chi phí khác"
+          ],
+          "role": "dimension",
+          "label": "13. Chi phí khác",
+          "axis_id": "e97c1e658176422caeb6133327710ad9625e5e1061bd87df7d39ef915eb45ac4",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "40",
+            "14. Lợi nhuận khác"
+          ],
+          "role": "dimension",
+          "label": "14. Lợi nhuận khác",
+          "axis_id": "38d713ebd23a972d816c8728a83036060db9c0f418339184e2edde04e29f5691",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "50",
+            "15. Tổng lợi nhuận kế toán trước thuế"
+          ],
+          "role": "dimension",
+          "label": "15. Tổng lợi nhuận kế toán trước thuế",
+          "axis_id": "dcce8fad0413b01a633a468b15a98b099a9648c9020d529e6b3b1aea817e4370",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "51",
+            "16. Chi phí thuế TNDN hiện hành"
+          ],
+          "role": "dimension",
+          "label": "16. Chi phí thuế TNDN hiện hành",
+          "axis_id": "1c9d9bc44970ad482b56d0c7046d1cb808959aaf1b8435822212b833dcb0a2ba",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "52",
+            "17. Thu nhập thuế TNDN hoãn lại"
+          ],
+          "role": "dimension",
+          "label": "17. Thu nhập thuế TNDN hoãn lại",
+          "axis_id": "31d6fb88e3be4f9030354cd46e78d3c2ac44890d3528db2f717ab86fe040b1ac",
+          "confidence": 1.0
+        },
+        {
+          "kind": "row",
+          "path": [
+            "60",
+            "18. Lợi nhuận sau thuế TNDN"
+          ],
+          "role": "dimension",
+          "label": "18. Lợi nhuận sau thuế TNDN",
+          "axis_id": "c837e630ab4d58e04cbca5226c94be06f2d2278790e86fc8a64a4c2d6a9c1605",
+          "confidence": 1.0
+        }
+      ],
+      "table_id": "8f719793be092bcd2d67164153c83a1250c5dba3b863f3b39a1eb5635f532116",
+      "note_title": "BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT",
+      "searchable": true,
+      "column_axis": [
+        {
+          "kind": "column",
+          "path": [
+            "Thuyết minh"
+          ],
+          "role": "label",
+          "label": "Thuyết minh",
+          "axis_id": "2af29499b02996c88e720e84ac87cfd57b1837ddcf326dfc2103853a3d634e6c",
+          "confidence": 1.0
+        },
+        {
+          "kind": "column",
+          "path": [
+            "Năm nay"
+          ],
+          "role": "label",
+          "label": "Năm nay",
+          "axis_id": "ad4c1db805e7d1efc7ef30ea0a0c27a50716cd02c290ca2312deb6837a418fec",
+          "confidence": 1.0
+        },
+        {
+          "kind": "column",
+          "path": [
+            "Năm trước"
+          ],
+          "role": "label",
+          "label": "Năm trước",
+          "axis_id": "a198366b8d37fa59b165e8070224408261e55b6e88f6b392a2120dd959bf6f57",
+          "confidence": 1.0
+        }
+      ],
+      "note_number": "",
+      "report_type": "annual_audited_financial_statement",
+      "table_title": "BÁO CÁO KẾT QUẢ HOẠT ĐỘNG KINH DOANH HỢP NHẤT",
+      "unit_source": "explicit_near_table",
+      "consolidated": true,
+      "header_depth": 1,
+      "table_family": "income_statement",
+      "report_period": "2025-12-31",
+      "parser_version": "canonical-financial-table-parser/v2",
+      "schema_version": "typed-financial-table/v2",
+      "source_locator": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1:page:10:lines:11-31",
+      "industry_profile": "unknown",
+      "validation_issues": [],
+      "document_version_id": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1"
+    }
+  }
+]

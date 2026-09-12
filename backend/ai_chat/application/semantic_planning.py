@@ -102,6 +102,11 @@ def validate_semantic_plan(
     if clarification_value is not None and not isinstance(clarification_value, str):
         raise SemanticPlanValidationError("invalid_clarification")
     clarification = clarification_value.strip()[:500] if clarification_value else None
+    if clarification:
+        # Clarification is non-executable. Discard placeholder obligations so
+        # an unresolved name cannot turn a valid question into planner failure.
+        return SemanticPlanResult(obligations=(), confidence=confidence,
+            clarification=clarification, provider=provider, model=model, usage=usage or {})
 
     raw_obligations = payload.get("obligations")
     if not isinstance(raw_obligations, list) or not 1 <= len(raw_obligations) <= 4:

@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime
 from typing import Callable
+import re
 
 from django.db.models import F, Prefetch, Q
 
@@ -18,6 +19,7 @@ from ai_knowledge.models import (
     KnowledgeRelationSetCoverage,
 )
 from ai_knowledge.application.graph_staging import fold_text
+from ai_knowledge.application.source_temporal import official_publication_date
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,24 @@ class PublishedGraphEdge:
     reporting_period_end: date | None
     attributes: dict
     evidence: tuple[dict, ...]
+    subject_ticker: str | None = None
+
+
+def _issuer_ticker(subject) -> str | None:
+    if subject.entity_type != "issuer" or not subject.graph_eligible or subject.review_status != GraphReviewStatus.ACCEPTED:
+        return None
+    value = str((subject.metadata or {}).get("ticker") or "").strip().upper()
+    return value if re.fullmatch(r"[A-Z][A-Z0-9]{1,5}", value) else None
+
+
+def _reviewed_source_known_as_of(version) -> str | None:
+    decisions = [item for item in version.graph_source_gate_decisions.all() if item.gate == "temporal"]
+    if decisions:
+        latest = max(decisions, key=lambda item: item.created_at)
+        if latest.decision != GraphReviewStatus.ACCEPTED or latest.official_known_as_of is None:
+            return None
+        return latest.official_known_as_of.isoformat()
+    return None
 
 
 class ActiveGraphRepository:
@@ -199,6 +219,9 @@ class ActiveGraphRepository:
                 tombstoned_at__isnull=True,
                 subject__graph_eligible=True,
                 subject__review_status=GraphReviewStatus.ACCEPTED,
+                subject__entity_type="issuer",
+                subject__tenant_key=tenant_key,
+                subject__corpus_id=corpus_id,
                 object__graph_eligible=True,
                 object__review_status=GraphReviewStatus.ACCEPTED,
                 source_candidate__graph_eligible=True,
@@ -230,7 +253,8 @@ class ActiveGraphRepository:
                         document_version__answer_acceptance="accepted",
                         chunk__searchable=True,
                     )
-                    .select_related("document_version", "chunk"),
+                    .select_related("document_version__document", "chunk")
+                    .prefetch_related("document_version__graph_source_gate_decisions"),
                 )
             )
             .distinct()
@@ -260,6 +284,12 @@ class ActiveGraphRepository:
                     "page_end": item.page_end,
                     "source_locator": item.source_locator,
                     "evidence_sha256": item.evidence_sha256,
+                    "official_published_at": (
+                        official_publication_date(item.document_version.source_metadata).isoformat()
+                        if official_publication_date(item.document_version.source_metadata) is not None else None
+                    ),
+                    "official_known_as_of": _reviewed_source_known_as_of(item.document_version),
+                    "scope": "consolidated" if item.document_version.document.consolidated else "separate",
                 }
                 for item in relation.evidence.all()
                 if not item.revocation_ref
@@ -283,6 +313,7 @@ class ActiveGraphRepository:
                     reporting_period_end=relation.reporting_period_end,
                     attributes=relation.attributes,
                     evidence=evidence,
+                    subject_ticker=_issuer_ticker(relation.subject),
                 )
             )
             seen_objects.add(object_key)

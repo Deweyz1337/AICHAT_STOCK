@@ -43,6 +43,19 @@ export interface ChatV2Capability {
 let chatApiSessionBootstrap: Promise<void> | null = null
 let chatApiSessionReady = false
 let chatRefreshPromise: Promise<string | null> | null = null
+let chatGuestBootstrap: Promise<void> | null = null
+
+async function renewGuestChatSession(): Promise<void> {
+    if (!chatGuestBootstrap) {
+        chatGuestBootstrap = fetch(buildChatV2Url('/capabilities'), {
+            credentials: 'include',
+            headers: { Accept: 'application/json' },
+        }).then((response) => {
+            if (!response.ok) throw new Error('Guest chat session bootstrap failed')
+        }).finally(() => { chatGuestBootstrap = null })
+    }
+    return chatGuestBootstrap
+}
 
 async function ensureChatApiSession(): Promise<void> {
     // API_SESSION_GATE is shared with the main API.  The Chat client uses raw
@@ -91,7 +104,9 @@ async function chatFetch(
     allowSessionRetry = true,
 ): Promise<Response> {
     await ensureChatApiSession()
-    const response = await fetch(input, withChatAuth(init))
+    const authenticatedInit = withChatAuth(init)
+    const hadAuthorization = new Headers(authenticatedInit.headers).has('Authorization')
+    const response = await fetch(input, authenticatedInit)
     if (response.status === 403 && allowSessionRetry) {
         const body = await response.clone().json().catch(() => ({})) as { error?: { code?: string } }
         if (body.error?.code === 'api_session_required') {
@@ -101,6 +116,14 @@ async function chatFetch(
         }
     }
     if (response.status !== 401 || !allowRefresh) return response
+    if (!hadAuthorization) {
+        const body = await response.clone().json().catch(() => ({})) as { error?: { code?: string } }
+        if (body.error?.code !== 'UNAUTHENTICATED' || String(input) === buildChatV2Url('/capabilities')) return response
+        // The public catalog issues the guest binding; health only bootstraps
+        // the API gate. Preserve the request and conversation ownership checks.
+        await renewGuestChatSession()
+        return chatFetch(input, init, false, allowSessionRetry)
+    }
     // Match the main API's bounded refresh behavior without an unbounded
     // interceptor loop. Request bodies in this module are JSON strings and
     // remain replayable for the single retry.

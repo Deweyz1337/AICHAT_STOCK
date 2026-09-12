@@ -34,10 +34,10 @@ class FinancialMetric:
 
 METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("operating_revenue", "Doanh thu hoạt động", ("doanh thu", "doanh thu hoạt động", "operating revenue", "营业收入", "營業收入"), "statement", "income_statement", "isa1"),
-    FinancialMetric("net_revenue", "Doanh thu thuần", ("doanh thu thuần", "net revenue", "净收入", "营收"), "statement", "income_statement", "isa3"),
+    FinancialMetric("net_revenue", "Doanh thu thuần", ("doanh thu thuần", "doanh thu thuần về bán hàng và cung cấp dịch vụ", "net revenue", "净收入", "营收"), "statement", "income_statement", "isa3"),
     FinancialMetric("profit_before_tax", "Lợi nhuận trước thuế", ("lợi nhuận trước thuế", "lntt", "profit before tax", "pbt"), "statement", "income_statement", "isa16"),
     FinancialMetric("net_income_after_tax", "Lợi nhuận sau thuế", ("lợi nhuận sau thuế", "lnst", "net income", "net profit", "profit after tax", "税后利润", "净利润", "稅後利潤", "淨利"), "statement", "income_statement", "isa20"),
-    FinancialMetric("net_income_attributable", "LNST cổ đông công ty mẹ", ("lợi nhuận sau thuế cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc về cổ đông công ty mẹ", "lợi nhuận thuộc cổ đông công ty mẹ", "net income attributable"), "statement", "income_statement", "isa22"),
+    FinancialMetric("net_income_attributable", "LNST cổ đông công ty mẹ", ("lợi nhuận sau thuế cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc về cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc cổ đông công ty mẹ", "lợi nhuận thuộc cổ đông công ty mẹ", "net income attributable"), "statement", "income_statement", "isa22"),
     FinancialMetric("basic_eps", "EPS cơ bản", ("eps", "basic eps", "lãi cơ bản trên cổ phiếu", "每股收益"), "statement", "income_statement", "isa23", unit="VND/share"),
     FinancialMetric("net_interest_income", "Thu nhập lãi thuần", ("thu nhập lãi thuần", "net interest income", "nii"), "statement", "income_statement", "isb27"),
     FinancialMetric("total_operating_income", "Tổng thu nhập hoạt động", ("tổng thu nhập hoạt động", "total operating income"), "statement", "income_statement", "isb38"),
@@ -69,7 +69,7 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("cash_and_equivalents", "Tiền và tương đương tiền", ("tiền và tương đương tiền", "tiền và các khoản tương đương tiền", "cash and cash equivalents"), "statement", "balance_sheet", "bsa2"),
     FinancialMetric("customer_loans", "Dư nợ khách hàng", ("dư nợ khách hàng", "dư nợ cho vay", "customer loans", "loans to customers"), "statement", "balance_sheet", "bsb103"),
     FinancialMetric("customer_deposits", "Tiền gửi khách hàng", ("tiền gửi khách hàng", "customer deposits", "deposits"), "statement", "balance_sheet", "bsb113"),
-    FinancialMetric("margin_lending", "Cho vay margin", ("cho vay margin", "margin lending"), "statement", "balance_sheet", "bss215"),
+    FinancialMetric("margin_lending", "Cho vay margin", ("cho vay margin", "margin lending", "dư nợ margin", "dư nợ cho vay ký quỹ", "cho vay ký quỹ", "cho vay hoạt động ký quỹ", "cho vay giao dịch ký quỹ"), "statement", "balance_sheet", "bss215"),
     FinancialMetric("short_term_borrowings", "Vay ngắn hạn", ("vay ngắn hạn", "short-term borrowings"), "statement", "balance_sheet", "bss238"),
     FinancialMetric("operating_cash_flow", "Dòng tiền từ hoạt động kinh doanh", ("dòng tiền kinh doanh", "dòng tiền từ hoạt động kinh doanh", "dòng tiền thuần từ hoạt động kinh doanh", "operating cash flow", "cfo", "经营现金流", "经营活动现金流", "營業現金流", "營業活動現金流"), "statement", "cash_flow", "cfa18"),
     FinancialMetric("investing_cash_flow", "Dòng tiền đầu tư", ("dòng tiền đầu tư", "dòng tiền thuần từ hoạt động đầu tư", "investing cash flow", "cfi"), "statement", "cash_flow", "cfa26"),
@@ -181,16 +181,40 @@ def resolve_metric_keys(requested: list[str] | None, *, user_message: str = "") 
     # by token edges so they cannot match unrelated prose.
     if not requested:
         text = _fold(user_message)
+        matched_spans: dict[str, list[tuple[int, int]]] = {}
         for item in METRICS:
             aliases = (item.key, *item.aliases)
-            if any(
-                re.search(rf"(?<![a-z0-9]){re.escape(_fold(alias))}(?![a-z0-9])", text)
-                if re.fullmatch(r"[a-z0-9_./-]+", _fold(alias))
-                else _fold(alias) in text
+            spans = [
+                match.span()
                 for alias in aliases
                 if _fold(alias)
-            ):
+                for match in re.finditer(
+                    rf"(?<![a-z0-9]){re.escape(_fold(alias))}(?![a-z0-9])"
+                    if re.fullmatch(r"[a-z0-9_./-]+", _fold(alias))
+                    else re.escape(_fold(alias)),
+                    text,
+                )
+            ]
+            if spans:
                 resolved.append(item.key)
+                matched_spans[item.key] = spans
+        # The total-income alias is also a prefix of attributable income.
+        # It is a separate request only when it appears outside that longer
+        # phrase; an explicit question asking for both metrics keeps both.
+        total_spans = matched_spans.get("net_income_after_tax", ())
+        attributable_spans = matched_spans.get("net_income_attributable", ())
+        if total_spans and attributable_spans and all(
+            any(owner_start <= start and end <= owner_end for owner_start, owner_end in attributable_spans)
+            for start, end in total_spans
+        ):
+            resolved.remove("net_income_after_tax")
+        loan_spans = matched_spans.get("customer_loans", ())
+        margin_spans = matched_spans.get("margin_lending", ())
+        if loan_spans and margin_spans and all(
+            any(owner_start <= start and end <= owner_end for owner_start, owner_end in margin_spans)
+            for start, end in loan_spans
+        ):
+            resolved.remove("customer_loans")
         for aliases, family_keys in METRIC_FAMILIES:
             if any(_fold(alias) in text for alias in aliases):
                 resolved.extend(family_keys)

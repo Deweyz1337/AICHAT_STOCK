@@ -24,19 +24,37 @@ _SOURCE_MARKERS = (
 
 
 def is_evidence_followup(text: str) -> bool:
-    folded = _fold(text)
-    return any(marker in folded for marker in _SOURCE_MARKERS)
+    """Recognize a request about provenance, not a new fact with citations.
+
+    Current intent also lives in context, so neither a nonempty context nor
+    the occurrence of 'source' establishes a reference to the previous turn.
+    Keep this shortcut restricted to provenance questions themselves.
+    """
+    folded = _fold(text).strip()
+    if not any(marker in folded for marker in _SOURCE_MARKERS):
+        return False
+    if re.search(r"\b(?:la bao nhieu|tang bao nhieu|giam bao nhieu|tinh|so sanh|hay tra|tra rieng|cho biet)\b", folded):
+        return False
+    folded = re.sub(r"^(?:(?:cho toi|hay|xin|vui long)\s+)+", "", folded)
+    return bool(re.match(
+        r"^(?:nguon\b|bang chung\b|tai lieu nao\b|trang nao\b|trang bao nhieu\b|page nao\b"
+        r"|(?:so(?: lieu)?|ket qua|du lieu|cau tra loi)(?:\s+(?:do|nay|tren|vua roi))?\s+(?:lay|tu|o|dua|duoc)\b"
+        r"|(?:bao cao\s+)?(?:nay\s+|do\s+)?(?:kiem toan hay soat xet|hop nhat hay rieng le)\b"
+        r"|pham vi bao cao\b|source\b|citation\b|which (?:source|document|page)\b"
+        r"|where (?:did|does|is|was)\b)", folded,
+    ))
 
 
 def answer_evidence_followup(text: str, context: dict[str, Any] | None) -> Answer | None:
     """Answer source/provenance follow-ups only from the previous evidence ledger."""
-    if not is_evidence_followup(text) or not context:
+    if not is_evidence_followup(text):
         return None
+    context = context or {}
     rows = tuple(context.get("evidence") or ())
     if not rows:
         return Answer(
             "insufficient",
-            "Lượt trả lời trước không có evidence receipt đã được chấp nhận để truy nguồn.",
+            "Chưa có nguồn đã được kiểm chứng cho câu trả lời trước để trích dẫn.",
             str(context.get("capability_id") or "financial_fact"),
             degradation="previous_turn_evidence_unavailable",
         )
@@ -96,14 +114,14 @@ def answer_evidence_followup(text: str, context: dict[str, Any] | None) -> Answe
             metadata=metadata,
         ))
 
-    lines = ["Evidence đã dùng cho câu trả lời trước:", *details]
+    lines = ["Nguồn đã dùng cho câu trả lời trước:", *details]
     state = "full"
     degradation = None
     if missing_requested:
         state = "partial"
         degradation = "requested_provenance_metadata_missing"
         lines.append(
-            "Chưa có metadata đã kiểm chứng cho: "
+            "Chưa có thông tin đã kiểm chứng về: "
             + ", ".join(sorted(missing_requested))
             + "."
         )

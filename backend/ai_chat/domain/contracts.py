@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Literal
 
 
@@ -11,6 +11,47 @@ ObligationKind = Literal[
     "comparison", "relationship", "research",
 ]
 CoverageState = Literal["exact", "partial", "unknown", "none"]
+
+
+@dataclass(frozen=True)
+class RequiredFacet:
+    facet_id: str
+    aliases: tuple[str, ...]
+    expected_unit: str | None = None
+
+
+@dataclass(frozen=True)
+class AnswerRequirements:
+    """Resolved business constraints shared by execution and publication.
+
+    Source-specific coordinates remain in each adapter's own query plan.
+    An unresolved request is not equivalent to a request with no constraints.
+    """
+
+    metric_keys: tuple[str, ...] = ()
+    facets: tuple[RequiredFacet, ...] = ()
+    required_concepts: tuple[str, ...] = ()
+    operation: str = "lookup"
+    operand_order: Literal["as_requested", "latest_first"] = "as_requested"
+    requested_period: date | None = None
+    requested_period_from: date | None = None
+    requested_period_to: date | None = None
+    requested_periods: tuple[date, ...] = ()
+    period_kind: str | None = None
+    requested_scope: Literal["consolidated", "separate"] | None = None
+    qualitative_concept: str | None = None
+    completeness_required: bool = False
+    knowledge_as_of: str | None = None
+    requested_unit: str | None = None
+    unresolved: tuple[str, ...] = ()
+
+    @property
+    def applicable(self) -> bool:
+        return bool(
+            self.metric_keys or self.facets or self.required_concepts
+            or self.qualitative_concept or self.completeness_required
+            or self.operation == "source_arbitration"
+        )
 
 
 @dataclass(frozen=True)
@@ -28,6 +69,7 @@ class Obligation:
     fetch_all: bool = False
     query_text: str = ""
     relation_predicates: tuple[str, ...] = ()
+    requirements: AnswerRequirements | None = None
 
 
 @dataclass(frozen=True)

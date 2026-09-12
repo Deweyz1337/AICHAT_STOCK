@@ -20,6 +20,8 @@ class TurnRepository(Protocol):
 
     def conversation_context(self, turn: Any) -> dict[str, Any]: ...
 
+    def save_intent_context(self, turn: Any, intent: dict[str, Any]) -> Any: ...
+
     def request_cancel(self, turn: Any) -> Any: ...
 
     def publish(self, turn: Any, answer: Answer) -> Any: ...
@@ -47,7 +49,11 @@ class SemanticPlanner(Protocol):
 class FinancialRepository(Protocol):
     def resolve_metric_keys(self, text: str) -> tuple[list[str], list[str]]: ...
 
-    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict[str, Any]: ...
+    def fetch_facts(
+        self, ticker: str, metric_keys: list[str], as_of: str, *,
+        knowledge_as_of: str | None = None, scope: str | None = None,
+        period_kind: str | None = None,
+    ) -> dict[str, Any]: ...
 
 
 class MarketRepository(Protocol):
@@ -102,6 +108,7 @@ class DocumentKnowledgeRepository(Protocol):
         *,
         ticker: str,
         auth: AuthorizationContext,
+        obligation: Obligation | None = None,
     ) -> Answer | None: ...
 
 

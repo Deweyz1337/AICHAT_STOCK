@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import replace
+from dataclasses import asdict, replace
 import inspect
 
 from ai_chat.application.executor import DeterministicExecutor
@@ -11,6 +11,8 @@ from ai_chat.application.ports import SemanticPlanner, TurnRepository
 from ai_chat.application.routing import AutomaticRoutePlanner, CoverageResolver, EntityResolver
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
 from ai_chat.application.answer_validation import validate_answer_obligations
+from ai_chat.application.intent_state import resolve_conversation_request, build_intent_context
+from ai_chat.application.request_normalization import normalize_obligations
 from ai_chat.domain.contracts import (
     Answer,
     AuthorizationContext,
@@ -23,6 +25,14 @@ from ai_chat.domain.contracts import (
 
 
 _USEFUL_ANSWER_STATES = {"full", "conditional", "partial"}
+
+
+def _probe_with_tenant(probe, obligation, tenant_key):
+    parameters = inspect.signature(probe).parameters
+    accepts_tenant = "tenant_key" in parameters or any(
+        item.kind == inspect.Parameter.VAR_KEYWORD for item in parameters.values()
+    )
+    return probe(obligation, tenant_key=tenant_key) if accepts_tenant else probe(obligation)
 
 
 def _route_observability(route, answer, fallback_candidate):
@@ -42,7 +52,11 @@ def _route_observability(route, answer, fallback_candidate):
 
     candidates = list(plan.candidates if plan else ())
     if fallback_candidate is not None:
-        candidates.append(fallback_candidate)
+        candidates.extend(
+            CandidateRoute(**item) for item in answer.routing_metadata.get("fallback_candidates", ())
+        )
+        if not answer.routing_metadata.get("fallback_candidates"):
+            candidates.append(fallback_candidate)
     qualified = list(dict.fromkeys(
         candidate.route_id
         for candidate in candidates
@@ -99,8 +113,8 @@ class ChatApplicationService:
         self.semantic_planner_min_confidence = semantic_planner_min_confidence
         financial = getattr(executor, "_financial", None)
         universe = getattr(financial, "ticker_universe", None)
-        configured_universe = universe if callable(universe) else getattr(financial, "_ticker_overrides", {}).keys()
-        self.entity_resolver = EntityResolver(configured_universe or None)
+        configured_universe = universe if universe is not None else getattr(financial, "_ticker_overrides", {}).keys()
+        self.entity_resolver = EntityResolver(configured_universe or None, preserve_uncovered=True)
         document = getattr(executor, "_document", None)
         relationship = getattr(executor, "_relationship", None)
         self.route_planner = AutomaticRoutePlanner(
@@ -127,14 +141,10 @@ class ChatApplicationService:
         answer: Answer,
     ) -> tuple[Answer, CandidateRoute | None]:
         """Try R2 only after an automatic R1 attempt leaves the fact unresolved."""
-        if request.capability_id or answer.state not in {"insufficient", "out_of_scope", "clarify"}:
+        if request.capability_id or answer.state not in {"partial", "insufficient", "out_of_scope", "clarify"}:
             return answer, None
         initial_plan = route.execution_plan
-        if initial_plan is None or not initial_plan.steps or any(
-            step.route_id != "R1" for step in initial_plan.steps
-        ):
-            return answer, None
-        if answer.capability_id not in {"financial_fact", "financial_ratio", "cash_flow"}:
+        if initial_plan is None or not initial_plan.steps:
             return answer, None
         ticker = str(request.ticker or "").upper()
         document = getattr(self.executor, "_document", None)
@@ -149,59 +159,68 @@ class ChatApplicationService:
             and auth.service_plan not in self.document_allowed_plans
         ):
             return answer, None
-        concept_id = next(
-            (
-                obligation.concept_id
-                for obligation in initial_plan.obligations
-                if obligation.kind == "structured_fact" and obligation.concept_id
-            ),
-            concept_policy.concept_id if concept_policy is not None else None,
+        # A source fallback must not turn a comparison or a multi-part request
+        # into a new scalar lookup. Keep identity, operands and constraints.
+        validation = answer.routing_metadata.get("semantic_validation") or {}
+        satisfied = {item["obligation_id"] for item in validation.get("obligations", ()) if item.get("passed")}
+        r1_ids = {step.obligation_id for step in initial_plan.steps if step.route_id == "R1"}
+        obligations = tuple(
+            replace(item, kind="document_fact", evidence_requirement="document")
+            for item in initial_plan.obligations
+            if item.kind in {"structured_fact", "document_fact", "comparison"}
+            and item.obligation_id in r1_ids and item.obligation_id not in satisfied
         )
-        obligation = Obligation(
-            "fallback-document-1",
-            "document_fact",
-            (ticker,),
-            concept_id=concept_id,
-            period=self.route_planner.compiler._period(request.text),
-            operation="coordinate",
-            evidence_requirement="document",
-        )
-        try:
-            coverage = probe(obligation, tenant_key=auth.tenant_key)
-        except TypeError:
-            coverage = probe(obligation)
-        if coverage is False:
+        candidates = []
+        for obligation in obligations:
+            coverage = _probe_with_tenant(probe, obligation, auth.tenant_key)
+            candidates.append(CandidateRoute(
+                obligation.obligation_id, "R2", "document_explanation",
+                "none" if coverage is False else "exact" if coverage is True else "unknown",
+                0.0 if coverage is False else 0.9 if coverage is True else 0.5,
+                f"r1_{answer.state}_document_fallback",
+                getattr(document, "corpus_id", None),
+            ))
+        if not candidates or all(item.coverage == "none" for item in candidates):
             return answer, None
-        coverage_state = "exact" if coverage is True else "unknown"
-        candidate = CandidateRoute(
-            obligation.obligation_id,
-            "R2",
-            "document_explanation",
-            coverage_state,
-            0.9 if coverage is True else 0.5,
-            f"r1_{answer.state}_document_fallback",
-            getattr(document, "corpus_id", None),
-        )
+        candidate = next(item for item in candidates if item.coverage != "none")
         fallback_plan = ExecutionPlan(
-            "coverage-first-v2",
+            "request-execution/v3",
             "automatic",
-            (obligation,),
-            (ExecutionStep("fallback-step-1", obligation.obligation_id, "R2", "document_explanation"),),
-            (candidate,),
+            obligations,
+            tuple(ExecutionStep(f"fallback-step-{index}", item.obligation_id, "R2", "document_explanation") for index, item in enumerate(obligations, 1)),
+            tuple(candidates),
             confidence=candidate.authority_score,
             corpus_snapshot=getattr(document, "corpus_id", None),
         )
         fallback = self.executor.execute(request, auth, execution_plan=fallback_plan)
-        if fallback.state == "out_of_scope":
-            return answer, candidate
-        if fallback.state == "insufficient":
-            fallback = replace(
-                fallback,
-                text=(
-                    f"{fallback.text}\n"
-                    "R1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có."
-                ),
-            )
+        fallback = validate_answer_obligations(request, bind_verified_claims(fallback), obligations=obligations)
+        resolved = {
+            item["obligation_id"]
+            for item in (fallback.routing_metadata.get("semantic_validation") or {}).get("obligations", ())
+            if item.get("passed")
+        }
+        if answer.claims and resolved:
+            # Replace complete obligation groups; keep the already accepted
+            # groups, including education, if another source cannot finish.
+            def owners(claim):
+                return set(claim.get("obligation_ids") or (claim.get("obligation_id"),))
+
+            claims = tuple(claim for claim in answer.claims if not owners(claim) & resolved)
+            claims += tuple(claim for claim in fallback.claims if owners(claim) and owners(claim) <= resolved)
+            evidence_ids = {item for claim in claims for item in claim.get("evidence_ids", ())}
+            receipts = {item.evidence_id: item for item in (*answer.evidence, *fallback.evidence) if item.evidence_id in evidence_ids}
+            outcomes = [item for item in answer.routing_metadata.get("obligation_results", ()) if item["obligation_id"] not in resolved]
+            outcomes += [item for item in fallback.routing_metadata.get("obligation_results", ()) if item["obligation_id"] in resolved]
+            complete = bool(outcomes) and all(item["status"] in {"full", "conditional"} for item in outcomes)
+            states = {}
+            for item in outcomes:
+                previous = states.get(item["route_id"])
+                states[item["route_id"]] = item["status"] if previous in {None, item["status"]} else "partial"
+            fallback = replace(answer, state="full" if complete else "partial", claims=claims,
+                evidence=tuple(receipts.values()), degradation=None if complete else "obligations_incomplete",
+                routing_metadata={**answer.routing_metadata, "obligation_results": outcomes, "component_states": states})
+        elif answer.claims or fallback.state == "out_of_scope":
+            fallback = answer
         fallback = replace(
             fallback,
             routing_metadata={
@@ -211,6 +230,9 @@ class ChatApplicationService:
                     "state": answer.state,
                     "degradation": answer.degradation,
                 },
+                "fallback_obligation_ids": [item.obligation_id for item in obligations],
+                "fallback_resolved_obligation_ids": sorted(resolved),
+                "fallback_candidates": [asdict(item) for item in candidates],
             },
         )
         return fallback, candidate
@@ -229,23 +251,26 @@ class ChatApplicationService:
         try:
             payload = turn.request_payload or {}
             payload_ticker = payload.get("ticker")
-            text_tickers = DeterministicExecutor._extract_tickers(turn.input_text)
+            text_tickers = tuple(ticker for ticker in DeterministicExecutor._extract_tickers(turn.input_text)
+                                 if self.entity_resolver.resolve_tickers("", ticker))
             context_reader = getattr(self.repository, "conversation_context", None)
             context = context_reader(turn) if callable(context_reader) else {}
             current_text_tickers = self.entity_resolver.resolve_tickers(turn.input_text)
             # Preserve the legacy contract where a ticker explicitly present
             # in free text is extracted by the executor; inject only a
             # normalized lowercase symbol that the legacy parser would miss.
-            legacy_text_tickers = DeterministicExecutor._extract_tickers(turn.input_text)
+            legacy_text_tickers = text_tickers
             document_probe_available = callable(getattr(getattr(self.executor, "_document", None), "probe_coverage", None))
             if payload_ticker:
                 normalized_text_ticker = payload_ticker
+            elif current_text_tickers:
+                normalized_text_ticker = current_text_tickers[0]
+            elif context.get("intent_context", {}).get("ticker"):
+                normalized_text_ticker = context["intent_context"]["ticker"]
             elif text_tickers:
                 normalized_text_ticker = (
                     legacy_text_tickers[0] if document_probe_available else None
                 )
-            elif current_text_tickers:
-                normalized_text_ticker = current_text_tickers[0]
             else:
                 normalized_text_ticker = context.get("ticker")
             request = TurnRequest(
@@ -258,10 +283,15 @@ class ChatApplicationService:
                 locale=payload.get("locale"),
                 context=context,
             )
+            request = resolve_conversation_request(
+                request, resolved_tickers=current_text_tickers + ((payload_ticker,) if payload_ticker else ()),
+            )
+            planning_request = replace(request, text=request.context.get("resolved_query_text") or request.text)
             resolved_tickers = self.entity_resolver.resolve_tickers(
-                request.text,
+                planning_request.text,
                 request.ticker,
             )
+            request = replace(request, context={**request.context, "requested_tickers": resolved_tickers})
             semantic_obligations = None
             semantic_metadata = None
             if self.semantic_planner is not None:
@@ -290,7 +320,11 @@ class ChatApplicationService:
                         if self.semantic_planner_mode == "shadow":
                             semantic_metadata["status"] = "shadow"
                         elif semantic_result.clarification:
-                            semantic_metadata["status"] = "fallback_clarification"
+                            semantic_metadata["status"] = "clarification"
+                            return self.repository.publish(turn, Answer(
+                                "clarify", semantic_result.clarification, "financial_fact",
+                                routing_metadata={"semantic_planner": semantic_metadata},
+                            ))
                         elif semantic_result.confidence < self.semantic_planner_min_confidence:
                             semantic_metadata["status"] = "fallback_low_confidence"
                         else:
@@ -309,28 +343,33 @@ class ChatApplicationService:
                 def probe(obligation):
                     if not callable(document_probe):
                         return None
-                    try:
-                        return document_probe(obligation, tenant_key=auth.tenant_key)
-                    except TypeError:
-                        return document_probe(obligation)
+                    return _probe_with_tenant(document_probe, obligation, auth.tenant_key)
                 def graph_probe(obligation):
                     if not callable(relationship_probe):
                         return None
-                    try:
-                        return relationship_probe(obligation, tenant_key=auth.tenant_key)
-                    except TypeError:
-                        return relationship_probe(obligation)
+                    return _probe_with_tenant(relationship_probe, obligation, auth.tenant_key)
                 planner = AutomaticRoutePlanner(CoverageResolver(
                     probe if callable(document_probe) else None,
                     getattr(getattr(self.executor, "_document", None), "corpus_id", None),
                     structured_probe=getattr(getattr(self.executor, "_financial", None), "probe_coverage", None),
                     relationship_probe=graph_probe if callable(relationship_probe) else None,
                 ))
-            route = planner.plan(
+            obligations = normalize_obligations(
                 request,
-                has_ticker=bool(resolved_tickers or text_tickers),
-                obligations_override=semantic_obligations,
+                semantic_obligations or planner.compiler.compile(
+                    planning_request, tickers=resolved_tickers or ((request.ticker,) if request.ticker else ()),
+                ),
             )
+            route = planner.plan(
+                planning_request,
+                has_ticker=bool(resolved_tickers or text_tickers),
+                obligations_override=obligations,
+            )
+            save_intent = getattr(self.repository, "save_intent_context", None)
+            if callable(save_intent):
+                save_intent(turn, build_intent_context(
+                    request, obligations=obligations, source_turn_id=str(turn.id),
+                ))
             document_requested = (
                 route.route_id == "R2" and not route.requires_ticker
             )
@@ -349,24 +388,39 @@ class ChatApplicationService:
                 answer = self.executor.execute(request, auth, execution_plan=route.execution_plan)
             else:
                 answer = self.executor.execute(request, auth)
-            answer = validate_answer_obligations(request, answer)
-            answer, fallback_candidate = self._document_fallback(
-                request,
-                auth,
-                route,
-                answer,
-            )
+            # Bind before semantic filtering so removing a claim cannot hide
+            # a broken source contract, or change a positional evidence map.
+            try:
+                answer = bind_verified_claims(answer)
+            except UnverifiedClaims:
+                return self.repository.fail(turn, "INTERNAL_ERROR", "unverified_claims")
+            from ai_chat.application.evidence_followup import is_evidence_followup
+            provenance_only = is_evidence_followup(request.text)
+            fallback_candidate = None
+            if not provenance_only:
+                answer = validate_answer_obligations(request, answer, obligations=obligations)
+                answer, fallback_candidate = self._document_fallback(
+                    request,
+                    auth,
+                    route,
+                    answer,
+                )
             if fallback_candidate is not None:
-                answer = validate_answer_obligations(request, answer)
+                try:
+                    answer = bind_verified_claims(answer)
+                except UnverifiedClaims:
+                    return self.repository.fail(turn, "INTERNAL_ERROR", "unverified_claims")
+                answer = validate_answer_obligations(request, answer, obligations=obligations)
             if route.execution_plan is not None:
                 reason_codes = [candidate.reason_code for candidate in route.execution_plan.candidates]
                 coverage = [candidate.coverage for candidate in route.execution_plan.candidates]
                 plan_version = route.execution_plan.version
                 confidence = route.execution_plan.confidence
                 if fallback_candidate is not None:
-                    reason_codes.append(fallback_candidate.reason_code)
-                    coverage.append(fallback_candidate.coverage)
-                    plan_version = "coverage-first-v2"
+                    fallback_candidates = answer.routing_metadata.get("fallback_candidates") or [asdict(fallback_candidate)]
+                    reason_codes.extend(item["reason_code"] for item in fallback_candidates)
+                    coverage.extend(item["coverage"] for item in fallback_candidates)
+                    plan_version = "request-execution/v3"
                     confidence = min(confidence, fallback_candidate.authority_score)
                 answer = replace(
                     answer,
@@ -382,6 +436,8 @@ class ChatApplicationService:
             if semantic_metadata is not None:
                 answer = replace(
                     answer,
+                    text=(answer.text + "\n\nBộ phân tích yêu cầu gặp lỗi; câu trả lời này dùng luồng dự phòng."
+                        if semantic_metadata.get("status") == "fallback_error" else answer.text),
                     routing_metadata={
                         **answer.routing_metadata,
                         "semantic_planner": semantic_metadata,

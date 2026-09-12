@@ -6,6 +6,8 @@ and presentation are localized, so every locale publishes the same numbers.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from typing import Any
 
 from ai_chat.domain.contracts import Answer
@@ -159,7 +161,7 @@ def _value(claim: dict[str, Any]) -> str:
 
 
 def _replace(answer: Answer, text: str) -> Answer:
-    return Answer(answer.state, text, answer.capability_id, answer.claims, answer.evidence, answer.degradation)
+    return replace(answer, text=text)
 
 
 def _i18n_value(row: dict[str, Any], field: str, locale: str, fallback: Any) -> str:

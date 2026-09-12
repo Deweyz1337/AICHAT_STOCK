@@ -146,6 +146,7 @@ class FinancialCoordinateResolver:
             )
             top = self._collapse_equivalent_coordinates(top)
             top = self._prefer_primary_value_column(top, operand)
+            top = self._prefer_same_period_disclosure(top, operand)
             if any(
                 item.cell.status == TypedValueStatus.DASH_AMBIGUOUS
                 for item in top
@@ -174,6 +175,30 @@ class FinancialCoordinateResolver:
             status=ResolutionStatus.RESOLVED,
             resolved=tuple(resolved),
         )
+
+    @staticmethod
+    def _prefer_same_period_disclosure(coordinates, operand):
+        """Use the period's own filing when a later comparative repeats it.
+
+        This is restricted to canonical point operands with identical values
+        and accounting dimensions. A restatement with a different value stays
+        ambiguous; neither score nor document recency can hide that conflict.
+        """
+        if len(coordinates) < 2 or len(operand.periods) != 1 or not any(
+            item.dimension == "canonical_metric" for item in operand.row_dimensions
+        ):
+            return coordinates
+        dimensions = {
+            (item.table.ticker, item.table.consolidated, item.table.report_type,
+             item.cell.row_path, item.cell.period, item.cell.position,
+             item.cell.measure, item.identity.unit, item.cell.status,
+             item.cell.scaled_value)
+            for item in coordinates
+        }
+        if len(dimensions) != 1:
+            return coordinates
+        primary = tuple(item for item in coordinates if item.table.report_period == item.cell.period == operand.periods[0])
+        return primary if len(primary) == 1 else coordinates
 
     @staticmethod
     def _collapse_equivalent_coordinates(

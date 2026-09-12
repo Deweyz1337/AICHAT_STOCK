@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import re
+import inspect
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest, ExecutionPlan
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest, ExecutionPlan, Obligation
 from ai_chat.domain.intent import (
     financial_document_metadata_obligations,
     narrow_metric_obligations,
@@ -97,7 +99,7 @@ class DeterministicExecutor:
         self._relationship = relationship_repository
         self._education = education_resolver or default_education_resolver()
         universe = getattr(financial_repository, "ticker_universe", None)
-        configured_universe = universe if callable(universe) else getattr(financial_repository, "_ticker_overrides", {}).keys()
+        configured_universe = universe if universe is not None else getattr(financial_repository, "_ticker_overrides", {}).keys()
         self._entities = EntityResolver(configured_universe or None)
         document_probe = getattr(document_repository, "probe_coverage", None)
         self._route_planner = AutomaticRoutePlanner(
@@ -119,10 +121,15 @@ class DeterministicExecutor:
 
     def execute(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None) -> Answer:
         locale = request.locale or auth.locale
+        if request.context.get("intent_unresolved_entity"):
+            return localize_answer(Answer("clarify", "Chưa xác định được mã doanh nghiệp mới. Bạn vui lòng ghi rõ tên doanh nghiệp hoặc mã cổ phiếu.", "financial_fact", degradation="clarify"), locale)
         evidence_followup = answer_evidence_followup(request.text, request.context)
         if evidence_followup is not None:
             return localize_answer(evidence_followup, locale)
-        answer = self._execute_canonical(request, auth, execution_plan=execution_plan)
+        from ai_chat.application.planned_execution import execute_resolved_plan
+        answer = execute_resolved_plan(self, request, auth, execution_plan)
+        if answer is None:
+            answer = self._execute_canonical(request, auth, execution_plan=execution_plan)
         education = self._education.resolve(request.text, locale)
         if (
             answer.capability_id not in {"stable_education", "document_explanation"}
@@ -134,8 +141,8 @@ class DeterministicExecutor:
             answer = self._compose_education(answer, education)
         return localize_answer(answer, locale)
 
-    def _execute_canonical(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None) -> Answer:
-        text = request.text.strip()
+    def _execute_canonical(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None, financial_fallback: bool = True, education_fallback: bool = True) -> Answer | None:
+        text = str(request.context.get("resolved_query_text") or request.text).strip()
         lowered = text.casefold()
         if request.capability_id == "screener":
             lowered = f"{lowered} screener"
@@ -278,7 +285,8 @@ class DeterministicExecutor:
         # Combined definition + company-fact questions retain their ticker and
         # continue through the structured/document handlers below.
         if (
-            looks_like_education_request(text)
+            education_fallback
+            and looks_like_education_request(text)
             and education_resolution.topic_ids
             and not ticker
         ):
@@ -304,7 +312,7 @@ class DeterministicExecutor:
             answer = attempt()
             if answer is not None:
                 return answer
-        if looks_like_education_request(text) and (
+        if education_fallback and looks_like_education_request(text) and (
             not education_resolution.topic_ids or not ticker
         ):
             return self._education.answer(text, education_locale)
@@ -393,6 +401,8 @@ class DeterministicExecutor:
                 claims=({"ticker": ticker, "close": close, "trading_date": trading_date, "change_pct": change},),
                 evidence=(EvidenceReceipt(f"ohlcv:{ticker}:{trading_date}", "structured_ohlcv", "market_daily.price_history", f"{ticker} OHLCV"),),
             )
+        if not financial_fallback:
+            return None
         metrics, _unknown = self._financial.resolve_metric_keys(text)
         metrics = narrow_metric_obligations(text, metrics)
         explicit_financial = (
@@ -467,6 +477,12 @@ class DeterministicExecutor:
 
         as_of = temporal.requested_as_of
         payload = self._financial.fetch_facts(ticker, metrics, as_of)
+        return self._answer_from_financial_payload(ticker, metrics, payload, explicit_financial)
+
+    def _answer_from_financial_payload(
+        self, ticker: str, metrics: list[str], payload: dict[str, Any], explicit_financial: str | None = None,
+    ) -> Answer:
+        """Render the repository result without interpreting the request again."""
         facts = payload.get("facts") or []
         evidence: list[EvidenceReceipt] = []
         claims: list[dict[str, Any]] = []
@@ -477,6 +493,11 @@ class DeterministicExecutor:
             else:
                 cell_identity = str(raw_cell_identity)[:24]
             evidence_id = f"structured:{ticker}:{fact['metric']}:{fact['year']}:{fact['period']}:{cell_identity}"
+            scope = fact.get("scope")
+            if scope is None and isinstance(fact.get("consolidated"), bool):
+                scope = "consolidated" if fact["consolidated"] else "separate"
+            if scope:
+                evidence_id += f":{scope}"
             is_local_projection = fact.get("source_authority") in {
                 "published_r2_typed_cell_projection",
                 "calculated_from_published_r2_typed_cells",
@@ -497,6 +518,7 @@ class DeterministicExecutor:
                     "year": fact.get("year"),
                     "unit": fact.get("unit"),
                     "field_code": fact.get("field_code"),
+                    "metric": fact.get("metric"),
                     "statement_type": fact.get("statement_type"),
                     "source_authority": fact.get("source_authority"),
                     "claim_type": fact.get("claim_type", "direct"),
@@ -511,10 +533,17 @@ class DeterministicExecutor:
                     "consolidated": fact.get("consolidated"),
                     "report_type": fact.get("report_type"),
                     "projection_version": fact.get("projection_version"),
+                    "scope": scope,
+                    "period_end": fact.get("period_end"),
+                    "period_kind": fact.get("period_kind"),
+                    "official_published_at": fact.get("official_published_at"),
+                    "operand_sources": fact.get("operand_sources"),
+                    "period_fallback_applied": bool(payload.get("period_resolution", {}).get("fallback_applied")),
                     **authority.evidence_metadata(),
                 },
             ))
             claims.append({
+                "ticker": ticker,
                 "metric": fact["metric"],
                 "label": fact["label"],
                 "value": self._decimal_string(fact["value"]),
@@ -524,6 +553,11 @@ class DeterministicExecutor:
                 "claim_type": fact.get("claim_type", "direct"),
                 "formula": fact.get("formula"),
                 "operands": fact.get("operands"),
+                "scope": scope,
+                "period_end": fact.get("period_end"),
+                "period_kind": fact.get("period_kind"),
+                "period_fallback_applied": bool(payload.get("period_resolution", {}).get("fallback_applied")),
+                "evidence_ids": [evidence_id],
             })
 
         if not facts:
@@ -531,7 +565,7 @@ class DeterministicExecutor:
                 state="insufficient",
                 capability_id=explicit_financial or self._financial_capability(metrics),
                 text=f"Chưa có dữ liệu structured đã được kiểm chứng cho {ticker} và các chỉ tiêu được hỏi.",
-                degradation="insufficient_data",
+                degradation=payload.get("degradation") or "insufficient_data",
             )
 
         lines = [f"Dữ liệu structured gần nhất của {ticker}:"]
@@ -794,6 +828,7 @@ class DeterministicExecutor:
         text: str,
         ticker: str | None,
         auth: AuthorizationContext,
+        obligation: Obligation | None = None,
     ) -> Answer:
         if not ticker:
             return Answer(
@@ -809,11 +844,21 @@ class DeterministicExecutor:
                 text="Capability tài liệu tài chính chưa được bật.",
                 degradation="capability_clarification",
             )
-        answer = self._document.answer(
-            text,
-            ticker=ticker,
-            auth=auth,
+        parameters = inspect.signature(self._document.answer).parameters
+        supports_obligation = "obligation" in parameters or any(
+            parameter.kind == inspect.Parameter.VAR_KEYWORD for parameter in parameters.values()
         )
+        if obligation is not None and not supports_obligation and obligation.requirements is not None:
+            requirements = obligation.requirements
+            if requirements.knowledge_as_of or requirements.requested_scope or len(requirements.requested_periods) > 1:
+                return Answer(
+                    "insufficient", "Nguồn tài liệu chưa hỗ trợ đầy đủ điều kiện truy xuất của yêu cầu này.",
+                    "document_explanation", degradation="retrieval_contract_unsupported",
+                )
+        parameters = {"ticker": ticker, "auth": auth}
+        if supports_obligation:
+            parameters["obligation"] = obligation
+        answer = self._document.answer(text, **parameters)
         if answer is not None:
             return answer
         return Answer(
@@ -884,7 +929,8 @@ class DeterministicExecutor:
         # ordinary words (KINH, DOANH, MUA...) into ticker-shaped tokens. UI
         # flows that know a lowercase ticker should pass ``TurnRequest.ticker``;
         # free text accepts explicit uppercase exchange symbols only.
-        matches = _TICKER_RE.findall(text)
+        entity_text = re.sub(r"\b(?:quý|quy|quarter|q)\s*(?:IV|III|II|I|[1-4])\b", " ", text, flags=re.IGNORECASE)
+        matches = _TICKER_RE.findall(entity_text)
         stopwords = {
             "ROE", "ROA", "EPS", "PBR", "PE", "PB", "NIM", "CIR", "NPL", "OHLCV", "RSI", "MACD", "SMA", "EMA",
             "VN", "Q", "FY", "BCTC", "LNST", "LNTT", "CFO", "CFI", "CFF",

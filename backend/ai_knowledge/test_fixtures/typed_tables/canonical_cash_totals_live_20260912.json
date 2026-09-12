@@ -1,0 +1,776 @@
+[
+  {
+    "case": "C01_VNM",
+    "trace_sha256": "5efd42791a15845553af8744d7da4d5a440916c93d1449092064ea8282ea6140",
+    "trace_line": 12,
+    "plan": {
+      "schema_version": "financial-query-plan/v2",
+      "planner_version": "financial-query-planner/v2",
+      "operation": "point_lookup",
+      "answer_shape": "scalar",
+      "ticker": "VNM",
+      "periods": [
+        "2025-12-31"
+      ],
+      "report_type": "",
+      "consolidated": true,
+      "table_families": [
+        "cash_and_cash_equivalents"
+      ],
+      "table_title_terms": [
+        "tien va cac khoan tuong duong tien"
+      ],
+      "row_dimensions": [
+        {
+          "dimension": "canonical_metric",
+          "value": "Tiền và tương đương tiền",
+          "required": true
+        },
+        {
+          "dimension": "canonical_metric",
+          "value": "tiền và tương đương tiền",
+          "required": true
+        },
+        {
+          "dimension": "canonical_metric",
+          "value": "tiền và các khoản tương đương tiền",
+          "required": true
+        },
+        {
+          "dimension": "canonical_metric",
+          "value": "cash and cash equivalents",
+          "required": true
+        }
+      ],
+      "column_dimensions": [
+        {
+          "dimension": "query_row",
+          "value": "tien va tuong duong tien",
+          "required": false
+        }
+      ],
+      "measure": "",
+      "position": "",
+      "unit_preference": "",
+      "aggregation": "",
+      "required_fields": [
+        "ticker",
+        "table_family"
+      ],
+      "missing_dimensions": [],
+      "clarification_required": false,
+      "clarification_prompt": "",
+      "confidence": 0.7000000000000001,
+      "reasons": [
+        "deterministic_plan",
+        "canonical_obligation_applied"
+      ],
+      "operands": [
+        {
+          "operand_id": "cash_and_equivalents",
+          "table_families": [
+            "cash_and_cash_equivalents"
+          ],
+          "table_title_terms": [
+            "tien va tuong duong tien"
+          ],
+          "row_dimensions": [
+            {
+              "dimension": "canonical_metric",
+              "value": "Tiền và tương đương tiền",
+              "required": true
+            },
+            {
+              "dimension": "canonical_metric",
+              "value": "tiền và tương đương tiền",
+              "required": true
+            },
+            {
+              "dimension": "canonical_metric",
+              "value": "tiền và các khoản tương đương tiền",
+              "required": true
+            },
+            {
+              "dimension": "canonical_metric",
+              "value": "cash and cash equivalents",
+              "required": true
+            }
+          ],
+          "column_dimensions": [
+            {
+              "dimension": "query_row",
+              "value": "tien va tuong duong tien",
+              "required": false
+            }
+          ],
+          "measure": "",
+          "position": "",
+          "periods": [
+            "2025-12-31"
+          ],
+          "unit_preference": ""
+        }
+      ],
+      "explicit_table_title_terms": []
+    },
+    "table": {
+      "schema_version": "typed-financial-table/v2",
+      "parser_version": "canonical-financial-table-parser/v2",
+      "table_id": "2bfd3fdc53de7842769094c3805c4cff58a8199f2006ce56bbcfa4017041aa65",
+      "document_version_id": "sha256:4c23497178e7a76ea544f289c1ff52e835746742a17eb643101ead60caf10801",
+      "source_locator": "sha256:4c23497178e7a76ea544f289c1ff52e835746742a17eb643101ead60caf10801:page:34:lines:25-30",
+      "ticker": "VNM",
+      "report_period": "2025-12-31",
+      "report_type": "annual_audited_financial_statement",
+      "consolidated": true,
+      "note_number": "1",
+      "note_title": "Tiền và các khoản tương đương tiền",
+      "table_title": "1. Tiền và các khoản tương đương tiền",
+      "table_family": "cash_and_cash_equivalents",
+      "industry_profile": "general_enterprise",
+      "currency": "VND",
+      "unit": "VND",
+      "unit_source": "column_header",
+      "header_depth": 1,
+      "row_axis": [
+        {
+          "axis_id": "9f3e7bb4675511b9339572388dee9fc7db77a6cce1cbbc32e2a71abefc33ac1c",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Tiền mặt"
+          ],
+          "label": "Tiền mặt",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "aad8ae930f7420ebb5eb791c0160c800357bfab53928cccb5e04713e45c61e26",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Tiền gửi ngân hàng"
+          ],
+          "label": "Tiền gửi ngân hàng",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "7873755afb759a4e088faf3689b9b4c6d94c4793d1d97e1886ff8875024a626d",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Các khoản tương đương tiền"
+          ],
+          "label": "Các khoản tương đương tiền",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "e1cae9b00b702225a1ce4034ad106d9ea4ca7b17246b4a0f5f909d45b0a33e65",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Tổng cộng"
+          ],
+          "label": "Tổng cộng",
+          "confidence": 1.0
+        }
+      ],
+      "column_axis": [
+        {
+          "axis_id": "38cde9edeae58c2de4f47dd9073b5fea48550fcaa767f8ed831c422eeebf4745",
+          "kind": "column",
+          "role": "label",
+          "path": [
+            "31/12/2025 VND"
+          ],
+          "label": "31/12/2025 VND",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "836a946d678ef39ea75622db52a832dd0b1b7301dddc61d68c641da00b956c4f",
+          "kind": "column",
+          "role": "label",
+          "path": [
+            "1/1/2025 VND"
+          ],
+          "label": "1/1/2025 VND",
+          "confidence": 1.0
+        }
+      ],
+      "cells": [
+        {
+          "cell_id": "850974bf60d2c6545a543ebf23d0e05e477b2293cbfb1c9a2f4fe081eb3400be",
+          "row_index": 2,
+          "column_index": 1,
+          "row_path": [
+            "Tiền mặt"
+          ],
+          "column_path": [
+            "31/12/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "1.133.258.842",
+          "normalized_value": "1133258842",
+          "scaled_value": "1133258842",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 27,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "5bc064601fbc90ecd927b41cd03f37455e3ddc9b46f99b36b3105c37b02cd807",
+          "row_index": 2,
+          "column_index": 2,
+          "row_path": [
+            "Tiền mặt"
+          ],
+          "column_path": [
+            "1/1/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "945.204.971",
+          "normalized_value": "945204971",
+          "scaled_value": "945204971",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-01-01",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 27,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "eb4a0f66393630b168032bafe0bf8880b595939f063faffffa250b80f825bd30",
+          "row_index": 3,
+          "column_index": 1,
+          "row_path": [
+            "Tiền gửi ngân hàng"
+          ],
+          "column_path": [
+            "31/12/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "1.629.746.460.029",
+          "normalized_value": "1629746460029",
+          "scaled_value": "1629746460029",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 28,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "5563e125aaedb0dfe9f8906c9ef4a9ec4f73f442a5157cc2dffb3b5295b1b4d0",
+          "row_index": 3,
+          "column_index": 2,
+          "row_path": [
+            "Tiền gửi ngân hàng"
+          ],
+          "column_path": [
+            "1/1/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "1.876.998.527.104",
+          "normalized_value": "1876998527104",
+          "scaled_value": "1876998527104",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-01-01",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 28,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "d7163f0a2c11db0aaeeda87deb911f1ccdad177d842b4311d9d2f8e51682c531",
+          "row_index": 4,
+          "column_index": 1,
+          "row_path": [
+            "Các khoản tương đương tiền"
+          ],
+          "column_path": [
+            "31/12/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "164.000.000.000",
+          "normalized_value": "164000000000",
+          "scaled_value": "164000000000",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 29,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "0072750b8cf00142d2133ec18a45c39dadb56d1750193f0e9875887623f92050",
+          "row_index": 4,
+          "column_index": 2,
+          "row_path": [
+            "Các khoản tương đương tiền"
+          ],
+          "column_path": [
+            "1/1/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "348.000.000.000",
+          "normalized_value": "348000000000",
+          "scaled_value": "348000000000",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-01-01",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 29,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "304c76f781bfb3593af6349a98b98beda3740a91610e25b857d002bbcb4e252b",
+          "row_index": 5,
+          "column_index": 1,
+          "row_path": [
+            "Tổng cộng"
+          ],
+          "column_path": [
+            "31/12/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "1.794.879.718.871",
+          "normalized_value": "1794879718871",
+          "scaled_value": "1794879718871",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 30,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "4443bde5cb219a90d237d300ff3e0dff2dc72f9dfc29e9715d37a1c6c6813612",
+          "row_index": 5,
+          "column_index": 2,
+          "row_path": [
+            "Tổng cộng"
+          ],
+          "column_path": [
+            "1/1/2025 VND"
+          ],
+          "role": "data",
+          "raw_value": "2.225.943.732.075",
+          "normalized_value": "2225943732075",
+          "scaled_value": "2225943732075",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-01-01",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 30,
+          "confidence": 1.0
+        }
+      ],
+      "validation_issues": [],
+      "searchable": true
+    }
+  },
+  {
+    "case": "U04_REE",
+    "trace_sha256": "3da5f1c2b5297f899c7c1b0af47486678f11045894314e0aa433062651aa8d36",
+    "trace_line": 22,
+    "plan": {
+      "schema_version": "financial-query-plan/v2",
+      "planner_version": "financial-query-planner/v2",
+      "operation": "point_lookup",
+      "answer_shape": "scalar",
+      "ticker": "REE",
+      "periods": [
+        "2025-12-31"
+      ],
+      "report_type": "",
+      "consolidated": true,
+      "table_families": [
+        "cash_and_cash_equivalents"
+      ],
+      "table_title_terms": [
+        "tien va cac khoan tuong duong tien"
+      ],
+      "row_dimensions": [
+        {
+          "dimension": "canonical_metric",
+          "value": "Tiền và tương đương tiền",
+          "required": true
+        },
+        {
+          "dimension": "canonical_metric",
+          "value": "tiền và tương đương tiền",
+          "required": true
+        },
+        {
+          "dimension": "canonical_metric",
+          "value": "tiền và các khoản tương đương tiền",
+          "required": true
+        },
+        {
+          "dimension": "canonical_metric",
+          "value": "cash and cash equivalents",
+          "required": true
+        }
+      ],
+      "column_dimensions": [
+        {
+          "dimension": "query_row",
+          "value": "tien va tuong duong tien",
+          "required": false
+        }
+      ],
+      "measure": "",
+      "position": "",
+      "unit_preference": "",
+      "aggregation": "",
+      "required_fields": [
+        "ticker",
+        "table_family"
+      ],
+      "missing_dimensions": [],
+      "clarification_required": false,
+      "clarification_prompt": "",
+      "confidence": 0.7000000000000001,
+      "reasons": [
+        "deterministic_plan",
+        "canonical_obligation_applied"
+      ],
+      "operands": [
+        {
+          "operand_id": "cash_and_equivalents",
+          "table_families": [
+            "cash_and_cash_equivalents"
+          ],
+          "table_title_terms": [
+            "tien va tuong duong tien"
+          ],
+          "row_dimensions": [
+            {
+              "dimension": "canonical_metric",
+              "value": "Tiền và tương đương tiền",
+              "required": true
+            },
+            {
+              "dimension": "canonical_metric",
+              "value": "tiền và tương đương tiền",
+              "required": true
+            },
+            {
+              "dimension": "canonical_metric",
+              "value": "tiền và các khoản tương đương tiền",
+              "required": true
+            },
+            {
+              "dimension": "canonical_metric",
+              "value": "cash and cash equivalents",
+              "required": true
+            }
+          ],
+          "column_dimensions": [
+            {
+              "dimension": "query_row",
+              "value": "tien va tuong duong tien",
+              "required": false
+            }
+          ],
+          "measure": "",
+          "position": "",
+          "periods": [
+            "2025-12-31"
+          ],
+          "unit_preference": ""
+        }
+      ],
+      "explicit_table_title_terms": []
+    },
+    "table": {
+      "schema_version": "typed-financial-table/v2",
+      "parser_version": "canonical-financial-table-parser/v2",
+      "table_id": "87b11853a5c3cebdb9320ff169acf90705e4273a8d8cfe5c935ea068af8439f8",
+      "document_version_id": "sha256:e2458b030081e60f192172849565c387495860eac8efa0d72e38d597d2bb2a7e",
+      "source_locator": "sha256:e2458b030081e60f192172849565c387495860eac8efa0d72e38d597d2bb2a7e:page:18:lines:12-17",
+      "ticker": "REE",
+      "report_period": "2026-03-31",
+      "report_type": "quarterly_financial_statement",
+      "consolidated": true,
+      "note_number": "4",
+      "note_title": "TIỀN VÀ CÁC KHOẢN TƯƠNG ĐƯƠNG TIỀN",
+      "table_title": "4. TIỀN VÀ CÁC KHOẢN TƯƠNG ĐƯƠNG TIỀN",
+      "table_family": "cash_and_cash_equivalents",
+      "industry_profile": "general_enterprise",
+      "currency": "VND",
+      "unit": "VND",
+      "unit_source": "explicit_near_table",
+      "header_depth": 1,
+      "row_axis": [
+        {
+          "axis_id": "b7970c14c378d1b06712d22841aac007d6446f9b7058ced2412ae519c5c37725",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Tiền mặt"
+          ],
+          "label": "Tiền mặt",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "38eb73c1c77b2e8895fffcae3fe1c3213cf17ceb95afca410008a728dfc5bafe",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Tiền gửi ngân hàng"
+          ],
+          "label": "Tiền gửi ngân hàng",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "ca1cddeca003de0cd7be9b6104414bac4b7f0b186b1841c0cfa2e6a3465a89b9",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "Các khoản tương đương tiền (*)"
+          ],
+          "label": "Các khoản tương đương tiền (*)",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "2336170a015db1eedead9915bb696fcaad82bb77f551a8916b264f805f6bfcf9",
+          "kind": "row",
+          "role": "dimension",
+          "path": [
+            "TỔNG CỘNG"
+          ],
+          "label": "TỔNG CỘNG",
+          "confidence": 1.0
+        }
+      ],
+      "column_axis": [
+        {
+          "axis_id": "6d0878046447d0f53b237f960dff2ee27689c560316026d6d99b13ade86d5459",
+          "kind": "column",
+          "role": "label",
+          "path": [
+            "Ngày 31 tháng 03 năm 2026"
+          ],
+          "label": "Ngày 31 tháng 03 năm 2026",
+          "confidence": 1.0
+        },
+        {
+          "axis_id": "06f770919d03dcad5a47a78260f0262f31df577e7cdc461ffcc6a074fb87222c",
+          "kind": "column",
+          "role": "label",
+          "path": [
+            "Ngày 31 tháng 12 năm 2025"
+          ],
+          "label": "Ngày 31 tháng 12 năm 2025",
+          "confidence": 1.0
+        }
+      ],
+      "cells": [
+        {
+          "cell_id": "bcd40d7b50a054d90e5f33629926eafac8de7219c58badd17b7763cac55f4ff0",
+          "row_index": 2,
+          "column_index": 1,
+          "row_path": [
+            "Tiền mặt"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 03 năm 2026"
+          ],
+          "role": "data",
+          "raw_value": "11.416.122.204",
+          "normalized_value": "11416122204",
+          "scaled_value": "11416122204",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2026-03-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 14,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "e076e2c90e8f6365b9f15522663cf4797c2f4cc882b2e412c04622c077cdf274",
+          "row_index": 2,
+          "column_index": 2,
+          "row_path": [
+            "Tiền mặt"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 12 năm 2025"
+          ],
+          "role": "data",
+          "raw_value": "2.912.699.122",
+          "normalized_value": "2912699122",
+          "scaled_value": "2912699122",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 14,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "0ba243e825d5d6e6ed801f7718b54820e7aad040fd117ab34682ff1b01546e92",
+          "row_index": 3,
+          "column_index": 1,
+          "row_path": [
+            "Tiền gửi ngân hàng"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 03 năm 2026"
+          ],
+          "role": "data",
+          "raw_value": "858.008.124.102",
+          "normalized_value": "858008124102",
+          "scaled_value": "858008124102",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2026-03-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 15,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "0ba14d017997d9687b3da71726bccb5212219999d78edf3f1b33ca9824c5c3e8",
+          "row_index": 3,
+          "column_index": 2,
+          "row_path": [
+            "Tiền gửi ngân hàng"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 12 năm 2025"
+          ],
+          "role": "data",
+          "raw_value": "368.276.172.291",
+          "normalized_value": "368276172291",
+          "scaled_value": "368276172291",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 15,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "7dd88a91feb69622d17502dd26e0a9f21e60338265cd53eced09439cc4fc836a",
+          "row_index": 4,
+          "column_index": 1,
+          "row_path": [
+            "Các khoản tương đương tiền (*)"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 03 năm 2026"
+          ],
+          "role": "data",
+          "raw_value": "3.134.972.896.497",
+          "normalized_value": "3134972896497",
+          "scaled_value": "3134972896497",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2026-03-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 16,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "ef8b465aa25384ea87c634f5d50bb4de4d4f532d59ce703cad6c0491a83807fd",
+          "row_index": 4,
+          "column_index": 2,
+          "row_path": [
+            "Các khoản tương đương tiền (*)"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 12 năm 2025"
+          ],
+          "role": "data",
+          "raw_value": "2.674.643.716.221",
+          "normalized_value": "2674643716221",
+          "scaled_value": "2674643716221",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 16,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "9c3b569910bcc3640b97468b8248fdfcc1d4a4f7b5d4557edfa714b13d8f3e20",
+          "row_index": 5,
+          "column_index": 1,
+          "row_path": [
+            "TỔNG CỘNG"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 03 năm 2026"
+          ],
+          "role": "data",
+          "raw_value": "4.004.397.142.803",
+          "normalized_value": "4004397142803",
+          "scaled_value": "4004397142803",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2026-03-31",
+          "position": "closing",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 17,
+          "confidence": 1.0
+        },
+        {
+          "cell_id": "b556f7c5dfa60f3fe8c699e8e30edf1ceda75899ed9198238351b89eab0a944c",
+          "row_index": 5,
+          "column_index": 2,
+          "row_path": [
+            "TỔNG CỘNG"
+          ],
+          "column_path": [
+            "Ngày 31 tháng 12 năm 2025"
+          ],
+          "role": "data",
+          "raw_value": "3.045.832.588.034",
+          "normalized_value": "3045832588034",
+          "scaled_value": "3045832588034",
+          "status": "numeric",
+          "measure": "value",
+          "period": "2025-12-31",
+          "position": "opening",
+          "unit": "VND",
+          "currency": "VND",
+          "source_line": 17,
+          "confidence": 1.0
+        }
+      ],
+      "validation_issues": [],
+      "searchable": true
+    }
+  }
+]

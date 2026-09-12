@@ -25,9 +25,13 @@ function degradationMessage(value: string, language: Language): string {
         clarify: 'aiTools.chat.degradation.clarify',
         partial: 'aiTools.chat.degradation.partial',
         insufficient_data: 'aiTools.chat.degradation.insufficient',
+        no_eligible_coverage: 'aiTools.chat.degradation.insufficient',
+        obligations_incomplete: 'aiTools.chat.degradation.partial',
+        semantic_validation_failed: 'aiTools.chat.degradation.insufficient',
+        previous_turn_evidence_unavailable: 'aiTools.chat.degradation.insufficient',
         empty_result: 'aiTools.chat.degradation.empty',
     }
-    return (keys[value] && t(keys[value], language)) || value
+    return t(keys[value] || 'aiTools.chat.degradation.insufficient', language)
 }
 
 export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {

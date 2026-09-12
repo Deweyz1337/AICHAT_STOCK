@@ -502,12 +502,13 @@ class ExtractiveDocumentAdapter:
         self.repository = repository
         self.corpus_id = corpus_id
 
-    def answer(self, text: str, *, ticker: str, auth: AuthorizationContext) -> Answer:
+    def answer(self, text: str, *, ticker: str, auth: AuthorizationContext, retrieval_filter: RetrievalFilter | None = None) -> Answer:
         if _requests_set_intersection(text):
             return self._answer_set_intersection(
                 text,
                 ticker=ticker,
                 auth=auth,
+                retrieval_filter=retrieval_filter,
             )
         intent = resolve_intent(text)
         if intent is None:
@@ -533,6 +534,8 @@ class ExtractiveDocumentAdapter:
             period_end_from=period_from, period_end_to=period_to,
             consolidated=_requested_consolidation(text), answer_eligible_only=True,
         )
+        if retrieval_filter is not None:
+            filters = retrieval_filter
         chunks = []
         seen = set()
         search = getattr(self.repository, "search_text", None)
@@ -629,6 +632,7 @@ class ExtractiveDocumentAdapter:
         *,
         ticker: str,
         auth: AuthorizationContext,
+        retrieval_filter: RetrievalFilter | None = None,
     ) -> Answer:
         intents = {
             intent.concept_id: intent for intent in QUALITATIVE_INTENTS
@@ -641,6 +645,7 @@ class ExtractiveDocumentAdapter:
                 intent,
                 ticker=ticker,
                 auth=auth,
+                retrieval_filter=retrieval_filter,
             )
             if not candidates:
                 return Answer(
@@ -781,6 +786,7 @@ class ExtractiveDocumentAdapter:
         *,
         ticker: str,
         auth: AuthorizationContext,
+        retrieval_filter: RetrievalFilter | None = None,
     ) -> list[tuple]:
         from ai_chat.infrastructure.knowledge import (
             _requested_consolidation,
@@ -798,6 +804,8 @@ class ExtractiveDocumentAdapter:
             consolidated=_requested_consolidation(text),
             answer_eligible_only=True,
         )
+        if retrieval_filter is not None:
+            filters = retrieval_filter
         search = getattr(self.repository, "search_text", None)
         if not callable(search):
             return []

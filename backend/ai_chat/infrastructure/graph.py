@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import replace
 from datetime import date
 from typing import Iterable
 
@@ -93,7 +94,7 @@ class DjangoRelationshipKnowledgeRepository:
         predicates = tuple(obligation.relation_predicates)
         if not ticker or not predicates:
             return False
-        as_of = _period(obligation.period)
+        as_of = (obligation.requirements.requested_period if obligation.requirements is not None else None) or _period(obligation.period)
         subject_id = self.repository.resolve_subject_id(
             tenant_key=tenant_key,
             corpus_id=self.corpus_id,
@@ -148,7 +149,7 @@ class DjangoRelationshipKnowledgeRepository:
         obligation: Obligation,
     ) -> Answer | None:
         predicates = tuple(obligation.relation_predicates)
-        as_of = _period(obligation.period)
+        as_of = (obligation.requirements.requested_period if obligation.requirements is not None else None) or _period(obligation.period)
         subject_id = self.repository.resolve_subject_id(
             tenant_key=auth.tenant_key,
             corpus_id=self.corpus_id,
@@ -205,9 +206,15 @@ class DjangoRelationshipKnowledgeRepository:
                 degradation="no_active_graph_evidence",
             )
 
+        issuer_tickers = {edge.subject_ticker for edges in edges_by_predicate.values() for edge in edges if edge.subject_ticker}
+        has_unverified_issuer = any(not edge.subject_ticker for edges in edges_by_predicate.values() for edge in edges)
+        verified_ticker = next(iter(issuer_tickers)) if len(issuer_tickers) == 1 and not has_unverified_issuer else None
+        if obligation.requirements is not None and (verified_ticker is None or verified_ticker != ticker.upper()):
+            return Answer("insufficient", "Chưa xác minh được mã doanh nghiệp của chủ thể quan hệ trong nguồn graph đã được duyệt.", "relationship_graph", degradation="graph_issuer_unverified_or_mismatched")
+
         evidence = self._evidence(edges_by_predicate.values())
         if obligation.operation in {"set_intersection", "set_difference"}:
-            return self._set_answer(
+            result = self._set_answer(
                 ticker,
                 obligation.operation,
                 predicates,
@@ -216,8 +223,8 @@ class DjangoRelationshipKnowledgeRepository:
                 periods,
                 evidence,
             )
-        if obligation.operation in {"count", "count_compare"}:
-            return self._count_answer(
+        elif obligation.operation in {"count", "count_compare"}:
+            result = self._count_answer(
                 ticker,
                 predicates,
                 edges_by_predicate,
@@ -225,15 +232,12 @@ class DjangoRelationshipKnowledgeRepository:
                 periods,
                 evidence,
             )
-        return self._list_answer(
-            ticker,
-            predicates,
-            edges_by_predicate,
-            complete_by_predicate,
-            periods,
-            evidence,
-            exhaustive=exhaustive,
-        )
+        else:
+            result = self._list_answer(
+                ticker, predicates, edges_by_predicate, complete_by_predicate,
+                periods, evidence, exhaustive=exhaustive,
+            )
+        return replace(result, claims=tuple({**claim, "ticker": verified_ticker} for claim in result.claims)) if verified_ticker else result
 
     @staticmethod
     def _filter_edges(
@@ -317,6 +321,7 @@ class DjangoRelationshipKnowledgeRepository:
                             "release_id": edge.release_id,
                             "relation_id": edge.relation_id,
                             "predicate": edge.predicate,
+                            "ticker": edge.subject_ticker,
                             "known_as_of": edge.known_as_of.isoformat() if edge.known_as_of else None,
                             "period_end": edge.reporting_period_end.isoformat() if edge.reporting_period_end else None,
                         },

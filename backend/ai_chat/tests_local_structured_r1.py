@@ -117,6 +117,24 @@ class LocalStructuredRepositoryTests(TestCase):
         self.assertEqual(payload["facts"][0]["document_version_id"], "sha256:version")
         self.assertEqual(payload["facts"][0]["cell_id"], "d" * 64)
 
+    def test_local_metric_identity_survives_execution_and_publication(self):
+        from ai_chat.application.answer_validation import validate_answer_obligations
+        from ai_chat.application.executor import DeterministicExecutor
+        from ai_chat.application.request_normalization import normalize_obligations
+        from ai_chat.domain.contracts import AuthorizationContext, TurnRequest
+        from ai_chat.tests_planned_execution import plan
+        repository = LocalStructuredFinancialRepository(corpus_id="corpus-v1")
+        request = TurnRequest("Lợi nhuận sau thuế FPT năm 2024 theo BCTC hợp nhất là bao nhiêu?", "projection-contract", ticker="FPT")
+        items = normalize_obligations(request, (Obligation("profit", "structured_fact", ("FPT",), concept_id="net_income_after_tax"),))
+        answer = DeterministicExecutor(repository).execute(request, AuthorizationContext("public", "test", "internal"), execution_plan=plan(*items))
+        answer = validate_answer_obligations(request, answer, obligations=items)
+        self.assertEqual(answer.state, "full", answer)
+        self.assertEqual(answer.claims[0]["value"], "1200000000")
+        self.assertEqual(answer.evidence[0].metadata["metric"], "net_income_after_tax")
+        self.assertIsNone(answer.evidence[0].metadata["field_code"])
+        self.assertFalse(answer.claims[0]["period_fallback_applied"])
+        self.assertTrue(repository.fetch_facts("FPT", ["net_income_after_tax"], "2025-01-01")["period_resolution"]["fallback_applied"])
+
     def test_conflicting_values_fail_closed(self):
         self.fact.pk = None
         self.fact.cell_id = "e" * 64

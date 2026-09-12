@@ -1,20 +1,23 @@
 from __future__ import annotations
 
 import json
+import time
 from typing import Any
 
 import requests
 
+from ai_chat.application.intent_state import sanitize_intent_context
 from ai_chat.application.semantic_planning import (
     SemanticPlannerUnavailable,
     validate_semantic_plan,
 )
 from ai_chat.domain.contracts import TurnRequest
+from clawdata.financial_facts import METRICS
 
 
 SYSTEM_PROMPT = """You are a semantic compiler for a Vietnamese financial chatbot.
 Never answer the user's question and never select R1, R2, R3, or R4. Return one JSON object only:
-{"confidence":0.0,"clarification":null,"obligations":[{"kind":"structured_fact","entities":["FPT"],"concept_id":"revenue","period":"2025","operation":"lookup","fetch_all":false,"action_types":[],"relation_predicates":[]}]}
+{"confidence":0.0,"clarification":null,"obligations":[{"kind":"structured_fact","entities":["FPT"],"concept_id":"net_revenue","period":"2025","operation":"lookup","fetch_all":false,"action_types":[],"relation_predicates":[]}]}
 
 Allowed kinds: education, structured_fact, document_fact, corporate_action, comparison, relationship, research.
 Allowed operations: lookup, define, coordinate, history, complete_set, set_intersection, set_difference, count, count_compare, temporal_diff, comparison, period_comparison, percentage_change, ratio, difference, reconciliation, aggregation, ranking, breakdown, list, multi_lookup, source_arbitration, maximum, minimum.
@@ -29,9 +32,15 @@ Rules:
 - Multi-company comparisons may contain several obligations.
 - Use research only for open-ended, multi-step synthesis that R1-R3 cannot answer.
 - Questions about the prior answer's source, period, scope, audit status or evidence are document_fact.
-- Always return at least one obligation, including when clarification is requested.
+- conversation_context.intent_context contains request slots, never proven financial values. Preserve unchanged slots in follow-ups, and honor explicit current changes.
+- Return at least one obligation for an executable plan. When clarification is needed, return obligations=[].
 - If the request is materially ambiguous, set clarification and lower confidence.
 - concept_id must be lowercase snake_case, or null when unknown.
+- For a canonical financial metric, use its exact ID from canonical_metric_ids. Do not rename IDs or replace a broader analysis with one matching metric.
+- Preserve every explicitly requested ticker, including symbols whose data may be unavailable. Do not treat exchange names as companies.
+- Preserve separate observation periods for separate lookups. Use period="latest" for a latest observation; do not replace it with another year named in the query.
+- A causal attribution or a multi-hop relation path is not a single metric or a single ownership predicate. Use research when no supported operation expresses the request.
+- Write clarification in the user's locale and ask only for the missing information.
 """
 
 
@@ -60,15 +69,27 @@ class OpenAICompatibleSemanticPlanner:
     def plan(self, request: TurnRequest, *, tickers: tuple[str, ...]):
         context = request.context if isinstance(request.context, dict) else {}
         compact_context = {
-            key: context[key]
-            for key in ("ticker", "capability_id", "relation_predicates", "subjects")
-            if key in context
+            key: context[key][:80]
+            for key in ("ticker", "capability_id")
+            if isinstance(context.get(key), str)
         }
+        for key in ("relation_predicates", "subjects"):
+            values = context.get(key)
+            if isinstance(values, (list, tuple)):
+                compact_context[key] = [value[:160] for value in values[:12] if isinstance(value, str)]
+        for key in ("intent_context", "previous_intent_context"):
+            intent = sanitize_intent_context(context.get(key))
+            if intent:
+                compact_context[key] = intent
+        query_text = context.get("resolved_query_text")
+        query_text = query_text[:6000] if isinstance(query_text, str) and query_text.strip() else request.text
         user_payload = {
-            "query": request.text,
+            "query": query_text,
+            "original_query": request.text,
             "known_as_of": request.known_as_of,
             "locale": request.locale or "vi",
             "resolved_tickers": list(tickers),
+            "canonical_metric_ids": [metric.key for metric in METRICS],
             "conversation_context": compact_context,
         }
         body = {
@@ -85,7 +106,7 @@ class OpenAICompatibleSemanticPlanner:
         if self.reasoning_effort:
             body["reasoning_effort"] = self.reasoning_effort
         try:
-            response = self._session.post(
+            response = self._post_completion(
                 f"{self.base_url}/chat/completions",
                 headers={
                     "Authorization": f"Bearer {self.api_key}",
@@ -128,12 +149,40 @@ class OpenAICompatibleSemanticPlanner:
         }
         return validate_semantic_plan(
             payload,
-            query_text=request.text,
+            query_text=query_text,
             resolved_tickers=tickers,
             provider=self.provider,
             model=self.model,
             usage=usage,
         )
+
+    def _post_completion(self, url, **kwargs):
+        """One bounded retry for transient HTTP failures within the same budget."""
+        deadline = time.monotonic() + self.timeout_sec
+        response = self._session.post(url, **kwargs)
+        if getattr(response, "status_code", None) not in {429, 502, 503, 504}:
+            return response
+        try:
+            error = response.json().get("error", {})
+            code = error.get("code", "") if isinstance(error, dict) else ""
+        except (ValueError, AttributeError):
+            code = ""
+        if code in {"insufficient_quota", "quota_exceeded", "billing_hard_limit_reached"}:
+            return response
+        retry_after = (getattr(response, "headers", {}) or {}).get("Retry-After", "0.5")
+        try:
+            delay = float(retry_after)
+        except (TypeError, ValueError):
+            # Unknown server deadline: do not retry earlier than requested.
+            return response
+        if not 0 <= delay <= 2 or deadline - time.monotonic() <= delay + 1:
+            return response
+        response.close()
+        time.sleep(delay)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise requests.Timeout("semantic planner budget exhausted")
+        return self._session.post(url, **{**kwargs, "timeout": remaining})
 
 
 def _optional_int(value: Any) -> int | None:

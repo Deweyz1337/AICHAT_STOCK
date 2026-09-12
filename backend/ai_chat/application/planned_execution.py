@@ -1,0 +1,395 @@
+"""Execute the accepted request plan without reinterpreting its financial slots."""
+
+from __future__ import annotations
+
+import hashlib
+import inspect
+from dataclasses import replace
+from datetime import date
+
+from ai_chat.application.answer_validation import _claim_matches_metric, _claim_subjects, calculation_gap_text, validate_answer_obligations
+from ai_chat.application.presenter import format_claim_value
+from ai_chat.application.financial_arithmetic import (
+    ArithmeticError, convert_value, decimal_value as _decimal,
+    decimal_string as _number, evaluate_binary,
+)
+from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
+from ai_chat.domain.contracts import Answer, AuthorizationContext, ExecutionPlan, Obligation, TurnRequest
+from clawdata.financial_facts import METRICS
+
+
+_USEFUL = {"full", "conditional", "partial"}
+_FINANCIAL_CAPABILITIES = {"financial_fact", "financial_ratio", "cash_flow", "comparison"}
+_NUMERIC_OPERATIONS = {"difference", "percentage_change", "ratio"}
+_SOURCE_OPERATIONS = {"lookup", "coordinate", "multi_lookup", "comparison", "period_comparison", "list", "breakdown"}
+_METRIC_SPECS = {metric.key: metric for metric in METRICS}
+
+
+def _requires_period_basis(metrics: tuple[str, ...]) -> bool:
+    for key in metrics:
+        spec = _METRIC_SPECS.get(key)
+        if spec and (spec.statement_type in {"income_statement", "cash_flow"} or any(
+            _METRIC_SPECS.get(operand) and _METRIC_SPECS[operand].statement_type in {"income_statement", "cash_flow"}
+            for operand in spec.operand_keys
+        )):
+            return True
+    return False
+
+
+def _missing(capability: str | None, reason: str, text: str) -> Answer:
+    return Answer("insufficient", text, capability or "financial_fact", degradation=reason)
+
+
+def _claim_value(claim: dict):
+    return _decimal(claim.get("value") if claim.get("value") is not None else claim.get("value_scaled"))
+
+
+def _render_claims(claims: tuple[dict, ...]) -> str:
+    lines = []
+    for claim in claims:
+        label = claim.get("label") or claim.get("subject") or claim.get("metric") or "Kết quả"
+        value = claim.get("value") if claim.get("value") is not None else claim.get("value_scaled")
+        details = " · ".join(str(claim[key]) for key in ("ticker", "scope", "period_end", "period", "year") if claim.get(key))
+        lines.append(f"- {label}: {format_claim_value(value, claim.get('unit'))}" + (f" ({details})" if details else ""))
+        if claim.get("formula"):
+            lines.append(f"  Công thức: {claim['formula']}.")
+        conversion = claim.get("unit_conversion")
+        if isinstance(conversion, dict):
+            lines.append(f"  Số trước quy đổi: {conversion['source_value']} {conversion['source_unit']}.")
+    return "\n".join(lines)
+
+
+def _bind_component(answer: Answer, step_id: str, obligation_id: str) -> Answer:
+    """Bind before merging, so positional provenance never crosses components."""
+    if answer.state not in _USEFUL:
+        return replace(answer, claims=(), evidence=())
+    try:
+        bound = bind_verified_claims(answer)
+    except UnverifiedClaims:
+        return _missing(answer.capability_id, "unverified_component_claims", "Phần kết quả chưa có liên kết bằng chứng hợp lệ.")
+    remapping = {
+        receipt.evidence_id: "execution:" + hashlib.sha256(f"{step_id}|{receipt.evidence_id}".encode()).hexdigest()[:40]
+        for receipt in bound.evidence
+    }
+
+    def remap(value):
+        if isinstance(value, dict):
+            return {key: [remapping.get(item, item) for item in items] if key == "evidence_ids" and isinstance(items, (list, tuple)) else remap(items) for key, items in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [remap(item) for item in value]
+        return value
+
+    claims = tuple({**remap(claim), "obligation_id": obligation_id} for claim in bound.claims)
+    receipts = tuple(replace(receipt, evidence_id=remapping[receipt.evidence_id], metadata={**receipt.metadata, "source_evidence_id": receipt.metadata.get("source_evidence_id", receipt.evidence_id)}) for receipt in bound.evidence)
+    return replace(bound, claims=claims, evidence=receipts)
+
+
+def _merge(answers: list[Answer], capability: str | None = None) -> Answer:
+    if not answers:
+        return _missing(capability, "obligation_unanswered", "Chưa có phần kết quả đáp ứng yêu cầu.")
+    if len(answers) == 1 and (not capability or answers[0].capability_id == capability):
+        return answers[0]
+    useful = [answer for answer in answers if answer.state in _USEFUL and (answer.claims or answer.evidence)]
+    complete = len(useful) == len(answers) and all(answer.state in {"full", "conditional"} for answer in answers)
+    evidence = {receipt.evidence_id: receipt for answer in useful for receipt in answer.evidence}
+    return Answer(
+        "full" if complete and all(answer.state == "full" for answer in answers) else "conditional" if complete else "partial" if useful else "insufficient",
+        "\n\n".join(dict.fromkeys(answer.text for answer in answers)),
+        capability or next((answer.capability_id for answer in answers if answer.capability_id != "stable_education"), answers[0].capability_id),
+        tuple(claim for answer in useful for claim in answer.claims), tuple(evidence.values()),
+        degradation=None if complete else "obligations_incomplete",
+    )
+
+
+def _validate_sources(request: TurnRequest, answer: Answer, obligation: Obligation) -> Answer:
+    requirements = obligation.requirements
+    if requirements is None or not requirements.applicable:
+        return answer
+    # Arithmetic is evaluated after collecting its operands. Display-unit
+    # conversion happens after the underlying values have passed this check.
+    source_requirement = replace(requirements, operation="lookup", requested_unit=None)
+    validated = validate_answer_obligations(request, answer, obligations=(replace(obligation, requirements=source_requirement),))
+    claims = []
+    for original in validated.claims:
+        claim = dict(original)
+        if not claim.get("metric"):
+            matches = [metric for metric in requirements.metric_keys if _claim_matches_metric(claim, _claim_subjects(claim), metric)]
+            if len(matches) == 1:
+                claim["metric"] = matches[0]
+        if not claim.get("ticker"):
+            linked_ids = set(claim.get("evidence_ids") or ())
+            tickers = {str(receipt.metadata["ticker"]).upper() for receipt in validated.evidence if receipt.evidence_id in linked_ids and receipt.metadata.get("ticker")}
+            if len(tickers) == 1:
+                claim["ticker"] = next(iter(tickers))
+        claims.append(claim)
+    return replace(validated, claims=tuple(claims))
+
+
+def _execute_financial(executor, request: TurnRequest, obligation: Obligation, capability: str | None) -> Answer:
+    required = obligation.requirements
+    entities = obligation.entities
+    if not entities:
+        return Answer("out_of_scope", "Cần xác định doanh nghiệp cho phần số liệu này.", capability or "financial_fact", degradation="missing_entity")
+    periods = required.requested_periods or ((required.requested_period,) if required.requested_period else ())
+    if not periods:
+        periods = (date.fromisoformat(required.knowledge_as_of or request.known_as_of) if (required.knowledge_as_of or request.known_as_of) else date.today(),)
+    if len(entities) > 4 or len(periods) > 8:
+        return _missing(capability, "operand_limit_exceeded", "Yêu cầu vượt quá số doanh nghiệp hoặc kỳ được hỗ trợ trong một phép tính.")
+    fetch = executor._financial.fetch_facts
+    parameters = inspect.signature(fetch).parameters
+    kwargs = {}
+    variadic = any(parameter.kind == inspect.Parameter.VAR_KEYWORD for parameter in parameters.values())
+    period_basis = required.period_kind if _requires_period_basis(required.metric_keys) else None
+    for key, value in (("knowledge_as_of", required.knowledge_as_of), ("scope", required.requested_scope), ("period_kind", period_basis)):
+        if value is None:
+            continue
+        if key not in parameters and not variadic:
+            condition = {"knowledge_as_of": "mốc nguồn", "scope": "phạm vi báo cáo", "period_kind": "kỳ riêng hoặc lũy kế"}[key]
+            return _missing(capability, f"unsupported_{key}_constraint", f"Nguồn structured chưa hỗ trợ điều kiện {condition} của yêu cầu.")
+        kwargs[key] = value
+    answers = []
+    for ticker in entities:
+        for period in periods:
+            payload = fetch(ticker, list(required.metric_keys), str(period), **kwargs)
+            explicit = request.capability_id if request.capability_id in _FINANCIAL_CAPABILITIES - {"comparison"} else None
+            answer = executor._answer_from_financial_payload(ticker, list(required.metric_keys), payload, explicit)
+            scoped = replace(obligation, entities=(ticker,), requirements=replace(required, requested_period=period if required.requested_period or required.requested_periods else None, requested_periods=(), requested_period_from=None, requested_period_to=None))
+            answer = _bind_component(answer, f"{obligation.obligation_id}:{ticker}:{period}", obligation.obligation_id)
+            answers.append(_validate_sources(request, answer, scoped))
+    return _merge(answers, "comparison" if len(entities) > 1 or len(periods) > 1 else None)
+
+
+def _execute_step(executor, request: TurnRequest, auth: AuthorizationContext, plan: ExecutionPlan, step, obligation: Obligation) -> Answer:
+    capability = step.capability_id or request.capability_id
+    text = obligation.query_text or request.context.get("resolved_query_text") or request.text
+    ticker = obligation.entities[0] if obligation.entities else request.ticker
+    single = replace(plan, obligations=(obligation,), steps=(step,), candidates=tuple(candidate for candidate in plan.candidates if candidate.obligation_id == obligation.obligation_id))
+    required = obligation.requirements
+    canonical_calculation = bool(required and required.metric_keys and required.operation in _NUMERIC_OPERATIONS)
+    if step.route_id == "R1" and request.capability_id is None and obligation.kind != "education" and not canonical_calculation:
+        # Routing's financial capability is deliberately broad. Preserve the
+        # existing governed screener/market/profile/valuation dispatcher before
+        # a financial-metric lookup claims a request containing those metrics.
+        # This path never permits the legacy financial parser/fetch fallback.
+        dispatched = executor._execute_canonical(
+            replace(request, text=text, ticker=ticker, context={**request.context, "resolved_query_text": text}),
+            auth, execution_plan=single, financial_fallback=False, education_fallback=False,
+        )
+        if dispatched is not None:
+            required = obligation.requirements
+            if required and (required.requested_scope or required.knowledge_as_of) and dispatched.state in _USEFUL:
+                return _validate_sources(request, _bind_component(dispatched, f"{step.step_id}:governed", obligation.obligation_id), obligation)
+            return dispatched
+    if step.route_id == "R4":
+        return Answer("out_of_scope", "Năng lực nghiên cứu này chưa được bật.", capability or "unknown", degradation="capability_clarification")
+    coverage = next((candidate.coverage for candidate in plan.candidates if candidate.obligation_id == step.obligation_id and candidate.route_id == step.route_id), None)
+    if coverage == "none":
+        periods = required.requested_periods or ((required.requested_period,) if required.requested_period else ()) if required else ()
+        if required and required.period_kind == "quarter" and required.knowledge_as_of and len(periods) == 1:
+            period = periods[0]
+            start = period.replace(month=((period.month - 1) // 3) * 3 + 1, day=1)
+            if start > date.fromisoformat(required.knowledge_as_of):
+                quarter = (period.month - 1) // 3 + 1
+                return _missing(capability, "requested_quarter_not_started", f"Tại ngày {required.knowledge_as_of}, quý {quarter}/{period.year} chưa bắt đầu (bắt đầu ngày {start}). Chưa thể có số liệu thực tế cho kỳ này trong BCTC đã công bố đến mốc bạn yêu cầu.")
+        return _missing(capability, "no_eligible_coverage", "Chưa có nguồn đủ điều kiện cho phần yêu cầu này.")
+    if obligation.kind == "education":
+        return executor._education.answer(text, request.locale or auth.locale)
+    if step.route_id == "R2":
+        entities = obligation.entities or ((ticker,) if ticker else (None,))
+        if len(entities) > 4:
+            return _missing(capability, "operand_limit_exceeded", "Yêu cầu vượt quá số doanh nghiệp được hỗ trợ trong một lượt truy xuất tài liệu.")
+        answers = []
+        for entity in entities:
+            part = replace(obligation, entities=(entity,) if entity else ())
+            answer = executor._execute_document(text, entity, auth, obligation=part)
+            answer = _bind_component(answer, f"{step.step_id}:{entity}", obligation.obligation_id)
+            answers.append(_validate_sources(request, answer, part))
+        return _merge(answers)
+    if step.route_id == "R3":
+        if not ticker:
+            return Answer("clarify", "Cần mã cổ phiếu để truy vấn quan hệ doanh nghiệp.", capability or "relationship_graph", degradation="missing_entity")
+        if executor._relationship is None:
+            return _missing("relationship_graph", "graph_runtime_disabled", "Nguồn quan hệ doanh nghiệp chưa được bật.")
+        return executor._relationship.answer(text, ticker=ticker, auth=auth, obligation=obligation) or _missing("relationship_graph", "no_active_graph_evidence", "Chưa có bằng chứng quan hệ phù hợp.")
+    if obligation.requirements is not None and obligation.requirements.metric_keys and capability in _FINANCIAL_CAPABILITIES | {None}:
+        return _execute_financial(executor, request, obligation, capability)
+    # Other governed capabilities retain their mature handlers. Isolating the
+    # one step prevents the legacy executor from choosing another step's R2.
+    return executor._execute_canonical(replace(request, text=text, ticker=ticker), auth, execution_plan=single)
+
+
+def _claim_date(claim: dict) -> str:
+    exact = claim.get("period_end") or claim.get("date")
+    if exact:
+        return str(exact)[:10]
+    year, period = claim.get("year"), str(claim.get("period") or "")
+    try:
+        return date.fromisoformat(period).isoformat()
+    except ValueError:
+        pass
+    if year and period in {"FY", "Y", "annual"}:
+        return f"{year}-12-31"
+    if year and period in {"Q1", "Q2", "Q3", "Q4"}:
+        return f"{year}-{ {'Q1': '03-31', 'Q2': '06-30', 'Q3': '09-30', 'Q4': '12-31'}[period]}"
+    return ""
+
+
+def _calculate(answer: Answer, obligations: tuple[Obligation, ...]) -> tuple[Answer, list[str]]:
+    claims = list(answer.claims)
+    failures: list[str] = []
+    groups: dict[tuple[str, str], list[Obligation]] = {}
+    for obligation in obligations:
+        req = obligation.requirements
+        if req is None or not req.metric_keys:
+            continue
+        if req.operation in _NUMERIC_OPERATIONS:
+            for metric in req.metric_keys:
+                groups.setdefault((req.operation, metric), []).append(obligation)
+        elif req.operation not in _SOURCE_OPERATIONS:
+            if not any(claim.get("operation") == req.operation and claim.get("claim_type") in {"derived", "calculated"} for claim in claims if claim.get("obligation_id") == obligation.obligation_id):
+                failures.append(f"unsupported_operation:{obligation.obligation_id}:{req.operation}")
+    for (operation, metric), owners in groups.items():
+        owner_ids = {owner.obligation_id for owner in owners}
+        operand_orders = {owner.requirements.operand_order for owner in owners}
+        if len(operand_orders) != 1:
+            failures.append(f"conflicting_operand_order:{operation}:{metric}")
+            continue
+        operand_order = next(iter(operand_orders))
+        if any(claim.get("operation") == operation and len(claim.get("operands") or ()) >= 2 and (claim.get("obligation_id") in owner_ids or set(claim.get("obligation_ids") or ()) & owner_ids) for claim in claims):
+            continue
+        operands = [claim for claim in claims if claim.get("obligation_id") in owner_ids and claim.get("metric") == metric and claim.get("operation") not in _NUMERIC_OPERATIONS and _claim_value(claim) is not None]
+        if len(operands) != 2:
+            failures.append(f"calculation_requires_two_operands:{operation}:{metric}")
+            continue
+        dates = [_claim_date(claim) for claim in operands]
+        coordinates = {(claim.get("ticker"), claim.get("scope"), when) for claim, when in zip(operands, dates)}
+        if len(coordinates) != 2:
+            failures.append(f"duplicate_operand_coordinates:{operation}:{metric}")
+            continue
+        if operand_order == "latest_first" and all(dates) and len(set(dates)) == 2:
+            # Temporal growth is latest minus earlier only when the accepted
+            # requirements specify that order. Explicit subtraction/ratios
+            # retain their source operand order.
+            operands = sorted(operands, key=_claim_date, reverse=True)
+        # Comparing different entities/scopes requires the same observation
+        # period. A two-axis comparison is not an implicit subtraction.
+        if (len({claim.get("ticker") for claim in operands}) > 1 or len({claim.get("scope") for claim in operands}) > 1) and (not all(dates) or len(set(dates)) != 1):
+            failures.append(f"incompatible_operand_periods:{operation}:{metric}")
+            continue
+        try:
+            result = evaluate_binary(operation, operands)
+        except ArithmeticError as exc:
+            failures.append(f"{exc.reason}:{operation}:{metric}")
+            continue
+        claim = {
+            "metric": metric, "label": {"difference": "Chênh lệch", "percentage_change": "Thay đổi phần trăm", "ratio": "Tỷ lệ"}[operation] + f" {metric}",
+            "claim_type": "derived", "operation": operation, "operand_order": operand_order, "value": _number(result.value),
+            "unit": result.unit,
+            "formula": result.formula, "operands": [dict(item) for item in operands],
+            "evidence_ids": list(dict.fromkeys(evidence_id for item in operands for evidence_id in item["evidence_ids"])),
+            "obligation_ids": [owner.obligation_id for owner in owners],
+            "verification_status": "verified", "source_periods": [_claim_date(item) for item in operands],
+            "source_scopes": [item.get("scope") for item in operands],
+        }
+        for key in ("ticker", "period", "year", "period_end", "scope"):
+            if operands[0].get(key) is not None and operands[0].get(key) == operands[1].get(key):
+                claim[key] = operands[0][key]
+        claims.append(claim)
+    if len(claims) != len(answer.claims):
+        answer = replace(answer, claims=tuple(claims), text=answer.text + "\n\n" + _render_claims(tuple(claims[len(answer.claims):])))
+    return answer, failures
+
+
+def _convert_units(answer: Answer, obligations: tuple[Obligation, ...]) -> tuple[Answer, list[str]]:
+    desired = {item.obligation_id: item.requirements.requested_unit for item in obligations if item.requirements and item.requirements.requested_unit}
+    if not desired:
+        return answer, []
+    converted = []
+    failures = []
+    changed = False
+    for original in answer.claims:
+        ids = original.get("obligation_ids") or [original.get("obligation_id")]
+        targets = {desired[item] for item in ids if item in desired}
+        if not targets or original.get("operation") in {"percentage_change", "ratio"}:
+            converted.append(original)
+            continue
+        if len(targets) != 1:
+            failures.append("conflicting_requested_units")
+            converted.append(original)
+            continue
+        target = next(iter(targets))
+        value = _claim_value(original)
+        try:
+            result = convert_value(value, original.get("unit"), target)
+        except ArithmeticError:
+            failures.append(f"unsupported_unit_conversion:{original.get('obligation_id') or 'derived'}")
+            converted.append(original)
+            continue
+        claim = {**original, "value": _number(result.value), "unit": target, "unit_conversion": {
+            "source_value": _number(value), "source_unit": original.get("unit"),
+            "factor": _number(result.factor), "target_unit": target, "source_claim": dict(original),
+            "evidence_ids": list(original.get("evidence_ids") or ()),
+        }}
+        if original.get("operation") in _NUMERIC_OPERATIONS:
+            claim["formula"] = evaluate_binary(original["operation"], original["operands"], target_unit=target).formula
+        converted.append(claim)
+        changed = True
+    return (replace(answer, claims=tuple(converted), text=_render_claims(tuple(converted))) if changed else answer), failures
+
+
+def execute_resolved_plan(executor, request: TurnRequest, auth: AuthorizationContext, plan: ExecutionPlan | None) -> Answer | None:
+    """Execute every selected step and retain an outcome for each obligation."""
+    if plan is None or not plan.steps:
+        return None
+    by_id = {item.obligation_id: item for item in plan.obligations}
+    outcomes = []
+    components = []
+    completed_steps: dict[str, str] = {}
+    for step in plan.steps:
+        obligation = by_id.get(step.obligation_id)
+        if obligation is None:
+            answer = _missing(step.capability_id, "unknown_obligation", "Kế hoạch thiếu yêu cầu tương ứng với bước thực hiện.")
+        elif any(completed_steps.get(dependency) not in {"full", "conditional"} for dependency in step.depends_on):
+            answer = _missing(step.capability_id, "dependency_incomplete", "Chưa đủ kết quả đầu vào cho phần yêu cầu này.")
+        else:
+            answer = _execute_step(executor, request, auth, plan, step, obligation)
+        answer = _bind_component(answer, step.step_id, step.obligation_id)
+        completed_steps[step.step_id] = answer.state
+        components.append(answer)
+        outcomes.append({"step_id": step.step_id, "obligation_id": step.obligation_id, "route_id": step.route_id,
+                         "status": answer.state, "claim_count": len(answer.claims), "evidence_ids": [receipt.evidence_id for receipt in answer.evidence],
+                         "reason": answer.degradation})
+    answer = _merge(components, request.capability_id)
+    answer, calculation_failures = _calculate(answer, plan.obligations)
+    answer, conversion_failures = _convert_units(answer, plan.obligations)
+    failures = calculation_failures + conversion_failures
+    if failures and answer.state in _USEFUL:
+        answer = replace(answer, state="partial", degradation="operation_incomplete", text=answer.text + "\n\nChưa hoàn thành được phép tính hoặc quy đổi với các toán hạng đã kiểm chứng.")
+    if failures:
+        gap = calculation_gap_text(answer.claims, plan.obligations, failures)
+        if gap:
+            answer = replace(answer, text=answer.text + "\n\n" + gap)
+    for outcome in outcomes:
+        owner = by_id.get(outcome["obligation_id"])
+        required = owner.requirements if owner is not None else None
+        outcome["source_status"] = outcome["status"]
+        outcome["derived_claim_count"] = sum(
+            1 for claim in answer.claims
+            if outcome["obligation_id"] in claim.get("obligation_ids", ())
+            and claim.get("operation") in _NUMERIC_OPERATIONS
+        )
+        relevant_failures = [failure for failure in failures if required is not None and (
+            (failure.startswith("unsupported_operation:") and f":{outcome['obligation_id']}:" in failure)
+            or (any(failure.endswith(f":{required.operation}:{metric}") for metric in required.metric_keys))
+            or (failure.startswith("unsupported_unit_conversion:") and (failure.endswith(f":{outcome['obligation_id']}") or failure.endswith(":derived")))
+            or (failure == "conflicting_requested_units" and required.requested_unit)
+        )]
+        if relevant_failures and outcome["status"] in _USEFUL:
+            outcome.update(status="partial", reason="operation_incomplete", operation_failures=relevant_failures)
+    states = {}
+    for outcome in outcomes:
+        route = outcome["route_id"]
+        previous = states.get(route)
+        states[route] = outcome["status"] if previous is None or previous == outcome["status"] else "partial" if previous in _USEFUL or outcome["status"] in _USEFUL else "insufficient"
+    return replace(answer, routing_metadata={**answer.routing_metadata, "obligation_results": outcomes, "component_states": states,
+                                            "operation_failures": failures, "execution_contract": "request-execution/v3"})

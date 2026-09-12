@@ -13,6 +13,7 @@ from django.db.models import FloatField
 from pgvector.django import CosineDistance
 
 from ai_knowledge.application.ports import RetrievalFilter, RetrievedChunk
+from ai_knowledge.application.source_temporal import official_publication_date, publication_within_cutoff
 from ai_knowledge.application.typed_tables import TypedFinancialTable
 from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
@@ -25,6 +26,34 @@ from ai_knowledge.models import (
 
 
 MAX_LEXICAL_QUERY_TERMS = 64
+
+
+def source_versions_within_cutoff(*, tenant_key, corpus_id, cutoff, database_alias=None, ticker=None, version_ids=None):
+    """Return admitted active versions with an explicit official source date.
+
+    This is deliberately not historical version reconstruction: an older
+    superseded version is not silently read through current admission gates.
+    Missing source dates fail closed, even when ``published_at`` is populated.
+    """
+    versions = KnowledgeDocumentVersion.objects.using(
+        database_alias or knowledge_database_alias()
+    ).filter(
+        document__tenant_key=tenant_key, document__corpus_id=corpus_id,
+        is_active=True, lifecycle=KnowledgeDocumentVersion.Lifecycle.PUBLISHED,
+        mechanical_acceptance=AcceptanceStatus.ACCEPTED,
+        retrieval_acceptance=AcceptanceStatus.ACCEPTED,
+        answer_acceptance=AcceptanceStatus.ACCEPTED,
+        source_metadata__has_key="official_published_at",
+    )
+    if ticker:
+        versions = versions.filter(document__ticker=ticker.upper())
+    if version_ids is not None:
+        versions = versions.filter(version_id__in=tuple(version_ids))
+    return {
+        version_id: official_publication_date(metadata).isoformat()
+        for version_id, metadata in versions.values_list("version_id", "source_metadata")
+        if publication_within_cutoff(metadata, cutoff)
+    }
 
 
 def _fold_text(value: str) -> str:
@@ -75,6 +104,15 @@ class DjangoKnowledgeSearchRepository:
 
     def __init__(self, *, database_alias: str | None = None):
         self.database_alias = database_alias or knowledge_database_alias()
+
+    def source_publications(self, filters: RetrievalFilter, version_ids) -> dict[str, str]:
+        if filters.knowledge_as_of is None:
+            return {}
+        return source_versions_within_cutoff(
+            tenant_key=filters.tenant_key, corpus_id=filters.corpus_id,
+            ticker=filters.ticker, cutoff=filters.knowledge_as_of,
+            database_alias=self.database_alias, version_ids=version_ids,
+        )
 
     def search_text(
         self,
@@ -236,6 +274,12 @@ class DjangoKnowledgeSearchRepository:
             queryset = queryset.filter(version__document__consolidated=filters.consolidated)
         if filters.section_types:
             queryset = queryset.filter(section_type__in=filters.section_types)
+        if filters.knowledge_as_of is not None:
+            queryset = queryset.filter(version__version_id__in=source_versions_within_cutoff(
+                tenant_key=filters.tenant_key, corpus_id=filters.corpus_id,
+                ticker=filters.ticker, cutoff=filters.knowledge_as_of,
+                database_alias=alias,
+            ))
         return queryset
 
     @staticmethod
@@ -257,7 +301,10 @@ class DjangoKnowledgeSearchRepository:
             rank=float(getattr(chunk, "rank", 0.0) or 0.0),
             source_uri=version.source_uri,
             source_file=version.source_file,
-            metadata=chunk.metadata,
+            metadata={
+                **(chunk.metadata or {}),
+                "official_published_at": (version.source_metadata or {}).get("official_published_at"),
+            },
         )
 
 

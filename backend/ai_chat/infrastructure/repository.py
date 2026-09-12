@@ -6,6 +6,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import Count
 from django.utils import timezone
 
+from ai_chat.application.intent_state import build_intent_context, sanitize_intent_context
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest
 from ai_chat.models import ChatConversation, ChatEvent, ChatEvidence, ChatTurn, ChatUsageLedger
 
@@ -138,13 +139,37 @@ class ChatTurnRepository:
             locked.save(update_fields=["status", "updated_at"])
         return locked
 
+    @transaction.atomic
+    def save_intent_context(self, turn: ChatTurn, intent: dict) -> ChatTurn:
+        """Persist understood request slots before retrieval, independently of its outcome."""
+        locked = ChatTurn.objects.select_for_update().get(
+            id=turn.id,
+            tenant_key=turn.tenant_key,
+            principal_id=turn.principal_id,
+            conversation_id=turn.conversation_id,
+        )
+        if locked.status in {
+            ChatTurn.Status.CANCEL_REQUESTED, ChatTurn.Status.CANCELLED,
+            ChatTurn.Status.COMPLETED, ChatTurn.Status.FAILED,
+        }:
+            return locked
+        if locked.status != ChatTurn.Status.RUNNING:
+            raise InvalidTurnTransition(
+                f"cannot save intent for turn {turn.id} from status {locked.status}"
+            )
+        safe_intent = sanitize_intent_context(intent)
+        safe_intent["source_turn_id"] = str(locked.id)
+        locked.request_payload = {**(locked.request_payload or {}), "intent_context": safe_intent}
+        locked.save(update_fields=["request_payload", "updated_at"])
+        return locked
+
     def conversation_context(self, turn: ChatTurn) -> dict[str, object]:
         previous = (
             ChatTurn.objects.filter(
                 conversation_id=turn.conversation_id,
                 tenant_key=turn.tenant_key,
                 principal_id=turn.principal_id,
-                status=ChatTurn.Status.COMPLETED,
+                status__in={ChatTurn.Status.COMPLETED, ChatTurn.Status.FAILED},
             )
             .exclude(id=turn.id)
             .filter(created_at__lt=turn.created_at)
@@ -152,25 +177,43 @@ class ChatTurnRepository:
             .order_by("-created_at")[:8]
         )
         for item in previous:
-            answer_state = (item.answer_payload or {}).get("state")
-            if answer_state not in {"full", "conditional", "partial"}:
-                continue
             payload = item.request_payload or {}
-            ticker = payload.get("ticker")
-            receipts = list(item.evidence.all())
+            intent = sanitize_intent_context(payload.get("intent_context"))
+            # Existing turns need no data migration. Their explicit request is
+            # still safe context; values are never reconstructed from answers.
+            if not intent and item.status == ChatTurn.Status.COMPLETED:
+                intent = build_intent_context(TurnRequest(
+                    text=item.input_text,
+                    idempotency_key=item.idempotency_key,
+                    ticker=payload.get("ticker"),
+                    known_as_of=payload.get("known_as_of"),
+                ), source_turn_id=str(item.id))
+            if not intent:
+                continue
+            answer_state = (item.answer_payload or {}).get("state")
+            receipts = [receipt for receipt in item.evidence.all() if receipt.accepted] if answer_state in {"full", "conditional", "partial"} else []
+            ticker = intent.get("ticker") or payload.get("ticker")
             if not ticker:
-                for receipt in receipts:
-                    candidate = (receipt.metadata or {}).get("ticker")
-                    if candidate:
-                        ticker = candidate
-                        break
-            if ticker or receipts:
-                return {
-                    "ticker": str(ticker).upper() if ticker else None,
-                    "capability_id": item.capability,
-                    "source_turn_id": str(item.id),
-                    "claims": list((item.answer_payload or {}).get("claims") or ()),
-                    "evidence": [
+                ticker = next(((receipt.metadata or {}).get("ticker") for receipt in receipts if (receipt.metadata or {}).get("ticker")), None)
+            if ticker:
+                intent["ticker"] = str(ticker).upper()
+            accepted_ids = {receipt.evidence_id for receipt in receipts}
+            claims = [
+                dict(claim) for claim in (item.answer_payload or {}).get("claims", ())
+                if isinstance(claim, dict)
+                and claim.get("verification_status") == "verified"
+                and isinstance(claim.get("evidence_ids"), (list, tuple))
+                and claim["evidence_ids"]
+                and all(isinstance(value, str) for value in claim["evidence_ids"])
+                and set(claim["evidence_ids"]).issubset(accepted_ids)
+            ]
+            return {
+                "ticker": str(ticker).upper() if ticker else None,
+                "capability_id": item.capability,
+                "source_turn_id": str(item.id),
+                "intent_context": intent,
+                "claims": claims,
+                "evidence": [
                         {
                             "evidence_id": receipt.evidence_id,
                             "source_type": receipt.source_type,
@@ -179,9 +222,8 @@ class ChatTurnRepository:
                             "metadata": dict(receipt.metadata or {}),
                         }
                         for receipt in receipts
-                        if receipt.accepted
-                    ],
-                }
+                ],
+            }
         return {}
 
     @transaction.atomic

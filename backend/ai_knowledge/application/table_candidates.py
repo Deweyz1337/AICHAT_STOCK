@@ -15,6 +15,7 @@ from ai_knowledge.application.typed_tables import (
     TypedValueStatus,
 )
 from ai_knowledge.domain.financial_vocabulary import fold_financial_text
+from ai_knowledge.application.source_temporal import column_matches_period_kind
 
 
 TABLE_CANDIDATE_BUILDER_VERSION = "hierarchical-table-candidates/v2"
@@ -149,6 +150,10 @@ def _path_match_score(
                     (),
                 ),
             )
+            if dimension == "period_kind":
+                if column_matches_period_kind(path, constraint.value):
+                    hits.append(3.0)
+                continue
             if dimension == "row_role" and folded_constraint == "total":
                 leaf = folded_path[-1].strip() if folded_path else ""
                 if leaf in {"cong", "tong", "tong cong", "total"}:
@@ -278,6 +283,47 @@ def contextual_row_path(
     return (*tuple(reversed(ancestors)), *cell.row_path)
 
 
+def _canonical_label(value: str) -> str:
+    """Ignore statement numbering and footnote markers, not financial qualifiers."""
+    value = re.sub(r"\s*\((?:\*+|\d+[a-z]?)\)\s*$", "", value, flags=re.I)
+    value = re.sub(r"^\s*(?:\d+[.)]?|[IVX]+[.)])\s+", "", value)
+    return _fold(value)
+
+
+def _canonical_metric_match(
+    table: TypedFinancialTable,
+    cell: TypedFinancialCell,
+    constraints: tuple[QueryConstraint, ...],
+) -> tuple[float, bool, tuple[str, ...]]:
+    """Bind named metrics to complete source labels or a proven table total.
+
+    Bidirectional substring matching can turn cash equivalents into cash and
+    cash equivalents. A generic total is meaningful only with its own table
+    title and an unambiguous terminal total row; a neighbouring subtotal or a
+    total in an unrelated note does not inherit the requested metric.
+    """
+    if not constraints:
+        return 0.0, True, ()
+    aliases = {_canonical_label(item.value) for item in constraints if item.value}
+    path = contextual_row_path(table, cell)
+    leaf = _canonical_label(path[-1]) if path else ""
+    match = leaf in aliases or _canonical_label(" ".join(path)) in aliases
+    if not match and len(path) == 1 and leaf in {"cong", "tong", "tong cong", "total"}:
+        title = _canonical_label(table.table_title or table.note_title)
+        total_rows = {
+            item.row_index for item in table.cells
+            if item.row_path and _canonical_label(item.row_path[-1])
+            in {"cong", "tong", "tong cong", "total"}
+        }
+        final_row = max((item.row_index for item in table.cells), default=-1)
+        match = title in aliases and total_rows == {cell.row_index} and cell.row_index == final_row
+    return (
+        3.0 if match else 0.0,
+        match or not any(item.required for item in constraints),
+        ("canonical_metric",) if match else (),
+    )
+
+
 @dataclass(frozen=True)
 class TableCandidate:
     table: TypedFinancialTable
@@ -346,6 +392,15 @@ class HierarchicalTableCandidateBuilder:
             for cell in table.cells:
                 if cell.status in _INELIGIBLE_STATUSES:
                     continue
+                canonical_constraints = tuple(
+                    constraint for constraint in plan.row_dimensions
+                    if constraint.dimension == "canonical_metric"
+                )
+                canonical_score, canonical_required, canonical_dimensions = (
+                    _canonical_metric_match(table, cell, canonical_constraints)
+                )
+                if not canonical_required:
+                    continue
                 status_constraints = tuple(
                     constraint
                     for constraint in (
@@ -400,6 +455,7 @@ class HierarchicalTableCandidateBuilder:
                             "value_status",
                             "hierarchical_row",
                             "hierarchical_column",
+                            "canonical_metric",
                         }:
                             continue
                         key = (constraint.dimension, constraint.value)
@@ -458,7 +514,7 @@ class HierarchicalTableCandidateBuilder:
                         constraint
                         for constraint in plan.row_dimensions
                         if constraint.dimension
-                        not in {*table_context_dimensions, "value_status"}
+                        not in {*table_context_dimensions, "value_status", "canonical_metric"}
                     )
                     (
                         row_score,
@@ -494,6 +550,8 @@ class HierarchicalTableCandidateBuilder:
                         cell.column_path,
                         path_column_constraints,
                     )
+                row_score += canonical_score
+                row_dimensions += canonical_dimensions
                 if position_constraints:
                     position_values = {
                         constraint.value for constraint in position_constraints

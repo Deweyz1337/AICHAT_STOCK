@@ -60,6 +60,9 @@ class FixtureState:
 
 
 class FixtureFinancialRepository:
+    # The production resolver gets its symbols from the financial port. Keep
+    # the fixture's explicit test universe equally authoritative.
+    ticker_universe = {"ACB", "FPT", "HPG", "MBB", "SSI", "TCB", "VCB", "VNM", "XXX", "ZZZ"}
     values: dict[str, tuple[str, str, str, str]] = {
         "roe": ("ROE", "15.2", "%" , "ratio"),
         "roa": ("ROA", "2.1", "%", "ratio"),
@@ -124,7 +127,7 @@ class FixtureFinancialRepository:
                 keys.extend(["investing_cash_flow", "financing_cash_flow"])
         return list(dict.fromkeys(keys)), []
 
-    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict[str, Any]:
+    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str, *, knowledge_as_of=None, scope=None, period_kind=None) -> dict[str, Any]:
         if ticker in self.state.missing_tickers:
             return {"facts": [], "missing_metrics": metric_keys, "period_resolution": {"fallback_applied": False}}
         if as_of <= "2024-06-30":
@@ -144,6 +147,9 @@ class FixtureFinancialRepository:
                 "year": fact_year,
                 "period": fact_period,
                 "source": "fixture.structured",
+                "scope": scope or "consolidated",
+                "period_kind": period_kind or "annual",
+                "official_published_at": f"{fact_year + 1}-02-01",
             })
         return {
             "facts": facts,
@@ -221,7 +227,7 @@ class FixtureFactorRankingRepository:
 
 
 class FailingFinancialRepository(FixtureFinancialRepository):
-    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict[str, Any]:
+    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str, **constraints) -> dict[str, Any]:
         raise RuntimeError("fixture_repository_failure")
 
 

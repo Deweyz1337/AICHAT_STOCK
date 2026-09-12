@@ -52,7 +52,7 @@ class _Document:
             "full",
             "R2 document answer",
             "document_explanation",
-            ({"ticker": "FPT", "metric": "total_assets", "period": "2025-12-31", "unit": "VND"},),
+            ({"ticker": "FPT", "metric": "total_assets", "value": "1000000", "period": "2025-12-31", "unit": "VND"},),
             (EvidenceReceipt(
                 "doc:p0",
                 "document",
@@ -132,12 +132,15 @@ class ResultAwareFallbackTests(SimpleTestCase):
         )
         turn = service.run(AUTH, _Turn())
         self.assertFalse(hasattr(turn, "failure"))
-        self.assertEqual(turn.answer.text, "R2 document answer")
+        self.assertEqual(turn.answer.state, "full")
+        self.assertEqual(turn.answer.claims[0]["value"], "1000000")
+        self.assertIn("2025-12-31", turn.answer.text)
+        self.assertNotIn("R2 document answer", turn.answer.text)
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R1", "R2"])
         self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R1", "R2"])
         self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R1", "R2"])
         self.assertEqual(turn.answer.routing_metadata["answering_routes"], ["R2"])
-        self.assertEqual(turn.answer.routing_metadata["plan_version"], "coverage-first-v2")
+        self.assertEqual(turn.answer.routing_metadata["plan_version"], "request-execution/v3")
         self.assertEqual(turn.answer.routing_metadata["fallback_from"]["state"], "insufficient")
         self.assertEqual(document.answer_calls, 1)
 

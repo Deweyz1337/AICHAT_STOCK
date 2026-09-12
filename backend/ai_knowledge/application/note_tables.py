@@ -58,7 +58,7 @@ def _parse_row(line: str) -> tuple[str, ...]:
 
 
 def _is_separator_row(row: tuple[str, ...]) -> bool:
-    return bool(row) and all(not cell or _TABLE_SEPARATOR_CELL_RE.fullmatch(cell) for cell in row)
+    return any(cell for cell in row) and all(not cell or _TABLE_SEPARATOR_CELL_RE.fullmatch(cell) for cell in row)
 
 
 def _canonical_heading(value: str) -> str:
@@ -79,6 +79,8 @@ _FAMILY_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
         "loans_and_credit_quality",
         (
             "CHO VAY KHACH HANG",
+            "CAC KHOAN CHO VAY",
+            "CHO VAY HOAT DONG KY QUY",
             "CHO VAY GIAO DICH KY QUY",
             "DU NO CHO VAY",
             "LOAN TO CUSTOMER",

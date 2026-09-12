@@ -286,6 +286,7 @@ class SemanticPlannerServiceTests(SimpleTestCase):
                 {"fallback_low_confidence", "fallback_error"},
             )
             if semantic.error:
+                self.assertIn("dùng luồng dự phòng", turn.answer.text)
                 self.assertEqual(
                     turn.answer.routing_metadata["semantic_planner"]["error_type"],
                     "TimeoutError",

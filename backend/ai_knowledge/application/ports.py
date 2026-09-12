@@ -24,6 +24,8 @@ class RetrievalFilter:
     period_end_from: date | None = None
     period_end_to: date | None = None
     latest_period_only: bool = False
+    # Official source publication/version cutoff, not the internal ingest time.
+    knowledge_as_of: date | None = None
 
 
 @dataclass(frozen=True)

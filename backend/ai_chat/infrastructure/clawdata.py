@@ -4,7 +4,7 @@ from django.db import transaction
 
 from ai_chat.domain.intent import narrow_metric_obligations
 from clawdata.factor_ic_queries import fetch_factor_ic_summary
-from clawdata.financial_facts import fetch_financial_facts, resolve_metric_keys
+from clawdata.financial_facts import METRICS, fetch_financial_facts, resolve_metric_keys
 from clawdata.chat_macro_facts import fetch_macro_series_snapshot
 from clawdata.chat_market_facts import fetch_market_daily_summary
 from clawdata.chat_extended_facts import (
@@ -24,10 +24,26 @@ class ClawdataFinancialRepository:
     def resolve_metric_keys(self, text: str) -> tuple[list[str], list[str]]:
         return resolve_metric_keys(None, user_message=text)
 
-    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict:
+    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str, *, knowledge_as_of: str | None = None, scope: str | None = None, period_kind: str | None = None) -> dict:
+        duration_requested = period_kind and any(metric.key in metric_keys and metric.statement_type in {"income_statement", "cash_flow"} for metric in METRICS)
+        if knowledge_as_of is not None or scope is not None or duration_requested:
+            # The governed CLAW port does not expose official publication
+            # versions or a statement-scope selector. Do not ignore either.
+            return {
+                "ok": False, "ticker": ticker.upper(), "facts": [],
+                "missing_metrics": list(metric_keys),
+                "error": "source_constraints_unsupported",
+                "knowledge_as_of": knowledge_as_of, "scope": scope,
+                "period_kind": period_kind,
+            }
         return fetch_financial_facts(ticker, metric_keys, as_of)
 
     def probe_coverage(self, obligation) -> bool:
+        requirements = getattr(obligation, "requirements", None)
+        if requirements is not None:
+            if requirements.knowledge_as_of is not None or requirements.requested_scope is not None or requirements.unresolved or (requirements.period_kind and any(metric.key in requirements.metric_keys and metric.statement_type in {"income_statement", "cash_flow"} for metric in METRICS)):
+                return False
+            return bool(requirements.metric_keys)
         query = str(getattr(obligation, "query_text", "") or "")
         metrics, _unknown = resolve_metric_keys(
             None,

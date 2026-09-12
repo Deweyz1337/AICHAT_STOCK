@@ -9,13 +9,20 @@ from ai_chat.application.catalog import get_capability
 from ai_chat.application.business_semantics import policy_for_concept, resolve_business_concept
 from ai_chat.application.qualitative_documents import qualitative_route_markers, is_supported_qualitative_request
 from ai_chat.application.relationship_roles import is_role_lookup_query, resolve_relationship_role
+from ai_chat.application.education import looks_like_education_request, resolve_education
 from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionStep, Obligation, RouteId, TurnRequest
 from ai_chat.domain.intent import is_valuation_snapshot_request
+from clawdata.financial_facts import resolve_metric_keys
 
 DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "bao cao tai chinh", "bctc", "financial statements", "notes to")
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
 DOCUMENT_QUALITATIVE_MARKERS = qualitative_route_markers()
 _TICKER_RE = re.compile(r"(?<!\w)([A-Za-z]{2,5})(?!\w)")
+_NON_ISSUER_SYMBOLS = frozenset({
+    "HOSE", "HNX", "UPCOM", "VNINDEX", "BCTC", "ROE", "ROA", "EPS", "EBIT",
+    "EBITDA", "NIM", "NPL", "FVTPL", "OCI", "CEO", "CFO", "USD", "VND",
+    "GDP", "CPI", "ETF", "NAV", "YTD", "FY", "PDF", "CAPEX", "OCF", "FCF",
+})
 
 
 def _fold(value: str) -> str:
@@ -24,20 +31,46 @@ def _fold(value: str) -> str:
 
 
 class InputNormalizer:
-    def __init__(self, universe: Callable[[], set[str]] | set[str] | None = None, *, legacy_uppercase: bool = False):
+    def __init__(self, universe: Callable[[], set[str]] | set[str] | None = None, *, legacy_uppercase: bool = False, preserve_uncovered: bool = False):
         # Production must inject the live company universe.  An empty fallback
         # intentionally resolves only explicit request.ticker values and does
         # not guess lowercase words from a hardcoded symbol list.
         self._universe = universe or ()
         self._legacy_uppercase = legacy_uppercase
+        self._preserve_uncovered = preserve_uncovered
 
     def text(self, value: str) -> str:
         return " ".join(str(value or "").strip().split())
 
     def tickers(self, value: str) -> tuple[str, ...]:
-        matches = tuple(dict.fromkeys(m.group(1) for m in _TICKER_RE.finditer(self.text(value))))
+        text = self.text(value)
+        uncovered = set()
+        if self._preserve_uncovered:
+            for match in _TICKER_RE.finditer(text):
+                token = match.group(1)
+                prefix = _fold(text[:match.start()])
+                suffix = _fold(text[match.end():])
+                explicit_position = (
+                    match.start() == 0 and not text.isupper()
+                    or re.search(r"\b(?:cua|ma|phieu|ctck|ty)\s+$", prefix)
+                    or re.search(r"(?:,|\bva)\s*$", prefix)
+                    or re.match(r"\s*(?:,|va\b)", suffix)
+                )
+                if token.isupper() and len(token) == 3 and explicit_position:
+                    uncovered.add(token)
+        matches = tuple(dict.fromkeys(
+            m.group(1) for m in _TICKER_RE.finditer(text)
+            # TRA is a valid symbol, but the verb phrase "tra cứu" is not an
+            # issuer mention. Filter the occurrence, never the whole symbol.
+            if not (m.group(1).casefold() == "tra" and re.match(r"\s+(?:cứu|cuu)\b", text[m.end():], re.IGNORECASE))
+        ))
         universe = self._known_universe()
-        return tuple(token.upper() for token in matches if token.upper() in universe or (self._legacy_uppercase and token.isupper()))
+        return tuple(dict.fromkeys(token.upper() for token in matches
+            if token.upper() not in _NON_ISSUER_SYMBOLS and (
+                token.upper() in universe or (self._legacy_uppercase and token.isupper())
+                # Retain explicitly written symbol candidates as requested
+                # entities, not as proof that a company or its data exists.
+                or token in uncovered)))
 
     def _known_universe(self) -> set[str]:
         try:
@@ -50,12 +83,12 @@ class InputNormalizer:
 
 
 class EntityResolver:
-    def __init__(self, universe: Callable[[], set[str]] | set[str] | None = None, *, legacy_uppercase: bool = False):
-        self.normalizer = InputNormalizer(universe, legacy_uppercase=legacy_uppercase)
+    def __init__(self, universe: Callable[[], set[str]] | set[str] | None = None, *, legacy_uppercase: bool = False, preserve_uncovered: bool = False):
+        self.normalizer = InputNormalizer(universe, legacy_uppercase=legacy_uppercase, preserve_uncovered=preserve_uncovered)
 
     def resolve_tickers(self, text: str, explicit: str | None = None) -> tuple[str, ...]:
         values = ((explicit,) if explicit else ()) + self.normalizer.tickers(text)
-        return tuple(dict.fromkeys(str(value).upper() for value in values if value))
+        return tuple(dict.fromkeys(str(value).upper() for value in values if value and str(value).upper() not in _NON_ISSUER_SYMBOLS))
 
 
 class ObligationCompiler:
@@ -65,10 +98,13 @@ class ObligationCompiler:
         relation_predicates = self._relationship_predicates(lowered)
         if not relation_predicates:
             relation_predicates = self._context_relationship_predicates(request)
-        if not relation_predicates and any(
+        curated_education = bool(looks_like_education_request(text) and resolve_education(text, request.locale).topic_ids)
+        if not relation_predicates and (curated_education or any(
             token in lowered for token in ("la gi", "what is", "define", "dinh nghia")
-        ):
+        )):
             obligations.append(Obligation("education-1", "education", concept_id=self._concept(lowered), operation="define", query_text=text))
+            if curated_education and not tickers and not self._looks_document(lowered):
+                return tuple(obligations)
         corporate = any(token in lowered for token in ("co tuc", "cổ tức", "corporate action", "chia co tuc", "quyen mua", "phat hanh"))
         if corporate:
             actions = ("cash_dividend", "stock_dividend") if any(token in lowered for token in ("co tuc", "cổ tức")) else ()
@@ -81,6 +117,14 @@ class ObligationCompiler:
         document_obligation = self._looks_document(lowered) and (
             policy is None or policy.document_answer_supported
         )
+        margin_fact = (
+            resolve_metric_keys(None, user_message=text)[0] == ["margin_lending"]
+            and not is_supported_qualitative_request(text)
+            and not any(cue in lowered for cue in ("gia tri hop ly", "fair value", "chinh sach", "tai san dam bao", "tai san bao dam"))
+        )
+        if margin_fact:
+            concept = "margin_lending"
+            document_obligation = False
         if not corporate and relation_predicates:
             operation = self._relationship_operation(lowered, relation_predicates)
             obligations.append(Obligation(
@@ -95,7 +139,7 @@ class ObligationCompiler:
                 query_text=text,
                 relation_predicates=relation_predicates,
             ))
-        elif not corporate and self._looks_structured(lowered) and not document_obligation:
+        elif not corporate and (margin_fact or self._looks_structured(lowered)) and not document_obligation:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, concept_id=concept, evidence_requirement="structured", query_text=text))
         if (
             document_obligation and not relation_predicates
@@ -362,6 +406,25 @@ class AutomaticRoutePlanner:
         if request.capability_id:
             descriptor = get_capability(request.capability_id)
             route_id = descriptor.release_train if descriptor else "R1"
+            if obligations_override and request.capability_id in {
+                "document_explanation", "financial_fact", "financial_ratio", "cash_flow", "comparison",
+            }:
+                obligations = tuple(item for item in obligations_override if item.kind != "education")
+                candidates = tuple(
+                    CandidateRoute(item.obligation_id, route_id, request.capability_id, "unknown", 0.9, "explicit_capability")
+                    for item in obligations
+                )
+                if route_id == "R2":
+                    candidates = tuple(
+                        next((candidate for candidate in self.coverage.candidates(item) if candidate.route_id == "R2"), fallback)
+                        for item, fallback in zip(obligations, candidates)
+                    )
+                plan = ExecutionPlan(
+                    "request-execution/v3", "explicit_debug", obligations,
+                    tuple(ExecutionStep(f"step-{index}", item.obligation_id, route_id, request.capability_id) for index, item in enumerate(obligations, 1)),
+                    candidates, confidence=0.9, corpus_snapshot=self.coverage.corpus_snapshot,
+                )
+                return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", not has_ticker, plan)
             if request.capability_id == "document_explanation":
                 obligations = self.compiler.compile(request, tickers=self.entities.resolve_tickers(request.text, request.ticker))
                 document = next((item for item in obligations if item.kind == "document_fact"), Obligation("document-1", "document_fact", self.entities.resolve_tickers(request.text, request.ticker), operation="coordinate", evidence_requirement="document"))

@@ -290,7 +290,7 @@ def _explicit_table_title_terms(
             if (
                 not re.match(note_prefix, title)
                 and re.search(
-                    r"\b(?:cong hai|gia tri|so lieu)\b",
+                    r"\b(?:cong hai|gia tri|so lieu|doanh thu thuan|giam tru|la bao nhieu|cho biet)\b",
                     title,
                 )
             ):
@@ -971,7 +971,7 @@ class FinancialQueryPlannerV2:
             consolidated = True
         elif (
             "bao cao rieng" in folded
-            or "bctc rieng le" in folded
+            or "bctc rieng" in folded
             or "bao cao tai chinh rieng le" in folded
         ):
             consolidated = False

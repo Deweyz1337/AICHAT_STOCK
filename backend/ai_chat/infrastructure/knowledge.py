@@ -7,7 +7,7 @@ from datetime import date, datetime
 
 from django.conf import settings
 
-from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
+from ai_chat.domain.contracts import Answer, AnswerRequirements, AuthorizationContext, EvidenceReceipt, Obligation
 from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_knowledge.application.answering import FinancialNoteAnswerComposerV1
 from ai_knowledge.application.cell_evidence import extract_table_cell_evidence
@@ -20,11 +20,13 @@ from ai_knowledge.application.lexical_reranking import (
 from ai_knowledge.application.note_query_planner import FinancialNoteQueryPlannerV1
 from ai_knowledge.application.note_tables import FinancialNoteTable
 from ai_knowledge.application.ports import RetrievalFilter
+from ai_knowledge.application.source_temporal import column_matches_period_kind, publication_within_cutoff
 from ai_knowledge.application.grounded_generation import GroundedAnswerRenderer
 from ai_knowledge.application.query_planner_v2 import FinancialQueryPlannerV2
 from ai_knowledge.application.coordinate_resolver import (
     FinancialCoordinateResolver,
 )
+from ai_knowledge.application.financial_coordinates import ResolutionStatus
 from ai_knowledge.application.table_candidates import (
     HierarchicalTableCandidateBuilder,
     candidate_table_families,
@@ -39,6 +41,7 @@ from ai_knowledge.application.typed_query import (
     QueryPlanningContext,
 )
 from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter, is_qualitative_request
+from ai_chat.infrastructure.canonical_retrieval import canonical_table_plan
 from ai_knowledge.application.verified_claims import VerifiedClaimLedger
 from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
 from clawdata.financial_facts import resolve_metric_keys as resolve_financial_metric_keys
@@ -209,11 +212,66 @@ def _requested_consolidation(text: str) -> bool | None:
         return True
     if (
         "bao cao rieng" in folded
-        or "bctc rieng le" in folded
+        or "bctc rieng" in folded
         or "bao cao tai chinh rieng le" in folded
     ):
         return False
     return None
+
+
+def _obligation_requirements(obligation: Obligation) -> AnswerRequirements:
+    if obligation.requirements is not None:
+        return obligation.requirements
+    raw = str(obligation.period or "")
+    period = None
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%Y"):
+        try:
+            period = datetime.strptime(raw, fmt).date()
+            if fmt == "%Y":
+                period = date(period.year, 12, 31)
+            break
+        except ValueError:
+            continue
+    return AnswerRequirements(requested_period=period, operation=obligation.operation)
+
+
+def _canonical_periods(requirements: AnswerRequirements) -> tuple[str, ...]:
+    periods = requirements.requested_periods
+    if not periods and requirements.requested_period is not None:
+        periods = (requirements.requested_period,)
+    if not periods and requirements.operation in {"comparison", "period_comparison"}:
+        periods = tuple(value for value in (
+            requirements.requested_period_from, requirements.requested_period_to
+        ) if value is not None)
+    return tuple(dict.fromkeys(value.isoformat() for value in periods))
+
+
+def _qualitative_path(text, obligation=None):
+    requirements = getattr(obligation, "requirements", None)
+    if requirements is not None:
+        if requirements.metric_keys:
+            return False
+        if requirements.qualitative_concept:
+            return True
+    return is_qualitative_request(text)
+
+
+def _canonical_filter(requirements, *, ticker, auth, corpus_id, section_types=()):
+    periods = _canonical_periods(requirements)
+    cutoff = date.fromisoformat(requirements.knowledge_as_of) if requirements.knowledge_as_of else None
+    qualitative = not section_types
+    exact_document_period = date.fromisoformat(periods[0]) if qualitative and len(periods) == 1 else None
+    return RetrievalFilter(
+        tenant_key=auth.tenant_key, corpus_id=corpus_id, ticker=ticker,
+        # A canonical observation date is a cell constraint. A later admitted
+        # document may contain that cell; its official date is checked separately.
+        period_end=exact_document_period,
+        period_end_from=(None if exact_document_period else min(date.fromisoformat(value) for value in periods) if periods else requirements.requested_period_from),
+        period_end_to=(requirements.requested_period_to if qualitative and not exact_document_period else None),
+        consolidated=(requirements.requested_scope == "consolidated" if requirements.requested_scope is not None else None),
+        answer_eligible_only=True, section_types=section_types,
+        knowledge_as_of=cutoff,
+    )
 
 
 class DjangoFinancialNoteKnowledgeRepository:
@@ -281,7 +339,10 @@ class DjangoFinancialNoteKnowledgeRepository:
         *,
         ticker: str,
         auth: AuthorizationContext,
+        obligation: Obligation | None = None,
     ) -> Answer | None:
+        if obligation is not None:
+            return Answer("review_required", "Adapter tài liệu V1 chưa hỗ trợ đầy đủ hợp đồng yêu cầu chuẩn.", "document_explanation", degradation="canonical_requirements_unsupported_v1")
         plan = self.planner.plan(text)
         requested_period = _requested_period(text)
         rows = []
@@ -409,18 +470,78 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         self.renderer = renderer or GroundedAnswerRenderer()
         self.qualitative = ExtractiveDocumentAdapter(self.repository, corpus_id=self.corpus_id)
 
+    def _canonical_plan_and_filter(self, text, ticker, auth, obligation):
+        requirements = _obligation_requirements(obligation)
+        canonical_ticker = (obligation.entities or (ticker,))[0]
+        plan = canonical_table_plan(
+            self.planner, text, ticker=canonical_ticker, locale=auth.locale,
+            requirements=requirements, periods=_canonical_periods(requirements),
+        )
+        filters = _canonical_filter(
+            requirements, ticker=plan.ticker, auth=auth, corpus_id=self.corpus_id,
+            # Canonical metrics also live in the primary financial statements.
+            # Keep family/cell constraints in the resolver; the section filter
+            # must not exclude those already accepted typed tables.
+            section_types=("financial_note_table", "balance_sheet", "income_statement", "cash_flow"),
+        )
+        return plan, filters
+
+    def _with_source_dates(self, answer, filters):
+        if filters.knowledge_as_of is None:
+            return answer
+        if not answer.evidence:
+            if answer.state == "insufficient" and answer.degradation in {"no_eligible_cells", "qualitative_no_evidence"}:
+                return replace(
+                    answer,
+                    text="Chưa tìm được nguồn có ngày công bố chính thức đủ điều kiện theo mốc yêu cầu; chưa thể phân biệt thiếu nguồn với thiếu metadata ngày công bố.",
+                    degradation="source_cutoff_unverifiable_or_unavailable",
+                )
+            return answer
+        read_dates = getattr(self.repository, "source_publications", None)
+        versions = tuple(dict.fromkeys(str(item.metadata.get("document_version_id") or "") for item in answer.evidence))
+        dates = read_dates(filters, versions) if callable(read_dates) else {}
+        if not all(version and publication_within_cutoff({"official_published_at": dates.get(version)}, filters.knowledge_as_of) for version in versions):
+            return Answer(
+                "insufficient", "Chưa xác minh được ngày công bố chính thức của mọi nguồn theo mốc yêu cầu.",
+                "document_explanation", degradation="source_cutoff_unverifiable",
+            )
+        return replace(answer, evidence=tuple(replace(
+            item, metadata={**item.metadata, "official_published_at": dates[item.metadata["document_version_id"]]},
+        ) for item in answer.evidence))
+
+    @staticmethod
+    def _with_period_basis(answer, obligation):
+        requirements = getattr(obligation, "requirements", None)
+        kind = getattr(requirements, "period_kind", None)
+        if kind not in {"quarter", "year_to_date", "annual"}:
+            return answer
+        # The annotation records an observed column property, not a copy of
+        # the request. A missing/contradictory source column remains unverified.
+        evidence = tuple(replace(receipt, metadata={**receipt.metadata, "period_kind": kind})
+            if isinstance(receipt.metadata.get("column_path"), (list, tuple))
+            and column_matches_period_kind(receipt.metadata["column_path"], kind)
+            else receipt for receipt in answer.evidence)
+        return replace(answer, evidence=evidence)
+
     def answer(
         self,
         text: str,
         *,
         ticker: str,
         auth: AuthorizationContext,
+        obligation: Obligation | None = None,
     ) -> Answer:
         # Qualitative/list/entity facts live in page chunks rather than typed
         # financial tables. Dispatch them first, while retaining the existing
         # numeric coordinate path unchanged.
-        if is_qualitative_request(text):
-            return self.qualitative.answer(text, ticker=ticker, auth=auth)
+        if _qualitative_path(text, obligation):
+            if obligation is None:
+                return self.qualitative.answer(text, ticker=ticker, auth=auth)
+            requirements = _obligation_requirements(obligation)
+            if requirements.unresolved:
+                return Answer("review_required", "Yêu cầu còn phần chưa được xác định để truy xuất.", "document_explanation", degradation="canonical_requirements_unresolved")
+            filters = _canonical_filter(requirements, ticker=(obligation.entities or (ticker,))[0], auth=auth, corpus_id=self.corpus_id)
+            return self._with_source_dates(self.qualitative.answer(text, ticker=filters.ticker, auth=auth, retrieval_filter=filters), filters)
         requested_report_type = _requested_report_type(text)
         requested_consolidation = _requested_consolidation(text)
         plan = self.planner.plan(
@@ -432,6 +553,12 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
                 locale=auth.locale,
             ),
         )
+        canonical_filters = None
+        if obligation is not None:
+            try:
+                plan, canonical_filters = self._canonical_plan_and_filter(text, ticker, auth, obligation)
+            except ValueError as error:
+                return Answer("review_required", "Ràng buộc yêu cầu chưa được adapter tài liệu hỗ trợ đầy đủ.", "document_explanation", degradation=str(error))
         if plan.clarification_required:
             grounded = self.renderer.render_clarification(plan)
             return self._answer(grounded)
@@ -470,6 +597,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
                 and not plan.explicit_table_title_terms
             ),
         )
+        if canonical_filters is not None:
+            filters = canonical_filters
         tables = self.repository.iter_typed_tables(
             filters,
             limit=50,
@@ -487,6 +616,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             FinancialOperation.AGGREGATION,
             FinancialOperation.TABLE_SUMMARY,
             FinancialOperation.SOURCE_TRACE,
+            FinancialOperation.MULTI_TABLE_COMPOSITION,
         }
         candidates = None
         if plan.operation in resolved_operations:
@@ -587,7 +717,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         )
         guard_failure = (
             _typed_claim_guard_failure(text, grounded.claims)
-            if grounded.state in {"full", "partial", "conditional"} and grounded.claims
+            if obligation is None and grounded.state in {"full", "partial", "conditional"} and grounded.claims
             else None
         )
         if guard_failure:
@@ -606,7 +736,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
                 ),
                 degradation=guard_failure,
             )
-        return self._answer(grounded)
+        return self._with_source_dates(self._with_period_basis(self._answer(grounded), obligation), filters)
 
     def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
         """Check published typed-table coverage without executing or composing claims."""
@@ -625,6 +755,27 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             query = concept_terms.get(concept_id, "")
         if not query:
             return None
+        if getattr(obligation, "requirements", None) is not None:
+            auth = AuthorizationContext(tenant_key, "coverage-probe")
+            if _qualitative_path(query, obligation):
+                requirements = obligation.requirements
+                if requirements.unresolved:
+                    return False
+                filters = _canonical_filter(requirements, ticker=ticker, auth=auth, corpus_id=self.corpus_id)
+                search = getattr(self.repository, "search_text", None)
+                return bool(search(query, filters, limit=1)) if callable(search) else False
+            try:
+                planning, filters = self._canonical_plan_and_filter(query, ticker, auth, obligation)
+            except ValueError:
+                return False
+            if planning.clarification_required:
+                return False
+            tables = self.repository.iter_typed_tables(
+                filters, limit=50,
+                table_families=(() if planning.explicit_table_title_terms else candidate_table_families(planning.table_families)),
+                table_title_terms=planning.table_title_terms,
+            )
+            return self.resolver.resolve(planning, tables).status == ResolutionStatus.RESOLVED
         # Qualitative facts (board members, management, subsidiaries, ...)
         # are stored in searchable page chunks, not typed financial tables.
         # Sending them through the numeric table planner produces no table
@@ -697,6 +848,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             period_end=period_end,
             answer_eligible_only=True,
             section_types=("financial_note_table",),
+            consolidated=planning.consolidated if planning.consolidated is not None else _requested_consolidation(query),
+            report_type=planning.report_type or _requested_report_type(query),
         )
         primary_family = {
             "loans": "loans_and_credit_quality",

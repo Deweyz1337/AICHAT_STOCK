@@ -27,12 +27,22 @@ class TemporalIntent:
         return self.period_explicit
 
 
-_QUARTER_RE = re.compile(r"\b(?:quý|quy|q|quarter)\s*([1-4])\s*(?:năm|nam|of|year)?\s*(20\d{2})\b", re.IGNORECASE)
+_QUARTER_RE = re.compile(r"\b(?:quý|quy|q|quarter)\s*(IV|III|II|I|[1-4])\s*(?:[/\-]|năm|nam|of|year)?\s*(20\d{2})\b", re.IGNORECASE)
 _QUARTER_ZH_RE = re.compile(r"(20\d{2})\s*年\s*第?\s*([1-4])\s*(?:季度|季)", re.IGNORECASE)
 _YEAR_RE = re.compile(r"\b(?:năm|nam|year)\s*(20\d{2})\b", re.IGNORECASE)
 _YEAR_ZH_RE = re.compile(r"(20\d{2})\s*年", re.IGNORECASE)
 _DATE_DMY_RE = re.compile(r"\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b")
 _DATE_ISO_RE = re.compile(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b")
+_YTD_RE = re.compile(r"\b(?:lũy\s+kế|luỹ\s+kế|luy\s+ke)\s*(\d{1,2})\s*(?:tháng|thang)\s*(?:năm|nam)?\s*(20\d{2})\b", re.IGNORECASE)
+
+# A scope attaches to the report or legal entity. A request to return separate
+# values, or a standalone quarter, does not request standalone statements.
+_REPORT_SCOPE_RE = re.compile(
+    r"(?P<scope>hợp\s+nhất|hop\s+nhat|consolidated|riêng\s+lẻ|rieng\s+le|standalone|separate)\b"
+    r"|(?:bctc|báo\s+cáo(?:\s+tài\s+chính)?|bao\s+cao(?:\s+tai\s+chinh)?|phạm\s+vi|pham\s+vi)\s+(?P<report_scope>riêng|rieng)\b"
+    r"|^(?:còn\s+|con\s+)?(?P<terse_scope>riêng|rieng)\s*(?:[.?!]|$)",
+    re.IGNORECASE,
+)
 
 
 def _fold_text(value: str) -> str:
@@ -44,6 +54,59 @@ def _fold_text(value: str) -> str:
     )
 
 
+def reporting_scope_spans(text: str) -> tuple[tuple[int, int, str], ...]:
+    matches = []
+    for match in _REPORT_SCOPE_RE.finditer(text):
+        group = next(key for key in ("scope", "report_scope", "terse_scope") if match.group(key))
+        value = _fold_text(match.group(group))
+        # English "standalone quarter" describes duration rather than entity.
+        if value == "standalone" and re.match(r"\s+quarter\b", text[match.end():], re.IGNORECASE):
+            continue
+        matches.append((*match.span(group), "consolidated" if value in {"hop nhat", "consolidated"} else "separate"))
+    # Preserve paired shorthand: "tổng tài sản riêng và hợp nhất".
+    for match in re.finditer(r"\b(?:riêng|rieng)\b(?=\s+(?:và|va|hay|/)\s+(?:hợp\s+nhất|hop\s+nhat))", text, re.IGNORECASE):
+        matches.append((*match.span(), "separate"))
+    return tuple(sorted(set(matches)))
+
+
+def reporting_scopes(text: str) -> tuple[str, ...]:
+    return tuple(dict.fromkeys(scope for _, _, scope in reporting_scope_spans(text)))
+
+
+def _source_cutoff_spans(text: str) -> tuple[tuple[int, int, str], ...]:
+    folded = _fold_text(text)
+    dates = r"(?:\d{1,2}[/-]\d{1,2}[/-]20\d{2}|20\d{2}-\d{1,2}-\d{1,2})"
+    patterns = [rf"\b(?:cong bo|cong khai|published|disclosed)\s+(?:den|truoc|by|before)\s+(?:het\s+)?(?:ngay\s+)?(?P<date>{dates})"]
+    if re.search(r"\b(?:cong bo|cong khai|published|disclosed)\b", folded):
+        patterns.append(rf"\b(?:tai thoi diem|moc thong tin|as of)\s+(?:ngay\s+)?(?P<date>{dates})")
+    found = []
+    for pattern in patterns:
+        for match in re.finditer(pattern, folded):
+            raw = match.group("date")
+            try:
+                parts = re.split(r"[/-]", raw)
+                parsed = date(*map(int, parts if len(parts[0]) == 4 else reversed(parts)))
+            except ValueError:
+                continue
+            found.append((*match.span("date"), parsed.isoformat()))
+    return tuple(sorted(set(found)))
+
+
+def source_knowledge_cutoff(text: str, explicit: str | None = None) -> str | None:
+    """Keep the strictest explicit source horizon, independent of observations."""
+    values = [value for _, _, value in _source_cutoff_spans(text)]
+    if explicit:
+        values.append(explicit)
+    return min(values) if values else None
+
+
+def observation_text(text: str) -> str:
+    """Mask only source-horizon dates before extracting financial periods."""
+    for start, end, _ in reversed(_source_cutoff_spans(text)):
+        text = text[:start] + " " * (end - start) + text[end:]
+    return text
+
+
 def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> TemporalIntent:
     """Resolve the narrow period vocabulary R1 can represent safely.
 
@@ -52,7 +115,8 @@ def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> Tem
     therefore remain effective even when the API pins a later knowledge
     horizon for a reproducible evaluation.
     """
-    knowledge_as_of = explicit_as_of or date.today().isoformat()
+    knowledge_as_of = source_knowledge_cutoff(text, explicit_as_of) or date.today().isoformat()
+    text = observation_text(text)
     exact_dmy = _DATE_DMY_RE.search(text)
     if exact_dmy:
         day, month, year = map(int, exact_dmy.groups())
@@ -73,7 +137,9 @@ def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> Tem
             return TemporalIntent(requested_as_of, knowledge_as_of, True)
     quarter = _QUARTER_RE.search(text)
     if quarter:
-        value, year = int(quarter.group(1)), int(quarter.group(2))
+        token = quarter.group(1).upper()
+        value = int(token) if token.isdigit() else {"I": 1, "II": 2, "III": 3, "IV": 4}[token]
+        year = int(quarter.group(2))
         month = value * 3
         requested_as_of = date(year, month, calendar.monthrange(year, month)[1]).isoformat()
         return TemporalIntent(requested_as_of, knowledge_as_of, True)
@@ -83,6 +149,10 @@ def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> Tem
         month = value * 3
         requested_as_of = date(year, month, calendar.monthrange(year, month)[1]).isoformat()
         return TemporalIntent(requested_as_of, knowledge_as_of, True)
+    ytd = _YTD_RE.search(text)
+    if ytd and 1 <= int(ytd.group(1)) <= 12:
+        month, year = map(int, ytd.groups())
+        return TemporalIntent(date(year, month, calendar.monthrange(year, month)[1]).isoformat(), knowledge_as_of, True)
     year = _YEAR_RE.search(text)
     if year:
         requested_as_of = date(int(year.group(1)), 12, 31).isoformat()

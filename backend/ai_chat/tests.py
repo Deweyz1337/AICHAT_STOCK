@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from uuid import uuid4
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.core.cache import cache
 from asgiref.sync import async_to_sync
@@ -800,17 +801,19 @@ class DeterministicExecutorTests(SimpleTestCase):
 
 
 class AdmissionTests(SimpleTestCase):
-    def tearDown(self):
-        cache.clear()
-
     def test_per_principal_lease_is_fail_closed_and_released(self):
-        auth = AuthorizationContext(tenant_key="public", principal_id="guest:lease")
+        # The admission cache can be a separate Redis alias. Release every
+        # acquired lease instead of clearing the unrelated default cache.
+        auth = AuthorizationContext(tenant_key="public", principal_id=f"guest:lease:{uuid4().hex}")
         admission = DjangoCacheAdmission()
         first = admission.acquire(auth)
+        self.addCleanup(admission.release, auth, first or "")
         self.assertIsNotNone(first)
         self.assertIsNone(admission.acquire(auth))
         admission.release(auth, first or "")
-        self.assertIsNotNone(admission.acquire(auth))
+        second = admission.acquire(auth)
+        self.addCleanup(admission.release, auth, second or "")
+        self.assertIsNotNone(second)
 
 
 class RepositoryOwnershipTests(TestCase):

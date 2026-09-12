@@ -11,6 +11,8 @@ from django.conf import settings
 
 from ai_chat.models import LocalStructuredFinancialFact
 from ai_chat.domain.intent import narrow_metric_obligations
+from ai_knowledge.infrastructure.repository import source_versions_within_cutoff
+from ai_knowledge.application.source_temporal import column_matches_period_kind
 from clawdata.financial_facts import METRICS, FinancialMetric, resolve_metric_keys
 
 
@@ -54,6 +56,12 @@ def _metric_for_row(row_label: str, table_family: str) -> FinancialMetric | None
     matches: list[tuple[int, FinancialMetric]] = []
     for metric in METRICS:
         expected_family = _STATEMENT_FAMILY.get(metric.statement_type or "")
+        if table_family == "loans_and_credit_quality":
+            # Margin balances are disclosed in loan notes; don't project
+            # unrelated bank loans, advances or totals as margin lending.
+            if metric.key != "margin_lending":
+                continue
+            expected_family = "loans_and_credit_quality"
         if metric.source != "statement" or expected_family != table_family:
             continue
         for raw_alias in (metric.label, *metric.aliases):
@@ -126,7 +134,7 @@ def project_typed_contract(
     if not contract.get("searchable") or contract.get("validation_issues"):
         return []
     table_family = str(contract.get("table_family") or "")
-    if table_family not in set(_STATEMENT_FAMILY.values()):
+    if table_family not in {*_STATEMENT_FAMILY.values(), "loans_and_credit_quality"}:
         return []
     contract_unit = str(contract.get("unit") or "")
     contract_unit_folded = _fold(contract_unit)
@@ -136,6 +144,8 @@ def project_typed_contract(
     output: list[LocalStructuredFinancialFact] = []
     for cell in contract.get("cells") or ():
         if not isinstance(cell, dict) or not _cell_is_primary_value(cell):
+            continue
+        if table_family == "loans_and_credit_quality" and cell.get("measure") != "carrying_amount":
             continue
         confidence = Decimal(str(cell.get("confidence") or "0"))
         if confidence < Decimal("0.90"):
@@ -215,17 +225,30 @@ class LocalStructuredFinancialRepository:
         return resolve_metric_keys(None, user_message=text)
 
     def ticker_universe(self) -> set[str]:
-        return set(self._base().values_list("ticker", flat=True).distinct())
+        from ai_knowledge.models import KnowledgeDocument
+        # A recognized issuer need not already have a normalized financial
+        # cell. Keep issuer identity independent from R1 metric coverage.
+        issuers = KnowledgeDocument.objects.using(self.database_alias).filter(
+            tenant_key=self.tenant_key, corpus_id=self.corpus_id,
+            versions__is_active=True, versions__lifecycle="published",
+        ).values_list("ticker", flat=True).distinct()
+        return set(self._base().values_list("ticker", flat=True).distinct()) | set(issuers)
 
     def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
         query = str(getattr(obligation, "query_text", "") or "")
-        metrics, _unknown = self.resolve_metric_keys(query)
-        metrics = narrow_metric_obligations(query, metrics)
+        requirements = getattr(obligation, "requirements", None)
+        if requirements is not None:
+            if requirements.unresolved:
+                return False
+            metrics = requirements.metric_keys
+        else:
+            metrics, _unknown = self.resolve_metric_keys(query)
+            metrics = narrow_metric_obligations(query, metrics)
         entities = tuple(str(item).upper() for item in (getattr(obligation, "entities", ()) or ()))
         if not metrics or not entities:
             return False
         rows = self._base().filter(ticker__in=entities, metric_key__in=metrics)
-        raw_period = str(getattr(obligation, "period", "") or "").strip()
+        raw_period = "" if requirements is not None else str(getattr(obligation, "period", "") or "").strip()
         exact_period = None
         if re.fullmatch(r"20\d{2}", raw_period):
             exact_period = date(int(raw_period), 12, 31)
@@ -238,11 +261,42 @@ class LocalStructuredFinancialRepository:
                     continue
         if exact_period is not None:
             rows = rows.filter(period_end=exact_period)
+        if requirements is not None:
+            periods = requirements.requested_periods or (
+                (requirements.requested_period,) if requirements.requested_period else ()
+            )
+            if periods:
+                rows = rows.filter(period_end__in=periods)
+            scope = requirements.requested_scope
+            if scope is not None:
+                rows = rows.filter(consolidated=scope == "consolidated")
+            if requirements.knowledge_as_of:
+                try:
+                    cutoff = date.fromisoformat(requirements.knowledge_as_of)
+                except ValueError:
+                    return False
+                admitted = source_versions_within_cutoff(
+                    tenant_key=self.tenant_key, corpus_id=self.corpus_id,
+                    cutoff=cutoff,
+                    version_ids=rows.values_list("document_version_id", flat=True).distinct(),
+                )
+                rows = rows.filter(document_version_id__in=tuple(admitted))
+            if requirements.period_kind:
+                eligible_cells = [cell_id for cell_id, key, column in rows.values_list("cell_id", "metric_key", "column_label") if (
+                    _METRICS.get(key) is not None and (
+                        _METRICS[key].statement_type not in {"income_statement", "cash_flow"}
+                        or column_matches_period_kind((column,), requirements.period_kind)
+                    )
+                )]
+                rows = rows.filter(cell_id__in=eligible_cells)
         available = set(
             rows
             .values_list("ticker", "metric_key")
             .distinct()
         )
+        if requirements is not None and periods:
+            available_periods = set(rows.values_list("ticker", "metric_key", "period_end").distinct())
+            return all((ticker, metric, period) in available_periods for ticker in entities for metric in metrics for period in periods)
         return all((ticker, metric) in available for ticker in entities for metric in metrics)
 
     @staticmethod
@@ -269,18 +323,36 @@ class LocalStructuredFinancialRepository:
             return None
         return max(rows, key=lambda row: (row.document_period_end, row.confidence, row.chunk_id))
 
-    def _rows_for(self, ticker: str, metric_keys: Iterable[str], as_of: date) -> dict[str, list[LocalStructuredFinancialFact]]:
+    def _rows_for(self, ticker: str, metric_keys: Iterable[str], as_of: date, *, knowledge_as_of: date | None = None, scope: str | None = None, period_kind: str | None = None) -> dict[str, list[LocalStructuredFinancialFact]]:
         grouped: dict[str, list[LocalStructuredFinancialFact]] = defaultdict(list)
-        for row in self._base().filter(
+        rows = self._base().filter(
             ticker=ticker.upper(),
             metric_key__in=tuple(metric_keys),
             period_end__lte=as_of,
-        ).order_by("-period_end", "-document_period_end", "-consolidated"):
+        )
+        if scope is not None:
+            if scope not in {"consolidated", "separate"}:
+                return grouped
+            rows = rows.filter(consolidated=scope == "consolidated")
+        publications = {}
+        if knowledge_as_of is not None:
+            publications = source_versions_within_cutoff(
+                tenant_key=self.tenant_key, corpus_id=self.corpus_id, ticker=ticker,
+                cutoff=knowledge_as_of,
+                version_ids=rows.values_list("document_version_id", flat=True).distinct(),
+            )
+            rows = rows.filter(document_version_id__in=tuple(publications))
+        for row in rows.order_by("-period_end", "-document_period_end", "-consolidated"):
+            spec = _METRICS.get(row.metric_key)
+            if period_kind and spec and spec.statement_type in {"income_statement", "cash_flow"} and not column_matches_period_kind((row.column_label,), period_kind):
+                continue
+            row._official_published_at = publications.get(row.document_version_id)
             grouped[row.metric_key].append(row)
         return grouped
 
-    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str) -> dict[str, Any]:
+    def fetch_facts(self, ticker: str, metric_keys: list[str], as_of: str, *, knowledge_as_of: str | None = None, scope: str | None = None, period_kind: str | None = None) -> dict[str, Any]:
         requested_as_of = datetime.fromisoformat(str(as_of)[:10]).date()
+        cutoff = date.fromisoformat(knowledge_as_of) if knowledge_as_of else None
         specs = [_METRICS[key] for key in metric_keys if key in _METRICS]
         operand_keys = {
             operand
@@ -290,7 +362,7 @@ class LocalStructuredFinancialRepository:
             if operand in _METRICS and _METRICS[operand].source == "statement"
         }
         direct_keys = {spec.key for spec in specs if spec.source == "statement"}
-        grouped = self._rows_for(ticker, direct_keys | operand_keys, requested_as_of)
+        grouped = self._rows_for(ticker, direct_keys | operand_keys, requested_as_of, knowledge_as_of=cutoff, scope=scope, period_kind=period_kind)
         selected = {key: self._select_one(rows) for key, rows in grouped.items()}
         facts: list[dict[str, Any]] = []
         missing: list[str] = []
@@ -303,7 +375,8 @@ class LocalStructuredFinancialRepository:
                 "unit": metric.unit,
                 "year": row.period_end.year,
                 "period": self._period_label(row),
-                "field_code": metric.key,
+                "field_code": None,
+                "period_end": row.period_end.isoformat(),
                 "statement_type": row.table_family,
                 "source": row.source_uri,
                 "source_authority": "published_r2_typed_cell_projection",
@@ -316,6 +389,8 @@ class LocalStructuredFinancialRepository:
                 "consolidated": row.consolidated,
                 "report_type": row.report_type,
                 "projection_version": row.projection_version,
+                "official_published_at": getattr(row, "_official_published_at", None),
+                "period_kind": period_kind if row.table_family in {"income_statement", "cash_flow"} else "instant",
             }
 
         for spec in specs:
@@ -360,6 +435,14 @@ class LocalStructuredFinancialRepository:
                 "claim_type": "derived",
                 "formula": spec.formula,
                 "operands": {key: str(item) for key, item in values.items()},
+                "operand_sources": {
+                    key: {
+                        "document_version_id": row.document_version_id,
+                        "cell_id": row.cell_id,
+                        "official_published_at": getattr(row, "_official_published_at", None),
+                    }
+                    for key, row in operands.items()
+                },
                 "cell_id": [row.cell_id for row in operand_rows],
             })
             facts.append(payload)
@@ -371,11 +454,19 @@ class LocalStructuredFinancialRepository:
             "curr_date": requested_as_of.isoformat(),
             "period_resolution": {
                 "requested_as_of": requested_as_of.isoformat(),
-                "fallback_applied": bool(facts),
+                "fallback_applied": any(fact.get("period_end") != requested_as_of.isoformat() for fact in facts),
                 "actual_periods": [f"{period} {year}" for year, period in actual_periods],
                 "policy": "latest_verified_period_on_or_before_requested_date",
             },
             "facts": facts,
             "missing_metrics": list(dict.fromkeys(missing)),
+            "knowledge_as_of": knowledge_as_of,
+            "scope": scope,
+            "period_kind": period_kind,
+            "constraint_status": (
+                "official_source_cutoff_applied" if cutoff is not None and facts
+                else "source_cutoff_unverifiable_or_unavailable" if cutoff is not None
+                else "scope_applied" if scope is not None else "legacy"
+            ),
             "available_metrics": sorted(set(self._base().values_list("metric_key", flat=True).distinct())),
         }

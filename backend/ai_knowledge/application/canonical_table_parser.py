@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import re
 import unicodedata
+from calendar import monthrange
 from datetime import date
 from decimal import Decimal
 
@@ -74,7 +75,7 @@ def parse_markdown_grid(raw_markdown: str) -> tuple[tuple[str, ...], ...]:
 
 
 def _is_separator(row: tuple[str, ...]) -> bool:
-    return bool(row) and all(
+    return any(cell for cell in row) and all(
         not cell or _SEPARATOR_CELL_RE.fullmatch(cell)
         for cell in row
     )
@@ -143,7 +144,13 @@ def _looks_numeric(value: str) -> bool:
     )
 
 
-def _stub_column_count(data_rows: tuple[tuple[str, ...], ...]) -> int:
+def _stub_column_count(data_rows: tuple[tuple[str, ...], ...], column_paths: tuple[tuple[str, ...], ...] = ()) -> int:
+    # Some statements put numeric account codes before the row description.
+    # Those codes are labels, not the first monetary data column.
+    for index, path in enumerate(column_paths):
+        if index and _fold(" ".join(path)) in {"chi tieu", "noi dung", "item", "items", "description"}:
+            if all(_is_reference_column(prior) for prior in column_paths[:index]):
+                return index + 1
     width = len(data_rows[0]) if data_rows else 0
     count = 0
     for column_index in range(width):
@@ -269,6 +276,27 @@ def infer_period(
     if explicit_period:
         return explicit_period
     folded = _fold(" ".join(path))
+    # Comparative duration columns refer to the same reporting interval one
+    # year earlier, not to an opening balance or the current reporting date.
+    previous_year = bool(re.search(r"\b(?:nam truoc|previous year|prior year)\b", folded))
+    current_year = bool(re.search(r"\b(?:nam nay|current year)\b", folded))
+    if previous_year or current_year:
+        if previous_year and current_year:
+            return ""
+        try:
+            anchor = date.fromisoformat(report_period)
+        except ValueError:
+            return ""
+        year = anchor.year - int(previous_year)
+        explicit_years = {int(value) for value in re.findall(r"\b20\d{2}\b", folded)}
+        if explicit_years and explicit_years != {year}:
+            return ""
+        quarters = {int(value) for value in re.findall(r"\b(?:quy\s*|quarter\s*|q)([1-4])\b", folded)}
+        if len(quarters) > 1:
+            return ""
+        month = next(iter(quarters)) * 3 if quarters else anchor.month
+        day = monthrange(year, month)[1] if quarters else min(anchor.day, monthrange(year, month)[1])
+        return date(year, month, day).isoformat()
     if position == "opening" and "dau nam" in folded and report_period:
         try:
             return date.fromisoformat(report_period).replace(
@@ -389,7 +417,7 @@ class CanonicalFinancialTableParserV2:
             header_depth,
             supplemental_headers,
         )
-        stub_columns = _stub_column_count(data_rows)
+        stub_columns = _stub_column_count(data_rows, column_paths)
         row_paths = build_row_paths(data_rows, stub_columns)
         row_axis = []
         seen_rows = set()
@@ -507,6 +535,8 @@ class CanonicalFinancialTableParserV2:
                     )
                 )
 
+        if table.table_family == "loans_and_credit_quality":
+            validation_issues.extend(_flat_column_total_issues(cells))
         issues = tuple(dict.fromkeys(validation_issues))
         return TypedFinancialTable(
             schema_version=TYPED_FINANCIAL_TABLE_SCHEMA_VERSION,
@@ -536,3 +566,34 @@ class CanonicalFinancialTableParserV2:
             validation_issues=issues,
             searchable=not issues,
         )
+
+
+def _flat_column_total_issues(cells: list[TypedFinancialCell]) -> tuple[str, ...]:
+    """Check explicit flat loan totals, never sum a hierarchy or infer blanks.
+
+    Subtotal trees, percentages and partially disclosed columns need a richer
+    equation contract. This bounded check leaves those cases unclassified.
+    """
+    columns: dict[int, list[TypedFinancialCell]] = {}
+    for cell in cells:
+        if cell.role == CellRole.DATA:
+            columns.setdefault(cell.column_index, []).append(cell)
+    issues = []
+    for column, items in columns.items():
+        if len(items) < 3 or any(len(c.row_path) != 1 for c in items):
+            continue
+        items.sort(key=lambda c: c.row_index)
+        totals = [c for c in items if fold_financial_text(c.row_path[-1]) in {"tong cong", "total"}]
+        if len(totals) != 1 or totals[0] != items[-1]:
+            continue
+        if any(c.status not in {TypedValueStatus.NUMERIC, TypedValueStatus.ZERO_EXPLICIT}
+               or c.normalized_value is None or c.unit == "%" for c in items):
+            continue
+        if len({(c.unit, c.period, c.measure) for c in items}) != 1:
+            continue
+        values = [Decimal(c.normalized_value) for c in items]
+        # Allow presentation rounding only for scaled monetary columns.
+        tolerance = Decimal(len(items)) / 2 if unit_multiplier(items[0].unit) > 1 else Decimal(0)
+        if abs(sum(values[:-1]) - values[-1]) > tolerance:
+            issues.append(f"column_total_mismatch:{column}")
+    return tuple(issues)

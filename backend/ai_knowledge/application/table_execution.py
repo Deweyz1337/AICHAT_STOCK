@@ -219,6 +219,18 @@ class FinancialTableExecutor:
             aggregation=plan.aggregation,
             resolution=resolution,
         )
+        if request.operation == FinancialOperation.MULTI_TABLE_COMPOSITION:
+            direct = tuple(self._resolved_value(operand) for operand in request.operands)
+            return self._resolved_result(
+                plan, status=ExecutionStatus.READY, operands=request.operands,
+                values=direct, reason="",
+                steps=(ExecutionStep(
+                    operator="select_resolved_operands",
+                    input_ids=tuple(operand.coordinate.cell.cell_id for operand in request.operands),
+                    output_ids=tuple(value.value_id for value in direct),
+                    detail="Selected one verified coordinate for every canonical metric operand.",
+                ),),
+            )
         if request.operation in self.supported_lookup_operations:
             if len(request.operands) != 1:
                 return self._resolved_result(
