@@ -1,0 +1,12 @@
+[
+  {
+    "id": "Q001",
+    "question": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+    "flags": [],
+    "financial_correctness": "unreviewed",
+    "source_period_units_scope": "unreviewed",
+    "completeness": "unreviewed",
+    "root_cause": "",
+    "review_notes": ""
+  }
+]

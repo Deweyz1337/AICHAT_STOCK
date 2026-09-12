@@ -1,0 +1,101 @@
+{
+  "id": "Q39",
+  "case_id": "Q39",
+  "question": "Theo BCTC riêng năm 2025 của VHM, VIC đã thực tế thanh toán cho VHM bao nhiêu tiền trong năm 2025 để trả các khoản phải thu? Nếu chỉ tìm thấy số dư phải thu đầu kỳ và cuối kỳ, hãy nêu rõ có đủ dữ liệu để xác định tiền đã thanh toán hay không; không tự coi chênh lệch số dư là tiền thu được.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-39",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:49.814331+00:00"
+    }
+  ],
+  "request": {
+    "text": "Theo BCTC riêng năm 2025 của VHM, VIC đã thực tế thanh toán cho VHM bao nhiêu tiền trong năm 2025 để trả các khoản phải thu? Nếu chỉ tìm thấy số dư phải thu đầu kỳ và cuối kỳ, hãy nêu rõ có đủ dữ liệu để xác định tiền đã thanh toán hay không; không tự coi chênh lệch số dư là tiền thu được.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-39"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"72ceabd8-61c0-4a7d-af73-446c16a7e419\", \"conversation_id\": \"3318f108-3aca-4e7e-b772-0971211487a5\", \"input_text\": \"Theo BCTC ri\\u00eang n\\u0103m 2025 c\\u1ee7a VHM, VIC \\u0111\\u00e3 th\\u1ef1c t\\u1ebf thanh to\\u00e1n cho VHM bao nhi\\u00eau ti\\u1ec1n trong n\\u0103m 2025 \\u0111\\u1ec3 tr\\u1ea3 c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu? N\\u1ebfu ch\\u1ec9 t\\u00ecm th\\u1ea5y s\\u1ed1 d\\u01b0 ph\\u1ea3i thu \\u0111\\u1ea7u k\\u1ef3 v\\u00e0 cu\\u1ed1i k\\u1ef3, h\\u00e3y n\\u00eau r\\u00f5 c\\u00f3 \\u0111\\u1ee7 d\\u1eef li\\u1ec7u \\u0111\\u1ec3 x\\u00e1c \\u0111\\u1ecbnh ti\\u1ec1n \\u0111\\u00e3 thanh to\\u00e1n hay kh\\u00f4ng; kh\\u00f4ng t\\u1ef1 coi ch\\u00eanh l\\u1ec7ch s\\u1ed1 d\\u01b0 l\\u00e0 ti\\u1ec1n thu \\u0111\\u01b0\\u1ee3c.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/72ceabd8-61c0-4a7d-af73-446c16a7e419/events\"}",
+    "elapsed_ms": 79,
+    "body": {
+      "turn_id": "72ceabd8-61c0-4a7d-af73-446c16a7e419",
+      "conversation_id": "3318f108-3aca-4e7e-b772-0971211487a5",
+      "input_text": "Theo BCTC riêng năm 2025 của VHM, VIC đã thực tế thanh toán cho VHM bao nhiêu tiền trong năm 2025 để trả các khoản phải thu? Nếu chỉ tìm thấy số dư phải thu đầu kỳ và cuối kỳ, hãy nêu rõ có đủ dữ liệu để xác định tiền đã thanh toán hay không; không tự coi chênh lệch số dư là tiền thu được.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/72ceabd8-61c0-4a7d-af73-446c16a7e419/events"
+    }
+  },
+  "turn_id": "72ceabd8-61c0-4a7d-af73-446c16a7e419",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 109
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"72ceabd8-61c0-4a7d-af73-446c16a7e419\", \"conversation_id\": \"3318f108-3aca-4e7e-b772-0971211487a5\", \"input_text\": \"Theo BCTC ri\\u00eang n\\u0103m 2025 c\\u1ee7a VHM, VIC \\u0111\\u00e3 th\\u1ef1c t\\u1ebf thanh to\\u00e1n cho VHM bao nhi\\u00eau ti\\u1ec1n trong n\\u0103m 2025 \\u0111\\u1ec3 tr\\u1ea3 c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu? N\\u1ebfu ch\\u1ec9 t\\u00ecm th\\u1ea5y s\\u1ed1 d\\u01b0 ph\\u1ea3i thu \\u0111\\u1ea7u k\\u1ef3 v\\u00e0 cu\\u1ed1i k\\u1ef3, h\\u00e3y n\\u00eau r\\u00f5 c\\u00f3 \\u0111\\u1ee7 d\\u1eef li\\u1ec7u \\u0111\\u1ec3 x\\u00e1c \\u0111\\u1ecbnh ti\\u1ec1n \\u0111\\u00e3 thanh to\\u00e1n hay kh\\u00f4ng; kh\\u00f4ng t\\u1ef1 coi ch\\u00eanh l\\u1ec7ch s\\u1ed1 d\\u01b0 l\\u00e0 ti\\u1ec1n thu \\u0111\\u01b0\\u1ee3c.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/72ceabd8-61c0-4a7d-af73-446c16a7e419/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "72ceabd8-61c0-4a7d-af73-446c16a7e419",
+      "conversation_id": "3318f108-3aca-4e7e-b772-0971211487a5",
+      "input_text": "Theo BCTC riêng năm 2025 của VHM, VIC đã thực tế thanh toán cho VHM bao nhiêu tiền trong năm 2025 để trả các khoản phải thu? Nếu chỉ tìm thấy số dư phải thu đầu kỳ và cuối kỳ, hãy nêu rõ có đủ dữ liệu để xác định tiền đã thanh toán hay không; không tự coi chênh lệch số dư là tiền thu được.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/72ceabd8-61c0-4a7d-af73-446c16a7e419/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 235
+}

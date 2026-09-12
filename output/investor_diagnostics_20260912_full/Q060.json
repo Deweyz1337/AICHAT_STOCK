@@ -1,0 +1,108 @@
+{
+  "id": "Q060",
+  "question": "Doanh nghiệp bất động sản nào trên HOSE có hàng tồn kho lớn nhất? Bao nhiêu phần trăm là bất động sản dở dang?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-60",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:41.404211+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh nghiệp bất động sản nào trên HOSE có hàng tồn kho lớn nhất? Bao nhiêu phần trăm là bất động sản dở dang?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-60"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"e2d7de31-3d71-4f77-9089-295dffd3fd29\", \"conversation_id\": \"8571c6a2-a029-49a4-a913-bf3612471b03\", \"input_text\": \"Doanh nghi\\u1ec7p b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n n\\u00e0o tr\\u00ean HOSE c\\u00f3 h\\u00e0ng t\\u1ed3n kho l\\u1edbn nh\\u1ea5t? Bao nhi\\u00eau ph\\u1ea7n tr\\u0103m l\\u00e0 b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n d\\u1edf dang?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/e2d7de31-3d71-4f77-9089-295dffd3fd29/events\"}",
+    "elapsed_ms": 125,
+    "body": {
+      "turn_id": "e2d7de31-3d71-4f77-9089-295dffd3fd29",
+      "conversation_id": "8571c6a2-a029-49a4-a913-bf3612471b03",
+      "input_text": "Doanh nghiệp bất động sản nào trên HOSE có hàng tồn kho lớn nhất? Bao nhiêu phần trăm là bất động sản dở dang?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/e2d7de31-3d71-4f77-9089-295dffd3fd29/events"
+    }
+  },
+  "turn_id": "e2d7de31-3d71-4f77-9089-295dffd3fd29",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 172
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"e2d7de31-3d71-4f77-9089-295dffd3fd29\", \"conversation_id\": \"8571c6a2-a029-49a4-a913-bf3612471b03\", \"input_text\": \"Doanh nghi\\u1ec7p b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n n\\u00e0o tr\\u00ean HOSE c\\u00f3 h\\u00e0ng t\\u1ed3n kho l\\u1edbn nh\\u1ea5t? Bao nhi\\u00eau ph\\u1ea7n tr\\u0103m l\\u00e0 b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n d\\u1edf dang?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"no_eligible_cells\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng \\u0111\\u1ee7 \\u0111i\\u1ec1u ki\\u1ec7n trong b\\u00e1o c\\u00e1o \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c l\\u1eadp ch\\u1ec9 m\\u1ee5c.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/e2d7de31-3d71-4f77-9089-295dffd3fd29/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "e2d7de31-3d71-4f77-9089-295dffd3fd29",
+      "conversation_id": "8571c6a2-a029-49a4-a913-bf3612471b03",
+      "input_text": "Doanh nghiệp bất động sản nào trên HOSE có hàng tồn kho lớn nhất? Bao nhiêu phần trăm là bất động sản dở dang?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "no_eligible_cells",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/e2d7de31-3d71-4f77-9089-295dffd3fd29/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 359
+}

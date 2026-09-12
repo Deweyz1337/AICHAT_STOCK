@@ -8,6 +8,10 @@ from django.conf import settings
 
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, Obligation
 from ai_knowledge.application.graph_staging import fold_text
+from ai_chat.application.relationship_roles import (
+    is_role_lookup_query,
+    resolve_relationship_role,
+)
 from ai_knowledge.infrastructure.graph_repository import ActiveGraphRepository, PublishedGraphEdge
 
 
@@ -257,17 +261,11 @@ class DjangoRelationshipKnowledgeRepository:
             ):
                 matched_object_ids.add(edge.object_id)
 
-        role_filter: tuple[str, bool] | None = None
-        if "thanh vien hdqt doc lap" in query or "thanh vien doc lap" in query:
-            role_filter = ("doc lap", False)
-        elif "pho chu tich" in query:
-            role_filter = ("pho chu tich", False)
-        elif "chu tich" in query and any(term in query for term in ("ai la", "nguoi nao", "trong so do ai")):
-            role_filter = ("chu tich", True)
-        elif "pho tong giam doc" in query:
-            role_filter = ("pho tong giam doc", False)
-        elif "tong giam doc" in query and any(term in query for term in ("ai la", "nguoi nao", "giu vai tro")):
-            role_filter = ("tong giam doc", True)
+        role_filter = (
+            resolve_relationship_role(query)
+            if is_role_lookup_query(query)
+            else None
+        )
 
         scope_filter = (
             "indirect" if "gian tiep" in query and "truc tiep" not in query
@@ -290,8 +288,7 @@ class DjangoRelationshipKnowledgeRepository:
                     continue
                 role = fold_text(edge.attributes.get("role") or "")
                 if role_filter is not None:
-                    phrase, exclude_deputy = role_filter
-                    if phrase not in role or (exclude_deputy and f"pho {phrase}" in role):
+                    if predicate not in role_filter.predicates or not role_filter.matches_evidence(role):
                         continue
                 if scope_filter and edge.attributes.get("relation_scope") != scope_filter:
                     continue

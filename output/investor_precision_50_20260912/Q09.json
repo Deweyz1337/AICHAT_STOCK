@@ -1,0 +1,109 @@
+{
+  "id": "Q09",
+  "case_id": "Q09",
+  "question": "Dòng tiền thuần từ hoạt động kinh doanh riêng quý III/2025 của GMD là bao nhiêu? Cho biết số này được công bố trực tiếp hay phải tính từ số lũy kế. Nếu phải tính, đưa ra từng số đầu vào và nguồn.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-9",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:23.427998+00:00"
+    }
+  ],
+  "request": {
+    "text": "Dòng tiền thuần từ hoạt động kinh doanh riêng quý III/2025 của GMD là bao nhiêu? Cho biết số này được công bố trực tiếp hay phải tính từ số lũy kế. Nếu phải tính, đưa ra từng số đầu vào và nguồn.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-9"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"25d00292-560f-40a5-9a6f-d8e349e6727e\", \"conversation_id\": \"2afdf7fe-9675-43b4-bec7-70d4c69c32ea\", \"input_text\": \"D\\u00f2ng ti\\u1ec1n thu\\u1ea7n t\\u1eeb ho\\u1ea1t \\u0111\\u1ed9ng kinh doanh ri\\u00eang qu\\u00fd III/2025 c\\u1ee7a GMD l\\u00e0 bao nhi\\u00eau? Cho bi\\u1ebft s\\u1ed1 n\\u00e0y \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 tr\\u1ef1c ti\\u1ebfp hay ph\\u1ea3i t\\u00ednh t\\u1eeb s\\u1ed1 l\\u0169y k\\u1ebf. N\\u1ebfu ph\\u1ea3i t\\u00ednh, \\u0111\\u01b0a ra t\\u1eebng s\\u1ed1 \\u0111\\u1ea7u v\\u00e0o v\\u00e0 ngu\\u1ed3n.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/25d00292-560f-40a5-9a6f-d8e349e6727e/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "25d00292-560f-40a5-9a6f-d8e349e6727e",
+      "conversation_id": "2afdf7fe-9675-43b4-bec7-70d4c69c32ea",
+      "input_text": "Dòng tiền thuần từ hoạt động kinh doanh riêng quý III/2025 của GMD là bao nhiêu? Cho biết số này được công bố trực tiếp hay phải tính từ số lũy kế. Nếu phải tính, đưa ra từng số đầu vào và nguồn.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/25d00292-560f-40a5-9a6f-d8e349e6727e/events"
+    }
+  },
+  "turn_id": "25d00292-560f-40a5-9a6f-d8e349e6727e",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"comparison\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Không có dữ liệu structured để so sánh các mã được yêu cầu.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 359
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"25d00292-560f-40a5-9a6f-d8e349e6727e\", \"conversation_id\": \"2afdf7fe-9675-43b4-bec7-70d4c69c32ea\", \"input_text\": \"D\\u00f2ng ti\\u1ec1n thu\\u1ea7n t\\u1eeb ho\\u1ea1t \\u0111\\u1ed9ng kinh doanh ri\\u00eang qu\\u00fd III/2025 c\\u1ee7a GMD l\\u00e0 bao nhi\\u00eau? Cho bi\\u1ebft s\\u1ed1 n\\u00e0y \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 tr\\u1ef1c ti\\u1ebfp hay ph\\u1ea3i t\\u00ednh t\\u1eeb s\\u1ed1 l\\u0169y k\\u1ebf. N\\u1ebfu ph\\u1ea3i t\\u00ednh, \\u0111\\u01b0a ra t\\u1eebng s\\u1ed1 \\u0111\\u1ea7u v\\u00e0o v\\u00e0 ngu\\u1ed3n.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"comparison\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"comparison\", \"text\": \"Kh\\u00f4ng c\\u00f3 d\\u1eef li\\u1ec7u structured \\u0111\\u1ec3 so s\\u00e1nh c\\u00e1c m\\u00e3 \\u0111\\u01b0\\u1ee3c y\\u00eau c\\u1ea7u.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/25d00292-560f-40a5-9a6f-d8e349e6727e/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "25d00292-560f-40a5-9a6f-d8e349e6727e",
+      "conversation_id": "2afdf7fe-9675-43b4-bec7-70d4c69c32ea",
+      "input_text": "Dòng tiền thuần từ hoạt động kinh doanh riêng quý III/2025 của GMD là bao nhiêu? Cho biết số này được công bố trực tiếp hay phải tính từ số lũy kế. Nếu phải tính, đưa ra từng số đầu vào và nguồn.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "comparison",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "comparison",
+        "text": "Không có dữ liệu structured để so sánh các mã được yêu cầu."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/25d00292-560f-40a5-9a6f-d8e349e6727e/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 469
+}

@@ -1,0 +1,166 @@
+{
+  "id": "Q066",
+  "question": "Những đối tác nào vừa là khách hàng, nhà cung cấp, bên vay tiền và bên liên quan của VIC?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-66",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:58.744151+00:00"
+    }
+  ],
+  "request": {
+    "text": "Những đối tác nào vừa là khách hàng, nhà cung cấp, bên vay tiền và bên liên quan của VIC?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-66"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"c4c05969-2b7f-4d6c-8a66-ca26badf821d\", \"conversation_id\": \"47950dc1-b1b3-42d8-be66-11f8a425d743\", \"input_text\": \"Nh\\u1eefng \\u0111\\u1ed1i t\\u00e1c n\\u00e0o v\\u1eeba l\\u00e0 kh\\u00e1ch h\\u00e0ng, nh\\u00e0 cung c\\u1ea5p, b\\u00ean vay ti\\u1ec1n v\\u00e0 b\\u00ean li\\u00ean quan c\\u1ee7a VIC?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c4c05969-2b7f-4d6c-8a66-ca26badf821d/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "c4c05969-2b7f-4d6c-8a66-ca26badf821d",
+      "conversation_id": "47950dc1-b1b3-42d8-be66-11f8a425d743",
+      "input_text": "Những đối tác nào vừa là khách hàng, nhà cung cấp, bên vay tiền và bên liên quan của VIC?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c4c05969-2b7f-4d6c-8a66-ca26badf821d/events"
+    }
+  },
+  "turn_id": "c4c05969-2b7f-4d6c-8a66-ca26badf821d",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kỳ báo cáo 2026-03-31: # 30 NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\\n## 30. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\\nĐơn vị: Triệu VND\\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số tiền Triệu VND |\\n|---|---|---|---|\\n| **Phải thu ngắn hạn của khách hàng** | | | |\\n| Công ty GSM | Chịu sự kiểm soát chung | Phải thu từ bán hàng | 2.487.396 |\\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 471.249 |\\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 266.269 |\\n| | | Phải thu khác | 42.936 |\\n| Công ty V-G | Công ty liên doanh | Phải thu từ hợp đồng xây dựng | 140.534 |\\n| Bên liên quan khác | Các bên liên quan khác | Phải thu khác | 177.078 |\\n| | | | **3.585.462** |\\n| **Phải thu ngắn hạn khác** | | | |\\n| Công ty Cổ phần Phát triển Trạm sạc V-Green | Chịu sự kiểm soát chung | Phải thu từ chi hộ | 310.535 |\\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ hợp đồng cho thuê tài chính | 40.794 |\\n| Công ty TNHH Vận hành Vincom Retail | Công ty liên kết | Phải thu lãi cọc hợp tác kinh doanh | 66.060 |\\n| Công ty TNHH Phát triển Công Viên Trung Tâm | Chịu sự kiểm soát chung | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 52.080 |\\n| | | | **469.469** |\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 422
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"c4c05969-2b7f-4d6c-8a66-ca26badf821d\", \"conversation_id\": \"47950dc1-b1b3-42d8-be66-11f8a425d743\", \"input_text\": \"Nh\\u1eefng \\u0111\\u1ed1i t\\u00e1c n\\u00e0o v\\u1eeba l\\u00e0 kh\\u00e1ch h\\u00e0ng, nh\\u00e0 cung c\\u1ea5p, b\\u00ean vay ti\\u1ec1n v\\u00e0 b\\u00ean li\\u00ean quan c\\u1ee7a VIC?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"quote\": \"# 30 NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n## 30. NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n\\u0110\\u01a1n v\\u1ecb: Tri\\u1ec7u VND\\n| B\\u00ean li\\u00ean quan | M\\u1ed1i quan h\\u1ec7 | N\\u1ed9i dung nghi\\u1ec7p v\\u1ee5 | S\\u1ed1 ti\\u1ec1n Tri\\u1ec7u VND |\\n|---|---|---|---|\\n| **Ph\\u1ea3i thu ng\\u1eafn h\\u1ea1n c\\u1ee7a kh\\u00e1ch h\\u00e0ng** | | | |\\n| C\\u00f4ng ty GSM | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb b\\u00e1n h\\u00e0ng | 2.487.396 |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 471.249 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 266.269 |\\n| | | Ph\\u1ea3i thu kh\\u00e1c | 42.936 |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Ph\\u1ea3i thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | 140.534 |\\n| B\\u00ean li\\u00ean quan kh\\u00e1c | C\\u00e1c b\\u00ean li\\u00ean quan kh\\u00e1c | Ph\\u1ea3i thu kh\\u00e1c | 177.078 |\\n| | | | **3.585.462** |\\n| **Ph\\u1ea3i thu ng\\u1eafn h\\u1ea1n kh\\u00e1c** | | | |\\n| C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Ph\\u00e1t tri\\u1ec3n Tr\\u1ea1m s\\u1ea1c V-Green | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb chi h\\u1ed9 | 310.535 |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng cho thu\\u00ea t\\u00e0i ch\\u00ednh | 40.794 |\\n| C\\u00f4ng ty TNHH V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu l\\u00e3i c\\u1ecdc h\\u1ee3p t\\u00e1c kinh doanh | 66.060 |\\n| C\\u00f4ng ty TNHH Ph\\u00e1t tri\\u1ec3n C\\u00f4ng Vi\\u00ean Trung T\\u00e2m | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 52.080 |\\n| | | | **469.469** |\", \"ticker\": \"VIC\", \"page_end\": 53, \"concept_id\": \"related_parties\", \"page_start\": 53, \"evidence_ids\": [\"qualitative:related_parties:9069fde3c5d962f3367665b0eae6b34d64c1ee4ec274f3ec95548e794e929d1a\"], \"document_version_id\": \"sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa\", \"verification_status\": \"verified\"}], \"routing\": {\"closed\": false, \"coverage\": [\"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 1.0, \"structured\": true, \"value_rows\": 2, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"document_intent\": \"related_parties\", \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [], \"required_concepts\": [\"related_parties\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"partial_structured_block\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ef3 b\\u00e1o c\\u00e1o 2026-03-31: # 30 NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n## 30. NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n\\u0110\\u01a1n v\\u1ecb: Tri\\u1ec7u VND\\n| B\\u00ean li\\u00ean quan | M\\u1ed1i quan h\\u1ec7 | N\\u1ed9i dung nghi\\u1ec7p v\\u1ee5 | S\\u1ed1 ti\\u1ec1n Tri\\u1ec7u VND |\\n|---|---|---|---|\\n| **Ph\\u1ea3i thu ng\\u1eafn h\\u1ea1n c\\u1ee7a kh\\u00e1ch h\\u00e0ng** | | | |\\n| C\\u00f4ng ty GSM | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb b\\u00e1n h\\u00e0ng | 2.487.396 |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 471.249 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 266.269 |\\n| | | Ph\\u1ea3i thu kh\\u00e1c | 42.936 |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Ph\\u1ea3i thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | 140.534 |\\n| B\\u00ean li\\u00ean quan kh\\u00e1c | C\\u00e1c b\\u00ean li\\u00ean quan kh\\u00e1c | Ph\\u1ea3i thu kh\\u00e1c | 177.078 |\\n| | | | **3.585.462** |\\n| **Ph\\u1ea3i thu ng\\u1eafn h\\u1ea1n kh\\u00e1c** | | | |\\n| C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Ph\\u00e1t tri\\u1ec3n Tr\\u1ea1m s\\u1ea1c V-Green | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb chi h\\u1ed9 | 310.535 |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng cho thu\\u00ea t\\u00e0i ch\\u00ednh | 40.794 |\\n| C\\u00f4ng ty TNHH V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu l\\u00e3i c\\u1ecdc h\\u1ee3p t\\u00e1c kinh doanh | 66.060 |\\n| C\\u00f4ng ty TNHH Ph\\u00e1t tri\\u1ec3n C\\u00f4ng Vi\\u00ean Trung T\\u00e2m | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 52.080 |\\n| | | | **469.469** |\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"qualitative:related_parties:9069fde3c5d962f3367665b0eae6b34d64c1ee4ec274f3ec95548e794e929d1a\", \"source_type\": \"document_chunk\", \"source_ref\": \"9069fde3c5d962f3367665b0eae6b34d64c1ee4ec274f3ec95548e794e929d1a\", \"claim_scope\": \"related_parties\", \"metadata\": {\"quote\": \"# 30 NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n## 30. NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n\\u0110\\u01a1n v\\u1ecb: Tri\\u1ec7u VND\\n| B\\u00ean li\\u00ean quan | M\\u1ed1i quan h\\u1ec7 | N\\u1ed9i dung nghi\\u1ec7p v\\u1ee5 | S\\u1ed1 ti\\u1ec1n Tri\\u1ec7u VND |\\n|---|---|---|---|\\n| **Ph\\u1ea3i thu ng\\u1eafn h\\u1ea1n c\\u1ee7a kh\\u00e1ch h\\u00e0ng** | | | |\\n| C\\u00f4ng ty GSM | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb b\\u00e1n h\\u00e0ng | 2.487.396 |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 471.249 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 266.269 |\\n| | | Ph\\u1ea3i thu kh\\u00e1c | 42.936 |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Ph\\u1ea3i thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | 140.534 |\\n| B\\u00ean li\\u00ean quan kh\\u00e1c | C\\u00e1c b\\u00ean li\\u00ean quan kh\\u00e1c | Ph\\u1ea3i thu kh\\u00e1c | 177.078 |\\n| | | | **3.585.462** |\\n| **Ph\\u1ea3i thu ng\\u1eafn h\\u1ea1n kh\\u00e1c** | | | |\\n| C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Ph\\u00e1t tri\\u1ec3n Tr\\u1ea1m s\\u1ea1c V-Green | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb chi h\\u1ed9 | 310.535 |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng cho thu\\u00ea t\\u00e0i ch\\u00ednh | 40.794 |\\n| C\\u00f4ng ty TNHH V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i thu l\\u00e3i c\\u1ecdc h\\u1ee3p t\\u00e1c kinh doanh | 66.060 |\\n| C\\u00f4ng ty TNHH Ph\\u00e1t tri\\u1ec3n C\\u00f4ng Vi\\u00ean Trung T\\u00e2m | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i thu t\\u1eeb chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c kinh doanh | 52.080 |\\n| | | | **469.469** |\", \"scope\": \"consolidated\", \"ticker\": \"VIC\", \"page_end\": 53, \"extractor\": \"qualitative-extractive/v1\", \"concept_id\": \"related_parties\", \"offset_end\": 1264, \"page_start\": 53, \"period_end\": \"2026-03-31\", \"source_uri\": \"urn:sha256:e373d59476bc7bf30bdfb4b98b1347d8fae0be12c4d6935ef7c725d3ff6d8d70\", \"report_type\": \"quarterly_financial_statement\", \"source_file\": \"VIC_BCTC_HN_Q1_2026.pdf\", \"audit_status\": null, \"offset_start\": 0, \"section_path\": \"NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\", \"document_version_id\": \"sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa\"}}], \"events_url\": \"/api/v2/ai/chat/turns/c4c05969-2b7f-4d6c-8a66-ca26badf821d/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "c4c05969-2b7f-4d6c-8a66-ca26badf821d",
+      "conversation_id": "47950dc1-b1b3-42d8-be66-11f8a425d743",
+      "input_text": "Những đối tác nào vừa là khách hàng, nhà cung cấp, bên vay tiền và bên liên quan của VIC?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "quote": "# 30 NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\n## 30. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số tiền Triệu VND |\n|---|---|---|---|\n| **Phải thu ngắn hạn của khách hàng** | | | |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải thu từ bán hàng | 2.487.396 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 471.249 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 266.269 |\n| | | Phải thu khác | 42.936 |\n| Công ty V-G | Công ty liên doanh | Phải thu từ hợp đồng xây dựng | 140.534 |\n| Bên liên quan khác | Các bên liên quan khác | Phải thu khác | 177.078 |\n| | | | **3.585.462** |\n| **Phải thu ngắn hạn khác** | | | |\n| Công ty Cổ phần Phát triển Trạm sạc V-Green | Chịu sự kiểm soát chung | Phải thu từ chi hộ | 310.535 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ hợp đồng cho thuê tài chính | 40.794 |\n| Công ty TNHH Vận hành Vincom Retail | Công ty liên kết | Phải thu lãi cọc hợp tác kinh doanh | 66.060 |\n| Công ty TNHH Phát triển Công Viên Trung Tâm | Chịu sự kiểm soát chung | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 52.080 |\n| | | | **469.469** |",
+            "ticker": "VIC",
+            "page_end": 53,
+            "concept_id": "related_parties",
+            "page_start": 53,
+            "evidence_ids": [
+              "qualitative:related_parties:9069fde3c5d962f3367665b0eae6b34d64c1ee4ec274f3ec95548e794e929d1a"
+            ],
+            "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 1.0,
+          "structured": true,
+          "value_rows": 2,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "document_intent": "related_parties",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "related_parties"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "partial_structured_block",
+        "capability_id": "document_explanation",
+        "text": "Kỳ báo cáo 2026-03-31: # 30 NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\n## 30. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số tiền Triệu VND |\n|---|---|---|---|\n| **Phải thu ngắn hạn của khách hàng** | | | |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải thu từ bán hàng | 2.487.396 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 471.249 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 266.269 |\n| | | Phải thu khác | 42.936 |\n| Công ty V-G | Công ty liên doanh | Phải thu từ hợp đồng xây dựng | 140.534 |\n| Bên liên quan khác | Các bên liên quan khác | Phải thu khác | 177.078 |\n| | | | **3.585.462** |\n| **Phải thu ngắn hạn khác** | | | |\n| Công ty Cổ phần Phát triển Trạm sạc V-Green | Chịu sự kiểm soát chung | Phải thu từ chi hộ | 310.535 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ hợp đồng cho thuê tài chính | 40.794 |\n| Công ty TNHH Vận hành Vincom Retail | Công ty liên kết | Phải thu lãi cọc hợp tác kinh doanh | 66.060 |\n| Công ty TNHH Phát triển Công Viên Trung Tâm | Chịu sự kiểm soát chung | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 52.080 |\n| | | | **469.469** |"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "qualitative:related_parties:9069fde3c5d962f3367665b0eae6b34d64c1ee4ec274f3ec95548e794e929d1a",
+          "source_type": "document_chunk",
+          "source_ref": "9069fde3c5d962f3367665b0eae6b34d64c1ee4ec274f3ec95548e794e929d1a",
+          "claim_scope": "related_parties",
+          "metadata": {
+            "quote": "# 30 NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\n## 30. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số tiền Triệu VND |\n|---|---|---|---|\n| **Phải thu ngắn hạn của khách hàng** | | | |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải thu từ bán hàng | 2.487.396 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 471.249 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 266.269 |\n| | | Phải thu khác | 42.936 |\n| Công ty V-G | Công ty liên doanh | Phải thu từ hợp đồng xây dựng | 140.534 |\n| Bên liên quan khác | Các bên liên quan khác | Phải thu khác | 177.078 |\n| | | | **3.585.462** |\n| **Phải thu ngắn hạn khác** | | | |\n| Công ty Cổ phần Phát triển Trạm sạc V-Green | Chịu sự kiểm soát chung | Phải thu từ chi hộ | 310.535 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ hợp đồng cho thuê tài chính | 40.794 |\n| Công ty TNHH Vận hành Vincom Retail | Công ty liên kết | Phải thu lãi cọc hợp tác kinh doanh | 66.060 |\n| Công ty TNHH Phát triển Công Viên Trung Tâm | Chịu sự kiểm soát chung | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 52.080 |\n| | | | **469.469** |",
+            "scope": "consolidated",
+            "ticker": "VIC",
+            "page_end": 53,
+            "extractor": "qualitative-extractive/v1",
+            "concept_id": "related_parties",
+            "offset_end": 1264,
+            "page_start": 53,
+            "period_end": "2026-03-31",
+            "source_uri": "urn:sha256:e373d59476bc7bf30bdfb4b98b1347d8fae0be12c4d6935ef7c725d3ff6d8d70",
+            "report_type": "quarterly_financial_statement",
+            "source_file": "VIC_BCTC_HN_Q1_2026.pdf",
+            "audit_status": null,
+            "offset_start": 0,
+            "section_path": "NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN",
+            "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/c4c05969-2b7f-4d6c-8a66-ca26badf821d/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 594
+}

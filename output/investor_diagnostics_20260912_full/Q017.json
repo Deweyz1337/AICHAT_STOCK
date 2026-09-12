@@ -1,0 +1,166 @@
+{
+  "id": "Q017",
+  "question": "VIC và những bên đang nợ tiền có đồng thời nhận cho vay, tạm ứng hoặc bảo lãnh từ doanh nghiệp không?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-17",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:31.705988+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC và những bên đang nợ tiền có đồng thời nhận cho vay, tạm ứng hoặc bảo lãnh từ doanh nghiệp không?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-17"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"ee6a3837-b0cb-408b-9be9-7d9c49e295ea\", \"conversation_id\": \"89020035-5b84-483e-9370-fe7061f02ce2\", \"input_text\": \"VIC v\\u00e0 nh\\u1eefng b\\u00ean \\u0111ang n\\u1ee3 ti\\u1ec1n c\\u00f3 \\u0111\\u1ed3ng th\\u1eddi nh\\u1eadn cho vay, t\\u1ea1m \\u1ee9ng ho\\u1eb7c b\\u1ea3o l\\u00e3nh t\\u1eeb doanh nghi\\u1ec7p kh\\u00f4ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/ee6a3837-b0cb-408b-9be9-7d9c49e295ea/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "ee6a3837-b0cb-408b-9be9-7d9c49e295ea",
+      "conversation_id": "89020035-5b84-483e-9370-fe7061f02ce2",
+      "input_text": "VIC và những bên đang nợ tiền có đồng thời nhận cho vay, tạm ứng hoặc bảo lãnh từ doanh nghiệp không?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/ee6a3837-b0cb-408b-9be9-7d9c49e295ea/events"
+    }
+  },
+  "turn_id": "ee6a3837-b0cb-408b-9be9-7d9c49e295ea",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kỳ báo cáo 2025-12-31: | Cổ đông lớn của công ty con 1 (ii) | Cổ đông lớn của công ty con | Chi trả cổ tức | 987.000 | - |\\n| Cổ đông lớn của công ty con 2 | Cổ đông lớn của công ty con | Chi trả cổ tức | 1.274.521 | - |\\n| Công ty V-G | Công ty liên doanh | Mua hàng hóa | 4.158.982 | - |\\n| | | Doanh thu từ hợp đồng xây dựng | - | 213.639 |\\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Đi vay | 197.000 | - |\\n| | | Lãi đi vay | 101.637 | 111.369 |\\n| Công ty TNHH Đầu tư và Phát triển SDI | Công ty liên kết đến ngày 4 tháng 9 năm 2024 | Lãi chia sẻ lợi nhuận hợp đồng hợp tác đầu tư và kinh doanh | - | 247.730 |\\n| Cá nhân 1 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 475.430 |\\n| Cá nhân 2 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 85.458 |\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 547
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"ee6a3837-b0cb-408b-9be9-7d9c49e295ea\", \"conversation_id\": \"89020035-5b84-483e-9370-fe7061f02ce2\", \"input_text\": \"VIC v\\u00e0 nh\\u1eefng b\\u00ean \\u0111ang n\\u1ee3 ti\\u1ec1n c\\u00f3 \\u0111\\u1ed3ng th\\u1eddi nh\\u1eadn cho vay, t\\u1ea1m \\u1ee9ng ho\\u1eb7c b\\u1ea3o l\\u00e3nh t\\u1eeb doanh nghi\\u1ec7p kh\\u00f4ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"quote\": \"| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 1 (ii) | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi tr\\u1ea3 c\\u1ed5 t\\u1ee9c | 987.000 | - |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 2 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi tr\\u1ea3 c\\u1ed5 t\\u1ee9c | 1.274.521 | - |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Mua h\\u00e0ng h\\u00f3a | 4.158.982 | - |\\n| | | Doanh thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | - | 213.639 |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 3 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | \\u0110i vay | 197.000 | - |\\n| | | L\\u00e3i \\u0111i vay | 101.637 | 111.369 |\\n| C\\u00f4ng ty TNHH \\u0110\\u1ea7u t\\u01b0 v\\u00e0 Ph\\u00e1t tri\\u1ec3n SDI | C\\u00f4ng ty li\\u00ean k\\u1ebft \\u0111\\u1ebfn ng\\u00e0y 4 th\\u00e1ng 9 n\\u0103m 2024 | L\\u00e3i chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c \\u0111\\u1ea7u t\\u01b0 v\\u00e0 kinh doanh | - | 247.730 |\\n| C\\u00e1 nh\\u00e2n 1 | Th\\u00e0nh vi\\u00ean m\\u1eadt thi\\u1ebft trong gia \\u0111\\u00ecnh c\\u1ee7a c\\u00e1 nh\\u00e2n qu\\u1ea3n l\\u00fd T\\u1eadp \\u0111o\\u00e0n | Nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng c\\u1ed5 ph\\u1ea7n trong c\\u00f4ng ty con | - | 475.430 |\\n| C\\u00e1 nh\\u00e2n 2 | Th\\u00e0nh vi\\u00ean m\\u1eadt thi\\u1ebft trong gia \\u0111\\u00ecnh c\\u1ee7a c\\u00e1 nh\\u00e2n qu\\u1ea3n l\\u00fd T\\u1eadp \\u0111o\\u00e0n | Nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng c\\u1ed5 ph\\u1ea7n trong c\\u00f4ng ty con | - | 85.458 |\", \"ticker\": \"VIC\", \"page_end\": 93, \"concept_id\": \"ownership_shareholders\", \"page_start\": 93, \"evidence_ids\": [\"qualitative:ownership_shareholders:e425eb9e7ff309bbfda7f0b79baacedc7be5d3f08a7e44581658d70807c46f7a\"], \"document_version_id\": \"sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76\", \"verification_status\": \"verified\"}], \"routing\": {\"closed\": false, \"coverage\": [\"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 1.0, \"structured\": true, \"value_rows\": 3, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"document_intent\": \"ownership_shareholders\", \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [], \"required_concepts\": [\"ownership_shareholders\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"partial_structured_block\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ef3 b\\u00e1o c\\u00e1o 2025-12-31: | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 1 (ii) | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi tr\\u1ea3 c\\u1ed5 t\\u1ee9c | 987.000 | - |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 2 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi tr\\u1ea3 c\\u1ed5 t\\u1ee9c | 1.274.521 | - |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Mua h\\u00e0ng h\\u00f3a | 4.158.982 | - |\\n| | | Doanh thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | - | 213.639 |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 3 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | \\u0110i vay | 197.000 | - |\\n| | | L\\u00e3i \\u0111i vay | 101.637 | 111.369 |\\n| C\\u00f4ng ty TNHH \\u0110\\u1ea7u t\\u01b0 v\\u00e0 Ph\\u00e1t tri\\u1ec3n SDI | C\\u00f4ng ty li\\u00ean k\\u1ebft \\u0111\\u1ebfn ng\\u00e0y 4 th\\u00e1ng 9 n\\u0103m 2024 | L\\u00e3i chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c \\u0111\\u1ea7u t\\u01b0 v\\u00e0 kinh doanh | - | 247.730 |\\n| C\\u00e1 nh\\u00e2n 1 | Th\\u00e0nh vi\\u00ean m\\u1eadt thi\\u1ebft trong gia \\u0111\\u00ecnh c\\u1ee7a c\\u00e1 nh\\u00e2n qu\\u1ea3n l\\u00fd T\\u1eadp \\u0111o\\u00e0n | Nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng c\\u1ed5 ph\\u1ea7n trong c\\u00f4ng ty con | - | 475.430 |\\n| C\\u00e1 nh\\u00e2n 2 | Th\\u00e0nh vi\\u00ean m\\u1eadt thi\\u1ebft trong gia \\u0111\\u00ecnh c\\u1ee7a c\\u00e1 nh\\u00e2n qu\\u1ea3n l\\u00fd T\\u1eadp \\u0111o\\u00e0n | Nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng c\\u1ed5 ph\\u1ea7n trong c\\u00f4ng ty con | - | 85.458 |\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"qualitative:ownership_shareholders:e425eb9e7ff309bbfda7f0b79baacedc7be5d3f08a7e44581658d70807c46f7a\", \"source_type\": \"document_chunk\", \"source_ref\": \"e425eb9e7ff309bbfda7f0b79baacedc7be5d3f08a7e44581658d70807c46f7a\", \"claim_scope\": \"ownership_shareholders\", \"metadata\": {\"quote\": \"| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 1 (ii) | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi tr\\u1ea3 c\\u1ed5 t\\u1ee9c | 987.000 | - |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 2 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi tr\\u1ea3 c\\u1ed5 t\\u1ee9c | 1.274.521 | - |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Mua h\\u00e0ng h\\u00f3a | 4.158.982 | - |\\n| | | Doanh thu t\\u1eeb h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | - | 213.639 |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 3 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | \\u0110i vay | 197.000 | - |\\n| | | L\\u00e3i \\u0111i vay | 101.637 | 111.369 |\\n| C\\u00f4ng ty TNHH \\u0110\\u1ea7u t\\u01b0 v\\u00e0 Ph\\u00e1t tri\\u1ec3n SDI | C\\u00f4ng ty li\\u00ean k\\u1ebft \\u0111\\u1ebfn ng\\u00e0y 4 th\\u00e1ng 9 n\\u0103m 2024 | L\\u00e3i chia s\\u1ebb l\\u1ee3i nhu\\u1eadn h\\u1ee3p \\u0111\\u1ed3ng h\\u1ee3p t\\u00e1c \\u0111\\u1ea7u t\\u01b0 v\\u00e0 kinh doanh | - | 247.730 |\\n| C\\u00e1 nh\\u00e2n 1 | Th\\u00e0nh vi\\u00ean m\\u1eadt thi\\u1ebft trong gia \\u0111\\u00ecnh c\\u1ee7a c\\u00e1 nh\\u00e2n qu\\u1ea3n l\\u00fd T\\u1eadp \\u0111o\\u00e0n | Nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng c\\u1ed5 ph\\u1ea7n trong c\\u00f4ng ty con | - | 475.430 |\\n| C\\u00e1 nh\\u00e2n 2 | Th\\u00e0nh vi\\u00ean m\\u1eadt thi\\u1ebft trong gia \\u0111\\u00ecnh c\\u1ee7a c\\u00e1 nh\\u00e2n qu\\u1ea3n l\\u00fd T\\u1eadp \\u0111o\\u00e0n | Nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng c\\u1ed5 ph\\u1ea7n trong c\\u00f4ng ty con | - | 85.458 |\", \"scope\": \"consolidated\", \"ticker\": \"VIC\", \"page_end\": 93, \"extractor\": \"qualitative-extractive/v1\", \"concept_id\": \"ownership_shareholders\", \"offset_end\": 1586, \"page_start\": 93, \"period_end\": \"2025-12-31\", \"source_uri\": \"urn:sha256:5ed3c75eb96aa1292f9b15a34419d658de13cc93300fcd878edaeb93bd347217\", \"report_type\": \"annual_audited_financial_statement\", \"source_file\": \"VIC_BCTC_HN_2025_KT.pdf\", \"audit_status\": null, \"offset_start\": 695, \"section_path\": \"37. NGHI\\u1ec6P V\\u1ee4 V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN (ti\\u1ebfp theo)\", \"document_version_id\": \"sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76\"}}], \"events_url\": \"/api/v2/ai/chat/turns/ee6a3837-b0cb-408b-9be9-7d9c49e295ea/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "ee6a3837-b0cb-408b-9be9-7d9c49e295ea",
+      "conversation_id": "89020035-5b84-483e-9370-fe7061f02ce2",
+      "input_text": "VIC và những bên đang nợ tiền có đồng thời nhận cho vay, tạm ứng hoặc bảo lãnh từ doanh nghiệp không?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "quote": "| Cổ đông lớn của công ty con 1 (ii) | Cổ đông lớn của công ty con | Chi trả cổ tức | 987.000 | - |\n| Cổ đông lớn của công ty con 2 | Cổ đông lớn của công ty con | Chi trả cổ tức | 1.274.521 | - |\n| Công ty V-G | Công ty liên doanh | Mua hàng hóa | 4.158.982 | - |\n| | | Doanh thu từ hợp đồng xây dựng | - | 213.639 |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Đi vay | 197.000 | - |\n| | | Lãi đi vay | 101.637 | 111.369 |\n| Công ty TNHH Đầu tư và Phát triển SDI | Công ty liên kết đến ngày 4 tháng 9 năm 2024 | Lãi chia sẻ lợi nhuận hợp đồng hợp tác đầu tư và kinh doanh | - | 247.730 |\n| Cá nhân 1 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 475.430 |\n| Cá nhân 2 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 85.458 |",
+            "ticker": "VIC",
+            "page_end": 93,
+            "concept_id": "ownership_shareholders",
+            "page_start": 93,
+            "evidence_ids": [
+              "qualitative:ownership_shareholders:e425eb9e7ff309bbfda7f0b79baacedc7be5d3f08a7e44581658d70807c46f7a"
+            ],
+            "document_version_id": "sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 1.0,
+          "structured": true,
+          "value_rows": 3,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "document_intent": "ownership_shareholders",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "ownership_shareholders"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "partial_structured_block",
+        "capability_id": "document_explanation",
+        "text": "Kỳ báo cáo 2025-12-31: | Cổ đông lớn của công ty con 1 (ii) | Cổ đông lớn của công ty con | Chi trả cổ tức | 987.000 | - |\n| Cổ đông lớn của công ty con 2 | Cổ đông lớn của công ty con | Chi trả cổ tức | 1.274.521 | - |\n| Công ty V-G | Công ty liên doanh | Mua hàng hóa | 4.158.982 | - |\n| | | Doanh thu từ hợp đồng xây dựng | - | 213.639 |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Đi vay | 197.000 | - |\n| | | Lãi đi vay | 101.637 | 111.369 |\n| Công ty TNHH Đầu tư và Phát triển SDI | Công ty liên kết đến ngày 4 tháng 9 năm 2024 | Lãi chia sẻ lợi nhuận hợp đồng hợp tác đầu tư và kinh doanh | - | 247.730 |\n| Cá nhân 1 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 475.430 |\n| Cá nhân 2 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 85.458 |"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "qualitative:ownership_shareholders:e425eb9e7ff309bbfda7f0b79baacedc7be5d3f08a7e44581658d70807c46f7a",
+          "source_type": "document_chunk",
+          "source_ref": "e425eb9e7ff309bbfda7f0b79baacedc7be5d3f08a7e44581658d70807c46f7a",
+          "claim_scope": "ownership_shareholders",
+          "metadata": {
+            "quote": "| Cổ đông lớn của công ty con 1 (ii) | Cổ đông lớn của công ty con | Chi trả cổ tức | 987.000 | - |\n| Cổ đông lớn của công ty con 2 | Cổ đông lớn của công ty con | Chi trả cổ tức | 1.274.521 | - |\n| Công ty V-G | Công ty liên doanh | Mua hàng hóa | 4.158.982 | - |\n| | | Doanh thu từ hợp đồng xây dựng | - | 213.639 |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Đi vay | 197.000 | - |\n| | | Lãi đi vay | 101.637 | 111.369 |\n| Công ty TNHH Đầu tư và Phát triển SDI | Công ty liên kết đến ngày 4 tháng 9 năm 2024 | Lãi chia sẻ lợi nhuận hợp đồng hợp tác đầu tư và kinh doanh | - | 247.730 |\n| Cá nhân 1 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 475.430 |\n| Cá nhân 2 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 85.458 |",
+            "scope": "consolidated",
+            "ticker": "VIC",
+            "page_end": 93,
+            "extractor": "qualitative-extractive/v1",
+            "concept_id": "ownership_shareholders",
+            "offset_end": 1586,
+            "page_start": 93,
+            "period_end": "2025-12-31",
+            "source_uri": "urn:sha256:5ed3c75eb96aa1292f9b15a34419d658de13cc93300fcd878edaeb93bd347217",
+            "report_type": "annual_audited_financial_statement",
+            "source_file": "VIC_BCTC_HN_2025_KT.pdf",
+            "audit_status": null,
+            "offset_start": 695,
+            "section_path": "37. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN (tiếp theo)",
+            "document_version_id": "sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/ee6a3837-b0cb-408b-9be9-7d9c49e295ea/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 641
+}

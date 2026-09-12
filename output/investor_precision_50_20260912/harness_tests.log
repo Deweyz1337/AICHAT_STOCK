@@ -1,0 +1,122 @@
+test_capture_stream_and_resume_without_reposting (test_investor_diagnostics.DiagnosticsTests.test_capture_stream_and_resume_without_reposting) ... warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AI_CHAT_HANDOFF.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/answer_validation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/factory.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/ports.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/qualitative_documents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/routing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/domain/intent.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/clawdata.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/graph.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/knowledge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/local_structured.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/repository.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_coverage_first.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_local_structured_r1.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_p0_routing_safety.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_qualitative_documents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_r3_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/coordinate_resolver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/graph_staging.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/query_planner_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/table_candidates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/verified_claims.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/audit_graph_pilot_gates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/materialize_typed_tables_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/publish_graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/stage_graph_candidates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/stage_graph_pilot.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_coordinate_resolver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_graph_foundation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_typed_query.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/test_sqlite_settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AI_TOOLS/refactor/R3_FOUNDATION_RUNBOOK_20260903.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_chat_question_catalog.py', LF will be replaced by CRLF the next time Git touches it
+ok
+test_failed_preflight_is_preserved_without_admission (test_investor_diagnostics.DiagnosticsTests.test_failed_preflight_is_preserved_without_admission) ... warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AI_CHAT_HANDOFF.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/answer_validation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/factory.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/ports.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/qualitative_documents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/routing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/domain/intent.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/clawdata.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/graph.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/knowledge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/local_structured.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/repository.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_coverage_first.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_local_structured_r1.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_p0_routing_safety.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_qualitative_documents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_r3_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/coordinate_resolver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/graph_staging.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/query_planner_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/table_candidates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/verified_claims.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/audit_graph_pilot_gates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/materialize_typed_tables_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/publish_graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/stage_graph_candidates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/stage_graph_pilot.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_coordinate_resolver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_graph_foundation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_typed_query.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/test_sqlite_settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AI_TOOLS/refactor/R3_FOUNDATION_RUNBOOK_20260903.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_chat_question_catalog.py', LF will be replaced by CRLF the next time Git touches it
+ok
+test_group_context_and_resume_after_uncertain_admission (test_investor_diagnostics.DiagnosticsTests.test_group_context_and_resume_after_uncertain_admission) ... warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AI_CHAT_HANDOFF.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/answer_validation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/factory.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/ports.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/qualitative_documents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/routing.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/application/service.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/domain/intent.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/clawdata.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/graph.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/knowledge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/local_structured.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/infrastructure/repository.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_coverage_first.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_local_structured_r1.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_p0_routing_safety.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_qualitative_documents.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_chat/tests_r3_runtime.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/coordinate_resolver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/graph_staging.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/query_planner_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/table_candidates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/application/verified_claims.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/audit_graph_pilot_gates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/materialize_typed_tables_v2.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/publish_graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/stage_graph_candidates.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/management/commands/stage_graph_pilot.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_coordinate_resolver.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_graph_foundation.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_graph_release.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/ai_knowledge/tests_typed_query.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/test_sqlite_settings.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/AI_TOOLS/refactor/R3_FOUNDATION_RUNBOOK_20260903.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/run_chat_question_catalog.py', LF will be replaced by CRLF the next time Git touches it
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.544s
+
+OK

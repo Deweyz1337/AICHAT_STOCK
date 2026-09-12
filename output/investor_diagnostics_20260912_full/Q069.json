@@ -1,0 +1,108 @@
+{
+  "id": "Q069",
+  "question": "Các khoản phải thu của VHM từ những đối tác lớn có được thế chấp hoặc bảo lãnh không?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-69",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:07.553103+00:00"
+    }
+  ],
+  "request": {
+    "text": "Các khoản phải thu của VHM từ những đối tác lớn có được thế chấp hoặc bảo lãnh không?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-69"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"4daa98b5-23dc-4c48-8768-1a3614f9de39\", \"conversation_id\": \"d1cf67bc-81e4-4e57-9bb2-bc66047b7507\", \"input_text\": \"C\\u00e1c kho\\u1ea3n ph\\u1ea3i thu c\\u1ee7a VHM t\\u1eeb nh\\u1eefng \\u0111\\u1ed1i t\\u00e1c l\\u1edbn c\\u00f3 \\u0111\\u01b0\\u1ee3c th\\u1ebf ch\\u1ea5p ho\\u1eb7c b\\u1ea3o l\\u00e3nh kh\\u00f4ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/4daa98b5-23dc-4c48-8768-1a3614f9de39/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "4daa98b5-23dc-4c48-8768-1a3614f9de39",
+      "conversation_id": "d1cf67bc-81e4-4e57-9bb2-bc66047b7507",
+      "input_text": "Các khoản phải thu của VHM từ những đối tác lớn có được thế chấp hoặc bảo lãnh không?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/4daa98b5-23dc-4c48-8768-1a3614f9de39/events"
+    }
+  },
+  "turn_id": "4daa98b5-23dc-4c48-8768-1a3614f9de39",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"clarify\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"clarify\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 375
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"4daa98b5-23dc-4c48-8768-1a3614f9de39\", \"conversation_id\": \"d1cf67bc-81e4-4e57-9bb2-bc66047b7507\", \"input_text\": \"C\\u00e1c kho\\u1ea3n ph\\u1ea3i thu c\\u1ee7a VHM t\\u1eeb nh\\u1eefng \\u0111\\u1ed1i t\\u00e1c l\\u1edbn c\\u00f3 \\u0111\\u01b0\\u1ee3c th\\u1ebf ch\\u1ea5p ho\\u1eb7c b\\u1ea3o l\\u00e3nh kh\\u00f4ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"clarify\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"multiple_material_coordinates\", \"capability_id\": \"document_explanation\", \"text\": \"C\\u00f3 nhi\\u1ec1u gi\\u00e1 tr\\u1ecb ph\\u00f9 h\\u1ee3p nh\\u01b0ng kh\\u00e1c nhau. Vui l\\u00f2ng b\\u1ed5 sung kho\\u1ea3n m\\u1ee5c, c\\u1ed9t ho\\u1eb7c k\\u1ef3 c\\u1ea7n tra.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/4daa98b5-23dc-4c48-8768-1a3614f9de39/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "4daa98b5-23dc-4c48-8768-1a3614f9de39",
+      "conversation_id": "d1cf67bc-81e4-4e57-9bb2-bc66047b7507",
+      "input_text": "Các khoản phải thu của VHM từ những đối tác lớn có được thế chấp hoặc bảo lãnh không?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "clarify",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "multiple_material_coordinates",
+        "capability_id": "document_explanation",
+        "text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/4daa98b5-23dc-4c48-8768-1a3614f9de39/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 485
+}

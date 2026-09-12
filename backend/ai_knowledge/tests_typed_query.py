@@ -189,6 +189,29 @@ class FinancialQueryPlannerV2Tests(SimpleTestCase):
                     )
                 )
 
+    def test_short_term_bank_borrowing_is_a_hierarchical_note_lookup(self):
+        plan = self.planner.plan(
+            "Số cuối năm vay ngân hàng ngắn hạn của VNG trong 2025 như thế nào?",
+            QueryPlanningContext(ticker="VNG"),
+        )
+
+        self.assertIn("borrowings_and_debt", plan.table_families)
+        self.assertEqual(plan.position, "closing")
+        self.assertEqual(plan.periods, ("2025-12-31",))
+        self.assertTrue(any(
+            constraint.dimension == "financing_source"
+            and constraint.value == "vay ngan hang"
+            and constraint.required
+            for constraint in plan.row_dimensions
+        ))
+        self.assertTrue(any(
+            constraint.dimension == "maturity"
+            and constraint.value == "ngan han"
+            and constraint.required
+            for constraint in plan.row_dimensions
+        ))
+        self.assertNotIn("vay ngan hang", plan.table_title_terms)
+
     def test_plans_multiple_requested_inventory_rows_without_summing(self):
         plan = self.planner.plan(
             (

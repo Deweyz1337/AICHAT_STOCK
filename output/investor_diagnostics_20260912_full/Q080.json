@@ -1,0 +1,148 @@
+{
+  "id": "Q080",
+  "question": "Khoản mục vốn lưu động nào giải thích phần lớn chênh lệch giữa lợi nhuận và CFO của VHM?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-80",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:41.387888+00:00"
+    }
+  ],
+  "request": {
+    "text": "Khoản mục vốn lưu động nào giải thích phần lớn chênh lệch giữa lợi nhuận và CFO của VHM?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-80"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"8a7ab0c8-7fc6-4513-bf2d-1116db018b33\", \"conversation_id\": \"68d2de63-ca7e-4f6f-b58b-c6d43578c470\", \"input_text\": \"Kho\\u1ea3n m\\u1ee5c v\\u1ed1n l\\u01b0u \\u0111\\u1ed9ng n\\u00e0o gi\\u1ea3i th\\u00edch ph\\u1ea7n l\\u1edbn ch\\u00eanh l\\u1ec7ch gi\\u1eefa l\\u1ee3i nhu\\u1eadn v\\u00e0 CFO c\\u1ee7a VHM?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/8a7ab0c8-7fc6-4513-bf2d-1116db018b33/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "8a7ab0c8-7fc6-4513-bf2d-1116db018b33",
+      "conversation_id": "68d2de63-ca7e-4f6f-b58b-c6d43578c470",
+      "input_text": "Khoản mục vốn lưu động nào giải thích phần lớn chênh lệch giữa lợi nhuận và CFO của VHM?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/8a7ab0c8-7fc6-4513-bf2d-1116db018b33/events"
+    }
+  },
+  "turn_id": "8a7ab0c8-7fc6-4513-bf2d-1116db018b33",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"CFO (dòng tiền từ hoạt động kinh doanh)\\n- Định nghĩa: CFO là dòng tiền vào/ra phát sinh từ hoạt động kinh doanh cốt lõi.\\n- Công thức: Theo phương pháp gián tiếp: CFO bắt đầu từ lợi nhuận, điều chỉnh khoản phi tiền mặt và biến động vốn lưu động.\\n- Cách đọc: CFO dương và tương xứng với lợi nhuận qua nhiều kỳ thường hỗ trợ chất lượng lợi nhuận.\\n- Lưu ý: Biến động vốn lưu động có thể làm CFO dao động mạnh; CFO một kỳ không đủ kết luận.\\n\\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 766
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"8a7ab0c8-7fc6-4513-bf2d-1116db018b33\", \"conversation_id\": \"68d2de63-ca7e-4f6f-b58b-c6d43578c470\", \"input_text\": \"Kho\\u1ea3n m\\u1ee5c v\\u1ed1n l\\u01b0u \\u0111\\u1ed9ng n\\u00e0o gi\\u1ea3i th\\u00edch ph\\u1ea7n l\\u1edbn ch\\u00eanh l\\u1ec7ch gi\\u1eefa l\\u1ee3i nhu\\u1eadn v\\u00e0 CFO c\\u1ee7a VHM?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [{\"topic_id\": \"operating_cash_flow\", \"output_type\": \"education\", \"evidence_ids\": [\"education:operating_cash_flow:v1.0.0\"], \"content_revision\": \"2026-08-20.1\", \"registry_version\": \"v1.0.0\", \"verification_status\": \"verified\"}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_insufficient_document_fallback\"], \"fallback_from\": {\"state\": \"insufficient\", \"degradation\": \"insufficient_data\", \"capability_id\": \"cash_flow\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_insufficient_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"CFO (d\\u00f2ng ti\\u1ec1n t\\u1eeb ho\\u1ea1t \\u0111\\u1ed9ng kinh doanh)\\n- \\u0110\\u1ecbnh ngh\\u0129a: CFO l\\u00e0 d\\u00f2ng ti\\u1ec1n v\\u00e0o/ra ph\\u00e1t sinh t\\u1eeb ho\\u1ea1t \\u0111\\u1ed9ng kinh doanh c\\u1ed1t l\\u00f5i.\\n- C\\u00f4ng th\\u1ee9c: Theo ph\\u01b0\\u01a1ng ph\\u00e1p gi\\u00e1n ti\\u1ebfp: CFO b\\u1eaft \\u0111\\u1ea7u t\\u1eeb l\\u1ee3i nhu\\u1eadn, \\u0111i\\u1ec1u ch\\u1ec9nh kho\\u1ea3n phi ti\\u1ec1n m\\u1eb7t v\\u00e0 bi\\u1ebfn \\u0111\\u1ed9ng v\\u1ed1n l\\u01b0u \\u0111\\u1ed9ng.\\n- C\\u00e1ch \\u0111\\u1ecdc: CFO d\\u01b0\\u01a1ng v\\u00e0 t\\u01b0\\u01a1ng x\\u1ee9ng v\\u1edbi l\\u1ee3i nhu\\u1eadn qua nhi\\u1ec1u k\\u1ef3 th\\u01b0\\u1eddng h\\u1ed7 tr\\u1ee3 ch\\u1ea5t l\\u01b0\\u1ee3ng l\\u1ee3i nhu\\u1eadn.\\n- L\\u01b0u \\u00fd: Bi\\u1ebfn \\u0111\\u1ed9ng v\\u1ed1n l\\u01b0u \\u0111\\u1ed9ng c\\u00f3 th\\u1ec3 l\\u00e0m CFO dao \\u0111\\u1ed9ng m\\u1ea1nh; CFO m\\u1ed9t k\\u1ef3 kh\\u00f4ng \\u0111\\u1ee7 k\\u1ebft lu\\u1eadn.\\n\\n\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"education:operating_cash_flow:v1.0.0\", \"source_type\": \"curated_education\", \"source_ref\": \"product.curated.education.v1\", \"claim_scope\": \"operating_cash_flow\", \"metadata\": {\"review_status\": \"pending_product_review\", \"display_source\": false, \"schema_version\": \"education_registry.v1\", \"content_version\": \"v1.0.0\", \"content_revision\": \"2026-08-20.1\"}}], \"events_url\": \"/api/v2/ai/chat/turns/8a7ab0c8-7fc6-4513-bf2d-1116db018b33/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "8a7ab0c8-7fc6-4513-bf2d-1116db018b33",
+      "conversation_id": "68d2de63-ca7e-4f6f-b58b-c6d43578c470",
+      "input_text": "Khoản mục vốn lưu động nào giải thích phần lớn chênh lệch giữa lợi nhuận và CFO của VHM?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [
+          {
+            "topic_id": "operating_cash_flow",
+            "output_type": "education",
+            "evidence_ids": [
+              "education:operating_cash_flow:v1.0.0"
+            ],
+            "content_revision": "2026-08-20.1",
+            "registry_version": "v1.0.0",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_insufficient_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "insufficient",
+            "degradation": "insufficient_data",
+            "capability_id": "cash_flow"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_insufficient_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "CFO (dòng tiền từ hoạt động kinh doanh)\n- Định nghĩa: CFO là dòng tiền vào/ra phát sinh từ hoạt động kinh doanh cốt lõi.\n- Công thức: Theo phương pháp gián tiếp: CFO bắt đầu từ lợi nhuận, điều chỉnh khoản phi tiền mặt và biến động vốn lưu động.\n- Cách đọc: CFO dương và tương xứng với lợi nhuận qua nhiều kỳ thường hỗ trợ chất lượng lợi nhuận.\n- Lưu ý: Biến động vốn lưu động có thể làm CFO dao động mạnh; CFO một kỳ không đủ kết luận.\n\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "education:operating_cash_flow:v1.0.0",
+          "source_type": "curated_education",
+          "source_ref": "product.curated.education.v1",
+          "claim_scope": "operating_cash_flow",
+          "metadata": {
+            "review_status": "pending_product_review",
+            "display_source": false,
+            "schema_version": "education_registry.v1",
+            "content_version": "v1.0.0",
+            "content_revision": "2026-08-20.1"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/8a7ab0c8-7fc6-4513-bf2d-1116db018b33/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 860
+}

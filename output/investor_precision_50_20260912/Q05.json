@@ -1,0 +1,103 @@
+{
+  "id": "Q05",
+  "case_id": "Q05",
+  "question": "Cho tôi riêng từng số của KDH tại ngày 31/12/2025: phải thu khách hàng ngắn hạn, phải thu khách hàng dài hạn, phải thu khác ngắn hạn và phải thu khác dài hạn. Phân biệt rõ chỉ tiêu không được trình bày với chỉ tiêu có giá trị bằng không.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-5",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:11.403888+00:00"
+    }
+  ],
+  "request": {
+    "text": "Cho tôi riêng từng số của KDH tại ngày 31/12/2025: phải thu khách hàng ngắn hạn, phải thu khách hàng dài hạn, phải thu khác ngắn hạn và phải thu khác dài hạn. Phân biệt rõ chỉ tiêu không được trình bày với chỉ tiêu có giá trị bằng không.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-5"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"de3ca230-c2cc-4e86-80e8-2293b08e8dd6\", \"conversation_id\": \"32590909-8a52-45ec-be48-acd29f5c7e4b\", \"input_text\": \"Cho t\\u00f4i ri\\u00eang t\\u1eebng s\\u1ed1 c\\u1ee7a KDH t\\u1ea1i ng\\u00e0y 31/12/2025: ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng ng\\u1eafn h\\u1ea1n, ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng d\\u00e0i h\\u1ea1n, ph\\u1ea3i thu kh\\u00e1c ng\\u1eafn h\\u1ea1n v\\u00e0 ph\\u1ea3i thu kh\\u00e1c d\\u00e0i h\\u1ea1n. Ph\\u00e2n bi\\u1ec7t r\\u00f5 ch\\u1ec9 ti\\u00eau kh\\u00f4ng \\u0111\\u01b0\\u1ee3c tr\\u00ecnh b\\u00e0y v\\u1edbi ch\\u1ec9 ti\\u00eau c\\u00f3 gi\\u00e1 tr\\u1ecb b\\u1eb1ng kh\\u00f4ng.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/de3ca230-c2cc-4e86-80e8-2293b08e8dd6/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "de3ca230-c2cc-4e86-80e8-2293b08e8dd6",
+      "conversation_id": "32590909-8a52-45ec-be48-acd29f5c7e4b",
+      "input_text": "Cho tôi riêng từng số của KDH tại ngày 31/12/2025: phải thu khách hàng ngắn hạn, phải thu khách hàng dài hạn, phải thu khác ngắn hạn và phải thu khác dài hạn. Phân biệt rõ chỉ tiêu không được trình bày với chỉ tiêu có giá trị bằng không.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/de3ca230-c2cc-4e86-80e8-2293b08e8dd6/events"
+    }
+  },
+  "turn_id": "de3ca230-c2cc-4e86-80e8-2293b08e8dd6",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"stable_education\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 141
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"de3ca230-c2cc-4e86-80e8-2293b08e8dd6\", \"conversation_id\": \"32590909-8a52-45ec-be48-acd29f5c7e4b\", \"input_text\": \"Cho t\\u00f4i ri\\u00eang t\\u1eebng s\\u1ed1 c\\u1ee7a KDH t\\u1ea1i ng\\u00e0y 31/12/2025: ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng ng\\u1eafn h\\u1ea1n, ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng d\\u00e0i h\\u1ea1n, ph\\u1ea3i thu kh\\u00e1c ng\\u1eafn h\\u1ea1n v\\u00e0 ph\\u1ea3i thu kh\\u00e1c d\\u00e0i h\\u1ea1n. Ph\\u00e2n bi\\u1ec7t r\\u00f5 ch\\u1ec9 ti\\u00eau kh\\u00f4ng \\u0111\\u01b0\\u1ee3c tr\\u00ecnh b\\u00e0y v\\u1edbi ch\\u1ec9 ti\\u00eau c\\u00f3 gi\\u00e1 tr\\u1ecb b\\u1eb1ng kh\\u00f4ng.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"stable_education\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_covered\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_covered\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R1\"]}, \"degradation\": \"unsupported_concept\", \"capability_id\": \"stable_education\", \"text\": \"Kh\\u00e1i ni\\u1ec7m n\\u00e0y ch\\u01b0a c\\u00f3 trong b\\u1ed9 ki\\u1ebfn th\\u1ee9c n\\u1ed9i b\\u1ed9 hi\\u1ec7n t\\u1ea1i. H\\u00e3y n\\u00eau r\\u00f5 thu\\u1eadt ng\\u1eef kh\\u00e1c ho\\u1eb7c ch\\u1ecdn m\\u1ed9t ch\\u1ee7 \\u0111\\u1ec1 \\u0111\\u01b0\\u1ee3c h\\u1ed7 tr\\u1ee3; h\\u1ec7 th\\u1ed1ng kh\\u00f4ng t\\u1ef1 suy \\u0111o\\u00e1n c\\u00e2u tr\\u1ea3 l\\u1eddi.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/de3ca230-c2cc-4e86-80e8-2293b08e8dd6/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "de3ca230-c2cc-4e86-80e8-2293b08e8dd6",
+      "conversation_id": "32590909-8a52-45ec-be48-acd29f5c7e4b",
+      "input_text": "Cho tôi riêng từng số của KDH tại ngày 31/12/2025: phải thu khách hàng ngắn hạn, phải thu khách hàng dài hạn, phải thu khác ngắn hạn và phải thu khác dài hạn. Phân biệt rõ chỉ tiêu không được trình bày với chỉ tiêu có giá trị bằng không.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "stable_education",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ]
+        },
+        "degradation": "unsupported_concept",
+        "capability_id": "stable_education",
+        "text": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/de3ca230-c2cc-4e86-80e8-2293b08e8dd6/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 266
+}

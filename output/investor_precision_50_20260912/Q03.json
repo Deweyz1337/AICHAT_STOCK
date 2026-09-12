@@ -1,0 +1,135 @@
+{
+  "id": "Q03",
+  "case_id": "Q03",
+  "question": "Cho tôi lợi nhuận trước thuế, lợi nhuận sau thuế toàn doanh nghiệp và lợi nhuận sau thuế thuộc cổ đông công ty mẹ của FPT trong năm 2025. Không dùng một chỉ tiêu thay thế cho chỉ tiêu khác.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-3",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:05.589456+00:00"
+    }
+  ],
+  "request": {
+    "text": "Cho tôi lợi nhuận trước thuế, lợi nhuận sau thuế toàn doanh nghiệp và lợi nhuận sau thuế thuộc cổ đông công ty mẹ của FPT trong năm 2025. Không dùng một chỉ tiêu thay thế cho chỉ tiêu khác.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-3"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"cfb75722-5ba7-4bc7-8501-5fe81d9d5839\", \"conversation_id\": \"40815760-9870-4d30-bceb-58997d05f9f6\", \"input_text\": \"Cho t\\u00f4i l\\u1ee3i nhu\\u1eadn tr\\u01b0\\u1edbc thu\\u1ebf, l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf to\\u00e0n doanh nghi\\u1ec7p v\\u00e0 l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf thu\\u1ed9c c\\u1ed5 \\u0111\\u00f4ng c\\u00f4ng ty m\\u1eb9 c\\u1ee7a FPT trong n\\u0103m 2025. Kh\\u00f4ng d\\u00f9ng m\\u1ed9t ch\\u1ec9 ti\\u00eau thay th\\u1ebf cho ch\\u1ec9 ti\\u00eau kh\\u00e1c.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/cfb75722-5ba7-4bc7-8501-5fe81d9d5839/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "cfb75722-5ba7-4bc7-8501-5fe81d9d5839",
+      "conversation_id": "40815760-9870-4d30-bceb-58997d05f9f6",
+      "input_text": "Cho tôi lợi nhuận trước thuế, lợi nhuận sau thuế toàn doanh nghiệp và lợi nhuận sau thuế thuộc cổ đông công ty mẹ của FPT trong năm 2025. Không dùng một chỉ tiêu thay thế cho chỉ tiêu khác.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/cfb75722-5ba7-4bc7-8501-5fe81d9d5839/events"
+    }
+  },
+  "turn_id": "cfb75722-5ba7-4bc7-8501-5fe81d9d5839",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 250
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"cfb75722-5ba7-4bc7-8501-5fe81d9d5839\", \"conversation_id\": \"40815760-9870-4d30-bceb-58997d05f9f6\", \"input_text\": \"Cho t\\u00f4i l\\u1ee3i nhu\\u1eadn tr\\u01b0\\u1edbc thu\\u1ebf, l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf to\\u00e0n doanh nghi\\u1ec7p v\\u00e0 l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf thu\\u1ed9c c\\u1ed5 \\u0111\\u00f4ng c\\u00f4ng ty m\\u1eb9 c\\u1ee7a FPT trong n\\u0103m 2025. Kh\\u00f4ng d\\u00f9ng m\\u1ed9t ch\\u1ec9 ti\\u00eau thay th\\u1ebf cho ch\\u1ec9 ti\\u00eau kh\\u00e1c.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"closed\": false, \"coverage\": [\"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 1.0, \"structured\": true, \"value_rows\": 1, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"document_intent\": \"ownership_shareholders\", \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": false, \"version\": \"answer-obligation-validator/v2\", \"failures\": [\"metric_mismatch\"], \"operation\": \"multi_lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [\"profit_before_tax\", \"net_income_after_tax\"], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [\"profit_before_tax\", \"net_income_after_tax\"], \"required_concepts\": [\"ownership_shareholders\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"semantic_validation_failed\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ebft qu\\u1ea3 truy xu\\u1ea5t \\u0111\\u00e3 b\\u1ecb b\\u1ed9 ki\\u1ec3m tra nghi\\u1ec7p v\\u1ee5 P0 lo\\u1ea1i b\\u1ecf v\\u00ec b\\u1eb1ng ch\\u1ee9ng kh\\u00f4ng kh\\u1edbp ch\\u1ec9 ti\\u00eau \\u0111\\u01b0\\u1ee3c h\\u1ecfi. Ch\\u01b0a c\\u00f3 b\\u1eb1ng ch\\u1ee9ng \\u0111\\u00fang v\\u00e0 \\u0111\\u1ee7 \\u0111\\u1ec3 tr\\u1ea3 l\\u1eddi y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/cfb75722-5ba7-4bc7-8501-5fe81d9d5839/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "cfb75722-5ba7-4bc7-8501-5fe81d9d5839",
+      "conversation_id": "40815760-9870-4d30-bceb-58997d05f9f6",
+      "input_text": "Cho tôi lợi nhuận trước thuế, lợi nhuận sau thuế toàn doanh nghiệp và lợi nhuận sau thuế thuộc cổ đông công ty mẹ của FPT trong năm 2025. Không dùng một chỉ tiêu thay thế cho chỉ tiêu khác.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 1.0,
+          "structured": true,
+          "value_rows": 1,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "document_intent": "ownership_shareholders",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": false,
+            "version": "answer-obligation-validator/v2",
+            "failures": [
+              "metric_mismatch"
+            ],
+            "operation": "multi_lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [
+              "profit_before_tax",
+              "net_income_after_tax"
+            ],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [
+              "profit_before_tax",
+              "net_income_after_tax"
+            ],
+            "required_concepts": [
+              "ownership_shareholders"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "semantic_validation_failed",
+        "capability_id": "document_explanation",
+        "text": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/cfb75722-5ba7-4bc7-8501-5fe81d9d5839/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 359
+}

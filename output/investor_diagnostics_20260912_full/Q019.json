@@ -1,0 +1,177 @@
+{
+  "id": "Q019",
+  "question": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-19",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:38.106305+00:00"
+    }
+  ],
+  "request": {
+    "text": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-19"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"33c93cc3-1b83-4069-8c35-d8b2a3a6ffad\", \"conversation_id\": \"d37752db-651f-4bf1-a173-c75d665e677d\", \"input_text\": \"VHM Ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng t\\u0103ng t\\u1eadp trung \\u1edf nh\\u1eefng \\u0111\\u1ed1i t\\u00e1c n\\u00e0o? Nh\\u1eefng kho\\u1ea3n \\u0111\\u00f3 c\\u00f3 qu\\u00e1 h\\u1ea1n, kh\\u00f4ng c\\u00f3 t\\u00e0i s\\u1ea3n b\\u1ea3o \\u0111\\u1ea3m, \\u0111\\u01b0\\u1ee3c gia h\\u1ea1n ho\\u1eb7c ph\\u1ea3i tr\\u00edch l\\u1eadp d\\u1ef1 ph\\u00f2ng kh\\u00f4ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/33c93cc3-1b83-4069-8c35-d8b2a3a6ffad/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "33c93cc3-1b83-4069-8c35-d8b2a3a6ffad",
+      "conversation_id": "d37752db-651f-4bf1-a173-c75d665e677d",
+      "input_text": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/33c93cc3-1b83-4069-8c35-d8b2a3a6ffad/events"
+    }
+  },
+  "turn_id": "33c93cc3-1b83-4069-8c35-d8b2a3a6ffad",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Dữ liệu structured gần nhất của VHM:\\n- Phải thu khách hàng: 23.488.063 VND (FY 2025)\\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 187
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"33c93cc3-1b83-4069-8c35-d8b2a3a6ffad\", \"conversation_id\": \"d37752db-651f-4bf1-a173-c75d665e677d\", \"input_text\": \"VHM Ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng t\\u0103ng t\\u1eadp trung \\u1edf nh\\u1eefng \\u0111\\u1ed1i t\\u00e1c n\\u00e0o? Nh\\u1eefng kho\\u1ea3n \\u0111\\u00f3 c\\u00f3 qu\\u00e1 h\\u1ea1n, kh\\u00f4ng c\\u00f3 t\\u00e0i s\\u1ea3n b\\u1ea3o \\u0111\\u1ea3m, \\u0111\\u01b0\\u1ee3c gia h\\u1ea1n ho\\u1eb7c ph\\u1ea3i tr\\u00edch l\\u1eadp d\\u1ef1 ph\\u00f2ng kh\\u00f4ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"year\": 2025, \"label\": \"Ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng\", \"value\": \"23488063\", \"metric\": \"trade_receivables\", \"period\": \"FY\", \"formula\": null, \"operands\": null, \"claim_type\": \"direct\", \"evidence_ids\": [\"structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce\"], \"verification_status\": \"verified\"}], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_covered\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [\"R1\"], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_covered\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [\"trade_receivables\"], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [\"trade_receivables\"], \"required_concepts\": [], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R1\"]}, \"degradation\": null, \"capability_id\": \"financial_fact\", \"text\": \"D\\u1eef li\\u1ec7u structured g\\u1ea7n nh\\u1ea5t c\\u1ee7a VHM:\\n- Ph\\u1ea3i thu kh\\u00e1ch h\\u00e0ng: 23.488.063 VND (FY 2025)\\nL\\u01b0u \\u00fd: m\\u1ed9t ho\\u1eb7c nhi\\u1ec1u ch\\u1ec9 ti\\u00eau \\u0111\\u01b0\\u1ee3c l\\u1ea5y t\\u1eeb k\\u1ef3 g\\u1ea7n nh\\u1ea5t kh\\u00f4ng v\\u01b0\\u1ee3t qu\\u00e1 k\\u1ef3 y\\u00eau c\\u1ea7u; kh\\u00f4ng coi \\u0111\\u00e2y l\\u00e0 d\\u1eef li\\u1ec7u c\\u1ee7a k\\u1ef3 ch\\u01b0a c\\u00f4ng b\\u1ed1.\\nPh\\u1ea1m vi d\\u1eef li\\u1ec7u: R1 local \\u0111\\u01b0\\u1ee3c chi\\u1ebfu t\\u1eeb \\u00f4 s\\u1ed1 c\\u1ee7a BCTC R2 \\u0111\\u00e3 publish v\\u00e0 qua c\\u00e1c c\\u1ed5ng ki\\u1ec3m ch\\u1ee9ng; m\\u1ed7i s\\u1ed1 gi\\u1eef li\\u00ean k\\u1ebft \\u0111\\u1ebfn document, chunk, cell v\\u00e0 ph\\u1ea1m vi h\\u1ee3p nh\\u1ea5t/ri\\u00eang l\\u1ebb.\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce\", \"source_type\": \"structured_financial\", \"source_ref\": \"urn:sha256:f2068861297d3aa4efb4be9542855b5ba58bf82e9c78a0176e4c52f71639cc62\", \"claim_scope\": \"VHM trade_receivables FY 2025\", \"metadata\": {\"unit\": \"VND\", \"year\": 2025, \"period\": \"FY\", \"ticker\": \"VHM\", \"cell_id\": \"51af54072b7c1319847564ce42bf6e294d3433a89d27da6c9c5f296318fb44f4\", \"formula\": null, \"chunk_id\": \"7f2cc984e0099c4d8f2fac1869d3e16438903b6f2fcf76e31023aac6c103dc69\", \"operands\": null, \"page_end\": 14, \"claim_type\": \"direct\", \"field_code\": \"trade_receivables\", \"page_start\": 14, \"report_type\": \"annual_audited_financial_statement\", \"consolidated\": true, \"data_authority\": {\"policy_id\": \"local_r1_published_r2_projection.v1\", \"source_ref\": \"ai_chat_local_structured_financial_facts\", \"audit_status\": \"inherited_from_published_r2_acceptance\", \"period_authority\": true, \"publication_date\": \"available_in_document_version\", \"revision_history\": \"immutable_source_version\", \"numeric_authority\": true, \"consolidation_scope\": \"explicit_per_source_document\", \"point_in_time_level\": \"document_and_cell_provenance\"}, \"source_locator\": \"sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7:page:14:lines:11-33\", \"statement_type\": \"balance_sheet\", \"source_authority\": \"published_r2_typed_cell_projection\", \"projection_version\": \"local-r1-projection/v1\", \"document_version_id\": \"sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7\"}}], \"events_url\": \"/api/v2/ai/chat/turns/33c93cc3-1b83-4069-8c35-d8b2a3a6ffad/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "33c93cc3-1b83-4069-8c35-d8b2a3a6ffad",
+      "conversation_id": "d37752db-651f-4bf1-a173-c75d665e677d",
+      "input_text": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "year": 2025,
+            "label": "Phải thu khách hàng",
+            "value": "23488063",
+            "metric": "trade_receivables",
+            "period": "FY",
+            "formula": null,
+            "operands": null,
+            "claim_type": "direct",
+            "evidence_ids": [
+              "structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce"
+            ],
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [
+            "R1"
+          ],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [
+              "trade_receivables"
+            ],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [
+              "trade_receivables"
+            ],
+            "required_concepts": [],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ]
+        },
+        "degradation": null,
+        "capability_id": "financial_fact",
+        "text": "Dữ liệu structured gần nhất của VHM:\n- Phải thu khách hàng: 23.488.063 VND (FY 2025)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ."
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce",
+          "source_type": "structured_financial",
+          "source_ref": "urn:sha256:f2068861297d3aa4efb4be9542855b5ba58bf82e9c78a0176e4c52f71639cc62",
+          "claim_scope": "VHM trade_receivables FY 2025",
+          "metadata": {
+            "unit": "VND",
+            "year": 2025,
+            "period": "FY",
+            "ticker": "VHM",
+            "cell_id": "51af54072b7c1319847564ce42bf6e294d3433a89d27da6c9c5f296318fb44f4",
+            "formula": null,
+            "chunk_id": "7f2cc984e0099c4d8f2fac1869d3e16438903b6f2fcf76e31023aac6c103dc69",
+            "operands": null,
+            "page_end": 14,
+            "claim_type": "direct",
+            "field_code": "trade_receivables",
+            "page_start": 14,
+            "report_type": "annual_audited_financial_statement",
+            "consolidated": true,
+            "data_authority": {
+              "policy_id": "local_r1_published_r2_projection.v1",
+              "source_ref": "ai_chat_local_structured_financial_facts",
+              "audit_status": "inherited_from_published_r2_acceptance",
+              "period_authority": true,
+              "publication_date": "available_in_document_version",
+              "revision_history": "immutable_source_version",
+              "numeric_authority": true,
+              "consolidation_scope": "explicit_per_source_document",
+              "point_in_time_level": "document_and_cell_provenance"
+            },
+            "source_locator": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7:page:14:lines:11-33",
+            "statement_type": "balance_sheet",
+            "source_authority": "published_r2_typed_cell_projection",
+            "projection_version": "local-r1-projection/v1",
+            "document_version_id": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/33c93cc3-1b83-4069-8c35-d8b2a3a6ffad/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 281
+}

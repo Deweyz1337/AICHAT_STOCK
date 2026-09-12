@@ -1,0 +1,123 @@
+{
+  "id": "Q051",
+  "question": "NVL hiện có những khoản vay nào đáo hạn trong 12 tháng tới? Giá trị từng khoản?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-51",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:12.890244+00:00"
+    }
+  ],
+  "request": {
+    "text": "NVL hiện có những khoản vay nào đáo hạn trong 12 tháng tới? Giá trị từng khoản?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-51"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"7b0eeee6-566d-4f5a-b504-d017140758c0\", \"conversation_id\": \"9fd4f241-b8ab-42df-89c8-a03eaf9c8e14\", \"input_text\": \"NVL hi\\u1ec7n c\\u00f3 nh\\u1eefng kho\\u1ea3n vay n\\u00e0o \\u0111\\u00e1o h\\u1ea1n trong 12 th\\u00e1ng t\\u1edbi? Gi\\u00e1 tr\\u1ecb t\\u1eebng kho\\u1ea3n?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7b0eeee6-566d-4f5a-b504-d017140758c0/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "7b0eeee6-566d-4f5a-b504-d017140758c0",
+      "conversation_id": "9fd4f241-b8ab-42df-89c8-a03eaf9c8e14",
+      "input_text": "NVL hiện có những khoản vay nào đáo hạn trong 12 tháng tới? Giá trị từng khoản?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7b0eeee6-566d-4f5a-b504-d017140758c0/events"
+    }
+  },
+  "turn_id": "7b0eeee6-566d-4f5a-b504-d017140758c0",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"clarify\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"clarify\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 703
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"7b0eeee6-566d-4f5a-b504-d017140758c0\", \"conversation_id\": \"9fd4f241-b8ab-42df-89c8-a03eaf9c8e14\", \"input_text\": \"NVL hi\\u1ec7n c\\u00f3 nh\\u1eefng kho\\u1ea3n vay n\\u00e0o \\u0111\\u00e1o h\\u1ea1n trong 12 th\\u00e1ng t\\u1edbi? Gi\\u00e1 tr\\u1ecb t\\u1eebng kho\\u1ea3n?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"clarify\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"multiple_material_coordinates\", \"capability_id\": \"document_explanation\", \"text\": \"C\\u00f3 nhi\\u1ec1u gi\\u00e1 tr\\u1ecb ph\\u00f9 h\\u1ee3p nh\\u01b0ng kh\\u00e1c nhau. Vui l\\u00f2ng b\\u1ed5 sung kho\\u1ea3n m\\u1ee5c, c\\u1ed9t ho\\u1eb7c k\\u1ef3 c\\u1ea7n tra.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7b0eeee6-566d-4f5a-b504-d017140758c0/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "7b0eeee6-566d-4f5a-b504-d017140758c0",
+      "conversation_id": "9fd4f241-b8ab-42df-89c8-a03eaf9c8e14",
+      "input_text": "NVL hiện có những khoản vay nào đáo hạn trong 12 tháng tới? Giá trị từng khoản?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "clarify",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "multiple_material_coordinates",
+        "capability_id": "document_explanation",
+        "text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7b0eeee6-566d-4f5a-b504-d017140758c0/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 829
+}

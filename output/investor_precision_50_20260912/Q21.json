@@ -1,0 +1,101 @@
+{
+  "id": "Q21",
+  "case_id": "Q21",
+  "question": "Lợi nhuận sau thuế năm 2025 của NVL trong BCTC hợp nhất bản công bố ban đầu và bản điều chỉnh, nếu có, lần lượt là bao nhiêu? Nêu ngày công bố và phiên bản của từng tài liệu. Nếu chỉ tìm thấy một bản, nói rõ và không tự tạo bản còn lại.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-21",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:58.369070+00:00"
+    }
+  ],
+  "request": {
+    "text": "Lợi nhuận sau thuế năm 2025 của NVL trong BCTC hợp nhất bản công bố ban đầu và bản điều chỉnh, nếu có, lần lượt là bao nhiêu? Nêu ngày công bố và phiên bản của từng tài liệu. Nếu chỉ tìm thấy một bản, nói rõ và không tự tạo bản còn lại.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-21"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"6aee2a7b-5f19-469b-9dca-4be7cac81090\", \"conversation_id\": \"798d3575-baeb-44bf-bcc8-696c198d32e4\", \"input_text\": \"L\\u1ee3i nhu\\u1eadn sau thu\\u1ebf n\\u0103m 2025 c\\u1ee7a NVL trong BCTC h\\u1ee3p nh\\u1ea5t b\\u1ea3n c\\u00f4ng b\\u1ed1 ban \\u0111\\u1ea7u v\\u00e0 b\\u1ea3n \\u0111i\\u1ec1u ch\\u1ec9nh, n\\u1ebfu c\\u00f3, l\\u1ea7n l\\u01b0\\u1ee3t l\\u00e0 bao nhi\\u00eau? N\\u00eau ng\\u00e0y c\\u00f4ng b\\u1ed1 v\\u00e0 phi\\u00ean b\\u1ea3n c\\u1ee7a t\\u1eebng t\\u00e0i li\\u1ec7u. N\\u1ebfu ch\\u1ec9 t\\u00ecm th\\u1ea5y m\\u1ed9t b\\u1ea3n, n\\u00f3i r\\u00f5 v\\u00e0 kh\\u00f4ng t\\u1ef1 t\\u1ea1o b\\u1ea3n c\\u00f2n l\\u1ea1i.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6aee2a7b-5f19-469b-9dca-4be7cac81090/events\"}",
+    "elapsed_ms": 93,
+    "body": {
+      "turn_id": "6aee2a7b-5f19-469b-9dca-4be7cac81090",
+      "conversation_id": "798d3575-baeb-44bf-bcc8-696c198d32e4",
+      "input_text": "Lợi nhuận sau thuế năm 2025 của NVL trong BCTC hợp nhất bản công bố ban đầu và bản điều chỉnh, nếu có, lần lượt là bao nhiêu? Nêu ngày công bố và phiên bản của từng tài liệu. Nếu chỉ tìm thấy một bản, nói rõ và không tự tạo bản còn lại.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6aee2a7b-5f19-469b-9dca-4be7cac81090/events"
+    }
+  },
+  "turn_id": "6aee2a7b-5f19-469b-9dca-4be7cac81090",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 125
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"6aee2a7b-5f19-469b-9dca-4be7cac81090\", \"conversation_id\": \"798d3575-baeb-44bf-bcc8-696c198d32e4\", \"input_text\": \"L\\u1ee3i nhu\\u1eadn sau thu\\u1ebf n\\u0103m 2025 c\\u1ee7a NVL trong BCTC h\\u1ee3p nh\\u1ea5t b\\u1ea3n c\\u00f4ng b\\u1ed1 ban \\u0111\\u1ea7u v\\u00e0 b\\u1ea3n \\u0111i\\u1ec1u ch\\u1ec9nh, n\\u1ebfu c\\u00f3, l\\u1ea7n l\\u01b0\\u1ee3t l\\u00e0 bao nhi\\u00eau? N\\u00eau ng\\u00e0y c\\u00f4ng b\\u1ed1 v\\u00e0 phi\\u00ean b\\u1ea3n c\\u1ee7a t\\u1eebng t\\u00e0i li\\u1ec7u. N\\u1ebfu ch\\u1ec9 t\\u00ecm th\\u1ea5y m\\u1ed9t b\\u1ea3n, n\\u00f3i r\\u00f5 v\\u00e0 kh\\u00f4ng t\\u1ef1 t\\u1ea1o b\\u1ea3n c\\u00f2n l\\u1ea1i.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6aee2a7b-5f19-469b-9dca-4be7cac81090/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "6aee2a7b-5f19-469b-9dca-4be7cac81090",
+      "conversation_id": "798d3575-baeb-44bf-bcc8-696c198d32e4",
+      "input_text": "Lợi nhuận sau thuế năm 2025 của NVL trong BCTC hợp nhất bản công bố ban đầu và bản điều chỉnh, nếu có, lần lượt là bao nhiêu? Nêu ngày công bố và phiên bản của từng tài liệu. Nếu chỉ tìm thấy một bản, nói rõ và không tự tạo bản còn lại.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6aee2a7b-5f19-469b-9dca-4be7cac81090/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 265
+}

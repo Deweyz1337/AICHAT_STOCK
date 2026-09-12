@@ -1,0 +1,126 @@
+{
+  "id": "Q46_2",
+  "case_id": "Q46",
+  "question": "Lấy chỉ tiêu “Doanh thu thuần về bán hàng và cung cấp dịch vụ” của DCM trong cùng năm và cùng báo cáo.",
+  "conversation_group": "context_46",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-47",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:13.599468+00:00"
+    }
+  ],
+  "request": {
+    "text": "Lấy chỉ tiêu “Doanh thu thuần về bán hàng và cung cấp dịch vụ” của DCM trong cùng năm và cùng báo cáo.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-47",
+    "conversation_id": "aa779a1c-1bd1-4200-8f2c-dff954d9e802"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"5118103e-0654-4783-8417-281c56ccc3d3\", \"conversation_id\": \"aa779a1c-1bd1-4200-8f2c-dff954d9e802\", \"input_text\": \"L\\u1ea5y ch\\u1ec9 ti\\u00eau \\u201cDoanh thu thu\\u1ea7n v\\u1ec1 b\\u00e1n h\\u00e0ng v\\u00e0 cung c\\u1ea5p d\\u1ecbch v\\u1ee5\\u201d c\\u1ee7a DCM trong c\\u00f9ng n\\u0103m v\\u00e0 c\\u00f9ng b\\u00e1o c\\u00e1o.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/5118103e-0654-4783-8417-281c56ccc3d3/events\"}",
+    "elapsed_ms": 140,
+    "body": {
+      "turn_id": "5118103e-0654-4783-8417-281c56ccc3d3",
+      "conversation_id": "aa779a1c-1bd1-4200-8f2c-dff954d9e802",
+      "input_text": "Lấy chỉ tiêu “Doanh thu thuần về bán hàng và cung cấp dịch vụ” của DCM trong cùng năm và cùng báo cáo.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/5118103e-0654-4783-8417-281c56ccc3d3/events"
+    }
+  },
+  "turn_id": "5118103e-0654-4783-8417-281c56ccc3d3",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 1016
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"5118103e-0654-4783-8417-281c56ccc3d3\", \"conversation_id\": \"aa779a1c-1bd1-4200-8f2c-dff954d9e802\", \"input_text\": \"L\\u1ea5y ch\\u1ec9 ti\\u00eau \\u201cDoanh thu thu\\u1ea7n v\\u1ec1 b\\u00e1n h\\u00e0ng v\\u00e0 cung c\\u1ea5p d\\u1ecbch v\\u1ee5\\u201d c\\u1ee7a DCM trong c\\u00f9ng n\\u0103m v\\u00e0 c\\u00f9ng b\\u00e1o c\\u00e1o.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_insufficient_document_fallback\"], \"fallback_from\": {\"state\": \"insufficient\", \"degradation\": \"insufficient_data\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_insufficient_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/5118103e-0654-4783-8417-281c56ccc3d3/events\"}",
+    "elapsed_ms": 172,
+    "body": {
+      "turn_id": "5118103e-0654-4783-8417-281c56ccc3d3",
+      "conversation_id": "aa779a1c-1bd1-4200-8f2c-dff954d9e802",
+      "input_text": "Lấy chỉ tiêu “Doanh thu thuần về bán hàng và cung cấp dịch vụ” của DCM trong cùng năm và cùng báo cáo.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_insufficient_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "insufficient",
+            "degradation": "insufficient_data",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_insufficient_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/5118103e-0654-4783-8417-281c56ccc3d3/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 1328
+}

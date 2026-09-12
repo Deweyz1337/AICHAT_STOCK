@@ -1,0 +1,103 @@
+{
+  "id": "Q50",
+  "case_id": "Q50",
+  "question": "Với doanh thu thuần năm 2025 của DGW mà bạn vừa trả lời, hãy truy xuất lại nguồn và trích đúng dòng, cột, kỳ và đơn vị chứa số đó. Nếu bạn đã quy đổi đơn vị, đưa ra cả số gốc và phép quy đổi. Nếu nguồn không khớp với câu trả lời trước, hãy sửa kết quả.",
+  "conversation_group": "context_49_50",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-53",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:30.909401+00:00"
+    }
+  ],
+  "request": {
+    "text": "Với doanh thu thuần năm 2025 của DGW mà bạn vừa trả lời, hãy truy xuất lại nguồn và trích đúng dòng, cột, kỳ và đơn vị chứa số đó. Nếu bạn đã quy đổi đơn vị, đưa ra cả số gốc và phép quy đổi. Nếu nguồn không khớp với câu trả lời trước, hãy sửa kết quả.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-53",
+    "conversation_id": "be7bd621-2467-41a0-b7ad-ca58a4e79af5"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"948d6fc7-d698-4cc5-a64a-f69c076b6ee2\", \"conversation_id\": \"be7bd621-2467-41a0-b7ad-ca58a4e79af5\", \"input_text\": \"V\\u1edbi doanh thu thu\\u1ea7n n\\u0103m 2025 c\\u1ee7a DGW m\\u00e0 b\\u1ea1n v\\u1eeba tr\\u1ea3 l\\u1eddi, h\\u00e3y truy xu\\u1ea5t l\\u1ea1i ngu\\u1ed3n v\\u00e0 tr\\u00edch \\u0111\\u00fang d\\u00f2ng, c\\u1ed9t, k\\u1ef3 v\\u00e0 \\u0111\\u01a1n v\\u1ecb ch\\u1ee9a s\\u1ed1 \\u0111\\u00f3. N\\u1ebfu b\\u1ea1n \\u0111\\u00e3 quy \\u0111\\u1ed5i \\u0111\\u01a1n v\\u1ecb, \\u0111\\u01b0a ra c\\u1ea3 s\\u1ed1 g\\u1ed1c v\\u00e0 ph\\u00e9p quy \\u0111\\u1ed5i. N\\u1ebfu ngu\\u1ed3n kh\\u00f4ng kh\\u1edbp v\\u1edbi c\\u00e2u tr\\u1ea3 l\\u1eddi tr\\u01b0\\u1edbc, h\\u00e3y s\\u1eeda k\\u1ebft qu\\u1ea3.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/948d6fc7-d698-4cc5-a64a-f69c076b6ee2/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "948d6fc7-d698-4cc5-a64a-f69c076b6ee2",
+      "conversation_id": "be7bd621-2467-41a0-b7ad-ca58a4e79af5",
+      "input_text": "Với doanh thu thuần năm 2025 của DGW mà bạn vừa trả lời, hãy truy xuất lại nguồn và trích đúng dòng, cột, kỳ và đơn vị chứa số đó. Nếu bạn đã quy đổi đơn vị, đưa ra cả số gốc và phép quy đổi. Nếu nguồn không khớp với câu trả lời trước, hãy sửa kết quả.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/948d6fc7-d698-4cc5-a64a-f69c076b6ee2/events"
+    }
+  },
+  "turn_id": "948d6fc7-d698-4cc5-a64a-f69c076b6ee2",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 156
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"948d6fc7-d698-4cc5-a64a-f69c076b6ee2\", \"conversation_id\": \"be7bd621-2467-41a0-b7ad-ca58a4e79af5\", \"input_text\": \"V\\u1edbi doanh thu thu\\u1ea7n n\\u0103m 2025 c\\u1ee7a DGW m\\u00e0 b\\u1ea1n v\\u1eeba tr\\u1ea3 l\\u1eddi, h\\u00e3y truy xu\\u1ea5t l\\u1ea1i ngu\\u1ed3n v\\u00e0 tr\\u00edch \\u0111\\u00fang d\\u00f2ng, c\\u1ed9t, k\\u1ef3 v\\u00e0 \\u0111\\u01a1n v\\u1ecb ch\\u1ee9a s\\u1ed1 \\u0111\\u00f3. N\\u1ebfu b\\u1ea1n \\u0111\\u00e3 quy \\u0111\\u1ed5i \\u0111\\u01a1n v\\u1ecb, \\u0111\\u01b0a ra c\\u1ea3 s\\u1ed1 g\\u1ed1c v\\u00e0 ph\\u00e9p quy \\u0111\\u1ed5i. N\\u1ebfu ngu\\u1ed3n kh\\u00f4ng kh\\u1edbp v\\u1edbi c\\u00e2u tr\\u1ea3 l\\u1eddi tr\\u01b0\\u1edbc, h\\u00e3y s\\u1eeda k\\u1ebft qu\\u1ea3.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/948d6fc7-d698-4cc5-a64a-f69c076b6ee2/events\"}",
+    "elapsed_ms": 32,
+    "body": {
+      "turn_id": "948d6fc7-d698-4cc5-a64a-f69c076b6ee2",
+      "conversation_id": "be7bd621-2467-41a0-b7ad-ca58a4e79af5",
+      "input_text": "Với doanh thu thuần năm 2025 của DGW mà bạn vừa trả lời, hãy truy xuất lại nguồn và trích đúng dòng, cột, kỳ và đơn vị chứa số đó. Nếu bạn đã quy đổi đơn vị, đưa ra cả số gốc và phép quy đổi. Nếu nguồn không khớp với câu trả lời trước, hãy sửa kết quả.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/948d6fc7-d698-4cc5-a64a-f69c076b6ee2/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 235
+}

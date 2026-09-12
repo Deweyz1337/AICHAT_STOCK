@@ -1,0 +1,137 @@
+{
+  "id": "Q47",
+  "case_id": "Q47",
+  "question": "Lập bảng doanh thu thuần và lợi nhuận sau thuế toàn doanh nghiệp của FPT, VNM và HPG cho hai năm 2024 và 2025, theo BCTC hợp nhất. Ghi nguồn cho từng ô số liệu; không dùng lợi nhuận thuộc cổ đông công ty mẹ thay cho lợi nhuận sau thuế toàn doanh nghiệp.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-48",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:16.468412+00:00"
+    }
+  ],
+  "request": {
+    "text": "Lập bảng doanh thu thuần và lợi nhuận sau thuế toàn doanh nghiệp của FPT, VNM và HPG cho hai năm 2024 và 2025, theo BCTC hợp nhất. Ghi nguồn cho từng ô số liệu; không dùng lợi nhuận thuộc cổ đông công ty mẹ thay cho lợi nhuận sau thuế toàn doanh nghiệp.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-48"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"b665999d-d153-4c10-b77d-5bcc8bf65422\", \"conversation_id\": \"bf9da706-eba0-4d69-a9fb-3433a205a3e9\", \"input_text\": \"L\\u1eadp b\\u1ea3ng doanh thu thu\\u1ea7n v\\u00e0 l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf to\\u00e0n doanh nghi\\u1ec7p c\\u1ee7a FPT, VNM v\\u00e0 HPG cho hai n\\u0103m 2024 v\\u00e0 2025, theo BCTC h\\u1ee3p nh\\u1ea5t. Ghi ngu\\u1ed3n cho t\\u1eebng \\u00f4 s\\u1ed1 li\\u1ec7u; kh\\u00f4ng d\\u00f9ng l\\u1ee3i nhu\\u1eadn thu\\u1ed9c c\\u1ed5 \\u0111\\u00f4ng c\\u00f4ng ty m\\u1eb9 thay cho l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf to\\u00e0n doanh nghi\\u1ec7p.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b665999d-d153-4c10-b77d-5bcc8bf65422/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "b665999d-d153-4c10-b77d-5bcc8bf65422",
+      "conversation_id": "bf9da706-eba0-4d69-a9fb-3433a205a3e9",
+      "input_text": "Lập bảng doanh thu thuần và lợi nhuận sau thuế toàn doanh nghiệp của FPT, VNM và HPG cho hai năm 2024 và 2025, theo BCTC hợp nhất. Ghi nguồn cho từng ô số liệu; không dùng lợi nhuận thuộc cổ đông công ty mẹ thay cho lợi nhuận sau thuế toàn doanh nghiệp.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b665999d-d153-4c10-b77d-5bcc8bf65422/events"
+    }
+  },
+  "turn_id": "b665999d-d153-4c10-b77d-5bcc8bf65422",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 234
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"b665999d-d153-4c10-b77d-5bcc8bf65422\", \"conversation_id\": \"bf9da706-eba0-4d69-a9fb-3433a205a3e9\", \"input_text\": \"L\\u1eadp b\\u1ea3ng doanh thu thu\\u1ea7n v\\u00e0 l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf to\\u00e0n doanh nghi\\u1ec7p c\\u1ee7a FPT, VNM v\\u00e0 HPG cho hai n\\u0103m 2024 v\\u00e0 2025, theo BCTC h\\u1ee3p nh\\u1ea5t. Ghi ngu\\u1ed3n cho t\\u1eebng \\u00f4 s\\u1ed1 li\\u1ec7u; kh\\u00f4ng d\\u00f9ng l\\u1ee3i nhu\\u1eadn thu\\u1ed9c c\\u1ed5 \\u0111\\u00f4ng c\\u00f4ng ty m\\u1eb9 thay cho l\\u1ee3i nhu\\u1eadn sau thu\\u1ebf to\\u00e0n doanh nghi\\u1ec7p.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"closed\": false, \"coverage\": [\"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 1.0, \"structured\": true, \"value_rows\": 1, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"document_intent\": \"ownership_shareholders\", \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": false, \"version\": \"answer-obligation-validator/v2\", \"failures\": [\"metric_mismatch\"], \"operation\": \"multi_lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [\"net_revenue\", \"net_income_after_tax\", \"net_income_attributable\"], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [\"net_revenue\", \"net_income_after_tax\", \"net_income_attributable\"], \"required_concepts\": [\"ownership_shareholders\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"semantic_validation_failed\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ebft qu\\u1ea3 truy xu\\u1ea5t \\u0111\\u00e3 b\\u1ecb b\\u1ed9 ki\\u1ec3m tra nghi\\u1ec7p v\\u1ee5 P0 lo\\u1ea1i b\\u1ecf v\\u00ec b\\u1eb1ng ch\\u1ee9ng kh\\u00f4ng kh\\u1edbp ch\\u1ec9 ti\\u00eau \\u0111\\u01b0\\u1ee3c h\\u1ecfi. Ch\\u01b0a c\\u00f3 b\\u1eb1ng ch\\u1ee9ng \\u0111\\u00fang v\\u00e0 \\u0111\\u1ee7 \\u0111\\u1ec3 tr\\u1ea3 l\\u1eddi y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b665999d-d153-4c10-b77d-5bcc8bf65422/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "b665999d-d153-4c10-b77d-5bcc8bf65422",
+      "conversation_id": "bf9da706-eba0-4d69-a9fb-3433a205a3e9",
+      "input_text": "Lập bảng doanh thu thuần và lợi nhuận sau thuế toàn doanh nghiệp của FPT, VNM và HPG cho hai năm 2024 và 2025, theo BCTC hợp nhất. Ghi nguồn cho từng ô số liệu; không dùng lợi nhuận thuộc cổ đông công ty mẹ thay cho lợi nhuận sau thuế toàn doanh nghiệp.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 1.0,
+          "structured": true,
+          "value_rows": 1,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "document_intent": "ownership_shareholders",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": false,
+            "version": "answer-obligation-validator/v2",
+            "failures": [
+              "metric_mismatch"
+            ],
+            "operation": "multi_lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [
+              "net_revenue",
+              "net_income_after_tax",
+              "net_income_attributable"
+            ],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [
+              "net_revenue",
+              "net_income_after_tax",
+              "net_income_attributable"
+            ],
+            "required_concepts": [
+              "ownership_shareholders"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "semantic_validation_failed",
+        "capability_id": "document_explanation",
+        "text": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b665999d-d153-4c10-b77d-5bcc8bf65422/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 344
+}

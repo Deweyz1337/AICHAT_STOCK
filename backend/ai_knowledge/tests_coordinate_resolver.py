@@ -68,7 +68,9 @@ class FinancialCoordinateResolverTests(SimpleTestCase):
             table.cells[0],
             cell_id="child",
             row_index=2,
-            row_path=("Hàng hóa",),
+            # "Công" in an organisation name must not satisfy the legacy
+            # Vietnamese total-row synonym "Cộng".
+            row_path=("Ngân hàng Công Thương Việt Nam", "Khoản vay 1"),
             scaled_value="80",
             normalized_value="80",
         )
@@ -127,6 +129,70 @@ class FinancialCoordinateResolverTests(SimpleTestCase):
             "earlier",
         )
 
+    def test_unspecified_borrowing_amount_prefers_primary_value_column(self):
+        operand = self._operand(
+            table_families=("borrowings_and_debt",),
+            row_dimensions=(
+                QueryConstraint("maturity", "ngan han", True),
+                QueryConstraint(
+                    "query_row",
+                    "vay ngan han cuoi nam cua vng la bao nhieu",
+                    False,
+                ),
+            ),
+            measure="value",
+            periods=("2025-12-31",),
+        )
+        table = self._table(
+            table_id="short-term-borrowings",
+            title="Vay và nợ thuê tài chính",
+            row_path=("- Vay ngắn hạn",),
+            value="752141042001",
+        )
+        primary = replace(
+            table.cells[0],
+            column_path=("31/12/2025", "Giá trị (VND)"),
+            measure="value",
+            period="2025-12-31",
+        )
+        repayment_capacity = replace(
+            primary,
+            cell_id="short-term-borrowings-repayment-capacity",
+            column_index=2,
+            column_path=(
+                "31/12/2025",
+                "Số có khả năng trả nợ (VND)",
+            ),
+        )
+        table = replace(
+            table,
+            ticker="VNG",
+            report_period="2025-12-31",
+            table_family="borrowings_and_debt",
+            cells=(primary, repayment_capacity),
+        )
+
+        result = self.resolver.resolve(
+            self._plan(
+                ticker="VNG",
+                periods=("2025-12-31",),
+                table_families=("borrowings_and_debt",),
+                measure="value",
+                operands=(operand,),
+            ),
+            (table,),
+        )
+
+        self.assertEqual(result.status, ResolutionStatus.RESOLVED)
+        self.assertEqual(
+            result.resolved[0].coordinate.cell.column_path,
+            ("31/12/2025", "Giá trị (VND)"),
+        )
+        self.assertEqual(
+            result.resolved[0].coordinate.cell.scaled_value,
+            "752141042001",
+        )
+
     def test_full_coordinate_semantics_beat_a_longer_shared_parent_match(self):
         query = (
             "Tài sản tài chính ngắn hạn > "
@@ -165,6 +231,60 @@ class FinancialCoordinateResolverTests(SimpleTestCase):
         self.assertEqual(
             result.resolved[0].coordinate.cell.cell_id,
             "z-correct",
+        )
+
+    def test_flattened_borrowing_rows_recover_parent_for_maturity(self):
+        table = self._table(
+            table_id="borrowings",
+            title="Vay và nợ thuê tài chính",
+            row_path=("- Vay ngắn hạn",),
+        )
+        short_term_bank = replace(
+            table.cells[0],
+            cell_id="short-term-bank",
+            row_index=2,
+            row_path=("+ Vay ngân hàng",),
+            normalized_value="482844101221",
+            scaled_value="482844101221",
+        )
+        long_term_parent = replace(
+            table.cells[0],
+            cell_id="long-term-parent",
+            row_index=3,
+            row_path=("- Vay dài hạn đến hạn trả",),
+        )
+        wrong_bank = replace(
+            short_term_bank,
+            cell_id="wrong-bank",
+            row_index=4,
+            normalized_value="138898660450",
+            scaled_value="138898660450",
+        )
+        table = replace(
+            table,
+            cells=(table.cells[0], short_term_bank, long_term_parent, wrong_bank),
+        )
+        operand = self._operand(
+            row_dimensions=(
+                QueryConstraint("financing_source", "vay ngan hang", True),
+                QueryConstraint("maturity", "ngan han", True),
+                QueryConstraint(
+                    "query_row",
+                    "so cuoi nam vay ngan hang ngan han",
+                    False,
+                ),
+            ),
+        )
+
+        result = self.resolver.resolve(
+            self._plan(operands=(operand,)),
+            (table,),
+        )
+
+        self.assertEqual(result.status, ResolutionStatus.RESOLVED)
+        self.assertEqual(
+            result.resolved[0].coordinate.cell.cell_id,
+            "short-term-bank",
         )
 
     def test_cell_period_can_be_inside_a_later_report_document(self):

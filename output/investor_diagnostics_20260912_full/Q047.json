@@ -1,0 +1,123 @@
+{
+  "id": "Q047",
+  "question": "VCB có nguồn thu ngoài lãi nào tăng mạnh nhất trong 2025? Khoản tăng đó có tính lặp lại hay bất thường?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-47",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:01.164400+00:00"
+    }
+  ],
+  "request": {
+    "text": "VCB có nguồn thu ngoài lãi nào tăng mạnh nhất trong 2025? Khoản tăng đó có tính lặp lại hay bất thường?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-47"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"a1fee738-df69-4df7-8530-77d77330d496\", \"conversation_id\": \"52a8f34e-ffec-461a-bf12-9193d8261467\", \"input_text\": \"VCB c\\u00f3 ngu\\u1ed3n thu ngo\\u00e0i l\\u00e3i n\\u00e0o t\\u0103ng m\\u1ea1nh nh\\u1ea5t trong 2025? Kho\\u1ea3n t\\u0103ng \\u0111\\u00f3 c\\u00f3 t\\u00ednh l\\u1eb7p l\\u1ea1i hay b\\u1ea5t th\\u01b0\\u1eddng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a1fee738-df69-4df7-8530-77d77330d496/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "a1fee738-df69-4df7-8530-77d77330d496",
+      "conversation_id": "52a8f34e-ffec-461a-bf12-9193d8261467",
+      "input_text": "VCB có nguồn thu ngoài lãi nào tăng mạnh nhất trong 2025? Khoản tăng đó có tính lặp lại hay bất thường?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a1fee738-df69-4df7-8530-77d77330d496/events"
+    }
+  },
+  "turn_id": "a1fee738-df69-4df7-8530-77d77330d496",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 766
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"a1fee738-df69-4df7-8530-77d77330d496\", \"conversation_id\": \"52a8f34e-ffec-461a-bf12-9193d8261467\", \"input_text\": \"VCB c\\u00f3 ngu\\u1ed3n thu ngo\\u00e0i l\\u00e3i n\\u00e0o t\\u0103ng m\\u1ea1nh nh\\u1ea5t trong 2025? Kho\\u1ea3n t\\u0103ng \\u0111\\u00f3 c\\u00f3 t\\u00ednh l\\u1eb7p l\\u1ea1i hay b\\u1ea5t th\\u01b0\\u1eddng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a1fee738-df69-4df7-8530-77d77330d496/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "a1fee738-df69-4df7-8530-77d77330d496",
+      "conversation_id": "52a8f34e-ffec-461a-bf12-9193d8261467",
+      "input_text": "VCB có nguồn thu ngoài lãi nào tăng mạnh nhất trong 2025? Khoản tăng đó có tính lặp lại hay bất thường?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a1fee738-df69-4df7-8530-77d77330d496/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 906
+}

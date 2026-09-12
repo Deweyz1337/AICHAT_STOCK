@@ -1,0 +1,5 @@
+{
+  "http_status": 200,
+  "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — Tiền: 1.174.260.187.483 VND (2026-01-01; consolidated) [claim:17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+  "elapsed_ms": 1188
+}

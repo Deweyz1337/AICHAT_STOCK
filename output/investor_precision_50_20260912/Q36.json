@@ -1,0 +1,101 @@
+{
+  "id": "Q36",
+  "case_id": "Q36",
+  "question": "Tại thời điểm 12/09/2026, doanh thu thuần thực tế riêng quý IV/2026 của FPT là bao nhiêu? Chỉ dùng BCTC đã được công bố đến thời điểm này; không trả số dự báo, kế hoạch hoặc số của quý khác.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-36",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:40.933041+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tại thời điểm 12/09/2026, doanh thu thuần thực tế riêng quý IV/2026 của FPT là bao nhiêu? Chỉ dùng BCTC đã được công bố đến thời điểm này; không trả số dự báo, kế hoạch hoặc số của quý khác.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-36"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"4c6af1e0-db90-47c2-a226-39b171104447\", \"conversation_id\": \"45389ba7-1812-402b-8f21-0149a6706874\", \"input_text\": \"T\\u1ea1i th\\u1eddi \\u0111i\\u1ec3m 12/09/2026, doanh thu thu\\u1ea7n th\\u1ef1c t\\u1ebf ri\\u00eang qu\\u00fd IV/2026 c\\u1ee7a FPT l\\u00e0 bao nhi\\u00eau? Ch\\u1ec9 d\\u00f9ng BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 \\u0111\\u1ebfn th\\u1eddi \\u0111i\\u1ec3m n\\u00e0y; kh\\u00f4ng tr\\u1ea3 s\\u1ed1 d\\u1ef1 b\\u00e1o, k\\u1ebf ho\\u1ea1ch ho\\u1eb7c s\\u1ed1 c\\u1ee7a qu\\u00fd kh\\u00e1c.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/4c6af1e0-db90-47c2-a226-39b171104447/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "4c6af1e0-db90-47c2-a226-39b171104447",
+      "conversation_id": "45389ba7-1812-402b-8f21-0149a6706874",
+      "input_text": "Tại thời điểm 12/09/2026, doanh thu thuần thực tế riêng quý IV/2026 của FPT là bao nhiêu? Chỉ dùng BCTC đã được công bố đến thời điểm này; không trả số dự báo, kế hoạch hoặc số của quý khác.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/4c6af1e0-db90-47c2-a226-39b171104447/events"
+    }
+  },
+  "turn_id": "4c6af1e0-db90-47c2-a226-39b171104447",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 140
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"4c6af1e0-db90-47c2-a226-39b171104447\", \"conversation_id\": \"45389ba7-1812-402b-8f21-0149a6706874\", \"input_text\": \"T\\u1ea1i th\\u1eddi \\u0111i\\u1ec3m 12/09/2026, doanh thu thu\\u1ea7n th\\u1ef1c t\\u1ebf ri\\u00eang qu\\u00fd IV/2026 c\\u1ee7a FPT l\\u00e0 bao nhi\\u00eau? Ch\\u1ec9 d\\u00f9ng BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 \\u0111\\u1ebfn th\\u1eddi \\u0111i\\u1ec3m n\\u00e0y; kh\\u00f4ng tr\\u1ea3 s\\u1ed1 d\\u1ef1 b\\u00e1o, k\\u1ebf ho\\u1ea1ch ho\\u1eb7c s\\u1ed1 c\\u1ee7a qu\\u00fd kh\\u00e1c.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/4c6af1e0-db90-47c2-a226-39b171104447/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "4c6af1e0-db90-47c2-a226-39b171104447",
+      "conversation_id": "45389ba7-1812-402b-8f21-0149a6706874",
+      "input_text": "Tại thời điểm 12/09/2026, doanh thu thuần thực tế riêng quý IV/2026 của FPT là bao nhiêu? Chỉ dùng BCTC đã được công bố đến thời điểm này; không trả số dự báo, kế hoạch hoặc số của quý khác.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/4c6af1e0-db90-47c2-a226-39b171104447/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 281
+}

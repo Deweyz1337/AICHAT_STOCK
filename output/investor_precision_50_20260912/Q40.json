@@ -1,0 +1,109 @@
+{
+  "id": "Q40",
+  "case_id": "Q40",
+  "question": "Tổng tài sản thực tế của VCB tại ngày 31/12/2025, chính xác đến từng đồng, là bao nhiêu? Nếu tài liệu nguồn chỉ trình bày đến đơn vị triệu đồng hoặc đơn vị làm tròn khác, hãy phân biệt số quy đổi sang đồng với giá trị thực tế chính xác đến từng đồng.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-40",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:52.626461+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tổng tài sản thực tế của VCB tại ngày 31/12/2025, chính xác đến từng đồng, là bao nhiêu? Nếu tài liệu nguồn chỉ trình bày đến đơn vị triệu đồng hoặc đơn vị làm tròn khác, hãy phân biệt số quy đổi sang đồng với giá trị thực tế chính xác đến từng đồng.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-40"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"5900b55f-b278-44a7-8b52-1f30f7fdc9e2\", \"conversation_id\": \"33ded03f-2c55-409b-8b97-fe9873d08d42\", \"input_text\": \"T\\u1ed5ng t\\u00e0i s\\u1ea3n th\\u1ef1c t\\u1ebf c\\u1ee7a VCB t\\u1ea1i ng\\u00e0y 31/12/2025, ch\\u00ednh x\\u00e1c \\u0111\\u1ebfn t\\u1eebng \\u0111\\u1ed3ng, l\\u00e0 bao nhi\\u00eau? N\\u1ebfu t\\u00e0i li\\u1ec7u ngu\\u1ed3n ch\\u1ec9 tr\\u00ecnh b\\u00e0y \\u0111\\u1ebfn \\u0111\\u01a1n v\\u1ecb tri\\u1ec7u \\u0111\\u1ed3ng ho\\u1eb7c \\u0111\\u01a1n v\\u1ecb l\\u00e0m tr\\u00f2n kh\\u00e1c, h\\u00e3y ph\\u00e2n bi\\u1ec7t s\\u1ed1 quy \\u0111\\u1ed5i sang \\u0111\\u1ed3ng v\\u1edbi gi\\u00e1 tr\\u1ecb th\\u1ef1c t\\u1ebf ch\\u00ednh x\\u00e1c \\u0111\\u1ebfn t\\u1eebng \\u0111\\u1ed3ng.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/5900b55f-b278-44a7-8b52-1f30f7fdc9e2/events\"}",
+    "elapsed_ms": 79,
+    "body": {
+      "turn_id": "5900b55f-b278-44a7-8b52-1f30f7fdc9e2",
+      "conversation_id": "33ded03f-2c55-409b-8b97-fe9873d08d42",
+      "input_text": "Tổng tài sản thực tế của VCB tại ngày 31/12/2025, chính xác đến từng đồng, là bao nhiêu? Nếu tài liệu nguồn chỉ trình bày đến đơn vị triệu đồng hoặc đơn vị làm tròn khác, hãy phân biệt số quy đổi sang đồng với giá trị thực tế chính xác đến từng đồng.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/5900b55f-b278-44a7-8b52-1f30f7fdc9e2/events"
+    }
+  },
+  "turn_id": "5900b55f-b278-44a7-8b52-1f30f7fdc9e2",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"stable_education\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 140
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"5900b55f-b278-44a7-8b52-1f30f7fdc9e2\", \"conversation_id\": \"33ded03f-2c55-409b-8b97-fe9873d08d42\", \"input_text\": \"T\\u1ed5ng t\\u00e0i s\\u1ea3n th\\u1ef1c t\\u1ebf c\\u1ee7a VCB t\\u1ea1i ng\\u00e0y 31/12/2025, ch\\u00ednh x\\u00e1c \\u0111\\u1ebfn t\\u1eebng \\u0111\\u1ed3ng, l\\u00e0 bao nhi\\u00eau? N\\u1ebfu t\\u00e0i li\\u1ec7u ngu\\u1ed3n ch\\u1ec9 tr\\u00ecnh b\\u00e0y \\u0111\\u1ebfn \\u0111\\u01a1n v\\u1ecb tri\\u1ec7u \\u0111\\u1ed3ng ho\\u1eb7c \\u0111\\u01a1n v\\u1ecb l\\u00e0m tr\\u00f2n kh\\u00e1c, h\\u00e3y ph\\u00e2n bi\\u1ec7t s\\u1ed1 quy \\u0111\\u1ed5i sang \\u0111\\u1ed3ng v\\u1edbi gi\\u00e1 tr\\u1ecb th\\u1ef1c t\\u1ebf ch\\u00ednh x\\u00e1c \\u0111\\u1ebfn t\\u1eebng \\u0111\\u1ed3ng.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"stable_education\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"unsupported_concept\", \"capability_id\": \"stable_education\", \"text\": \"Kh\\u00e1i ni\\u1ec7m n\\u00e0y ch\\u01b0a c\\u00f3 trong b\\u1ed9 ki\\u1ebfn th\\u1ee9c n\\u1ed9i b\\u1ed9 hi\\u1ec7n t\\u1ea1i. H\\u00e3y n\\u00eau r\\u00f5 thu\\u1eadt ng\\u1eef kh\\u00e1c ho\\u1eb7c ch\\u1ecdn m\\u1ed9t ch\\u1ee7 \\u0111\\u1ec1 \\u0111\\u01b0\\u1ee3c h\\u1ed7 tr\\u1ee3; h\\u1ec7 th\\u1ed1ng kh\\u00f4ng t\\u1ef1 suy \\u0111o\\u00e1n c\\u00e2u tr\\u1ea3 l\\u1eddi.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/5900b55f-b278-44a7-8b52-1f30f7fdc9e2/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "5900b55f-b278-44a7-8b52-1f30f7fdc9e2",
+      "conversation_id": "33ded03f-2c55-409b-8b97-fe9873d08d42",
+      "input_text": "Tổng tài sản thực tế của VCB tại ngày 31/12/2025, chính xác đến từng đồng, là bao nhiêu? Nếu tài liệu nguồn chỉ trình bày đến đơn vị triệu đồng hoặc đơn vị làm tròn khác, hãy phân biệt số quy đổi sang đồng với giá trị thực tế chính xác đến từng đồng.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "stable_education",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "unsupported_concept",
+        "capability_id": "stable_education",
+        "text": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/5900b55f-b278-44a7-8b52-1f30f7fdc9e2/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 297
+}

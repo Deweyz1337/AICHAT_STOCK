@@ -1,0 +1,101 @@
+{
+  "id": "Q28",
+  "case_id": "Q28",
+  "question": "Trong thuyết minh vay và nợ thuê tài chính năm 2025 của GEX, lấy số đầu kỳ, từng khoản tăng hoặc giảm được công bố và số cuối kỳ để kiểm tra phép đối chiếu. Nếu nguồn không có đủ bảng biến động, hãy nêu phần thiếu; không tự điền chênh lệch thành vay thêm hoặc trả nợ.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-28",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:18.595946+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trong thuyết minh vay và nợ thuê tài chính năm 2025 của GEX, lấy số đầu kỳ, từng khoản tăng hoặc giảm được công bố và số cuối kỳ để kiểm tra phép đối chiếu. Nếu nguồn không có đủ bảng biến động, hãy nêu phần thiếu; không tự điền chênh lệch thành vay thêm hoặc trả nợ.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-28"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"0fd76809-c629-490b-bb3d-8d998ef9963b\", \"conversation_id\": \"5b378a68-a1c2-430e-9927-bfa3bca601cd\", \"input_text\": \"Trong thuy\\u1ebft minh vay v\\u00e0 n\\u1ee3 thu\\u00ea t\\u00e0i ch\\u00ednh n\\u0103m 2025 c\\u1ee7a GEX, l\\u1ea5y s\\u1ed1 \\u0111\\u1ea7u k\\u1ef3, t\\u1eebng kho\\u1ea3n t\\u0103ng ho\\u1eb7c gi\\u1ea3m \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 v\\u00e0 s\\u1ed1 cu\\u1ed1i k\\u1ef3 \\u0111\\u1ec3 ki\\u1ec3m tra ph\\u00e9p \\u0111\\u1ed1i chi\\u1ebfu. N\\u1ebfu ngu\\u1ed3n kh\\u00f4ng c\\u00f3 \\u0111\\u1ee7 b\\u1ea3ng bi\\u1ebfn \\u0111\\u1ed9ng, h\\u00e3y n\\u00eau ph\\u1ea7n thi\\u1ebfu; kh\\u00f4ng t\\u1ef1 \\u0111i\\u1ec1n ch\\u00eanh l\\u1ec7ch th\\u00e0nh vay th\\u00eam ho\\u1eb7c tr\\u1ea3 n\\u1ee3.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0fd76809-c629-490b-bb3d-8d998ef9963b/events\"}",
+    "elapsed_ms": 141,
+    "body": {
+      "turn_id": "0fd76809-c629-490b-bb3d-8d998ef9963b",
+      "conversation_id": "5b378a68-a1c2-430e-9927-bfa3bca601cd",
+      "input_text": "Trong thuyết minh vay và nợ thuê tài chính năm 2025 của GEX, lấy số đầu kỳ, từng khoản tăng hoặc giảm được công bố và số cuối kỳ để kiểm tra phép đối chiếu. Nếu nguồn không có đủ bảng biến động, hãy nêu phần thiếu; không tự điền chênh lệch thành vay thêm hoặc trả nợ.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0fd76809-c629-490b-bb3d-8d998ef9963b/events"
+    }
+  },
+  "turn_id": "0fd76809-c629-490b-bb3d-8d998ef9963b",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 156
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"0fd76809-c629-490b-bb3d-8d998ef9963b\", \"conversation_id\": \"5b378a68-a1c2-430e-9927-bfa3bca601cd\", \"input_text\": \"Trong thuy\\u1ebft minh vay v\\u00e0 n\\u1ee3 thu\\u00ea t\\u00e0i ch\\u00ednh n\\u0103m 2025 c\\u1ee7a GEX, l\\u1ea5y s\\u1ed1 \\u0111\\u1ea7u k\\u1ef3, t\\u1eebng kho\\u1ea3n t\\u0103ng ho\\u1eb7c gi\\u1ea3m \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 v\\u00e0 s\\u1ed1 cu\\u1ed1i k\\u1ef3 \\u0111\\u1ec3 ki\\u1ec3m tra ph\\u00e9p \\u0111\\u1ed1i chi\\u1ebfu. N\\u1ebfu ngu\\u1ed3n kh\\u00f4ng c\\u00f3 \\u0111\\u1ee7 b\\u1ea3ng bi\\u1ebfn \\u0111\\u1ed9ng, h\\u00e3y n\\u00eau ph\\u1ea7n thi\\u1ebfu; kh\\u00f4ng t\\u1ef1 \\u0111i\\u1ec1n ch\\u00eanh l\\u1ec7ch th\\u00e0nh vay th\\u00eam ho\\u1eb7c tr\\u1ea3 n\\u1ee3.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0fd76809-c629-490b-bb3d-8d998ef9963b/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "0fd76809-c629-490b-bb3d-8d998ef9963b",
+      "conversation_id": "5b378a68-a1c2-430e-9927-bfa3bca601cd",
+      "input_text": "Trong thuyết minh vay và nợ thuê tài chính năm 2025 của GEX, lấy số đầu kỳ, từng khoản tăng hoặc giảm được công bố và số cuối kỳ để kiểm tra phép đối chiếu. Nếu nguồn không có đủ bảng biến động, hãy nêu phần thiếu; không tự điền chênh lệch thành vay thêm hoặc trả nợ.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0fd76809-c629-490b-bb3d-8d998ef9963b/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 328
+}

@@ -7,6 +7,7 @@ from ai_chat.infrastructure.local_structured import (
     LocalStructuredFinancialRepository,
     project_typed_contract,
 )
+from ai_chat.domain.contracts import Obligation
 from ai_chat.models import LocalStructuredFinancialFact
 
 
@@ -127,3 +128,16 @@ class LocalStructuredRepositoryTests(TestCase):
 
         self.assertEqual(payload["facts"], [])
         self.assertEqual(payload["missing_metrics"], ["net_income_after_tax"])
+
+    def test_probe_requires_the_explicit_requested_period(self):
+        repository = LocalStructuredFinancialRepository(corpus_id="corpus-v1")
+
+        covered = repository.probe_coverage(Obligation(
+            "structured-1",
+            "structured_fact",
+            ("FPT",),
+            period="2025",
+            query_text="Lợi nhuận sau thuế FPT năm 2025",
+        ))
+
+        self.assertFalse(covered)

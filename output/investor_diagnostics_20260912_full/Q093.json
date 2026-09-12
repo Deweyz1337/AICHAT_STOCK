@@ -1,0 +1,166 @@
+{
+  "id": "Q093",
+  "question": "VIC, VHM và VRE có những giao dịch nào với cùng một bên liên quan trong năm 2025?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-93",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:51:19.137928+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC, VHM và VRE có những giao dịch nào với cùng một bên liên quan trong năm 2025?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-93"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"3613563d-a55b-4658-96f1-e231280c2c7f\", \"conversation_id\": \"9d83676b-8f48-4022-acd7-572fa603643d\", \"input_text\": \"VIC, VHM v\\u00e0 VRE c\\u00f3 nh\\u1eefng giao d\\u1ecbch n\\u00e0o v\\u1edbi c\\u00f9ng m\\u1ed9t b\\u00ean li\\u00ean quan trong n\\u0103m 2025?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/3613563d-a55b-4658-96f1-e231280c2c7f/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "3613563d-a55b-4658-96f1-e231280c2c7f",
+      "conversation_id": "9d83676b-8f48-4022-acd7-572fa603643d",
+      "input_text": "VIC, VHM và VRE có những giao dịch nào với cùng một bên liên quan trong năm 2025?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/3613563d-a55b-4658-96f1-e231280c2c7f/events"
+    }
+  },
+  "turn_id": "3613563d-a55b-4658-96f1-e231280c2c7f",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kỳ báo cáo 2025-12-31: # 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\\nĐơn vị: triệu VND\\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\\n| :--- | :--- | :--- | :--- | :--- |\\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\\n| | | | **25.200.000** | **61.666** |\\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\\n| | | | **874.602** | **561.366** |\\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\\n| | | | **1.184.412** | **9.596** |\\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 578
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"3613563d-a55b-4658-96f1-e231280c2c7f\", \"conversation_id\": \"9d83676b-8f48-4022-acd7-572fa603643d\", \"input_text\": \"VIC, VHM v\\u00e0 VRE c\\u00f3 nh\\u1eefng giao d\\u1ecbch n\\u00e0o v\\u1edbi c\\u00f9ng m\\u1ed9t b\\u00ean li\\u00ean quan trong n\\u0103m 2025?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"quote\": \"# 37.2 Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\\n## 37.2 Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\\n\\u0110\\u01a1n v\\u1ecb: tri\\u1ec7u VND\\n| B\\u00ean li\\u00ean quan | M\\u1ed1i quan h\\u1ec7 | N\\u1ed9i dung nghi\\u1ec7p v\\u1ee5 | S\\u1ed1 cu\\u1ed1i n\\u0103m | S\\u1ed1 \\u0111\\u1ea7u n\\u0103m |\\n| :--- | :--- | :--- | :--- | :--- |\\n| **T\\u00e0i s\\u1ea3n d\\u00e0i h\\u1ea1n kh\\u00e1c (Thuy\\u1ebft minh s\\u1ed1 13)** | | | | |\\n| T\\u1eadp \\u0111o\\u00e0n \\u0110\\u1ea7u t\\u01b0 Vi\\u1ec7t Nam | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | \\u0110\\u1eb7t c\\u1ecdc cho m\\u1ee5c \\u0111\\u00edch h\\u1ee3p t\\u00e1c kinh doanh | 25.200.000 | - |\\n| C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n \\u0110\\u1ea7u t\\u01b0 v\\u00e0 Ph\\u00e1t tri\\u1ec3n \\u0110\\u00f4 th\\u1ecb S\\u00e0i \\u0110\\u1ed3ng | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | \\u0110\\u1eb7t c\\u1ecdc cho m\\u1ee5c \\u0111\\u00edch nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n | - | 61.666 |\\n| | | | **25.200.000** | **61.666** |\\n| **Ph\\u1ea3i tr\\u1ea3 ng\\u01b0\\u1eddi b\\u00e1n ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 21.1)** | | | | |\\n| C\\u00f4ng ty V-Green | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 508.425 | 144.822 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 199.784 | 310.688 |\\n| C\\u00f4ng ty GSM | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 81.413 | 56.285 |\\n| C\\u00f4ng ty Green Future | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 64.332 | - |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 20.648 | 49.571 |\\n| | | | **874.602** | **561.366** |\\n| **Ng\\u01b0\\u1eddi mua tr\\u1ea3 ti\\u1ec1n tr\\u01b0\\u1edbc ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 21.2)** | | | | |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Nh\\u1eadn ti\\u1ec1n tr\\u1ea3 tr\\u01b0\\u1edbc cho m\\u1ee5c \\u0111\\u00edch chuy\\u1ec3n nh\\u01b0\\u1ee3ng b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n | 1.184.412 | - |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Nh\\u1eadn ti\\u1ec1n t\\u1eeb kh\\u00e1ch h\\u00e0ng li\\u00ean quan \\u0111\\u1ebfn h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | - | 9.596 |\\n| | | | **1.184.412** | **9.596** |\\n| **Chi ph\\u00ed ph\\u1ea3i tr\\u1ea3 ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 23)** | | | | |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 3 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi ph\\u00ed l\\u00e3i vay ph\\u1ea3i tr\\u1ea3 | 156.955 | - |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Chi ph\\u00ed l\\u00e3i c\\u1ecdc ph\\u1ea3i tr\\u1ea3 | 111.089 | 163.262 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Chi ph\\u00ed l\\u00e3i c\\u1ecdc ph\\u1ea3i tr\\u1ea3 | 21.711 | 117.405 |\", \"ticker\": \"VIC\", \"page_end\": 96, \"concept_id\": \"related_parties\", \"page_start\": 96, \"evidence_ids\": [\"qualitative:related_parties:00c79a64b13fa6f0c30a693bbd452f652498a346369ab2de1df252cddf81107a\"], \"document_version_id\": \"sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76\", \"verification_status\": \"verified\"}], \"routing\": {\"closed\": false, \"coverage\": [\"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 1.0, \"structured\": true, \"value_rows\": 1, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"document_intent\": \"related_parties\", \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [], \"required_concepts\": [\"related_parties\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"partial_structured_block\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ef3 b\\u00e1o c\\u00e1o 2025-12-31: # 37.2 Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\\n## 37.2 Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\\n\\u0110\\u01a1n v\\u1ecb: tri\\u1ec7u VND\\n| B\\u00ean li\\u00ean quan | M\\u1ed1i quan h\\u1ec7 | N\\u1ed9i dung nghi\\u1ec7p v\\u1ee5 | S\\u1ed1 cu\\u1ed1i n\\u0103m | S\\u1ed1 \\u0111\\u1ea7u n\\u0103m |\\n| :--- | :--- | :--- | :--- | :--- |\\n| **T\\u00e0i s\\u1ea3n d\\u00e0i h\\u1ea1n kh\\u00e1c (Thuy\\u1ebft minh s\\u1ed1 13)** | | | | |\\n| T\\u1eadp \\u0111o\\u00e0n \\u0110\\u1ea7u t\\u01b0 Vi\\u1ec7t Nam | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | \\u0110\\u1eb7t c\\u1ecdc cho m\\u1ee5c \\u0111\\u00edch h\\u1ee3p t\\u00e1c kinh doanh | 25.200.000 | - |\\n| C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n \\u0110\\u1ea7u t\\u01b0 v\\u00e0 Ph\\u00e1t tri\\u1ec3n \\u0110\\u00f4 th\\u1ecb S\\u00e0i \\u0110\\u1ed3ng | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | \\u0110\\u1eb7t c\\u1ecdc cho m\\u1ee5c \\u0111\\u00edch nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n | - | 61.666 |\\n| | | | **25.200.000** | **61.666** |\\n| **Ph\\u1ea3i tr\\u1ea3 ng\\u01b0\\u1eddi b\\u00e1n ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 21.1)** | | | | |\\n| C\\u00f4ng ty V-Green | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 508.425 | 144.822 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 199.784 | 310.688 |\\n| C\\u00f4ng ty GSM | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 81.413 | 56.285 |\\n| C\\u00f4ng ty Green Future | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 64.332 | - |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 20.648 | 49.571 |\\n| | | | **874.602** | **561.366** |\\n| **Ng\\u01b0\\u1eddi mua tr\\u1ea3 ti\\u1ec1n tr\\u01b0\\u1edbc ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 21.2)** | | | | |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Nh\\u1eadn ti\\u1ec1n tr\\u1ea3 tr\\u01b0\\u1edbc cho m\\u1ee5c \\u0111\\u00edch chuy\\u1ec3n nh\\u01b0\\u1ee3ng b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n | 1.184.412 | - |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Nh\\u1eadn ti\\u1ec1n t\\u1eeb kh\\u00e1ch h\\u00e0ng li\\u00ean quan \\u0111\\u1ebfn h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | - | 9.596 |\\n| | | | **1.184.412** | **9.596** |\\n| **Chi ph\\u00ed ph\\u1ea3i tr\\u1ea3 ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 23)** | | | | |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 3 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi ph\\u00ed l\\u00e3i vay ph\\u1ea3i tr\\u1ea3 | 156.955 | - |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Chi ph\\u00ed l\\u00e3i c\\u1ecdc ph\\u1ea3i tr\\u1ea3 | 111.089 | 163.262 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Chi ph\\u00ed l\\u00e3i c\\u1ecdc ph\\u1ea3i tr\\u1ea3 | 21.711 | 117.405 |\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"qualitative:related_parties:00c79a64b13fa6f0c30a693bbd452f652498a346369ab2de1df252cddf81107a\", \"source_type\": \"document_chunk\", \"source_ref\": \"00c79a64b13fa6f0c30a693bbd452f652498a346369ab2de1df252cddf81107a\", \"claim_scope\": \"related_parties\", \"metadata\": {\"quote\": \"# 37.2 Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\\n## 37.2 Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\\n\\u0110\\u01a1n v\\u1ecb: tri\\u1ec7u VND\\n| B\\u00ean li\\u00ean quan | M\\u1ed1i quan h\\u1ec7 | N\\u1ed9i dung nghi\\u1ec7p v\\u1ee5 | S\\u1ed1 cu\\u1ed1i n\\u0103m | S\\u1ed1 \\u0111\\u1ea7u n\\u0103m |\\n| :--- | :--- | :--- | :--- | :--- |\\n| **T\\u00e0i s\\u1ea3n d\\u00e0i h\\u1ea1n kh\\u00e1c (Thuy\\u1ebft minh s\\u1ed1 13)** | | | | |\\n| T\\u1eadp \\u0111o\\u00e0n \\u0110\\u1ea7u t\\u01b0 Vi\\u1ec7t Nam | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | \\u0110\\u1eb7t c\\u1ecdc cho m\\u1ee5c \\u0111\\u00edch h\\u1ee3p t\\u00e1c kinh doanh | 25.200.000 | - |\\n| C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n \\u0110\\u1ea7u t\\u01b0 v\\u00e0 Ph\\u00e1t tri\\u1ec3n \\u0110\\u00f4 th\\u1ecb S\\u00e0i \\u0110\\u1ed3ng | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | \\u0110\\u1eb7t c\\u1ecdc cho m\\u1ee5c \\u0111\\u00edch nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n | - | 61.666 |\\n| | | | **25.200.000** | **61.666** |\\n| **Ph\\u1ea3i tr\\u1ea3 ng\\u01b0\\u1eddi b\\u00e1n ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 21.1)** | | | | |\\n| C\\u00f4ng ty V-Green | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 508.425 | 144.822 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 199.784 | 310.688 |\\n| C\\u00f4ng ty GSM | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 81.413 | 56.285 |\\n| C\\u00f4ng ty Green Future | Ch\\u1ecbu s\\u1ef1 ki\\u1ec3m so\\u00e1t chung | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 64.332 | - |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Ph\\u1ea3i tr\\u1ea3 li\\u00ean quan \\u0111\\u1ebfn cung c\\u1ea5p d\\u1ecbch v\\u1ee5 | 20.648 | 49.571 |\\n| | | | **874.602** | **561.366** |\\n| **Ng\\u01b0\\u1eddi mua tr\\u1ea3 ti\\u1ec1n tr\\u01b0\\u1edbc ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 21.2)** | | | | |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Nh\\u1eadn ti\\u1ec1n tr\\u1ea3 tr\\u01b0\\u1edbc cho m\\u1ee5c \\u0111\\u00edch chuy\\u1ec3n nh\\u01b0\\u1ee3ng b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n | 1.184.412 | - |\\n| C\\u00f4ng ty V-G | C\\u00f4ng ty li\\u00ean doanh | Nh\\u1eadn ti\\u1ec1n t\\u1eeb kh\\u00e1ch h\\u00e0ng li\\u00ean quan \\u0111\\u1ebfn h\\u1ee3p \\u0111\\u1ed3ng x\\u00e2y d\\u1ef1ng | - | 9.596 |\\n| | | | **1.184.412** | **9.596** |\\n| **Chi ph\\u00ed ph\\u1ea3i tr\\u1ea3 ng\\u1eafn h\\u1ea1n (Thuy\\u1ebft minh s\\u1ed1 23)** | | | | |\\n| C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con 3 | C\\u1ed5 \\u0111\\u00f4ng l\\u1edbn c\\u1ee7a c\\u00f4ng ty con | Chi ph\\u00ed l\\u00e3i vay ph\\u1ea3i tr\\u1ea3 | 156.955 | - |\\n| C\\u00f4ng ty Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Chi ph\\u00ed l\\u00e3i c\\u1ecdc ph\\u1ea3i tr\\u1ea3 | 111.089 | 163.262 |\\n| C\\u00f4ng ty V\\u1eadn h\\u00e0nh Vincom Retail | C\\u00f4ng ty li\\u00ean k\\u1ebft | Chi ph\\u00ed l\\u00e3i c\\u1ecdc ph\\u1ea3i tr\\u1ea3 | 21.711 | 117.405 |\", \"scope\": \"consolidated\", \"ticker\": \"VIC\", \"page_end\": 96, \"extractor\": \"qualitative-extractive/v1\", \"concept_id\": \"related_parties\", \"offset_end\": 1956, \"page_start\": 96, \"period_end\": \"2025-12-31\", \"source_uri\": \"urn:sha256:5ed3c75eb96aa1292f9b15a34419d658de13cc93300fcd878edaeb93bd347217\", \"report_type\": \"annual_audited_financial_statement\", \"source_file\": \"VIC_BCTC_HN_2025_KT.pdf\", \"audit_status\": null, \"offset_start\": 0, \"section_path\": \"Chi ti\\u1ebft c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu v\\u00e0 ph\\u1ea3i tr\\u1ea3 v\\u1edbi b\\u00ean li\\u00ean quan\", \"document_version_id\": \"sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76\"}}], \"events_url\": \"/api/v2/ai/chat/turns/3613563d-a55b-4658-96f1-e231280c2c7f/events\"}",
+    "elapsed_ms": 157,
+    "body": {
+      "turn_id": "3613563d-a55b-4658-96f1-e231280c2c7f",
+      "conversation_id": "9d83676b-8f48-4022-acd7-572fa603643d",
+      "input_text": "VIC, VHM và VRE có những giao dịch nào với cùng một bên liên quan trong năm 2025?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "quote": "# 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\nĐơn vị: triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\n| :--- | :--- | :--- | :--- | :--- |\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\n| | | | **25.200.000** | **61.666** |\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\n| | | | **874.602** | **561.366** |\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\n| | | | **1.184.412** | **9.596** |\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |",
+            "ticker": "VIC",
+            "page_end": 96,
+            "concept_id": "related_parties",
+            "page_start": 96,
+            "evidence_ids": [
+              "qualitative:related_parties:00c79a64b13fa6f0c30a693bbd452f652498a346369ab2de1df252cddf81107a"
+            ],
+            "document_version_id": "sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 1.0,
+          "structured": true,
+          "value_rows": 1,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "document_intent": "related_parties",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "related_parties"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "partial_structured_block",
+        "capability_id": "document_explanation",
+        "text": "Kỳ báo cáo 2025-12-31: # 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\nĐơn vị: triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\n| :--- | :--- | :--- | :--- | :--- |\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\n| | | | **25.200.000** | **61.666** |\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\n| | | | **874.602** | **561.366** |\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\n| | | | **1.184.412** | **9.596** |\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "qualitative:related_parties:00c79a64b13fa6f0c30a693bbd452f652498a346369ab2de1df252cddf81107a",
+          "source_type": "document_chunk",
+          "source_ref": "00c79a64b13fa6f0c30a693bbd452f652498a346369ab2de1df252cddf81107a",
+          "claim_scope": "related_parties",
+          "metadata": {
+            "quote": "# 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\nĐơn vị: triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\n| :--- | :--- | :--- | :--- | :--- |\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\n| | | | **25.200.000** | **61.666** |\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\n| | | | **874.602** | **561.366** |\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\n| | | | **1.184.412** | **9.596** |\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |",
+            "scope": "consolidated",
+            "ticker": "VIC",
+            "page_end": 96,
+            "extractor": "qualitative-extractive/v1",
+            "concept_id": "related_parties",
+            "offset_end": 1956,
+            "page_start": 96,
+            "period_end": "2025-12-31",
+            "source_uri": "urn:sha256:5ed3c75eb96aa1292f9b15a34419d658de13cc93300fcd878edaeb93bd347217",
+            "report_type": "annual_audited_financial_statement",
+            "source_file": "VIC_BCTC_HN_2025_KT.pdf",
+            "audit_status": null,
+            "offset_start": 0,
+            "section_path": "Chi tiết các khoản phải thu và phải trả với bên liên quan",
+            "document_version_id": "sha256:9a1f18fd93ff46c10082f059c8b7669a726b27b1881a56a24fe4952cebe81e76"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/3613563d-a55b-4658-96f1-e231280c2c7f/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 829
+}

@@ -1,0 +1,187 @@
+{
+  "id": "Q48_3",
+  "case_id": "Q48",
+  "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+  "conversation_group": "context_48",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-51",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:25.415143+00:00"
+    }
+  ],
+  "request": {
+    "text": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-51",
+    "conversation_id": "a667c5b3-f115-4538-bf6d-0bdc641186e5"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"7d40a5cc-247c-4526-98e0-4d348d80dc88\", \"conversation_id\": \"a667c5b3-f115-4538-bf6d-0bdc641186e5\", \"input_text\": \"Quay l\\u1ea1i VCB, \\u0111\\u00fang ng\\u00e0y v\\u00e0 lo\\u1ea1i b\\u00e1o c\\u00e1o ban \\u0111\\u1ea7u.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7d40a5cc-247c-4526-98e0-4d348d80dc88/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "7d40a5cc-247c-4526-98e0-4d348d80dc88",
+      "conversation_id": "a667c5b3-f115-4538-bf6d-0bdc641186e5",
+      "input_text": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7d40a5cc-247c-4526-98e0-4d348d80dc88/events"
+    }
+  },
+  "turn_id": "7d40a5cc-247c-4526-98e0-4d348d80dc88",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — I. Thu nhập lãi thuần: 635.000.000 VND (2026-03-31; consolidated) [claim:f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 437
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"7d40a5cc-247c-4526-98e0-4d348d80dc88\", \"conversation_id\": \"a667c5b3-f115-4538-bf6d-0bdc641186e5\", \"input_text\": \"Quay l\\u1ea1i VCB, \\u0111\\u00fang ng\\u00e0y v\\u00e0 lo\\u1ea1i b\\u00e1o c\\u00e1o ban \\u0111\\u1ea7u.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"635000000\", \"period\": \"2026-03-31\", \"status\": \"accepted\", \"subject\": \"I. Thu nh\\u1eadp l\\u00e3i thu\\u1ea7n\", \"claim_id\": \"f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d\", \"predicate\": \"value\", \"claim_type\": \"observed\", \"evidence_ids\": [\"f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d:2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f\"], \"execution_trace_id\": \"d675a73842547ab972bec9426cdbb71398fd7c00fe1ae438edeb054b689fd16c\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 I. Thu nh\\u1eadp l\\u00e3i thu\\u1ea7n: 635.000.000 VND (2026-03-31; consolidated) [claim:f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d:2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:3f29d838791c29f958a33e6c908057575dc6aa3b7c5253ba634c9e2e89db0617:line:19\", \"claim_scope\": \"f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2026-03-31\", \"ticker\": \"VCB\", \"cell_id\": \"2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f\", \"page_end\": 41, \"position\": \"\", \"row_path\": [\"I. Thu nh\\u1eadp l\\u00e3i thu\\u1ea7n\"], \"table_id\": \"3f29d838791c29f958a33e6c908057575dc6aa3b7c5253ba634c9e2e89db0617\", \"operation\": \"point_lookup\", \"page_start\": 41, \"column_path\": [\"Lo\\u1ea1i tr\\u1eeb\", \"Tri\\u1ec7u VND\"], \"report_type\": \"\", \"source_line\": 19, \"table_title\": \"(b) B\\u00e1o c\\u00e1o b\\u1ed9 ph\\u1eadn theo l\\u0129nh v\\u1ef1c kinh doanh\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:page:41:lines:14-36\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"d675a73842547ab972bec9426cdbb71398fd7c00fe1ae438edeb054b689fd16c\", \"document_version_id\": \"sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/7d40a5cc-247c-4526-98e0-4d348d80dc88/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "7d40a5cc-247c-4526-98e0-4d348d80dc88",
+      "conversation_id": "a667c5b3-f115-4538-bf6d-0bdc641186e5",
+      "input_text": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "635000000",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "I. Thu nhập lãi thuần",
+            "claim_id": "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d:2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f"
+            ],
+            "execution_trace_id": "d675a73842547ab972bec9426cdbb71398fd7c00fe1ae438edeb054b689fd16c",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — I. Thu nhập lãi thuần: 635.000.000 VND (2026-03-31; consolidated) [claim:f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d:2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:3f29d838791c29f958a33e6c908057575dc6aa3b7c5253ba634c9e2e89db0617:line:19",
+          "claim_scope": "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2026-03-31",
+            "ticker": "VCB",
+            "cell_id": "2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f",
+            "page_end": 41,
+            "position": "",
+            "row_path": [
+              "I. Thu nhập lãi thuần"
+            ],
+            "table_id": "3f29d838791c29f958a33e6c908057575dc6aa3b7c5253ba634c9e2e89db0617",
+            "operation": "point_lookup",
+            "page_start": 41,
+            "column_path": [
+              "Loại trừ",
+              "Triệu VND"
+            ],
+            "report_type": "",
+            "source_line": 19,
+            "table_title": "(b) Báo cáo bộ phận theo lĩnh vực kinh doanh",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:page:41:lines:14-36",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "d675a73842547ab972bec9426cdbb71398fd7c00fe1ae438edeb054b689fd16c",
+            "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/7d40a5cc-247c-4526-98e0-4d348d80dc88/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 562
+}

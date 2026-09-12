@@ -1,0 +1,166 @@
+{
+  "id": "Q067",
+  "question": "BID có giao dịch nào với bên liên quan tăng trên 50% trong năm 2025?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-67",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:01.714809+00:00"
+    }
+  ],
+  "request": {
+    "text": "BID có giao dịch nào với bên liên quan tăng trên 50% trong năm 2025?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-67"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"fd47c16c-7351-4e1a-8dc5-ea9606950a6a\", \"conversation_id\": \"f9abe15c-2c08-4930-a9c4-bbb9faeffdf2\", \"input_text\": \"BID c\\u00f3 giao d\\u1ecbch n\\u00e0o v\\u1edbi b\\u00ean li\\u00ean quan t\\u0103ng tr\\u00ean 50% trong n\\u0103m 2025?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/fd47c16c-7351-4e1a-8dc5-ea9606950a6a/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "fd47c16c-7351-4e1a-8dc5-ea9606950a6a",
+      "conversation_id": "f9abe15c-2c08-4930-a9c4-bbb9faeffdf2",
+      "input_text": "BID có giao dịch nào với bên liên quan tăng trên 50% trong năm 2025?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/fd47c16c-7351-4e1a-8dc5-ea9606950a6a/events"
+    }
+  },
+  "turn_id": "fd47c16c-7351-4e1a-8dc5-ea9606950a6a",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kỳ báo cáo 2025-12-31: # 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\\nĐơn vị: Triệu VND\\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\\n|---|---|---|---|---|\\n| | | Triệu VND | Triệu VND | |\\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\\n| Thù lao, thưởng | | | | |\\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\\n| Lương, thưởng | | | | |\\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 328
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"fd47c16c-7351-4e1a-8dc5-ea9606950a6a\", \"conversation_id\": \"f9abe15c-2c08-4930-a9c4-bbb9faeffdf2\", \"input_text\": \"BID c\\u00f3 giao d\\u1ecbch n\\u00e0o v\\u1edbi b\\u00ean li\\u00ean quan t\\u0103ng tr\\u00ean 50% trong n\\u0103m 2025?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"quote\": \"# 44 NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n## 44. NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n\\u0110\\u01a1n v\\u1ecb: Tri\\u1ec7u VND\\n| H\\u1ecd v\\u00e0 t\\u00ean | Ch\\u1ee9c v\\u1ee5 | N\\u0103m nay | N\\u0103m tr\\u01b0\\u1edbc | Ghi ch\\u00fa |\\n|---|---|---|---|---|\\n| | | Tri\\u1ec7u VND | Tri\\u1ec7u VND | |\\n| TH\\u00c0NH VI\\u00caN H\\u1ed8I \\u0110\\u1ed2NG QU\\u1ea2N TR\\u1eca | | | | |\\n| Th\\u00f9 lao, th\\u01b0\\u1edfng | | | | |\\n| \\u00d4ng Phan \\u0110\\u1ee9c T\\u00fa | Ch\\u1ee7 t\\u1ecbch | 3.153 | 2.731 | |\\n| \\u00d4ng L\\u00ea Ng\\u1ecdc L\\u00e2m | \\u1ee6y vi\\u00ean ki\\u00eam T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.839 | 2.327 | |\\n| \\u00d4ng Ng\\u00f4 V\\u0103n D\\u0169ng | \\u1ee6y vi\\u00ean | 2.443 | 1.995 | |\\n| \\u00d4ng Yoo Je Bong | \\u1ee6y vi\\u00ean | 4.153 | 4.264 | |\\n| \\u00d4ng Ph\\u1ea1m Quang T\\u00f9ng | \\u1ee6y vi\\u00ean | 2.504 | 2.095 | |\\n| \\u00d4ng Tr\\u1ea7n Xu\\u00e2n Ho\\u00e0ng | \\u1ee6y vi\\u00ean | 2.836 | 2.393 | |\\n| \\u00d4ng L\\u00ea Kim H\\u00f2a | \\u1ee6y vi\\u00ean | 2.545 | 2.180 | |\\n| \\u00d4ng \\u0110\\u1eb7ng V\\u0103n Tuy\\u00ean | \\u1ee6y vi\\u00ean | 2.149 | 1.720 | |\\n| \\u00d4ng Qu\\u00e1ch H\\u00f9ng Hi\\u1ec7p | \\u1ee6y vi\\u00ean | 2.664 | 2.301 | |\\n| \\u00d4ng L\\u00ea Qu\\u1ed1c Ngh\\u1ecb | \\u1ee6y vi\\u00ean | 1.328 | - | B\\u1ed5 nhi\\u1ec7m ng\\u00e0y 26 th\\u00e1ng 4 n\\u0103m 2025 |\\n| \\u00d4ng Nguy\\u1ec5n V\\u0103n Th\\u1ea1nh | \\u1ee6y vi\\u00ean \\u0111\\u1ed9c l\\u1eadp | 600 | 600 | |\\n| TH\\u00c0NH VI\\u00caN BAN \\u0110I\\u1ec0U H\\u00c0NH V\\u00c0 K\\u1ebe TO\\u00c1N TR\\u01af\\u1edeNG | | | | |\\n| L\\u01b0\\u01a1ng, th\\u01b0\\u1edfng | | | | |\\n| \\u00d4ng Tr\\u1ea7n Ph\\u01b0\\u01a1ng | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.394 | 2.095 | |\\n| \\u00d4ng L\\u00ea Trung Th\\u00e0nh | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.362 | 1.994 | Mi\\u1ec5n nhi\\u1ec7m ng\\u00e0y 01 th\\u00e1ng 01 n\\u0103m 2026 |\\n| \\u00d4ng Nguy\\u1ec5n Thi\\u00ean Ho\\u00e0ng | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.284 | 1.954 | |\\n| \\u00d4ng Tr\\u1ea7n Long | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.089 | 1.789 | |\", \"ticker\": \"BID\", \"page_end\": 62, \"concept_id\": \"related_parties\", \"page_start\": 62, \"evidence_ids\": [\"qualitative:related_parties:25480d18297863ef1c2a528d323084e5fc64738a0a247a7ff38ccc6a0e0117a3\"], \"document_version_id\": \"sha256:99ae24f6dcebba00ffacce2f61bf8c09a283ce05d080902afdbd24321e0a9698\", \"verification_status\": \"verified\"}], \"routing\": {\"closed\": false, \"coverage\": [\"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 1.0, \"structured\": true, \"value_rows\": 0, \"anchor_kind\": \"table\", \"member_rows\": 15, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"document_intent\": \"related_parties\", \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [], \"required_concepts\": [\"related_parties\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"partial_structured_block\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ef3 b\\u00e1o c\\u00e1o 2025-12-31: # 44 NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n## 44. NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n\\u0110\\u01a1n v\\u1ecb: Tri\\u1ec7u VND\\n| H\\u1ecd v\\u00e0 t\\u00ean | Ch\\u1ee9c v\\u1ee5 | N\\u0103m nay | N\\u0103m tr\\u01b0\\u1edbc | Ghi ch\\u00fa |\\n|---|---|---|---|---|\\n| | | Tri\\u1ec7u VND | Tri\\u1ec7u VND | |\\n| TH\\u00c0NH VI\\u00caN H\\u1ed8I \\u0110\\u1ed2NG QU\\u1ea2N TR\\u1eca | | | | |\\n| Th\\u00f9 lao, th\\u01b0\\u1edfng | | | | |\\n| \\u00d4ng Phan \\u0110\\u1ee9c T\\u00fa | Ch\\u1ee7 t\\u1ecbch | 3.153 | 2.731 | |\\n| \\u00d4ng L\\u00ea Ng\\u1ecdc L\\u00e2m | \\u1ee6y vi\\u00ean ki\\u00eam T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.839 | 2.327 | |\\n| \\u00d4ng Ng\\u00f4 V\\u0103n D\\u0169ng | \\u1ee6y vi\\u00ean | 2.443 | 1.995 | |\\n| \\u00d4ng Yoo Je Bong | \\u1ee6y vi\\u00ean | 4.153 | 4.264 | |\\n| \\u00d4ng Ph\\u1ea1m Quang T\\u00f9ng | \\u1ee6y vi\\u00ean | 2.504 | 2.095 | |\\n| \\u00d4ng Tr\\u1ea7n Xu\\u00e2n Ho\\u00e0ng | \\u1ee6y vi\\u00ean | 2.836 | 2.393 | |\\n| \\u00d4ng L\\u00ea Kim H\\u00f2a | \\u1ee6y vi\\u00ean | 2.545 | 2.180 | |\\n| \\u00d4ng \\u0110\\u1eb7ng V\\u0103n Tuy\\u00ean | \\u1ee6y vi\\u00ean | 2.149 | 1.720 | |\\n| \\u00d4ng Qu\\u00e1ch H\\u00f9ng Hi\\u1ec7p | \\u1ee6y vi\\u00ean | 2.664 | 2.301 | |\\n| \\u00d4ng L\\u00ea Qu\\u1ed1c Ngh\\u1ecb | \\u1ee6y vi\\u00ean | 1.328 | - | B\\u1ed5 nhi\\u1ec7m ng\\u00e0y 26 th\\u00e1ng 4 n\\u0103m 2025 |\\n| \\u00d4ng Nguy\\u1ec5n V\\u0103n Th\\u1ea1nh | \\u1ee6y vi\\u00ean \\u0111\\u1ed9c l\\u1eadp | 600 | 600 | |\\n| TH\\u00c0NH VI\\u00caN BAN \\u0110I\\u1ec0U H\\u00c0NH V\\u00c0 K\\u1ebe TO\\u00c1N TR\\u01af\\u1edeNG | | | | |\\n| L\\u01b0\\u01a1ng, th\\u01b0\\u1edfng | | | | |\\n| \\u00d4ng Tr\\u1ea7n Ph\\u01b0\\u01a1ng | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.394 | 2.095 | |\\n| \\u00d4ng L\\u00ea Trung Th\\u00e0nh | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.362 | 1.994 | Mi\\u1ec5n nhi\\u1ec7m ng\\u00e0y 01 th\\u00e1ng 01 n\\u0103m 2026 |\\n| \\u00d4ng Nguy\\u1ec5n Thi\\u00ean Ho\\u00e0ng | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.284 | 1.954 | |\\n| \\u00d4ng Tr\\u1ea7n Long | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.089 | 1.789 | |\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"qualitative:related_parties:25480d18297863ef1c2a528d323084e5fc64738a0a247a7ff38ccc6a0e0117a3\", \"source_type\": \"document_chunk\", \"source_ref\": \"25480d18297863ef1c2a528d323084e5fc64738a0a247a7ff38ccc6a0e0117a3\", \"claim_scope\": \"related_parties\", \"metadata\": {\"quote\": \"# 44 NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n## 44. NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\\n\\u0110\\u01a1n v\\u1ecb: Tri\\u1ec7u VND\\n| H\\u1ecd v\\u00e0 t\\u00ean | Ch\\u1ee9c v\\u1ee5 | N\\u0103m nay | N\\u0103m tr\\u01b0\\u1edbc | Ghi ch\\u00fa |\\n|---|---|---|---|---|\\n| | | Tri\\u1ec7u VND | Tri\\u1ec7u VND | |\\n| TH\\u00c0NH VI\\u00caN H\\u1ed8I \\u0110\\u1ed2NG QU\\u1ea2N TR\\u1eca | | | | |\\n| Th\\u00f9 lao, th\\u01b0\\u1edfng | | | | |\\n| \\u00d4ng Phan \\u0110\\u1ee9c T\\u00fa | Ch\\u1ee7 t\\u1ecbch | 3.153 | 2.731 | |\\n| \\u00d4ng L\\u00ea Ng\\u1ecdc L\\u00e2m | \\u1ee6y vi\\u00ean ki\\u00eam T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.839 | 2.327 | |\\n| \\u00d4ng Ng\\u00f4 V\\u0103n D\\u0169ng | \\u1ee6y vi\\u00ean | 2.443 | 1.995 | |\\n| \\u00d4ng Yoo Je Bong | \\u1ee6y vi\\u00ean | 4.153 | 4.264 | |\\n| \\u00d4ng Ph\\u1ea1m Quang T\\u00f9ng | \\u1ee6y vi\\u00ean | 2.504 | 2.095 | |\\n| \\u00d4ng Tr\\u1ea7n Xu\\u00e2n Ho\\u00e0ng | \\u1ee6y vi\\u00ean | 2.836 | 2.393 | |\\n| \\u00d4ng L\\u00ea Kim H\\u00f2a | \\u1ee6y vi\\u00ean | 2.545 | 2.180 | |\\n| \\u00d4ng \\u0110\\u1eb7ng V\\u0103n Tuy\\u00ean | \\u1ee6y vi\\u00ean | 2.149 | 1.720 | |\\n| \\u00d4ng Qu\\u00e1ch H\\u00f9ng Hi\\u1ec7p | \\u1ee6y vi\\u00ean | 2.664 | 2.301 | |\\n| \\u00d4ng L\\u00ea Qu\\u1ed1c Ngh\\u1ecb | \\u1ee6y vi\\u00ean | 1.328 | - | B\\u1ed5 nhi\\u1ec7m ng\\u00e0y 26 th\\u00e1ng 4 n\\u0103m 2025 |\\n| \\u00d4ng Nguy\\u1ec5n V\\u0103n Th\\u1ea1nh | \\u1ee6y vi\\u00ean \\u0111\\u1ed9c l\\u1eadp | 600 | 600 | |\\n| TH\\u00c0NH VI\\u00caN BAN \\u0110I\\u1ec0U H\\u00c0NH V\\u00c0 K\\u1ebe TO\\u00c1N TR\\u01af\\u1edeNG | | | | |\\n| L\\u01b0\\u01a1ng, th\\u01b0\\u1edfng | | | | |\\n| \\u00d4ng Tr\\u1ea7n Ph\\u01b0\\u01a1ng | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.394 | 2.095 | |\\n| \\u00d4ng L\\u00ea Trung Th\\u00e0nh | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.362 | 1.994 | Mi\\u1ec5n nhi\\u1ec7m ng\\u00e0y 01 th\\u00e1ng 01 n\\u0103m 2026 |\\n| \\u00d4ng Nguy\\u1ec5n Thi\\u00ean Ho\\u00e0ng | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.284 | 1.954 | |\\n| \\u00d4ng Tr\\u1ea7n Long | Ph\\u00f3 T\\u1ed5ng Gi\\u00e1m \\u0111\\u1ed1c | 2.089 | 1.789 | |\", \"scope\": \"consolidated\", \"ticker\": \"BID\", \"page_end\": 62, \"extractor\": \"qualitative-extractive/v1\", \"concept_id\": \"related_parties\", \"offset_end\": 1251, \"page_start\": 62, \"period_end\": \"2025-12-31\", \"source_uri\": \"urn:sha256:5621833073d45ae81b12a4cba1e6e6315bf09b6e6e6d693cf80dc18c8f47cc76\", \"report_type\": \"annual_audited_financial_statement\", \"source_file\": \"BID_BCTC_HN_2025_KT.pdf\", \"audit_status\": null, \"offset_start\": 0, \"section_path\": \"NGHI\\u1ec6P V\\u1ee4 V\\u00c0 S\\u1ed0 D\\u01af V\\u1edaI C\\u00c1C B\\u00caN LI\\u00caN QUAN\", \"document_version_id\": \"sha256:99ae24f6dcebba00ffacce2f61bf8c09a283ce05d080902afdbd24321e0a9698\"}}], \"events_url\": \"/api/v2/ai/chat/turns/fd47c16c-7351-4e1a-8dc5-ea9606950a6a/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "fd47c16c-7351-4e1a-8dc5-ea9606950a6a",
+      "conversation_id": "f9abe15c-2c08-4930-a9c4-bbb9faeffdf2",
+      "input_text": "BID có giao dịch nào với bên liên quan tăng trên 50% trong năm 2025?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "quote": "# 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |",
+            "ticker": "BID",
+            "page_end": 62,
+            "concept_id": "related_parties",
+            "page_start": 62,
+            "evidence_ids": [
+              "qualitative:related_parties:25480d18297863ef1c2a528d323084e5fc64738a0a247a7ff38ccc6a0e0117a3"
+            ],
+            "document_version_id": "sha256:99ae24f6dcebba00ffacce2f61bf8c09a283ce05d080902afdbd24321e0a9698",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 1.0,
+          "structured": true,
+          "value_rows": 0,
+          "anchor_kind": "table",
+          "member_rows": 15,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "document_intent": "related_parties",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "related_parties"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "partial_structured_block",
+        "capability_id": "document_explanation",
+        "text": "Kỳ báo cáo 2025-12-31: # 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "qualitative:related_parties:25480d18297863ef1c2a528d323084e5fc64738a0a247a7ff38ccc6a0e0117a3",
+          "source_type": "document_chunk",
+          "source_ref": "25480d18297863ef1c2a528d323084e5fc64738a0a247a7ff38ccc6a0e0117a3",
+          "claim_scope": "related_parties",
+          "metadata": {
+            "quote": "# 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |",
+            "scope": "consolidated",
+            "ticker": "BID",
+            "page_end": 62,
+            "extractor": "qualitative-extractive/v1",
+            "concept_id": "related_parties",
+            "offset_end": 1251,
+            "page_start": 62,
+            "period_end": "2025-12-31",
+            "source_uri": "urn:sha256:5621833073d45ae81b12a4cba1e6e6315bf09b6e6e6d693cf80dc18c8f47cc76",
+            "report_type": "annual_audited_financial_statement",
+            "source_file": "BID_BCTC_HN_2025_KT.pdf",
+            "audit_status": null,
+            "offset_start": 0,
+            "section_path": "NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN",
+            "document_version_id": "sha256:99ae24f6dcebba00ffacce2f61bf8c09a283ce05d080902afdbd24321e0a9698"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/fd47c16c-7351-4e1a-8dc5-ea9606950a6a/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 438
+}

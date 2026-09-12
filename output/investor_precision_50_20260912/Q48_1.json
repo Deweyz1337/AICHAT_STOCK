@@ -1,0 +1,102 @@
+{
+  "id": "Q48_1",
+  "case_id": "Q48",
+  "question": "Tổng tài sản của VCB tại ngày 31/12/2025 theo BCTC hợp nhất là bao nhiêu?",
+  "conversation_group": "context_48",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-49",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:19.245963+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tổng tài sản của VCB tại ngày 31/12/2025 theo BCTC hợp nhất là bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-49"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"250b1200-e5fa-4487-ba51-ccbbd4c6b5b2\", \"conversation_id\": \"a667c5b3-f115-4538-bf6d-0bdc641186e5\", \"input_text\": \"T\\u1ed5ng t\\u00e0i s\\u1ea3n c\\u1ee7a VCB t\\u1ea1i ng\\u00e0y 31/12/2025 theo BCTC h\\u1ee3p nh\\u1ea5t l\\u00e0 bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/250b1200-e5fa-4487-ba51-ccbbd4c6b5b2/events\"}",
+    "elapsed_ms": 93,
+    "body": {
+      "turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+      "conversation_id": "a667c5b3-f115-4538-bf6d-0bdc641186e5",
+      "input_text": "Tổng tài sản của VCB tại ngày 31/12/2025 theo BCTC hợp nhất là bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/250b1200-e5fa-4487-ba51-ccbbd4c6b5b2/events"
+    }
+  },
+  "turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 110
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"250b1200-e5fa-4487-ba51-ccbbd4c6b5b2\", \"conversation_id\": \"a667c5b3-f115-4538-bf6d-0bdc641186e5\", \"input_text\": \"T\\u1ed5ng t\\u00e0i s\\u1ea3n c\\u1ee7a VCB t\\u1ea1i ng\\u00e0y 31/12/2025 theo BCTC h\\u1ee3p nh\\u1ea5t l\\u00e0 bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/250b1200-e5fa-4487-ba51-ccbbd4c6b5b2/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+      "conversation_id": "a667c5b3-f115-4538-bf6d-0bdc641186e5",
+      "input_text": "Tổng tài sản của VCB tại ngày 31/12/2025 theo BCTC hợp nhất là bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/250b1200-e5fa-4487-ba51-ccbbd4c6b5b2/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 265
+}

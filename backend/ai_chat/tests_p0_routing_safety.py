@@ -134,6 +134,9 @@ class ResultAwareFallbackTests(SimpleTestCase):
         self.assertFalse(hasattr(turn, "failure"))
         self.assertEqual(turn.answer.text, "R2 document answer")
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R1", "R2"])
+        self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R1", "R2"])
+        self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R1", "R2"])
+        self.assertEqual(turn.answer.routing_metadata["answering_routes"], ["R2"])
         self.assertEqual(turn.answer.routing_metadata["plan_version"], "coverage-first-v2")
         self.assertEqual(turn.answer.routing_metadata["fallback_from"]["state"], "insufficient")
         self.assertEqual(document.answer_calls, 1)
@@ -151,6 +154,9 @@ class ResultAwareFallbackTests(SimpleTestCase):
         turn = service.run(AUTH, _Turn())
         self.assertEqual(turn.answer.state, "insufficient")
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R1"])
+        self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R1"])
+        self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R1"])
+        self.assertEqual(turn.answer.routing_metadata["answering_routes"], [])
         self.assertEqual(document.answer_calls, 0)
 
 
@@ -334,6 +340,21 @@ class AnswerObligationValidatorTests(SimpleTestCase):
         )
         self.assertEqual(result.state, "partial")
         self.assertIn("period_not_exact", result.routing_metadata["semantic_validation"]["failures"])
+
+    def test_short_term_bank_borrowing_is_not_validated_as_parent_aggregate(self):
+        result = validate_answer_obligations(
+            TurnRequest(
+                "Số cuối năm vay ngân hàng ngắn hạn của VNG trong 2025 như thế nào?",
+                "p0-short-term-bank",
+            ),
+            self._answer("Vay ngân hàng", period="2025-12-31"),
+        )
+
+        self.assertEqual(result.state, "full")
+        validation = result.routing_metadata["semantic_validation"]
+        self.assertTrue(validation["passed"])
+        self.assertEqual(validation["required_metrics"], [])
+        self.assertEqual(validation["missing_facets"], [])
 
     def test_qualitative_year_accepts_latest_verified_period_inside_year(self):
         quote = "Công ty con: Công ty TNHH Chứng khoán ACB — 100%."

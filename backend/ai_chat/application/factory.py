@@ -7,6 +7,7 @@ execute the same application service without importing the delivery layer.
 from __future__ import annotations
 
 from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 
 from ai_chat.application.executor import DeterministicExecutor
 from ai_chat.application.service import ChatApplicationService
@@ -46,9 +47,47 @@ def _relationship_repository():
     return DjangoRelationshipKnowledgeRepository()
 
 
+def _semantic_planner():
+    if not getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_ENABLED", False):
+        return None, "shadow", 0.75
+    mode = str(getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_MODE", "shadow")).lower()
+    if mode not in {"shadow", "primary"}:
+        raise ImproperlyConfigured(
+            "AI_CHAT_SEMANTIC_PLANNER_MODE must be shadow or primary"
+        )
+    base_url = str(getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_BASE_URL", "")).strip()
+    api_key = str(getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_API_KEY", "")).strip()
+    model = str(getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_MODEL", "")).strip()
+    if not base_url or not api_key or not model:
+        raise ImproperlyConfigured(
+            "Enabled chatbot semantic planner requires its dedicated base URL, API key and model"
+        )
+    from ai_chat.infrastructure.semantic_planner import OpenAICompatibleSemanticPlanner
+
+    planner = OpenAICompatibleSemanticPlanner(
+        base_url=base_url,
+        api_key=api_key,
+        model=model,
+        timeout_sec=float(getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_TIMEOUT_SEC", 12)),
+        max_output_tokens=int(getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_MAX_OUTPUT_TOKENS", 300)),
+        reasoning_effort=str(
+            getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_REASONING_EFFORT", "")
+        ),
+    )
+    min_confidence = float(
+        getattr(settings, "AI_CHAT_SEMANTIC_PLANNER_MIN_CONFIDENCE", 0.75)
+    )
+    if not 0.0 <= min_confidence <= 1.0:
+        raise ImproperlyConfigured(
+            "AI_CHAT_SEMANTIC_PLANNER_MIN_CONFIDENCE must be between 0 and 1"
+        )
+    return planner, mode, min_confidence
+
+
 def build_chat_service() -> ChatApplicationService:
     document_repository = _document_repository()
     relationship_repository = _relationship_repository()
+    semantic_planner, semantic_planner_mode, semantic_planner_min_confidence = _semantic_planner()
     if getattr(settings, "AI_CHAT_LOCAL_STRUCTURED_R1", False):
         from ai_chat.infrastructure.local_structured import LocalStructuredFinancialRepository
 
@@ -123,4 +162,7 @@ def build_chat_service() -> ChatApplicationService:
         ChatTurnRepository(),
         executor,
         document_allowed_plans=document_allowed_plans,
+        semantic_planner=semantic_planner,
+        semantic_planner_mode=semantic_planner_mode,
+        semantic_planner_min_confidence=semantic_planner_min_confidence,
     )

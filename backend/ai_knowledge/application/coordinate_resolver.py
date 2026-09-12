@@ -145,6 +145,7 @@ class FinancialCoordinateResolver:
                 if abs(item.score - top_score) < 1e-9
             )
             top = self._collapse_equivalent_coordinates(top)
+            top = self._prefer_primary_value_column(top, operand)
             if any(
                 item.cell.status == TypedValueStatus.DASH_AMBIGUOUS
                 for item in top
@@ -212,6 +213,66 @@ class FinancialCoordinateResolver:
             ):
                 equivalent[key] = coordinate
         return tuple(equivalent.values())
+
+    @staticmethod
+    def _prefer_primary_value_column(
+        coordinates: tuple[ResolvedCoordinate, ...],
+        operand: FinancialOperandSpec,
+    ) -> tuple[ResolvedCoordinate, ...]:
+        """Use the statement's primary value column when no submeasure is named.
+
+        Borrowing movement notes commonly disclose both ``Giá trị`` and
+        ``Số có khả năng trả nợ`` for the same row and date.  A question that
+        only asks for the amount of the row means the primary ``Giá trị``
+        coordinate; treating both columns as equally material creates a false
+        ambiguity.  Keep fail-closed behaviour for different rows, periods,
+        measures, or explicitly requested repayment-capacity coordinates.
+        """
+
+        if len(coordinates) <= 1:
+            return coordinates
+        query = fold_financial_text(
+            " ".join(
+                constraint.value
+                for constraint in (
+                    *operand.row_dimensions,
+                    *operand.column_dimensions,
+                )
+                if constraint.dimension == "query_row"
+            )
+        )
+        if any(
+            phrase in query
+            for phrase in (
+                "so co kha nang tra no",
+                "kha nang tra no",
+                "repayment capacity",
+            )
+        ):
+            return coordinates
+
+        material_axes = {
+            (
+                item.identity.document_version_id,
+                item.identity.row_path,
+                item.identity.period,
+                item.identity.position,
+                item.identity.measure,
+                item.identity.unit,
+                item.identity.value_status,
+            )
+            for item in coordinates
+        }
+        if len(material_axes) != 1:
+            return coordinates
+
+        primary = tuple(
+            item
+            for item in coordinates
+            if fold_financial_text(item.cell.column_path[-1])
+            in {"gia tri", "gia tri vnd", "value", "value vnd"}
+        )
+        return primary if len(primary) == 1 else coordinates
 
     def _resolve_implicit_aggregation(
         self,

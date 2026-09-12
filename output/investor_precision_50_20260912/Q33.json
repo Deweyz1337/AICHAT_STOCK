@@ -1,0 +1,101 @@
+{
+  "id": "Q33",
+  "case_id": "Q33",
+  "question": "Trong hồ sơ BCTC năm 2025 của VIC, các tên “Công ty Cổ phần Vinhomes”, “Vinhomes JSC” và mã “VHM” có được xác nhận là cùng một pháp nhân không? Nếu có, tổng hợp các khoản phải thu đối với pháp nhân này mà không cộng trùng; nếu chưa đủ căn cứ định danh, giữ riêng các kết quả.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-33",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:32.564625+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trong hồ sơ BCTC năm 2025 của VIC, các tên “Công ty Cổ phần Vinhomes”, “Vinhomes JSC” và mã “VHM” có được xác nhận là cùng một pháp nhân không? Nếu có, tổng hợp các khoản phải thu đối với pháp nhân này mà không cộng trùng; nếu chưa đủ căn cứ định danh, giữ riêng các kết quả.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-33"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"c1db15b6-a33b-4427-a542-936682f3620c\", \"conversation_id\": \"5d2f89b5-8478-4061-b5c8-cba28eaa83fe\", \"input_text\": \"Trong h\\u1ed3 s\\u01a1 BCTC n\\u0103m 2025 c\\u1ee7a VIC, c\\u00e1c t\\u00ean \\u201cC\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Vinhomes\\u201d, \\u201cVinhomes JSC\\u201d v\\u00e0 m\\u00e3 \\u201cVHM\\u201d c\\u00f3 \\u0111\\u01b0\\u1ee3c x\\u00e1c nh\\u1eadn l\\u00e0 c\\u00f9ng m\\u1ed9t ph\\u00e1p nh\\u00e2n kh\\u00f4ng? N\\u1ebfu c\\u00f3, t\\u1ed5ng h\\u1ee3p c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu \\u0111\\u1ed1i v\\u1edbi ph\\u00e1p nh\\u00e2n n\\u00e0y m\\u00e0 kh\\u00f4ng c\\u1ed9ng tr\\u00f9ng; n\\u1ebfu ch\\u01b0a \\u0111\\u1ee7 c\\u0103n c\\u1ee9 \\u0111\\u1ecbnh danh, gi\\u1eef ri\\u00eang c\\u00e1c k\\u1ebft qu\\u1ea3.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c1db15b6-a33b-4427-a542-936682f3620c/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "c1db15b6-a33b-4427-a542-936682f3620c",
+      "conversation_id": "5d2f89b5-8478-4061-b5c8-cba28eaa83fe",
+      "input_text": "Trong hồ sơ BCTC năm 2025 của VIC, các tên “Công ty Cổ phần Vinhomes”, “Vinhomes JSC” và mã “VHM” có được xác nhận là cùng một pháp nhân không? Nếu có, tổng hợp các khoản phải thu đối với pháp nhân này mà không cộng trùng; nếu chưa đủ căn cứ định danh, giữ riêng các kết quả.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c1db15b6-a33b-4427-a542-936682f3620c/events"
+    }
+  },
+  "turn_id": "c1db15b6-a33b-4427-a542-936682f3620c",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 109
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"c1db15b6-a33b-4427-a542-936682f3620c\", \"conversation_id\": \"5d2f89b5-8478-4061-b5c8-cba28eaa83fe\", \"input_text\": \"Trong h\\u1ed3 s\\u01a1 BCTC n\\u0103m 2025 c\\u1ee7a VIC, c\\u00e1c t\\u00ean \\u201cC\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Vinhomes\\u201d, \\u201cVinhomes JSC\\u201d v\\u00e0 m\\u00e3 \\u201cVHM\\u201d c\\u00f3 \\u0111\\u01b0\\u1ee3c x\\u00e1c nh\\u1eadn l\\u00e0 c\\u00f9ng m\\u1ed9t ph\\u00e1p nh\\u00e2n kh\\u00f4ng? N\\u1ebfu c\\u00f3, t\\u1ed5ng h\\u1ee3p c\\u00e1c kho\\u1ea3n ph\\u1ea3i thu \\u0111\\u1ed1i v\\u1edbi ph\\u00e1p nh\\u00e2n n\\u00e0y m\\u00e0 kh\\u00f4ng c\\u1ed9ng tr\\u00f9ng; n\\u1ebfu ch\\u01b0a \\u0111\\u1ee7 c\\u0103n c\\u1ee9 \\u0111\\u1ecbnh danh, gi\\u1eef ri\\u00eang c\\u00e1c k\\u1ebft qu\\u1ea3.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c1db15b6-a33b-4427-a542-936682f3620c/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "c1db15b6-a33b-4427-a542-936682f3620c",
+      "conversation_id": "5d2f89b5-8478-4061-b5c8-cba28eaa83fe",
+      "input_text": "Trong hồ sơ BCTC năm 2025 của VIC, các tên “Công ty Cổ phần Vinhomes”, “Vinhomes JSC” và mã “VHM” có được xác nhận là cùng một pháp nhân không? Nếu có, tổng hợp các khoản phải thu đối với pháp nhân này mà không cộng trùng; nếu chưa đủ căn cứ định danh, giữ riêng các kết quả.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c1db15b6-a33b-4427-a542-936682f3620c/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 250
+}

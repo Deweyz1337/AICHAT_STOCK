@@ -1,0 +1,100 @@
+{
+  "id": "Q072",
+  "question": "Có trường hợp một bên liên quan vừa cho doanh nghiệp vay tiền vừa mua tài sản hoặc nhận chuyển nhượng dự án từ doanh nghiệp không?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-72",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:16.256835+00:00"
+    }
+  ],
+  "request": {
+    "text": "Có trường hợp một bên liên quan vừa cho doanh nghiệp vay tiền vừa mua tài sản hoặc nhận chuyển nhượng dự án từ doanh nghiệp không?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-72"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"38494d2e-93fd-4830-b624-c6c369b40b5e\", \"conversation_id\": \"65f73ab2-d8d9-4112-a662-1bd8911934ba\", \"input_text\": \"C\\u00f3 tr\\u01b0\\u1eddng h\\u1ee3p m\\u1ed9t b\\u00ean li\\u00ean quan v\\u1eeba cho doanh nghi\\u1ec7p vay ti\\u1ec1n v\\u1eeba mua t\\u00e0i s\\u1ea3n ho\\u1eb7c nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng d\\u1ef1 \\u00e1n t\\u1eeb doanh nghi\\u1ec7p kh\\u00f4ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/38494d2e-93fd-4830-b624-c6c369b40b5e/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "38494d2e-93fd-4830-b624-c6c369b40b5e",
+      "conversation_id": "65f73ab2-d8d9-4112-a662-1bd8911934ba",
+      "input_text": "Có trường hợp một bên liên quan vừa cho doanh nghiệp vay tiền vừa mua tài sản hoặc nhận chuyển nhượng dự án từ doanh nghiệp không?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/38494d2e-93fd-4830-b624-c6c369b40b5e/events"
+    }
+  },
+  "turn_id": "38494d2e-93fd-4830-b624-c6c369b40b5e",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 157
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"38494d2e-93fd-4830-b624-c6c369b40b5e\", \"conversation_id\": \"65f73ab2-d8d9-4112-a662-1bd8911934ba\", \"input_text\": \"C\\u00f3 tr\\u01b0\\u1eddng h\\u1ee3p m\\u1ed9t b\\u00ean li\\u00ean quan v\\u1eeba cho doanh nghi\\u1ec7p vay ti\\u1ec1n v\\u1eeba mua t\\u00e0i s\\u1ea3n ho\\u1eb7c nh\\u1eadn chuy\\u1ec3n nh\\u01b0\\u1ee3ng d\\u1ef1 \\u00e1n t\\u1eeb doanh nghi\\u1ec7p kh\\u00f4ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/38494d2e-93fd-4830-b624-c6c369b40b5e/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "38494d2e-93fd-4830-b624-c6c369b40b5e",
+      "conversation_id": "65f73ab2-d8d9-4112-a662-1bd8911934ba",
+      "input_text": "Có trường hợp một bên liên quan vừa cho doanh nghiệp vay tiền vừa mua tài sản hoặc nhận chuyển nhượng dự án từ doanh nghiệp không?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/38494d2e-93fd-4830-b624-c6c369b40b5e/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 234
+}

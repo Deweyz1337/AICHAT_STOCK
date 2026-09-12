@@ -1,0 +1,30 @@
+{
+  "settings_module": "config.settings_chat_r2_e2e",
+  "settings": {
+    "AI_CHAT_V2_ASYNC_EXECUTION": false,
+    "AI_CHAT_LOCAL_FIXTURES": false,
+    "AI_CHAT_LOCAL_STRUCTURED_R1": true,
+    "AI_CHAT_R2_DOCUMENT_ENABLED": true,
+    "AI_CHAT_R3_RELATIONSHIP_ENABLED": true,
+    "AI_KNOWLEDGE_CORPUS_ID": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+    "AI_CHAT_SEMANTIC_PLANNER_ENABLED": true,
+    "AI_CHAT_SEMANTIC_PLANNER_MODE": "primary",
+    "AI_CHAT_SEMANTIC_PLANNER_MODEL": "glm-5.3-flash"
+  },
+  "captured_methods": [
+    "ChatTurnRepository.conversation_context",
+    "LocalStructuredFinancialRepository.fetch_facts",
+    "LocalStructuredFinancialRepository.probe_coverage",
+    "DjangoFinancialNoteKnowledgeRepositoryV2.answer",
+    "DjangoFinancialNoteKnowledgeRepositoryV2.probe_coverage",
+    "DjangoRelationshipKnowledgeRepository.answer",
+    "DjangoRelationshipKnowledgeRepository.probe_coverage",
+    "OpenAICompatibleSemanticPlanner.plan",
+    "DjangoKnowledgeSearchRepository.iter_typed_tables",
+    "FinancialQueryPlannerV2.plan",
+    "FinancialCoordinateResolver.resolve",
+    "FinancialTableExecutor.execute",
+    "FinancialTableExecutor.execute_resolved"
+  ],
+  "limitations": "Adapter outputs are not independent PDF gold. No SQL wire trace, auth or browser test."
+}

@@ -62,6 +62,14 @@ Persist only pending staging records:
 
 The command is idempotent for the same document version, predicate and object.
 It never publishes an edge and always reports `chat_serving_enabled: false`.
+Extractor `financial-relations-table/v2` also recognizes title-case bold section
+boundaries and splits aligned `<br>` name/role columns. Mismatched columns fail
+closed instead of creating a combined fake person entity.
+
+Repeated staging preserves a reviewed `COMPLETE` coverage row. If a new
+extractor result changes its cardinality, the command aborts the transaction
+with `reviewed coverage drift detected`; reconcile and review that relation set
+before restaging. It never silently downgrades a terminal coverage decision.
 
 ## Review staging records
 
@@ -129,6 +137,10 @@ buckets:
   --output docs\AI_TOOLS\refactor\artifacts\r3_pilot_gate_audit_20260903.json
 ```
 
+Non-strict pilot staging continues past a ticker with no extractable source and
+records it under `extraction_errors`. Add `--strict` in CI/release gating when
+any per-ticker extraction error must fail the wave.
+
 Use `--strict` on the audit only as a release gate. It is expected to fail
 while any identity, temporal, rights, relation or completeness target remains
 unreviewed.
@@ -177,3 +189,36 @@ Do not add a graph-publish command or R3 Chat route until all of these are true:
 3. source rights/access policy is approved for every supporting chunk;
 4. relation candidates and exhaustive relation-set completeness are reviewed;
 5. a diversified graph holdout and immutable release/rollback workflow exist.
+
+## Corpus-oriented release publication
+
+Do not create one graph release per ticker. A release is one immutable,
+evidence-bound snapshot for all eligible relation sets in the selected corpus
+wave. Preview the diversified wave first:
+
+```powershell
+.\.venv\Scripts\python.exe backend\manage.py publish_graph_release `
+  --release-id r3-corpus-wave1-YYYYMMDD-v1 `
+  --corpus-id $env:AI_KNOWLEDGE_CORPUS_ID `
+  --manifest evaluation\graph\r3_pilot_20260903.json
+```
+
+The manifest reports both the requested ticker wave and any ticker excluded
+because it has no fully reviewed eligible relation. It never claims coverage
+for an excluded ticker. To select every currently eligible ticker without a
+handwritten list, use `--all-eligible`.
+
+After reviewing the dry-run manifest and running the gate audit with `--strict`,
+activate the new release and atomically retire the previous active release:
+
+```powershell
+.\.venv\Scripts\python.exe backend\manage.py publish_graph_release `
+  --release-id r3-corpus-wave1-YYYYMMDD-v1 `
+  --corpus-id $env:AI_KNOWLEDGE_CORPUS_ID `
+  --all-eligible --activate --replace-active
+```
+
+`--replace-active` is valid only with `--activate`. Both status changes occur in
+the same database transaction; a failed build leaves the existing active release
+unchanged. The command never approves pending identity, source, relation or
+completeness reviews.

@@ -1,0 +1,184 @@
+{
+  "id": "Q086",
+  "question": "MSN hiện có bao nhiêu lợi thế thương mại? Lợi thế thương mại tập trung ở những thương vụ nào?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-86",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:58.714305+00:00"
+    }
+  ],
+  "request": {
+    "text": "MSN hiện có bao nhiêu lợi thế thương mại? Lợi thế thương mại tập trung ở những thương vụ nào?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-86"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"be85b70c-086c-4f28-9cab-4fa6b86e0208\", \"conversation_id\": \"6caaa8cd-f3ad-4e7f-b498-4b026a22dd6e\", \"input_text\": \"MSN hi\\u1ec7n c\\u00f3 bao nhi\\u00eau l\\u1ee3i th\\u1ebf th\\u01b0\\u01a1ng m\\u1ea1i? L\\u1ee3i th\\u1ebf th\\u01b0\\u01a1ng m\\u1ea1i t\\u1eadp trung \\u1edf nh\\u1eefng th\\u01b0\\u01a1ng v\\u1ee5 n\\u00e0o?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/be85b70c-086c-4f28-9cab-4fa6b86e0208/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "be85b70c-086c-4f28-9cab-4fa6b86e0208",
+      "conversation_id": "6caaa8cd-f3ad-4e7f-b498-4b026a22dd6e",
+      "input_text": "MSN hiện có bao nhiêu lợi thế thương mại? Lợi thế thương mại tập trung ở những thương vụ nào?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/be85b70c-086c-4f28-9cab-4fa6b86e0208/events"
+    }
+  },
+  "turn_id": "be85b70c-086c-4f28-9cab-4fa6b86e0208",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — Giá trị còn lại / Số dư đầu kỳ: 2.967.798.000.000 VND (2026-01-01; consolidated) [claim:e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 469
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"be85b70c-086c-4f28-9cab-4fa6b86e0208\", \"conversation_id\": \"6caaa8cd-f3ad-4e7f-b498-4b026a22dd6e\", \"input_text\": \"MSN hi\\u1ec7n c\\u00f3 bao nhi\\u00eau l\\u1ee3i th\\u1ebf th\\u01b0\\u01a1ng m\\u1ea1i? L\\u1ee3i th\\u1ebf th\\u01b0\\u01a1ng m\\u1ea1i t\\u1eadp trung \\u1edf nh\\u1eefng th\\u01b0\\u01a1ng v\\u1ee5 n\\u00e0o?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"2967798000000\", \"period\": \"2026-01-01\", \"status\": \"accepted\", \"subject\": \"Gi\\u00e1 tr\\u1ecb c\\u00f2n l\\u1ea1i / S\\u1ed1 d\\u01b0 \\u0111\\u1ea7u k\\u1ef3\", \"claim_id\": \"e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e\", \"predicate\": \"carrying_amount\", \"claim_type\": \"observed\", \"evidence_ids\": [\"e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e:240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764\"], \"execution_trace_id\": \"ed54356d0489b867d8266134425e7a05d122a31f1df79bc30aaab7acfcc1f0ff\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 Gi\\u00e1 tr\\u1ecb c\\u00f2n l\\u1ea1i / S\\u1ed1 d\\u01b0 \\u0111\\u1ea7u k\\u1ef3: 2.967.798.000.000 VND (2026-01-01; consolidated) [claim:e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e:240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5:bf635666479f92f27abe52ceba1b8b2f29676d7c3e37957f1a134df1e6dbdb94:line:23\", \"claim_scope\": \"e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2026-01-01\", \"ticker\": \"MSN\", \"cell_id\": \"240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764\", \"page_end\": 56, \"position\": \"opening\", \"row_path\": [\"Gi\\u00e1 tr\\u1ecb c\\u00f2n l\\u1ea1i\", \"S\\u1ed1 d\\u01b0 \\u0111\\u1ea7u k\\u1ef3\"], \"table_id\": \"bf635666479f92f27abe52ceba1b8b2f29676d7c3e37957f1a134df1e6dbdb94\", \"operation\": \"point_lookup\", \"page_start\": 56, \"column_path\": [\"T\\u1eeb 1/1/2026 \\u0111\\u1ebfn 31/3/2026 Tri\\u1ec7u VND\"], \"report_type\": \"\", \"source_line\": 23, \"table_title\": \"16. L\\u1ee2I TH\\u1ebe TH\\u01af\\u01a0NG M\\u1ea0I\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5:page:56:lines:11-24\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"ed54356d0489b867d8266134425e7a05d122a31f1df79bc30aaab7acfcc1f0ff\", \"document_version_id\": \"sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/be85b70c-086c-4f28-9cab-4fa6b86e0208/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "be85b70c-086c-4f28-9cab-4fa6b86e0208",
+      "conversation_id": "6caaa8cd-f3ad-4e7f-b498-4b026a22dd6e",
+      "input_text": "MSN hiện có bao nhiêu lợi thế thương mại? Lợi thế thương mại tập trung ở những thương vụ nào?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "2967798000000",
+            "period": "2026-01-01",
+            "status": "accepted",
+            "subject": "Giá trị còn lại / Số dư đầu kỳ",
+            "claim_id": "e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e",
+            "predicate": "carrying_amount",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e:240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764"
+            ],
+            "execution_trace_id": "ed54356d0489b867d8266134425e7a05d122a31f1df79bc30aaab7acfcc1f0ff",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — Giá trị còn lại / Số dư đầu kỳ: 2.967.798.000.000 VND (2026-01-01; consolidated) [claim:e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e:240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5:bf635666479f92f27abe52ceba1b8b2f29676d7c3e37957f1a134df1e6dbdb94:line:23",
+          "claim_scope": "e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2026-01-01",
+            "ticker": "MSN",
+            "cell_id": "240761d4743b8a6cb2b7d2b02521e1a67375b7987ad194c6f9ab9218d12cf764",
+            "page_end": 56,
+            "position": "opening",
+            "row_path": [
+              "Giá trị còn lại",
+              "Số dư đầu kỳ"
+            ],
+            "table_id": "bf635666479f92f27abe52ceba1b8b2f29676d7c3e37957f1a134df1e6dbdb94",
+            "operation": "point_lookup",
+            "page_start": 56,
+            "column_path": [
+              "Từ 1/1/2026 đến 31/3/2026 Triệu VND"
+            ],
+            "report_type": "",
+            "source_line": 23,
+            "table_title": "16. LỢI THẾ THƯƠNG MẠI",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5:page:56:lines:11-24",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "ed54356d0489b867d8266134425e7a05d122a31f1df79bc30aaab7acfcc1f0ff",
+            "document_version_id": "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/be85b70c-086c-4f28-9cab-4fa6b86e0208/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 563
+}

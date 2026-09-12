@@ -1,0 +1,110 @@
+{
+  "id": "Q058",
+  "question": "CII hiện có khoản đầu tư nào vào BOT, bất động sản hoặc công ty liên kết đang ghi nhận lỗ?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-58",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:35.479260+00:00"
+    }
+  ],
+  "request": {
+    "text": "CII hiện có khoản đầu tư nào vào BOT, bất động sản hoặc công ty liên kết đang ghi nhận lỗ?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-58"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"cc3785a1-7203-49d1-b038-ffad274de688\", \"conversation_id\": \"f7cd172a-f771-4181-ba78-71ad4e8de67b\", \"input_text\": \"CII hi\\u1ec7n c\\u00f3 kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 n\\u00e0o v\\u00e0o BOT, b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n ho\\u1eb7c c\\u00f4ng ty li\\u00ean k\\u1ebft \\u0111ang ghi nh\\u1eadn l\\u1ed7?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/cc3785a1-7203-49d1-b038-ffad274de688/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "cc3785a1-7203-49d1-b038-ffad274de688",
+      "conversation_id": "f7cd172a-f771-4181-ba78-71ad4e8de67b",
+      "input_text": "CII hiện có khoản đầu tư nào vào BOT, bất động sản hoặc công ty liên kết đang ghi nhận lỗ?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/cc3785a1-7203-49d1-b038-ffad274de688/events"
+    }
+  },
+  "turn_id": "cc3785a1-7203-49d1-b038-ffad274de688",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 453
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"cc3785a1-7203-49d1-b038-ffad274de688\", \"conversation_id\": \"f7cd172a-f771-4181-ba78-71ad4e8de67b\", \"input_text\": \"CII hi\\u1ec7n c\\u00f3 kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 n\\u00e0o v\\u00e0o BOT, b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n ho\\u1eb7c c\\u00f4ng ty li\\u00ean k\\u1ebft \\u0111ang ghi nh\\u1eadn l\\u1ed7?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"exact\"], \"confidence\": 0.85, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"qualitative_no_evidence\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng ph\\u00f9 h\\u1ee3p trong c\\u00e1c BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/cc3785a1-7203-49d1-b038-ffad274de688/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "cc3785a1-7203-49d1-b038-ffad274de688",
+      "conversation_id": "f7cd172a-f771-4181-ba78-71ad4e8de67b",
+      "input_text": "CII hiện có khoản đầu tư nào vào BOT, bất động sản hoặc công ty liên kết đang ghi nhận lỗ?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "confidence": 0.85,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "qualitative_no_evidence",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/cc3785a1-7203-49d1-b038-ffad274de688/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 578
+}

@@ -8,6 +8,7 @@ from typing import Callable, Literal
 from ai_chat.application.catalog import get_capability
 from ai_chat.application.business_semantics import policy_for_concept, resolve_business_concept
 from ai_chat.application.qualitative_documents import qualitative_route_markers, is_supported_qualitative_request
+from ai_chat.application.relationship_roles import is_role_lookup_query, resolve_relationship_role
 from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionStep, Obligation, RouteId, TurnRequest
 from ai_chat.domain.intent import is_valuation_snapshot_request
 
@@ -121,6 +122,9 @@ class ObligationCompiler:
         )
         if direct:
             return direct
+        role = resolve_relationship_role(lowered)
+        if role is not None and is_role_lookup_query(lowered):
+            return role.predicates
         if any(term in lowered for term in ("giu vai tro gi", "dang giu vai tro", "vai tro gi tai")):
             return "HAS_BOARD_MEMBER", "HAS_EXECUTIVE"
         if (
@@ -302,7 +306,7 @@ class CoverageResolver:
             "R1",
             capability,
             structured_state,
-            1.0 if structured_state == "exact" else 0.35,
+            1.0 if structured_state == "exact" else 0.35 if structured_state == "unknown" else 0.0,
             "structured_metric_covered" if structured_state == "exact" else "structured_metric_unresolved",
         )]
         if (
@@ -327,7 +331,7 @@ class CoverageResolver:
                 "R2",
                 "document_explanation",
                 document_state,
-                0.9 if document_state == "exact" else 0.45,
+                0.9 if document_state == "exact" else 0.45 if document_state == "unknown" else 0.0,
                 "document_fallback_covered" if document_state == "exact" else "document_fallback_unresolved",
                 self.corpus_snapshot,
             ))
@@ -348,7 +352,13 @@ class AutomaticRoutePlanner:
     def __init__(self, coverage_resolver: CoverageResolver | None = None):
         self.coverage, self.compiler, self.entities = coverage_resolver or CoverageResolver(), ObligationCompiler(), EntityResolver()
 
-    def plan(self, request: TurnRequest, *, has_ticker: bool) -> RouteDecision:
+    def plan(
+        self,
+        request: TurnRequest,
+        *,
+        has_ticker: bool,
+        obligations_override: tuple[Obligation, ...] | None = None,
+    ) -> RouteDecision:
         if request.capability_id:
             descriptor = get_capability(request.capability_id)
             route_id = descriptor.release_train if descriptor else "R1"
@@ -381,7 +391,7 @@ class AutomaticRoutePlanner:
                 return RouteDecision(route_id, request.capability_id, "runtime_gated", "explicit", False, plan)
             return RouteDecision(route_id, request.capability_id, "explicit_capability", "explicit", False)
         tickers = self.entities.resolve_tickers(request.text, request.ticker)
-        obligations = self.compiler.compile(request, tickers=tickers)
+        obligations = obligations_override or self.compiler.compile(request, tickers=tickers)
         candidates = tuple(candidate for obligation in obligations for candidate in self.coverage.candidates(obligation))
         coverage_rank = {"exact": 3, "partial": 2, "unknown": 1, "none": 0}
         selected = tuple(

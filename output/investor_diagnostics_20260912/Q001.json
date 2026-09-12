@@ -1,0 +1,398 @@
+{
+  "id": "Q001",
+  "question": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+  "idempotency_key": "investor-ce786a6f4d50456796f9cbe6a1bb85ec-1",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:47.266672+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:48.329848+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:49.371767+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:50.441981+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:51.487431+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:52.521292+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:53.563796+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:54.624724+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:55.678564+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:56.717025+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:57.791982+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:58.828809+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:45:59.883607+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:00.924036+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:02.154697+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:03.232115+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:04.266857+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:05.582954+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:06.656301+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:07.761466+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:08.810668+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:09.874660+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:10.907734+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:11.946059+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:12.994274+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:14.053446+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:15.116315+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:16.187526+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:17.282376+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:18.337044+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:19.371143+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:20.419343+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:21.468513+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:22.503583+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:23.545274+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:24.608374+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:25.643087+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:26.680681+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:27.721188+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:28.757851+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:29.794570+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:30.831185+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "admitted",
+      "at": "2026-09-12T04:46:31.897682+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "running",
+      "at": "2026-09-12T04:46:32.942452+00:00"
+    },
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:46:33.989331+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-ce786a6f4d50456796f9cbe6a1bb85ec-1"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"00f03bd9-992a-4ca1-9bcb-7fbb49065ee9\", \"conversation_id\": \"69586215-21e9-4f97-9174-723f713441c3\", \"input_text\": \"Ti\\u1ec1n g\\u1eedi c\\u1ee7a nh\\u00e0 \\u0111\\u1ea7u t\\u01b0 t\\u1ea1i SSI l\\u00e0 bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/00f03bd9-992a-4ca1-9bcb-7fbb49065ee9/events\"}",
+    "elapsed_ms": 531,
+    "body": {
+      "turn_id": "00f03bd9-992a-4ca1-9bcb-7fbb49065ee9",
+      "conversation_id": "69586215-21e9-4f97-9174-723f713441c3",
+      "input_text": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/00f03bd9-992a-4ca1-9bcb-7fbb49065ee9/events"
+    }
+  },
+  "turn_id": "00f03bd9-992a-4ca1-9bcb-7fbb49065ee9",
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"00f03bd9-992a-4ca1-9bcb-7fbb49065ee9\", \"conversation_id\": \"69586215-21e9-4f97-9174-723f713441c3\", \"input_text\": \"Ti\\u1ec1n g\\u1eedi c\\u1ee7a nh\\u00e0 \\u0111\\u1ea7u t\\u01b0 t\\u1ea1i SSI l\\u00e0 bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"1174260187483\", \"period\": \"2026-01-01\", \"status\": \"accepted\", \"subject\": \"Ti\\u1ec1n\", \"claim_id\": \"17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae\", \"predicate\": \"value\", \"claim_type\": \"observed\", \"evidence_ids\": [\"17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae:d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44\"], \"execution_trace_id\": \"0b9046dcbc1c68832353c0e2b94c68e2b787c1f06f418019c417d79dd8fdd8f7\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 Ti\\u1ec1n: 1.174.260.187.483 VND (2026-01-01; consolidated) [claim:17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae:d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:0ec62c179c04a9f06e7d83e3e696ed1e260da55a5070278edf2af097de1dcdf5:line:13\", \"claim_scope\": \"17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2026-01-01\", \"ticker\": \"SSI\", \"cell_id\": \"d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44\", \"page_end\": 40, \"position\": \"opening\", \"row_path\": [\"Ti\\u1ec1n\"], \"table_id\": \"0ec62c179c04a9f06e7d83e3e696ed1e260da55a5070278edf2af097de1dcdf5\", \"operation\": \"point_lookup\", \"page_start\": 40, \"column_path\": [\"S\\u1ed1 \\u0111\\u1ea7u n\\u0103m VND\"], \"report_type\": \"\", \"source_line\": 13, \"table_title\": \"5. TI\\u1ec0N V\\u00c0 C\\u00c1C KHO\\u1ea2N T\\u01af\\u01a0NG \\u0110\\u01af\\u01a0NG TI\\u1ec0N\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:page:40:lines:11-18\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"0b9046dcbc1c68832353c0e2b94c68e2b787c1f06f418019c417d79dd8fdd8f7\", \"document_version_id\": \"sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/00f03bd9-992a-4ca1-9bcb-7fbb49065ee9/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "00f03bd9-992a-4ca1-9bcb-7fbb49065ee9",
+      "conversation_id": "69586215-21e9-4f97-9174-723f713441c3",
+      "input_text": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "1174260187483",
+            "period": "2026-01-01",
+            "status": "accepted",
+            "subject": "Tiền",
+            "claim_id": "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae:d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44"
+            ],
+            "execution_trace_id": "0b9046dcbc1c68832353c0e2b94c68e2b787c1f06f418019c417d79dd8fdd8f7",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — Tiền: 1.174.260.187.483 VND (2026-01-01; consolidated) [claim:17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae:d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:0ec62c179c04a9f06e7d83e3e696ed1e260da55a5070278edf2af097de1dcdf5:line:13",
+          "claim_scope": "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2026-01-01",
+            "ticker": "SSI",
+            "cell_id": "d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44",
+            "page_end": 40,
+            "position": "opening",
+            "row_path": [
+              "Tiền"
+            ],
+            "table_id": "0ec62c179c04a9f06e7d83e3e696ed1e260da55a5070278edf2af097de1dcdf5",
+            "operation": "point_lookup",
+            "page_start": 40,
+            "column_path": [
+              "Số đầu năm VND"
+            ],
+            "report_type": "",
+            "source_line": 13,
+            "table_title": "5. TIỀN VÀ CÁC KHOẢN TƯƠNG ĐƯƠNG TIỀN",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:page:40:lines:11-18",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "0b9046dcbc1c68832353c0e2b94c68e2b787c1f06f418019c417d79dd8fdd8f7",
+            "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/00f03bd9-992a-4ca1-9bcb-7fbb49065ee9/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 47297
+}

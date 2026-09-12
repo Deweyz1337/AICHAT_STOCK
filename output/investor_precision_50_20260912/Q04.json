@@ -1,0 +1,103 @@
+{
+  "id": "Q04",
+  "case_id": "Q04",
+  "question": "Tại ngày 31/12/2025, giá trị hàng tồn kho trước dự phòng, khoản dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho sau dự phòng của HPG là bao nhiêu? Giữ nguyên cách thể hiện dấu của khoản dự phòng trong nguồn.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-4",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:08.620684+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tại ngày 31/12/2025, giá trị hàng tồn kho trước dự phòng, khoản dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho sau dự phòng của HPG là bao nhiêu? Giữ nguyên cách thể hiện dấu của khoản dự phòng trong nguồn.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-4"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"bce13462-6b7e-4e29-9d85-eb866741c0df\", \"conversation_id\": \"4743ce96-9e54-4a18-b948-976f2777828d\", \"input_text\": \"T\\u1ea1i ng\\u00e0y 31/12/2025, gi\\u00e1 tr\\u1ecb h\\u00e0ng t\\u1ed3n kho tr\\u01b0\\u1edbc d\\u1ef1 ph\\u00f2ng, kho\\u1ea3n d\\u1ef1 ph\\u00f2ng gi\\u1ea3m gi\\u00e1 h\\u00e0ng t\\u1ed3n kho v\\u00e0 gi\\u00e1 tr\\u1ecb h\\u00e0ng t\\u1ed3n kho sau d\\u1ef1 ph\\u00f2ng c\\u1ee7a HPG l\\u00e0 bao nhi\\u00eau? Gi\\u1eef nguy\\u00ean c\\u00e1ch th\\u1ec3 hi\\u1ec7n d\\u1ea5u c\\u1ee7a kho\\u1ea3n d\\u1ef1 ph\\u00f2ng trong ngu\\u1ed3n.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/bce13462-6b7e-4e29-9d85-eb866741c0df/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "bce13462-6b7e-4e29-9d85-eb866741c0df",
+      "conversation_id": "4743ce96-9e54-4a18-b948-976f2777828d",
+      "input_text": "Tại ngày 31/12/2025, giá trị hàng tồn kho trước dự phòng, khoản dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho sau dự phòng của HPG là bao nhiêu? Giữ nguyên cách thể hiện dấu của khoản dự phòng trong nguồn.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/bce13462-6b7e-4e29-9d85-eb866741c0df/events"
+    }
+  },
+  "turn_id": "bce13462-6b7e-4e29-9d85-eb866741c0df",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy ô BCTC có nhãn chỉ tiêu đúng với yêu cầu; không sử dụng kết quả gần giống về từ khóa.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 406
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"bce13462-6b7e-4e29-9d85-eb866741c0df\", \"conversation_id\": \"4743ce96-9e54-4a18-b948-976f2777828d\", \"input_text\": \"T\\u1ea1i ng\\u00e0y 31/12/2025, gi\\u00e1 tr\\u1ecb h\\u00e0ng t\\u1ed3n kho tr\\u01b0\\u1edbc d\\u1ef1 ph\\u00f2ng, kho\\u1ea3n d\\u1ef1 ph\\u00f2ng gi\\u1ea3m gi\\u00e1 h\\u00e0ng t\\u1ed3n kho v\\u00e0 gi\\u00e1 tr\\u1ecb h\\u00e0ng t\\u1ed3n kho sau d\\u1ef1 ph\\u00f2ng c\\u1ee7a HPG l\\u00e0 bao nhi\\u00eau? Gi\\u1eef nguy\\u00ean c\\u00e1ch th\\u1ec3 hi\\u1ec7n d\\u1ea5u c\\u1ee7a kho\\u1ea3n d\\u1ef1 ph\\u00f2ng trong ngu\\u1ed3n.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"metric_mismatch\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y \\u00f4 BCTC c\\u00f3 nh\\u00e3n ch\\u1ec9 ti\\u00eau \\u0111\\u00fang v\\u1edbi y\\u00eau c\\u1ea7u; kh\\u00f4ng s\\u1eed d\\u1ee5ng k\\u1ebft qu\\u1ea3 g\\u1ea7n gi\\u1ed1ng v\\u1ec1 t\\u1eeb kh\\u00f3a.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/bce13462-6b7e-4e29-9d85-eb866741c0df/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "bce13462-6b7e-4e29-9d85-eb866741c0df",
+      "conversation_id": "4743ce96-9e54-4a18-b948-976f2777828d",
+      "input_text": "Tại ngày 31/12/2025, giá trị hàng tồn kho trước dự phòng, khoản dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho sau dự phòng của HPG là bao nhiêu? Giữ nguyên cách thể hiện dấu của khoản dự phòng trong nguồn.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "metric_mismatch",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy ô BCTC có nhãn chỉ tiêu đúng với yêu cầu; không sử dụng kết quả gần giống về từ khóa."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/bce13462-6b7e-4e29-9d85-eb866741c0df/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 515
+}

@@ -16,6 +16,10 @@ from ai_chat.application.evidence_operations import (
 )
 from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
+from ai_chat.application.relationship_roles import (
+    is_role_lookup_query,
+    resolve_relationship_role,
+)
 from ai_knowledge.application.ports import RetrievalFilter
 
 
@@ -64,7 +68,44 @@ def resolve_intent(text: str) -> QualitativeIntent | None:
         for alias in intent.aliases
         if fold(alias) in value
     ]
-    return max(candidates, key=lambda item: item[0])[1] if candidates else None
+    if candidates:
+        return max(candidates, key=lambda item: item[0])[1]
+    role = resolve_relationship_role(value)
+    if role is None or not is_role_lookup_query(value):
+        return None
+    concept_by_predicate = {
+        "HAS_BOARD_MEMBER": "board_of_directors",
+        "HAS_EXECUTIVE": "executive_management",
+    }
+    concepts = {
+        concept_by_predicate[predicate]
+        for predicate in role.predicates
+        if predicate in concept_by_predicate
+    }
+    if len(concepts) != 1:
+        return None
+    concept_id = concepts.pop()
+    return next(
+        (intent for intent in QUALITATIVE_INTENTS if intent.concept_id == concept_id),
+        None,
+    )
+
+
+def _role_filtered_quote(text: str, quote: str) -> str:
+    """Narrow a role lookup to its evidence-bearing row when possible.
+
+    Returning a literal substring preserves the document offset/evidence
+    contract. If the source layout separates names and roles across lines, the
+    adapter keeps the verified block instead of manufacturing a joined quote.
+    """
+
+    role = resolve_relationship_role(text)
+    if role is None or not is_role_lookup_query(text):
+        return quote
+    matches = [line.strip() for line in quote.splitlines() if role.matches_evidence(line)]
+    if len(matches) != 1:
+        return quote
+    return matches[0]
 
 
 _IDENTITY_CONFLICT_PREDICATES = (
@@ -567,8 +608,19 @@ class ExtractiveDocumentAdapter:
                 features,
                 operation=extreme,
             )
+        narrowed_quote = _role_filtered_quote(text, quote)
+        narrowed_features = (
+            _extractor_features(chunk.content, narrowed_quote, intent)
+            if narrowed_quote != quote
+            else features
+        )
         return _compose_extractive_answer(
-            intent, ticker, chunk, quote, features, state=state
+            intent,
+            ticker,
+            chunk,
+            narrowed_quote,
+            narrowed_features,
+            state="full" if narrowed_quote != quote else state,
         )
 
     def _answer_set_intersection(

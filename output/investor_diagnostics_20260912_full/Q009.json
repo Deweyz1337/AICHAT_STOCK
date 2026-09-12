@@ -1,0 +1,184 @@
+{
+  "id": "Q009",
+  "question": "MBB hiện đang cho các công ty bất động sản nào vay vốn?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-9",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:08.323085+00:00"
+    }
+  ],
+  "request": {
+    "text": "MBB hiện đang cho các công ty bất động sản nào vay vốn?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-9"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"0b41ea28-580e-458b-b650-f4e9d8384efd\", \"conversation_id\": \"856cf40f-b5f8-4311-be67-aca27b79be5d\", \"input_text\": \"MBB hi\\u1ec7n \\u0111ang cho c\\u00e1c c\\u00f4ng ty b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n n\\u00e0o vay v\\u1ed1n?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0b41ea28-580e-458b-b650-f4e9d8384efd/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "0b41ea28-580e-458b-b650-f4e9d8384efd",
+      "conversation_id": "856cf40f-b5f8-4311-be67-aca27b79be5d",
+      "input_text": "MBB hiện đang cho các công ty bất động sản nào vay vốn?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0b41ea28-580e-458b-b650-f4e9d8384efd/events"
+    }
+  },
+  "turn_id": "0b41ea28-580e-458b-b650-f4e9d8384efd",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — Dư nợ cho vay / Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá: 3.007.877.000.000 VND (2025-12-31; consolidated) [claim:63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 500
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"0b41ea28-580e-458b-b650-f4e9d8384efd\", \"conversation_id\": \"856cf40f-b5f8-4311-be67-aca27b79be5d\", \"input_text\": \"MBB hi\\u1ec7n \\u0111ang cho c\\u00e1c c\\u00f4ng ty b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n n\\u00e0o vay v\\u1ed1n?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"3007877000000\", \"period\": \"2025-12-31\", \"status\": \"accepted\", \"subject\": \"D\\u01b0 n\\u1ee3 cho vay / Cho vay chi\\u1ebft kh\\u1ea5u c\\u00f4ng c\\u1ee5 chuy\\u1ec3n nh\\u01b0\\u1ee3ng v\\u00e0 c\\u00e1c gi\\u1ea5y t\\u1edd c\\u00f3 gi\\u00e1\", \"claim_id\": \"63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d\", \"predicate\": \"loan_balance\", \"claim_type\": \"observed\", \"evidence_ids\": [\"63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d:0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9\"], \"execution_trace_id\": \"af328e93c26f8ce80d4155e755b953f9a7853c51867e3a2623a4ee2c9c9cf309\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 D\\u01b0 n\\u1ee3 cho vay / Cho vay chi\\u1ebft kh\\u1ea5u c\\u00f4ng c\\u1ee5 chuy\\u1ec3n nh\\u01b0\\u1ee3ng v\\u00e0 c\\u00e1c gi\\u1ea5y t\\u1edd c\\u00f3 gi\\u00e1: 3.007.877.000.000 VND (2025-12-31; consolidated) [claim:63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d:0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:5993c350b2a7b4c2ac4c608b5d1f679f7a01e398ff140cf4d6127d4eb07b61f0:line:24\", \"claim_scope\": \"63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2025-12-31\", \"ticker\": \"MBB\", \"cell_id\": \"0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9\", \"page_end\": 31, \"position\": \"opening\", \"row_path\": [\"D\\u01b0 n\\u1ee3 cho vay\", \"Cho vay chi\\u1ebft kh\\u1ea5u c\\u00f4ng c\\u1ee5 chuy\\u1ec3n nh\\u01b0\\u1ee3ng v\\u00e0 c\\u00e1c gi\\u1ea5y t\\u1edd c\\u00f3 gi\\u00e1\"], \"table_id\": \"5993c350b2a7b4c2ac4c608b5d1f679f7a01e398ff140cf4d6127d4eb07b61f0\", \"operation\": \"point_lookup\", \"page_start\": 31, \"column_path\": [\"31/12/2025 <br> *Tri\\u1ec7u \\u0111\\u1ed3ng\"], \"report_type\": \"\", \"source_line\": 24, \"table_title\": \"5. Cho vay kh\\u00e1ch h\\u00e0ng\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:page:31:lines:20-30\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"af328e93c26f8ce80d4155e755b953f9a7853c51867e3a2623a4ee2c9c9cf309\", \"document_version_id\": \"sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/0b41ea28-580e-458b-b650-f4e9d8384efd/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "0b41ea28-580e-458b-b650-f4e9d8384efd",
+      "conversation_id": "856cf40f-b5f8-4311-be67-aca27b79be5d",
+      "input_text": "MBB hiện đang cho các công ty bất động sản nào vay vốn?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "3007877000000",
+            "period": "2025-12-31",
+            "status": "accepted",
+            "subject": "Dư nợ cho vay / Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá",
+            "claim_id": "63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d",
+            "predicate": "loan_balance",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d:0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9"
+            ],
+            "execution_trace_id": "af328e93c26f8ce80d4155e755b953f9a7853c51867e3a2623a4ee2c9c9cf309",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — Dư nợ cho vay / Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá: 3.007.877.000.000 VND (2025-12-31; consolidated) [claim:63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d:0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:5993c350b2a7b4c2ac4c608b5d1f679f7a01e398ff140cf4d6127d4eb07b61f0:line:24",
+          "claim_scope": "63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2025-12-31",
+            "ticker": "MBB",
+            "cell_id": "0491637c646839b0d743e12f7cdfaf1a1c544eb8572d989c17de633a7af785e9",
+            "page_end": 31,
+            "position": "opening",
+            "row_path": [
+              "Dư nợ cho vay",
+              "Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá"
+            ],
+            "table_id": "5993c350b2a7b4c2ac4c608b5d1f679f7a01e398ff140cf4d6127d4eb07b61f0",
+            "operation": "point_lookup",
+            "page_start": 31,
+            "column_path": [
+              "31/12/2025 <br> *Triệu đồng"
+            ],
+            "report_type": "",
+            "source_line": 24,
+            "table_title": "5. Cho vay khách hàng",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673:page:31:lines:20-30",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "af328e93c26f8ce80d4155e755b953f9a7853c51867e3a2623a4ee2c9c9cf309",
+            "document_version_id": "sha256:8057326ef9e8eb5b23cafd6adeaa21de55a128489425ab75f8663e9ec4288673",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/0b41ea28-580e-458b-b650-f4e9d8384efd/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 625
+}

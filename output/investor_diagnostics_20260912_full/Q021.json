@@ -1,0 +1,108 @@
+{
+  "id": "Q021",
+  "question": "Tồn kho của HPG trong năm 2025 là bao nhiêu>? thay đổi thế nào so với năm 2024?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-21",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:44.158167+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tồn kho của HPG trong năm 2025 là bao nhiêu>? thay đổi thế nào so với năm 2024?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-21"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"153c761d-d4c1-47dc-b1f8-7adf0234902e\", \"conversation_id\": \"a20d3774-9df8-40b2-9c4e-542d4030f940\", \"input_text\": \"T\\u1ed3n kho c\\u1ee7a HPG trong n\\u0103m 2025 l\\u00e0 bao nhi\\u00eau>? thay \\u0111\\u1ed5i th\\u1ebf n\\u00e0o so v\\u1edbi n\\u0103m 2024?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/153c761d-d4c1-47dc-b1f8-7adf0234902e/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "153c761d-d4c1-47dc-b1f8-7adf0234902e",
+      "conversation_id": "a20d3774-9df8-40b2-9c4e-542d4030f940",
+      "input_text": "Tồn kho của HPG trong năm 2025 là bao nhiêu>? thay đổi thế nào so với năm 2024?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/153c761d-d4c1-47dc-b1f8-7adf0234902e/events"
+    }
+  },
+  "turn_id": "153c761d-d4c1-47dc-b1f8-7adf0234902e",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 250
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"153c761d-d4c1-47dc-b1f8-7adf0234902e\", \"conversation_id\": \"a20d3774-9df8-40b2-9c4e-542d4030f940\", \"input_text\": \"T\\u1ed3n kho c\\u1ee7a HPG trong n\\u0103m 2025 l\\u00e0 bao nhi\\u00eau>? thay \\u0111\\u1ed5i th\\u1ebf n\\u00e0o so v\\u1edbi n\\u0103m 2024?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/153c761d-d4c1-47dc-b1f8-7adf0234902e/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "153c761d-d4c1-47dc-b1f8-7adf0234902e",
+      "conversation_id": "a20d3774-9df8-40b2-9c4e-542d4030f940",
+      "input_text": "Tồn kho của HPG trong năm 2025 là bao nhiêu>? thay đổi thế nào so với năm 2024?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/153c761d-d4c1-47dc-b1f8-7adf0234902e/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 359
+}

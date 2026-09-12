@@ -28,6 +28,32 @@ class _Repo:
 class QualitativeDocumentAdapterTests(SimpleTestCase):
     auth = AuthorizationContext("tenant-a", "user-a")
 
+    def test_role_only_board_lookup_returns_only_matching_evidence_row(self):
+        repo = _Repo(
+            "## Thành phần Hội đồng quản trị\n"
+            "- Ông Trần Hùng Huy - Chủ tịch\n"
+            "- Ông Nguyễn Thành Long - Phó Chủ tịch\n"
+            "- Bà Đặng Thu Thủy - Thành viên\n\n"
+            "## Ban Tổng Giám đốc\n"
+            "- Ông Từ Tiến Phát - Tổng Giám đốc"
+        )
+
+        for text in ("Ai là chủ tịch của ACB?", "Chủ tịch của ACB là ai?"):
+            with self.subTest(text=text):
+                answer = ExtractiveDocumentAdapter(repo, corpus_id="c").answer(
+                    text,
+                    ticker="ACB",
+                    auth=self.auth,
+                )
+                self.assertEqual(answer.state, "full")
+                self.assertIn("Trần Hùng Huy", answer.text)
+                self.assertNotIn("Nguyễn Thành Long", answer.text)
+                self.assertNotIn("Đặng Thu Thủy", answer.text)
+                self.assertEqual(
+                    answer.evidence[0].metadata["quote"],
+                    "- Ông Trần Hùng Huy - Chủ tịch",
+                )
+
     def test_board_roster_stops_before_executive_and_supervisory_sections(self):
         repo = _Repo(
             "## Hội đồng quản trị\n- Ông Nguyễn Văn A — Chủ tịch\n\n"

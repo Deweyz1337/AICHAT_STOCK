@@ -1,0 +1,109 @@
+{
+  "id": "Q10",
+  "case_id": "Q10",
+  "question": "Chi phí lãi vay riêng quý II/2025 và lũy kế 6 tháng năm 2025 của NKG lần lượt là bao nhiêu? Không dùng tổng chi phí tài chính thay thế cho chi phí lãi vay; nêu nguồn hoặc phép tính cho từng số.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-10",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:26.212995+00:00"
+    }
+  ],
+  "request": {
+    "text": "Chi phí lãi vay riêng quý II/2025 và lũy kế 6 tháng năm 2025 của NKG lần lượt là bao nhiêu? Không dùng tổng chi phí tài chính thay thế cho chi phí lãi vay; nêu nguồn hoặc phép tính cho từng số.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-10"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0\", \"conversation_id\": \"766701e5-1c0c-4de7-be08-aba6e1b89f8c\", \"input_text\": \"Chi ph\\u00ed l\\u00e3i vay ri\\u00eang qu\\u00fd II/2025 v\\u00e0 l\\u0169y k\\u1ebf 6 th\\u00e1ng n\\u0103m 2025 c\\u1ee7a NKG l\\u1ea7n l\\u01b0\\u1ee3t l\\u00e0 bao nhi\\u00eau? Kh\\u00f4ng d\\u00f9ng t\\u1ed5ng chi ph\\u00ed t\\u00e0i ch\\u00ednh thay th\\u1ebf cho chi ph\\u00ed l\\u00e3i vay; n\\u00eau ngu\\u1ed3n ho\\u1eb7c ph\\u00e9p t\\u00ednh cho t\\u1eebng s\\u1ed1.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0",
+      "conversation_id": "766701e5-1c0c-4de7-be08-aba6e1b89f8c",
+      "input_text": "Chi phí lãi vay riêng quý II/2025 và lũy kế 6 tháng năm 2025 của NKG lần lượt là bao nhiêu? Không dùng tổng chi phí tài chính thay thế cho chi phí lãi vay; nêu nguồn hoặc phép tính cho từng số.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0/events"
+    }
+  },
+  "turn_id": "b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"comparison\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Không có dữ liệu structured để so sánh các mã được yêu cầu.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 188
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0\", \"conversation_id\": \"766701e5-1c0c-4de7-be08-aba6e1b89f8c\", \"input_text\": \"Chi ph\\u00ed l\\u00e3i vay ri\\u00eang qu\\u00fd II/2025 v\\u00e0 l\\u0169y k\\u1ebf 6 th\\u00e1ng n\\u0103m 2025 c\\u1ee7a NKG l\\u1ea7n l\\u01b0\\u1ee3t l\\u00e0 bao nhi\\u00eau? Kh\\u00f4ng d\\u00f9ng t\\u1ed5ng chi ph\\u00ed t\\u00e0i ch\\u00ednh thay th\\u1ebf cho chi ph\\u00ed l\\u00e3i vay; n\\u00eau ngu\\u1ed3n ho\\u1eb7c ph\\u00e9p t\\u00ednh cho t\\u1eebng s\\u1ed1.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"comparison\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"comparison\", \"text\": \"Kh\\u00f4ng c\\u00f3 d\\u1eef li\\u1ec7u structured \\u0111\\u1ec3 so s\\u00e1nh c\\u00e1c m\\u00e3 \\u0111\\u01b0\\u1ee3c y\\u00eau c\\u1ea7u.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0",
+      "conversation_id": "766701e5-1c0c-4de7-be08-aba6e1b89f8c",
+      "input_text": "Chi phí lãi vay riêng quý II/2025 và lũy kế 6 tháng năm 2025 của NKG lần lượt là bao nhiêu? Không dùng tổng chi phí tài chính thay thế cho chi phí lãi vay; nêu nguồn hoặc phép tính cho từng số.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "comparison",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "comparison",
+        "text": "Không có dữ liệu structured để so sánh các mã được yêu cầu."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 281
+}

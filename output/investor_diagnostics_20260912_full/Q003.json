@@ -1,0 +1,108 @@
+{
+  "id": "Q003",
+  "question": "Hiện tại các công ty chứng khoán nào đang nắm giữ VIC trong hoạt động tự doanh? Tỷ lệ là bao nhiêu?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-3",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:46:49.925681+00:00"
+    }
+  ],
+  "request": {
+    "text": "Hiện tại các công ty chứng khoán nào đang nắm giữ VIC trong hoạt động tự doanh? Tỷ lệ là bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-3"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"6c829cbd-232e-41f4-8609-1a11990106ed\", \"conversation_id\": \"e04308a5-e9ef-405b-afd4-23eb0f17e64e\", \"input_text\": \"Hi\\u1ec7n t\\u1ea1i c\\u00e1c c\\u00f4ng ty ch\\u1ee9ng kho\\u00e1n n\\u00e0o \\u0111ang n\\u1eafm gi\\u1eef VIC trong ho\\u1ea1t \\u0111\\u1ed9ng t\\u1ef1 doanh? T\\u1ef7 l\\u1ec7 l\\u00e0 bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6c829cbd-232e-41f4-8609-1a11990106ed/events\"}",
+    "elapsed_ms": 157,
+    "body": {
+      "turn_id": "6c829cbd-232e-41f4-8609-1a11990106ed",
+      "conversation_id": "e04308a5-e9ef-405b-afd4-23eb0f17e64e",
+      "input_text": "Hiện tại các công ty chứng khoán nào đang nắm giữ VIC trong hoạt động tự doanh? Tỷ lệ là bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6c829cbd-232e-41f4-8609-1a11990106ed/events"
+    }
+  },
+  "turn_id": "6c829cbd-232e-41f4-8609-1a11990106ed",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 672
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"6c829cbd-232e-41f4-8609-1a11990106ed\", \"conversation_id\": \"e04308a5-e9ef-405b-afd4-23eb0f17e64e\", \"input_text\": \"Hi\\u1ec7n t\\u1ea1i c\\u00e1c c\\u00f4ng ty ch\\u1ee9ng kho\\u00e1n n\\u00e0o \\u0111ang n\\u1eafm gi\\u1eef VIC trong ho\\u1ea1t \\u0111\\u1ed9ng t\\u1ef1 doanh? T\\u1ef7 l\\u1ec7 l\\u00e0 bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"operand_has_no_eligible_coordinate\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng \\u0111\\u1ee7 \\u0111i\\u1ec1u ki\\u1ec7n trong b\\u00e1o c\\u00e1o \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c l\\u1eadp ch\\u1ec9 m\\u1ee5c.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6c829cbd-232e-41f4-8609-1a11990106ed/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "6c829cbd-232e-41f4-8609-1a11990106ed",
+      "conversation_id": "e04308a5-e9ef-405b-afd4-23eb0f17e64e",
+      "input_text": "Hiện tại các công ty chứng khoán nào đang nắm giữ VIC trong hoạt động tự doanh? Tỷ lệ là bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "operand_has_no_eligible_coordinate",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6c829cbd-232e-41f4-8609-1a11990106ed/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 875
+}

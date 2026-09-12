@@ -1,0 +1,110 @@
+{
+  "id": "Q014",
+  "question": "NVL ĐANG CÓ Những tài sản hoặc dự án nào đang được thế chấp? Chúng bảo đảm cho khoản vay của chính doanh nghiệp, công ty con hay bên thứ ba?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-14",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:22.837914+00:00"
+    }
+  ],
+  "request": {
+    "text": "NVL ĐANG CÓ Những tài sản hoặc dự án nào đang được thế chấp? Chúng bảo đảm cho khoản vay của chính doanh nghiệp, công ty con hay bên thứ ba?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-14"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"88756783-8543-486d-9c0f-22197a129824\", \"conversation_id\": \"5b197eec-4b5e-4604-a6a6-76ca5f87e943\", \"input_text\": \"NVL \\u0110ANG C\\u00d3 Nh\\u1eefng t\\u00e0i s\\u1ea3n ho\\u1eb7c d\\u1ef1 \\u00e1n n\\u00e0o \\u0111ang \\u0111\\u01b0\\u1ee3c th\\u1ebf ch\\u1ea5p? Ch\\u00fang b\\u1ea3o \\u0111\\u1ea3m cho kho\\u1ea3n vay c\\u1ee7a ch\\u00ednh doanh nghi\\u1ec7p, c\\u00f4ng ty con hay b\\u00ean th\\u1ee9 ba?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/88756783-8543-486d-9c0f-22197a129824/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "88756783-8543-486d-9c0f-22197a129824",
+      "conversation_id": "5b197eec-4b5e-4604-a6a6-76ca5f87e943",
+      "input_text": "NVL ĐANG CÓ Những tài sản hoặc dự án nào đang được thế chấp? Chúng bảo đảm cho khoản vay của chính doanh nghiệp, công ty con hay bên thứ ba?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/88756783-8543-486d-9c0f-22197a129824/events"
+    }
+  },
+  "turn_id": "88756783-8543-486d-9c0f-22197a129824",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 594
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"88756783-8543-486d-9c0f-22197a129824\", \"conversation_id\": \"5b197eec-4b5e-4604-a6a6-76ca5f87e943\", \"input_text\": \"NVL \\u0110ANG C\\u00d3 Nh\\u1eefng t\\u00e0i s\\u1ea3n ho\\u1eb7c d\\u1ef1 \\u00e1n n\\u00e0o \\u0111ang \\u0111\\u01b0\\u1ee3c th\\u1ebf ch\\u1ea5p? Ch\\u00fang b\\u1ea3o \\u0111\\u1ea3m cho kho\\u1ea3n vay c\\u1ee7a ch\\u00ednh doanh nghi\\u1ec7p, c\\u00f4ng ty con hay b\\u00ean th\\u1ee9 ba?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"exact\"], \"confidence\": 0.85, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"qualitative_no_evidence\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng ph\\u00f9 h\\u1ee3p trong c\\u00e1c BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/88756783-8543-486d-9c0f-22197a129824/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "88756783-8543-486d-9c0f-22197a129824",
+      "conversation_id": "5b197eec-4b5e-4604-a6a6-76ca5f87e943",
+      "input_text": "NVL ĐANG CÓ Những tài sản hoặc dự án nào đang được thế chấp? Chúng bảo đảm cho khoản vay của chính doanh nghiệp, công ty con hay bên thứ ba?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "confidence": 0.85,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "qualitative_no_evidence",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/88756783-8543-486d-9c0f-22197a129824/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 688
+}

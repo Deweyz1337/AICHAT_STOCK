@@ -1,0 +1,101 @@
+{
+  "id": "Q07",
+  "case_id": "Q07",
+  "question": "Doanh thu thuần riêng quý III/2025 và doanh thu thuần lũy kế 9 tháng năm 2025 của MWG là bao nhiêu? Đặt hai số cạnh nhau và ghi rõ khoảng thời gian của từng số.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-7",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:17.705681+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh thu thuần riêng quý III/2025 và doanh thu thuần lũy kế 9 tháng năm 2025 của MWG là bao nhiêu? Đặt hai số cạnh nhau và ghi rõ khoảng thời gian của từng số.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-7"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"b414f159-9c14-47f1-b9b7-845d74eeb059\", \"conversation_id\": \"2f7a78fc-1dd6-4784-b19a-424849801980\", \"input_text\": \"Doanh thu thu\\u1ea7n ri\\u00eang qu\\u00fd III/2025 v\\u00e0 doanh thu thu\\u1ea7n l\\u0169y k\\u1ebf 9 th\\u00e1ng n\\u0103m 2025 c\\u1ee7a MWG l\\u00e0 bao nhi\\u00eau? \\u0110\\u1eb7t hai s\\u1ed1 c\\u1ea1nh nhau v\\u00e0 ghi r\\u00f5 kho\\u1ea3ng th\\u1eddi gian c\\u1ee7a t\\u1eebng s\\u1ed1.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b414f159-9c14-47f1-b9b7-845d74eeb059/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "b414f159-9c14-47f1-b9b7-845d74eeb059",
+      "conversation_id": "2f7a78fc-1dd6-4784-b19a-424849801980",
+      "input_text": "Doanh thu thuần riêng quý III/2025 và doanh thu thuần lũy kế 9 tháng năm 2025 của MWG là bao nhiêu? Đặt hai số cạnh nhau và ghi rõ khoảng thời gian của từng số.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b414f159-9c14-47f1-b9b7-845d74eeb059/events"
+    }
+  },
+  "turn_id": "b414f159-9c14-47f1-b9b7-845d74eeb059",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 110
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"b414f159-9c14-47f1-b9b7-845d74eeb059\", \"conversation_id\": \"2f7a78fc-1dd6-4784-b19a-424849801980\", \"input_text\": \"Doanh thu thu\\u1ea7n ri\\u00eang qu\\u00fd III/2025 v\\u00e0 doanh thu thu\\u1ea7n l\\u0169y k\\u1ebf 9 th\\u00e1ng n\\u0103m 2025 c\\u1ee7a MWG l\\u00e0 bao nhi\\u00eau? \\u0110\\u1eb7t hai s\\u1ed1 c\\u1ea1nh nhau v\\u00e0 ghi r\\u00f5 kho\\u1ea3ng th\\u1eddi gian c\\u1ee7a t\\u1eebng s\\u1ed1.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b414f159-9c14-47f1-b9b7-845d74eeb059/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "b414f159-9c14-47f1-b9b7-845d74eeb059",
+      "conversation_id": "2f7a78fc-1dd6-4784-b19a-424849801980",
+      "input_text": "Doanh thu thuần riêng quý III/2025 và doanh thu thuần lũy kế 9 tháng năm 2025 của MWG là bao nhiêu? Đặt hai số cạnh nhau và ghi rõ khoảng thời gian của từng số.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b414f159-9c14-47f1-b9b7-845d74eeb059/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 219
+}

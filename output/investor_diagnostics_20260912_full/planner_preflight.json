@@ -1,0 +1,5 @@
+{
+  "endpoint_scheme": "https",
+  "endpoint_is_loopback": false,
+  "api_key_configured": true
+}

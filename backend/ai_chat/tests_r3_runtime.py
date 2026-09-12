@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timezone
 from decimal import Decimal
+from types import SimpleNamespace
 
 from django.test import TestCase, override_settings
 
@@ -49,6 +50,51 @@ class R3RoutingTests(TestCase):
             obligation.relation_predicates,
             (GraphPredicate.HAS_BOARD_MEMBER, GraphPredicate.HAS_EXECUTIVE),
         )
+
+    def test_role_only_identity_paraphrases_compile_relationship_lookups(self):
+        cases = (
+            ("Ai là chủ tịch của FPT?", GraphPredicate.HAS_BOARD_MEMBER),
+            ("Chủ tịch của FPT là ai?", GraphPredicate.HAS_BOARD_MEMBER),
+            ("Người nào giữ chức Phó chủ tịch FPT?", GraphPredicate.HAS_BOARD_MEMBER),
+            ("Ai đang là Tổng giám đốc FPT?", GraphPredicate.HAS_EXECUTIVE),
+            ("Who is the CEO of FPT?", GraphPredicate.HAS_EXECUTIVE),
+        )
+        for text, predicate in cases:
+            with self.subTest(text=text):
+                obligation = ObligationCompiler().compile(
+                    TurnRequest(text=text, idempotency_key="role-only", ticker="FPT"),
+                    tickers=("FPT",),
+                )[0]
+                self.assertEqual(obligation.kind, "relationship")
+                self.assertEqual(obligation.operation, "lookup")
+                self.assertEqual(obligation.relation_predicates, (predicate,))
+
+    def test_role_filter_handles_word_order_and_excludes_deputy_roles(self):
+        chairman = SimpleNamespace(
+            object_id="chairman",
+            object_name="Ông A",
+            object_aliases=(),
+            attributes={"role": "Chủ tịch HĐQT"},
+        )
+        vice_chairman = SimpleNamespace(
+            object_id="vice-chairman",
+            object_name="Bà B",
+            object_aliases=(),
+            attributes={"role": "Phó chủ tịch HĐQT"},
+        )
+        groups = {GraphPredicate.HAS_BOARD_MEMBER: (chairman, vice_chairman)}
+
+        for text in ("Ai là chủ tịch của FPT?", "Chủ tịch của FPT là ai?"):
+            with self.subTest(text=text):
+                filtered = DjangoRelationshipKnowledgeRepository._filter_edges(
+                    text,
+                    "FPT",
+                    groups,
+                )
+                self.assertEqual(
+                    [edge.object_id for edge in filtered[GraphPredicate.HAS_BOARD_MEMBER]],
+                    ["chairman"],
+                )
 
     def test_exact_graph_coverage_wins_over_exact_document_fallback(self):
         planner = AutomaticRoutePlanner(CoverageResolver(

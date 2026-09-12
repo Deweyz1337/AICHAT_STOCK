@@ -1,0 +1,101 @@
+{
+  "id": "Q35",
+  "case_id": "Q35",
+  "question": "Với dự án Hòa Phát Dung Quất 2, hãy kiểm tra thuyết minh BCTC năm 2025 của HPG và trả riêng: giá trị tài sản hoặc chi phí dự án được ghi nhận, số dư các khoản vay được xác nhận liên quan đến dự án và giá trị bảo lãnh nếu có công bố. Không lấy tổng mức đầu tư kế hoạch thay cho giá trị ghi sổ hoặc lấy toàn bộ dư nợ HPG gán cho dự án.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-35",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:38.142733+00:00"
+    }
+  ],
+  "request": {
+    "text": "Với dự án Hòa Phát Dung Quất 2, hãy kiểm tra thuyết minh BCTC năm 2025 của HPG và trả riêng: giá trị tài sản hoặc chi phí dự án được ghi nhận, số dư các khoản vay được xác nhận liên quan đến dự án và giá trị bảo lãnh nếu có công bố. Không lấy tổng mức đầu tư kế hoạch thay cho giá trị ghi sổ hoặc lấy toàn bộ dư nợ HPG gán cho dự án.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-35"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"ba7a0e12-6b21-488e-8036-c28dd590cf6e\", \"conversation_id\": \"68fa06aa-d6a6-4e99-b486-6ed5c64621cb\", \"input_text\": \"V\\u1edbi d\\u1ef1 \\u00e1n H\\u00f2a Ph\\u00e1t Dung Qu\\u1ea5t 2, h\\u00e3y ki\\u1ec3m tra thuy\\u1ebft minh BCTC n\\u0103m 2025 c\\u1ee7a HPG v\\u00e0 tr\\u1ea3 ri\\u00eang: gi\\u00e1 tr\\u1ecb t\\u00e0i s\\u1ea3n ho\\u1eb7c chi ph\\u00ed d\\u1ef1 \\u00e1n \\u0111\\u01b0\\u1ee3c ghi nh\\u1eadn, s\\u1ed1 d\\u01b0 c\\u00e1c kho\\u1ea3n vay \\u0111\\u01b0\\u1ee3c x\\u00e1c nh\\u1eadn li\\u00ean quan \\u0111\\u1ebfn d\\u1ef1 \\u00e1n v\\u00e0 gi\\u00e1 tr\\u1ecb b\\u1ea3o l\\u00e3nh n\\u1ebfu c\\u00f3 c\\u00f4ng b\\u1ed1. Kh\\u00f4ng l\\u1ea5y t\\u1ed5ng m\\u1ee9c \\u0111\\u1ea7u t\\u01b0 k\\u1ebf ho\\u1ea1ch thay cho gi\\u00e1 tr\\u1ecb ghi s\\u1ed5 ho\\u1eb7c l\\u1ea5y to\\u00e0n b\\u1ed9 d\\u01b0 n\\u1ee3 HPG g\\u00e1n cho d\\u1ef1 \\u00e1n.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/ba7a0e12-6b21-488e-8036-c28dd590cf6e/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "ba7a0e12-6b21-488e-8036-c28dd590cf6e",
+      "conversation_id": "68fa06aa-d6a6-4e99-b486-6ed5c64621cb",
+      "input_text": "Với dự án Hòa Phát Dung Quất 2, hãy kiểm tra thuyết minh BCTC năm 2025 của HPG và trả riêng: giá trị tài sản hoặc chi phí dự án được ghi nhận, số dư các khoản vay được xác nhận liên quan đến dự án và giá trị bảo lãnh nếu có công bố. Không lấy tổng mức đầu tư kế hoạch thay cho giá trị ghi sổ hoặc lấy toàn bộ dư nợ HPG gán cho dự án.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/ba7a0e12-6b21-488e-8036-c28dd590cf6e/events"
+    }
+  },
+  "turn_id": "ba7a0e12-6b21-488e-8036-c28dd590cf6e",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 125
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"ba7a0e12-6b21-488e-8036-c28dd590cf6e\", \"conversation_id\": \"68fa06aa-d6a6-4e99-b486-6ed5c64621cb\", \"input_text\": \"V\\u1edbi d\\u1ef1 \\u00e1n H\\u00f2a Ph\\u00e1t Dung Qu\\u1ea5t 2, h\\u00e3y ki\\u1ec3m tra thuy\\u1ebft minh BCTC n\\u0103m 2025 c\\u1ee7a HPG v\\u00e0 tr\\u1ea3 ri\\u00eang: gi\\u00e1 tr\\u1ecb t\\u00e0i s\\u1ea3n ho\\u1eb7c chi ph\\u00ed d\\u1ef1 \\u00e1n \\u0111\\u01b0\\u1ee3c ghi nh\\u1eadn, s\\u1ed1 d\\u01b0 c\\u00e1c kho\\u1ea3n vay \\u0111\\u01b0\\u1ee3c x\\u00e1c nh\\u1eadn li\\u00ean quan \\u0111\\u1ebfn d\\u1ef1 \\u00e1n v\\u00e0 gi\\u00e1 tr\\u1ecb b\\u1ea3o l\\u00e3nh n\\u1ebfu c\\u00f3 c\\u00f4ng b\\u1ed1. Kh\\u00f4ng l\\u1ea5y t\\u1ed5ng m\\u1ee9c \\u0111\\u1ea7u t\\u01b0 k\\u1ebf ho\\u1ea1ch thay cho gi\\u00e1 tr\\u1ecb ghi s\\u1ed5 ho\\u1eb7c l\\u1ea5y to\\u00e0n b\\u1ed9 d\\u01b0 n\\u1ee3 HPG g\\u00e1n cho d\\u1ef1 \\u00e1n.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/ba7a0e12-6b21-488e-8036-c28dd590cf6e/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "ba7a0e12-6b21-488e-8036-c28dd590cf6e",
+      "conversation_id": "68fa06aa-d6a6-4e99-b486-6ed5c64621cb",
+      "input_text": "Với dự án Hòa Phát Dung Quất 2, hãy kiểm tra thuyết minh BCTC năm 2025 của HPG và trả riêng: giá trị tài sản hoặc chi phí dự án được ghi nhận, số dư các khoản vay được xác nhận liên quan đến dự án và giá trị bảo lãnh nếu có công bố. Không lấy tổng mức đầu tư kế hoạch thay cho giá trị ghi sổ hoặc lấy toàn bộ dư nợ HPG gán cho dự án.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/ba7a0e12-6b21-488e-8036-c28dd590cf6e/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 250
+}

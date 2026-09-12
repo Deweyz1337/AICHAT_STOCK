@@ -1,0 +1,16 @@
+{
+  "settings_module": "config.settings_chat_r2_e2e",
+  "settings": {
+    "AI_CHAT_V2_ASYNC_EXECUTION": false,
+    "AI_CHAT_LOCAL_FIXTURES": false,
+    "AI_CHAT_LOCAL_STRUCTURED_R1": true,
+    "AI_CHAT_R2_DOCUMENT_ENABLED": true,
+    "AI_CHAT_R3_RELATIONSHIP_ENABLED": true,
+    "AI_KNOWLEDGE_TYPED_TABLE_QA_V2_ENABLED": true,
+    "AI_KNOWLEDGE_CORPUS_ID": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+    "AI_CHAT_SEMANTIC_PLANNER_ENABLED": true,
+    "AI_CHAT_SEMANTIC_PLANNER_MODE": "primary",
+    "AI_CHAT_SEMANTIC_PLANNER_MODEL": "glm-5.3-flash"
+  },
+  "note": "Local inline E2E profile; does not test production auth, Redis, Celery, or browser rendering."
+}

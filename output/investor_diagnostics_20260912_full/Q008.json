@@ -1,0 +1,108 @@
+{
+  "id": "Q008",
+  "question": "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-8",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:05.179222+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-8"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"2c9a7eaa-f62e-4668-bcad-83369bf8a195\", \"conversation_id\": \"7a2a4a3c-ed03-4581-b0c5-ed7fc54844bd\", \"input_text\": \"T\\u1ef7 l\\u1ec7 cho vay c\\u1ee7a TCB theo ng\\u00e0nh ngh\\u1ec1 hi\\u1ec7n t\\u1ea1i l\\u00e0 bao nhi\\u00eau % v\\u00e0 gi\\u00e1 tr\\u1ecb bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2c9a7eaa-f62e-4668-bcad-83369bf8a195/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "2c9a7eaa-f62e-4668-bcad-83369bf8a195",
+      "conversation_id": "7a2a4a3c-ed03-4581-b0c5-ed7fc54844bd",
+      "input_text": "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2c9a7eaa-f62e-4668-bcad-83369bf8a195/events"
+    }
+  },
+  "turn_id": "2c9a7eaa-f62e-4668-bcad-83369bf8a195",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 204
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"2c9a7eaa-f62e-4668-bcad-83369bf8a195\", \"conversation_id\": \"7a2a4a3c-ed03-4581-b0c5-ed7fc54844bd\", \"input_text\": \"T\\u1ef7 l\\u1ec7 cho vay c\\u1ee7a TCB theo ng\\u00e0nh ngh\\u1ec1 hi\\u1ec7n t\\u1ea1i l\\u00e0 bao nhi\\u00eau % v\\u00e0 gi\\u00e1 tr\\u1ecb bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"operand_has_no_eligible_coordinate\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng \\u0111\\u1ee7 \\u0111i\\u1ec1u ki\\u1ec7n trong b\\u00e1o c\\u00e1o \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c l\\u1eadp ch\\u1ec9 m\\u1ee5c.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2c9a7eaa-f62e-4668-bcad-83369bf8a195/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "2c9a7eaa-f62e-4668-bcad-83369bf8a195",
+      "conversation_id": "7a2a4a3c-ed03-4581-b0c5-ed7fc54844bd",
+      "input_text": "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "operand_has_no_eligible_coordinate",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2c9a7eaa-f62e-4668-bcad-83369bf8a195/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 312
+}

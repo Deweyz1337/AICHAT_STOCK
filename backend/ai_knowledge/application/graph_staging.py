@@ -10,7 +10,7 @@ from typing import Iterable
 
 
 GRAPH_SCHEMA_VERSION = "ai-knowledge-graph/v1"
-DETERMINISTIC_EXTRACTOR_VERSION = "financial-relations-table/v1"
+DETERMINISTIC_EXTRACTOR_VERSION = "financial-relations-table/v2"
 
 HAS_BOARD_MEMBER = "HAS_BOARD_MEMBER"
 HAS_EXECUTIVE = "HAS_EXECUTIVE"
@@ -44,6 +44,7 @@ _PERSON_BULLET_RE = re.compile(
     r"^(?:[-*+]\s+)(?P<name>(?:Ông|Bà|Mr\.?|Ms\.?|Mrs\.?)\s+.+?)\s+-\s+(?P<role>.+)$",
     re.IGNORECASE,
 )
+_HTML_BREAK_RE = re.compile(r"\s*<br\s*/?>\s*", re.IGNORECASE)
 
 
 def fold_text(value: str) -> str:
@@ -297,6 +298,34 @@ def _person_predicate(role: str) -> str | None:
     return None
 
 
+def _role_matches_matrix(role: str, predicate: str) -> bool:
+    inferred = _person_predicate(role)
+    if inferred == predicate:
+        return True
+    folded = fold_text(role)
+    return predicate == HAS_BOARD_MEMBER and any(
+        term in folded for term in ("thanh vien", "pho chu tich")
+    )
+
+
+def _parallel_person_cells(name_cell: str, role_cell: str) -> tuple[tuple[str, str], ...]:
+    """Split HTML-flattened roster cells only when columns align exactly.
+
+    PDF-to-Markdown converters sometimes collapse a multi-row two-column table
+    into one row whose name and role cells contain parallel ``<br>`` lists.
+    Keeping the combined string creates a fake person entity. A mismatched
+    column count is ambiguous and therefore yields no candidate.
+    """
+
+    names = tuple(part.strip(" .;:-") for part in _HTML_BREAK_RE.split(name_cell) if part.strip(" .;:-"))
+    roles = tuple(part.strip() for part in _HTML_BREAK_RE.split(role_cell) if part.strip())
+    if len(names) == 1 and len(roles) == 1:
+        return ((names[0], roles[0]),)
+    if len(names) > 1 and len(names) == len(roles):
+        return tuple(zip(names, roles, strict=True))
+    return ()
+
+
 def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
     """Extract conservative table-row candidates from governed relation sections.
 
@@ -324,6 +353,26 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
                 else None
             )
             continue
+        emphasized = _MARKDOWN_EMPHASIS_RE.match(line)
+        if emphasized:
+            emphasized_text = emphasized.group(1).strip()
+            identified_section = _section_predicate(emphasized_text)
+            if identified_section is not None:
+                current = identified_section
+                table_spec = None
+                matrix_predicate = None
+                relation_scope = (
+                    "indirect" if "gian tiep" in fold_text(emphasized_text)
+                    else "direct" if "truc tiep" in fold_text(emphasized_text)
+                    else None
+                )
+                continue
+            if _semantic_boundary_heading(emphasized_text):
+                current = None
+                table_spec = None
+                matrix_predicate = None
+                relation_scope = None
+                continue
         if _plain_heading(line):
             identified_section = _section_predicate(line)
             if identified_section is not None:
@@ -369,43 +418,51 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
             if matrix_predicate and (not first or first.isdigit() or "hoi dong quan tri" in first or "ban " in first):
                 object_name = cells[1].strip(" .;:-")
                 role = cells[2].strip()
-                folded_name = fold_text(object_name)
+                appended = False
+                for split_name, split_role in _parallel_person_cells(object_name, role):
+                    folded_name = fold_text(split_name)
+                    if (
+                        len(folded_name) >= 4
+                        and "**" not in split_name
+                        and _role_matches_matrix(split_role, matrix_predicate)
+                    ):
+                        rows.append(
+                            ExtractedRelationRow(
+                                predicate=matrix_predicate,
+                                object_type="person",
+                                object_name=split_name,
+                                attributes={"role": split_role, **_temporal_bounds(split_role)},
+                                raw_line=raw_line,
+                                confidence=Decimal("0.8500"),
+                            )
+                        )
+                        appended = True
+                if appended:
+                    continue
+        elif matrix_predicate and len(cells) == 2:
+            object_name = cells[0].strip(" .;:-")
+            role = cells[1].strip()
+            appended = False
+            for split_name, split_role in _parallel_person_cells(object_name, role):
+                folded_name = fold_text(split_name)
                 if (
                     len(folded_name) >= 4
-                    and "**" not in object_name
-                    and _person_predicate(role) == matrix_predicate
+                    and not _TABLE_SEPARATOR_RE.match(folded_name.replace(" ", ""))
+                    and "**" not in split_name
+                    and _role_matches_matrix(split_role, matrix_predicate)
                 ):
                     rows.append(
                         ExtractedRelationRow(
                             predicate=matrix_predicate,
                             object_type="person",
-                            object_name=object_name,
-                            attributes={"role": role},
+                            object_name=split_name,
+                            attributes={"role": split_role, **_temporal_bounds(split_role)},
                             raw_line=raw_line,
                             confidence=Decimal("0.8500"),
                         )
                     )
-                    continue
-        elif matrix_predicate and len(cells) == 2:
-            object_name = cells[0].strip(" .;:-")
-            role = cells[1].strip()
-            folded_name = fold_text(object_name)
-            if (
-                len(folded_name) >= 4
-                and not _TABLE_SEPARATOR_RE.match(folded_name.replace(" ", ""))
-                and "**" not in object_name
-                and _person_predicate(role) == matrix_predicate
-            ):
-                rows.append(
-                    ExtractedRelationRow(
-                        predicate=matrix_predicate,
-                        object_type="person",
-                        object_name=object_name,
-                        attributes={"role": role},
-                        raw_line=raw_line,
-                        confidence=Decimal("0.8500"),
-                    )
-                )
+                    appended = True
+            if appended:
                 continue
         if current is None:
             continue
@@ -476,6 +533,21 @@ def extract_relation_rows(content: str) -> tuple[ExtractedRelationRow, ...]:
             continue
         attributes = _attributes(cells, object_name, object_type, table_spec, relation_scope)
         if object_type == "person":
+            parallel = _parallel_person_cells(object_name, attributes.get("role", ""))
+            if not parallel:
+                continue
+            if len(parallel) > 1:
+                for split_name, split_role in parallel:
+                    inferred_predicate = _person_predicate(split_role)
+                    rows.append(ExtractedRelationRow(
+                        predicate=inferred_predicate or current[0],
+                        object_type=object_type,
+                        object_name=split_name,
+                        attributes={"role": split_role, **_temporal_bounds(split_role)},
+                        raw_line=raw_line,
+                        confidence=Decimal("0.7000"),
+                    ))
+                continue
             inferred_predicate = _person_predicate(attributes.get("role", ""))
             predicate = inferred_predicate or current[0]
         rows.append(

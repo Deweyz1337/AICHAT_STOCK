@@ -1,0 +1,109 @@
+{
+  "id": "Q17",
+  "case_id": "Q17",
+  "question": "Cho tôi tổng tài sản của HPG và VCB tại ngày 31/12/2025. Giữ đơn vị gốc của từng báo cáo và thêm một cột cùng quy đổi sang tỷ đồng. Không áp đơn vị của tài liệu này cho tài liệu kia.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-17",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:46.583644+00:00"
+    }
+  ],
+  "request": {
+    "text": "Cho tôi tổng tài sản của HPG và VCB tại ngày 31/12/2025. Giữ đơn vị gốc của từng báo cáo và thêm một cột cùng quy đổi sang tỷ đồng. Không áp đơn vị của tài liệu này cho tài liệu kia.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-17"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"f1d7f434-4916-4bdc-9153-e6976985f652\", \"conversation_id\": \"f9a8bcc1-09d9-43ba-a731-eabc26e8e7dc\", \"input_text\": \"Cho t\\u00f4i t\\u1ed5ng t\\u00e0i s\\u1ea3n c\\u1ee7a HPG v\\u00e0 VCB t\\u1ea1i ng\\u00e0y 31/12/2025. Gi\\u1eef \\u0111\\u01a1n v\\u1ecb g\\u1ed1c c\\u1ee7a t\\u1eebng b\\u00e1o c\\u00e1o v\\u00e0 th\\u00eam m\\u1ed9t c\\u1ed9t c\\u00f9ng quy \\u0111\\u1ed5i sang t\\u1ef7 \\u0111\\u1ed3ng. Kh\\u00f4ng \\u00e1p \\u0111\\u01a1n v\\u1ecb c\\u1ee7a t\\u00e0i li\\u1ec7u n\\u00e0y cho t\\u00e0i li\\u1ec7u kia.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/f1d7f434-4916-4bdc-9153-e6976985f652/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "f1d7f434-4916-4bdc-9153-e6976985f652",
+      "conversation_id": "f9a8bcc1-09d9-43ba-a731-eabc26e8e7dc",
+      "input_text": "Cho tôi tổng tài sản của HPG và VCB tại ngày 31/12/2025. Giữ đơn vị gốc của từng báo cáo và thêm một cột cùng quy đổi sang tỷ đồng. Không áp đơn vị của tài liệu này cho tài liệu kia.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/f1d7f434-4916-4bdc-9153-e6976985f652/events"
+    }
+  },
+  "turn_id": "f1d7f434-4916-4bdc-9153-e6976985f652",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"comparison\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Không có dữ liệu structured để so sánh các mã được yêu cầu.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 140
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"f1d7f434-4916-4bdc-9153-e6976985f652\", \"conversation_id\": \"f9a8bcc1-09d9-43ba-a731-eabc26e8e7dc\", \"input_text\": \"Cho t\\u00f4i t\\u1ed5ng t\\u00e0i s\\u1ea3n c\\u1ee7a HPG v\\u00e0 VCB t\\u1ea1i ng\\u00e0y 31/12/2025. Gi\\u1eef \\u0111\\u01a1n v\\u1ecb g\\u1ed1c c\\u1ee7a t\\u1eebng b\\u00e1o c\\u00e1o v\\u00e0 th\\u00eam m\\u1ed9t c\\u1ed9t c\\u00f9ng quy \\u0111\\u1ed5i sang t\\u1ef7 \\u0111\\u1ed3ng. Kh\\u00f4ng \\u00e1p \\u0111\\u01a1n v\\u1ecb c\\u1ee7a t\\u00e0i li\\u1ec7u n\\u00e0y cho t\\u00e0i li\\u1ec7u kia.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"comparison\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"comparison\", \"text\": \"Kh\\u00f4ng c\\u00f3 d\\u1eef li\\u1ec7u structured \\u0111\\u1ec3 so s\\u00e1nh c\\u00e1c m\\u00e3 \\u0111\\u01b0\\u1ee3c y\\u00eau c\\u1ea7u.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/f1d7f434-4916-4bdc-9153-e6976985f652/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "f1d7f434-4916-4bdc-9153-e6976985f652",
+      "conversation_id": "f9a8bcc1-09d9-43ba-a731-eabc26e8e7dc",
+      "input_text": "Cho tôi tổng tài sản của HPG và VCB tại ngày 31/12/2025. Giữ đơn vị gốc của từng báo cáo và thêm một cột cùng quy đổi sang tỷ đồng. Không áp đơn vị của tài liệu này cho tài liệu kia.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "comparison",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "comparison",
+        "text": "Không có dữ liệu structured để so sánh các mã được yêu cầu."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/f1d7f434-4916-4bdc-9153-e6976985f652/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 234
+}

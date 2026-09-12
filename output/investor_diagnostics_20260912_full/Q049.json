@@ -1,0 +1,108 @@
+{
+  "id": "Q049",
+  "question": "Ngân hàng nào có trái phiếu doanh nghiệp lớn nhất trong danh mục đầu tư? Bao nhiêu thuộc bất động sản?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-49",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:06.741849+00:00"
+    }
+  ],
+  "request": {
+    "text": "Ngân hàng nào có trái phiếu doanh nghiệp lớn nhất trong danh mục đầu tư? Bao nhiêu thuộc bất động sản?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-49"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"138c08a8-c123-46ab-83cc-02d0b426c660\", \"conversation_id\": \"0b6fa169-7541-4f73-b791-b9cd554fa684\", \"input_text\": \"Ng\\u00e2n h\\u00e0ng n\\u00e0o c\\u00f3 tr\\u00e1i phi\\u1ebfu doanh nghi\\u1ec7p l\\u1edbn nh\\u1ea5t trong danh m\\u1ee5c \\u0111\\u1ea7u t\\u01b0? Bao nhi\\u00eau thu\\u1ed9c b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/138c08a8-c123-46ab-83cc-02d0b426c660/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "138c08a8-c123-46ab-83cc-02d0b426c660",
+      "conversation_id": "0b6fa169-7541-4f73-b791-b9cd554fa684",
+      "input_text": "Ngân hàng nào có trái phiếu doanh nghiệp lớn nhất trong danh mục đầu tư? Bao nhiêu thuộc bất động sản?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/138c08a8-c123-46ab-83cc-02d0b426c660/events"
+    }
+  },
+  "turn_id": "138c08a8-c123-46ab-83cc-02d0b426c660",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 156
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"138c08a8-c123-46ab-83cc-02d0b426c660\", \"conversation_id\": \"0b6fa169-7541-4f73-b791-b9cd554fa684\", \"input_text\": \"Ng\\u00e2n h\\u00e0ng n\\u00e0o c\\u00f3 tr\\u00e1i phi\\u1ebfu doanh nghi\\u1ec7p l\\u1edbn nh\\u1ea5t trong danh m\\u1ee5c \\u0111\\u1ea7u t\\u01b0? Bao nhi\\u00eau thu\\u1ed9c b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/138c08a8-c123-46ab-83cc-02d0b426c660/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "138c08a8-c123-46ab-83cc-02d0b426c660",
+      "conversation_id": "0b6fa169-7541-4f73-b791-b9cd554fa684",
+      "input_text": "Ngân hàng nào có trái phiếu doanh nghiệp lớn nhất trong danh mục đầu tư? Bao nhiêu thuộc bất động sản?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/138c08a8-c123-46ab-83cc-02d0b426c660/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 281
+}

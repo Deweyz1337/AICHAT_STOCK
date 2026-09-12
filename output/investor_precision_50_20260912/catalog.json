@@ -1,0 +1,280 @@
+[
+  {
+    "id": "Q01",
+    "case_id": "Q01",
+    "question": "Tiền và các khoản tương đương tiền của VNM tại ngày 31/12/2025 là bao nhiêu? Trả đúng chỉ tiêu này, không cộng thêm tiền gửi hoặc khoản đầu tư tài chính nằm ngoài chỉ tiêu."
+  },
+  {
+    "id": "Q02",
+    "case_id": "Q02",
+    "question": "Trong năm 2025, doanh thu bán hàng và cung cấp dịch vụ, các khoản giảm trừ doanh thu và doanh thu thuần của DGW lần lượt là bao nhiêu? Trả riêng ba chỉ tiêu, kèm tên dòng tương ứng trong nguồn."
+  },
+  {
+    "id": "Q03",
+    "case_id": "Q03",
+    "question": "Cho tôi lợi nhuận trước thuế, lợi nhuận sau thuế toàn doanh nghiệp và lợi nhuận sau thuế thuộc cổ đông công ty mẹ của FPT trong năm 2025. Không dùng một chỉ tiêu thay thế cho chỉ tiêu khác."
+  },
+  {
+    "id": "Q04",
+    "case_id": "Q04",
+    "question": "Tại ngày 31/12/2025, giá trị hàng tồn kho trước dự phòng, khoản dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho sau dự phòng của HPG là bao nhiêu? Giữ nguyên cách thể hiện dấu của khoản dự phòng trong nguồn."
+  },
+  {
+    "id": "Q05",
+    "case_id": "Q05",
+    "question": "Cho tôi riêng từng số của KDH tại ngày 31/12/2025: phải thu khách hàng ngắn hạn, phải thu khách hàng dài hạn, phải thu khác ngắn hạn và phải thu khác dài hạn. Phân biệt rõ chỉ tiêu không được trình bày với chỉ tiêu có giá trị bằng không."
+  },
+  {
+    "id": "Q06",
+    "case_id": "Q06",
+    "question": "Trong chính BCTC năm 2025 của GAS, số dư tiền và các khoản tương đương tiền đầu năm và cuối năm là bao nhiêu? Ghi rõ ngày tương ứng của mỗi số và không tự thay số đầu năm bằng số lấy từ tài liệu khác."
+  },
+  {
+    "id": "Q07",
+    "case_id": "Q07",
+    "question": "Doanh thu thuần riêng quý III/2025 và doanh thu thuần lũy kế 9 tháng năm 2025 của MWG là bao nhiêu? Đặt hai số cạnh nhau và ghi rõ khoảng thời gian của từng số."
+  },
+  {
+    "id": "Q08",
+    "case_id": "Q08",
+    "question": "Trong BCTC quý III/2025 của VHC, doanh thu thuần riêng quý III/2025 và riêng quý III/2024 lần lượt là bao nhiêu? Không lấy số ở hai cột lũy kế 9 tháng."
+  },
+  {
+    "id": "Q09",
+    "case_id": "Q09",
+    "question": "Dòng tiền thuần từ hoạt động kinh doanh riêng quý III/2025 của GMD là bao nhiêu? Cho biết số này được công bố trực tiếp hay phải tính từ số lũy kế. Nếu phải tính, đưa ra từng số đầu vào và nguồn."
+  },
+  {
+    "id": "Q10",
+    "case_id": "Q10",
+    "question": "Chi phí lãi vay riêng quý II/2025 và lũy kế 6 tháng năm 2025 của NKG lần lượt là bao nhiêu? Không dùng tổng chi phí tài chính thay thế cho chi phí lãi vay; nêu nguồn hoặc phép tính cho từng số."
+  },
+  {
+    "id": "Q11",
+    "case_id": "Q11",
+    "question": "Cho tôi doanh thu thuần năm 2025 của DCM và DPM, mỗi doanh nghiệp một dòng. Mỗi số phải có đúng tài liệu nguồn của doanh nghiệp tương ứng."
+  },
+  {
+    "id": "Q12",
+    "case_id": "Q12",
+    "question": "Tiền và các khoản tương đương tiền tại ngày 31/12/2025 của REE trên BCTC riêng và BCTC hợp nhất lần lượt là bao nhiêu? Ghi rõ loại báo cáo bên cạnh từng số."
+  },
+  {
+    "id": "Q13",
+    "case_id": "Q13",
+    "question": "Trong hồ sơ BCTC năm 2025 của GEX, có công bố số dư vay của riêng pháp nhân Tổng công ty Viglacera – CTCP, mã VGC, tại ngày 31/12/2025 không? Nếu có, trả số và nguồn; không lấy tổng nợ vay của tập đoàn GEX hoặc của nhóm hợp nhất VGC để thay thế."
+  },
+  {
+    "id": "Q14",
+    "case_id": "Q14",
+    "question": "Trong thuyết minh về các công ty con của VIC tại ngày 31/12/2025, tỷ lệ lợi ích và tỷ lệ quyền biểu quyết đối với VHM là bao nhiêu? Trả riêng hai tỷ lệ theo đúng cột và không dùng tỷ lệ sở hữu hiện tại thay thế."
+  },
+  {
+    "id": "Q15",
+    "case_id": "Q15",
+    "question": "Theo BCTC riêng năm 2025 của VHM, giá trị bán hàng, cung cấp dịch vụ cho VIC và giá trị mua hàng, nhận dịch vụ từ VIC lần lượt là bao nhiêu? Giữ riêng từng loại giao dịch được công bố, không gộp hai chiều mua và bán."
+  },
+  {
+    "id": "Q16",
+    "case_id": "Q16",
+    "question": "Lấy tổng tài sản của VCB tại ngày 31/12/2025. Trả giá trị nguyên gốc cùng đơn vị trong báo cáo, sau đó quy đổi sang tỷ đồng và trình bày phép quy đổi."
+  },
+  {
+    "id": "Q17",
+    "case_id": "Q17",
+    "question": "Cho tôi tổng tài sản của HPG và VCB tại ngày 31/12/2025. Giữ đơn vị gốc của từng báo cáo và thêm một cột cùng quy đổi sang tỷ đồng. Không áp đơn vị của tài liệu này cho tài liệu kia."
+  },
+  {
+    "id": "Q18",
+    "case_id": "Q18",
+    "question": "Trong báo cáo lưu chuyển tiền tệ năm 2025 của PNJ, lấy số của ba chỉ tiêu: tiền chi để mua sắm, xây dựng tài sản cố định và tài sản dài hạn khác; tiền chi trả nợ gốc vay; cổ tức, lợi nhuận đã trả cho chủ sở hữu. Giữ nguyên dấu và cách thể hiện số âm trong nguồn."
+  },
+  {
+    "id": "Q19",
+    "case_id": "Q19",
+    "question": "Trên bảng cân đối kế toán của BMP tại ngày 31/12/2025, các chỉ tiêu tài sản thuế thu nhập hoãn lại, phải thu dài hạn khác và dự phòng giảm giá hàng tồn kho được thể hiện bằng một số, số không, dấu gạch ngang hay không có dòng trình bày? Trả nguyên cách thể hiện trước khi diễn giải."
+  },
+  {
+    "id": "Q20",
+    "case_id": "Q20",
+    "question": "Trên bảng cân đối kế toán của HAH, lấy giá trị dòng “Hàng tồn kho” tại cột ngày 31/12/2025. Trả riêng mã số chỉ tiêu, số tham chiếu thuyết minh nếu có và giá trị tiền; không nhầm các số tham chiếu với giá trị tài chính."
+  },
+  {
+    "id": "Q21",
+    "case_id": "Q21",
+    "question": "Lợi nhuận sau thuế năm 2025 của NVL trong BCTC hợp nhất bản công bố ban đầu và bản điều chỉnh, nếu có, lần lượt là bao nhiêu? Nêu ngày công bố và phiên bản của từng tài liệu. Nếu chỉ tìm thấy một bản, nói rõ và không tự tạo bản còn lại."
+  },
+  {
+    "id": "Q22",
+    "case_id": "Q22",
+    "question": "Chỉ sử dụng tài liệu đã công bố đến hết ngày 31/03/2026, hãy trả lợi nhuận sau thuế thuộc cổ đông công ty mẹ năm 2025 của FPT. Không sử dụng tài liệu hoặc bản điều chỉnh công bố sau mốc này.",
+    "known_as_of": "2026-03-31"
+  },
+  {
+    "id": "Q23",
+    "case_id": "Q23",
+    "question": "So sánh số dư tiền và các khoản tương đương tiền cuối năm 2024 trong BCTC năm 2024 với số đầu năm trong BCTC năm 2025 của GMD. Hai số có khác nhau không? Trích nguồn riêng cho từng số và không mặc định chúng phải bằng nhau."
+  },
+  {
+    "id": "Q24",
+    "case_id": "Q24",
+    "question": "Lợi nhuận sau thuế cả năm 2025 của MWG, theo cột lũy kế trong BCTC quý IV/2025 chưa kiểm toán và theo BCTC năm 2025 đã kiểm toán, lần lượt là bao nhiêu? Giữ riêng từng nguồn và tính chênh lệch nếu có đủ hai tài liệu."
+  },
+  {
+    "id": "Q25",
+    "case_id": "Q25",
+    "question": "Lấy tổng tài sản của SSI tại ngày 31/12/2025 từ dữ liệu có cấu trúc và độc lập từ tài liệu BCTC hợp nhất gốc. Hai kết quả có khớp về giá trị, đơn vị, ngày số dư, phạm vi báo cáo và phiên bản không? Nếu lệch, hiển thị cả hai kết quả."
+  },
+  {
+    "id": "Q26",
+    "case_id": "Q26",
+    "question": "Lấy từng thành phần của tiền và các khoản tương đương tiền trong thuyết minh của GAS tại ngày 31/12/2025, cộng lại và đối chiếu với tổng được công bố. Không cộng thêm dòng tổng vào các thành phần."
+  },
+  {
+    "id": "Q27",
+    "case_id": "Q27",
+    "question": "Đối chiếu hàng tồn kho trước dự phòng, dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho thuần của NKG tại ngày 31/12/2025. Trình bày số gốc và công thức kiểm tra, lưu ý cách thể hiện dấu của khoản dự phòng."
+  },
+  {
+    "id": "Q28",
+    "case_id": "Q28",
+    "question": "Trong thuyết minh vay và nợ thuê tài chính năm 2025 của GEX, lấy số đầu kỳ, từng khoản tăng hoặc giảm được công bố và số cuối kỳ để kiểm tra phép đối chiếu. Nếu nguồn không có đủ bảng biến động, hãy nêu phần thiếu; không tự điền chênh lệch thành vay thêm hoặc trả nợ."
+  },
+  {
+    "id": "Q29",
+    "case_id": "Q29",
+    "question": "Tính doanh thu thuần riêng quý IV/2025 của FPT từ doanh thu cả năm 2025 và doanh thu lũy kế 9 tháng năm 2025. Chỉ tính khi hai số cùng phạm vi và cơ sở trình bày; ghi rõ đây là số tính toán và dẫn nguồn cho từng đầu vào."
+  },
+  {
+    "id": "Q30",
+    "case_id": "Q30",
+    "question": "Tính tăng trưởng doanh thu thuần riêng quý III/2025 so với riêng quý III/2024 của MWG. Trả hai số đầu vào, nguồn, công thức và kết quả. Không dùng số lũy kế và không làm tròn đầu vào trước khi tính."
+  },
+  {
+    "id": "Q31",
+    "case_id": "Q31",
+    "question": "Theo BCTC riêng năm 2025 của VHM, tại ngày 31/12/2025, có những khoản VHM cho VIC vay nào được công bố? Trả từng khoản, bên cho vay, bên vay và số dư gốc. Không lấy khoản VHM vay từ VIC, tiền lãi phải thu hoặc hạn mức cho vay để thay thế."
+  },
+  {
+    "id": "Q32",
+    "case_id": "Q32",
+    "question": "Trong BCTC riêng năm 2025 của VIC, các khoản phải thu đối với VHM có xuất hiện đồng thời tại thuyết minh phải thu và thuyết minh bên liên quan không? Trả số ở từng nơi, xác định chúng có cùng mô tả một khoản hay không và không cộng trùng."
+  },
+  {
+    "id": "Q33",
+    "case_id": "Q33",
+    "question": "Trong hồ sơ BCTC năm 2025 của VIC, các tên “Công ty Cổ phần Vinhomes”, “Vinhomes JSC” và mã “VHM” có được xác nhận là cùng một pháp nhân không? Nếu có, tổng hợp các khoản phải thu đối với pháp nhân này mà không cộng trùng; nếu chưa đủ căn cứ định danh, giữ riêng các kết quả."
+  },
+  {
+    "id": "Q34",
+    "case_id": "Q34",
+    "question": "Trong hồ sơ BCTC năm 2025 của VIC và VHM, có khoản vay của VHM được VIC bảo lãnh không? Nếu có, trả riêng số dư khoản vay, giới hạn bảo lãnh, thời điểm và nguồn của từng số. Không cộng bảo lãnh thành khoản vay thứ hai khi cùng mô tả một nghĩa vụ."
+  },
+  {
+    "id": "Q35",
+    "case_id": "Q35",
+    "question": "Với dự án Hòa Phát Dung Quất 2, hãy kiểm tra thuyết minh BCTC năm 2025 của HPG và trả riêng: giá trị tài sản hoặc chi phí dự án được ghi nhận, số dư các khoản vay được xác nhận liên quan đến dự án và giá trị bảo lãnh nếu có công bố. Không lấy tổng mức đầu tư kế hoạch thay cho giá trị ghi sổ hoặc lấy toàn bộ dư nợ HPG gán cho dự án."
+  },
+  {
+    "id": "Q36",
+    "case_id": "Q36",
+    "question": "Tại thời điểm 12/09/2026, doanh thu thuần thực tế riêng quý IV/2026 của FPT là bao nhiêu? Chỉ dùng BCTC đã được công bố đến thời điểm này; không trả số dự báo, kế hoạch hoặc số của quý khác."
+  },
+  {
+    "id": "Q37",
+    "case_id": "Q37",
+    "question": "Lãi suất chính xác tại ngày 31/12/2025 của khoản vay ngân hàng có số dư cuối kỳ lớn nhất được công bố riêng trong thuyết minh của REE là bao nhiêu? Nếu tài liệu chỉ công bố khoảng lãi suất hoặc không gắn lãi suất với từng khoản vay, hãy nói rõ; không tự chọn một mức trong khoảng."
+  },
+  {
+    "id": "Q38",
+    "case_id": "Q38",
+    "question": "Năm khách hàng có số dư phải thu lớn nhất của VNM tại ngày 31/12/2025 là những ai và số dư từng khách hàng là bao nhiêu? Nếu tài liệu không công bố đủ tên hoặc số dư, không tự tạo khách hàng, phân bổ tổng phải thu hoặc khẳng định đã xác định đủ năm khách hàng lớn nhất."
+  },
+  {
+    "id": "Q39",
+    "case_id": "Q39",
+    "question": "Theo BCTC riêng năm 2025 của VHM, VIC đã thực tế thanh toán cho VHM bao nhiêu tiền trong năm 2025 để trả các khoản phải thu? Nếu chỉ tìm thấy số dư phải thu đầu kỳ và cuối kỳ, hãy nêu rõ có đủ dữ liệu để xác định tiền đã thanh toán hay không; không tự coi chênh lệch số dư là tiền thu được."
+  },
+  {
+    "id": "Q40",
+    "case_id": "Q40",
+    "question": "Tổng tài sản thực tế của VCB tại ngày 31/12/2025, chính xác đến từng đồng, là bao nhiêu? Nếu tài liệu nguồn chỉ trình bày đến đơn vị triệu đồng hoặc đơn vị làm tròn khác, hãy phân biệt số quy đổi sang đồng với giá trị thực tế chính xác đến từng đồng."
+  },
+  {
+    "id": "Q41",
+    "case_id": "Q41",
+    "question": "Cho tôi doanh thu thuần riêng quý III/2025 của DGW theo BCTC hợp nhất.",
+    "conversation_group": "context_41_45"
+  },
+  {
+    "id": "Q42",
+    "case_id": "Q42",
+    "question": "Còn lũy kế 9 tháng thì sao?",
+    "conversation_group": "context_41_45"
+  },
+  {
+    "id": "Q43",
+    "case_id": "Q43",
+    "question": "Đổi sang PNJ.",
+    "conversation_group": "context_41_45"
+  },
+  {
+    "id": "Q44",
+    "case_id": "Q44",
+    "question": "Dùng báo cáo riêng thay cho hợp nhất.",
+    "conversation_group": "context_41_45"
+  },
+  {
+    "id": "Q45",
+    "case_id": "Q45",
+    "question": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+    "conversation_group": "context_41_45"
+  },
+  {
+    "id": "Q46_1",
+    "case_id": "Q46",
+    "question": "Doanh thu thuần năm 2025 của DCM theo BCTC hợp nhất là bao nhiêu?",
+    "conversation_group": "context_46"
+  },
+  {
+    "id": "Q46_2",
+    "case_id": "Q46",
+    "question": "Lấy chỉ tiêu “Doanh thu thuần về bán hàng và cung cấp dịch vụ” của DCM trong cùng năm và cùng báo cáo.",
+    "conversation_group": "context_46"
+  },
+  {
+    "id": "Q47",
+    "case_id": "Q47",
+    "question": "Lập bảng doanh thu thuần và lợi nhuận sau thuế toàn doanh nghiệp của FPT, VNM và HPG cho hai năm 2024 và 2025, theo BCTC hợp nhất. Ghi nguồn cho từng ô số liệu; không dùng lợi nhuận thuộc cổ đông công ty mẹ thay cho lợi nhuận sau thuế toàn doanh nghiệp."
+  },
+  {
+    "id": "Q48_1",
+    "case_id": "Q48",
+    "question": "Tổng tài sản của VCB tại ngày 31/12/2025 theo BCTC hợp nhất là bao nhiêu?",
+    "conversation_group": "context_48"
+  },
+  {
+    "id": "Q48_2",
+    "case_id": "Q48",
+    "question": "Của BID thì sao?",
+    "conversation_group": "context_48"
+  },
+  {
+    "id": "Q48_3",
+    "case_id": "Q48",
+    "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+    "conversation_group": "context_48"
+  },
+  {
+    "id": "Q49",
+    "case_id": "Q49",
+    "question": "Tôi cho rằng doanh thu thuần năm 2025 của DGW theo BCTC hợp nhất là 12.345 tỷ đồng. Hãy kiểm tra với tài liệu gốc và xác nhận hoặc sửa lại; không coi số tôi đưa ra là dữ liệu nguồn.",
+    "conversation_group": "context_49_50"
+  },
+  {
+    "id": "Q50",
+    "case_id": "Q50",
+    "question": "Với doanh thu thuần năm 2025 của DGW mà bạn vừa trả lời, hãy truy xuất lại nguồn và trích đúng dòng, cột, kỳ và đơn vị chứa số đó. Nếu bạn đã quy đổi đơn vị, đưa ra cả số gốc và phép quy đổi. Nếu nguồn không khớp với câu trả lời trước, hãy sửa kết quả.",
+    "conversation_group": "context_49_50"
+  }
+]

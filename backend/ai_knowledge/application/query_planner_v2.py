@@ -36,6 +36,7 @@ _MONTH_YEAR_RE = re.compile(
 )
 _QUARTER_RE = re.compile(r"\b(?:q|quy)\s*(?P<quarter>[1-4])\s*(?:nam\s*)?(?P<year>20\d{2})\b")
 _YEAR_RE = re.compile(r"\bnam\s+(?P<year>20\d{2})\b")
+_BARE_YEAR_RE = re.compile(r"(?<!\d)(?P<year>20\d{2})(?!\d)")
 _TICKER_RE = re.compile(r"(?<![A-Z0-9])([A-Z][A-Z0-9]{2,4})(?![A-Z0-9])")
 
 _FAMILY_ALIASES: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -108,7 +109,13 @@ _FAMILY_ALIASES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("tax", ("thue va cac khoan phai nop nha nuoc",)),
     (
         "borrowings_and_debt",
-        ("vay va no thue tai chinh",),
+        (
+            "vay va no thue tai chinh",
+            "vay ngan hang",
+            "vay ngan han",
+            "vay dai han",
+            "no vay",
+        ),
     ),
     (
         "loans_and_credit_quality",
@@ -176,6 +183,13 @@ def _periods(query: str, folded: str) -> tuple[str, ...]:
     annual = _YEAR_RE.search(folded)
     if annual:
         return (date(int(annual.group("year")), 12, 31).isoformat(),)
+    if any(
+        marker in folded
+        for marker in ("cuoi nam", "ket thuc nam", "year end", "year-end")
+    ):
+        bare_year = _BARE_YEAR_RE.search(folded)
+        if bare_year:
+            return (date(int(bare_year.group("year")), 12, 31).isoformat(),)
     return ()
 
 
@@ -409,6 +423,7 @@ def _row_dimensions(
         ("capital_item", "von dieu le"),
         ("deposit_item", "vnd khong ky han"),
         ("loan_item", "cho vay khac"),
+        ("financing_source", "vay ngan hang"),
         ("tax_item", "thue va cac khoan phai nop nha nuoc"),
         ("maturity", "ngan han"),
         ("debt_item", "no xau da xu ly"),
@@ -488,6 +503,15 @@ def _row_dimensions(
         "borrowings_and_debt" in table_families
         and "khoan giam" in folded
     ):
+        constraints.append(QueryConstraint("row_role", "total", True))
+    if (
+        "borrowings_and_debt" in table_families
+        and _contains_phrase(folded, "vay ngan hang")
+        and _contains_phrase(folded, "ngan han")
+        and "khoan vay" not in folded
+    ):
+        # The phrase names the complete short-term bank-borrowing category,
+        # so the answer is the table total rather than an arbitrary lender.
         constraints.append(QueryConstraint("row_role", "total", True))
     movement_aliases = (
         ("thanh ly", "thanh ly"),
@@ -1017,12 +1041,18 @@ class FinancialQueryPlannerV2:
             )
             else ""
         )
+        row_level_family_aliases = {
+            "vay ngan hang",
+            "vay ngan han",
+            "vay dai han",
+            "no vay",
+        }
         table_title_terms = explicit_table_terms or tuple(
             alias
             for family, aliases in _FAMILY_ALIASES
             if family in families
             for alias in aliases
-            if alias in folded
+            if alias in folded and alias not in row_level_family_aliases
         )
         operand_base = {
             "table_families": families,

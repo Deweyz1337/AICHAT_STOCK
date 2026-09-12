@@ -139,6 +139,9 @@ class VerifiedClaimLedger:
         execution: ExecutionResult,
     ) -> VerifiedClaimLedger:
         cells_by_id = {cell.cell_id: cell for cell in execution.cells}
+        evidence_by_cell_id = {
+            evidence.cell_id: evidence for evidence in execution.evidence
+        }
         claims: dict[str, VerifiedFinancialClaim] = {}
         for value in execution.values:
             source_cells = tuple(
@@ -146,13 +149,26 @@ class VerifiedClaimLedger:
                 for cell_id in value.source_cell_ids
                 if cell_id in cells_by_id
             )
-            subject = " / ".join(
-                dict.fromkeys(
-                    " / ".join(cell.row_path)
-                    for cell in source_cells
-                    if cell.row_path
-                )
-            )
+            subjects = []
+            for cell in source_cells:
+                if not cell.row_path:
+                    continue
+                row_subject = " / ".join(cell.row_path)
+                leaf = cell.row_path[-1].strip(" *-+").casefold()
+                evidence = evidence_by_cell_id.get(cell.cell_id)
+                if (
+                    leaf in {"cộng", "tổng cộng", "total"}
+                    and evidence is not None
+                    and evidence.table_title
+                ):
+                    # Continuation tables may attach the grand-total row to
+                    # the last visible group.  The total belongs to the table,
+                    # not that lender/group, so publish the table title plus
+                    # the literal total label.
+                    row_subject = f"{evidence.table_title} / {cell.row_path[-1]}"
+                if row_subject not in subjects:
+                    subjects.append(row_subject)
+            subject = " / ".join(subjects)
             claim = VerifiedFinancialClaim.create(
                 claim_type="derived" if value.derived else "observed",
                 subject=subject,

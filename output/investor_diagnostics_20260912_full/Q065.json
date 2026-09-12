@@ -1,0 +1,108 @@
+{
+  "id": "Q065",
+  "question": "VIC có những khoản phải thu nào đồng thời xuất hiện dưới dạng cho vay, đặt cọc, tạm ứng hoặc hợp tác đầu tư với cùng đối tác?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-65",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:55.635911+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC có những khoản phải thu nào đồng thời xuất hiện dưới dạng cho vay, đặt cọc, tạm ứng hoặc hợp tác đầu tư với cùng đối tác?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-65"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"f4ccd608-9924-4a85-a1ed-c84cf78e69aa\", \"conversation_id\": \"bb0c33b4-b784-4022-8551-b7619a4b2366\", \"input_text\": \"VIC c\\u00f3 nh\\u1eefng kho\\u1ea3n ph\\u1ea3i thu n\\u00e0o \\u0111\\u1ed3ng th\\u1eddi xu\\u1ea5t hi\\u1ec7n d\\u01b0\\u1edbi d\\u1ea1ng cho vay, \\u0111\\u1eb7t c\\u1ecdc, t\\u1ea1m \\u1ee9ng ho\\u1eb7c h\\u1ee3p t\\u00e1c \\u0111\\u1ea7u t\\u01b0 v\\u1edbi c\\u00f9ng \\u0111\\u1ed1i t\\u00e1c?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/f4ccd608-9924-4a85-a1ed-c84cf78e69aa/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "f4ccd608-9924-4a85-a1ed-c84cf78e69aa",
+      "conversation_id": "bb0c33b4-b784-4022-8551-b7619a4b2366",
+      "input_text": "VIC có những khoản phải thu nào đồng thời xuất hiện dưới dạng cho vay, đặt cọc, tạm ứng hoặc hợp tác đầu tư với cùng đối tác?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/f4ccd608-9924-4a85-a1ed-c84cf78e69aa/events"
+    }
+  },
+  "turn_id": "f4ccd608-9924-4a85-a1ed-c84cf78e69aa",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"clarify\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"clarify\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 234
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"f4ccd608-9924-4a85-a1ed-c84cf78e69aa\", \"conversation_id\": \"bb0c33b4-b784-4022-8551-b7619a4b2366\", \"input_text\": \"VIC c\\u00f3 nh\\u1eefng kho\\u1ea3n ph\\u1ea3i thu n\\u00e0o \\u0111\\u1ed3ng th\\u1eddi xu\\u1ea5t hi\\u1ec7n d\\u01b0\\u1edbi d\\u1ea1ng cho vay, \\u0111\\u1eb7t c\\u1ecdc, t\\u1ea1m \\u1ee9ng ho\\u1eb7c h\\u1ee3p t\\u00e1c \\u0111\\u1ea7u t\\u01b0 v\\u1edbi c\\u00f9ng \\u0111\\u1ed1i t\\u00e1c?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"clarify\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"multiple_material_coordinates\", \"capability_id\": \"document_explanation\", \"text\": \"C\\u00f3 nhi\\u1ec1u gi\\u00e1 tr\\u1ecb ph\\u00f9 h\\u1ee3p nh\\u01b0ng kh\\u00e1c nhau. Vui l\\u00f2ng b\\u1ed5 sung kho\\u1ea3n m\\u1ee5c, c\\u1ed9t ho\\u1eb7c k\\u1ef3 c\\u1ea7n tra.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/f4ccd608-9924-4a85-a1ed-c84cf78e69aa/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "f4ccd608-9924-4a85-a1ed-c84cf78e69aa",
+      "conversation_id": "bb0c33b4-b784-4022-8551-b7619a4b2366",
+      "input_text": "VIC có những khoản phải thu nào đồng thời xuất hiện dưới dạng cho vay, đặt cọc, tạm ứng hoặc hợp tác đầu tư với cùng đối tác?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "clarify",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "multiple_material_coordinates",
+        "capability_id": "document_explanation",
+        "text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/f4ccd608-9924-4a85-a1ed-c84cf78e69aa/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 360
+}

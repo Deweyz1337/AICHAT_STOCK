@@ -1,0 +1,108 @@
+{
+  "id": "Q020",
+  "question": "đối với VHM, Hãy giải thích chênh lệch giữa lợi nhuận và dòng tiền kinh doanh. Những khoản mục nào đóng góp lớn nhất: phải thu, tồn kho, phải trả, người mua trả tiền trước hay các khoản điều chỉnh không bằng tiền?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-20",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:41.279198+00:00"
+    }
+  ],
+  "request": {
+    "text": "đối với VHM, Hãy giải thích chênh lệch giữa lợi nhuận và dòng tiền kinh doanh. Những khoản mục nào đóng góp lớn nhất: phải thu, tồn kho, phải trả, người mua trả tiền trước hay các khoản điều chỉnh không bằng tiền?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-20"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"50d49d79-9e7e-4871-afa9-c0a5771a5280\", \"conversation_id\": \"77f8b76c-a7f8-42d4-811c-240a62e8decc\", \"input_text\": \"\\u0111\\u1ed1i v\\u1edbi VHM, H\\u00e3y gi\\u1ea3i th\\u00edch ch\\u00eanh l\\u1ec7ch gi\\u1eefa l\\u1ee3i nhu\\u1eadn v\\u00e0 d\\u00f2ng ti\\u1ec1n kinh doanh. Nh\\u1eefng kho\\u1ea3n m\\u1ee5c n\\u00e0o \\u0111\\u00f3ng g\\u00f3p l\\u1edbn nh\\u1ea5t: ph\\u1ea3i thu, t\\u1ed3n kho, ph\\u1ea3i tr\\u1ea3, ng\\u01b0\\u1eddi mua tr\\u1ea3 ti\\u1ec1n tr\\u01b0\\u1edbc hay c\\u00e1c kho\\u1ea3n \\u0111i\\u1ec1u ch\\u1ec9nh kh\\u00f4ng b\\u1eb1ng ti\\u1ec1n?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/50d49d79-9e7e-4871-afa9-c0a5771a5280/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "50d49d79-9e7e-4871-afa9-c0a5771a5280",
+      "conversation_id": "77f8b76c-a7f8-42d4-811c-240a62e8decc",
+      "input_text": "đối với VHM, Hãy giải thích chênh lệch giữa lợi nhuận và dòng tiền kinh doanh. Những khoản mục nào đóng góp lớn nhất: phải thu, tồn kho, phải trả, người mua trả tiền trước hay các khoản điều chỉnh không bằng tiền?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/50d49d79-9e7e-4871-afa9-c0a5771a5280/events"
+    }
+  },
+  "turn_id": "50d49d79-9e7e-4871-afa9-c0a5771a5280",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"clarify\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"clarify\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 547
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"50d49d79-9e7e-4871-afa9-c0a5771a5280\", \"conversation_id\": \"77f8b76c-a7f8-42d4-811c-240a62e8decc\", \"input_text\": \"\\u0111\\u1ed1i v\\u1edbi VHM, H\\u00e3y gi\\u1ea3i th\\u00edch ch\\u00eanh l\\u1ec7ch gi\\u1eefa l\\u1ee3i nhu\\u1eadn v\\u00e0 d\\u00f2ng ti\\u1ec1n kinh doanh. Nh\\u1eefng kho\\u1ea3n m\\u1ee5c n\\u00e0o \\u0111\\u00f3ng g\\u00f3p l\\u1edbn nh\\u1ea5t: ph\\u1ea3i thu, t\\u1ed3n kho, ph\\u1ea3i tr\\u1ea3, ng\\u01b0\\u1eddi mua tr\\u1ea3 ti\\u1ec1n tr\\u01b0\\u1edbc hay c\\u00e1c kho\\u1ea3n \\u0111i\\u1ec1u ch\\u1ec9nh kh\\u00f4ng b\\u1eb1ng ti\\u1ec1n?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"clarify\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"multiple_material_coordinates\", \"capability_id\": \"document_explanation\", \"text\": \"C\\u00f3 nhi\\u1ec1u gi\\u00e1 tr\\u1ecb ph\\u00f9 h\\u1ee3p nh\\u01b0ng kh\\u00e1c nhau. Vui l\\u00f2ng b\\u1ed5 sung kho\\u1ea3n m\\u1ee5c, c\\u1ed9t ho\\u1eb7c k\\u1ef3 c\\u1ea7n tra.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/50d49d79-9e7e-4871-afa9-c0a5771a5280/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "50d49d79-9e7e-4871-afa9-c0a5771a5280",
+      "conversation_id": "77f8b76c-a7f8-42d4-811c-240a62e8decc",
+      "input_text": "đối với VHM, Hãy giải thích chênh lệch giữa lợi nhuận và dòng tiền kinh doanh. Những khoản mục nào đóng góp lớn nhất: phải thu, tồn kho, phải trả, người mua trả tiền trước hay các khoản điều chỉnh không bằng tiền?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "clarify",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "multiple_material_coordinates",
+        "capability_id": "document_explanation",
+        "text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/50d49d79-9e7e-4871-afa9-c0a5771a5280/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 656
+}

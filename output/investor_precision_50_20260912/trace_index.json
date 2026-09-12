@@ -1,0 +1,797 @@
+[
+  {
+    "id": "Q01",
+    "turn_id": "110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a",
+    "trace": "traces\\110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "384597e59ad541a190b68fb2f5f13253",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "turn_id": "915aa56d-4c16-4df9-a961-f7f8bfb6045d",
+    "trace": "traces\\915aa56d-4c16-4df9-a961-f7f8bfb6045d.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "2dd68814cb244821b4063cb41903c577",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "turn_id": "cfb75722-5ba7-4bc7-8501-5fe81d9d5839",
+    "trace": "traces\\cfb75722-5ba7-4bc7-8501-5fe81d9d5839.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "6cfdcae75ef84eb2867fb52da8023ccc",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "turn_id": "bce13462-6b7e-4e29-9d85-eb866741c0df",
+    "trace": "traces\\bce13462-6b7e-4e29-9d85-eb866741c0df.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "bbcadf32ceaa410290304ca8b2c4e4d5",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "turn_id": "de3ca230-c2cc-4e86-80e8-2293b08e8dd6",
+    "trace": "traces\\de3ca230-c2cc-4e86-80e8-2293b08e8dd6.jsonl",
+    "adapter_call_count": 3,
+    "exceptions": [
+      {
+        "call_id": "bc0f38177fc442fa8f464f440b31c7e3",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "turn_id": "960f1a9a-eabd-4ade-a56a-a69881e1c050",
+    "trace": "traces\\960f1a9a-eabd-4ade-a56a-a69881e1c050.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "231ac0d2704045f99ba8306bebb30023",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "turn_id": "b414f159-9c14-47f1-b9b7-845d74eeb059",
+    "trace": "traces\\b414f159-9c14-47f1-b9b7-845d74eeb059.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "f5f32b76b6d94977b2a1637adcef461f",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "turn_id": "70759ccd-0947-45dc-bd7b-b83ffc43d32d",
+    "trace": "traces\\70759ccd-0947-45dc-bd7b-b83ffc43d32d.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "c68633e9a786496399dbde16174fcaae",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "turn_id": "25d00292-560f-40a5-9a6f-d8e349e6727e",
+    "trace": "traces\\25d00292-560f-40a5-9a6f-d8e349e6727e.jsonl",
+    "adapter_call_count": 7,
+    "exceptions": [
+      {
+        "call_id": "6f1ed14d8c55441ab29744875c0398d4",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "turn_id": "b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0",
+    "trace": "traces\\b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0.jsonl",
+    "adapter_call_count": 7,
+    "exceptions": [
+      {
+        "call_id": "415a4fcbfffd404f983ebc498b34ad9c",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "turn_id": "527b6d82-2ce3-4e37-8cef-ef2b383f0e2a",
+    "trace": "traces\\527b6d82-2ce3-4e37-8cef-ef2b383f0e2a.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "d78a7a5c6b8e4105ad261488d1c63ea2",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "turn_id": "9f178563-8aea-453f-90ca-0b65acff1f78",
+    "trace": "traces\\9f178563-8aea-453f-90ca-0b65acff1f78.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "4d326ef929aa49daaf17db7cdab61c20",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "turn_id": "2bc827dd-f7e8-432a-8335-e2183653fa95",
+    "trace": "traces\\2bc827dd-f7e8-432a-8335-e2183653fa95.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "0db9ddd27ca5445ca64578dcbdf10e68",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "turn_id": "de1c5184-f6a0-445a-b207-8b9fad9fedb3",
+    "trace": "traces\\de1c5184-f6a0-445a-b207-8b9fad9fedb3.jsonl",
+    "adapter_call_count": 6,
+    "exceptions": [
+      {
+        "call_id": "e8121c8616b3404fb8a18f90b2f84992",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "turn_id": "9b9ad250-5b13-4931-a41e-48416233b03b",
+    "trace": "traces\\9b9ad250-5b13-4931-a41e-48416233b03b.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "db7aca80baf24858a7a12bb7548fc455",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "turn_id": "ec077283-728b-4ef1-8e17-b7822fac8885",
+    "trace": "traces\\ec077283-728b-4ef1-8e17-b7822fac8885.jsonl",
+    "adapter_call_count": 12,
+    "exceptions": [
+      {
+        "call_id": "2d489b23bdd5456cbe48b0316c938884",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q17",
+    "turn_id": "f1d7f434-4916-4bdc-9153-e6976985f652",
+    "trace": "traces\\f1d7f434-4916-4bdc-9153-e6976985f652.jsonl",
+    "adapter_call_count": 7,
+    "exceptions": [
+      {
+        "call_id": "406602e5cb0a401aaada7a12a6d9daea",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "turn_id": "2c301a59-901e-4a41-9652-958ed0693d51",
+    "trace": "traces\\2c301a59-901e-4a41-9652-958ed0693d51.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "c042e8efaac9440884cc7d0dae145d38",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "turn_id": "0cc4a859-172b-412b-bc6a-2d7bc66b252c",
+    "trace": "traces\\0cc4a859-172b-412b-bc6a-2d7bc66b252c.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "91ad9bd37aaa408699aee45d569e90e0",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "turn_id": "30ea984b-6316-4e54-88a6-691bc885553b",
+    "trace": "traces\\30ea984b-6316-4e54-88a6-691bc885553b.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "0b094a1737f241d3add2df8ed82af0ea",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q21",
+    "turn_id": "6aee2a7b-5f19-469b-9dca-4be7cac81090",
+    "trace": "traces\\6aee2a7b-5f19-469b-9dca-4be7cac81090.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "7c3cb2f42cac4f9599bcdb7aff2e8468",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q22",
+    "turn_id": "8b09ef24-b3b1-4f69-aaa4-d3d9aef917b3",
+    "trace": "traces\\8b09ef24-b3b1-4f69-aaa4-d3d9aef917b3.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "b35f621a6f7b45639290c2a1767743c9",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "turn_id": "20ba0847-bcd4-41d3-b477-aed4a5d85d48",
+    "trace": "traces\\20ba0847-bcd4-41d3-b477-aed4a5d85d48.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "2a586ef9d7cf42da87521a74a25d753d",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "turn_id": "c9b06af6-19af-4b6e-9ea3-7f2eaa3f8f7f",
+    "trace": "traces\\c9b06af6-19af-4b6e-9ea3-7f2eaa3f8f7f.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "be6fd28a7cfc42a1abc740f78a0129b8",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q25",
+    "turn_id": "79e61837-4b0c-4496-9545-d7f17c1e06e3",
+    "trace": "traces\\79e61837-4b0c-4496-9545-d7f17c1e06e3.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "4d2ff083e8ab4ab2b8c43b914f1cca8a",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "turn_id": "656f42a1-dc93-47c7-b921-3d7c9d0524a2",
+    "trace": "traces\\656f42a1-dc93-47c7-b921-3d7c9d0524a2.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "418add6847a14238a6e3704600e4987d",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "turn_id": "6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4",
+    "trace": "traces\\6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "f887cf356e1547c2beb90a8516f7cec9",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "turn_id": "0fd76809-c629-490b-bb3d-8d998ef9963b",
+    "trace": "traces\\0fd76809-c629-490b-bb3d-8d998ef9963b.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "a907155bac59432ab47b13349ada0ed6",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q29",
+    "turn_id": "c772e7eb-b0ce-4af7-9209-1730b532de38",
+    "trace": "traces\\c772e7eb-b0ce-4af7-9209-1730b532de38.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "67e8ca7d2bf443ba9be8b312e02049d7",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "turn_id": "7eb74f4e-f6fa-4b25-a299-f5e078b225e4",
+    "trace": "traces\\7eb74f4e-f6fa-4b25-a299-f5e078b225e4.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "f5c11ef1e2a647efa01c0a208de52b7c",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "turn_id": "a0781c66-2f8e-4a43-8b8e-47c00a175d84",
+    "trace": "traces\\a0781c66-2f8e-4a43-8b8e-47c00a175d84.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "057eae07b4fc4f7ba836224fbe4e0628",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q32",
+    "turn_id": "8b5da436-2ce4-49a3-b698-550fa31ba533",
+    "trace": "traces\\8b5da436-2ce4-49a3-b698-550fa31ba533.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "fbf2093327504d949743fbea6e810a2d",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "turn_id": "c1db15b6-a33b-4427-a542-936682f3620c",
+    "trace": "traces\\c1db15b6-a33b-4427-a542-936682f3620c.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "8966b9e677e84604a43575f3afec5234",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q34",
+    "turn_id": "e8cd567a-1b0d-4a2a-939c-de4f7925bfb8",
+    "trace": "traces\\e8cd567a-1b0d-4a2a-939c-de4f7925bfb8.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "aa03c38538f946728c87ea0ec9157e66",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "turn_id": "ba7a0e12-6b21-488e-8036-c28dd590cf6e",
+    "trace": "traces\\ba7a0e12-6b21-488e-8036-c28dd590cf6e.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "22f975e4184c445fad673264a18184c1",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "turn_id": "4c6af1e0-db90-47c2-a226-39b171104447",
+    "trace": "traces\\4c6af1e0-db90-47c2-a226-39b171104447.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "479963836982409eb6bc5075bd6d0f2e",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q37",
+    "turn_id": "7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc",
+    "trace": "traces\\7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "4d8d6fb4edb94555ad94a403a8acab8a",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q38",
+    "turn_id": "36e254de-9bf8-4c3c-9083-a914b6bc5b31",
+    "trace": "traces\\36e254de-9bf8-4c3c-9083-a914b6bc5b31.jsonl",
+    "adapter_call_count": 10,
+    "exceptions": [
+      {
+        "call_id": "7403d0f1694c41d1871c5c081f2956d0",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q39",
+    "turn_id": "72ceabd8-61c0-4a7d-af73-446c16a7e419",
+    "trace": "traces\\72ceabd8-61c0-4a7d-af73-446c16a7e419.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "5f45861d26a14e669786f4ae923ada1a",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q40",
+    "turn_id": "5900b55f-b278-44a7-8b52-1f30f7fdc9e2",
+    "trace": "traces\\5900b55f-b278-44a7-8b52-1f30f7fdc9e2.jsonl",
+    "adapter_call_count": 5,
+    "exceptions": [
+      {
+        "call_id": "4189b4f741ca4b4287c33d55f09caff5",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q41",
+    "turn_id": "5d1bb345-f1dd-4227-a839-20ad919bc53d",
+    "trace": "traces\\5d1bb345-f1dd-4227-a839-20ad919bc53d.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "f8eb9dd0587f49d59089d15232e72501",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q42",
+    "turn_id": "c33fe6f2-86da-482d-8613-0770a3069d4a",
+    "trace": "traces\\c33fe6f2-86da-482d-8613-0770a3069d4a.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "1633895d7c1a4ea5b02c3a529d9abaed",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q43",
+    "turn_id": "5e7ac57b-0ea4-4f94-8ba3-0f434cd0a2a7",
+    "trace": "traces\\5e7ac57b-0ea4-4f94-8ba3-0f434cd0a2a7.jsonl",
+    "adapter_call_count": 11,
+    "exceptions": [
+      {
+        "call_id": "1d424b749eb345d68b67ae8cf904d593",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q44",
+    "turn_id": "7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1",
+    "trace": "traces\\7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "1ea725cb89d94c00b7022a7dc3ad5dad",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q45",
+    "turn_id": "a4222e2b-64fb-41b3-8dba-5d34172a857a",
+    "trace": "traces\\a4222e2b-64fb-41b3-8dba-5d34172a857a.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "6c2e4243c0ca40be9c68e8657dd5b46e",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q46_1",
+    "turn_id": "ca715ad0-87e4-4b50-8b8f-c5ace68fd94b",
+    "trace": "traces\\ca715ad0-87e4-4b50-8b8f-c5ace68fd94b.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "392135bd06b9410d960388f79c2fff06",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q46_2",
+    "turn_id": "5118103e-0654-4783-8417-281c56ccc3d3",
+    "trace": "traces\\5118103e-0654-4783-8417-281c56ccc3d3.jsonl",
+    "adapter_call_count": 12,
+    "exceptions": [
+      {
+        "call_id": "3009f5f46da9423d9f2d36cbb20ae003",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q47",
+    "turn_id": "b665999d-d153-4c10-b77d-5bcc8bf65422",
+    "trace": "traces\\b665999d-d153-4c10-b77d-5bcc8bf65422.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "f9eef36025934d5e979a63e94cef265e",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q48_1",
+    "turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+    "trace": "traces\\250b1200-e5fa-4487-ba51-ccbbd4c6b5b2.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "d62baa8d9246441caeca08873a20bd93",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q48_2",
+    "turn_id": "56cb24e1-ad4e-4cb5-9282-8179f20feac1",
+    "trace": "traces\\56cb24e1-ad4e-4cb5-9282-8179f20feac1.jsonl",
+    "adapter_call_count": 11,
+    "exceptions": [
+      {
+        "call_id": "aacac187e8fd46dd998245faac1b3b9b",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q48_3",
+    "turn_id": "7d40a5cc-247c-4526-98e0-4d348d80dc88",
+    "trace": "traces\\7d40a5cc-247c-4526-98e0-4d348d80dc88.jsonl",
+    "adapter_call_count": 11,
+    "exceptions": [
+      {
+        "call_id": "68726cea57c54c0aa5ad38fd06f5ded3",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q49",
+    "turn_id": "c42a7e29-560d-4b6d-b5e8-daac413013ed",
+    "trace": "traces\\c42a7e29-560d-4b6d-b5e8-daac413013ed.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "ecf555ac72a141d787424b0949e4e094",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  },
+  {
+    "id": "Q50",
+    "turn_id": "948d6fc7-d698-4cc5-a64a-f69c076b6ee2",
+    "trace": "traces\\948d6fc7-d698-4cc5-a64a-f69c076b6ee2.jsonl",
+    "adapter_call_count": 4,
+    "exceptions": [
+      {
+        "call_id": "a0cc11b25e554a6cb49f880ac312513b",
+        "method": "OpenAICompatibleSemanticPlanner.plan",
+        "event": "exception",
+        "type": "SemanticPlannerUnavailable",
+        "cause_type": "ConnectionError"
+      }
+    ]
+  }
+]

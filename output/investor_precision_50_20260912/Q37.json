@@ -1,0 +1,103 @@
+{
+  "id": "Q37",
+  "case_id": "Q37",
+  "question": "Lãi suất chính xác tại ngày 31/12/2025 của khoản vay ngân hàng có số dư cuối kỳ lớn nhất được công bố riêng trong thuyết minh của REE là bao nhiêu? Nếu tài liệu chỉ công bố khoảng lãi suất hoặc không gắn lãi suất với từng khoản vay, hãy nói rõ; không tự chọn một mức trong khoảng.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-37",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:44.115823+00:00"
+    }
+  ],
+  "request": {
+    "text": "Lãi suất chính xác tại ngày 31/12/2025 của khoản vay ngân hàng có số dư cuối kỳ lớn nhất được công bố riêng trong thuyết minh của REE là bao nhiêu? Nếu tài liệu chỉ công bố khoảng lãi suất hoặc không gắn lãi suất với từng khoản vay, hãy nói rõ; không tự chọn một mức trong khoảng.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-37"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc\", \"conversation_id\": \"9fbb1bac-23f1-4f5a-a30e-0e0c4e30d990\", \"input_text\": \"L\\u00e3i su\\u1ea5t ch\\u00ednh x\\u00e1c t\\u1ea1i ng\\u00e0y 31/12/2025 c\\u1ee7a kho\\u1ea3n vay ng\\u00e2n h\\u00e0ng c\\u00f3 s\\u1ed1 d\\u01b0 cu\\u1ed1i k\\u1ef3 l\\u1edbn nh\\u1ea5t \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 ri\\u00eang trong thuy\\u1ebft minh c\\u1ee7a REE l\\u00e0 bao nhi\\u00eau? N\\u1ebfu t\\u00e0i li\\u1ec7u ch\\u1ec9 c\\u00f4ng b\\u1ed1 kho\\u1ea3ng l\\u00e3i su\\u1ea5t ho\\u1eb7c kh\\u00f4ng g\\u1eafn l\\u00e3i su\\u1ea5t v\\u1edbi t\\u1eebng kho\\u1ea3n vay, h\\u00e3y n\\u00f3i r\\u00f5; kh\\u00f4ng t\\u1ef1 ch\\u1ecdn m\\u1ed9t m\\u1ee9c trong kho\\u1ea3ng.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc",
+      "conversation_id": "9fbb1bac-23f1-4f5a-a30e-0e0c4e30d990",
+      "input_text": "Lãi suất chính xác tại ngày 31/12/2025 của khoản vay ngân hàng có số dư cuối kỳ lớn nhất được công bố riêng trong thuyết minh của REE là bao nhiêu? Nếu tài liệu chỉ công bố khoảng lãi suất hoặc không gắn lãi suất với từng khoản vay, hãy nói rõ; không tự chọn một mức trong khoảng.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc/events"
+    }
+  },
+  "turn_id": "7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Thiếu ít nhất một toán hạng đã được kiểm chứng để thực hiện phép tính yêu cầu.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 547
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc\", \"conversation_id\": \"9fbb1bac-23f1-4f5a-a30e-0e0c4e30d990\", \"input_text\": \"L\\u00e3i su\\u1ea5t ch\\u00ednh x\\u00e1c t\\u1ea1i ng\\u00e0y 31/12/2025 c\\u1ee7a kho\\u1ea3n vay ng\\u00e2n h\\u00e0ng c\\u00f3 s\\u1ed1 d\\u01b0 cu\\u1ed1i k\\u1ef3 l\\u1edbn nh\\u1ea5t \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1 ri\\u00eang trong thuy\\u1ebft minh c\\u1ee7a REE l\\u00e0 bao nhi\\u00eau? N\\u1ebfu t\\u00e0i li\\u1ec7u ch\\u1ec9 c\\u00f4ng b\\u1ed1 kho\\u1ea3ng l\\u00e3i su\\u1ea5t ho\\u1eb7c kh\\u00f4ng g\\u1eafn l\\u00e3i su\\u1ea5t v\\u1edbi t\\u1eebng kho\\u1ea3n vay, h\\u00e3y n\\u00f3i r\\u00f5; kh\\u00f4ng t\\u1ef1 ch\\u1ecdn m\\u1ed9t m\\u1ee9c trong kho\\u1ea3ng.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"maximum_missing_operand\", \"capability_id\": \"document_explanation\", \"text\": \"Thi\\u1ebfu \\u00edt nh\\u1ea5t m\\u1ed9t to\\u00e1n h\\u1ea1ng \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c ki\\u1ec3m ch\\u1ee9ng \\u0111\\u1ec3 th\\u1ef1c hi\\u1ec7n ph\\u00e9p t\\u00ednh y\\u00eau c\\u1ea7u.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc",
+      "conversation_id": "9fbb1bac-23f1-4f5a-a30e-0e0c4e30d990",
+      "input_text": "Lãi suất chính xác tại ngày 31/12/2025 của khoản vay ngân hàng có số dư cuối kỳ lớn nhất được công bố riêng trong thuyết minh của REE là bao nhiêu? Nếu tài liệu chỉ công bố khoảng lãi suất hoặc không gắn lãi suất với từng khoản vay, hãy nói rõ; không tự chọn một mức trong khoảng.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "maximum_missing_operand",
+        "capability_id": "document_explanation",
+        "text": "Thiếu ít nhất một toán hạng đã được kiểm chứng để thực hiện phép tính yêu cầu."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 672
+}

@@ -10,6 +10,7 @@ from typing import Any, Iterable
 from django.conf import settings
 
 from ai_chat.models import LocalStructuredFinancialFact
+from ai_chat.domain.intent import narrow_metric_obligations
 from clawdata.financial_facts import METRICS, FinancialMetric, resolve_metric_keys
 
 
@@ -217,12 +218,28 @@ class LocalStructuredFinancialRepository:
         return set(self._base().values_list("ticker", flat=True).distinct())
 
     def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
-        metrics, _unknown = self.resolve_metric_keys(str(getattr(obligation, "query_text", "") or ""))
+        query = str(getattr(obligation, "query_text", "") or "")
+        metrics, _unknown = self.resolve_metric_keys(query)
+        metrics = narrow_metric_obligations(query, metrics)
         entities = tuple(str(item).upper() for item in (getattr(obligation, "entities", ()) or ()))
         if not metrics or not entities:
             return False
+        rows = self._base().filter(ticker__in=entities, metric_key__in=metrics)
+        raw_period = str(getattr(obligation, "period", "") or "").strip()
+        exact_period = None
+        if re.fullmatch(r"20\d{2}", raw_period):
+            exact_period = date(int(raw_period), 12, 31)
+        else:
+            for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
+                try:
+                    exact_period = datetime.strptime(raw_period, fmt).date()
+                    break
+                except ValueError:
+                    continue
+        if exact_period is not None:
+            rows = rows.filter(period_end=exact_period)
         available = set(
-            self._base().filter(ticker__in=entities, metric_key__in=metrics)
+            rows
             .values_list("ticker", "metric_key")
             .distinct()
         )

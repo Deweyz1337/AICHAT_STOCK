@@ -1,0 +1,108 @@
+{
+  "id": "Q092",
+  "question": "Một dự án bất động sản cụ thể đang được dùng làm tài sản bảo đảm cho bao nhiêu khoản vay và tại những ngân hàng nào?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-92",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:51:15.789186+00:00"
+    }
+  ],
+  "request": {
+    "text": "Một dự án bất động sản cụ thể đang được dùng làm tài sản bảo đảm cho bao nhiêu khoản vay và tại những ngân hàng nào?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-92"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad\", \"conversation_id\": \"04f653f8-d391-4893-aa35-1ca8012ad051\", \"input_text\": \"M\\u1ed9t d\\u1ef1 \\u00e1n b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n c\\u1ee5 th\\u1ec3 \\u0111ang \\u0111\\u01b0\\u1ee3c d\\u00f9ng l\\u00e0m t\\u00e0i s\\u1ea3n b\\u1ea3o \\u0111\\u1ea3m cho bao nhi\\u00eau kho\\u1ea3n vay v\\u00e0 t\\u1ea1i nh\\u1eefng ng\\u00e2n h\\u00e0ng n\\u00e0o?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad",
+      "conversation_id": "04f653f8-d391-4893-aa35-1ca8012ad051",
+      "input_text": "Một dự án bất động sản cụ thể đang được dùng làm tài sản bảo đảm cho bao nhiêu khoản vay và tại những ngân hàng nào?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad/events"
+    }
+  },
+  "turn_id": "fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 172
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad\", \"conversation_id\": \"04f653f8-d391-4893-aa35-1ca8012ad051\", \"input_text\": \"M\\u1ed9t d\\u1ef1 \\u00e1n b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n c\\u1ee5 th\\u1ec3 \\u0111ang \\u0111\\u01b0\\u1ee3c d\\u00f9ng l\\u00e0m t\\u00e0i s\\u1ea3n b\\u1ea3o \\u0111\\u1ea3m cho bao nhi\\u00eau kho\\u1ea3n vay v\\u00e0 t\\u1ea1i nh\\u1eefng ng\\u00e2n h\\u00e0ng n\\u00e0o?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad",
+      "conversation_id": "04f653f8-d391-4893-aa35-1ca8012ad051",
+      "input_text": "Một dự án bất động sản cụ thể đang được dùng làm tài sản bảo đảm cho bao nhiêu khoản vay và tại những ngân hàng nào?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 297
+}

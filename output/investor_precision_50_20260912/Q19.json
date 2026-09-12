@@ -1,0 +1,103 @@
+{
+  "id": "Q19",
+  "case_id": "Q19",
+  "question": "Trên bảng cân đối kế toán của BMP tại ngày 31/12/2025, các chỉ tiêu tài sản thuế thu nhập hoãn lại, phải thu dài hạn khác và dự phòng giảm giá hàng tồn kho được thể hiện bằng một số, số không, dấu gạch ngang hay không có dòng trình bày? Trả nguyên cách thể hiện trước khi diễn giải.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-19",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:52.252299+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trên bảng cân đối kế toán của BMP tại ngày 31/12/2025, các chỉ tiêu tài sản thuế thu nhập hoãn lại, phải thu dài hạn khác và dự phòng giảm giá hàng tồn kho được thể hiện bằng một số, số không, dấu gạch ngang hay không có dòng trình bày? Trả nguyên cách thể hiện trước khi diễn giải.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-19"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"0cc4a859-172b-412b-bc6a-2d7bc66b252c\", \"conversation_id\": \"1d18e34f-bd41-40ee-89ee-9a37a9df50a9\", \"input_text\": \"Tr\\u00ean b\\u1ea3ng c\\u00e2n \\u0111\\u1ed1i k\\u1ebf to\\u00e1n c\\u1ee7a BMP t\\u1ea1i ng\\u00e0y 31/12/2025, c\\u00e1c ch\\u1ec9 ti\\u00eau t\\u00e0i s\\u1ea3n thu\\u1ebf thu nh\\u1eadp ho\\u00e3n l\\u1ea1i, ph\\u1ea3i thu d\\u00e0i h\\u1ea1n kh\\u00e1c v\\u00e0 d\\u1ef1 ph\\u00f2ng gi\\u1ea3m gi\\u00e1 h\\u00e0ng t\\u1ed3n kho \\u0111\\u01b0\\u1ee3c th\\u1ec3 hi\\u1ec7n b\\u1eb1ng m\\u1ed9t s\\u1ed1, s\\u1ed1 kh\\u00f4ng, d\\u1ea5u g\\u1ea1ch ngang hay kh\\u00f4ng c\\u00f3 d\\u00f2ng tr\\u00ecnh b\\u00e0y? Tr\\u1ea3 nguy\\u00ean c\\u00e1ch th\\u1ec3 hi\\u1ec7n tr\\u01b0\\u1edbc khi di\\u1ec5n gi\\u1ea3i.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0cc4a859-172b-412b-bc6a-2d7bc66b252c/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "0cc4a859-172b-412b-bc6a-2d7bc66b252c",
+      "conversation_id": "1d18e34f-bd41-40ee-89ee-9a37a9df50a9",
+      "input_text": "Trên bảng cân đối kế toán của BMP tại ngày 31/12/2025, các chỉ tiêu tài sản thuế thu nhập hoãn lại, phải thu dài hạn khác và dự phòng giảm giá hàng tồn kho được thể hiện bằng một số, số không, dấu gạch ngang hay không có dòng trình bày? Trả nguyên cách thể hiện trước khi diễn giải.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0cc4a859-172b-412b-bc6a-2d7bc66b252c/events"
+    }
+  },
+  "turn_id": "0cc4a859-172b-412b-bc6a-2d7bc66b252c",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 281
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"0cc4a859-172b-412b-bc6a-2d7bc66b252c\", \"conversation_id\": \"1d18e34f-bd41-40ee-89ee-9a37a9df50a9\", \"input_text\": \"Tr\\u00ean b\\u1ea3ng c\\u00e2n \\u0111\\u1ed1i k\\u1ebf to\\u00e1n c\\u1ee7a BMP t\\u1ea1i ng\\u00e0y 31/12/2025, c\\u00e1c ch\\u1ec9 ti\\u00eau t\\u00e0i s\\u1ea3n thu\\u1ebf thu nh\\u1eadp ho\\u00e3n l\\u1ea1i, ph\\u1ea3i thu d\\u00e0i h\\u1ea1n kh\\u00e1c v\\u00e0 d\\u1ef1 ph\\u00f2ng gi\\u1ea3m gi\\u00e1 h\\u00e0ng t\\u1ed3n kho \\u0111\\u01b0\\u1ee3c th\\u1ec3 hi\\u1ec7n b\\u1eb1ng m\\u1ed9t s\\u1ed1, s\\u1ed1 kh\\u00f4ng, d\\u1ea5u g\\u1ea1ch ngang hay kh\\u00f4ng c\\u00f3 d\\u00f2ng tr\\u00ecnh b\\u00e0y? Tr\\u1ea3 nguy\\u00ean c\\u00e1ch th\\u1ec3 hi\\u1ec7n tr\\u01b0\\u1edbc khi di\\u1ec5n gi\\u1ea3i.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"qualitative_no_evidence\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng ph\\u00f9 h\\u1ee3p trong c\\u00e1c BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0cc4a859-172b-412b-bc6a-2d7bc66b252c/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "0cc4a859-172b-412b-bc6a-2d7bc66b252c",
+      "conversation_id": "1d18e34f-bd41-40ee-89ee-9a37a9df50a9",
+      "input_text": "Trên bảng cân đối kế toán của BMP tại ngày 31/12/2025, các chỉ tiêu tài sản thuế thu nhập hoãn lại, phải thu dài hạn khác và dự phòng giảm giá hàng tồn kho được thể hiện bằng một số, số không, dấu gạch ngang hay không có dòng trình bày? Trả nguyên cách thể hiện trước khi diễn giải.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "qualitative_no_evidence",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0cc4a859-172b-412b-bc6a-2d7bc66b252c/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 375
+}

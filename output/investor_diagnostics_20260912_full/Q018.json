@@ -1,0 +1,148 @@
+{
+  "id": "Q018",
+  "question": "VIC Trong kỳ này, phần tăng lợi nhuận đến từ mảng kinh doanh nào? Bao nhiêu được giải thích bởi thay đổi doanh thu, biên lợi nhuận, chi phí tài chính, chuyển nhượng tài sản, chuyển nhượng khoản đầu tư và hoàn nhập dự phòng?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-18",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:35.313600+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC Trong kỳ này, phần tăng lợi nhuận đến từ mảng kinh doanh nào? Bao nhiêu được giải thích bởi thay đổi doanh thu, biên lợi nhuận, chi phí tài chính, chuyển nhượng tài sản, chuyển nhượng khoản đầu tư và hoàn nhập dự phòng?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-18"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"c2d59b2b-48f2-42af-8ad3-abf6bf1b873a\", \"conversation_id\": \"f5bdbd7a-8b55-4250-a969-4a431d55dc44\", \"input_text\": \"VIC Trong k\\u1ef3 n\\u00e0y, ph\\u1ea7n t\\u0103ng l\\u1ee3i nhu\\u1eadn \\u0111\\u1ebfn t\\u1eeb m\\u1ea3ng kinh doanh n\\u00e0o? Bao nhi\\u00eau \\u0111\\u01b0\\u1ee3c gi\\u1ea3i th\\u00edch b\\u1edfi thay \\u0111\\u1ed5i doanh thu, bi\\u00ean l\\u1ee3i nhu\\u1eadn, chi ph\\u00ed t\\u00e0i ch\\u00ednh, chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n, chuy\\u1ec3n nh\\u01b0\\u1ee3ng kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 v\\u00e0 ho\\u00e0n nh\\u1eadp d\\u1ef1 ph\\u00f2ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c2d59b2b-48f2-42af-8ad3-abf6bf1b873a/events\"}",
+    "elapsed_ms": 172,
+    "body": {
+      "turn_id": "c2d59b2b-48f2-42af-8ad3-abf6bf1b873a",
+      "conversation_id": "f5bdbd7a-8b55-4250-a969-4a431d55dc44",
+      "input_text": "VIC Trong kỳ này, phần tăng lợi nhuận đến từ mảng kinh doanh nào? Bao nhiêu được giải thích bởi thay đổi doanh thu, biên lợi nhuận, chi phí tài chính, chuyển nhượng tài sản, chuyển nhượng khoản đầu tư và hoàn nhập dự phòng?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c2d59b2b-48f2-42af-8ad3-abf6bf1b873a/events"
+    }
+  },
+  "turn_id": "c2d59b2b-48f2-42af-8ad3-abf6bf1b873a",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Biên lợi nhuận\\n- Định nghĩa: Biên lợi nhuận cho biết phần doanh thu còn lại ở một tầng lợi nhuận cụ thể.\\n- Công thức: Biên lợi nhuận = lợi nhuận tương ứng / doanh thu thuần × 100%.\\n- Cách đọc: Nên phân biệt biên gộp, biên hoạt động và biên ròng để tìm nguồn thay đổi.\\n- Lưu ý: Cơ cấu sản phẩm, chu kỳ, kế toán và thu nhập bất thường có thể làm biên lợi nhuận khó so sánh.\\n\\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 859
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"c2d59b2b-48f2-42af-8ad3-abf6bf1b873a\", \"conversation_id\": \"f5bdbd7a-8b55-4250-a969-4a431d55dc44\", \"input_text\": \"VIC Trong k\\u1ef3 n\\u00e0y, ph\\u1ea7n t\\u0103ng l\\u1ee3i nhu\\u1eadn \\u0111\\u1ebfn t\\u1eeb m\\u1ea3ng kinh doanh n\\u00e0o? Bao nhi\\u00eau \\u0111\\u01b0\\u1ee3c gi\\u1ea3i th\\u00edch b\\u1edfi thay \\u0111\\u1ed5i doanh thu, bi\\u00ean l\\u1ee3i nhu\\u1eadn, chi ph\\u00ed t\\u00e0i ch\\u00ednh, chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n, chuy\\u1ec3n nh\\u01b0\\u1ee3ng kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 v\\u00e0 ho\\u00e0n nh\\u1eadp d\\u1ef1 ph\\u00f2ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [{\"topic_id\": \"profit_margin\", \"output_type\": \"education\", \"evidence_ids\": [\"education:profit_margin:v1.0.0\"], \"content_revision\": \"2026-08-20.1\", \"registry_version\": \"v1.0.0\", \"verification_status\": \"verified\"}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_insufficient_document_fallback\"], \"fallback_from\": {\"state\": \"insufficient\", \"degradation\": \"insufficient_data\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_insufficient_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"Bi\\u00ean l\\u1ee3i nhu\\u1eadn\\n- \\u0110\\u1ecbnh ngh\\u0129a: Bi\\u00ean l\\u1ee3i nhu\\u1eadn cho bi\\u1ebft ph\\u1ea7n doanh thu c\\u00f2n l\\u1ea1i \\u1edf m\\u1ed9t t\\u1ea7ng l\\u1ee3i nhu\\u1eadn c\\u1ee5 th\\u1ec3.\\n- C\\u00f4ng th\\u1ee9c: Bi\\u00ean l\\u1ee3i nhu\\u1eadn = l\\u1ee3i nhu\\u1eadn t\\u01b0\\u01a1ng \\u1ee9ng / doanh thu thu\\u1ea7n \\u00d7 100%.\\n- C\\u00e1ch \\u0111\\u1ecdc: N\\u00ean ph\\u00e2n bi\\u1ec7t bi\\u00ean g\\u1ed9p, bi\\u00ean ho\\u1ea1t \\u0111\\u1ed9ng v\\u00e0 bi\\u00ean r\\u00f2ng \\u0111\\u1ec3 t\\u00ecm ngu\\u1ed3n thay \\u0111\\u1ed5i.\\n- L\\u01b0u \\u00fd: C\\u01a1 c\\u1ea5u s\\u1ea3n ph\\u1ea9m, chu k\\u1ef3, k\\u1ebf to\\u00e1n v\\u00e0 thu nh\\u1eadp b\\u1ea5t th\\u01b0\\u1eddng c\\u00f3 th\\u1ec3 l\\u00e0m bi\\u00ean l\\u1ee3i nhu\\u1eadn kh\\u00f3 so s\\u00e1nh.\\n\\n\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"education:profit_margin:v1.0.0\", \"source_type\": \"curated_education\", \"source_ref\": \"product.curated.education.v1\", \"claim_scope\": \"profit_margin\", \"metadata\": {\"review_status\": \"pending_product_review\", \"display_source\": false, \"schema_version\": \"education_registry.v1\", \"content_version\": \"v1.0.0\", \"content_revision\": \"2026-08-20.1\"}}], \"events_url\": \"/api/v2/ai/chat/turns/c2d59b2b-48f2-42af-8ad3-abf6bf1b873a/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "c2d59b2b-48f2-42af-8ad3-abf6bf1b873a",
+      "conversation_id": "f5bdbd7a-8b55-4250-a969-4a431d55dc44",
+      "input_text": "VIC Trong kỳ này, phần tăng lợi nhuận đến từ mảng kinh doanh nào? Bao nhiêu được giải thích bởi thay đổi doanh thu, biên lợi nhuận, chi phí tài chính, chuyển nhượng tài sản, chuyển nhượng khoản đầu tư và hoàn nhập dự phòng?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [
+          {
+            "topic_id": "profit_margin",
+            "output_type": "education",
+            "evidence_ids": [
+              "education:profit_margin:v1.0.0"
+            ],
+            "content_revision": "2026-08-20.1",
+            "registry_version": "v1.0.0",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_insufficient_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "insufficient",
+            "degradation": "insufficient_data",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_insufficient_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Biên lợi nhuận\n- Định nghĩa: Biên lợi nhuận cho biết phần doanh thu còn lại ở một tầng lợi nhuận cụ thể.\n- Công thức: Biên lợi nhuận = lợi nhuận tương ứng / doanh thu thuần × 100%.\n- Cách đọc: Nên phân biệt biên gộp, biên hoạt động và biên ròng để tìm nguồn thay đổi.\n- Lưu ý: Cơ cấu sản phẩm, chu kỳ, kế toán và thu nhập bất thường có thể làm biên lợi nhuận khó so sánh.\n\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "education:profit_margin:v1.0.0",
+          "source_type": "curated_education",
+          "source_ref": "product.curated.education.v1",
+          "claim_scope": "profit_margin",
+          "metadata": {
+            "review_status": "pending_product_review",
+            "display_source": false,
+            "schema_version": "education_registry.v1",
+            "content_version": "v1.0.0",
+            "content_revision": "2026-08-20.1"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/c2d59b2b-48f2-42af-8ad3-abf6bf1b873a/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 1093
+}

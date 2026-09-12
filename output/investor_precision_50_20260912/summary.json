@@ -1,0 +1,49 @@
+{
+  "total_questions": 53,
+  "recorded": 53,
+  "execution": {
+    "completed": 53
+  },
+  "answer_states": {
+    "insufficient": 40,
+    "out_of_scope": 5,
+    "partial": 2,
+    "review_required": 4,
+    "clarify": 1,
+    "full": 1
+  },
+  "degradations": {
+    "semantic_validation_failed": 6,
+    "insufficient_data": 27,
+    "metric_mismatch": 2,
+    "unsupported_concept": 2,
+    "operand_has_no_eligible_coordinate": 3,
+    "incomplete_set": 1,
+    "qualitative_no_evidence": 1,
+    "dash_is_ambiguous_zero_or_missing": 4,
+    "partial_structured_block": 1,
+    "maximum_missing_operand": 1,
+    "multiple_material_coordinates": 1,
+    "missing_entity": 3,
+    "None": 1
+  },
+  "semantic_planner_errors": {
+    "request_error": 53
+  },
+  "attempted_route_sets": {
+    "R2": 39,
+    "R1": 8,
+    "R1+R2": 6
+  },
+  "latency_ms": {
+    "min": 218,
+    "max": 1328,
+    "mean": 390
+  },
+  "review_flags": {
+    "inspect_coverage_or_clarification": 52,
+    "semantic_planner_error": 53,
+    "full_without_qualified_route": 1
+  },
+  "financial_truth": "not_graded"
+}

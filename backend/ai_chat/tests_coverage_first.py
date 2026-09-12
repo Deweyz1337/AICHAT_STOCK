@@ -124,6 +124,22 @@ class CoverageFirstPlannerContractTests(SimpleTestCase):
         self.assertEqual(answer.state, "insufficient")
         self.assertEqual(document.answer_calls, 0)
 
+    def test_proven_absent_document_fallback_does_not_outrank_primary_route(self):
+        planner = AutomaticRoutePlanner(CoverageResolver(
+            document_probe=lambda _obligation: False,
+            structured_probe=lambda _obligation: False,
+        ))
+        decision = planner.plan(
+            self.request("Tra cứu chỉ tiêu chưa được hỗ trợ của FPT"),
+            has_ticker=True,
+        )
+
+        self.assertEqual(
+            [candidate.coverage for candidate in decision.execution_plan.candidates],
+            ["none", "none"],
+        )
+        self.assertEqual(decision.route_id, "R1")
+
     def test_mixed_education_and_document_plan_keeps_two_distinct_obligations(self):
         decision = self.planner(True).plan(
             self.request("ROE là gì và ROE của OCB theo BCTC 2026?"), has_ticker=True,
@@ -242,6 +258,10 @@ class RoutingMetadataContractTests(SimpleTestCase):
             {
                 "plan_version",
                 "selected_routes",
+                "attempted_routes",
+                "coverage_qualified_routes",
+                "answering_routes",
+                "route_candidates",
                 "reason_codes",
                 "coverage",
                 "confidence",
@@ -249,6 +269,9 @@ class RoutingMetadataContractTests(SimpleTestCase):
             },
         )
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R2"])
+        self.assertEqual(turn.answer.routing_metadata["attempted_routes"], ["R2"])
+        self.assertEqual(turn.answer.routing_metadata["coverage_qualified_routes"], ["R2"])
+        self.assertEqual(turn.answer.routing_metadata["answering_routes"], ["R2"])
         self.assertEqual(turn.answer.routing_metadata["coverage"], ["exact"])
         self.assertTrue(turn.answer.routing_metadata["semantic_validation"]["passed"])
 
@@ -341,6 +364,32 @@ class SemanticCoverageProbeContractTests(SimpleTestCase):
             Obligation("unknown", "document_fact", ("OCB",), concept_id=None, period="31/03/2026"),
         ):
             self.assertFalse(repository.probe_coverage(obligation, tenant_key="tenant-a"))
+
+    def test_year_with_closing_cue_probes_the_annual_document(self):
+        from ai_chat.infrastructure.knowledge import DjangoFinancialNoteKnowledgeRepositoryV2
+
+        class Tables:
+            calls = []
+
+            def iter_typed_tables(self, filters, *, limit=10, table_families=(), table_title_terms=()):
+                self.calls.append((filters, table_families, table_title_terms))
+                return (object(),)
+
+        tables = Tables()
+        repository = DjangoFinancialNoteKnowledgeRepositoryV2(tables, corpus_id="corpus-v1")
+        covered = repository.probe_coverage(
+            Obligation(
+                "year-end",
+                "document_fact",
+                ("VNG",),
+                query_text="Số cuối năm vay ngân hàng ngắn hạn của VNG trong 2025",
+            ),
+            tenant_key="tenant-a",
+        )
+
+        self.assertTrue(covered)
+        self.assertEqual(str(tables.calls[0][0].period_end), "2025-12-31")
+        self.assertIn("borrowings_and_debt", tables.calls[0][1])
 
 
 class ProductionUniverseAndOverrideContractTests(SimpleTestCase):

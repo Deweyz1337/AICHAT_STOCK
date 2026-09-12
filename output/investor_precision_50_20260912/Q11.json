@@ -1,0 +1,101 @@
+{
+  "id": "Q11",
+  "case_id": "Q11",
+  "question": "Cho tôi doanh thu thuần năm 2025 của DCM và DPM, mỗi doanh nghiệp một dòng. Mỗi số phải có đúng tài liệu nguồn của doanh nghiệp tương ứng.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-11",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:29.122585+00:00"
+    }
+  ],
+  "request": {
+    "text": "Cho tôi doanh thu thuần năm 2025 của DCM và DPM, mỗi doanh nghiệp một dòng. Mỗi số phải có đúng tài liệu nguồn của doanh nghiệp tương ứng.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-11"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"527b6d82-2ce3-4e37-8cef-ef2b383f0e2a\", \"conversation_id\": \"888aa054-24bd-43cf-abf6-f5cb9eb78918\", \"input_text\": \"Cho t\\u00f4i doanh thu thu\\u1ea7n n\\u0103m 2025 c\\u1ee7a DCM v\\u00e0 DPM, m\\u1ed7i doanh nghi\\u1ec7p m\\u1ed9t d\\u00f2ng. M\\u1ed7i s\\u1ed1 ph\\u1ea3i c\\u00f3 \\u0111\\u00fang t\\u00e0i li\\u1ec7u ngu\\u1ed3n c\\u1ee7a doanh nghi\\u1ec7p t\\u01b0\\u01a1ng \\u1ee9ng.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/527b6d82-2ce3-4e37-8cef-ef2b383f0e2a/events\"}",
+    "elapsed_ms": 140,
+    "body": {
+      "turn_id": "527b6d82-2ce3-4e37-8cef-ef2b383f0e2a",
+      "conversation_id": "888aa054-24bd-43cf-abf6-f5cb9eb78918",
+      "input_text": "Cho tôi doanh thu thuần năm 2025 của DCM và DPM, mỗi doanh nghiệp một dòng. Mỗi số phải có đúng tài liệu nguồn của doanh nghiệp tương ứng.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/527b6d82-2ce3-4e37-8cef-ef2b383f0e2a/events"
+    }
+  },
+  "turn_id": "527b6d82-2ce3-4e37-8cef-ef2b383f0e2a",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 203
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"527b6d82-2ce3-4e37-8cef-ef2b383f0e2a\", \"conversation_id\": \"888aa054-24bd-43cf-abf6-f5cb9eb78918\", \"input_text\": \"Cho t\\u00f4i doanh thu thu\\u1ea7n n\\u0103m 2025 c\\u1ee7a DCM v\\u00e0 DPM, m\\u1ed7i doanh nghi\\u1ec7p m\\u1ed9t d\\u00f2ng. M\\u1ed7i s\\u1ed1 ph\\u1ea3i c\\u00f3 \\u0111\\u00fang t\\u00e0i li\\u1ec7u ngu\\u1ed3n c\\u1ee7a doanh nghi\\u1ec7p t\\u01b0\\u01a1ng \\u1ee9ng.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/527b6d82-2ce3-4e37-8cef-ef2b383f0e2a/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "527b6d82-2ce3-4e37-8cef-ef2b383f0e2a",
+      "conversation_id": "888aa054-24bd-43cf-abf6-f5cb9eb78918",
+      "input_text": "Cho tôi doanh thu thuần năm 2025 của DCM và DPM, mỗi doanh nghiệp một dòng. Mỗi số phải có đúng tài liệu nguồn của doanh nghiệp tương ứng.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/527b6d82-2ce3-4e37-8cef-ef2b383f0e2a/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 390
+}

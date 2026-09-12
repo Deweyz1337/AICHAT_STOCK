@@ -95,6 +95,16 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     facets: list[RequiredFacet] = []
     required_concepts: list[str] = []
 
+    if (
+        any(term in folded for term in ("vay ngan hang", "short term bank borrowings"))
+        and any(term in folded for term in ("ngan han", "short term"))
+    ):
+        facets.append(RequiredFacet(
+            "short_term_bank_borrowings",
+            ("vay ngan hang", "short term bank borrowings"),
+            "VND",
+        ))
+
     # The question asks for the EPS denominator, not EPS itself.  Treat the
     # denominator as a typed facet with a share-count unit contract.
     if "co phieu" in folded and "binh quan" in folded:

@@ -1,0 +1,101 @@
+{
+  "id": "Q34",
+  "case_id": "Q34",
+  "question": "Trong hồ sơ BCTC năm 2025 của VIC và VHM, có khoản vay của VHM được VIC bảo lãnh không? Nếu có, trả riêng số dư khoản vay, giới hạn bảo lãnh, thời điểm và nguồn của từng số. Không cộng bảo lãnh thành khoản vay thứ hai khi cùng mô tả một nghĩa vụ.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-34",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:35.323607+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trong hồ sơ BCTC năm 2025 của VIC và VHM, có khoản vay của VHM được VIC bảo lãnh không? Nếu có, trả riêng số dư khoản vay, giới hạn bảo lãnh, thời điểm và nguồn của từng số. Không cộng bảo lãnh thành khoản vay thứ hai khi cùng mô tả một nghĩa vụ.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-34"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"e8cd567a-1b0d-4a2a-939c-de4f7925bfb8\", \"conversation_id\": \"9ba5e31a-525a-4135-a615-bf55ee65b928\", \"input_text\": \"Trong h\\u1ed3 s\\u01a1 BCTC n\\u0103m 2025 c\\u1ee7a VIC v\\u00e0 VHM, c\\u00f3 kho\\u1ea3n vay c\\u1ee7a VHM \\u0111\\u01b0\\u1ee3c VIC b\\u1ea3o l\\u00e3nh kh\\u00f4ng? N\\u1ebfu c\\u00f3, tr\\u1ea3 ri\\u00eang s\\u1ed1 d\\u01b0 kho\\u1ea3n vay, gi\\u1edbi h\\u1ea1n b\\u1ea3o l\\u00e3nh, th\\u1eddi \\u0111i\\u1ec3m v\\u00e0 ngu\\u1ed3n c\\u1ee7a t\\u1eebng s\\u1ed1. Kh\\u00f4ng c\\u1ed9ng b\\u1ea3o l\\u00e3nh th\\u00e0nh kho\\u1ea3n vay th\\u1ee9 hai khi c\\u00f9ng m\\u00f4 t\\u1ea3 m\\u1ed9t ngh\\u0129a v\\u1ee5.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/e8cd567a-1b0d-4a2a-939c-de4f7925bfb8/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "e8cd567a-1b0d-4a2a-939c-de4f7925bfb8",
+      "conversation_id": "9ba5e31a-525a-4135-a615-bf55ee65b928",
+      "input_text": "Trong hồ sơ BCTC năm 2025 của VIC và VHM, có khoản vay của VHM được VIC bảo lãnh không? Nếu có, trả riêng số dư khoản vay, giới hạn bảo lãnh, thời điểm và nguồn của từng số. Không cộng bảo lãnh thành khoản vay thứ hai khi cùng mô tả một nghĩa vụ.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/e8cd567a-1b0d-4a2a-939c-de4f7925bfb8/events"
+    }
+  },
+  "turn_id": "e8cd567a-1b0d-4a2a-939c-de4f7925bfb8",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 110
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"e8cd567a-1b0d-4a2a-939c-de4f7925bfb8\", \"conversation_id\": \"9ba5e31a-525a-4135-a615-bf55ee65b928\", \"input_text\": \"Trong h\\u1ed3 s\\u01a1 BCTC n\\u0103m 2025 c\\u1ee7a VIC v\\u00e0 VHM, c\\u00f3 kho\\u1ea3n vay c\\u1ee7a VHM \\u0111\\u01b0\\u1ee3c VIC b\\u1ea3o l\\u00e3nh kh\\u00f4ng? N\\u1ebfu c\\u00f3, tr\\u1ea3 ri\\u00eang s\\u1ed1 d\\u01b0 kho\\u1ea3n vay, gi\\u1edbi h\\u1ea1n b\\u1ea3o l\\u00e3nh, th\\u1eddi \\u0111i\\u1ec3m v\\u00e0 ngu\\u1ed3n c\\u1ee7a t\\u1eebng s\\u1ed1. Kh\\u00f4ng c\\u1ed9ng b\\u1ea3o l\\u00e3nh th\\u00e0nh kho\\u1ea3n vay th\\u1ee9 hai khi c\\u00f9ng m\\u00f4 t\\u1ea3 m\\u1ed9t ngh\\u0129a v\\u1ee5.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/e8cd567a-1b0d-4a2a-939c-de4f7925bfb8/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "e8cd567a-1b0d-4a2a-939c-de4f7925bfb8",
+      "conversation_id": "9ba5e31a-525a-4135-a615-bf55ee65b928",
+      "input_text": "Trong hồ sơ BCTC năm 2025 của VIC và VHM, có khoản vay của VHM được VIC bảo lãnh không? Nếu có, trả riêng số dư khoản vay, giới hạn bảo lãnh, thời điểm và nguồn của từng số. Không cộng bảo lãnh thành khoản vay thứ hai khi cùng mô tả một nghĩa vụ.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/e8cd567a-1b0d-4a2a-939c-de4f7925bfb8/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 250
+}

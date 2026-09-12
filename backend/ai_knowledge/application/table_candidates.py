@@ -44,6 +44,13 @@ _FAMILY_COMPATIBILITY = {
         "other_financial_note",
     },
     "tax": {"receivables", "other_financial_note"},
+    # A few legacy published contracts classified borrowings tables as a
+    # securities portfolio.  Keep them searchable through the governed
+    # compatibility boundary until those immutable documents are re-ingested.
+    "borrowings_and_debt": {
+        "securities_portfolio",
+        "other_financial_note",
+    },
 }
 _CONSTRAINT_VALUE_SYNONYMS = {
     "san pham do dang": (
@@ -94,6 +101,16 @@ def candidate_table_families(
 _fold = fold_financial_text
 
 
+def _contains_folded_phrase(haystack: str, needle: str) -> bool:
+    return bool(
+        needle
+        and re.search(
+            rf"(?:^| ){re.escape(needle)}(?: |$)",
+            haystack,
+        )
+    )
+
+
 def _path_match_score(
     path: tuple[str, ...],
     constraints: tuple[QueryConstraint, ...],
@@ -132,6 +149,11 @@ def _path_match_score(
                     (),
                 ),
             )
+            if dimension == "row_role" and folded_constraint == "total":
+                leaf = folded_path[-1].strip() if folded_path else ""
+                if leaf in {"cong", "tong", "tong cong", "total"}:
+                    hits.append(3.0)
+                continue
             for expected in expected_values:
                 expected_tokens = set(expected.split())
                 if constraint.dimension in {
@@ -143,8 +165,8 @@ def _path_match_score(
                         and joined
                         and (
                             expected == joined
-                            or expected in joined
-                            or joined in expected
+                            or _contains_folded_phrase(joined, expected)
+                            or _contains_folded_phrase(expected, joined)
                         )
                     )
                 else:
@@ -152,14 +174,14 @@ def _path_match_score(
                     expected
                     and (
                         (
-                            expected in joined
+                            _contains_folded_phrase(joined, expected)
                             and any(
                                 token.isalpha() and len(token) >= 2
                                 for token in joined.split()
                             )
                         )
                         or any(
-                            value in expected
+                            _contains_folded_phrase(expected, value)
                             for value in meaningful_values
                             if value
                         )
@@ -210,6 +232,50 @@ def path_matches_constraint(
 ) -> bool:
     score, _, _ = _path_match_score(path, (constraint,))
     return score > 0
+
+
+def contextual_row_path(
+    table: TypedFinancialTable,
+    cell: TypedFinancialCell,
+) -> tuple[str, ...]:
+    """Recover a bounded parent path from common ``-``/``+`` note rows.
+
+    Older typed contracts retained row order and list markers but flattened
+    the hierarchy.  For a child ``+`` row, the nearest preceding ``-`` row is
+    its parent; an optional ``a)``/``b)`` group is its grandparent.  This is
+    used only for matching constraints and never mutates source evidence.
+    """
+    if not cell.row_path:
+        return cell.row_path
+    label = str(cell.row_path[0])
+    is_child = re.match(r"^\s*\+", label) is not None
+    is_parent = re.match(r"^\s*[-–—]", label) is not None
+    if not (is_child or is_parent):
+        return cell.row_path
+
+    prior_rows: dict[int, str] = {}
+    for candidate in table.cells:
+        if candidate.row_index >= cell.row_index or not candidate.row_path:
+            continue
+        prior_rows.setdefault(candidate.row_index, str(candidate.row_path[0]))
+    ordered = [prior_rows[index] for index in sorted(prior_rows, reverse=True)]
+    ancestors: list[str] = []
+    if is_child:
+        parent = next(
+            (value for value in ordered if re.match(r"^\s*[-–—]", value)),
+            None,
+        )
+        if parent:
+            ancestors.append(parent)
+            parent_index = ordered.index(parent)
+            ordered = ordered[parent_index + 1 :]
+    group = next(
+        (value for value in ordered if re.match(r"^\s*[a-zA-Z]\s*[.)]", value)),
+        None,
+    )
+    if group:
+        ancestors.append(group)
+    return (*tuple(reversed(ancestors)), *cell.row_path)
 
 
 @dataclass(frozen=True)
@@ -378,23 +444,28 @@ class HierarchicalTableCandidateBuilder:
                     )
                     row_dimensions += hierarchical_row_dimensions
                 else:
+                    table_context_dimensions = {
+                        "debt_item",
+                        "maturity",
+                        "financing_source",
+                    }
                     table_context_constraints = tuple(
                         constraint
                         for constraint in plan.row_dimensions
-                        if constraint.dimension == "debt_item"
+                        if constraint.dimension in table_context_dimensions
                     )
                     direct_row_constraints = tuple(
                         constraint
                         for constraint in plan.row_dimensions
                         if constraint.dimension
-                        not in {"debt_item", "value_status"}
+                        not in {*table_context_dimensions, "value_status"}
                     )
                     (
                         row_score,
                         row_required,
                         row_dimensions,
                     ) = _path_match_score(
-                        cell.row_path,
+                        contextual_row_path(table, cell),
                         direct_row_constraints,
                     )
                     if table_context_constraints:
@@ -406,7 +477,7 @@ class HierarchicalTableCandidateBuilder:
                             (
                                 table.note_title,
                                 table.table_title,
-                                *cell.row_path,
+                                *contextual_row_path(table, cell),
                             ),
                             table_context_constraints,
                         )

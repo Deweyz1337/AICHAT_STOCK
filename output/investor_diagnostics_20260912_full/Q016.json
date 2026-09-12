@@ -1,0 +1,102 @@
+{
+  "id": "Q016",
+  "question": "VIC có Khoản phải thu nào tăng nhanh hơn doanh thu, và thay đổi đó được giải thích thế nào?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-16",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:28.536430+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC có Khoản phải thu nào tăng nhanh hơn doanh thu, và thay đổi đó được giải thích thế nào?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-16"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"e284a168-0892-4a8a-b76d-3b0e0d5f088c\", \"conversation_id\": \"122f7cf2-e198-4243-a7e1-e2bc0b587de8\", \"input_text\": \"VIC c\\u00f3 Kho\\u1ea3n ph\\u1ea3i thu n\\u00e0o t\\u0103ng nhanh h\\u01a1n doanh thu, v\\u00e0 thay \\u0111\\u1ed5i \\u0111\\u00f3 \\u0111\\u01b0\\u1ee3c gi\\u1ea3i th\\u00edch th\\u1ebf n\\u00e0o?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/e284a168-0892-4a8a-b76d-3b0e0d5f088c/events\"}",
+    "elapsed_ms": 141,
+    "body": {
+      "turn_id": "e284a168-0892-4a8a-b76d-3b0e0d5f088c",
+      "conversation_id": "122f7cf2-e198-4243-a7e1-e2bc0b587de8",
+      "input_text": "VIC có Khoản phải thu nào tăng nhanh hơn doanh thu, và thay đổi đó được giải thích thế nào?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/e284a168-0892-4a8a-b76d-3b0e0d5f088c/events"
+    }
+  },
+  "turn_id": "e284a168-0892-4a8a-b76d-3b0e0d5f088c",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"stable_education\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 156
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"e284a168-0892-4a8a-b76d-3b0e0d5f088c\", \"conversation_id\": \"122f7cf2-e198-4243-a7e1-e2bc0b587de8\", \"input_text\": \"VIC c\\u00f3 Kho\\u1ea3n ph\\u1ea3i thu n\\u00e0o t\\u0103ng nhanh h\\u01a1n doanh thu, v\\u00e0 thay \\u0111\\u1ed5i \\u0111\\u00f3 \\u0111\\u01b0\\u1ee3c gi\\u1ea3i th\\u00edch th\\u1ebf n\\u00e0o?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"stable_education\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_covered\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_covered\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R1\"]}, \"degradation\": \"unsupported_concept\", \"capability_id\": \"stable_education\", \"text\": \"Kh\\u00e1i ni\\u1ec7m n\\u00e0y ch\\u01b0a c\\u00f3 trong b\\u1ed9 ki\\u1ebfn th\\u1ee9c n\\u1ed9i b\\u1ed9 hi\\u1ec7n t\\u1ea1i. H\\u00e3y n\\u00eau r\\u00f5 thu\\u1eadt ng\\u1eef kh\\u00e1c ho\\u1eb7c ch\\u1ecdn m\\u1ed9t ch\\u1ee7 \\u0111\\u1ec1 \\u0111\\u01b0\\u1ee3c h\\u1ed7 tr\\u1ee3; h\\u1ec7 th\\u1ed1ng kh\\u00f4ng t\\u1ef1 suy \\u0111o\\u00e1n c\\u00e2u tr\\u1ea3 l\\u1eddi.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/e284a168-0892-4a8a-b76d-3b0e0d5f088c/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "e284a168-0892-4a8a-b76d-3b0e0d5f088c",
+      "conversation_id": "122f7cf2-e198-4243-a7e1-e2bc0b587de8",
+      "input_text": "VIC có Khoản phải thu nào tăng nhanh hơn doanh thu, và thay đổi đó được giải thích thế nào?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "stable_education",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ]
+        },
+        "degradation": "unsupported_concept",
+        "capability_id": "stable_education",
+        "text": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/e284a168-0892-4a8a-b76d-3b0e0d5f088c/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 360
+}

@@ -1,0 +1,2219 @@
+{
+  "candidate_row_count": 847,
+  "chat_serving_enabled": false,
+  "companies": [
+    {
+      "candidate_row_count": 121,
+      "candidate_samples": [
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Thanh Tùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Đỗ Việt Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Lê Quang Vinh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Tuấn Anh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Mỹ Hảo",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Mạnh Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Hồng Quang",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Shojiro Mizoguchi",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Bà Nguyễn Thị Kim Oanh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Vũ Viết Ngoạn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Thanh Tùng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Lê Quang Vinh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Bà Đinh Thị Thái",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Bà Phùng Nguyễn Hải Yến",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Đặng Hoài Đức",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Shojiro Mizoguchi",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Việt Cường",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Lê Hoàng Tùng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Hồ Văn Tuấn",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Ông Nguyễn Văn Tuân",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Bà Nguyễn Thị Hồng Vân",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "abb9b2ead29bac10d5bb4ef521a200b558e0da27b4b024d8a74197f7d345a475",
+          "object_name": "Bà Đoàn Hồng Nhung",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cfa0cd7686f9a32503af29a8f8ee11c421a4dd2d25eed1fb0e357baf6be4304e",
+          "object_name": "Công ty TNHH Một thành viên Cho thuê Tài chính Vietcombank",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cfa0cd7686f9a32503af29a8f8ee11c421a4dd2d25eed1fb0e357baf6be4304e",
+          "object_name": "Công ty TNHH Chứng khoán Vietcombank",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cfa0cd7686f9a32503af29a8f8ee11c421a4dd2d25eed1fb0e357baf6be4304e",
+          "object_name": "Công ty Tài chính Việt Nam tại Hồng Kông (\"Vinafico\")",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "banking",
+      "dry_run": true,
+      "duplicate_row_count": 77,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 10,
+        "HAS_BOARD_MEMBER": 50,
+        "HAS_EXECUTIVE": 36,
+        "HAS_SUBSIDIARY": 25
+      },
+      "raw_extracted_row_count": 198,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "VCB"
+    },
+    {
+      "candidate_row_count": 49,
+      "candidate_samples": [
+        {
+          "chunk_id": "cffd70550fa058cc7d9e69eb6df24f6d825df2f4a1f38977dcbe4f30d9455df9",
+          "object_name": "Ông Nguyễn Duy Hưng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cffd70550fa058cc7d9e69eb6df24f6d825df2f4a1f38977dcbe4f30d9455df9",
+          "object_name": "Ông Nguyễn Hồng Nam",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cffd70550fa058cc7d9e69eb6df24f6d825df2f4a1f38977dcbe4f30d9455df9",
+          "object_name": "Ông Nguyễn Duy Khánh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cffd70550fa058cc7d9e69eb6df24f6d825df2f4a1f38977dcbe4f30d9455df9",
+          "object_name": "Ông Hironoki Oka",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cffd70550fa058cc7d9e69eb6df24f6d825df2f4a1f38977dcbe4f30d9455df9",
+          "object_name": "Ông Phạm Viết Muôn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cffd70550fa058cc7d9e69eb6df24f6d825df2f4a1f38977dcbe4f30d9455df9",
+          "object_name": "Ông Nguyễn Quốc Cường",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "211971ab78382eb99b2e019b47150a637415ec82b5aab98744c07d78c321a67c",
+          "object_name": "Ông Nguyễn Hồng Nam",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "211971ab78382eb99b2e019b47150a637415ec82b5aab98744c07d78c321a67c",
+          "object_name": "Ông Nguyễn Đức Thông",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "24241f7853168e273011dde49755871a8212756aea375a878ab984686420c5c8",
+          "object_name": "Công ty TNHH Quản lý Quỹ SSI (SSIAM)",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "24241f7853168e273011dde49755871a8212756aea375a878ab984686420c5c8",
+          "object_name": "Quỹ Đầu tư Thành viên SSI (SSI IMF)",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "24241f7853168e273011dde49755871a8212756aea375a878ab984686420c5c8",
+          "object_name": "Công ty Quốc tế SSI",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "24241f7853168e273011dde49755871a8212756aea375a878ab984686420c5c8",
+          "object_name": "Công ty Cổ phần Công nghệ số SSI",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "c0be5eb581d865685b030d3c47f0a2d442e0e52d47166cc7e1126a68d23d0311",
+          "object_name": "Công ty Cổ phần Tập đoàn PAN (PAN)",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "c0be5eb581d865685b030d3c47f0a2d442e0e52d47166cc7e1126a68d23d0311",
+          "object_name": "Quỹ Đầu tư công nghệ số và Y tế Việt Nam",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "a3b2a753dc226f6826fb3612749d036adcd3605192ba29818c79b67c7ed70148",
+          "object_name": "Lãi từ công ty liên kết ghi nhận vào báo cáo kết quả hoạt động hợp nhất trong năm",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "a3b2a753dc226f6826fb3612749d036adcd3605192ba29818c79b67c7ed70148",
+          "object_name": "Phần chia sẻ lãi trong năm",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "a3b2a753dc226f6826fb3612749d036adcd3605192ba29818c79b67c7ed70148",
+          "object_name": "Cổ tức thực nhận",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Nguyễn Duy Hưng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Nguyễn Hồng Nam",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Nguyễn Đức Thông",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Phạm Viết Muôn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Nguyễn Duy Khánh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Hironori Oka",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3f924177090b31d65f6a7f9f3cbab8bcf32e9246f629728e232b61a2ff3bac7f",
+          "object_name": "Nguyễn Quốc Cường",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "76ffbbffefecc91055e55f5b6338dd355389f383b30102a16c39827cc59af806",
+          "object_name": "Ông Nguyễn Duy Hưng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "securities",
+      "dry_run": true,
+      "duplicate_row_count": 37,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 7,
+        "HAS_BOARD_MEMBER": 26,
+        "HAS_EXECUTIVE": 6,
+        "HAS_SUBSIDIARY": 10
+      },
+      "raw_extracted_row_count": 86,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "SSI"
+    },
+    {
+      "candidate_row_count": 57,
+      "candidate_samples": [
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Trương Gia Bình",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Bùi Quang Ngọc",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Đỗ Cao Bảo",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Jean Charles Belliol",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Bà Trần Thị Hồng Lĩnh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Hiroshi Yokotsuka",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Hampapur Rangadore Binod",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Nguyễn Văn Khoa",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Nguyễn Thế Phương",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Phạm Minh Tuấn",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "b280fc3aaf286d49f2dc78b9d70cbe9c452495e2d884d1ce7228b9d96ca318d1",
+          "object_name": "Ông Hoàng Việt Anh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty TNHH Phần mềm FPT",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty TNHH Đầu tư FPT",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty TNHH Giáo dục FPT",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty TNHH FPT IS",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty Cổ phần Viễn thông FPT (*)",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty Cổ phần Dịch vụ Trực tuyến FPT",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty TNHH FPT Smart Cloud",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "669ac2bced7531c26c0662fd4c9e2a5090fe7ef72791d55275cafd3732ede25b",
+          "object_name": "Công ty TNHH FPT Digital",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "386e42cd6153bce88c48a7ff2325f640c8ec8aee134d56d8fc1de3a2e87956fe",
+          "object_name": "Công ty Cổ phần Synnex FPT",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "386e42cd6153bce88c48a7ff2325f640c8ec8aee134d56d8fc1de3a2e87956fe",
+          "object_name": "Công ty Cổ phần Bán lẻ Kỹ thuật số FPT",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "88499d52c6b43d747cbfe982047b59c98a18fef47c2f0918d50a4fcd75c609ac",
+          "object_name": "Ông Hoàng Hữu Chiến",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+          "object_name": "Ông Trương Gia Bình",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+          "object_name": "Ông Bùi Quang Ngọc",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+          "object_name": "Ông Đỗ Cao Bảo",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "technology",
+      "dry_run": true,
+      "duplicate_row_count": 26,
+      "identity_warnings": [
+        "missing_tax_code"
+      ],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 12,
+        "HAS_BOARD_MEMBER": 14,
+        "HAS_EXECUTIVE": 8,
+        "HAS_SUBSIDIARY": 23
+      },
+      "raw_extracted_row_count": 83,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "FPT"
+    },
+    {
+      "candidate_row_count": 38,
+      "candidate_samples": [
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Nguyễn Đức Tài",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Trần Huy Thanh Tùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Đặng Minh Lượm",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Đoàn Văn Hiểu Em",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Thomas Lanyi",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Robert Willett",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Đào Thế Vinh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Nguyễn Tiến Trung",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Đỗ Tiến Sĩ",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Trần Huy Thanh Tùng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "7bb6d55d52a775526d0721d2b9be9b8735cb2bb1d6ac10fcdf0b3dcb41d99772",
+          "object_name": "Ông Vũ Đăng Linh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Nguyễn Đức Tài",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Phạm Văn Trọng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Vũ Đăng Linh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Đoàn Văn Hiểu Em",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Trần Huy Thanh Tùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Đặng Minh Lượm",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Thomas Lanyi",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Robert Willett",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Nguyễn Tiến Trung",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Đỗ Tiến Sĩ",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Đào Thế Vinh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Vũ Đăng Linh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Bà Lý Trần Kim Ngân",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "9d809d5de77d1a1e1f066f7e6127fdfef431808e780b230a7227e79d14dc1a02",
+          "object_name": "Ông Trần Huy Thanh Tùng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "retail",
+      "dry_run": true,
+      "duplicate_row_count": 2,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_BOARD_MEMBER": 28,
+        "HAS_EXECUTIVE": 7,
+        "HAS_SUBSIDIARY": 3
+      },
+      "raw_extracted_row_count": 40,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "MWG"
+    },
+    {
+      "candidate_row_count": 24,
+      "candidate_samples": [
+        {
+          "chunk_id": "3ac11fbd26baa478636d4fdd9ced4dd9e589885f2db01825e5554a287fb2a052",
+          "object_name": "Ông Hoàng Trung Kiên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3ac11fbd26baa478636d4fdd9ced4dd9e589885f2db01825e5554a287fb2a052",
+          "object_name": "Ông Nguyễn Việt Anh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3ac11fbd26baa478636d4fdd9ced4dd9e589885f2db01825e5554a287fb2a052",
+          "object_name": "Ông Phạm Duy Hoàng Nam",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "3ac11fbd26baa478636d4fdd9ced4dd9e589885f2db01825e5554a287fb2a052",
+          "object_name": "Bà Trần Thị Nga",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Bà Nguyễn Bạch Điệp",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Bà Trịnh Hoa Giang",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Ông Hoàng Trung Kiên",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Ông Lê Hồng Việt",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Ông Nguyễn Đắc Việt Dũng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Ông Hoàng Trung Kiên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Ông Nguyễn Việt Anh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Bà Nguyễn Đỗ Quyên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "58cb5b72ebb5cc44094fdcb6270c271ba310af07f1efc6da8dab20dc3da64d78",
+          "object_name": "Ông Nguyễn Anh Nguyên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "c957206b65b17eaa68c1a51299c84dd84155df7607aa1804a39eb938e3391811",
+          "object_name": "Ông Phạm Duy Hoàng Nam",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "c957206b65b17eaa68c1a51299c84dd84155df7607aa1804a39eb938e3391811",
+          "object_name": "Bà Trần Thị Nga",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Bà Nguyễn Bạch Điệp",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Bà Trịnh Hoa Giang",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Ông Lê Hồng Việt",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Ông Hoàng Trung Kiên",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Ông Nguyễn Đắc Việt Dũng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Ông Hoàng Trung Kiên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Ông Nguyễn Việt Anh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Bà Nguyễn Đỗ Quyên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+          "object_name": "Ông Nguyễn Anh Nguyên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2026-03-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "retail-technology",
+      "dry_run": true,
+      "duplicate_row_count": 12,
+      "identity_warnings": [
+        "missing_tax_code"
+      ],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_BOARD_MEMBER": 10,
+        "HAS_EXECUTIVE": 14
+      },
+      "raw_extracted_row_count": 36,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "FRT"
+    },
+    {
+      "candidate_row_count": 104,
+      "candidate_samples": [
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Gang thép Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Sản phẩm thép Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Phát triển Nông nghiệp Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Phát triển Bất động sản Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Điện máy Gia dụng Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Đầu tư Khoáng sản An Thông",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Thép Hòa Phát Hải Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Thép Hòa Phát Dung Quất",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty TNHH Thép Hòa Phát Hưng Yên",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Vận tải biển Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Thép Hòa Phát Phú Yên",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Cảng Bãi Gốc Phú Yên",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty TNHH Ống thép Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty TNHH Tôn Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty TNHH Điện lạnh Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty TNHH Chế tạo Kim loại Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Sản xuất Container Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty TNHH Thương mại Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfc8f4dbfdf35fc43986a3aee28efd0cb0b3eb752613d171eeb52b61c0caf672",
+          "object_name": "Công ty CP Phát triển Chăn nuôi Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "2d1e7b37e87f7152bbe7e2ed799893131885769f2ed0756a5cb56be444c9290f",
+          "object_name": "Công ty TNHH Thức ăn Chăn nuôi Hòa Phát Hưng Yên",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "2d1e7b37e87f7152bbe7e2ed799893131885769f2ed0756a5cb56be444c9290f",
+          "object_name": "Công ty TNHH Gia cầm Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "2d1e7b37e87f7152bbe7e2ed799893131885769f2ed0756a5cb56be444c9290f",
+          "object_name": "Công ty CP Xây dựng và Phát triển Đô thị Hòa Phát",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "2d1e7b37e87f7152bbe7e2ed799893131885769f2ed0756a5cb56be444c9290f",
+          "object_name": "Công ty CP Phát triển Bất động sản Hòa Phát Sài Gòn",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "2d1e7b37e87f7152bbe7e2ed799893131885769f2ed0756a5cb56be444c9290f",
+          "object_name": "Công ty CP Phát triển Bất động sản Hòa Phát Hà Nội",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "2d1e7b37e87f7152bbe7e2ed799893131885769f2ed0756a5cb56be444c9290f",
+          "object_name": "Công ty TNHH Đầu tư phát triển Thành phố mới",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "industrial-materials",
+      "dry_run": true,
+      "duplicate_row_count": 19,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_BOARD_MEMBER": 9,
+        "HAS_EXECUTIVE": 3,
+        "HAS_SUBSIDIARY": 92
+      },
+      "raw_extracted_row_count": 123,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "HPG"
+    },
+    {
+      "candidate_row_count": 13,
+      "candidate_samples": [
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Đào Hữu Kha",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Đào Hữu Huyền",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Đào Hữu Duy Anh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Nguyễn Quốc Trung",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Phạm Duy Tùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Phạm Văn Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Lưu Bách Đạt",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Bà Nguyễn Thị Thu Hà",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Lưu Bách Đạt",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Đào Hữu Duy Anh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Phùng Trọng Tú",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Phạm Duy Tùng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "684720d169e68d54b43820c4d66f180440d987d9e062714440f14098ff564adc",
+          "object_name": "Ông Phạm Văn Hùng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "chemicals",
+      "dry_run": true,
+      "duplicate_row_count": 0,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_BOARD_MEMBER": 8,
+        "HAS_EXECUTIVE": 5
+      },
+      "raw_extracted_row_count": 13,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "DGC"
+    },
+    {
+      "candidate_row_count": 53,
+      "candidate_samples": [
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Nguyễn Hạnh Phúc",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Bà Mai Kiều Liên",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Lee Meng Tat",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Bà Đặng Thị Thu Hà",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Lê Thành Liêm",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Michael Chye Hin Fah",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Đỗ Lê Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Alain Xavier Cany",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Bà Tiêu Yến Trinh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Hoàng Ngọc Thạch",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Bà Mai Kiều Liên",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Bà Bùi Thị Hương",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Lê Thành Liêm",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Nguyễn Quang Trí",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Lê Hoàng Minh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Nguyễn Quốc Khánh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bfb7d2a56bcd35aa8099876d5d2d5f274a4cf1b5207b299c7efbf26f7c7174a9",
+          "object_name": "Ông Đoàn Quốc Khánh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Ông Nguyễn Hạnh Phúc",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Bà Mai Kiều Liên",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Bà Đặng Thị Thu Hà",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Ông Lê Thành Liêm",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Ông Michael Chye Hin Fah",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Ông Đỗ Lê Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Ông Alain Xavier Cany",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "37380031f6f8bedd5f52ff2daa2e31b805aecb8cbb2c37669e86d8d464175876",
+          "object_name": "Bà Tiêu Yến Trinh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "consumer-staples",
+      "dry_run": true,
+      "duplicate_row_count": 0,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_BOARD_MEMBER": 32,
+        "HAS_EXECUTIVE": 21
+      },
+      "raw_extracted_row_count": 53,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "VNM"
+    },
+    {
+      "candidate_row_count": 63,
+      "candidate_samples": [
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Bia Sài Gòn - Miền Tây",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Nước Giải Khát Chương Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Bia Sài Gòn - Quảng Ngãi",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Rượu Bình Tây",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Bia, Rượu Sài Gòn - Đồng Xuân",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Bia Sài Gòn - Nghệ Tĩnh",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Bia Sài Gòn - Sông Lam",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Bia Sài Gòn - Hà Nội",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty TNHH Một Thành viên Thương mại Bia Sài Gòn",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Thương mại Bia Sài Gòn Miền Bắc",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Thương mại Bia Sài Gòn Bắc Trung Bộ",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Thương mại Bia Sài Gòn Trung tâm",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "59af487458b8c8028b4e5e469231c983875a5411b37bb75986fde68835d18bec",
+          "object_name": "Công ty Cổ phần Thương mại Bia Sài Gòn Miền Trung",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Koh Poh Tiong",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Pramoad Phornprapha",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Nguyễn Tiến Vy",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Michael Chye Hin Fah",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Bà Trần Kim Nga",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Lê Thanh Tuấn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Bà Ngô Minh Châu",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Tan Teck Chuan Lester",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Koo Liang Kwee",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Ng Kuan Ngee Melvyn",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Ông Lee Chio Lim Larry",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "aa412b3c915e6cbff3dac6a31426c54257b4dbc4b2274fd2d0dff31a7784f840",
+          "object_name": "Bà Lim Pei Chi Patsy",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "beverages",
+      "dry_run": true,
+      "duplicate_row_count": 18,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 23,
+        "HAS_BOARD_MEMBER": 7,
+        "HAS_EXECUTIVE": 5,
+        "HAS_SUBSIDIARY": 28
+      },
+      "raw_extracted_row_count": 81,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "SAB"
+    },
+    {
+      "candidate_row_count": 0,
+      "candidate_samples": [],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "consumer-discretionary",
+      "dry_run": true,
+      "duplicate_row_count": 0,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {},
+      "raw_extracted_row_count": 0,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "PNJ"
+    },
+    {
+      "candidate_row_count": 121,
+      "candidate_samples": [
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Alain Xavier Cany",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Huỳnh Thanh Hải",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Nguyễn Ngọc Thái Bình",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Bà Hsu Hai Yeh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Mark Andrew Hutchinson",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Đỗ Lê Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Bà Nguyễn Thị Mai Thanh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Lê Nguyễn Minh Quang",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Huỳnh Thanh Hải",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Nguyễn Ngọc Thái Bình",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "06326f2a6934e3cfac5297c29bc4ca02cc9c2ccc9d27c283da39607d6383dac1",
+          "object_name": "Ông Nguyễn Quang Quyền",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(1) Công ty Cổ phần Dịch vụ & Kỹ thuật Cơ điện lạnh R.E.E",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(2) Công ty Cổ phần Điện máy R.E.E",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(3) Công ty TNHH Thương mại & Dịch vụ RMC (Thuyết minh số 4)",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(4) Công ty TNHH Sản xuất và Dịch vụ REEPRO",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(5) Công ty TNHH Bất động sản REE",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(6) Công ty Cổ phần Bất động sản Song Mai",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(7) Công ty Cổ phần Bất động sản Tân Hải",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(8) Công ty Cổ phần Bất động sản Song Long",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(9) Công ty Cổ phần Bất động sản REE New City",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(10) Công ty TNHH Quản lý và Khai thác Bất động sản R.E.E",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(11) Công ty TNHH Năng lượng REE",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(12) Công ty Cổ phần Thủy điện Thác Bà",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "0989693794e318c5446cf55f399ef289b52646a083656eded128249df42e6ad6",
+          "object_name": "(13) Công ty Cổ phần Thủy điện Vĩnh Sơn – Sông Hinh",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "df081df1b24deab6fd2b06a46df01b74ca7f315677c86f7edacd1a9ca1ed9864",
+          "object_name": "Công ty Cổ phần Thủy điện Thác Mơ",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "utilities-infrastructure",
+      "dry_run": true,
+      "duplicate_row_count": 75,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 38,
+        "HAS_BOARD_MEMBER": 12,
+        "HAS_EXECUTIVE": 9,
+        "HAS_SUBSIDIARY": 62
+      },
+      "raw_extracted_row_count": 196,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "REE"
+    },
+    {
+      "candidate_row_count": 95,
+      "candidate_samples": [
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Đỗ Văn Nhân",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Chu Đức Khang",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Nguyễn Thanh Bình",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Bà Bùi Thị Thu Hương",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Bà Nguyễn Minh Nguyệt",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Vũ Ninh",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Shinya Hosoi",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Nguyễn Văn Hùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Lâm Đình Dụ",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "92260ae84334b25fb72eea1400ec06fc084ad0f1b37701067b4012a36068224b",
+          "object_name": "Ông Nguyễn Thái Sơn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "09ad5ed01bc210236e4acc1b38c3fd1f1a90c59c0ec5db42dff5ac2d18f9ed5c",
+          "object_name": "Ông Nguyễn Thanh Bình",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "09ad5ed01bc210236e4acc1b38c3fd1f1a90c59c0ec5db42dff5ac2d18f9ed5c",
+          "object_name": "Ông Phạm Quốc Long",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "09ad5ed01bc210236e4acc1b38c3fd1f1a90c59c0ec5db42dff5ac2d18f9ed5c",
+          "object_name": "Ông Nguyễn Thế Dũng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "09ad5ed01bc210236e4acc1b38c3fd1f1a90c59c0ec5db42dff5ac2d18f9ed5c",
+          "object_name": "Ông Đỗ Công Khanh",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty Cổ phần Cảng Nam Đình Vũ",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty Cổ phần ICD Nam Hải",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty Cổ phần Cảng Quốc tế Gemadept – Dung Quất",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty TNHH Cảng Phước Long",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty Cổ phần Dịch vụ Vận tải Trường Thọ ⁽ⁱ⁾",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty TNHH Thiết bị và Dịch vụ Hàng hải Thái Bình Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty TNHH ISS – Gemadept",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty TNHH MTV Vận tải Hàng hải Thái Bình Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty TNHH MTV Công nghiệp Cao su Thái Bình Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty Cổ phần Hòn Ngọc Thái Bình Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "eaa1a55649b722a4f448e0af9e0021125ba0fa0e51915bcc3368773db3478e63",
+          "object_name": "Công ty Cổ phần Hoa Sen Thái Bình Dương",
+          "predicate": "HAS_SUBSIDIARY",
+          "reporting_period_end": "2024-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "logistics",
+      "dry_run": true,
+      "duplicate_row_count": 45,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_BOARD_MEMBER": 21,
+        "HAS_EXECUTIVE": 8,
+        "HAS_SUBSIDIARY": 66
+      },
+      "raw_extracted_row_count": 140,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "GMD"
+    },
+    {
+      "candidate_row_count": 5,
+      "candidate_samples": [
+        {
+          "chunk_id": "ceba81326d486af373baa42d2125eedfdd56354e57e57d6f69a431a5686cc6ec",
+          "object_name": "Tại ngày 31 tháng 12 năm 2023",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "ceba81326d486af373baa42d2125eedfdd56354e57e57d6f69a431a5686cc6ec",
+          "object_name": "Lãi từ công ty liên kết",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "ceba81326d486af373baa42d2125eedfdd56354e57e57d6f69a431a5686cc6ec",
+          "object_name": "Tại ngày 31 tháng 12 năm 2024",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "de54e7f629234f8e1836e49b25e436d0cd856a330c00d70c7383d7862e6e0396",
+          "object_name": "Lãi từ công ty liên kết",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "de54e7f629234f8e1836e49b25e436d0cd856a330c00d70c7383d7862e6e0396",
+          "object_name": "Thoái vốn đầu tư vào công ty liên kết trong năm",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "seafood-export",
+      "dry_run": true,
+      "duplicate_row_count": 5,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 5
+      },
+      "raw_extracted_row_count": 10,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "VHC"
+    },
+    {
+      "candidate_row_count": 58,
+      "candidate_samples": [
+        {
+          "chunk_id": "bab70e68e48e908b07325bff8ba7345166ff674b112052f83d6740eb1ea7f450",
+          "object_name": "BJ-PVD",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bab70e68e48e908b07325bff8ba7345166ff674b112052f83d6740eb1ea7f450",
+          "object_name": "PVD-Expro",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bab70e68e48e908b07325bff8ba7345166ff674b112052f83d6740eb1ea7f450",
+          "object_name": "PVD Tubulars",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bab70e68e48e908b07325bff8ba7345166ff674b112052f83d6740eb1ea7f450",
+          "object_name": "PVD-Baker Hughes",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bab70e68e48e908b07325bff8ba7345166ff674b112052f83d6740eb1ea7f450",
+          "object_name": "Vietubes",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "bab70e68e48e908b07325bff8ba7345166ff674b112052f83d6740eb1ea7f450",
+          "object_name": "PVD-OSI",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Mai Thế Toàn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Nguyễn Xuân Cường",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Nguyễn Thế Sơn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Vũ Thụy Tường",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Đoàn Đắc Tùng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Trần Văn Hoạt",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Phạm Xuân Sơn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Nguyễn Văn Toàn",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Văn Đức Tờng",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Hoàng Xuân Quốc",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Nguyễn Xuân Cường",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Hồ Vũ Hải",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Đỗ Danh Rạng",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Nguyễn Công Đoàn",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Đinh Quang Nhựt",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "fb9a7a8e5366dc2adf0b17bfac10933d22acf4651e67f8f80d8cb8ec69a41e49",
+          "object_name": "Ông Nguyễn Đình Dương",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "88ae4dbd4c774931b2a763966682bccc0ae5b24544cc4be3341668fda6241836",
+          "object_name": "PVD Offshore",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "88ae4dbd4c774931b2a763966682bccc0ae5b24544cc4be3341668fda6241836",
+          "object_name": "PVD Well",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "88ae4dbd4c774931b2a763966682bccc0ae5b24544cc4be3341668fda6241836",
+          "object_name": "PVD Logging",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2025-12-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "oilfield-services",
+      "dry_run": true,
+      "duplicate_row_count": 74,
+      "identity_warnings": [
+        "inconsistent_tax_code"
+      ],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 20,
+        "HAS_BOARD_MEMBER": 18,
+        "HAS_EXECUTIVE": 12,
+        "HAS_SUBSIDIARY": 8
+      },
+      "raw_extracted_row_count": 132,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "PVD"
+    },
+    {
+      "candidate_row_count": 46,
+      "candidate_samples": [
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Sakchai Patiparnpreechavud",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Chaowalit Treejak",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Nguyễn Hoàng Ngân",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Krit Bunnag",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Poramate Larnroongroj",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Bà Nguyễn Thị Minh Giang",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Chaowalit Treejak",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Nguyễn Thanh Quan",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Nguyễn Thanh Hải",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Asada Boonsrirat",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "55f1c8976023a662e2705521299a4245b88015f646c9b41f026404cbb3f1a8a4",
+          "object_name": "Ông Phùng Hữu Luận",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "c5a8300009155286b456f7a1292225224405cbb7255dea82c2c60c61fa6089ba",
+          "object_name": "\\\\ S \\ G D Z Z",
+          "predicate": "HAS_ASSOCIATE",
+          "reporting_period_end": "2024-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Sakchai Patiparnpreechavud",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Nguyễn Hoàng Ngân",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Chaowalit Treejak",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Krit Bunnag",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Bà Nguyễn Thị Minh Giang",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Chatri Eamsobhana",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Niwat Athiwattananont",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Chaowalit Treejak",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Nguyễn Thanh Quan",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Asada Boonsrirat",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "190782a11333307c10f4b41050465b3023bb84e36e11740bb9b710d7bbd8b5de",
+          "object_name": "Ông Phùng Hữu Luận",
+          "predicate": "HAS_EXECUTIVE",
+          "reporting_period_end": "2025-12-31"
+        },
+        {
+          "chunk_id": "bc3bcb3fad216d09d2f03d22b106093c824aa5ab71047c95c51fee85d89429a7",
+          "object_name": "Ông Sakchai Patiparnpreechavud",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        },
+        {
+          "chunk_id": "bc3bcb3fad216d09d2f03d22b106093c824aa5ab71047c95c51fee85d89429a7",
+          "object_name": "Ông Nguyễn Hoàng Ngân",
+          "predicate": "HAS_BOARD_MEMBER",
+          "reporting_period_end": "2026-03-31"
+        }
+      ],
+      "chat_serving_enabled": false,
+      "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+      "diversification_bucket": "construction-materials",
+      "dry_run": true,
+      "duplicate_row_count": 0,
+      "identity_warnings": [],
+      "persisted_candidate_count": 0,
+      "predicate_counts": {
+        "HAS_ASSOCIATE": 1,
+        "HAS_BOARD_MEMBER": 17,
+        "HAS_EXECUTIVE": 14,
+        "HAS_SUBSIDIARY": 14
+      },
+      "raw_extracted_row_count": 46,
+      "schema": "ai-knowledge-graph-staging-result/v1",
+      "ticker": "BMP"
+    }
+  ],
+  "company_count": 15,
+  "corpus_id": "vn-financial-reports-r2-combined-wave2-20260813-v3",
+  "dry_run": true,
+  "extraction_error_count": 0,
+  "extraction_errors": [],
+  "persisted_candidate_count": 0,
+  "pilot_id": "r3-diversified-pilot-20260903",
+  "schema": "ai-knowledge-graph-pilot-staging-result/v1"
+}

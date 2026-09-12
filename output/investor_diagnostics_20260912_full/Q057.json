@@ -1,0 +1,110 @@
+{
+  "id": "Q057",
+  "question": "Các công ty con nào của VIC có dòng tiền âm nhưng vẫn nhận tài trợ vốn đáng kể từ tập đoàn?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-57",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:32.365402+00:00"
+    }
+  ],
+  "request": {
+    "text": "Các công ty con nào của VIC có dòng tiền âm nhưng vẫn nhận tài trợ vốn đáng kể từ tập đoàn?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-57"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"42f41459-51c5-4414-ae75-bba7ca55aef0\", \"conversation_id\": \"8faa5427-cbf8-4309-a55e-b239ee3529dc\", \"input_text\": \"C\\u00e1c c\\u00f4ng ty con n\\u00e0o c\\u1ee7a VIC c\\u00f3 d\\u00f2ng ti\\u1ec1n \\u00e2m nh\\u01b0ng v\\u1eabn nh\\u1eadn t\\u00e0i tr\\u1ee3 v\\u1ed1n \\u0111\\u00e1ng k\\u1ec3 t\\u1eeb t\\u1eadp \\u0111o\\u00e0n?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/42f41459-51c5-4414-ae75-bba7ca55aef0/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "42f41459-51c5-4414-ae75-bba7ca55aef0",
+      "conversation_id": "8faa5427-cbf8-4309-a55e-b239ee3529dc",
+      "input_text": "Các công ty con nào của VIC có dòng tiền âm nhưng vẫn nhận tài trợ vốn đáng kể từ tập đoàn?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/42f41459-51c5-4414-ae75-bba7ca55aef0/events"
+    }
+  },
+  "turn_id": "42f41459-51c5-4414-ae75-bba7ca55aef0",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 281
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"42f41459-51c5-4414-ae75-bba7ca55aef0\", \"conversation_id\": \"8faa5427-cbf8-4309-a55e-b239ee3529dc\", \"input_text\": \"C\\u00e1c c\\u00f4ng ty con n\\u00e0o c\\u1ee7a VIC c\\u00f3 d\\u00f2ng ti\\u1ec1n \\u00e2m nh\\u01b0ng v\\u1eabn nh\\u1eadn t\\u00e0i tr\\u1ee3 v\\u1ed1n \\u0111\\u00e1ng k\\u1ec3 t\\u1eeb t\\u1eadp \\u0111o\\u00e0n?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"exact\"], \"confidence\": 0.85, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"qualitative_no_evidence\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng ph\\u00f9 h\\u1ee3p trong c\\u00e1c BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/42f41459-51c5-4414-ae75-bba7ca55aef0/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "42f41459-51c5-4414-ae75-bba7ca55aef0",
+      "conversation_id": "8faa5427-cbf8-4309-a55e-b239ee3529dc",
+      "input_text": "Các công ty con nào của VIC có dòng tiền âm nhưng vẫn nhận tài trợ vốn đáng kể từ tập đoàn?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "confidence": 0.85,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "qualitative_no_evidence",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/42f41459-51c5-4414-ae75-bba7ca55aef0/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 406
+}

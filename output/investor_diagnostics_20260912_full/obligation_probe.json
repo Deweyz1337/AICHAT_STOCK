@@ -1,0 +1,84 @@
+[
+  {
+    "id": "Q001",
+    "applicable": false,
+    "obligation": {
+      "metric_keys": [],
+      "facets": [],
+      "required_concepts": [],
+      "operation": "lookup",
+      "requested_period": null,
+      "requested_period_from": null,
+      "requested_period_to": null,
+      "requested_scope": null,
+      "qualitative_concept": null,
+      "completeness_required": false
+    }
+  },
+  {
+    "id": "Q002",
+    "applicable": false,
+    "obligation": {
+      "metric_keys": [],
+      "facets": [],
+      "required_concepts": [],
+      "operation": "lookup",
+      "requested_period": "2025-12-31",
+      "requested_period_from": null,
+      "requested_period_to": null,
+      "requested_scope": null,
+      "qualitative_concept": null,
+      "completeness_required": false
+    }
+  },
+  {
+    "id": "Q005",
+    "applicable": false,
+    "obligation": {
+      "metric_keys": [],
+      "facets": [],
+      "required_concepts": [],
+      "operation": "lookup",
+      "requested_period": "2026-03-31",
+      "requested_period_from": null,
+      "requested_period_to": null,
+      "requested_scope": null,
+      "qualitative_concept": null,
+      "completeness_required": false
+    }
+  },
+  {
+    "id": "Q009",
+    "applicable": false,
+    "obligation": {
+      "metric_keys": [],
+      "facets": [],
+      "required_concepts": [],
+      "operation": "lookup",
+      "requested_period": null,
+      "requested_period_from": null,
+      "requested_period_to": null,
+      "requested_scope": null,
+      "qualitative_concept": null,
+      "completeness_required": false
+    }
+  },
+  {
+    "id": "Q019",
+    "applicable": true,
+    "obligation": {
+      "metric_keys": [
+        "trade_receivables"
+      ],
+      "facets": [],
+      "required_concepts": [],
+      "operation": "lookup",
+      "requested_period": null,
+      "requested_period_from": null,
+      "requested_period_to": null,
+      "requested_scope": null,
+      "qualitative_concept": null,
+      "completeness_required": false
+    }
+  }
+]

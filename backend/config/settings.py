@@ -467,6 +467,35 @@ AI_CHAT_LOG_HMAC_KEY = os.getenv("AI_CHAT_LOG_HMAC_KEY", "").strip()
 AI_CHAT_CONVERSATION_PAGE_MAX = int(os.getenv("AI_CHAT_CONVERSATION_PAGE_MAX", "100"))
 AI_CHAT_HISTORY_PAGE_MAX = int(os.getenv("AI_CHAT_HISTORY_PAGE_MAX", "200"))
 AI_CHAT_PAGE_OFFSET_MAX = int(os.getenv("AI_CHAT_PAGE_OFFSET_MAX", "10000"))
+# Optional semantic compiler for chatbot routing (Option B). These settings are
+# intentionally separate from AI_LLM_* used by TradingAgents.
+AI_CHAT_SEMANTIC_PLANNER_ENABLED = os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_ENABLED", "false"
+).lower() in ("1", "true", "yes", "on")
+AI_CHAT_SEMANTIC_PLANNER_MODE = os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_MODE", "shadow"
+).strip().lower()
+AI_CHAT_SEMANTIC_PLANNER_BASE_URL = os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_BASE_URL", ""
+).strip()
+AI_CHAT_SEMANTIC_PLANNER_API_KEY = os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_API_KEY", ""
+).strip()
+AI_CHAT_SEMANTIC_PLANNER_MODEL = os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_MODEL", "oc/deepseek-v4-flash-free"
+).strip()
+AI_CHAT_SEMANTIC_PLANNER_TIMEOUT_SEC = float(os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_TIMEOUT_SEC", "30"
+))
+AI_CHAT_SEMANTIC_PLANNER_MAX_OUTPUT_TOKENS = int(os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_MAX_OUTPUT_TOKENS", "2048"
+))
+AI_CHAT_SEMANTIC_PLANNER_REASONING_EFFORT = os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_REASONING_EFFORT", ""
+).strip().lower()
+AI_CHAT_SEMANTIC_PLANNER_MIN_CONFIDENCE = float(os.getenv(
+    "AI_CHAT_SEMANTIC_PLANNER_MIN_CONFIDENCE", "0.75"
+))
 AI_CHAT_R2_ALLOWED_PLANS = tuple(
     item.strip()
     for item in os.getenv("AI_CHAT_R2_ALLOWED_PLANS", "premium,enterprise,internal").split(",")

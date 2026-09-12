@@ -1,0 +1,117 @@
+{
+  "id": "Q077",
+  "question": "HPG có lợi nhuận tăng chủ yếu do giá bán, sản lượng, biên gộp hay giảm chi phí tài chính?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-77",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:32.132348+00:00"
+    }
+  ],
+  "request": {
+    "text": "HPG có lợi nhuận tăng chủ yếu do giá bán, sản lượng, biên gộp hay giảm chi phí tài chính?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-77"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"d723facf-47fb-4bac-b79f-bdf0312c6617\", \"conversation_id\": \"245f0a94-47f7-40fb-b390-437c104b08c7\", \"input_text\": \"HPG c\\u00f3 l\\u1ee3i nhu\\u1eadn t\\u0103ng ch\\u1ee7 y\\u1ebfu do gi\\u00e1 b\\u00e1n, s\\u1ea3n l\\u01b0\\u1ee3ng, bi\\u00ean g\\u1ed9p hay gi\\u1ea3m chi ph\\u00ed t\\u00e0i ch\\u00ednh?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/d723facf-47fb-4bac-b79f-bdf0312c6617/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "d723facf-47fb-4bac-b79f-bdf0312c6617",
+      "conversation_id": "245f0a94-47f7-40fb-b390-437c104b08c7",
+      "input_text": "HPG có lợi nhuận tăng chủ yếu do giá bán, sản lượng, biên gộp hay giảm chi phí tài chính?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/d723facf-47fb-4bac-b79f-bdf0312c6617/events"
+    }
+  },
+  "turn_id": "d723facf-47fb-4bac-b79f-bdf0312c6617",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 610
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"d723facf-47fb-4bac-b79f-bdf0312c6617\", \"conversation_id\": \"245f0a94-47f7-40fb-b390-437c104b08c7\", \"input_text\": \"HPG c\\u00f3 l\\u1ee3i nhu\\u1eadn t\\u0103ng ch\\u1ee7 y\\u1ebfu do gi\\u00e1 b\\u00e1n, s\\u1ea3n l\\u01b0\\u1ee3ng, bi\\u00ean g\\u1ed9p hay gi\\u1ea3m chi ph\\u00ed t\\u00e0i ch\\u00ednh?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\", \"unknown\"], \"confidence\": 0.5, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_covered\", \"r1_insufficient_document_fallback\"], \"fallback_from\": {\"state\": \"insufficient\", \"degradation\": \"insufficient_data\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_covered\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_insufficient_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R1\"]}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/d723facf-47fb-4bac-b79f-bdf0312c6617/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "d723facf-47fb-4bac-b79f-bdf0312c6617",
+      "conversation_id": "245f0a94-47f7-40fb-b390-437c104b08c7",
+      "input_text": "HPG có lợi nhuận tăng chủ yếu do giá bán, sản lượng, biên gộp hay giảm chi phí tài chính?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact",
+            "unknown"
+          ],
+          "confidence": 0.5,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered",
+            "r1_insufficient_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "insufficient",
+            "degradation": "insufficient_data",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_insufficient_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ]
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/d723facf-47fb-4bac-b79f-bdf0312c6617/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 703
+}

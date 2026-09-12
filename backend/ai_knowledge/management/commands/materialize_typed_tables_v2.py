@@ -22,6 +22,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--tenant-key", default="public")
         parser.add_argument("--corpus-id", required=True)
+        parser.add_argument("--ticker")
         parser.add_argument("--batch-size", type=int, default=250)
         parser.add_argument("--limit", type=int)
         parser.add_argument("--dry-run", action="store_true")
@@ -42,6 +43,10 @@ class Command(BaseCommand):
             )
             .order_by("version_id", "ordinal")
         )
+        if options.get("ticker"):
+            queryset = queryset.filter(
+                version__document__ticker=str(options["ticker"]).upper()
+            )
         if options.get("limit"):
             queryset = queryset[: max(1, int(options["limit"]))]
 
@@ -153,6 +158,7 @@ class Command(BaseCommand):
             "schema": "typed-table-v2-backfill/v1",
             "tenant_key": options["tenant_key"],
             "corpus_id": options["corpus_id"],
+            "ticker": str(options.get("ticker") or "").upper() or None,
             "dry_run": bool(options["dry_run"]),
             "processed_chunk_count": processed,
             "typed_table_count": len(parsed_by_identity),

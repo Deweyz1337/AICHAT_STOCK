@@ -1,0 +1,110 @@
+{
+  "id": "Q056",
+  "question": "VIC đang bảo lãnh nghĩa vụ tài chính cho những công ty con nào? Giá trị bao nhiêu?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-56",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:29.414828+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC đang bảo lãnh nghĩa vụ tài chính cho những công ty con nào? Giá trị bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-56"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"71d4f08b-6b7f-4623-b873-d65a4e9a7860\", \"conversation_id\": \"87d1556d-167d-47df-be15-769cf93f2358\", \"input_text\": \"VIC \\u0111ang b\\u1ea3o l\\u00e3nh ngh\\u0129a v\\u1ee5 t\\u00e0i ch\\u00ednh cho nh\\u1eefng c\\u00f4ng ty con n\\u00e0o? Gi\\u00e1 tr\\u1ecb bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/71d4f08b-6b7f-4623-b873-d65a4e9a7860/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "71d4f08b-6b7f-4623-b873-d65a4e9a7860",
+      "conversation_id": "87d1556d-167d-47df-be15-769cf93f2358",
+      "input_text": "VIC đang bảo lãnh nghĩa vụ tài chính cho những công ty con nào? Giá trị bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/71d4f08b-6b7f-4623-b873-d65a4e9a7860/events"
+    }
+  },
+  "turn_id": "71d4f08b-6b7f-4623-b873-d65a4e9a7860",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 422
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"71d4f08b-6b7f-4623-b873-d65a4e9a7860\", \"conversation_id\": \"87d1556d-167d-47df-be15-769cf93f2358\", \"input_text\": \"VIC \\u0111ang b\\u1ea3o l\\u00e3nh ngh\\u0129a v\\u1ee5 t\\u00e0i ch\\u00ednh cho nh\\u1eefng c\\u00f4ng ty con n\\u00e0o? Gi\\u00e1 tr\\u1ecb bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"exact\"], \"confidence\": 0.85, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"qualitative_no_evidence\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng ph\\u00f9 h\\u1ee3p trong c\\u00e1c BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/71d4f08b-6b7f-4623-b873-d65a4e9a7860/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "71d4f08b-6b7f-4623-b873-d65a4e9a7860",
+      "conversation_id": "87d1556d-167d-47df-be15-769cf93f2358",
+      "input_text": "VIC đang bảo lãnh nghĩa vụ tài chính cho những công ty con nào? Giá trị bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "confidence": 0.85,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "qualitative_no_evidence",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/71d4f08b-6b7f-4623-b873-d65a4e9a7860/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 531
+}

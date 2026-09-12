@@ -1,0 +1,14 @@
+{
+  "total_questions": 1,
+  "recorded": 1,
+  "execution": {
+    "completed": 1
+  },
+  "answer_states": {
+    "full": 1
+  },
+  "degradations": {
+    "None": 1
+  },
+  "financial_truth": "not_graded"
+}

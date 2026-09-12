@@ -1,0 +1,67 @@
+{
+  "runs": {
+    "D1": {
+      "turns": 98,
+      "cases": 98,
+      "states": {
+        "full": 8,
+        "insufficient": 28,
+        "clarify": 20,
+        "out_of_scope": 22,
+        "partial": 10,
+        "review_required": 10
+      },
+      "answered_with_evidence": 18,
+      "full_with_evidence": 8,
+      "full_without_qualified_route": 7
+    },
+    "D2": {
+      "turns": 53,
+      "cases": 50,
+      "states": {
+        "insufficient": 40,
+        "out_of_scope": 5,
+        "partial": 2,
+        "review_required": 4,
+        "clarify": 1,
+        "full": 1
+      },
+      "answered_with_evidence": 3,
+      "full_with_evidence": 1,
+      "full_without_qualified_route": 1
+    }
+  },
+  "total_turns": 151,
+  "total_cases": 148,
+  "states": {
+    "full": 9,
+    "insufficient": 68,
+    "clarify": 21,
+    "out_of_scope": 27,
+    "partial": 12,
+    "review_required": 14
+  },
+  "degradations": {
+    "None": 9,
+    "operand_has_no_eligible_coordinate": 6,
+    "insufficient_data": 35,
+    "multiple_material_coordinates": 21,
+    "unsupported_concept": 4,
+    "missing_entity": 23,
+    "semantic_validation_partial": 3,
+    "qualitative_no_evidence": 8,
+    "partial_structured_block": 8,
+    "dash_is_ambiguous_zero_or_missing": 14,
+    "no_eligible_cells": 10,
+    "semantic_validation_failed": 6,
+    "metric_mismatch": 2,
+    "incomplete_set": 1,
+    "maximum_missing_operand": 1
+  },
+  "attempted_routes": {
+    "R1+R2": 35,
+    "R2": 84,
+    "R1": 32
+  },
+  "not_financial_truth_grading": true
+}

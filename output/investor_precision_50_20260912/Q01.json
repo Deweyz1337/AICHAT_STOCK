@@ -1,0 +1,129 @@
+{
+  "id": "Q01",
+  "case_id": "Q01",
+  "question": "Tiền và các khoản tương đương tiền của VNM tại ngày 31/12/2025 là bao nhiêu? Trả đúng chỉ tiêu này, không cộng thêm tiền gửi hoặc khoản đầu tư tài chính nằm ngoài chỉ tiêu.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-1",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:54:59.985484+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tiền và các khoản tương đương tiền của VNM tại ngày 31/12/2025 là bao nhiêu? Trả đúng chỉ tiêu này, không cộng thêm tiền gửi hoặc khoản đầu tư tài chính nằm ngoài chỉ tiêu.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-1"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a\", \"conversation_id\": \"48702026-831b-4267-af3e-02059c7be5dc\", \"input_text\": \"Ti\\u1ec1n v\\u00e0 c\\u00e1c kho\\u1ea3n t\\u01b0\\u01a1ng \\u0111\\u01b0\\u01a1ng ti\\u1ec1n c\\u1ee7a VNM t\\u1ea1i ng\\u00e0y 31/12/2025 l\\u00e0 bao nhi\\u00eau? Tr\\u1ea3 \\u0111\\u00fang ch\\u1ec9 ti\\u00eau n\\u00e0y, kh\\u00f4ng c\\u1ed9ng th\\u00eam ti\\u1ec1n g\\u1eedi ho\\u1eb7c kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 t\\u00e0i ch\\u00ednh n\\u1eb1m ngo\\u00e0i ch\\u1ec9 ti\\u00eau.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a",
+      "conversation_id": "48702026-831b-4267-af3e-02059c7be5dc",
+      "input_text": "Tiền và các khoản tương đương tiền của VNM tại ngày 31/12/2025 là bao nhiêu? Trả đúng chỉ tiêu này, không cộng thêm tiền gửi hoặc khoản đầu tư tài chính nằm ngoài chỉ tiêu.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a/events"
+    }
+  },
+  "turn_id": "110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 328
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a\", \"conversation_id\": \"48702026-831b-4267-af3e-02059c7be5dc\", \"input_text\": \"Ti\\u1ec1n v\\u00e0 c\\u00e1c kho\\u1ea3n t\\u01b0\\u01a1ng \\u0111\\u01b0\\u01a1ng ti\\u1ec1n c\\u1ee7a VNM t\\u1ea1i ng\\u00e0y 31/12/2025 l\\u00e0 bao nhi\\u00eau? Tr\\u1ea3 \\u0111\\u00fang ch\\u1ec9 ti\\u00eau n\\u00e0y, kh\\u00f4ng c\\u1ed9ng th\\u00eam ti\\u1ec1n g\\u1eedi ho\\u1eb7c kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 t\\u00e0i ch\\u00ednh n\\u1eb1m ngo\\u00e0i ch\\u1ec9 ti\\u00eau.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": false, \"version\": \"answer-obligation-validator/v2\", \"failures\": [\"metric_mismatch\"], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [\"cash_and_equivalents\"], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [\"cash_and_equivalents\"], \"required_concepts\": [], \"completeness_required\": false}, \"coverage_qualified_routes\": []}, \"degradation\": \"semantic_validation_failed\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ebft qu\\u1ea3 truy xu\\u1ea5t \\u0111\\u00e3 b\\u1ecb b\\u1ed9 ki\\u1ec3m tra nghi\\u1ec7p v\\u1ee5 P0 lo\\u1ea1i b\\u1ecf v\\u00ec b\\u1eb1ng ch\\u1ee9ng kh\\u00f4ng kh\\u1edbp ch\\u1ec9 ti\\u00eau \\u0111\\u01b0\\u1ee3c h\\u1ecfi. Ch\\u01b0a c\\u00f3 b\\u1eb1ng ch\\u1ee9ng \\u0111\\u00fang v\\u00e0 \\u0111\\u1ee7 \\u0111\\u1ec3 tr\\u1ea3 l\\u1eddi y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a",
+      "conversation_id": "48702026-831b-4267-af3e-02059c7be5dc",
+      "input_text": "Tiền và các khoản tương đương tiền của VNM tại ngày 31/12/2025 là bao nhiêu? Trả đúng chỉ tiêu này, không cộng thêm tiền gửi hoặc khoản đầu tư tài chính nằm ngoài chỉ tiêu.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": false,
+            "version": "answer-obligation-validator/v2",
+            "failures": [
+              "metric_mismatch"
+            ],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [
+              "cash_and_equivalents"
+            ],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [
+              "cash_and_equivalents"
+            ],
+            "required_concepts": [],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "semantic_validation_failed",
+        "capability_id": "document_explanation",
+        "text": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 468
+}

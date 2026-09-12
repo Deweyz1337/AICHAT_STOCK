@@ -1,0 +1,111 @@
+{
+  "id": "Q45",
+  "case_id": "Q45",
+  "question": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+  "conversation_group": "context_41_45",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-45",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:06.999515+00:00"
+    }
+  ],
+  "request": {
+    "text": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-45",
+    "conversation_id": "e6e1cc33-7369-41e3-a020-6b8a776e761e"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"a4222e2b-64fb-41b3-8dba-5d34172a857a\", \"conversation_id\": \"e6e1cc33-7369-41e3-a020-6b8a776e761e\", \"input_text\": \"Quy \\u0111\\u1ed5i k\\u1ebft qu\\u1ea3 \\u0111\\u00f3 sang tri\\u1ec7u \\u0111\\u1ed3ng v\\u00e0 cho t\\u00f4i s\\u1ed1 g\\u1ed1c c\\u00f9ng \\u0111\\u01a1n v\\u1ecb tr\\u01b0\\u1edbc quy \\u0111\\u1ed5i.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a4222e2b-64fb-41b3-8dba-5d34172a857a/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "a4222e2b-64fb-41b3-8dba-5d34172a857a",
+      "conversation_id": "e6e1cc33-7369-41e3-a020-6b8a776e761e",
+      "input_text": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a4222e2b-64fb-41b3-8dba-5d34172a857a/events"
+    }
+  },
+  "turn_id": "a4222e2b-64fb-41b3-8dba-5d34172a857a",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 140
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"a4222e2b-64fb-41b3-8dba-5d34172a857a\", \"conversation_id\": \"e6e1cc33-7369-41e3-a020-6b8a776e761e\", \"input_text\": \"Quy \\u0111\\u1ed5i k\\u1ebft qu\\u1ea3 \\u0111\\u00f3 sang tri\\u1ec7u \\u0111\\u1ed3ng v\\u00e0 cho t\\u00f4i s\\u1ed1 g\\u1ed1c c\\u00f9ng \\u0111\\u01a1n v\\u1ecb tr\\u01b0\\u1edbc quy \\u0111\\u1ed5i.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a4222e2b-64fb-41b3-8dba-5d34172a857a/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "a4222e2b-64fb-41b3-8dba-5d34172a857a",
+      "conversation_id": "e6e1cc33-7369-41e3-a020-6b8a776e761e",
+      "input_text": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a4222e2b-64fb-41b3-8dba-5d34172a857a/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 265
+}

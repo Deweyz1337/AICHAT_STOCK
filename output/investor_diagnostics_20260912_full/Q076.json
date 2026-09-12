@@ -1,0 +1,174 @@
+{
+  "id": "Q076",
+  "question": "Khoản lợi nhuận nào của MSN trong 2025 đến từ công ty liên kết thay vì công ty con?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-76",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:28.881204+00:00"
+    }
+  ],
+  "request": {
+    "text": "Khoản lợi nhuận nào của MSN trong 2025 đến từ công ty liên kết thay vì công ty con?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-76"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"2f6f3748-9d76-4338-936b-3c10b12173eb\", \"conversation_id\": \"91b5e176-9cc4-48b6-90cd-f0d296e9ef31\", \"input_text\": \"Kho\\u1ea3n l\\u1ee3i nhu\\u1eadn n\\u00e0o c\\u1ee7a MSN trong 2025 \\u0111\\u1ebfn t\\u1eeb c\\u00f4ng ty li\\u00ean k\\u1ebft thay v\\u00ec c\\u00f4ng ty con?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2f6f3748-9d76-4338-936b-3c10b12173eb/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "2f6f3748-9d76-4338-936b-3c10b12173eb",
+      "conversation_id": "91b5e176-9cc4-48b6-90cd-f0d296e9ef31",
+      "input_text": "Khoản lợi nhuận nào của MSN trong 2025 đến từ công ty liên kết thay vì công ty con?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2f6f3748-9d76-4338-936b-3c10b12173eb/events"
+    }
+  },
+  "turn_id": "2f6f3748-9d76-4338-936b-3c10b12173eb",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kỳ báo cáo 2025-12-31: Biến động các khoản đầu tư vào các công ty liên kết trong năm như sau:\\n\\n| | Techcombank Triệu VND | Cholimex Triệu VND | Vissan Triệu VND | Tổng Triệu VND |\\n| --- | --- | --- | --- | --- |\\n| Số dư đầu năm | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\\n| Phần lợi nhuận phát sinh trong năm của các công ty liên kết | 4.997.100 | 82.957 | - | 5.080.057 |\\n| Phần chia liên quan đến các thay đổi khác trong vốn chủ sở hữu trong năm (Thuyết minh 22) | 1.231.807 | - | - | 1.231.807 |\\n| Cổ tức đã công bố | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\\n| Khác | (333.403) | - | - | (333.403) |\\n| **Số dư cuối năm** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 344
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"2f6f3748-9d76-4338-936b-3c10b12173eb\", \"conversation_id\": \"91b5e176-9cc4-48b6-90cd-f0d296e9ef31\", \"input_text\": \"Kho\\u1ea3n l\\u1ee3i nhu\\u1eadn n\\u00e0o c\\u1ee7a MSN trong 2025 \\u0111\\u1ebfn t\\u1eeb c\\u00f4ng ty li\\u00ean k\\u1ebft thay v\\u00ec c\\u00f4ng ty con?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"quote\": \"Bi\\u1ebfn \\u0111\\u1ed9ng c\\u00e1c kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 v\\u00e0o c\\u00e1c c\\u00f4ng ty li\\u00ean k\\u1ebft trong n\\u0103m nh\\u01b0 sau:\\n\\n| | Techcombank Tri\\u1ec7u VND | Cholimex Tri\\u1ec7u VND | Vissan Tri\\u1ec7u VND | T\\u1ed5ng Tri\\u1ec7u VND |\\n| --- | --- | --- | --- | --- |\\n| S\\u1ed1 d\\u01b0 \\u0111\\u1ea7u n\\u0103m | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\\n| Ph\\u1ea7n l\\u1ee3i nhu\\u1eadn ph\\u00e1t sinh trong n\\u0103m c\\u1ee7a c\\u00e1c c\\u00f4ng ty li\\u00ean k\\u1ebft | 4.997.100 | 82.957 | - | 5.080.057 |\\n| Ph\\u1ea7n chia li\\u00ean quan \\u0111\\u1ebfn c\\u00e1c thay \\u0111\\u1ed5i kh\\u00e1c trong v\\u1ed1n ch\\u1ee7 s\\u1edf h\\u1eefu trong n\\u0103m (Thuy\\u1ebft minh 22) | 1.231.807 | - | - | 1.231.807 |\\n| C\\u1ed5 t\\u1ee9c \\u0111\\u00e3 c\\u00f4ng b\\u1ed1 | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\\n| Kh\\u00e1c | (333.403) | - | - | (333.403) |\\n| **S\\u1ed1 d\\u01b0 cu\\u1ed1i n\\u0103m** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |\", \"ticker\": \"MSN\", \"page_end\": 57, \"concept_id\": \"associates\", \"page_start\": 57, \"evidence_ids\": [\"qualitative:associates:d19559e509195c9fd4e059d0bfd8823157688db58d043f2af4abac93cd12f9ec\"], \"document_version_id\": \"sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad\", \"verification_status\": \"verified\"}], \"routing\": {\"closed\": false, \"coverage\": [\"none\", \"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 0.85, \"structured\": true, \"value_rows\": 1, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"document_intent\": \"associates\", \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [], \"required_concepts\": [\"associates\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"partial_structured_block\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ef3 b\\u00e1o c\\u00e1o 2025-12-31: Bi\\u1ebfn \\u0111\\u1ed9ng c\\u00e1c kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 v\\u00e0o c\\u00e1c c\\u00f4ng ty li\\u00ean k\\u1ebft trong n\\u0103m nh\\u01b0 sau:\\n\\n| | Techcombank Tri\\u1ec7u VND | Cholimex Tri\\u1ec7u VND | Vissan Tri\\u1ec7u VND | T\\u1ed5ng Tri\\u1ec7u VND |\\n| --- | --- | --- | --- | --- |\\n| S\\u1ed1 d\\u01b0 \\u0111\\u1ea7u n\\u0103m | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\\n| Ph\\u1ea7n l\\u1ee3i nhu\\u1eadn ph\\u00e1t sinh trong n\\u0103m c\\u1ee7a c\\u00e1c c\\u00f4ng ty li\\u00ean k\\u1ebft | 4.997.100 | 82.957 | - | 5.080.057 |\\n| Ph\\u1ea7n chia li\\u00ean quan \\u0111\\u1ebfn c\\u00e1c thay \\u0111\\u1ed5i kh\\u00e1c trong v\\u1ed1n ch\\u1ee7 s\\u1edf h\\u1eefu trong n\\u0103m (Thuy\\u1ebft minh 22) | 1.231.807 | - | - | 1.231.807 |\\n| C\\u1ed5 t\\u1ee9c \\u0111\\u00e3 c\\u00f4ng b\\u1ed1 | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\\n| Kh\\u00e1c | (333.403) | - | - | (333.403) |\\n| **S\\u1ed1 d\\u01b0 cu\\u1ed1i n\\u0103m** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"qualitative:associates:d19559e509195c9fd4e059d0bfd8823157688db58d043f2af4abac93cd12f9ec\", \"source_type\": \"document_chunk\", \"source_ref\": \"d19559e509195c9fd4e059d0bfd8823157688db58d043f2af4abac93cd12f9ec\", \"claim_scope\": \"associates\", \"metadata\": {\"quote\": \"Bi\\u1ebfn \\u0111\\u1ed9ng c\\u00e1c kho\\u1ea3n \\u0111\\u1ea7u t\\u01b0 v\\u00e0o c\\u00e1c c\\u00f4ng ty li\\u00ean k\\u1ebft trong n\\u0103m nh\\u01b0 sau:\\n\\n| | Techcombank Tri\\u1ec7u VND | Cholimex Tri\\u1ec7u VND | Vissan Tri\\u1ec7u VND | T\\u1ed5ng Tri\\u1ec7u VND |\\n| --- | --- | --- | --- | --- |\\n| S\\u1ed1 d\\u01b0 \\u0111\\u1ea7u n\\u0103m | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\\n| Ph\\u1ea7n l\\u1ee3i nhu\\u1eadn ph\\u00e1t sinh trong n\\u0103m c\\u1ee7a c\\u00e1c c\\u00f4ng ty li\\u00ean k\\u1ebft | 4.997.100 | 82.957 | - | 5.080.057 |\\n| Ph\\u1ea7n chia li\\u00ean quan \\u0111\\u1ebfn c\\u00e1c thay \\u0111\\u1ed5i kh\\u00e1c trong v\\u1ed1n ch\\u1ee7 s\\u1edf h\\u1eefu trong n\\u0103m (Thuy\\u1ebft minh 22) | 1.231.807 | - | - | 1.231.807 |\\n| C\\u1ed5 t\\u1ee9c \\u0111\\u00e3 c\\u00f4ng b\\u1ed1 | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\\n| Kh\\u00e1c | (333.403) | - | - | (333.403) |\\n| **S\\u1ed1 d\\u01b0 cu\\u1ed1i n\\u0103m** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |\", \"scope\": \"consolidated\", \"ticker\": \"MSN\", \"page_end\": 57, \"extractor\": \"qualitative-extractive/v1\", \"concept_id\": \"associates\", \"offset_end\": 1407, \"page_start\": 57, \"period_end\": \"2025-12-31\", \"source_uri\": \"urn:sha256:bbfc5bce5bebe3d278ef8620fcee206038ad60603c33e20fca092760c64c2893\", \"report_type\": \"annual_audited_financial_statement\", \"source_file\": \"MSN_BCTC_HN_2025_KT.pdf\", \"audit_status\": null, \"offset_start\": 726, \"section_path\": \"12 C\\u00c1C KHO\\u1ea2N \\u0110\\u1ea6U T\\u01af T\\u00c0I CH\\u00cdNH (ti\\u1ebfp theo)\", \"document_version_id\": \"sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad\"}}], \"events_url\": \"/api/v2/ai/chat/turns/2f6f3748-9d76-4338-936b-3c10b12173eb/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "2f6f3748-9d76-4338-936b-3c10b12173eb",
+      "conversation_id": "91b5e176-9cc4-48b6-90cd-f0d296e9ef31",
+      "input_text": "Khoản lợi nhuận nào của MSN trong 2025 đến từ công ty liên kết thay vì công ty con?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "quote": "Biến động các khoản đầu tư vào các công ty liên kết trong năm như sau:\n\n| | Techcombank Triệu VND | Cholimex Triệu VND | Vissan Triệu VND | Tổng Triệu VND |\n| --- | --- | --- | --- | --- |\n| Số dư đầu năm | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\n| Phần lợi nhuận phát sinh trong năm của các công ty liên kết | 4.997.100 | 82.957 | - | 5.080.057 |\n| Phần chia liên quan đến các thay đổi khác trong vốn chủ sở hữu trong năm (Thuyết minh 22) | 1.231.807 | - | - | 1.231.807 |\n| Cổ tức đã công bố | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\n| Khác | (333.403) | - | - | (333.403) |\n| **Số dư cuối năm** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |",
+            "ticker": "MSN",
+            "page_end": 57,
+            "concept_id": "associates",
+            "page_start": 57,
+            "evidence_ids": [
+              "qualitative:associates:d19559e509195c9fd4e059d0bfd8823157688db58d043f2af4abac93cd12f9ec"
+            ],
+            "document_version_id": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 0.85,
+          "structured": true,
+          "value_rows": 1,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "document_intent": "associates",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "associates"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "partial_structured_block",
+        "capability_id": "document_explanation",
+        "text": "Kỳ báo cáo 2025-12-31: Biến động các khoản đầu tư vào các công ty liên kết trong năm như sau:\n\n| | Techcombank Triệu VND | Cholimex Triệu VND | Vissan Triệu VND | Tổng Triệu VND |\n| --- | --- | --- | --- | --- |\n| Số dư đầu năm | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\n| Phần lợi nhuận phát sinh trong năm của các công ty liên kết | 4.997.100 | 82.957 | - | 5.080.057 |\n| Phần chia liên quan đến các thay đổi khác trong vốn chủ sở hữu trong năm (Thuyết minh 22) | 1.231.807 | - | - | 1.231.807 |\n| Cổ tức đã công bố | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\n| Khác | (333.403) | - | - | (333.403) |\n| **Số dư cuối năm** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "qualitative:associates:d19559e509195c9fd4e059d0bfd8823157688db58d043f2af4abac93cd12f9ec",
+          "source_type": "document_chunk",
+          "source_ref": "d19559e509195c9fd4e059d0bfd8823157688db58d043f2af4abac93cd12f9ec",
+          "claim_scope": "associates",
+          "metadata": {
+            "quote": "Biến động các khoản đầu tư vào các công ty liên kết trong năm như sau:\n\n| | Techcombank Triệu VND | Cholimex Triệu VND | Vissan Triệu VND | Tổng Triệu VND |\n| --- | --- | --- | --- | --- |\n| Số dư đầu năm | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\n| Phần lợi nhuận phát sinh trong năm của các công ty liên kết | 4.997.100 | 82.957 | - | 5.080.057 |\n| Phần chia liên quan đến các thay đổi khác trong vốn chủ sở hữu trong năm (Thuyết minh 22) | 1.231.807 | - | - | 1.231.807 |\n| Cổ tức đã công bố | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\n| Khác | (333.403) | - | - | (333.403) |\n| **Số dư cuối năm** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |",
+            "scope": "consolidated",
+            "ticker": "MSN",
+            "page_end": 57,
+            "extractor": "qualitative-extractive/v1",
+            "concept_id": "associates",
+            "offset_end": 1407,
+            "page_start": 57,
+            "period_end": "2025-12-31",
+            "source_uri": "urn:sha256:bbfc5bce5bebe3d278ef8620fcee206038ad60603c33e20fca092760c64c2893",
+            "report_type": "annual_audited_financial_statement",
+            "source_file": "MSN_BCTC_HN_2025_KT.pdf",
+            "audit_status": null,
+            "offset_start": 726,
+            "section_path": "12 CÁC KHOẢN ĐẦU TƯ TÀI CHÍNH (tiếp theo)",
+            "document_version_id": "sha256:103e0e4441e4b5df3cce0f25007cad5b045174e1488c35c345a271466cc7e4ad"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/2f6f3748-9d76-4338-936b-3c10b12173eb/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 516
+}

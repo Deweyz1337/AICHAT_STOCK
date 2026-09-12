@@ -1,0 +1,433 @@
+{
+  "schema": "ai-chat-r3-live-eval/v1",
+  "run_id": "20260907T101611",
+  "base_url": "http://127.0.0.1:8001",
+  "catalog": "evaluation\\question_catalogs\\r3_release_smoke_20260907_vi.jsonl",
+  "summary": {
+    "case_count": 2,
+    "completed_count": 2,
+    "answered_count": 2,
+    "answered_with_evidence_count": 2,
+    "expected_route_match_count": 2,
+    "expected_route_qualified_count": 2,
+    "expected_route_answered_count": 2,
+    "states": {
+      "full": 2
+    },
+    "selected_route_sets": {
+      "R3": 1,
+      "R2": 1
+    },
+    "coverage_qualified_route_sets": {
+      "R3+R2": 1,
+      "R2": 1
+    },
+    "answering_route_sets": {
+      "R3": 1,
+      "R2": 1
+    },
+    "degradations": {
+      "None": 2
+    },
+    "semantic_planner_statuses": {
+      "fallback_error": 2
+    },
+    "semantic_planner_error_types": {
+      "request_error": 2
+    },
+    "semantic_obligation_kinds": {},
+    "semantic_input_tokens": 0,
+    "semantic_output_tokens": 0,
+    "warning": "Route/evidence checks are diagnostics. Financial truth and completeness still require source-grounded gold review."
+  },
+  "cases": [
+    {
+      "id": "R3-SMOKE-001",
+      "question": "Hội đồng quản trị của FPT tại ngày 31/12/2025 gồm những ai?",
+      "expected_route": "R3",
+      "expected_outcome": "answer_if_verified",
+      "as_of": "2025-12-31",
+      "result": {
+        "turn_id": "99e9427a-e13e-4cbb-b0af-11522d952b86",
+        "conversation_id": "073b84c2-70ac-4321-813e-89b458a5ba54",
+        "status": "completed",
+        "capability_id": "relationship_graph",
+        "answer_state": "full",
+        "degradation": null,
+        "answer_text": "Hội đồng quản trị của FPT tại 2025-12-31:\n- Bà Trần Thị Hồng Lĩnh — Ủy viên\n- Ông Bùi Quang Ngọc — Phó chủ tịch\n- Ông Đỗ Cao Bảo — Ủy viên\n- Ông Hampapur Rangadore Binod — Ủy viên\n- Ông Hiroshi Yokotsuka — Ủy viên\n- Ông Jean Charles Belliol — Ủy viên\n- Ông Trương Gia Bình — Chủ tịch",
+        "evidence": [
+          {
+            "evidence_id": "218ad941-40aa-44bf-b9d2-8d85254de3c6",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "09fb2dc8-71f7-48b6-86b4-abfdf39c211b",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "218ad941-40aa-44bf-b9d2-8d85254de3c6",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "09fb2dc8-71f7-48b6-86b4-abfdf39c211b",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "dc21fd08d65eebd0551f3044c5e1fd85789fb793d20de40303d6fe0f3e9194dc",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          },
+          {
+            "evidence_id": "a60e68ee-d88a-4b24-b9ee-2daa6ac5c768",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "09507596-d467-4886-835c-63182bd834c4",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "a60e68ee-d88a-4b24-b9ee-2daa6ac5c768",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "09507596-d467-4886-835c-63182bd834c4",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "467e0e6ddf68ebfad70ec7ce1e66c1cacc6f85e05430b11662e32573e8d42504",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          },
+          {
+            "evidence_id": "f4b0ccd4-e4e5-437d-b86c-4c000b49ccbc",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "cb56340f-a7c8-4e45-b027-ea2fc8a6a5c8",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "f4b0ccd4-e4e5-437d-b86c-4c000b49ccbc",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "cb56340f-a7c8-4e45-b027-ea2fc8a6a5c8",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "4d91d073e74d669ff7f5a6e67b367d8e79ec058bd9c5a3945fb56d93cf686df7",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          },
+          {
+            "evidence_id": "c1be1497-e873-4372-8202-70c2e2501694",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "1175d82d-d453-4d0e-b88c-a2846dc8884d",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "c1be1497-e873-4372-8202-70c2e2501694",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "1175d82d-d453-4d0e-b88c-a2846dc8884d",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "eaccc970c88c2771e798c548062f41adbbfab06b21ac80dc1e6eb98efd12bb11",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          },
+          {
+            "evidence_id": "026775b0-2f3c-426a-b4a7-bbdab8b66785",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "19a420cb-71a1-498a-bd69-fe25348e9df4",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "026775b0-2f3c-426a-b4a7-bbdab8b66785",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "19a420cb-71a1-498a-bd69-fe25348e9df4",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "d0a6cee765c06bb08ddbe29579cc2098fcccc9d137394847bd6b6ee840f4a5f5",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          },
+          {
+            "evidence_id": "39e4a158-f619-412a-8913-25c474aaa6fd",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "7e404336-e089-4a84-acdd-9d3eefd6f578",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "39e4a158-f619-412a-8913-25c474aaa6fd",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "7e404336-e089-4a84-acdd-9d3eefd6f578",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "6b01d510d8288c946a0d5a257c585deee80c1082c08c8330024ae9b4ce298ecc",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          },
+          {
+            "evidence_id": "2abdf24a-673f-42ba-9960-c0a282172b24",
+            "source_type": "graph_relation",
+            "source_ref": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233",
+            "claim_scope": "17bff544-5b18-476f-9318-a839bba20ffa",
+            "metadata": {
+              "chunk_id": "cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f",
+              "page_end": 4,
+              "predicate": "HAS_BOARD_MEMBER",
+              "page_start": 4,
+              "period_end": "2025-12-31",
+              "release_id": "r3-fpt-initial-20260905-v1",
+              "evidence_id": "2abdf24a-673f-42ba-9960-c0a282172b24",
+              "known_as_of": "2026-03-19T16:59:59+00:00",
+              "relation_id": "17bff544-5b18-476f-9318-a839bba20ffa",
+              "source_locator": "chunk:cd5881341f8a6888b1cac60ac2676a5a9bec6204fd1ea5b106a98b219473f73f;page:4-4",
+              "evidence_sha256": "38c0ea9678352085483ced24d9cc5b8b7dc8a38fb6f7bb3a68871b0aa41a7f16",
+              "document_version_id": "sha256:584a25843202200d8491624f3becedcec8d80f35f338fc4835ee5255cb44e233"
+            }
+          }
+        ],
+        "routing": {
+          "complete": true,
+          "coverage": [
+            "exact",
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_covered",
+            "relationship_document_fallback_covered"
+          ],
+          "selected_routes": [
+            "R3"
+          ],
+          "answering_routes": [
+            "R3"
+          ],
+          "attempted_routes": [
+            "R3"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R3",
+              "reason_code": "graph_relation_covered",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "shadow",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "graph_release_ids": [
+            "r3-fpt-initial-20260905-v1"
+          ],
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "list",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [
+              "chairman"
+            ],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "board_of_directors"
+            ],
+            "completeness_required": true
+          },
+          "coverage_qualified_routes": [
+            "R3",
+            "R2"
+          ]
+        },
+        "selected_routes": [
+          "R3"
+        ],
+        "attempted_routes": [
+          "R3"
+        ],
+        "coverage_qualified_routes": [
+          "R3",
+          "R2"
+        ],
+        "answering_routes": [
+          "R3"
+        ],
+        "error": null,
+        "events_status": 200,
+        "elapsed_ms": 1417,
+        "checks": {
+          "transport_completed": true,
+          "evidence_bound_if_answered": true,
+          "expected_route_attempted": true,
+          "expected_route_qualified": true,
+          "expected_route_answered": true,
+          "expected_route_match": true
+        }
+      }
+    },
+    {
+      "id": "R3-SMOKE-002",
+      "question": "Hội đồng quản trị của FRT tại ngày 31/03/2026 gồm những ai?",
+      "expected_route": "R2",
+      "expected_outcome": "document_fallback_until_graph_reviewed",
+      "as_of": "2026-03-31",
+      "result": {
+        "turn_id": "5a2138dd-2e73-45a3-97e3-2747429301ad",
+        "conversation_id": "0927f368-c0b6-482a-b52c-b9b0bbb4a5b6",
+        "status": "completed",
+        "capability_id": "document_explanation",
+        "answer_state": "full",
+        "degradation": null,
+        "answer_text": "Kỳ báo cáo 2026-03-31: **Hội đồng Quản trị**\n\n* Bà Nguyễn Bạch Điệp - Chủ tịch\n* Bà Trịnh Hoa Giang - Thành viên\n* Ông Lê Hồng Việt - Thành viên\n* Ông Hoàng Trung Kiên - Thành viên\n* Ông Nguyễn Đắc Việt Dũng - Thành viên",
+        "evidence": [
+          {
+            "evidence_id": "qualitative:board_of_directors:94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+            "source_type": "document_chunk",
+            "source_ref": "94b962e5439abdbf0ec0928b50c8712163139971542e5eb6e6fc9011815feb49",
+            "claim_scope": "board_of_directors",
+            "metadata": {
+              "quote": "**Hội đồng Quản trị**\n\n* Bà Nguyễn Bạch Điệp - Chủ tịch\n* Bà Trịnh Hoa Giang - Thành viên\n* Ông Lê Hồng Việt - Thành viên\n* Ông Hoàng Trung Kiên - Thành viên\n* Ông Nguyễn Đắc Việt Dũng - Thành viên",
+              "scope": "consolidated",
+              "ticker": "FRT",
+              "page_end": 4,
+              "extractor": "qualitative-extractive/v1",
+              "concept_id": "board_of_directors",
+              "offset_end": 747,
+              "page_start": 4,
+              "period_end": "2026-03-31",
+              "source_uri": "urn:sha256:df1b442e39e378a7de9c5906dbe9533cc529dbab7a354eb61112705c04e34160",
+              "report_type": "quarterly_financial_statement",
+              "source_file": "FRT_BCTC_HN_Q1_2026.pdf",
+              "audit_status": null,
+              "offset_start": 550,
+              "section_path": "BÁO CÁO CỦA BAN TỔNG GIÁM ĐỐC",
+              "document_version_id": "sha256:3a873fd6eab413d066ab2f4f1817b28a5f67c96823bf3a72405b04f04bc12bbc"
+            }
+          }
+        ],
+        "routing": {
+          "closed": true,
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 0.85,
+          "structured": true,
+          "value_rows": 0,
+          "anchor_kind": "bullet",
+          "member_rows": 5,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "document_intent": "board_of_directors",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "shadow",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "list",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [
+              "chairman"
+            ],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "board_of_directors"
+            ],
+            "completeness_required": true
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "selected_routes": [
+          "R2"
+        ],
+        "attempted_routes": [
+          "R2"
+        ],
+        "coverage_qualified_routes": [
+          "R2"
+        ],
+        "answering_routes": [
+          "R2"
+        ],
+        "error": null,
+        "events_status": 200,
+        "elapsed_ms": 543,
+        "checks": {
+          "transport_completed": true,
+          "evidence_bound_if_answered": true,
+          "expected_route_attempted": true,
+          "expected_route_qualified": true,
+          "expected_route_answered": true,
+          "expected_route_match": true
+        }
+      }
+    }
+  ]
+}

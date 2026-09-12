@@ -1,0 +1,183 @@
+{
+  "id": "Q002",
+  "question": "Khối lượng giao dịch của khách hang tại SSI trong năm 2025 là bao nhiêu?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-2",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:46:46.547387+00:00"
+    }
+  ],
+  "request": {
+    "text": "Khối lượng giao dịch của khách hang tại SSI trong năm 2025 là bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-2"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"a30660d8-0780-4057-b965-0e65eed21ab1\", \"conversation_id\": \"bff85423-9330-498c-8cca-68af6fd99429\", \"input_text\": \"Kh\\u1ed1i l\\u01b0\\u1ee3ng giao d\\u1ecbch c\\u1ee7a kh\\u00e1ch hang t\\u1ea1i SSI trong n\\u0103m 2025 l\\u00e0 bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a30660d8-0780-4057-b965-0e65eed21ab1/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "a30660d8-0780-4057-b965-0e65eed21ab1",
+      "conversation_id": "bff85423-9330-498c-8cca-68af6fd99429",
+      "input_text": "Khối lượng giao dịch của khách hang tại SSI trong năm 2025 là bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a30660d8-0780-4057-b965-0e65eed21ab1/events"
+    }
+  },
+  "turn_id": "a30660d8-0780-4057-b965-0e65eed21ab1",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — - *Khác: 974.970.900 VND (2025-12-31; consolidated) [claim:ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 906
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"a30660d8-0780-4057-b965-0e65eed21ab1\", \"conversation_id\": \"bff85423-9330-498c-8cca-68af6fd99429\", \"input_text\": \"Kh\\u1ed1i l\\u01b0\\u1ee3ng giao d\\u1ecbch c\\u1ee7a kh\\u00e1ch hang t\\u1ea1i SSI trong n\\u0103m 2025 l\\u00e0 bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"974970900\", \"period\": \"2025-12-31\", \"status\": \"accepted\", \"subject\": \"- *Kh\\u00e1c\", \"claim_id\": \"ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9\", \"predicate\": \"value\", \"claim_type\": \"observed\", \"evidence_ids\": [\"ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9:5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34\"], \"execution_trace_id\": \"ba312a03a9eba694c4130f028bac4779e89a36fb02eb43fffaa88efdf0e8ff4f\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 - *Kh\\u00e1c: 974.970.900 VND (2025-12-31; consolidated) [claim:ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9:5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb:cffd27f65b157d41f89b6415fa0fc8f1a361a31b22bce111c90792c275cc9639:line:24\", \"claim_scope\": \"ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2025-12-31\", \"ticker\": \"SSI\", \"cell_id\": \"5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34\", \"page_end\": 54, \"position\": \"closing\", \"row_path\": [\"- *Kh\\u00e1c\"], \"table_id\": \"cffd27f65b157d41f89b6415fa0fc8f1a361a31b22bce111c90792c275cc9639\", \"operation\": \"point_lookup\", \"page_start\": 54, \"column_path\": [\"S\\u1ed1 cu\\u1ed1i n\\u0103m\"], \"report_type\": \"\", \"source_line\": 24, \"table_title\": \"10. T\\u00c0I S\\u1ea2N NG\\u1eaeN H\\u1ea0N KH\\u00c1C\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb:page:54:lines:13-25\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"ba312a03a9eba694c4130f028bac4779e89a36fb02eb43fffaa88efdf0e8ff4f\", \"document_version_id\": \"sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/a30660d8-0780-4057-b965-0e65eed21ab1/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "a30660d8-0780-4057-b965-0e65eed21ab1",
+      "conversation_id": "bff85423-9330-498c-8cca-68af6fd99429",
+      "input_text": "Khối lượng giao dịch của khách hang tại SSI trong năm 2025 là bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "974970900",
+            "period": "2025-12-31",
+            "status": "accepted",
+            "subject": "- *Khác",
+            "claim_id": "ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9:5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34"
+            ],
+            "execution_trace_id": "ba312a03a9eba694c4130f028bac4779e89a36fb02eb43fffaa88efdf0e8ff4f",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — - *Khác: 974.970.900 VND (2025-12-31; consolidated) [claim:ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9:5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb:cffd27f65b157d41f89b6415fa0fc8f1a361a31b22bce111c90792c275cc9639:line:24",
+          "claim_scope": "ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2025-12-31",
+            "ticker": "SSI",
+            "cell_id": "5e850872fe064971a3502896a6cf0eb2cc05c53a0e83db69f1c398954a2a3a34",
+            "page_end": 54,
+            "position": "closing",
+            "row_path": [
+              "- *Khác"
+            ],
+            "table_id": "cffd27f65b157d41f89b6415fa0fc8f1a361a31b22bce111c90792c275cc9639",
+            "operation": "point_lookup",
+            "page_start": 54,
+            "column_path": [
+              "Số cuối năm"
+            ],
+            "report_type": "",
+            "source_line": 24,
+            "table_title": "10. TÀI SẢN NGẮN HẠN KHÁC",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb:page:54:lines:13-25",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "ba312a03a9eba694c4130f028bac4779e89a36fb02eb43fffaa88efdf0e8ff4f",
+            "document_version_id": "sha256:0273f083722fa27c0c1cafcb886dbdf323f9bd0a9e50a293f4c2941808394dcb",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/a30660d8-0780-4057-b965-0e65eed21ab1/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 1031
+}

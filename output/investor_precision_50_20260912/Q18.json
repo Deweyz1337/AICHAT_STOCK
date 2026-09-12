@@ -1,0 +1,113 @@
+{
+  "id": "Q18",
+  "case_id": "Q18",
+  "question": "Trong báo cáo lưu chuyển tiền tệ năm 2025 của PNJ, lấy số của ba chỉ tiêu: tiền chi để mua sắm, xây dựng tài sản cố định và tài sản dài hạn khác; tiền chi trả nợ gốc vay; cổ tức, lợi nhuận đã trả cho chủ sở hữu. Giữ nguyên dấu và cách thể hiện số âm trong nguồn.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-18",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:49.352886+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trong báo cáo lưu chuyển tiền tệ năm 2025 của PNJ, lấy số của ba chỉ tiêu: tiền chi để mua sắm, xây dựng tài sản cố định và tài sản dài hạn khác; tiền chi trả nợ gốc vay; cổ tức, lợi nhuận đã trả cho chủ sở hữu. Giữ nguyên dấu và cách thể hiện số âm trong nguồn.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-18"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"2c301a59-901e-4a41-9652-958ed0693d51\", \"conversation_id\": \"56f711c5-93f4-45fd-8587-e7357d60b2fa\", \"input_text\": \"Trong b\\u00e1o c\\u00e1o l\\u01b0u chuy\\u1ec3n ti\\u1ec1n t\\u1ec7 n\\u0103m 2025 c\\u1ee7a PNJ, l\\u1ea5y s\\u1ed1 c\\u1ee7a ba ch\\u1ec9 ti\\u00eau: ti\\u1ec1n chi \\u0111\\u1ec3 mua s\\u1eafm, x\\u00e2y d\\u1ef1ng t\\u00e0i s\\u1ea3n c\\u1ed1 \\u0111\\u1ecbnh v\\u00e0 t\\u00e0i s\\u1ea3n d\\u00e0i h\\u1ea1n kh\\u00e1c; ti\\u1ec1n chi tr\\u1ea3 n\\u1ee3 g\\u1ed1c vay; c\\u1ed5 t\\u1ee9c, l\\u1ee3i nhu\\u1eadn \\u0111\\u00e3 tr\\u1ea3 cho ch\\u1ee7 s\\u1edf h\\u1eefu. Gi\\u1eef nguy\\u00ean d\\u1ea5u v\\u00e0 c\\u00e1ch th\\u1ec3 hi\\u1ec7n s\\u1ed1 \\u00e2m trong ngu\\u1ed3n.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2c301a59-901e-4a41-9652-958ed0693d51/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "2c301a59-901e-4a41-9652-958ed0693d51",
+      "conversation_id": "56f711c5-93f4-45fd-8587-e7357d60b2fa",
+      "input_text": "Trong báo cáo lưu chuyển tiền tệ năm 2025 của PNJ, lấy số của ba chỉ tiêu: tiền chi để mua sắm, xây dựng tài sản cố định và tài sản dài hạn khác; tiền chi trả nợ gốc vay; cổ tức, lợi nhuận đã trả cho chủ sở hữu. Giữ nguyên dấu và cách thể hiện số âm trong nguồn.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2c301a59-901e-4a41-9652-958ed0693d51/events"
+    }
+  },
+  "turn_id": "2c301a59-901e-4a41-9652-958ed0693d51",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 141
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"2c301a59-901e-4a41-9652-958ed0693d51\", \"conversation_id\": \"56f711c5-93f4-45fd-8587-e7357d60b2fa\", \"input_text\": \"Trong b\\u00e1o c\\u00e1o l\\u01b0u chuy\\u1ec3n ti\\u1ec1n t\\u1ec7 n\\u0103m 2025 c\\u1ee7a PNJ, l\\u1ea5y s\\u1ed1 c\\u1ee7a ba ch\\u1ec9 ti\\u00eau: ti\\u1ec1n chi \\u0111\\u1ec3 mua s\\u1eafm, x\\u00e2y d\\u1ef1ng t\\u00e0i s\\u1ea3n c\\u1ed1 \\u0111\\u1ecbnh v\\u00e0 t\\u00e0i s\\u1ea3n d\\u00e0i h\\u1ea1n kh\\u00e1c; ti\\u1ec1n chi tr\\u1ea3 n\\u1ee3 g\\u1ed1c vay; c\\u1ed5 t\\u1ee9c, l\\u1ee3i nhu\\u1eadn \\u0111\\u00e3 tr\\u1ea3 cho ch\\u1ee7 s\\u1edf h\\u1eefu. Gi\\u1eef nguy\\u00ean d\\u1ea5u v\\u00e0 c\\u00e1ch th\\u1ec3 hi\\u1ec7n s\\u1ed1 \\u00e2m trong ngu\\u1ed3n.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\", \"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_capability_coverage\", \"document_coordinate_coverage\"], \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R1\", \"reason_code\": \"structured_capability_coverage\", \"obligation_id\": \"corporate-action-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R1\"]}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2c301a59-901e-4a41-9652-958ed0693d51/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "2c301a59-901e-4a41-9652-958ed0693d51",
+      "conversation_id": "56f711c5-93f4-45fd-8587-e7357d60b2fa",
+      "input_text": "Trong báo cáo lưu chuyển tiền tệ năm 2025 của PNJ, lấy số của ba chỉ tiêu: tiền chi để mua sắm, xây dựng tài sản cố định và tài sản dài hạn khác; tiền chi trả nợ gốc vay; cổ tức, lợi nhuận đã trả cho chủ sở hữu. Giữ nguyên dấu và cách thể hiện số âm trong nguồn.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact",
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_capability_coverage",
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_capability_coverage",
+              "obligation_id": "corporate-action-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ]
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2c301a59-901e-4a41-9652-958ed0693d51/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 266
+}

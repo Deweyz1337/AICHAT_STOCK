@@ -1,0 +1,123 @@
+{
+  "id": "Q053",
+  "question": "VHM hiện có bao nhiêu tiền người mua trả trước? Những dự án nào đóng góp lớn nhất?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-53",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:19.691526+00:00"
+    }
+  ],
+  "request": {
+    "text": "VHM hiện có bao nhiêu tiền người mua trả trước? Những dự án nào đóng góp lớn nhất?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-53"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"b498d538-77e9-46b2-a016-fbe249e325d1\", \"conversation_id\": \"76b0bb36-61bc-4551-ab67-4504ddb18157\", \"input_text\": \"VHM hi\\u1ec7n c\\u00f3 bao nhi\\u00eau ti\\u1ec1n ng\\u01b0\\u1eddi mua tr\\u1ea3 tr\\u01b0\\u1edbc? Nh\\u1eefng d\\u1ef1 \\u00e1n n\\u00e0o \\u0111\\u00f3ng g\\u00f3p l\\u1edbn nh\\u1ea5t?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b498d538-77e9-46b2-a016-fbe249e325d1/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "b498d538-77e9-46b2-a016-fbe249e325d1",
+      "conversation_id": "76b0bb36-61bc-4551-ab67-4504ddb18157",
+      "input_text": "VHM hiện có bao nhiêu tiền người mua trả trước? Những dự án nào đóng góp lớn nhất?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b498d538-77e9-46b2-a016-fbe249e325d1/events"
+    }
+  },
+  "turn_id": "b498d538-77e9-46b2-a016-fbe249e325d1",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 719
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"b498d538-77e9-46b2-a016-fbe249e325d1\", \"conversation_id\": \"76b0bb36-61bc-4551-ab67-4504ddb18157\", \"input_text\": \"VHM hi\\u1ec7n c\\u00f3 bao nhi\\u00eau ti\\u1ec1n ng\\u01b0\\u1eddi mua tr\\u1ea3 tr\\u01b0\\u1edbc? Nh\\u1eefng d\\u1ef1 \\u00e1n n\\u00e0o \\u0111\\u00f3ng g\\u00f3p l\\u1edbn nh\\u1ea5t?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/b498d538-77e9-46b2-a016-fbe249e325d1/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "b498d538-77e9-46b2-a016-fbe249e325d1",
+      "conversation_id": "76b0bb36-61bc-4551-ab67-4504ddb18157",
+      "input_text": "VHM hiện có bao nhiêu tiền người mua trả trước? Những dự án nào đóng góp lớn nhất?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/b498d538-77e9-46b2-a016-fbe249e325d1/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 843
+}

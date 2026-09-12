@@ -1,0 +1,108 @@
+{
+  "id": "Q064",
+  "question": "Doanh nghiệp nào trên HOSE có phải thu khác/tổng tài sản cao nhất?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-64",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:52.762359+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh nghiệp nào trên HOSE có phải thu khác/tổng tài sản cao nhất?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-64"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"5b46de2d-5ab9-47cf-8e08-1c09eff342fa\", \"conversation_id\": \"dc33ab65-24a9-4836-a7bf-8c323e34ae4d\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o tr\\u00ean HOSE c\\u00f3 ph\\u1ea3i thu kh\\u00e1c/t\\u1ed5ng t\\u00e0i s\\u1ea3n cao nh\\u1ea5t?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/5b46de2d-5ab9-47cf-8e08-1c09eff342fa/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "5b46de2d-5ab9-47cf-8e08-1c09eff342fa",
+      "conversation_id": "dc33ab65-24a9-4836-a7bf-8c323e34ae4d",
+      "input_text": "Doanh nghiệp nào trên HOSE có phải thu khác/tổng tài sản cao nhất?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/5b46de2d-5ab9-47cf-8e08-1c09eff342fa/events"
+    }
+  },
+  "turn_id": "5b46de2d-5ab9-47cf-8e08-1c09eff342fa",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 187
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"5b46de2d-5ab9-47cf-8e08-1c09eff342fa\", \"conversation_id\": \"dc33ab65-24a9-4836-a7bf-8c323e34ae4d\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o tr\\u00ean HOSE c\\u00f3 ph\\u1ea3i thu kh\\u00e1c/t\\u1ed5ng t\\u00e0i s\\u1ea3n cao nh\\u1ea5t?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"no_eligible_cells\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng \\u0111\\u1ee7 \\u0111i\\u1ec1u ki\\u1ec7n trong b\\u00e1o c\\u00e1o \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c l\\u1eadp ch\\u1ec9 m\\u1ee5c.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/5b46de2d-5ab9-47cf-8e08-1c09eff342fa/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "5b46de2d-5ab9-47cf-8e08-1c09eff342fa",
+      "conversation_id": "dc33ab65-24a9-4836-a7bf-8c323e34ae4d",
+      "input_text": "Doanh nghiệp nào trên HOSE có phải thu khác/tổng tài sản cao nhất?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "no_eligible_cells",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/5b46de2d-5ab9-47cf-8e08-1c09eff342fa/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 313
+}

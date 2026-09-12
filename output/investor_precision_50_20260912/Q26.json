@@ -1,0 +1,103 @@
+{
+  "id": "Q26",
+  "case_id": "Q26",
+  "question": "Lấy từng thành phần của tiền và các khoản tương đương tiền trong thuyết minh của GAS tại ngày 31/12/2025, cộng lại và đối chiếu với tổng được công bố. Không cộng thêm dòng tổng vào các thành phần.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-26",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:12.703895+00:00"
+    }
+  ],
+  "request": {
+    "text": "Lấy từng thành phần của tiền và các khoản tương đương tiền trong thuyết minh của GAS tại ngày 31/12/2025, cộng lại và đối chiếu với tổng được công bố. Không cộng thêm dòng tổng vào các thành phần.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-26"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"656f42a1-dc93-47c7-b921-3d7c9d0524a2\", \"conversation_id\": \"dbe44c06-96c8-4a1a-972b-26cf9b9d4c89\", \"input_text\": \"L\\u1ea5y t\\u1eebng th\\u00e0nh ph\\u1ea7n c\\u1ee7a ti\\u1ec1n v\\u00e0 c\\u00e1c kho\\u1ea3n t\\u01b0\\u01a1ng \\u0111\\u01b0\\u01a1ng ti\\u1ec1n trong thuy\\u1ebft minh c\\u1ee7a GAS t\\u1ea1i ng\\u00e0y 31/12/2025, c\\u1ed9ng l\\u1ea1i v\\u00e0 \\u0111\\u1ed1i chi\\u1ebfu v\\u1edbi t\\u1ed5ng \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1. Kh\\u00f4ng c\\u1ed9ng th\\u00eam d\\u00f2ng t\\u1ed5ng v\\u00e0o c\\u00e1c th\\u00e0nh ph\\u1ea7n.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/656f42a1-dc93-47c7-b921-3d7c9d0524a2/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "656f42a1-dc93-47c7-b921-3d7c9d0524a2",
+      "conversation_id": "dbe44c06-96c8-4a1a-972b-26cf9b9d4c89",
+      "input_text": "Lấy từng thành phần của tiền và các khoản tương đương tiền trong thuyết minh của GAS tại ngày 31/12/2025, cộng lại và đối chiếu với tổng được công bố. Không cộng thêm dòng tổng vào các thành phần.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/656f42a1-dc93-47c7-b921-3d7c9d0524a2/events"
+    }
+  },
+  "turn_id": "656f42a1-dc93-47c7-b921-3d7c9d0524a2",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 375
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"656f42a1-dc93-47c7-b921-3d7c9d0524a2\", \"conversation_id\": \"dbe44c06-96c8-4a1a-972b-26cf9b9d4c89\", \"input_text\": \"L\\u1ea5y t\\u1eebng th\\u00e0nh ph\\u1ea7n c\\u1ee7a ti\\u1ec1n v\\u00e0 c\\u00e1c kho\\u1ea3n t\\u01b0\\u01a1ng \\u0111\\u01b0\\u01a1ng ti\\u1ec1n trong thuy\\u1ebft minh c\\u1ee7a GAS t\\u1ea1i ng\\u00e0y 31/12/2025, c\\u1ed9ng l\\u1ea1i v\\u00e0 \\u0111\\u1ed1i chi\\u1ebfu v\\u1edbi t\\u1ed5ng \\u0111\\u01b0\\u1ee3c c\\u00f4ng b\\u1ed1. Kh\\u00f4ng c\\u1ed9ng th\\u00eam d\\u00f2ng t\\u1ed5ng v\\u00e0o c\\u00e1c th\\u00e0nh ph\\u1ea7n.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"operand_has_no_eligible_coordinate\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng \\u0111\\u1ee7 \\u0111i\\u1ec1u ki\\u1ec7n trong b\\u00e1o c\\u00e1o \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c l\\u1eadp ch\\u1ec9 m\\u1ee5c.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/656f42a1-dc93-47c7-b921-3d7c9d0524a2/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "656f42a1-dc93-47c7-b921-3d7c9d0524a2",
+      "conversation_id": "dbe44c06-96c8-4a1a-972b-26cf9b9d4c89",
+      "input_text": "Lấy từng thành phần của tiền và các khoản tương đương tiền trong thuyết minh của GAS tại ngày 31/12/2025, cộng lại và đối chiếu với tổng được công bố. Không cộng thêm dòng tổng vào các thành phần.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "operand_has_no_eligible_coordinate",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/656f42a1-dc93-47c7-b921-3d7c9d0524a2/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 484
+}

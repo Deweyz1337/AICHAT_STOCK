@@ -1,0 +1,111 @@
+{
+  "id": "Q44",
+  "case_id": "Q44",
+  "question": "Dùng báo cáo riêng thay cho hợp nhất.",
+  "conversation_group": "context_41_45",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-44",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:04.211696+00:00"
+    }
+  ],
+  "request": {
+    "text": "Dùng báo cáo riêng thay cho hợp nhất.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-44",
+    "conversation_id": "e6e1cc33-7369-41e3-a020-6b8a776e761e"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1\", \"conversation_id\": \"e6e1cc33-7369-41e3-a020-6b8a776e761e\", \"input_text\": \"D\\u00f9ng b\\u00e1o c\\u00e1o ri\\u00eang thay cho h\\u1ee3p nh\\u1ea5t.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1",
+      "conversation_id": "e6e1cc33-7369-41e3-a020-6b8a776e761e",
+      "input_text": "Dùng báo cáo riêng thay cho hợp nhất.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1/events"
+    }
+  },
+  "turn_id": "7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 125
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1\", \"conversation_id\": \"e6e1cc33-7369-41e3-a020-6b8a776e761e\", \"input_text\": \"D\\u00f9ng b\\u00e1o c\\u00e1o ri\\u00eang thay cho h\\u1ee3p nh\\u1ea5t.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1",
+      "conversation_id": "e6e1cc33-7369-41e3-a020-6b8a776e761e",
+      "input_text": "Dùng báo cáo riêng thay cho hợp nhất.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 250
+}

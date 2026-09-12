@@ -1,0 +1,183 @@
+{
+  "id": "Q013",
+  "question": "NVL đang vay ngân hang nào nhiều nhất?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-13",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:19.628153+00:00"
+    }
+  ],
+  "request": {
+    "text": "NVL đang vay ngân hang nào nhiều nhất?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-13"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"1203cd4d-efce-4c4d-965f-c5a4213e055f\", \"conversation_id\": \"adb4f1b0-1367-4335-9f06-e4094967370a\", \"input_text\": \"NVL \\u0111ang vay ng\\u00e2n hang n\\u00e0o nhi\\u1ec1u nh\\u1ea5t?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/1203cd4d-efce-4c4d-965f-c5a4213e055f/events\"}",
+    "elapsed_ms": 94,
+    "body": {
+      "turn_id": "1203cd4d-efce-4c4d-965f-c5a4213e055f",
+      "conversation_id": "adb4f1b0-1367-4335-9f06-e4094967370a",
+      "input_text": "NVL đang vay ngân hang nào nhiều nhất?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/1203cd4d-efce-4c4d-965f-c5a4213e055f/events"
+    }
+  },
+  "turn_id": "1203cd4d-efce-4c4d-965f-c5a4213e055f",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa thể xác nhận đây là câu trả lời đầy đủ vì còn thiếu một hoặc nhiều thành phần bắt buộc.\\nDữ liệu structured gần nhất của NVL:\\n- Vay ngắn hạn: 6.050,9 tỷ VND (FY 2024)\\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 266
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"1203cd4d-efce-4c4d-965f-c5a4213e055f\", \"conversation_id\": \"adb4f1b0-1367-4335-9f06-e4094967370a\", \"input_text\": \"NVL \\u0111ang vay ng\\u00e2n hang n\\u00e0o nhi\\u1ec1u nh\\u1ea5t?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"unit\": \"VND\", \"year\": 2024, \"label\": \"Vay ng\\u1eafn h\\u1ea1n\", \"value\": \"6050897395010\", \"metric\": \"short_term_borrowings\", \"period\": \"FY\", \"formula\": null, \"operands\": null, \"claim_type\": \"direct\", \"evidence_ids\": [\"structured:NVL:short_term_borrowings:2024:FY:1b4142c3b239128a7562b6b3\"], \"verification_status\": \"verified\"}], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_covered\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [\"R1\"], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_covered\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": false, \"version\": \"answer-obligation-validator/v2\", \"failures\": [\"missing_facets\"], \"operation\": \"lookup\", \"missing_facets\": [\"short_term_bank_borrowings\"], \"matched_metrics\": [\"short_term_borrowings\"], \"missing_metrics\": [], \"required_facets\": [\"short_term_bank_borrowings\"], \"missing_concepts\": [], \"required_metrics\": [\"short_term_borrowings\"], \"required_concepts\": [], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R1\"]}, \"degradation\": \"semantic_validation_partial\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a th\\u1ec3 x\\u00e1c nh\\u1eadn \\u0111\\u00e2y l\\u00e0 c\\u00e2u tr\\u1ea3 l\\u1eddi \\u0111\\u1ea7y \\u0111\\u1ee7 v\\u00ec c\\u00f2n thi\\u1ebfu m\\u1ed9t ho\\u1eb7c nhi\\u1ec1u th\\u00e0nh ph\\u1ea7n b\\u1eaft bu\\u1ed9c.\\nD\\u1eef li\\u1ec7u structured g\\u1ea7n nh\\u1ea5t c\\u1ee7a NVL:\\n- Vay ng\\u1eafn h\\u1ea1n: 6.050,9 t\\u1ef7 VND (FY 2024)\\nL\\u01b0u \\u00fd: m\\u1ed9t ho\\u1eb7c nhi\\u1ec1u ch\\u1ec9 ti\\u00eau \\u0111\\u01b0\\u1ee3c l\\u1ea5y t\\u1eeb k\\u1ef3 g\\u1ea7n nh\\u1ea5t kh\\u00f4ng v\\u01b0\\u1ee3t qu\\u00e1 k\\u1ef3 y\\u00eau c\\u1ea7u; kh\\u00f4ng coi \\u0111\\u00e2y l\\u00e0 d\\u1eef li\\u1ec7u c\\u1ee7a k\\u1ef3 ch\\u01b0a c\\u00f4ng b\\u1ed1.\\nPh\\u1ea1m vi d\\u1eef li\\u1ec7u: R1 local \\u0111\\u01b0\\u1ee3c chi\\u1ebfu t\\u1eeb \\u00f4 s\\u1ed1 c\\u1ee7a BCTC R2 \\u0111\\u00e3 publish v\\u00e0 qua c\\u00e1c c\\u1ed5ng ki\\u1ec3m ch\\u1ee9ng; m\\u1ed7i s\\u1ed1 gi\\u1eef li\\u00ean k\\u1ebft \\u0111\\u1ebfn document, chunk, cell v\\u00e0 ph\\u1ea1m vi h\\u1ee3p nh\\u1ea5t/ri\\u00eang l\\u1ebb.\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"structured:NVL:short_term_borrowings:2024:FY:1b4142c3b239128a7562b6b3\", \"source_type\": \"structured_financial\", \"source_ref\": \"urn:sha256:456116af13c79fd385289d136311b178f7fbade0b8ffc0fccd9e207738bf385c\", \"claim_scope\": \"NVL short_term_borrowings FY 2024\", \"metadata\": {\"unit\": \"VND\", \"year\": 2024, \"period\": \"FY\", \"ticker\": \"NVL\", \"cell_id\": \"1b4142c3b239128a7562b6b31eede257d7faff3a19d224145b61699cd384ddf4\", \"formula\": null, \"chunk_id\": \"c9a522fd3ec77f63a85059124ffbab0237e4329b05b60d9532b9bd129be20fc0\", \"operands\": null, \"page_end\": 13, \"claim_type\": \"direct\", \"field_code\": \"short_term_borrowings\", \"page_start\": 13, \"report_type\": \"annual_audited_financial_statement\", \"consolidated\": true, \"data_authority\": {\"policy_id\": \"local_r1_published_r2_projection.v1\", \"source_ref\": \"ai_chat_local_structured_financial_facts\", \"audit_status\": \"inherited_from_published_r2_acceptance\", \"period_authority\": true, \"publication_date\": \"available_in_document_version\", \"revision_history\": \"immutable_source_version\", \"numeric_authority\": true, \"consolidation_scope\": \"explicit_per_source_document\", \"point_in_time_level\": \"document_and_cell_provenance\"}, \"source_locator\": \"sha256:1391d66439845e10e106847bc3eb0635dcc31e2ca539c944862c6902c2dcaf2b:page:13:lines:11-31\", \"statement_type\": \"balance_sheet\", \"source_authority\": \"published_r2_typed_cell_projection\", \"projection_version\": \"local-r1-projection/v1\", \"document_version_id\": \"sha256:1391d66439845e10e106847bc3eb0635dcc31e2ca539c944862c6902c2dcaf2b\"}}], \"events_url\": \"/api/v2/ai/chat/turns/1203cd4d-efce-4c4d-965f-c5a4213e055f/events\"}",
+    "elapsed_ms": 125,
+    "body": {
+      "turn_id": "1203cd4d-efce-4c4d-965f-c5a4213e055f",
+      "conversation_id": "adb4f1b0-1367-4335-9f06-e4094967370a",
+      "input_text": "NVL đang vay ngân hang nào nhiều nhất?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "unit": "VND",
+            "year": 2024,
+            "label": "Vay ngắn hạn",
+            "value": "6050897395010",
+            "metric": "short_term_borrowings",
+            "period": "FY",
+            "formula": null,
+            "operands": null,
+            "claim_type": "direct",
+            "evidence_ids": [
+              "structured:NVL:short_term_borrowings:2024:FY:1b4142c3b239128a7562b6b3"
+            ],
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [
+            "R1"
+          ],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": false,
+            "version": "answer-obligation-validator/v2",
+            "failures": [
+              "missing_facets"
+            ],
+            "operation": "lookup",
+            "missing_facets": [
+              "short_term_bank_borrowings"
+            ],
+            "matched_metrics": [
+              "short_term_borrowings"
+            ],
+            "missing_metrics": [],
+            "required_facets": [
+              "short_term_bank_borrowings"
+            ],
+            "missing_concepts": [],
+            "required_metrics": [
+              "short_term_borrowings"
+            ],
+            "required_concepts": [],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ]
+        },
+        "degradation": "semantic_validation_partial",
+        "capability_id": "financial_fact",
+        "text": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì còn thiếu một hoặc nhiều thành phần bắt buộc.\nDữ liệu structured gần nhất của NVL:\n- Vay ngắn hạn: 6.050,9 tỷ VND (FY 2024)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ."
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "structured:NVL:short_term_borrowings:2024:FY:1b4142c3b239128a7562b6b3",
+          "source_type": "structured_financial",
+          "source_ref": "urn:sha256:456116af13c79fd385289d136311b178f7fbade0b8ffc0fccd9e207738bf385c",
+          "claim_scope": "NVL short_term_borrowings FY 2024",
+          "metadata": {
+            "unit": "VND",
+            "year": 2024,
+            "period": "FY",
+            "ticker": "NVL",
+            "cell_id": "1b4142c3b239128a7562b6b31eede257d7faff3a19d224145b61699cd384ddf4",
+            "formula": null,
+            "chunk_id": "c9a522fd3ec77f63a85059124ffbab0237e4329b05b60d9532b9bd129be20fc0",
+            "operands": null,
+            "page_end": 13,
+            "claim_type": "direct",
+            "field_code": "short_term_borrowings",
+            "page_start": 13,
+            "report_type": "annual_audited_financial_statement",
+            "consolidated": true,
+            "data_authority": {
+              "policy_id": "local_r1_published_r2_projection.v1",
+              "source_ref": "ai_chat_local_structured_financial_facts",
+              "audit_status": "inherited_from_published_r2_acceptance",
+              "period_authority": true,
+              "publication_date": "available_in_document_version",
+              "revision_history": "immutable_source_version",
+              "numeric_authority": true,
+              "consolidation_scope": "explicit_per_source_document",
+              "point_in_time_level": "document_and_cell_provenance"
+            },
+            "source_locator": "sha256:1391d66439845e10e106847bc3eb0635dcc31e2ca539c944862c6902c2dcaf2b:page:13:lines:11-31",
+            "statement_type": "balance_sheet",
+            "source_authority": "published_r2_typed_cell_projection",
+            "projection_version": "local-r1-projection/v1",
+            "document_version_id": "sha256:1391d66439845e10e106847bc3eb0635dcc31e2ca539c944862c6902c2dcaf2b"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/1203cd4d-efce-4c4d-965f-c5a4213e055f/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 485
+}

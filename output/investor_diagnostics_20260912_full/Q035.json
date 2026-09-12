@@ -1,0 +1,108 @@
+{
+  "id": "Q035",
+  "question": "Thu nhập từ cho vay margin của SSI tăng bao nhiêu so với tăng trưởng dư nợ margin? Điều này nói gì về lợi suất cho vay bình quân?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-35",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:48:26.230403+00:00"
+    }
+  ],
+  "request": {
+    "text": "Thu nhập từ cho vay margin của SSI tăng bao nhiêu so với tăng trưởng dư nợ margin? Điều này nói gì về lợi suất cho vay bình quân?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-35"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"0290ee6b-af65-4b80-8d8e-a45344bd9620\", \"conversation_id\": \"7ff605a3-5568-4561-a361-96f4de1961e1\", \"input_text\": \"Thu nh\\u1eadp t\\u1eeb cho vay margin c\\u1ee7a SSI t\\u0103ng bao nhi\\u00eau so v\\u1edbi t\\u0103ng tr\\u01b0\\u1edfng d\\u01b0 n\\u1ee3 margin? \\u0110i\\u1ec1u n\\u00e0y n\\u00f3i g\\u00ec v\\u1ec1 l\\u1ee3i su\\u1ea5t cho vay b\\u00ecnh qu\\u00e2n?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0290ee6b-af65-4b80-8d8e-a45344bd9620/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "0290ee6b-af65-4b80-8d8e-a45344bd9620",
+      "conversation_id": "7ff605a3-5568-4561-a361-96f4de1961e1",
+      "input_text": "Thu nhập từ cho vay margin của SSI tăng bao nhiêu so với tăng trưởng dư nợ margin? Điều này nói gì về lợi suất cho vay bình quân?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0290ee6b-af65-4b80-8d8e-a45344bd9620/events"
+    }
+  },
+  "turn_id": "0290ee6b-af65-4b80-8d8e-a45344bd9620",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"clarify\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"clarify\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 312
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"0290ee6b-af65-4b80-8d8e-a45344bd9620\", \"conversation_id\": \"7ff605a3-5568-4561-a361-96f4de1961e1\", \"input_text\": \"Thu nh\\u1eadp t\\u1eeb cho vay margin c\\u1ee7a SSI t\\u0103ng bao nhi\\u00eau so v\\u1edbi t\\u0103ng tr\\u01b0\\u1edfng d\\u01b0 n\\u1ee3 margin? \\u0110i\\u1ec1u n\\u00e0y n\\u00f3i g\\u00ec v\\u1ec1 l\\u1ee3i su\\u1ea5t cho vay b\\u00ecnh qu\\u00e2n?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"clarify\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"multiple_material_coordinates\", \"capability_id\": \"document_explanation\", \"text\": \"C\\u00f3 nhi\\u1ec1u gi\\u00e1 tr\\u1ecb ph\\u00f9 h\\u1ee3p nh\\u01b0ng kh\\u00e1c nhau. Vui l\\u00f2ng b\\u1ed5 sung kho\\u1ea3n m\\u1ee5c, c\\u1ed9t ho\\u1eb7c k\\u1ef3 c\\u1ea7n tra.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/0290ee6b-af65-4b80-8d8e-a45344bd9620/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "0290ee6b-af65-4b80-8d8e-a45344bd9620",
+      "conversation_id": "7ff605a3-5568-4561-a361-96f4de1961e1",
+      "input_text": "Thu nhập từ cho vay margin của SSI tăng bao nhiêu so với tăng trưởng dư nợ margin? Điều này nói gì về lợi suất cho vay bình quân?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "clarify",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "multiple_material_coordinates",
+        "capability_id": "document_explanation",
+        "text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/0290ee6b-af65-4b80-8d8e-a45344bd9620/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 422
+}

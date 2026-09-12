@@ -1,0 +1,123 @@
+{
+  "id": "Q089",
+  "question": "Doanh nghiệp nào có CAPEX lớn nhất năm 2025?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-89",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:51:07.461207+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh nghiệp nào có CAPEX lớn nhất năm 2025?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-89"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"6201e538-9700-4561-80e2-f260cd4acae3\", \"conversation_id\": \"8b1567f2-1e63-4a3e-b6f4-4ac41857158a\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o c\\u00f3 CAPEX l\\u1edbn nh\\u1ea5t n\\u0103m 2025?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6201e538-9700-4561-80e2-f260cd4acae3/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "6201e538-9700-4561-80e2-f260cd4acae3",
+      "conversation_id": "8b1567f2-1e63-4a3e-b6f4-4ac41857158a",
+      "input_text": "Doanh nghiệp nào có CAPEX lớn nhất năm 2025?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6201e538-9700-4561-80e2-f260cd4acae3/events"
+    }
+  },
+  "turn_id": "6201e538-9700-4561-80e2-f260cd4acae3",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 172
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"6201e538-9700-4561-80e2-f260cd4acae3\", \"conversation_id\": \"8b1567f2-1e63-4a3e-b6f4-4ac41857158a\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o c\\u00f3 CAPEX l\\u1edbn nh\\u1ea5t n\\u0103m 2025?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_insufficient_document_fallback\"], \"fallback_from\": {\"state\": \"insufficient\", \"degradation\": \"insufficient_data\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_insufficient_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"no_eligible_cells\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng \\u0111\\u1ee7 \\u0111i\\u1ec1u ki\\u1ec7n trong b\\u00e1o c\\u00e1o \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c l\\u1eadp ch\\u1ec9 m\\u1ee5c.\\nR1 structured c\\u0169ng kh\\u00f4ng ho\\u00e0n th\\u00e0nh \\u0111\\u01b0\\u1ee3c y\\u00eau c\\u1ea7u v\\u1edbi d\\u1eef li\\u1ec7u hi\\u1ec7n c\\u00f3.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6201e538-9700-4561-80e2-f260cd4acae3/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "6201e538-9700-4561-80e2-f260cd4acae3",
+      "conversation_id": "8b1567f2-1e63-4a3e-b6f4-4ac41857158a",
+      "input_text": "Doanh nghiệp nào có CAPEX lớn nhất năm 2025?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_insufficient_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "insufficient",
+            "degradation": "insufficient_data",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_insufficient_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "no_eligible_cells",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6201e538-9700-4561-80e2-f260cd4acae3/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 297
+}

@@ -1,0 +1,100 @@
+{
+  "id": "Q068",
+  "question": "Công ty nào có khoản phải thu bên liên quan tăng mạnh nhất nhưng doanh thu với bên liên quan không tăng tương ứng?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-68",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:04.529322+00:00"
+    }
+  ],
+  "request": {
+    "text": "Công ty nào có khoản phải thu bên liên quan tăng mạnh nhất nhưng doanh thu với bên liên quan không tăng tương ứng?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-68"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"679697db-af3e-43c4-b896-3dcb2d33785f\", \"conversation_id\": \"ffa23be4-40a9-4ada-834d-fc44139b8888\", \"input_text\": \"C\\u00f4ng ty n\\u00e0o c\\u00f3 kho\\u1ea3n ph\\u1ea3i thu b\\u00ean li\\u00ean quan t\\u0103ng m\\u1ea1nh nh\\u1ea5t nh\\u01b0ng doanh thu v\\u1edbi b\\u00ean li\\u00ean quan kh\\u00f4ng t\\u0103ng t\\u01b0\\u01a1ng \\u1ee9ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/679697db-af3e-43c4-b896-3dcb2d33785f/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "679697db-af3e-43c4-b896-3dcb2d33785f",
+      "conversation_id": "ffa23be4-40a9-4ada-834d-fc44139b8888",
+      "input_text": "Công ty nào có khoản phải thu bên liên quan tăng mạnh nhất nhưng doanh thu với bên liên quan không tăng tương ứng?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/679697db-af3e-43c4-b896-3dcb2d33785f/events"
+    }
+  },
+  "turn_id": "679697db-af3e-43c4-b896-3dcb2d33785f",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 172
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"679697db-af3e-43c4-b896-3dcb2d33785f\", \"conversation_id\": \"ffa23be4-40a9-4ada-834d-fc44139b8888\", \"input_text\": \"C\\u00f4ng ty n\\u00e0o c\\u00f3 kho\\u1ea3n ph\\u1ea3i thu b\\u00ean li\\u00ean quan t\\u0103ng m\\u1ea1nh nh\\u1ea5t nh\\u01b0ng doanh thu v\\u1edbi b\\u00ean li\\u00ean quan kh\\u00f4ng t\\u0103ng t\\u01b0\\u01a1ng \\u1ee9ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/679697db-af3e-43c4-b896-3dcb2d33785f/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "679697db-af3e-43c4-b896-3dcb2d33785f",
+      "conversation_id": "ffa23be4-40a9-4ada-834d-fc44139b8888",
+      "input_text": "Công ty nào có khoản phải thu bên liên quan tăng mạnh nhất nhưng doanh thu với bên liên quan không tăng tương ứng?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/679697db-af3e-43c4-b896-3dcb2d33785f/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 281
+}

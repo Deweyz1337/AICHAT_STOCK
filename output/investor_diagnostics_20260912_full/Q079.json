@@ -1,0 +1,108 @@
+{
+  "id": "Q079",
+  "question": "Doanh nghiệp nào có CFO âm liên tục 3 năm nhưng LNST vẫn dương?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-79",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:37.988425+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh nghiệp nào có CFO âm liên tục 3 năm nhưng LNST vẫn dương?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-79"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"75fd331b-7a7b-4f64-aba3-60aeb84808aa\", \"conversation_id\": \"7fea4db9-ccc7-476a-a857-9908179a58d0\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o c\\u00f3 CFO \\u00e2m li\\u00ean t\\u1ee5c 3 n\\u0103m nh\\u01b0ng LNST v\\u1eabn d\\u01b0\\u01a1ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/75fd331b-7a7b-4f64-aba3-60aeb84808aa/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "75fd331b-7a7b-4f64-aba3-60aeb84808aa",
+      "conversation_id": "7fea4db9-ccc7-476a-a857-9908179a58d0",
+      "input_text": "Doanh nghiệp nào có CFO âm liên tục 3 năm nhưng LNST vẫn dương?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/75fd331b-7a7b-4f64-aba3-60aeb84808aa/events"
+    }
+  },
+  "turn_id": "75fd331b-7a7b-4f64-aba3-60aeb84808aa",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 109
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"75fd331b-7a7b-4f64-aba3-60aeb84808aa\", \"conversation_id\": \"7fea4db9-ccc7-476a-a857-9908179a58d0\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o c\\u00f3 CFO \\u00e2m li\\u00ean t\\u1ee5c 3 n\\u0103m nh\\u01b0ng LNST v\\u1eabn d\\u01b0\\u01a1ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/75fd331b-7a7b-4f64-aba3-60aeb84808aa/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "75fd331b-7a7b-4f64-aba3-60aeb84808aa",
+      "conversation_id": "7fea4db9-ccc7-476a-a857-9908179a58d0",
+      "input_text": "Doanh nghiệp nào có CFO âm liên tục 3 năm nhưng LNST vẫn dương?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/75fd331b-7a7b-4f64-aba3-60aeb84808aa/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 218
+}

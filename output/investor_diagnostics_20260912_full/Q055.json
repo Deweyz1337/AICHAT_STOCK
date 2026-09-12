@@ -1,0 +1,110 @@
+{
+  "id": "Q055",
+  "question": "VIC có khoản vay hoặc trái phiếu nào được bảo đảm bằng cổ phiếu VHM, VRE hoặc cổ phần công ty con khác không?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-55",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:49:26.343850+00:00"
+    }
+  ],
+  "request": {
+    "text": "VIC có khoản vay hoặc trái phiếu nào được bảo đảm bằng cổ phiếu VHM, VRE hoặc cổ phần công ty con khác không?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-55"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"a84ce54c-e716-4d05-8fe9-497ce364b0da\", \"conversation_id\": \"e6f10eeb-5542-4fbb-aa4e-b638533a1256\", \"input_text\": \"VIC c\\u00f3 kho\\u1ea3n vay ho\\u1eb7c tr\\u00e1i phi\\u1ebfu n\\u00e0o \\u0111\\u01b0\\u1ee3c b\\u1ea3o \\u0111\\u1ea3m b\\u1eb1ng c\\u1ed5 phi\\u1ebfu VHM, VRE ho\\u1eb7c c\\u1ed5 ph\\u1ea7n c\\u00f4ng ty con kh\\u00e1c kh\\u00f4ng?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a84ce54c-e716-4d05-8fe9-497ce364b0da/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "a84ce54c-e716-4d05-8fe9-497ce364b0da",
+      "conversation_id": "e6f10eeb-5542-4fbb-aa4e-b638533a1256",
+      "input_text": "VIC có khoản vay hoặc trái phiếu nào được bảo đảm bằng cổ phiếu VHM, VRE hoặc cổ phần công ty con khác không?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a84ce54c-e716-4d05-8fe9-497ce364b0da/events"
+    }
+  },
+  "turn_id": "a84ce54c-e716-4d05-8fe9-497ce364b0da",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 344
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"a84ce54c-e716-4d05-8fe9-497ce364b0da\", \"conversation_id\": \"e6f10eeb-5542-4fbb-aa4e-b638533a1256\", \"input_text\": \"VIC c\\u00f3 kho\\u1ea3n vay ho\\u1eb7c tr\\u00e1i phi\\u1ebfu n\\u00e0o \\u0111\\u01b0\\u1ee3c b\\u1ea3o \\u0111\\u1ea3m b\\u1eb1ng c\\u1ed5 phi\\u1ebfu VHM, VRE ho\\u1eb7c c\\u1ed5 ph\\u1ea7n c\\u00f4ng ty con kh\\u00e1c kh\\u00f4ng?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"exact\"], \"confidence\": 0.85, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"qualitative_no_evidence\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y b\\u1eb1ng ch\\u1ee9ng ph\\u00f9 h\\u1ee3p trong c\\u00e1c BCTC \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/a84ce54c-e716-4d05-8fe9-497ce364b0da/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "a84ce54c-e716-4d05-8fe9-497ce364b0da",
+      "conversation_id": "e6f10eeb-5542-4fbb-aa4e-b638533a1256",
+      "input_text": "VIC có khoản vay hoặc trái phiếu nào được bảo đảm bằng cổ phiếu VHM, VRE hoặc cổ phần công ty con khác không?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "confidence": 0.85,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "qualitative_no_evidence",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/a84ce54c-e716-4d05-8fe9-497ce364b0da/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 453
+}

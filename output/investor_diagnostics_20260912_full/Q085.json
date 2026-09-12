@@ -1,0 +1,108 @@
+{
+  "id": "Q085",
+  "question": "Doanh nghiệp nào có hàng tồn kho tăng nhanh hơn doanh thu lớn nhất?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-85",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:55.631448+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh nghiệp nào có hàng tồn kho tăng nhanh hơn doanh thu lớn nhất?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-85"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"9e064992-0ef8-45f7-9291-65137f8313f9\", \"conversation_id\": \"eeecc52e-9a1a-4326-a80d-90da6004b7b2\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o c\\u00f3 h\\u00e0ng t\\u1ed3n kho t\\u0103ng nhanh h\\u01a1n doanh thu l\\u1edbn nh\\u1ea5t?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/9e064992-0ef8-45f7-9291-65137f8313f9/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "9e064992-0ef8-45f7-9291-65137f8313f9",
+      "conversation_id": "eeecc52e-9a1a-4326-a80d-90da6004b7b2",
+      "input_text": "Doanh nghiệp nào có hàng tồn kho tăng nhanh hơn doanh thu lớn nhất?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/9e064992-0ef8-45f7-9291-65137f8313f9/events"
+    }
+  },
+  "turn_id": "9e064992-0ef8-45f7-9291-65137f8313f9",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 125
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"9e064992-0ef8-45f7-9291-65137f8313f9\", \"conversation_id\": \"eeecc52e-9a1a-4326-a80d-90da6004b7b2\", \"input_text\": \"Doanh nghi\\u1ec7p n\\u00e0o c\\u00f3 h\\u00e0ng t\\u1ed3n kho t\\u0103ng nhanh h\\u01a1n doanh thu l\\u1edbn nh\\u1ea5t?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/9e064992-0ef8-45f7-9291-65137f8313f9/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "9e064992-0ef8-45f7-9291-65137f8313f9",
+      "conversation_id": "eeecc52e-9a1a-4326-a80d-90da6004b7b2",
+      "input_text": "Doanh nghiệp nào có hàng tồn kho tăng nhanh hơn doanh thu lớn nhất?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/9e064992-0ef8-45f7-9291-65137f8313f9/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 234
+}

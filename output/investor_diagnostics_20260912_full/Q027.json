@@ -1,0 +1,102 @@
+{
+  "id": "Q027",
+  "question": "SSI hiện đang cho vay margin bao nhiêu? Tăng hay giảm bao nhiêu so với cuối năm 2025?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-27",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:48:01.990444+00:00"
+    }
+  ],
+  "request": {
+    "text": "SSI hiện đang cho vay margin bao nhiêu? Tăng hay giảm bao nhiêu so với cuối năm 2025?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-27"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"db34ffac-296d-4aae-8224-4231b9a734d8\", \"conversation_id\": \"365cc4a1-f386-48c5-bdde-87165b7d9b3c\", \"input_text\": \"SSI hi\\u1ec7n \\u0111ang cho vay margin bao nhi\\u00eau? T\\u0103ng hay gi\\u1ea3m bao nhi\\u00eau so v\\u1edbi cu\\u1ed1i n\\u0103m 2025?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/db34ffac-296d-4aae-8224-4231b9a734d8/events\"}",
+    "elapsed_ms": 46,
+    "body": {
+      "turn_id": "db34ffac-296d-4aae-8224-4231b9a734d8",
+      "conversation_id": "365cc4a1-f386-48c5-bdde-87165b7d9b3c",
+      "input_text": "SSI hiện đang cho vay margin bao nhiêu? Tăng hay giảm bao nhiêu so với cuối năm 2025?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/db34ffac-296d-4aae-8224-4231b9a734d8/events"
+    }
+  },
+  "turn_id": "db34ffac-296d-4aae-8224-4231b9a734d8",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"clarify\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"clarify\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 250
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"db34ffac-296d-4aae-8224-4231b9a734d8\", \"conversation_id\": \"365cc4a1-f386-48c5-bdde-87165b7d9b3c\", \"input_text\": \"SSI hi\\u1ec7n \\u0111ang cho vay margin bao nhi\\u00eau? T\\u0103ng hay gi\\u1ea3m bao nhi\\u00eau so v\\u1edbi cu\\u1ed1i n\\u0103m 2025?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"clarify\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"multiple_material_coordinates\", \"capability_id\": \"document_explanation\", \"text\": \"C\\u00f3 nhi\\u1ec1u gi\\u00e1 tr\\u1ecb ph\\u00f9 h\\u1ee3p nh\\u01b0ng kh\\u00e1c nhau. Vui l\\u00f2ng b\\u1ed5 sung kho\\u1ea3n m\\u1ee5c, c\\u1ed9t ho\\u1eb7c k\\u1ef3 c\\u1ea7n tra.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/db34ffac-296d-4aae-8224-4231b9a734d8/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "db34ffac-296d-4aae-8224-4231b9a734d8",
+      "conversation_id": "365cc4a1-f386-48c5-bdde-87165b7d9b3c",
+      "input_text": "SSI hiện đang cho vay margin bao nhiêu? Tăng hay giảm bao nhiêu so với cuối năm 2025?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "clarify",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "multiple_material_coordinates",
+        "capability_id": "document_explanation",
+        "text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/db34ffac-296d-4aae-8224-4231b9a734d8/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 359
+}

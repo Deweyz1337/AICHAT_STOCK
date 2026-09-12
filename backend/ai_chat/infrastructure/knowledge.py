@@ -660,14 +660,28 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             return False
         period_end = None
         raw_period = str(obligation.period or "")
-        if not raw_period:
+        folded_query = _fold(query)
+        closing_cues = (
+            "cuoi nam",
+            "ket thuc nam",
+            "bao cao tai chinh nam",
+            "bao cao kiem toan nam",
+            "annual",
+            "year end",
+        )
+        if any(marker in folded_query for marker in closing_cues):
+            period_end = _requested_document_period(query)
+        if period_end is None and not raw_period:
             return None
-        if re.fullmatch(r"20\d{2}", raw_period):
-            # A year alone does not identify which quarterly/annual document
-            # is authoritative, so coverage is not exact at planning time.
-            return False
-        else:
-            period_end = None
+        if period_end is None and re.fullmatch(r"20\d{2}", raw_period):
+            if not any(
+                marker in folded_query
+                for marker in closing_cues
+            ):
+                # A bare year without an annual/closing cue may refer to any
+                # quarter in that year and is not exact coverage.
+                return False
+            period_end = date(int(raw_period), 12, 31)
         for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d"):
             if period_end is not None:
                 break

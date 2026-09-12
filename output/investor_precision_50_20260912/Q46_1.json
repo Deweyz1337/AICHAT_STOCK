@@ -1,0 +1,102 @@
+{
+  "id": "Q46_1",
+  "case_id": "Q46",
+  "question": "Doanh thu thuần năm 2025 của DCM theo BCTC hợp nhất là bao nhiêu?",
+  "conversation_group": "context_46",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-46",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:57:09.755735+00:00"
+    }
+  ],
+  "request": {
+    "text": "Doanh thu thuần năm 2025 của DCM theo BCTC hợp nhất là bao nhiêu?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-46"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"ca715ad0-87e4-4b50-8b8f-c5ace68fd94b\", \"conversation_id\": \"aa779a1c-1bd1-4200-8f2c-dff954d9e802\", \"input_text\": \"Doanh thu thu\\u1ea7n n\\u0103m 2025 c\\u1ee7a DCM theo BCTC h\\u1ee3p nh\\u1ea5t l\\u00e0 bao nhi\\u00eau?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/ca715ad0-87e4-4b50-8b8f-c5ace68fd94b/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "ca715ad0-87e4-4b50-8b8f-c5ace68fd94b",
+      "conversation_id": "aa779a1c-1bd1-4200-8f2c-dff954d9e802",
+      "input_text": "Doanh thu thuần năm 2025 của DCM theo BCTC hợp nhất là bao nhiêu?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/ca715ad0-87e4-4b50-8b8f-c5ace68fd94b/events"
+    }
+  },
+  "turn_id": "ca715ad0-87e4-4b50-8b8f-c5ace68fd94b",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 110
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"ca715ad0-87e4-4b50-8b8f-c5ace68fd94b\", \"conversation_id\": \"aa779a1c-1bd1-4200-8f2c-dff954d9e802\", \"input_text\": \"Doanh thu thu\\u1ea7n n\\u0103m 2025 c\\u1ee7a DCM theo BCTC h\\u1ee3p nh\\u1ea5t l\\u00e0 bao nhi\\u00eau?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/ca715ad0-87e4-4b50-8b8f-c5ace68fd94b/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "ca715ad0-87e4-4b50-8b8f-c5ace68fd94b",
+      "conversation_id": "aa779a1c-1bd1-4200-8f2c-dff954d9e802",
+      "input_text": "Doanh thu thuần năm 2025 của DCM theo BCTC hợp nhất là bao nhiêu?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/ca715ad0-87e4-4b50-8b8f-c5ace68fd94b/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 250
+}

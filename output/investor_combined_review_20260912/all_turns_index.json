@@ -1,0 +1,4869 @@
+[
+  {
+    "run": "D1",
+    "id": "Q001",
+    "case_id": "Q001",
+    "question": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — Tiền: 1.174.260.187.483 VND (2026-01-01; consolidated) [claim:17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "5dab02a3-2734-4574-b5c2-3365d1a11469",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q001.json",
+    "sha256": "1f5c7bef0be4e2f8797f39681722fc11a5712b6466396155d17f44ab381c931d"
+  },
+  {
+    "run": "D1",
+    "id": "Q002",
+    "case_id": "Q002",
+    "question": "Khối lượng giao dịch của khách hang tại SSI trong năm 2025 là bao nhiêu?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — - *Khác: 974.970.900 VND (2025-12-31; consolidated) [claim:ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "a30660d8-0780-4057-b965-0e65eed21ab1",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q002.json",
+    "sha256": "8df750e9f9515f4addcc86243536fd8070a2c8226f32969b8492ee354107779c"
+  },
+  {
+    "run": "D1",
+    "id": "Q003",
+    "case_id": "Q003",
+    "question": "Hiện tại các công ty chứng khoán nào đang nắm giữ VIC trong hoạt động tự doanh? Tỷ lệ là bao nhiêu?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "operand_has_no_eligible_coordinate",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "6c829cbd-232e-41f4-8609-1a11990106ed",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q003.json",
+    "sha256": "97a7418b272cb03b55bd9dc6d9a75e80581415322193ccc14cf3a8b55581baf9"
+  },
+  {
+    "run": "D1",
+    "id": "Q004",
+    "case_id": "Q004",
+    "question": "Công ty chứng khoán nào có doanh thu từ hoạt động cho vay margin lớn nhất trong quý 1 năm 2026?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "2cb3cfd1-658b-4a3b-bb34-cb9fb62abe9b",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q004.json",
+    "sha256": "5d07d3a7e19e281fc9bcce5f75366634507c1fcef6f3480c0eecae43faab262e"
+  },
+  {
+    "run": "D1",
+    "id": "Q005",
+    "case_id": "Q005",
+    "question": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — - Cổ phiếu: 2.349.741.723.200 VND (2026-03-31; separate) [claim:5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "98ae60d3-e931-48fa-a42c-f01fd3b00608",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q005.json",
+    "sha256": "9d9a05ee1cfa8fbe095cf6da64bf8c69ba9e7bdabd5fece22ae465c1c0acd385"
+  },
+  {
+    "run": "D1",
+    "id": "Q006",
+    "case_id": "Q006",
+    "question": "Hiện có bao nhiêu công ty đang nắm giữ cổ phiếu TCB?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "9ec54d35-30a6-4ec6-a541-68a2ccf85d55",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q006.json",
+    "sha256": "ceec99b5a31b9e986d0cbb1ed184592b16b7df96c35975667b4b4d2ee2166aaf"
+  },
+  {
+    "run": "D1",
+    "id": "Q007",
+    "case_id": "Q007",
+    "question": "TCB hiện đang cho các công ty nào vay?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "8b43e92c-504d-4af6-bc1a-7614fea9742a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q007.json",
+    "sha256": "e9b7ce560238f26e85adca26e221603c2ce58daa9ab14ebc8621bb5793ffdac9"
+  },
+  {
+    "run": "D1",
+    "id": "Q008",
+    "case_id": "Q008",
+    "question": "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "operand_has_no_eligible_coordinate",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "2c9a7eaa-f62e-4668-bcad-83369bf8a195",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q008.json",
+    "sha256": "e5186246d866398de137ef440f935bca33450466c6b3e3f7e8e8b783b68a76b2"
+  },
+  {
+    "run": "D1",
+    "id": "Q009",
+    "case_id": "Q009",
+    "question": "MBB hiện đang cho các công ty bất động sản nào vay vốn?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — Dư nợ cho vay / Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá: 3.007.877.000.000 VND (2025-12-31; consolidated) [claim:63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "0b41ea28-580e-458b-b650-f4e9d8384efd",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q009.json",
+    "sha256": "7152db610dc3f7fecf039d0f7968105e03c12f9206a05f9f76fbeef8c6f7ae06"
+  },
+  {
+    "run": "D1",
+    "id": "Q010",
+    "case_id": "Q010",
+    "question": "Các thành phần cấu thành nên doanh thu của VCB trong năm 2025 là gì? có giá trị bao nhiêu?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "unsupported_concept",
+    "answer": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "b8d89aaf-b65b-4a91-a4b0-d53d300d65c4",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q010.json",
+    "sha256": "43e7fc0d31b223ab4d6ba170a7a236ab8ebd282c218ea7a5baee507b29138bd3"
+  },
+  {
+    "run": "D1",
+    "id": "Q011",
+    "case_id": "Q011",
+    "question": "Ngân hang nào hiện tại có tổng giá trị nợ xấu lớn nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "6eb01a9d-b12d-4b4e-be12-65c324b68772",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q011.json",
+    "sha256": "b65b2073d1f565127cc2c1ee330746ddea59f38551be4d43e55938a44904be92"
+  },
+  {
+    "run": "D1",
+    "id": "Q012",
+    "case_id": "Q012",
+    "question": "Nợ xấu nhóm 2, 3,4 của ngân hang VPB hiện tại là bao nhiêu? Năm 2025 có thay đổi gì so với năm 2024 không?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "fe79bce2-1f7a-4de7-88d5-e172bbb8300a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q012.json",
+    "sha256": "df83a3d6fd1494355b3e24dcc6ab961d8f2b66c97d65550ee5b8d14f084aa46d"
+  },
+  {
+    "run": "D1",
+    "id": "Q013",
+    "case_id": "Q013",
+    "question": "NVL đang vay ngân hang nào nhiều nhất?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "semantic_validation_partial",
+    "answer": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì còn thiếu một hoặc nhiều thành phần bắt buộc.\nDữ liệu structured gần nhất của NVL:\n- Vay ngắn hạn: 6.050,9 tỷ VND (FY 2024)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [
+      "R1"
+    ],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "missing_facets"
+      ],
+      "operation": "lookup",
+      "missing_facets": [
+        "short_term_bank_borrowings"
+      ],
+      "matched_metrics": [
+        "short_term_borrowings"
+      ],
+      "missing_metrics": [],
+      "required_facets": [
+        "short_term_bank_borrowings"
+      ],
+      "missing_concepts": [],
+      "required_metrics": [
+        "short_term_borrowings"
+      ],
+      "required_concepts": [],
+      "completeness_required": false
+    },
+    "turn_id": "1203cd4d-efce-4c4d-965f-c5a4213e055f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q013.json",
+    "sha256": "5fd04dd92526a126d6210a9dd5e3b70ee43400bae491e4fb54392e9dcccc4251"
+  },
+  {
+    "run": "D1",
+    "id": "Q014",
+    "case_id": "Q014",
+    "question": "NVL ĐANG CÓ Những tài sản hoặc dự án nào đang được thế chấp? Chúng bảo đảm cho khoản vay của chính doanh nghiệp, công ty con hay bên thứ ba?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "88756783-8543-486d-9c0f-22197a129824",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q014.json",
+    "sha256": "11f43685bb576d08500a45dbe288426cce7233dbbc29ae19abad0cbc78f76e6f"
+  },
+  {
+    "run": "D1",
+    "id": "Q015",
+    "case_id": "Q015",
+    "question": "Khoản phải thu lớn nhất của VIC hiện tại là công ty nào?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "19215592-ca89-4eff-9cbc-90f679f6b928",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q015.json",
+    "sha256": "266cc52092bea935c8bc90d6f30b298dd381c59492663c2d0e2a2782b601fe48"
+  },
+  {
+    "run": "D1",
+    "id": "Q016",
+    "case_id": "Q016",
+    "question": "VIC có Khoản phải thu nào tăng nhanh hơn doanh thu, và thay đổi đó được giải thích thế nào?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "unsupported_concept",
+    "answer": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "e284a168-0892-4a8a-b76d-3b0e0d5f088c",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q016.json",
+    "sha256": "fc640a7f90fcccba176c2293f8d22c1f99632d1feb764afecfd7f380a12c7094"
+  },
+  {
+    "run": "D1",
+    "id": "Q017",
+    "case_id": "Q017",
+    "question": "VIC và những bên đang nợ tiền có đồng thời nhận cho vay, tạm ứng hoặc bảo lãnh từ doanh nghiệp không?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2025-12-31: | Cổ đông lớn của công ty con 1 (ii) | Cổ đông lớn của công ty con | Chi trả cổ tức | 987.000 | - |\n| Cổ đông lớn của công ty con 2 | Cổ đông lớn của công ty con | Chi trả cổ tức | 1.274.521 | - |\n| Công ty V-G | Công ty liên doanh | Mua hàng hóa | 4.158.982 | - |\n| | | Doanh thu từ hợp đồng xây dựng | - | 213.639 |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Đi vay | 197.000 | - |\n| | | Lãi đi vay | 101.637 | 111.369 |\n| Công ty TNHH Đầu tư và Phát triển SDI | Công ty liên kết đến ngày 4 tháng 9 năm 2024 | Lãi chia sẻ lợi nhuận hợp đồng hợp tác đầu tư và kinh doanh | - | 247.730 |\n| Cá nhân 1 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 475.430 |\n| Cá nhân 2 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 85.458 |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "ownership_shareholders"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "ee6a3837-b0cb-408b-9be9-7d9c49e295ea",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q017.json",
+    "sha256": "71218c7ba464cbd9ce5a57b9487e87c4988d97dcd4f7fadfbc62af65e1f39964"
+  },
+  {
+    "run": "D1",
+    "id": "Q018",
+    "case_id": "Q018",
+    "question": "VIC Trong kỳ này, phần tăng lợi nhuận đến từ mảng kinh doanh nào? Bao nhiêu được giải thích bởi thay đổi doanh thu, biên lợi nhuận, chi phí tài chính, chuyển nhượng tài sản, chuyển nhượng khoản đầu tư và hoàn nhập dự phòng?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Biên lợi nhuận\n- Định nghĩa: Biên lợi nhuận cho biết phần doanh thu còn lại ở một tầng lợi nhuận cụ thể.\n- Công thức: Biên lợi nhuận = lợi nhuận tương ứng / doanh thu thuần × 100%.\n- Cách đọc: Nên phân biệt biên gộp, biên hoạt động và biên ròng để tìm nguồn thay đổi.\n- Lưu ý: Cơ cấu sản phẩm, chu kỳ, kế toán và thu nhập bất thường có thể làm biên lợi nhuận khó so sánh.\n\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c2d59b2b-48f2-42af-8ad3-abf6bf1b873a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q018.json",
+    "sha256": "eaa426f60859cf47a93b51274d5e99aa5717051e11f8bc6bcd1b972254d61371"
+  },
+  {
+    "run": "D1",
+    "id": "Q019",
+    "case_id": "Q019",
+    "question": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "Dữ liệu structured gần nhất của VHM:\n- Phải thu khách hàng: 23.488.063 VND (FY 2025)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [
+      "R1"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [
+        "trade_receivables"
+      ],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "trade_receivables"
+      ],
+      "required_concepts": [],
+      "completeness_required": false
+    },
+    "turn_id": "33c93cc3-1b83-4069-8c35-d8b2a3a6ffad",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q019.json",
+    "sha256": "196fa109d4ad33eb9386e077694f886535db5e7512de65186c091559029a6cdb"
+  },
+  {
+    "run": "D1",
+    "id": "Q020",
+    "case_id": "Q020",
+    "question": "đối với VHM, Hãy giải thích chênh lệch giữa lợi nhuận và dòng tiền kinh doanh. Những khoản mục nào đóng góp lớn nhất: phải thu, tồn kho, phải trả, người mua trả tiền trước hay các khoản điều chỉnh không bằng tiền?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "50d49d79-9e7e-4871-afa9-c0a5771a5280",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q020.json",
+    "sha256": "dedd68c9a1b13218e27b2c26b7851e92310d5b858af1f2b778bcae33906f6b3b"
+  },
+  {
+    "run": "D1",
+    "id": "Q021",
+    "case_id": "Q021",
+    "question": "Tồn kho của HPG trong năm 2025 là bao nhiêu>? thay đổi thế nào so với năm 2024?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "153c761d-d4c1-47dc-b1f8-7adf0234902e",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q021.json",
+    "sha256": "fb3d85231bb23df25cf0400c340a19c1123b002e25cce591d09360702a2984d6"
+  },
+  {
+    "run": "D1",
+    "id": "Q022",
+    "case_id": "Q022",
+    "question": "MSN có Những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2026-03-31: | **Công ty liên kết sở hữu trực tiếp** | | | | | |\n| 1 | Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam (\"Techcombank\") | | Ngân hàng | Thuyết minh 15(c) | - |\n| **Công ty liên kết sở hữu gián tiếp** | | | | | |\n| 1 | Công ty Cổ phần Thực phẩm Cholimex (\"Cholimex\") | (vii) | Sản xuất và kinh doanh gia vị | 32,8% | 32,8% |\n| 2 | Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (\"Vissan\") | (viii) | Sản xuất thực phẩm và bán lẻ | 24,9% | 24,9% |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "associates"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "c5bd0745-529b-4c6c-b45e-a9d2499eb57a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q022.json",
+    "sha256": "c631151f430b9c4e5ff2f6d406d0f1a2afdd20d47d8b7f8edd9233661cb1ee79"
+  },
+  {
+    "run": "D1",
+    "id": "Q023",
+    "case_id": "Q023",
+    "question": "Công ty nào hiện có tiền mặt nhiều nhất trên sàn HOSE?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "94b8778f-eecc-4671-9d05-cd8831368596",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q023.json",
+    "sha256": "03ffda4a34f34a2d92f5aae6d15a19b7971d2c1fc5d2055b184debcbae373645"
+  },
+  {
+    "run": "D1",
+    "id": "Q024",
+    "case_id": "Q024",
+    "question": "Trong giao dịch với các bên liên quan trong năm 2025, đâu là những giao dịch có thay đổi lớn cần phải để ý của BID?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "semantic_validation_partial",
+    "answer": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì chưa thực hiện đủ phép tính, so sánh hoặc tổng hợp.\nKỳ báo cáo 2025-12-31: # 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "operation_incomplete"
+      ],
+      "operation": "period_comparison",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "3b63e6c4-ece9-4da7-8ea1-089a8c530c33",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q024.json",
+    "sha256": "81b93c34b64fb428a14eae1823230679a72e0307ea28ed140e0b2487301b493f"
+  },
+  {
+    "run": "D1",
+    "id": "Q025",
+    "case_id": "Q025",
+    "question": "Tỷ lệ cho vay oối với ngành bất động sản của ngân hang nào đang lớn nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "544d5d32-dab0-4557-a4b4-55ff6f700473",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q025.json",
+    "sha256": "3fa9feadfb5d9dc1bb4399abfdb7aad456983dead2471610743085c457c76224"
+  },
+  {
+    "run": "D1",
+    "id": "Q026",
+    "case_id": "Q026",
+    "question": "CII hiện đang đầu tư vào các dự án nào? Giá trị đầu tư bao nhiêu?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "3ee0a0f0-5b39-4ee5-8f73-a75420681554",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q026.json",
+    "sha256": "db893b13addb616b793784b2830b72700179b4adea147719c4c067c6a8f25d58"
+  },
+  {
+    "run": "D1",
+    "id": "Q027",
+    "case_id": "Q027",
+    "question": "SSI hiện đang cho vay margin bao nhiêu? Tăng hay giảm bao nhiêu so với cuối năm 2025?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "db34ffac-296d-4aae-8224-4231b9a734d8",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q027.json",
+    "sha256": "ac0bb05755507b9547b45e572c4b80612e375fe3d2260517f092e72de0bae05f"
+  },
+  {
+    "run": "D1",
+    "id": "Q028",
+    "case_id": "Q028",
+    "question": "Công ty chứng khoán nào có dư nợ margin lớn nhất tại cuối quý 2/2026? Top 5 gồm những công ty nào?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "203a8c66-67c2-4623-923f-36410fe81ab9",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q028.json",
+    "sha256": "8bc004e0fa65ef645ff53fc32da5a8ea46166d27168f91d38d8dfa6f3270bb56"
+  },
+  {
+    "run": "D1",
+    "id": "Q029",
+    "case_id": "Q029",
+    "question": "Công ty chứng khoán nào có tỷ lệ dư nợ margin/vốn chủ sở hữu cao nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "89a83f0e-6bd7-4b24-94e1-07774a66bf5f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q029.json",
+    "sha256": "9fa4622cb352584a6824116f3a38f90910190f6ad45ee5a3d51cb305f6e8e2c9"
+  },
+  {
+    "run": "D1",
+    "id": "Q030",
+    "case_id": "Q030",
+    "question": "Trong danh mục FVTPL của VIX, SHS, SSI và HCM, những cổ phiếu nào được nhiều công ty cùng nắm giữ nhất?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7271d4d1-066c-47a7-82d3-136ea9bd3585",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q030.json",
+    "sha256": "4672053d786aa5486a7088a36edecc7669798dcbd1dc3257117bf92d70727c85"
+  },
+  {
+    "run": "D1",
+    "id": "Q031",
+    "case_id": "Q031",
+    "question": "Các công ty chứng khoán nào đang nắm giữ VPB trong danh mục tự doanh? Tổng giá trị là bao nhiêu?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "operand_has_no_eligible_coordinate",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "f662bd22-5239-41f3-a1ff-b1b9aa66ae94",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q031.json",
+    "sha256": "2bf133c8c1045e64711bf3c27ea0397c04a2186f03bcd25bc19a787981d6562a"
+  },
+  {
+    "run": "D1",
+    "id": "Q032",
+    "case_id": "Q032",
+    "question": "Danh mục tự doanh của VIX thay đổi thế nào từ cuối 2025 sang quý 1/2026? Cổ phiếu nào được mua thêm và cổ phiếu nào bị bán giảm?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "81214a63-c083-475f-ba88-a4cf637c28d4",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q032.json",
+    "sha256": "c3f4ae8c38e8740c8bb7b23b1b407ef9cb50113d008a66b775e350f081c6b75b"
+  },
+  {
+    "run": "D1",
+    "id": "Q033",
+    "case_id": "Q033",
+    "question": "Công ty chứng khoán nào có lãi từ tài sản FVTPL lớn nhất trong năm 2025?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c07ac8c1-2416-4350-8677-0a2117f0d5df",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q033.json",
+    "sha256": "67ede8bbfc621957e431dc03f0ccd80ee0833ccf978d9ad260d14e180676d52e"
+  },
+  {
+    "run": "D1",
+    "id": "Q034",
+    "case_id": "Q034",
+    "question": "Công ty chứng khoán nào có chi phí lãi vay lớn nhất so với doanh thu môi giới?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "645919c1-45c9-462b-b6ea-24d5584d8dee",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q034.json",
+    "sha256": "f35aa41fe357dff1d1970d635816418c5cc977f7e48fc7a6a4361138d22f3688"
+  },
+  {
+    "run": "D1",
+    "id": "Q035",
+    "case_id": "Q035",
+    "question": "Thu nhập từ cho vay margin của SSI tăng bao nhiêu so với tăng trưởng dư nợ margin? Điều này nói gì về lợi suất cho vay bình quân?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "0290ee6b-af65-4b80-8d8e-a45344bd9620",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q035.json",
+    "sha256": "16bcc0ec16234d15a9277494d719bec56582d211c1294da70a4a119b45f1f9d9"
+  },
+  {
+    "run": "D1",
+    "id": "Q036",
+    "case_id": "Q036",
+    "question": "Những cổ phiếu nào chiếm tỷ trọng lớn nhất trong danh mục tự doanh của SHS và giá trị hợp lý thay đổi ra sao?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "6dffe627-e5fa-4a1c-9bfe-09a04d333399",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q036.json",
+    "sha256": "d4824398bef8ddb9b2f5d7c87ff369d3697b11a0ecc020c3dd44997717242578"
+  },
+  {
+    "run": "D1",
+    "id": "Q037",
+    "case_id": "Q037",
+    "question": "TCB hiện có 10 khách hàng hoặc nhóm khách hàng lớn nhất nào được trình bày trong thuyết minh tín dụng?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c9567a08-0c70-4316-a124-bb74599b22a3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q037.json",
+    "sha256": "73cf8fab126a7d45b0175a43d23f02544967f234933fe1f19d839f7effa2d09a"
+  },
+  {
+    "run": "D1",
+    "id": "Q038",
+    "case_id": "Q038",
+    "question": "Ngân hàng nào có dư nợ bất động sản tuyệt đối lớn nhất, và ngân hàng nào có tỷ trọng bất động sản/tổng dư nợ cao nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7f755ff6-0196-4a15-b81b-c0987e1d3c6d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q038.json",
+    "sha256": "aa94c345c0f7cc1b3abef354629e9e8b436d75443032109f5f83e2ea09f55fff"
+  },
+  {
+    "run": "D1",
+    "id": "Q039",
+    "case_id": "Q039",
+    "question": "Dư nợ cho vay bất động sản của TCB, MBB, VPB và HDB thay đổi thế nào từ 2024 đến 2025?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7f636c3c-88d8-4ade-a757-56301442bd2f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q039.json",
+    "sha256": "e5cb707eb3d08b093213683f11258206acefadf93132215e70a713a3bc664dce"
+  },
+  {
+    "run": "D1",
+    "id": "Q040",
+    "case_id": "Q040",
+    "question": "Ngân hàng nào có nợ nhóm 2 tăng nhanh nhất trong năm 2025?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "0d1f4f6d-0db7-4edf-8d49-35bd6422d3c2",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q040.json",
+    "sha256": "9106fc3d3307ff74d2a645b847b04db91db36efd120346c8f396cadad6fc84ef"
+  },
+  {
+    "run": "D1",
+    "id": "Q041",
+    "case_id": "Q041",
+    "question": "VPB có bao nhiêu nợ nhóm 2 chuyển thành nợ nhóm 3–5 trong kỳ?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "94a63353-b0d5-417a-adb1-19c65d5aca8a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q041.json",
+    "sha256": "1bb514aa4aafff51fd2d10f729187d1779b1f93164cde8f7c57fc50b57ed847a"
+  },
+  {
+    "run": "D1",
+    "id": "Q042",
+    "case_id": "Q042",
+    "question": "Ngân hàng nào có tỷ lệ bao phủ nợ xấu thấp nhất hiện nay?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "3fd5f873-42ab-4c97-b02f-d262f33812c1",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q042.json",
+    "sha256": "2d1bb36564b54588b0bf95adec530ec98897a02acdcd2b28a28facaea4cbd740"
+  },
+  {
+    "run": "D1",
+    "id": "Q043",
+    "case_id": "Q043",
+    "question": "Nợ xấu của BID tăng chủ yếu ở nhóm nào và ngành nghề nào?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "92e29e13-5204-43c2-a09f-f45d16e4a991",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q043.json",
+    "sha256": "8760b36040df5bdd56e3e2cd9bcd8d589c47cc64e98a915da593528ec924696e"
+  },
+  {
+    "run": "D1",
+    "id": "Q044",
+    "case_id": "Q044",
+    "question": "TCB có các khoản cho vay nào được bảo đảm bằng cổ phiếu, bất động sản, dự án hoặc quyền tài sản?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "90b480ba-ad5c-40a7-88db-ed413095cffc",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q044.json",
+    "sha256": "75625bef5c0820cbf678b76efbfa952f523e1620f579fc9507e74bedcca9963d"
+  },
+  {
+    "run": "D1",
+    "id": "Q045",
+    "case_id": "Q045",
+    "question": "Ngân hàng nào có tỷ trọng cho vay doanh nghiệp xây dựng + bất động sản lớn nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "ebd8b7d9-92db-4ca7-9ec2-a7f1db10ddd4",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q045.json",
+    "sha256": "0f3f78b536c0ba32ab444b0a4e3836bca392c123c9f449204d6d8097344b0a64"
+  },
+  {
+    "run": "D1",
+    "id": "Q046",
+    "case_id": "Q046",
+    "question": "Thu nhập lãi thuần của MBB tăng chủ yếu do tăng dư nợ, tăng NIM hay thay đổi cấu trúc tài sản sinh lãi?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "d11e370f-44cf-4f54-b172-af170da6d46d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q046.json",
+    "sha256": "85d4cd4f39acc3dd25eaf892cd0eabf6f66f03a07a21a4b20d7fee2a512d88de"
+  },
+  {
+    "run": "D1",
+    "id": "Q047",
+    "case_id": "Q047",
+    "question": "VCB có nguồn thu ngoài lãi nào tăng mạnh nhất trong 2025? Khoản tăng đó có tính lặp lại hay bất thường?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "a1fee738-df69-4df7-8530-77d77330d496",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q047.json",
+    "sha256": "477975a9e0760fcb150ad739ee876668a15fc4c659a4c04ba405106b1f1cd4af"
+  },
+  {
+    "run": "D1",
+    "id": "Q048",
+    "case_id": "Q048",
+    "question": "Ngân hàng nào có lãi dự thu/tổng thu nhập lãi cao nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "42ae4d56-f1b4-487c-af9b-2c6003429af4",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q048.json",
+    "sha256": "d8aff9884941ed923ed704edb74017227fd528356152d4163ceb2e4df261cdcc"
+  },
+  {
+    "run": "D1",
+    "id": "Q049",
+    "case_id": "Q049",
+    "question": "Ngân hàng nào có trái phiếu doanh nghiệp lớn nhất trong danh mục đầu tư? Bao nhiêu thuộc bất động sản?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "138c08a8-c123-46ab-83cc-02d0b426c660",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q049.json",
+    "sha256": "095a29abc431e971cef6c4f1fdb6e2ab783aaf9b4cd0b07ceef80ba0fbd5c950"
+  },
+  {
+    "run": "D1",
+    "id": "Q050",
+    "case_id": "Q050",
+    "question": "Các ngân hàng nào đang có khoản phải thu, cho vay hoặc đầu tư liên quan tới cùng một tập đoàn bất động sản?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "ee4c7d7c-cdad-4c67-bc7e-04ce691b3a6f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q050.json",
+    "sha256": "b8d2b3edb8b826ba74cd1a77050db84f047b230dbfe2524fbaa0a031665fd428"
+  },
+  {
+    "run": "D1",
+    "id": "Q051",
+    "case_id": "Q051",
+    "question": "NVL hiện có những khoản vay nào đáo hạn trong 12 tháng tới? Giá trị từng khoản?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7b0eeee6-566d-4f5a-b504-d017140758c0",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q051.json",
+    "sha256": "22de4215d7f6335fac15c2b28f56480b86db5764f38c358846c9965a5445912a"
+  },
+  {
+    "run": "D1",
+    "id": "Q052",
+    "case_id": "Q052",
+    "question": "Các khoản vay lớn nhất của NVL đang được bảo đảm bằng dự án nào, cổ phần công ty nào hoặc tài sản nào?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "e662870a-60ee-432a-bf4f-03b7a72f3d01",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q052.json",
+    "sha256": "627e82293376ef6645f0f0652584569c445cba114a4b342bb3dc1679b3efffa5"
+  },
+  {
+    "run": "D1",
+    "id": "Q053",
+    "case_id": "Q053",
+    "question": "VHM hiện có bao nhiêu tiền người mua trả trước? Những dự án nào đóng góp lớn nhất?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "b498d538-77e9-46b2-a016-fbe249e325d1",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q053.json",
+    "sha256": "dcaf71f1c234363dbc4671bc8fed696471d37874af026b100ef59dd405e536a3"
+  },
+  {
+    "run": "D1",
+    "id": "Q054",
+    "case_id": "Q054",
+    "question": "Doanh thu chưa thực hiện của VHM liên quan tới những dự án nào và dự kiến ghi nhận khi nào?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "e80c0b99-27b4-4117-9c91-de072c11a9bf",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q054.json",
+    "sha256": "11b5e9d4956b63e4c3627155d0f1ebef31d06a3a1536f2c26798293a6aa7e647"
+  },
+  {
+    "run": "D1",
+    "id": "Q055",
+    "case_id": "Q055",
+    "question": "VIC có khoản vay hoặc trái phiếu nào được bảo đảm bằng cổ phiếu VHM, VRE hoặc cổ phần công ty con khác không?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "a84ce54c-e716-4d05-8fe9-497ce364b0da",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q055.json",
+    "sha256": "df012d83fbcbcd7548eaf67d22040524e4d5ab8eb36f658613d60b5e5798d130"
+  },
+  {
+    "run": "D1",
+    "id": "Q056",
+    "case_id": "Q056",
+    "question": "VIC đang bảo lãnh nghĩa vụ tài chính cho những công ty con nào? Giá trị bao nhiêu?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "71d4f08b-6b7f-4623-b873-d65a4e9a7860",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q056.json",
+    "sha256": "9859d3b466a40644b695f478d351bf981827a8ebbb31c6dea7333d18b2687105"
+  },
+  {
+    "run": "D1",
+    "id": "Q057",
+    "case_id": "Q057",
+    "question": "Các công ty con nào của VIC có dòng tiền âm nhưng vẫn nhận tài trợ vốn đáng kể từ tập đoàn?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "42f41459-51c5-4414-ae75-bba7ca55aef0",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q057.json",
+    "sha256": "c04b79d5f22824d74ca374e963f27d8663c9764918de00c360ba538b4dea599d"
+  },
+  {
+    "run": "D1",
+    "id": "Q058",
+    "case_id": "Q058",
+    "question": "CII hiện có khoản đầu tư nào vào BOT, bất động sản hoặc công ty liên kết đang ghi nhận lỗ?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "cc3785a1-7203-49d1-b038-ffad274de688",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q058.json",
+    "sha256": "5676dc503cc0641b2ff9371b962b207587a6215fe1782d8111e1fb4b6cc01d9c"
+  },
+  {
+    "run": "D1",
+    "id": "Q059",
+    "case_id": "Q059",
+    "question": "Các dự án của CII có tổng vốn đầu tư bao nhiêu, vốn đã giải ngân bao nhiêu và nghĩa vụ vốn còn lại bao nhiêu?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "8922be5b-5c48-4541-aabc-3761d9da534e",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q059.json",
+    "sha256": "01161f573760814e61062c2a0c507825197427bdcdad96faf1f810d235007cc7"
+  },
+  {
+    "run": "D1",
+    "id": "Q060",
+    "case_id": "Q060",
+    "question": "Doanh nghiệp bất động sản nào trên HOSE có hàng tồn kho lớn nhất? Bao nhiêu phần trăm là bất động sản dở dang?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "e2d7de31-3d71-4f77-9089-295dffd3fd29",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q060.json",
+    "sha256": "644ca32ee7d47b09f4b0599c9952004155d7c245e57558fbde0eca511a96662c"
+  },
+  {
+    "run": "D1",
+    "id": "Q061",
+    "case_id": "Q061",
+    "question": "Doanh nghiệp nào có người mua trả tiền trước lớn nhất so với doanh thu?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "8393bce5-f090-4f21-b1b8-bb691b3e9534",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q061.json",
+    "sha256": "f377e19151e6e312f98adc2b3cd709d0076572ec936c57e6ad12bc878927c805"
+  },
+  {
+    "run": "D1",
+    "id": "Q062",
+    "case_id": "Q062",
+    "question": "Công ty bất động sản nào có phải thu liên quan tới hợp đồng hợp tác kinh doanh/BCC lớn nhất",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "f25f173c-4852-4f3e-be3d-a4f6bedb602d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q062.json",
+    "sha256": "d49908b533097a1391e6b0a6ff42572c2dcbc117e933a17ddfd8ea9728c84c00"
+  },
+  {
+    "run": "D1",
+    "id": "Q063",
+    "case_id": "Q063",
+    "question": "Khoản phải thu lớn nhất của MSN hiện đến từ đối tác nào? Có phải bên liên quan không?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "semantic_validation_partial",
+    "answer": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì chưa thực hiện đủ phép tính, so sánh hoặc tổng hợp.\nKỳ báo cáo 2026-03-31: # 33 CÁC GIAO DỊCH CHỦ YẾU VỚI CÁC BÊN LIÊN QUAN\n## 33. CÁC GIAO DỊCH CHỦ YẾU VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Tính chất giao dịch | Từ 1/1/2026 đến 31/3/2026 Triệu VND | Từ 1/1/2025 đến 31/3/2025 Triệu VND |\n|---|---|---|---|\n| **Công ty liên kết** | | | |\n| Techcombank và các công ty con của Techcombank | Khoản cho vay đã nhận | 377.138 | 313.145 |\n| | Khoản cho vay đã trả | 653.161 | 718.857 |\n| | Chi phí lãi vay, trái phiếu | 90.535 | 67.120 |\n| | Khoản cho vay đã cấp | 1.781.000 | - |\n| | Khoản cho vay đã thu hồi | 1.781.000 | - |\n| | Thu nhập lãi vay | 6.043 | - |\n| | Bán chứng khoán kinh doanh (môi giới chứng khoán) | 550.000 | - |\n| | Chia sẻ chi phí | 5.297 | - |\n| **Các bên liên quan khác** | | | |\n| Ban quản lý chủ chốt | Thù lao trả cho Ban quản lý chủ chốt (*) | 27.712 | 26.323 |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "operation_incomplete"
+      ],
+      "operation": "ranking",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "995401dd-99bc-4d7b-a9bd-167d52c99a1d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q063.json",
+    "sha256": "c156e8d4e930e246f7528d87365e615097173a9f2f10104dae75d8dc825237ee"
+  },
+  {
+    "run": "D1",
+    "id": "Q064",
+    "case_id": "Q064",
+    "question": "Doanh nghiệp nào trên HOSE có phải thu khác/tổng tài sản cao nhất?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "5b46de2d-5ab9-47cf-8e08-1c09eff342fa",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q064.json",
+    "sha256": "688456e59282d8b4961827c6c2cfaacb7f8818fde095a54da9050363e71c2a50"
+  },
+  {
+    "run": "D1",
+    "id": "Q065",
+    "case_id": "Q065",
+    "question": "VIC có những khoản phải thu nào đồng thời xuất hiện dưới dạng cho vay, đặt cọc, tạm ứng hoặc hợp tác đầu tư với cùng đối tác?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "f4ccd608-9924-4a85-a1ed-c84cf78e69aa",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q065.json",
+    "sha256": "56ddaf3d43d3034957abb6647f8ca8847e827561df3532fe104bda44778d43ef"
+  },
+  {
+    "run": "D1",
+    "id": "Q066",
+    "case_id": "Q066",
+    "question": "Những đối tác nào vừa là khách hàng, nhà cung cấp, bên vay tiền và bên liên quan của VIC?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2026-03-31: # 30 NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\n## 30. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số tiền Triệu VND |\n|---|---|---|---|\n| **Phải thu ngắn hạn của khách hàng** | | | |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải thu từ bán hàng | 2.487.396 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 471.249 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 266.269 |\n| | | Phải thu khác | 42.936 |\n| Công ty V-G | Công ty liên doanh | Phải thu từ hợp đồng xây dựng | 140.534 |\n| Bên liên quan khác | Các bên liên quan khác | Phải thu khác | 177.078 |\n| | | | **3.585.462** |\n| **Phải thu ngắn hạn khác** | | | |\n| Công ty Cổ phần Phát triển Trạm sạc V-Green | Chịu sự kiểm soát chung | Phải thu từ chi hộ | 310.535 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ hợp đồng cho thuê tài chính | 40.794 |\n| Công ty TNHH Vận hành Vincom Retail | Công ty liên kết | Phải thu lãi cọc hợp tác kinh doanh | 66.060 |\n| Công ty TNHH Phát triển Công Viên Trung Tâm | Chịu sự kiểm soát chung | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 52.080 |\n| | | | **469.469** |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "c4c05969-2b7f-4d6c-8a66-ca26badf821d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q066.json",
+    "sha256": "bbfe6bfad7ce000e58ad38fa6175a27883911fd768488df8cd26705ffdd22f8b"
+  },
+  {
+    "run": "D1",
+    "id": "Q067",
+    "case_id": "Q067",
+    "question": "BID có giao dịch nào với bên liên quan tăng trên 50% trong năm 2025?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2025-12-31: # 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "fd47c16c-7351-4e1a-8dc5-ea9606950a6a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q067.json",
+    "sha256": "5a572613ddf335848cb8ac28c85a0c70fcf08437c5e52a117b85598e5a087822"
+  },
+  {
+    "run": "D1",
+    "id": "Q068",
+    "case_id": "Q068",
+    "question": "Công ty nào có khoản phải thu bên liên quan tăng mạnh nhất nhưng doanh thu với bên liên quan không tăng tương ứng?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "679697db-af3e-43c4-b896-3dcb2d33785f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q068.json",
+    "sha256": "1b98ac4ae5a4ef6e6659904bbbdff30f8356eca50c7f5f38dd702f876e03ce4b"
+  },
+  {
+    "run": "D1",
+    "id": "Q069",
+    "case_id": "Q069",
+    "question": "Các khoản phải thu của VHM từ những đối tác lớn có được thế chấp hoặc bảo lãnh không?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "4daa98b5-23dc-4c48-8768-1a3614f9de39",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q069.json",
+    "sha256": "4ca25fb3325b9c4bae4794d3e776dd903beb85a5d41b54b60f57d1d02ea6225d"
+  },
+  {
+    "run": "D1",
+    "id": "Q070",
+    "case_id": "Q070",
+    "question": "Có khoản phải thu nào của VHM đã quá hạn nhưng chưa bị trích lập dự phòng không?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "8697f962-bc46-4a39-b10d-5cd556274cb6",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q070.json",
+    "sha256": "db3d172745b2be2675581e4f7511b39609919aa6b50bebdfbe7249069062e21a"
+  },
+  {
+    "run": "D1",
+    "id": "Q071",
+    "case_id": "Q071",
+    "question": "Doanh nghiệp nào có phải trả cho bên liên quan lớn nhất trên HOSE?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "395e18bb-4c7e-4eef-8915-395184104959",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q071.json",
+    "sha256": "61238a5fe04da5b44cca4289cfb9f1273e8f0afc3dfff39c78a70049023695e9"
+  },
+  {
+    "run": "D1",
+    "id": "Q072",
+    "case_id": "Q072",
+    "question": "Có trường hợp một bên liên quan vừa cho doanh nghiệp vay tiền vừa mua tài sản hoặc nhận chuyển nhượng dự án từ doanh nghiệp không?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "38494d2e-93fd-4830-b624-c6c369b40b5e",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q072.json",
+    "sha256": "8e0e6e02ae49c0ad4df9b1200bca0a0638ed261a58470fd7cd270096149dcfdb"
+  },
+  {
+    "run": "D1",
+    "id": "Q073",
+    "case_id": "Q073",
+    "question": "Lợi nhuận sau thuế của VIC năm 2025 đến bao nhiêu từ hoạt động kinh doanh cốt lõi và bao nhiêu từ các khoản bất thường?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "803505c6-5fe9-4b78-9e78-5e123255942f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q073.json",
+    "sha256": "dd30c69779bff759c0ca8d1c348e3197eee79fb6ec8ccc36ca7206724af5e093"
+  },
+  {
+    "run": "D1",
+    "id": "Q074",
+    "case_id": "Q074",
+    "question": "Doanh nghiệp nào có lợi nhuận tăng mạnh nhưng dòng tiền kinh doanh âm trong năm 2025?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "27c98c9a-891c-4b45-89d9-da8541420e8d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q074.json",
+    "sha256": "9600eebe4e992f9a7299cc9461af368975c093e6f05468f35eede01b86077610"
+  },
+  {
+    "run": "D1",
+    "id": "Q075",
+    "case_id": "Q075",
+    "question": "VHM có bao nhiêu lợi nhuận đến từ bàn giao bất động sản, bao nhiêu từ chuyển nhượng khoản đầu tư?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "0b0b7bd7-8264-4121-ae02-bbbf5984d38c",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q075.json",
+    "sha256": "071ac0687417e1da99d061f20404ff65beda8f8ca96c3a28ff0810e608a6aa5d"
+  },
+  {
+    "run": "D1",
+    "id": "Q076",
+    "case_id": "Q076",
+    "question": "Khoản lợi nhuận nào của MSN trong 2025 đến từ công ty liên kết thay vì công ty con?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2025-12-31: Biến động các khoản đầu tư vào các công ty liên kết trong năm như sau:\n\n| | Techcombank Triệu VND | Cholimex Triệu VND | Vissan Triệu VND | Tổng Triệu VND |\n| --- | --- | --- | --- | --- |\n| Số dư đầu năm | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\n| Phần lợi nhuận phát sinh trong năm của các công ty liên kết | 4.997.100 | 82.957 | - | 5.080.057 |\n| Phần chia liên quan đến các thay đổi khác trong vốn chủ sở hữu trong năm (Thuyết minh 22) | 1.231.807 | - | - | 1.231.807 |\n| Cổ tức đã công bố | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\n| Khác | (333.403) | - | - | (333.403) |\n| **Số dư cuối năm** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "associates"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "2f6f3748-9d76-4338-936b-3c10b12173eb",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q076.json",
+    "sha256": "80f35f3d77e569ee31336691fa5dc6304f2cfc90d7f4601bf188a2e35cf48d10"
+  },
+  {
+    "run": "D1",
+    "id": "Q077",
+    "case_id": "Q077",
+    "question": "HPG có lợi nhuận tăng chủ yếu do giá bán, sản lượng, biên gộp hay giảm chi phí tài chính?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "d723facf-47fb-4bac-b79f-bdf0312c6617",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q077.json",
+    "sha256": "3ae1a016d7fa5aaac6f2a78d84f17e81b9162cea69c2d5170a8f1b6d25e3bdd6"
+  },
+  {
+    "run": "D1",
+    "id": "Q078",
+    "case_id": "Q078",
+    "question": "Công ty nào trên HOSE có chênh lệch lớn nhất giữa LNST và CFO?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "0c8db42f-9c0d-4da3-bac4-7a0362bb18cf",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q078.json",
+    "sha256": "c4d91768aa3823aa67dd412206408da7d44fa41cdac65cd04430bf4e3b4ec26f"
+  },
+  {
+    "run": "D1",
+    "id": "Q079",
+    "case_id": "Q079",
+    "question": "Doanh nghiệp nào có CFO âm liên tục 3 năm nhưng LNST vẫn dương?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "75fd331b-7a7b-4f64-aba3-60aeb84808aa",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q079.json",
+    "sha256": "e5736a6fd8f2390387102d8a1cf39bc29c4c94564355d33d9f9ac5f44bed324d"
+  },
+  {
+    "run": "D1",
+    "id": "Q080",
+    "case_id": "Q080",
+    "question": "Khoản mục vốn lưu động nào giải thích phần lớn chênh lệch giữa lợi nhuận và CFO của VHM?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "CFO (dòng tiền từ hoạt động kinh doanh)\n- Định nghĩa: CFO là dòng tiền vào/ra phát sinh từ hoạt động kinh doanh cốt lõi.\n- Công thức: Theo phương pháp gián tiếp: CFO bắt đầu từ lợi nhuận, điều chỉnh khoản phi tiền mặt và biến động vốn lưu động.\n- Cách đọc: CFO dương và tương xứng với lợi nhuận qua nhiều kỳ thường hỗ trợ chất lượng lợi nhuận.\n- Lưu ý: Biến động vốn lưu động có thể làm CFO dao động mạnh; CFO một kỳ không đủ kết luận.\n\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "8a7ab0c8-7fc6-4513-bf2d-1116db018b33",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q080.json",
+    "sha256": "a0255e3fc5aaee9da24b7930567231e44862ffd76de5b9b035cf9987416d1676"
+  },
+  {
+    "run": "D1",
+    "id": "Q081",
+    "case_id": "Q081",
+    "question": "Công ty nào có thu nhập tài chính chiếm tỷ trọng lớn nhất trong lợi nhuận trước thuế?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "233068d0-2e35-47f1-bdea-397f532c1268",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q081.json",
+    "sha256": "a1ba7c3d65060d15386d0ad83283c637726c22113d2dca8f10d42b6b82278412"
+  },
+  {
+    "run": "D1",
+    "id": "Q082",
+    "case_id": "Q082",
+    "question": "Những doanh nghiệp nào ghi nhận lợi nhuận đáng kể từ hoàn nhập dự phòng trong năm 2025?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c8204850-802f-426d-812f-1c10ac28c3a6",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q082.json",
+    "sha256": "c1d20bc0f73991d13f48404367a4485df2e673a73767dc49984120988c7137e6"
+  },
+  {
+    "run": "D1",
+    "id": "Q083",
+    "case_id": "Q083",
+    "question": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — Chi phí sản xuất kinh doanh dở dang: 1.531.098.265.273 VND (2026-03-31; consolidated) [claim:9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c]\n- Đã xác minh — Thành phẩm: 11.443.444.800.563 VND (2026-03-31; consolidated) [claim:20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0]",
+    "evidence_count": 2,
+    "claim_count": 2,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "deda71fc-722e-4630-90f0-5fb4274d7f75",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q083.json",
+    "sha256": "039ca69faf736edd973646abb05b8821d147d7642ceefb050a9418419d850ee4"
+  },
+  {
+    "run": "D1",
+    "id": "Q084",
+    "case_id": "Q084",
+    "question": "Số ngày tồn kho của HPG năm 2025 thay đổi như thế nào so với 2024?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "5c612270-c705-461a-91a8-33547f951bec",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q084.json",
+    "sha256": "381fd42b500bb8f39bcb2dbc5b35b4d49eecaa7c64ca7c099c1347f709f22914"
+  },
+  {
+    "run": "D1",
+    "id": "Q085",
+    "case_id": "Q085",
+    "question": "Doanh nghiệp nào có hàng tồn kho tăng nhanh hơn doanh thu lớn nhất?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "9e064992-0ef8-45f7-9291-65137f8313f9",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q085.json",
+    "sha256": "dab65fe07c69c6f82e3cb47904b05b904de055585fea2ee0f7244dc01e63d6c0"
+  },
+  {
+    "run": "D1",
+    "id": "Q086",
+    "case_id": "Q086",
+    "question": "MSN hiện có bao nhiêu lợi thế thương mại? Lợi thế thương mại tập trung ở những thương vụ nào?",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — Giá trị còn lại / Số dư đầu kỳ: 2.967.798.000.000 VND (2026-01-01; consolidated) [claim:e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "be85b70c-086c-4f28-9cab-4fa6b86e0208",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q086.json",
+    "sha256": "cc0cf6cc1fefa18724e8d8a6cacff03c2ae31d57d7e0fb1c0eebc1ab5f8a9b17"
+  },
+  {
+    "run": "D1",
+    "id": "Q087",
+    "case_id": "Q087",
+    "question": "Công ty nào có tài sản dở dang dài hạn lớn nhất trên HOSE?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "4de714b2-f9f0-4435-875a-d9f0433c40ab",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q087.json",
+    "sha256": "feae851cb7b36255798b74f316fcad45d22fdf772c45faf11e15b734d1e257b7"
+  },
+  {
+    "run": "D1",
+    "id": "Q088",
+    "case_id": "Q088",
+    "question": "HPG đang có những dự án đầu tư xây dựng cơ bản lớn nào? Giá trị đã đầu tư và cam kết vốn còn lại?",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "38d2eaf4-5cdd-4a73-9a13-7529e45d9dfe",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q088.json",
+    "sha256": "139da811edafb00dc1ba94bc97ae66134f3b5c107219e8f22171f99d8256da0b"
+  },
+  {
+    "run": "D1",
+    "id": "Q089",
+    "case_id": "Q089",
+    "question": "Doanh nghiệp nào có CAPEX lớn nhất năm 2025?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "no_eligible_cells",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "6201e538-9700-4561-80e2-f260cd4acae3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q089.json",
+    "sha256": "c33595248eb867bdfa335802cb924d56a3b39c28459df41dc01ad56e63c2d98b"
+  },
+  {
+    "run": "D1",
+    "id": "Q090",
+    "case_id": "Q090",
+    "question": "Công ty nào có tài sản thế chấp chiếm tỷ lệ lớn nhất so với tổng tài sản?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7393a266-7bf9-412a-8e6f-c18b672fbe62",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q090.json",
+    "sha256": "498f85435f63f9c6904f9fac3f4fe7213c3dc47d25263bdff147ffa233725afb"
+  },
+  {
+    "run": "D1",
+    "id": "Q091",
+    "case_id": "Q091",
+    "question": "hững ngân hàng nào đang tài trợ vốn cho cùng một doanh nghiệp bất động sản, tổng dư nợ được công bố là bao nhiêu?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "4abb53e0-fca4-4f1b-83aa-5a01f98370d3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q091.json",
+    "sha256": "3f09e846df56fc67ee4764497db29a7335ca782f676f4899f856e281319ad689"
+  },
+  {
+    "run": "D1",
+    "id": "Q092",
+    "case_id": "Q092",
+    "question": "Một dự án bất động sản cụ thể đang được dùng làm tài sản bảo đảm cho bao nhiêu khoản vay và tại những ngân hàng nào?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "fbd9d5c8-a41d-4195-ad8d-4bf44e94b8ad",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q092.json",
+    "sha256": "cb332dc9b309493ef5e745e87452daeef6283483b4f3da8cac493318d6224b6e"
+  },
+  {
+    "run": "D1",
+    "id": "Q093",
+    "case_id": "Q093",
+    "question": "VIC, VHM và VRE có những giao dịch nào với cùng một bên liên quan trong năm 2025?",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2025-12-31: # 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\nĐơn vị: triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\n| :--- | :--- | :--- | :--- | :--- |\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\n| | | | **25.200.000** | **61.666** |\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\n| | | | **874.602** | **561.366** |\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\n| | | | **1.184.412** | **9.596** |\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "3613563d-a55b-4658-96f1-e231280c2c7f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q093.json",
+    "sha256": "6a591fd40712744085d85b30440831c4b7d8241d7e3684792d46f030e57632c6"
+  },
+  {
+    "run": "D1",
+    "id": "Q094",
+    "case_id": "Q094",
+    "question": "Những công ty chứng khoán nào đang cùng nắm giữ cổ phiếu của một doanh nghiệp, trong khi ngân hàng thuộc cùng hệ sinh thái lại đang cho doanh nghiệp đó vay?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "975b431e-c730-41d9-b057-e71dd4bb2064",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q094.json",
+    "sha256": "9ae27b78483ca33b088fc3beabd41172671a86d83c54f6f579dc103fb941331e"
+  },
+  {
+    "run": "D1",
+    "id": "Q095",
+    "case_id": "Q095",
+    "question": "Từ một doanh nghiệp như NVL, hãy dựng chuỗi: doanh nghiệp → công ty con → dự án → ngân hàng cho vay → tài sản bảo đảm → trái chủ.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "b30981c7-1492-4d7b-80f9-e24f9b4a1c16",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q095.json",
+    "sha256": "0a26de0c04e9693f9c0255675b254ff9fddf8b2e4ca828db5951a252710a9d0f"
+  },
+  {
+    "run": "D1",
+    "id": "Q096",
+    "case_id": "Q096",
+    "question": "Từ TCB, hãy dựng quan hệ: ngân hàng → khách hàng vay → ngành nghề → tài sản bảo đảm → bên liên quan của khách hàng.",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2026-03-31: # 39 GIAO DỊCH VỚI CÁC BÊN LIÊN QUAN\n## Giao dịch tiền gửi có kỳ hạn\nĐơn vị: triệu đồng\n| Bên liên quan | Quan hệ | Số dư đầu kỳ | Cho giai đoạn từ 1/1/2026 đến 31/3/2026 - Phát sinh tăng | Cho giai đoạn từ 1/1/2026 đến 31/3/2026 - Phát sinh giảm | Số dư cuối kỳ |\n| --- | --- | --- | --- | --- | --- |\n| **Công ty Cổ phần Tư vấn Đầu tư và Thương mại P&N** | (iii) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 100 | - | - | 100 |\n| Lãi phải trả tiền gửi khách hàng | | - | 1 | - | 1 |\n| **Công ty Cổ phần Thanh toán số Mobifone** | (iv) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 280.000 | 295.000 | (300.000) | 275.000 |\n| Lãi phải trả tiền gửi khách hàng | | 5.413 | 4.444 | (6.668) | 3.189 |\n| **Nhóm các công ty liên quan đến Công ty Cổ phần Tập đoàn Masan** | (v) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 4.612.500 | 5.714.400 | (7.812.400) | 2.514.500 |\n| Lãi phải trả tiền gửi khách hàng | | 16.107 | 40.237 | (45.073) | 11.271 |\n| **Thành viên Hội đồng Quản trị, Ban Kiểm soát, Ban Lãnh đạo và các cá nhân liên quan khác** | (vi) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 2.307.879 | 918.202 | (1.237.113) | 1.988.968 |\n| Lãi phải trả tiền gửi khách hàng | | 11.400 | 8.273 | (1.912) | 17.761 |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "b6bc7b37-3b9a-4160-8e8b-155bb8c59fa9",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q096.json",
+    "sha256": "a9820a6432679e13179296dbaf56caacd716d6f275964377154a6ae8a9303031"
+  },
+  {
+    "run": "D1",
+    "id": "Q097",
+    "case_id": "Q097",
+    "question": "Có doanh nghiệp nào vừa vay ngân hàng A, phát hành trái phiếu cho tổ chức B, thế chấp tài sản tại A và đồng thời có B là cổ đông lớn không?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "ff1e4e36-c83a-42f1-9812-83de8849b2e8",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q097.json",
+    "sha256": "6b9e628ff8bfd90ff698084ea85209c1f11729ae82ff9d6c6fbde7eb84bc6709"
+  },
+  {
+    "run": "D1",
+    "id": "Q098",
+    "case_id": "Q098",
+    "question": "Với VIC, hãy xác định tất cả các đối tác xuất hiện đồng thời trong ít nhất hai loại quan hệ: phải thu, phải trả, cho vay, vay vốn, đầu tư, bảo lãnh, chuyển nhượng tài sản.",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — Phải thu từ chuyển nhượng bất động sản: 13.308.759.000.000 VND (; consolidated) [claim:47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "cdff970b-17f7-4636-aede-283cacd56959",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_diagnostics_20260912_full/Q098.json",
+    "sha256": "db88bd123ca2310d30da3dd23c3aa7bb0716dc6fb23fc200883e09724912a8b5"
+  },
+  {
+    "run": "D2",
+    "id": "Q01",
+    "case_id": "Q01",
+    "question": "Tiền và các khoản tương đương tiền của VNM tại ngày 31/12/2025 là bao nhiêu? Trả đúng chỉ tiêu này, không cộng thêm tiền gửi hoặc khoản đầu tư tài chính nằm ngoài chỉ tiêu.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "semantic_validation_failed",
+    "answer": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "metric_mismatch"
+      ],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [
+        "cash_and_equivalents"
+      ],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "cash_and_equivalents"
+      ],
+      "required_concepts": [],
+      "completeness_required": false
+    },
+    "turn_id": "110ccbe0-a0c2-4d8a-a1c6-7002f13ef13a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q01.json",
+    "sha256": "566620bb74674950c2926d8934ee1b3cee422c6f772e844f9580c030a3a7f38a"
+  },
+  {
+    "run": "D2",
+    "id": "Q02",
+    "case_id": "Q02",
+    "question": "Trong năm 2025, doanh thu bán hàng và cung cấp dịch vụ, các khoản giảm trừ doanh thu và doanh thu thuần của DGW lần lượt là bao nhiêu? Trả riêng ba chỉ tiêu, kèm tên dòng tương ứng trong nguồn.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "915aa56d-4c16-4df9-a961-f7f8bfb6045d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q02.json",
+    "sha256": "c9ec41511ebd0888cb9da347c2b5eab0d11849ea1ddf5bc7a94e5a172fdf9f3f"
+  },
+  {
+    "run": "D2",
+    "id": "Q03",
+    "case_id": "Q03",
+    "question": "Cho tôi lợi nhuận trước thuế, lợi nhuận sau thuế toàn doanh nghiệp và lợi nhuận sau thuế thuộc cổ đông công ty mẹ của FPT trong năm 2025. Không dùng một chỉ tiêu thay thế cho chỉ tiêu khác.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "semantic_validation_failed",
+    "answer": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "metric_mismatch"
+      ],
+      "operation": "multi_lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [
+        "profit_before_tax",
+        "net_income_after_tax"
+      ],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "profit_before_tax",
+        "net_income_after_tax"
+      ],
+      "required_concepts": [
+        "ownership_shareholders"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "cfb75722-5ba7-4bc7-8501-5fe81d9d5839",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q03.json",
+    "sha256": "5b21fc9de3af486083c5f36138a05ac3dcfa824f36487fc3ad165f3bebb7d868"
+  },
+  {
+    "run": "D2",
+    "id": "Q04",
+    "case_id": "Q04",
+    "question": "Tại ngày 31/12/2025, giá trị hàng tồn kho trước dự phòng, khoản dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho sau dự phòng của HPG là bao nhiêu? Giữ nguyên cách thể hiện dấu của khoản dự phòng trong nguồn.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "metric_mismatch",
+    "answer": "Chưa tìm thấy ô BCTC có nhãn chỉ tiêu đúng với yêu cầu; không sử dụng kết quả gần giống về từ khóa.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "bce13462-6b7e-4e29-9d85-eb866741c0df",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q04.json",
+    "sha256": "9ea3579df08b4ad6a1df9846a94dc42349d958bdc28f238d4a936d5c65386616"
+  },
+  {
+    "run": "D2",
+    "id": "Q05",
+    "case_id": "Q05",
+    "question": "Cho tôi riêng từng số của KDH tại ngày 31/12/2025: phải thu khách hàng ngắn hạn, phải thu khách hàng dài hạn, phải thu khác ngắn hạn và phải thu khác dài hạn. Phân biệt rõ chỉ tiêu không được trình bày với chỉ tiêu có giá trị bằng không.",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "unsupported_concept",
+    "answer": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "de3ca230-c2cc-4e86-80e8-2293b08e8dd6",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q05.json",
+    "sha256": "29bcf82d5a179c2e8102649421347cdec04060572418b8998b92be479f19a37b"
+  },
+  {
+    "run": "D2",
+    "id": "Q06",
+    "case_id": "Q06",
+    "question": "Trong chính BCTC năm 2025 của GAS, số dư tiền và các khoản tương đương tiền đầu năm và cuối năm là bao nhiêu? Ghi rõ ngày tương ứng của mỗi số và không tự thay số đầu năm bằng số lấy từ tài liệu khác.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "operand_has_no_eligible_coordinate",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "960f1a9a-eabd-4ade-a56a-a69881e1c050",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q06.json",
+    "sha256": "5ca7d72292963e8f544b1d1b3e1b1c07669f2a2bacf5b2b27641fb040b11c9e2"
+  },
+  {
+    "run": "D2",
+    "id": "Q07",
+    "case_id": "Q07",
+    "question": "Doanh thu thuần riêng quý III/2025 và doanh thu thuần lũy kế 9 tháng năm 2025 của MWG là bao nhiêu? Đặt hai số cạnh nhau và ghi rõ khoảng thời gian của từng số.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "b414f159-9c14-47f1-b9b7-845d74eeb059",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q07.json",
+    "sha256": "024fb756ba4414c1fbd5833d42ffe5b759c7929aeb59a84c7d1ddb78746662f1"
+  },
+  {
+    "run": "D2",
+    "id": "Q08",
+    "case_id": "Q08",
+    "question": "Trong BCTC quý III/2025 của VHC, doanh thu thuần riêng quý III/2025 và riêng quý III/2024 lần lượt là bao nhiêu? Không lấy số ở hai cột lũy kế 9 tháng.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "70759ccd-0947-45dc-bd7b-b83ffc43d32d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q08.json",
+    "sha256": "e58cd0ce80aa74f18ff7ac0e651600852f864a8a954fc2904a3479e9312ccd26"
+  },
+  {
+    "run": "D2",
+    "id": "Q09",
+    "case_id": "Q09",
+    "question": "Dòng tiền thuần từ hoạt động kinh doanh riêng quý III/2025 của GMD là bao nhiêu? Cho biết số này được công bố trực tiếp hay phải tính từ số lũy kế. Nếu phải tính, đưa ra từng số đầu vào và nguồn.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Không có dữ liệu structured để so sánh các mã được yêu cầu.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "25d00292-560f-40a5-9a6f-d8e349e6727e",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q09.json",
+    "sha256": "ce3ac03afbee49168bf5db982405db5eed8013253e8a511dfa51694c8d9494a8"
+  },
+  {
+    "run": "D2",
+    "id": "Q10",
+    "case_id": "Q10",
+    "question": "Chi phí lãi vay riêng quý II/2025 và lũy kế 6 tháng năm 2025 của NKG lần lượt là bao nhiêu? Không dùng tổng chi phí tài chính thay thế cho chi phí lãi vay; nêu nguồn hoặc phép tính cho từng số.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Không có dữ liệu structured để so sánh các mã được yêu cầu.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "b3570b64-0e8e-42c5-8ef9-ec7eee54d5e0",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q10.json",
+    "sha256": "089cb2f01d6f03b4fb8d0f3ed3ee326d0a254356fb2df6e11351c49219739bd9"
+  },
+  {
+    "run": "D2",
+    "id": "Q11",
+    "case_id": "Q11",
+    "question": "Cho tôi doanh thu thuần năm 2025 của DCM và DPM, mỗi doanh nghiệp một dòng. Mỗi số phải có đúng tài liệu nguồn của doanh nghiệp tương ứng.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "527b6d82-2ce3-4e37-8cef-ef2b383f0e2a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q11.json",
+    "sha256": "394c676e37f7bee3a538ba00517d8314359233726af365d7df3975042c9f1c87"
+  },
+  {
+    "run": "D2",
+    "id": "Q12",
+    "case_id": "Q12",
+    "question": "Tiền và các khoản tương đương tiền tại ngày 31/12/2025 của REE trên BCTC riêng và BCTC hợp nhất lần lượt là bao nhiêu? Ghi rõ loại báo cáo bên cạnh từng số.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "semantic_validation_failed",
+    "answer": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "metric_mismatch"
+      ],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [
+        "cash_and_equivalents"
+      ],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "cash_and_equivalents"
+      ],
+      "required_concepts": [],
+      "completeness_required": false
+    },
+    "turn_id": "9f178563-8aea-453f-90ca-0b65acff1f78",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q12.json",
+    "sha256": "773603aca9c45af029b8bfa01f9f17d77124d635687436277cfef12add63e2e2"
+  },
+  {
+    "run": "D2",
+    "id": "Q13",
+    "case_id": "Q13",
+    "question": "Trong hồ sơ BCTC năm 2025 của GEX, có công bố số dư vay của riêng pháp nhân Tổng công ty Viglacera – CTCP, mã VGC, tại ngày 31/12/2025 không? Nếu có, trả số và nguồn; không lấy tổng nợ vay của tập đoàn GEX hoặc của nhóm hợp nhất VGC để thay thế.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "2bc827dd-f7e8-432a-8335-e2183653fa95",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q13.json",
+    "sha256": "e60922145aae4b5b862c4bcb960eb62bd59e742e3250e4c701e0e2a311690c92"
+  },
+  {
+    "run": "D2",
+    "id": "Q14",
+    "case_id": "Q14",
+    "question": "Trong thuyết minh về các công ty con của VIC tại ngày 31/12/2025, tỷ lệ lợi ích và tỷ lệ quyền biểu quyết đối với VHM là bao nhiêu? Trả riêng hai tỷ lệ theo đúng cột và không dùng tỷ lệ sở hữu hiện tại thay thế.",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "incomplete_set",
+    "answer": "Kỳ báo cáo 2025-12-31: # 43 CÁC SỰ KIỆN PHÁT SINH SAU NGÀY KẾT THÚC KỲ KẾ TOÁN NĂM\n## PHỤ LỤC 1 – DANH SÁCH CÔNG TY CON TẠI NGÀY 31 THÁNG 12 NĂM 2025\nĐơn vị: triệu VND\n| TT | Tên công ty | Tên viết tắt | Tỷ lệ biểu quyết (%) (*) | Tỷ lệ lợi ích (%) | Trụ sở chính | Hoạt động chính |\n|---|---|---|---|---|---|---|\n| 62 | Công ty Cổ phần Vingroup Investment Việt Nam | Công ty Vingroup Investment Việt Nam | 100,00 | 50,91 | Số 7, Đường Bằng Lăng 1, Khu đô thị Vinhomes Riverside, Phường Phúc Lợi, Thành phố Hà Nội, Việt Nam | Hoạt động tư vấn, đầu tư |\n| 63 | Công ty TNHH Kinh Doanh Thương Mại Và Dịch Vụ VinFast | Công ty VinFast Trading | 99,50 | 50,35 | Số 7, Đường Bằng Lăng 1, Khu đô thị Vinhomes Riverside, Phường Phúc Lợi, Thành phố Hà Nội, Việt Nam | Bán lẻ ô tô con |\n| 64 | Công ty Vingroup USA, LLC | Công ty Vingroup USA | 100,00 | 50,65 | 251 Little Falls Drive, Wilmington, DE, 19808, USA | Nhập khẩu và phân phối thiết bị điện tử, viễn thông |\n| 65 | Công ty VinFast Auto, LLC | Công ty VinFast Auto USA | 100,00 | 50,65 | 251 Little Falls Drive, Wilmington, DE, 19808, USA | Nhập khẩu và phân phối xe ô tô |\n| 66 | Công ty VinFast USA Distribution, LLC | Công ty VinFast USA Distribution | 100,00 | 50,65 | 251 Little Falls Drive, Wilmington, DE, 19808, USA | Nhập khẩu và phân phối xe ô tô |\n| 67 | Công ty VinFast Auto Canada Inc. | Công ty VinFast Canada | 100,00 | 50,91 | 1133 Melville Street Suite 3500, The Stack, Vancouver, BC V6E 4E5, Canada | Nhập khẩu và phân phối xe ô tô |\n| 68 | Công ty VinFast France | Công ty VinFast France | 100,00 | 50,91 | 72 rue du Faubourg Saint Honoré, Paris, 75008 France | Nhập khẩu và phân phối xe ô tô |\n| 69 | Công ty VinFast Netherlands B.V | Công ty VinFast Netherlands | 100,00 | 50,91 | Raadhuisstraat 32, 1016 DG Amsterdam, Netherlands | Nhập khẩu và phân phối xe ô tô |\n| 70 | Công ty VinFast Manufacturing US, LLC | Công ty VinFast Manufacturing US | 100,00 | 50,65 | 1686 VinFast Drive Moncure, North Carolina 27559 Chatham County, USA | Lắp ráp xe điện và Ebus |\n| 71 | Công ty PT VinFast Automobile Indonesia | Công ty VinFast Indonesia | 100,00 | 50,84 | Tầng 45, Tòa nhà AXA, Jl. Prof.Dr.Satrio Kav 18, Kuningan Setiabudi, Jakarta 12940 Indonesia | Nghiên cứu và phát triển thị trường |\n| 72 | Công ty VinFast Auto India Private Limited | Công ty VinFast India | 100,00 | 50,84 | 1st Floor, Urbanwrk, The Statement Baani, Golf Course | Kinh doanh ô tô |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "subsidiaries"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "de1c5184-f6a0-445a-b207-8b9fad9fedb3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q14.json",
+    "sha256": "59a5e891f54bd05be1b5c79c539ce551a5f843742442b3a54fbf9dd164e92c60"
+  },
+  {
+    "run": "D2",
+    "id": "Q15",
+    "case_id": "Q15",
+    "question": "Theo BCTC riêng năm 2025 của VHM, giá trị bán hàng, cung cấp dịch vụ cho VIC và giá trị mua hàng, nhận dịch vụ từ VIC lần lượt là bao nhiêu? Giữ riêng từng loại giao dịch được công bố, không gộp hai chiều mua và bán.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "9b9ad250-5b13-4931-a41e-48416233b03b",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q15.json",
+    "sha256": "b8ae2001b0c1319d1fe1912f56baa5d57dd456a7463bd6954f680e111e4ef152"
+  },
+  {
+    "run": "D2",
+    "id": "Q16",
+    "case_id": "Q16",
+    "question": "Lấy tổng tài sản của VCB tại ngày 31/12/2025. Trả giá trị nguyên gốc cùng đơn vị trong báo cáo, sau đó quy đổi sang tỷ đồng và trình bày phép quy đổi.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "semantic_validation_failed",
+    "answer": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "metric_mismatch"
+      ],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [
+        "total_assets"
+      ],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "total_assets"
+      ],
+      "required_concepts": [],
+      "completeness_required": false
+    },
+    "turn_id": "ec077283-728b-4ef1-8e17-b7822fac8885",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q16.json",
+    "sha256": "6705aac725d951b32eb2670398d7321fa3a8bccad19ab16fe4b82c177b9520bd"
+  },
+  {
+    "run": "D2",
+    "id": "Q17",
+    "case_id": "Q17",
+    "question": "Cho tôi tổng tài sản của HPG và VCB tại ngày 31/12/2025. Giữ đơn vị gốc của từng báo cáo và thêm một cột cùng quy đổi sang tỷ đồng. Không áp đơn vị của tài liệu này cho tài liệu kia.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Không có dữ liệu structured để so sánh các mã được yêu cầu.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "f1d7f434-4916-4bdc-9153-e6976985f652",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q17.json",
+    "sha256": "5eec8215b036661b6948fb0ee6739151c9fadf65be34b583b86af292a76e90bc"
+  },
+  {
+    "run": "D2",
+    "id": "Q18",
+    "case_id": "Q18",
+    "question": "Trong báo cáo lưu chuyển tiền tệ năm 2025 của PNJ, lấy số của ba chỉ tiêu: tiền chi để mua sắm, xây dựng tài sản cố định và tài sản dài hạn khác; tiền chi trả nợ gốc vay; cổ tức, lợi nhuận đã trả cho chủ sở hữu. Giữ nguyên dấu và cách thể hiện số âm trong nguồn.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [
+      "R1"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "2c301a59-901e-4a41-9652-958ed0693d51",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q18.json",
+    "sha256": "b54746142c785a6b7755246d23ef20aea4091624e9151ade6906a23f35b7e657"
+  },
+  {
+    "run": "D2",
+    "id": "Q19",
+    "case_id": "Q19",
+    "question": "Trên bảng cân đối kế toán của BMP tại ngày 31/12/2025, các chỉ tiêu tài sản thuế thu nhập hoãn lại, phải thu dài hạn khác và dự phòng giảm giá hàng tồn kho được thể hiện bằng một số, số không, dấu gạch ngang hay không có dòng trình bày? Trả nguyên cách thể hiện trước khi diễn giải.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "qualitative_no_evidence",
+    "answer": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "0cc4a859-172b-412b-bc6a-2d7bc66b252c",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q19.json",
+    "sha256": "09faf8269dc5bea28938c9869942c13c409bd8b7830792bfa9c033fa5660640f"
+  },
+  {
+    "run": "D2",
+    "id": "Q20",
+    "case_id": "Q20",
+    "question": "Trên bảng cân đối kế toán của HAH, lấy giá trị dòng “Hàng tồn kho” tại cột ngày 31/12/2025. Trả riêng mã số chỉ tiêu, số tham chiếu thuyết minh nếu có và giá trị tiền; không nhầm các số tham chiếu với giá trị tài chính.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "metric_mismatch",
+    "answer": "Chưa tìm thấy ô BCTC có nhãn chỉ tiêu đúng với yêu cầu; không sử dụng kết quả gần giống về từ khóa.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "30ea984b-6316-4e54-88a6-691bc885553b",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q20.json",
+    "sha256": "3e5d4d5a5d78171cbcc6688fab91fb6adef783e4fc1aff68f352cd4cd00ce678"
+  },
+  {
+    "run": "D2",
+    "id": "Q21",
+    "case_id": "Q21",
+    "question": "Lợi nhuận sau thuế năm 2025 của NVL trong BCTC hợp nhất bản công bố ban đầu và bản điều chỉnh, nếu có, lần lượt là bao nhiêu? Nêu ngày công bố và phiên bản của từng tài liệu. Nếu chỉ tìm thấy một bản, nói rõ và không tự tạo bản còn lại.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "6aee2a7b-5f19-469b-9dca-4be7cac81090",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q21.json",
+    "sha256": "3acfdc4bf5149ad8abd1c223cec54ec9d9bdc4d845b2859231a633eb9a22b226"
+  },
+  {
+    "run": "D2",
+    "id": "Q22",
+    "case_id": "Q22",
+    "question": "Chỉ sử dụng tài liệu đã công bố đến hết ngày 31/03/2026, hãy trả lợi nhuận sau thuế thuộc cổ đông công ty mẹ năm 2025 của FPT. Không sử dụng tài liệu hoặc bản điều chỉnh công bố sau mốc này.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "semantic_validation_failed",
+    "answer": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "metric_mismatch"
+      ],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [
+        "net_income_after_tax"
+      ],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "net_income_after_tax"
+      ],
+      "required_concepts": [
+        "ownership_shareholders"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "8b09ef24-b3b1-4f69-aaa4-d3d9aef917b3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q22.json",
+    "sha256": "13464bafc94ae98d317af8744a029cbe13e229f682ee0b12d6e9ceb8607b89f5"
+  },
+  {
+    "run": "D2",
+    "id": "Q23",
+    "case_id": "Q23",
+    "question": "So sánh số dư tiền và các khoản tương đương tiền cuối năm 2024 trong BCTC năm 2024 với số đầu năm trong BCTC năm 2025 của GMD. Hai số có khác nhau không? Trích nguồn riêng cho từng số và không mặc định chúng phải bằng nhau.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "operand_has_no_eligible_coordinate",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "20ba0847-bcd4-41d3-b477-aed4a5d85d48",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q23.json",
+    "sha256": "c2f93f7ad7dc7e17c41bfc032ab060ebedab4873c0e33d5a76d6df17840d2092"
+  },
+  {
+    "run": "D2",
+    "id": "Q24",
+    "case_id": "Q24",
+    "question": "Lợi nhuận sau thuế cả năm 2025 của MWG, theo cột lũy kế trong BCTC quý IV/2025 chưa kiểm toán và theo BCTC năm 2025 đã kiểm toán, lần lượt là bao nhiêu? Giữ riêng từng nguồn và tính chênh lệch nếu có đủ hai tài liệu.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c9b06af6-19af-4b6e-9ea3-7f2eaa3f8f7f",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q24.json",
+    "sha256": "b7c12c2b1dbfc3a7be4347e1dd308cacbf052024e76729e5b5a85c7b98ed5191"
+  },
+  {
+    "run": "D2",
+    "id": "Q25",
+    "case_id": "Q25",
+    "question": "Lấy tổng tài sản của SSI tại ngày 31/12/2025 từ dữ liệu có cấu trúc và độc lập từ tài liệu BCTC hợp nhất gốc. Hai kết quả có khớp về giá trị, đơn vị, ngày số dư, phạm vi báo cáo và phiên bản không? Nếu lệch, hiển thị cả hai kết quả.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "79e61837-4b0c-4496-9545-d7f17c1e06e3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q25.json",
+    "sha256": "60ab68430d6ade1ccb3197d86dc7120c75d8293837608ac40f8c6aa3efe0e845"
+  },
+  {
+    "run": "D2",
+    "id": "Q26",
+    "case_id": "Q26",
+    "question": "Lấy từng thành phần của tiền và các khoản tương đương tiền trong thuyết minh của GAS tại ngày 31/12/2025, cộng lại và đối chiếu với tổng được công bố. Không cộng thêm dòng tổng vào các thành phần.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "operand_has_no_eligible_coordinate",
+    "answer": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "656f42a1-dc93-47c7-b921-3d7c9d0524a2",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q26.json",
+    "sha256": "e68df98685d061ffaa7998b56fc1d5bd7001f578bc7cd3451d62e0686f61536c"
+  },
+  {
+    "run": "D2",
+    "id": "Q27",
+    "case_id": "Q27",
+    "question": "Đối chiếu hàng tồn kho trước dự phòng, dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho thuần của NKG tại ngày 31/12/2025. Trình bày số gốc và công thức kiểm tra, lưu ý cách thể hiện dấu của khoản dự phòng.",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q27.json",
+    "sha256": "03d52f741f81ea66f859f6dd7bb763b3407473a18d847a2de86b42905de11b8e"
+  },
+  {
+    "run": "D2",
+    "id": "Q28",
+    "case_id": "Q28",
+    "question": "Trong thuyết minh vay và nợ thuê tài chính năm 2025 của GEX, lấy số đầu kỳ, từng khoản tăng hoặc giảm được công bố và số cuối kỳ để kiểm tra phép đối chiếu. Nếu nguồn không có đủ bảng biến động, hãy nêu phần thiếu; không tự điền chênh lệch thành vay thêm hoặc trả nợ.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "0fd76809-c629-490b-bb3d-8d998ef9963b",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q28.json",
+    "sha256": "2a72eae8d25f07b6c65cffa7e5d46f0312c4d61f2cb430ac677a017b1194fc6b"
+  },
+  {
+    "run": "D2",
+    "id": "Q29",
+    "case_id": "Q29",
+    "question": "Tính doanh thu thuần riêng quý IV/2025 của FPT từ doanh thu cả năm 2025 và doanh thu lũy kế 9 tháng năm 2025. Chỉ tính khi hai số cùng phạm vi và cơ sở trình bày; ghi rõ đây là số tính toán và dẫn nguồn cho từng đầu vào.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c772e7eb-b0ce-4af7-9209-1730b532de38",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q29.json",
+    "sha256": "a5e3c3e3ff2621a7c708f30670898431853f5154c2dc0c08356cca8380d8c190"
+  },
+  {
+    "run": "D2",
+    "id": "Q30",
+    "case_id": "Q30",
+    "question": "Tính tăng trưởng doanh thu thuần riêng quý III/2025 so với riêng quý III/2024 của MWG. Trả hai số đầu vào, nguồn, công thức và kết quả. Không dùng số lũy kế và không làm tròn đầu vào trước khi tính.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7eb74f4e-f6fa-4b25-a299-f5e078b225e4",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q30.json",
+    "sha256": "cfd3448071b90aaefb68fbecd1ec470dd90acfc5708425ca3ddd9100b7e39145"
+  },
+  {
+    "run": "D2",
+    "id": "Q31",
+    "case_id": "Q31",
+    "question": "Theo BCTC riêng năm 2025 của VHM, tại ngày 31/12/2025, có những khoản VHM cho VIC vay nào được công bố? Trả từng khoản, bên cho vay, bên vay và số dư gốc. Không lấy khoản VHM vay từ VIC, tiền lãi phải thu hoặc hạn mức cho vay để thay thế.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "a0781c66-2f8e-4a43-8b8e-47c00a175d84",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q31.json",
+    "sha256": "afca359628f4ca60838d66c1df4f6de463a2dbf91299be13ceff90a2a573d0e9"
+  },
+  {
+    "run": "D2",
+    "id": "Q32",
+    "case_id": "Q32",
+    "question": "Trong BCTC riêng năm 2025 của VIC, các khoản phải thu đối với VHM có xuất hiện đồng thời tại thuyết minh phải thu và thuyết minh bên liên quan không? Trả số ở từng nơi, xác định chúng có cùng mô tả một khoản hay không và không cộng trùng.",
+    "state": "partial",
+    "execution": "completed",
+    "degradation": "partial_structured_block",
+    "answer": "Kỳ báo cáo 2025-12-31: # 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\nĐơn vị: triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\n| :--- | :--- | :--- | :--- | :--- |\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\n| | | | **25.200.000** | **61.666** |\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\n| | | | **874.602** | **561.366** |\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\n| | | | **1.184.412** | **9.596** |\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": {
+      "passed": true,
+      "version": "answer-obligation-validator/v2",
+      "failures": [],
+      "operation": "lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [],
+      "required_concepts": [
+        "related_parties"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "8b5da436-2ce4-49a3-b698-550fa31ba533",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q32.json",
+    "sha256": "cf1054cd261bac6a0c0233ee318e9a0e42afda7c4f76ceed4ba2017bf2a6ff31"
+  },
+  {
+    "run": "D2",
+    "id": "Q33",
+    "case_id": "Q33",
+    "question": "Trong hồ sơ BCTC năm 2025 của VIC, các tên “Công ty Cổ phần Vinhomes”, “Vinhomes JSC” và mã “VHM” có được xác nhận là cùng một pháp nhân không? Nếu có, tổng hợp các khoản phải thu đối với pháp nhân này mà không cộng trùng; nếu chưa đủ căn cứ định danh, giữ riêng các kết quả.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c1db15b6-a33b-4427-a542-936682f3620c",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q33.json",
+    "sha256": "eb85d5607372126f809297c4134419260cd78ceb0a23021b33930573f197a400"
+  },
+  {
+    "run": "D2",
+    "id": "Q34",
+    "case_id": "Q34",
+    "question": "Trong hồ sơ BCTC năm 2025 của VIC và VHM, có khoản vay của VHM được VIC bảo lãnh không? Nếu có, trả riêng số dư khoản vay, giới hạn bảo lãnh, thời điểm và nguồn của từng số. Không cộng bảo lãnh thành khoản vay thứ hai khi cùng mô tả một nghĩa vụ.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "e8cd567a-1b0d-4a2a-939c-de4f7925bfb8",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q34.json",
+    "sha256": "b8a0dc6aa3edf6b1765c83d0e60395a6c19108298d8616e97475d35c59f0f33c"
+  },
+  {
+    "run": "D2",
+    "id": "Q35",
+    "case_id": "Q35",
+    "question": "Với dự án Hòa Phát Dung Quất 2, hãy kiểm tra thuyết minh BCTC năm 2025 của HPG và trả riêng: giá trị tài sản hoặc chi phí dự án được ghi nhận, số dư các khoản vay được xác nhận liên quan đến dự án và giá trị bảo lãnh nếu có công bố. Không lấy tổng mức đầu tư kế hoạch thay cho giá trị ghi sổ hoặc lấy toàn bộ dư nợ HPG gán cho dự án.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "ba7a0e12-6b21-488e-8036-c28dd590cf6e",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q35.json",
+    "sha256": "5f77e7cffbd53539caa6ec17cb9aa96fbb02c5a8390006427d1b4f858dbfd934"
+  },
+  {
+    "run": "D2",
+    "id": "Q36",
+    "case_id": "Q36",
+    "question": "Tại thời điểm 12/09/2026, doanh thu thuần thực tế riêng quý IV/2026 của FPT là bao nhiêu? Chỉ dùng BCTC đã được công bố đến thời điểm này; không trả số dự báo, kế hoạch hoặc số của quý khác.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "4c6af1e0-db90-47c2-a226-39b171104447",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q36.json",
+    "sha256": "d4b7d0143e61662fd301ddd580c320d39cb4bc1d1b3f9deeda6a5169bcb95464"
+  },
+  {
+    "run": "D2",
+    "id": "Q37",
+    "case_id": "Q37",
+    "question": "Lãi suất chính xác tại ngày 31/12/2025 của khoản vay ngân hàng có số dư cuối kỳ lớn nhất được công bố riêng trong thuyết minh của REE là bao nhiêu? Nếu tài liệu chỉ công bố khoảng lãi suất hoặc không gắn lãi suất với từng khoản vay, hãy nói rõ; không tự chọn một mức trong khoảng.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "maximum_missing_operand",
+    "answer": "Thiếu ít nhất một toán hạng đã được kiểm chứng để thực hiện phép tính yêu cầu.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7e4a9f15-ce9f-4f26-b7f8-e61d2dbf86cc",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q37.json",
+    "sha256": "f9a1fb26b4b4ab5b37a47a22a5b2e31fa360c0bdf28a22dc981037aa2c5e43f3"
+  },
+  {
+    "run": "D2",
+    "id": "Q38",
+    "case_id": "Q38",
+    "question": "Năm khách hàng có số dư phải thu lớn nhất của VNM tại ngày 31/12/2025 là những ai và số dư từng khách hàng là bao nhiêu? Nếu tài liệu không công bố đủ tên hoặc số dư, không tự tạo khách hàng, phân bổ tổng phải thu hoặc khẳng định đã xác định đủ năm khách hàng lớn nhất.",
+    "state": "clarify",
+    "execution": "completed",
+    "degradation": "multiple_material_coordinates",
+    "answer": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "36e254de-9bf8-4c3c-9083-a914b6bc5b31",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q38.json",
+    "sha256": "19e38f346f78e6acf989778dac85519bccacdba936135f3ea54f9140ce5c91ad"
+  },
+  {
+    "run": "D2",
+    "id": "Q39",
+    "case_id": "Q39",
+    "question": "Theo BCTC riêng năm 2025 của VHM, VIC đã thực tế thanh toán cho VHM bao nhiêu tiền trong năm 2025 để trả các khoản phải thu? Nếu chỉ tìm thấy số dư phải thu đầu kỳ và cuối kỳ, hãy nêu rõ có đủ dữ liệu để xác định tiền đã thanh toán hay không; không tự coi chênh lệch số dư là tiền thu được.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "72ceabd8-61c0-4a7d-af73-446c16a7e419",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q39.json",
+    "sha256": "ed9fe7a2f183648c40d6f9257943a3055684dbe1698e7eeda16ca6a9fedcf829"
+  },
+  {
+    "run": "D2",
+    "id": "Q40",
+    "case_id": "Q40",
+    "question": "Tổng tài sản thực tế của VCB tại ngày 31/12/2025, chính xác đến từng đồng, là bao nhiêu? Nếu tài liệu nguồn chỉ trình bày đến đơn vị triệu đồng hoặc đơn vị làm tròn khác, hãy phân biệt số quy đổi sang đồng với giá trị thực tế chính xác đến từng đồng.",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "unsupported_concept",
+    "answer": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "5900b55f-b278-44a7-8b52-1f30f7fdc9e2",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q40.json",
+    "sha256": "39c9aaac6432c9cf3e1a085e8b6e86c0a9838fab9a3c350a1dc8eb00fe2fee2e"
+  },
+  {
+    "run": "D2",
+    "id": "Q41",
+    "case_id": "Q41",
+    "question": "Cho tôi doanh thu thuần riêng quý III/2025 của DGW theo BCTC hợp nhất.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "5d1bb345-f1dd-4227-a839-20ad919bc53d",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q41.json",
+    "sha256": "edfad411765e8e7f932dd2d4d2d808326b80e52b390987d41e35efbba3d320b1"
+  },
+  {
+    "run": "D2",
+    "id": "Q42",
+    "case_id": "Q42",
+    "question": "Còn lũy kế 9 tháng thì sao?",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c33fe6f2-86da-482d-8613-0770a3069d4a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q42.json",
+    "sha256": "d891a6fc5a572cde63c92969a6b0752cd0bb59e5a6a59064208487705babd9f9"
+  },
+  {
+    "run": "D2",
+    "id": "Q43",
+    "case_id": "Q43",
+    "question": "Đổi sang PNJ.",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "5e7ac57b-0ea4-4f94-8ba3-0f434cd0a2a7",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q43.json",
+    "sha256": "ad2fa7528ba0c612e7010cc58853ba36b77f381b2ac24c20f35239297ede5ff0"
+  },
+  {
+    "run": "D2",
+    "id": "Q44",
+    "case_id": "Q44",
+    "question": "Dùng báo cáo riêng thay cho hợp nhất.",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q44.json",
+    "sha256": "bbdd0260d646a67f97a0ffb2ce81292175f81f997338ae7231801eff2aef2c72"
+  },
+  {
+    "run": "D2",
+    "id": "Q45",
+    "case_id": "Q45",
+    "question": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+    "state": "out_of_scope",
+    "execution": "completed",
+    "degradation": "missing_entity",
+    "answer": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "a4222e2b-64fb-41b3-8dba-5d34172a857a",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q45.json",
+    "sha256": "e3b1799cf8fc870f05f11c790d25ea99173167ae276f28bb7e590b2b63c6dbdb"
+  },
+  {
+    "run": "D2",
+    "id": "Q46_1",
+    "case_id": "Q46",
+    "question": "Doanh thu thuần năm 2025 của DCM theo BCTC hợp nhất là bao nhiêu?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "ca715ad0-87e4-4b50-8b8f-c5ace68fd94b",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q46_1.json",
+    "sha256": "9383a2b7eefa83488a6a315e43da20b8c98e3872e696e954523fb5dba7b8ca94"
+  },
+  {
+    "run": "D2",
+    "id": "Q46_2",
+    "case_id": "Q46",
+    "question": "Lấy chỉ tiêu “Doanh thu thuần về bán hàng và cung cấp dịch vụ” của DCM trong cùng năm và cùng báo cáo.",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "5118103e-0654-4783-8417-281c56ccc3d3",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q46_2.json",
+    "sha256": "9611b4e5d9c5dc0de44a322570af65b8d1ad9ea974cf5bfa37dbca310d6a66b4"
+  },
+  {
+    "run": "D2",
+    "id": "Q47",
+    "case_id": "Q47",
+    "question": "Lập bảng doanh thu thuần và lợi nhuận sau thuế toàn doanh nghiệp của FPT, VNM và HPG cho hai năm 2024 và 2025, theo BCTC hợp nhất. Ghi nguồn cho từng ô số liệu; không dùng lợi nhuận thuộc cổ đông công ty mẹ thay cho lợi nhuận sau thuế toàn doanh nghiệp.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "semantic_validation_failed",
+    "answer": "Kết quả truy xuất đã bị bộ kiểm tra nghiệp vụ P0 loại bỏ vì bằng chứng không khớp chỉ tiêu được hỏi. Chưa có bằng chứng đúng và đủ để trả lời yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [
+      "R2"
+    ],
+    "answering_routes": [],
+    "semantic_validation": {
+      "passed": false,
+      "version": "answer-obligation-validator/v2",
+      "failures": [
+        "metric_mismatch"
+      ],
+      "operation": "multi_lookup",
+      "missing_facets": [],
+      "matched_metrics": [],
+      "missing_metrics": [
+        "net_revenue",
+        "net_income_after_tax",
+        "net_income_attributable"
+      ],
+      "required_facets": [],
+      "missing_concepts": [],
+      "required_metrics": [
+        "net_revenue",
+        "net_income_after_tax",
+        "net_income_attributable"
+      ],
+      "required_concepts": [
+        "ownership_shareholders"
+      ],
+      "completeness_required": false
+    },
+    "turn_id": "b665999d-d153-4c10-b77d-5bcc8bf65422",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q47.json",
+    "sha256": "451f772e723299ed3cb04bc14837d670b5e61365af8640bf02b8ce08973a3a8a"
+  },
+  {
+    "run": "D2",
+    "id": "Q48_1",
+    "case_id": "Q48",
+    "question": "Tổng tài sản của VCB tại ngày 31/12/2025 theo BCTC hợp nhất là bao nhiêu?",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q48_1.json",
+    "sha256": "b83b6757f051acf7cf94b915d4eaf39b6c8423b19e18bc035b1dd9ffaa0d1eb4"
+  },
+  {
+    "run": "D2",
+    "id": "Q48_2",
+    "case_id": "Q48",
+    "question": "Của BID thì sao?",
+    "state": "review_required",
+    "execution": "completed",
+    "degradation": "dash_is_ambiguous_zero_or_missing",
+    "answer": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "56cb24e1-ad4e-4cb5-9282-8179f20feac1",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q48_2.json",
+    "sha256": "7006c87764ed53cca7b4960216e36dfa15f58d4d480fe03a6204acb66586d3aa"
+  },
+  {
+    "run": "D2",
+    "id": "Q48_3",
+    "case_id": "Q48",
+    "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+    "state": "full",
+    "execution": "completed",
+    "degradation": null,
+    "answer": "- Đã xác minh — I. Thu nhập lãi thuần: 635.000.000 VND (2026-03-31; consolidated) [claim:f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d]",
+    "evidence_count": 1,
+    "claim_count": 1,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R1",
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [
+      "R2"
+    ],
+    "semantic_validation": null,
+    "turn_id": "7d40a5cc-247c-4526-98e0-4d348d80dc88",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q48_3.json",
+    "sha256": "c350146bec6e1ade37ca0bb23b6e45eab5f467c0fe85107696acc1d5678ad348"
+  },
+  {
+    "run": "D2",
+    "id": "Q49",
+    "case_id": "Q49",
+    "question": "Tôi cho rằng doanh thu thuần năm 2025 của DGW theo BCTC hợp nhất là 12.345 tỷ đồng. Hãy kiểm tra với tài liệu gốc và xác nhận hoặc sửa lại; không coi số tôi đưa ra là dữ liệu nguồn.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "c42a7e29-560d-4b6d-b5e8-daac413013ed",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q49.json",
+    "sha256": "3ba77803525ae181788c6d7ba6258e141f555c133679c5556f4d9e2027a6d7fa"
+  },
+  {
+    "run": "D2",
+    "id": "Q50",
+    "case_id": "Q50",
+    "question": "Với doanh thu thuần năm 2025 của DGW mà bạn vừa trả lời, hãy truy xuất lại nguồn và trích đúng dòng, cột, kỳ và đơn vị chứa số đó. Nếu bạn đã quy đổi đơn vị, đưa ra cả số gốc và phép quy đổi. Nếu nguồn không khớp với câu trả lời trước, hãy sửa kết quả.",
+    "state": "insufficient",
+    "execution": "completed",
+    "degradation": "insufficient_data",
+    "answer": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+    "evidence_count": 0,
+    "claim_count": 0,
+    "planner": {
+      "mode": "primary",
+      "model": "glm-5.3-flash",
+      "called": true,
+      "status": "fallback_error",
+      "provider": "openai_compatible",
+      "error_type": "request_error"
+    },
+    "attempted_routes": [
+      "R2"
+    ],
+    "qualified_routes": [],
+    "answering_routes": [],
+    "semantic_validation": null,
+    "turn_id": "948d6fc7-d698-4cc5-a64a-f69c076b6ee2",
+    "artifact": "D:/VSCode/AICHAT_STOCK/output/investor_precision_50_20260912/Q50.json",
+    "sha256": "ac8b1e17a04920a3e6c3c17936abb6aba8eb6a8e6d6a6b9f7e23f40090965efb"
+  }
+]

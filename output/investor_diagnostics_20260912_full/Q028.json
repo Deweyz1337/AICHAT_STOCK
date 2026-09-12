@@ -1,0 +1,100 @@
+{
+  "id": "Q028",
+  "question": "Công ty chứng khoán nào có dư nợ margin lớn nhất tại cuối quý 2/2026? Top 5 gồm những công ty nào?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-28",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:48:04.721324+00:00"
+    }
+  ],
+  "request": {
+    "text": "Công ty chứng khoán nào có dư nợ margin lớn nhất tại cuối quý 2/2026? Top 5 gồm những công ty nào?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-28"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"203a8c66-67c2-4623-923f-36410fe81ab9\", \"conversation_id\": \"bfcb172b-1931-4b7b-ac6a-97ba067ddf7f\", \"input_text\": \"C\\u00f4ng ty ch\\u1ee9ng kho\\u00e1n n\\u00e0o c\\u00f3 d\\u01b0 n\\u1ee3 margin l\\u1edbn nh\\u1ea5t t\\u1ea1i cu\\u1ed1i qu\\u00fd 2/2026? Top 5 g\\u1ed3m nh\\u1eefng c\\u00f4ng ty n\\u00e0o?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/203a8c66-67c2-4623-923f-36410fe81ab9/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "203a8c66-67c2-4623-923f-36410fe81ab9",
+      "conversation_id": "bfcb172b-1931-4b7b-ac6a-97ba067ddf7f",
+      "input_text": "Công ty chứng khoán nào có dư nợ margin lớn nhất tại cuối quý 2/2026? Top 5 gồm những công ty nào?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/203a8c66-67c2-4623-923f-36410fe81ab9/events"
+    }
+  },
+  "turn_id": "203a8c66-67c2-4623-923f-36410fe81ab9",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 125
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"203a8c66-67c2-4623-923f-36410fe81ab9\", \"conversation_id\": \"bfcb172b-1931-4b7b-ac6a-97ba067ddf7f\", \"input_text\": \"C\\u00f4ng ty ch\\u1ee9ng kho\\u00e1n n\\u00e0o c\\u00f3 d\\u01b0 n\\u1ee3 margin l\\u1edbn nh\\u1ea5t t\\u1ea1i cu\\u1ed1i qu\\u00fd 2/2026? Top 5 g\\u1ed3m nh\\u1eefng c\\u00f4ng ty n\\u00e0o?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/203a8c66-67c2-4623-923f-36410fe81ab9/events\"}",
+    "elapsed_ms": 32,
+    "body": {
+      "turn_id": "203a8c66-67c2-4623-923f-36410fe81ab9",
+      "conversation_id": "bfcb172b-1931-4b7b-ac6a-97ba067ddf7f",
+      "input_text": "Công ty chứng khoán nào có dư nợ margin lớn nhất tại cuối quý 2/2026? Top 5 gồm những công ty nào?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/203a8c66-67c2-4623-923f-36410fe81ab9/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 219
+}

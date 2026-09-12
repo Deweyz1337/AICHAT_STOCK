@@ -1,0 +1,103 @@
+{
+  "id": "Q27",
+  "case_id": "Q27",
+  "question": "Đối chiếu hàng tồn kho trước dự phòng, dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho thuần của NKG tại ngày 31/12/2025. Trình bày số gốc và công thức kiểm tra, lưu ý cách thể hiện dấu của khoản dự phòng.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-27",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:15.743117+00:00"
+    }
+  ],
+  "request": {
+    "text": "Đối chiếu hàng tồn kho trước dự phòng, dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho thuần của NKG tại ngày 31/12/2025. Trình bày số gốc và công thức kiểm tra, lưu ý cách thể hiện dấu của khoản dự phòng.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-27"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4\", \"conversation_id\": \"f2f32b54-6598-45de-b0bf-df6a671ba026\", \"input_text\": \"\\u0110\\u1ed1i chi\\u1ebfu h\\u00e0ng t\\u1ed3n kho tr\\u01b0\\u1edbc d\\u1ef1 ph\\u00f2ng, d\\u1ef1 ph\\u00f2ng gi\\u1ea3m gi\\u00e1 h\\u00e0ng t\\u1ed3n kho v\\u00e0 gi\\u00e1 tr\\u1ecb h\\u00e0ng t\\u1ed3n kho thu\\u1ea7n c\\u1ee7a NKG t\\u1ea1i ng\\u00e0y 31/12/2025. Tr\\u00ecnh b\\u00e0y s\\u1ed1 g\\u1ed1c v\\u00e0 c\\u00f4ng th\\u1ee9c ki\\u1ec3m tra, l\\u01b0u \\u00fd c\\u00e1ch th\\u1ec3 hi\\u1ec7n d\\u1ea5u c\\u1ee7a kho\\u1ea3n d\\u1ef1 ph\\u00f2ng.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4",
+      "conversation_id": "f2f32b54-6598-45de-b0bf-df6a671ba026",
+      "input_text": "Đối chiếu hàng tồn kho trước dự phòng, dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho thuần của NKG tại ngày 31/12/2025. Trình bày số gốc và công thức kiểm tra, lưu ý cách thể hiện dấu của khoản dự phòng.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4/events"
+    }
+  },
+  "turn_id": "6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 406
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4\", \"conversation_id\": \"f2f32b54-6598-45de-b0bf-df6a671ba026\", \"input_text\": \"\\u0110\\u1ed1i chi\\u1ebfu h\\u00e0ng t\\u1ed3n kho tr\\u01b0\\u1edbc d\\u1ef1 ph\\u00f2ng, d\\u1ef1 ph\\u00f2ng gi\\u1ea3m gi\\u00e1 h\\u00e0ng t\\u1ed3n kho v\\u00e0 gi\\u00e1 tr\\u1ecb h\\u00e0ng t\\u1ed3n kho thu\\u1ea7n c\\u1ee7a NKG t\\u1ea1i ng\\u00e0y 31/12/2025. Tr\\u00ecnh b\\u00e0y s\\u1ed1 g\\u1ed1c v\\u00e0 c\\u00f4ng th\\u1ee9c ki\\u1ec3m tra, l\\u01b0u \\u00fd c\\u00e1ch th\\u1ec3 hi\\u1ec7n d\\u1ea5u c\\u1ee7a kho\\u1ea3n d\\u1ef1 ph\\u00f2ng.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4",
+      "conversation_id": "f2f32b54-6598-45de-b0bf-df6a671ba026",
+      "input_text": "Đối chiếu hàng tồn kho trước dự phòng, dự phòng giảm giá hàng tồn kho và giá trị hàng tồn kho thuần của NKG tại ngày 31/12/2025. Trình bày số gốc và công thức kiểm tra, lưu ý cách thể hiện dấu của khoản dự phòng.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/6a680fa4-9ae0-4f5a-8cf2-494e7adbb7c4/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 531
+}

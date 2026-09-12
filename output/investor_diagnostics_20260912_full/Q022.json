@@ -1,0 +1,174 @@
+{
+  "id": "Q022",
+  "question": "MSN có Những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-22",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:47:47.177878+00:00"
+    }
+  ],
+  "request": {
+    "text": "MSN có Những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-22"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"c5bd0745-529b-4c6c-b45e-a9d2499eb57a\", \"conversation_id\": \"b2c2fb29-d248-4fba-8e38-4fc5dd6739e7\", \"input_text\": \"MSN c\\u00f3 Nh\\u1eefng c\\u00f4ng ty con v\\u00e0 c\\u00f4ng ty li\\u00ean k\\u1ebft n\\u00e0o \\u0111\\u00f3ng g\\u00f3p l\\u1edbn v\\u00e0o k\\u1ebft qu\\u1ea3 kinh doanh?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c5bd0745-529b-4c6c-b45e-a9d2499eb57a/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "c5bd0745-529b-4c6c-b45e-a9d2499eb57a",
+      "conversation_id": "b2c2fb29-d248-4fba-8e38-4fc5dd6739e7",
+      "input_text": "MSN có Những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c5bd0745-529b-4c6c-b45e-a9d2499eb57a/events"
+    }
+  },
+  "turn_id": "c5bd0745-529b-4c6c-b45e-a9d2499eb57a",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"partial\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Kỳ báo cáo 2026-03-31: | **Công ty liên kết sở hữu trực tiếp** | | | | | |\\n| 1 | Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam (\\\"Techcombank\\\") | | Ngân hàng | Thuyết minh 15(c) | - |\\n| **Công ty liên kết sở hữu gián tiếp** | | | | | |\\n| 1 | Công ty Cổ phần Thực phẩm Cholimex (\\\"Cholimex\\\") | (vii) | Sản xuất và kinh doanh gia vị | 32,8% | 32,8% |\\n| 2 | Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (\\\"Vissan\\\") | (viii) | Sản xuất thực phẩm và bán lẻ | 24,9% | 24,9% |\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"partial\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 359
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"c5bd0745-529b-4c6c-b45e-a9d2499eb57a\", \"conversation_id\": \"b2c2fb29-d248-4fba-8e38-4fc5dd6739e7\", \"input_text\": \"MSN c\\u00f3 Nh\\u1eefng c\\u00f4ng ty con v\\u00e0 c\\u00f4ng ty li\\u00ean k\\u1ebft n\\u00e0o \\u0111\\u00f3ng g\\u00f3p l\\u1edbn v\\u00e0o k\\u1ebft qu\\u1ea3 kinh doanh?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"partial\", \"claims\": [{\"quote\": \"| **C\\u00f4ng ty li\\u00ean k\\u1ebft s\\u1edf h\\u1eefu tr\\u1ef1c ti\\u1ebfp** | | | | | |\\n| 1 | Ng\\u00e2n h\\u00e0ng Th\\u01b0\\u01a1ng m\\u1ea1i C\\u1ed5 ph\\u1ea7n K\\u1ef9 th\\u01b0\\u01a1ng Vi\\u1ec7t Nam (\\\"Techcombank\\\") | | Ng\\u00e2n h\\u00e0ng | Thuy\\u1ebft minh 15(c) | - |\\n| **C\\u00f4ng ty li\\u00ean k\\u1ebft s\\u1edf h\\u1eefu gi\\u00e1n ti\\u1ebfp** | | | | | |\\n| 1 | C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Th\\u1ef1c ph\\u1ea9m Cholimex (\\\"Cholimex\\\") | (vii) | S\\u1ea3n xu\\u1ea5t v\\u00e0 kinh doanh gia v\\u1ecb | 32,8% | 32,8% |\\n| 2 | C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Vi\\u1ec7t Nam K\\u1ef9 ngh\\u1ec7 S\\u00fac s\\u1ea3n (\\\"Vissan\\\") | (viii) | S\\u1ea3n xu\\u1ea5t th\\u1ef1c ph\\u1ea9m v\\u00e0 b\\u00e1n l\\u1ebb | 24,9% | 24,9% |\", \"ticker\": \"MSN\", \"page_end\": 19, \"concept_id\": \"associates\", \"page_start\": 19, \"evidence_ids\": [\"qualitative:associates:32fedf139fb424f9e19230290868aafc45e2f2a1a7271fe3f3ca231d800a2c2a\"], \"document_version_id\": \"sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5\", \"verification_status\": \"verified\"}], \"routing\": {\"closed\": false, \"coverage\": [\"none\", \"exact\"], \"extractor\": \"qualitative-extractive/v1\", \"supported\": true, \"confidence\": 0.85, \"structured\": true, \"value_rows\": 0, \"anchor_kind\": \"table\", \"member_rows\": 0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"graph_relation_unavailable\", \"relationship_document_fallback_covered\"], \"document_intent\": \"associates\", \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R3\", \"reason_code\": \"graph_relation_unavailable\", \"obligation_id\": \"relationship-1\"}, {\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"relationship_document_fallback_covered\", \"obligation_id\": \"relationship-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"semantic_validation\": {\"passed\": true, \"version\": \"answer-obligation-validator/v2\", \"failures\": [], \"operation\": \"lookup\", \"missing_facets\": [], \"matched_metrics\": [], \"missing_metrics\": [], \"required_facets\": [], \"missing_concepts\": [], \"required_metrics\": [], \"required_concepts\": [\"associates\"], \"completeness_required\": false}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"partial_structured_block\", \"capability_id\": \"document_explanation\", \"text\": \"K\\u1ef3 b\\u00e1o c\\u00e1o 2026-03-31: | **C\\u00f4ng ty li\\u00ean k\\u1ebft s\\u1edf h\\u1eefu tr\\u1ef1c ti\\u1ebfp** | | | | | |\\n| 1 | Ng\\u00e2n h\\u00e0ng Th\\u01b0\\u01a1ng m\\u1ea1i C\\u1ed5 ph\\u1ea7n K\\u1ef9 th\\u01b0\\u01a1ng Vi\\u1ec7t Nam (\\\"Techcombank\\\") | | Ng\\u00e2n h\\u00e0ng | Thuy\\u1ebft minh 15(c) | - |\\n| **C\\u00f4ng ty li\\u00ean k\\u1ebft s\\u1edf h\\u1eefu gi\\u00e1n ti\\u1ebfp** | | | | | |\\n| 1 | C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Th\\u1ef1c ph\\u1ea9m Cholimex (\\\"Cholimex\\\") | (vii) | S\\u1ea3n xu\\u1ea5t v\\u00e0 kinh doanh gia v\\u1ecb | 32,8% | 32,8% |\\n| 2 | C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Vi\\u1ec7t Nam K\\u1ef9 ngh\\u1ec7 S\\u00fac s\\u1ea3n (\\\"Vissan\\\") | (viii) | S\\u1ea3n xu\\u1ea5t th\\u1ef1c ph\\u1ea9m v\\u00e0 b\\u00e1n l\\u1ebb | 24,9% | 24,9% |\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"qualitative:associates:32fedf139fb424f9e19230290868aafc45e2f2a1a7271fe3f3ca231d800a2c2a\", \"source_type\": \"document_chunk\", \"source_ref\": \"32fedf139fb424f9e19230290868aafc45e2f2a1a7271fe3f3ca231d800a2c2a\", \"claim_scope\": \"associates\", \"metadata\": {\"quote\": \"| **C\\u00f4ng ty li\\u00ean k\\u1ebft s\\u1edf h\\u1eefu tr\\u1ef1c ti\\u1ebfp** | | | | | |\\n| 1 | Ng\\u00e2n h\\u00e0ng Th\\u01b0\\u01a1ng m\\u1ea1i C\\u1ed5 ph\\u1ea7n K\\u1ef9 th\\u01b0\\u01a1ng Vi\\u1ec7t Nam (\\\"Techcombank\\\") | | Ng\\u00e2n h\\u00e0ng | Thuy\\u1ebft minh 15(c) | - |\\n| **C\\u00f4ng ty li\\u00ean k\\u1ebft s\\u1edf h\\u1eefu gi\\u00e1n ti\\u1ebfp** | | | | | |\\n| 1 | C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Th\\u1ef1c ph\\u1ea9m Cholimex (\\\"Cholimex\\\") | (vii) | S\\u1ea3n xu\\u1ea5t v\\u00e0 kinh doanh gia v\\u1ecb | 32,8% | 32,8% |\\n| 2 | C\\u00f4ng ty C\\u1ed5 ph\\u1ea7n Vi\\u1ec7t Nam K\\u1ef9 ngh\\u1ec7 S\\u00fac s\\u1ea3n (\\\"Vissan\\\") | (viii) | S\\u1ea3n xu\\u1ea5t th\\u1ef1c ph\\u1ea9m v\\u00e0 b\\u00e1n l\\u1ebb | 24,9% | 24,9% |\", \"scope\": \"consolidated\", \"ticker\": \"MSN\", \"page_end\": 19, \"extractor\": \"qualitative-extractive/v1\", \"concept_id\": \"associates\", \"offset_end\": 857, \"page_start\": 19, \"period_end\": \"2026-03-31\", \"source_uri\": \"urn:sha256:0e7e5adc22780fa9559d5d21ab393244f5655cc347cbc28d5f5443303a5020d5\", \"report_type\": \"quarterly_financial_statement\", \"source_file\": \"MSN_BCTC_HN_Q1_2026.pdf\", \"audit_status\": null, \"offset_start\": 416, \"section_path\": \"1. \\u0110\\u01a0N V\\u1eca B\\u00c1O C\\u00c1O (ti\\u1ebfp theo)\", \"document_version_id\": \"sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5\"}}], \"events_url\": \"/api/v2/ai/chat/turns/c5bd0745-529b-4c6c-b45e-a9d2499eb57a/events\"}",
+    "elapsed_ms": 109,
+    "body": {
+      "turn_id": "c5bd0745-529b-4c6c-b45e-a9d2499eb57a",
+      "conversation_id": "b2c2fb29-d248-4fba-8e38-4fc5dd6739e7",
+      "input_text": "MSN có Những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "partial",
+        "claims": [
+          {
+            "quote": "| **Công ty liên kết sở hữu trực tiếp** | | | | | |\n| 1 | Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam (\"Techcombank\") | | Ngân hàng | Thuyết minh 15(c) | - |\n| **Công ty liên kết sở hữu gián tiếp** | | | | | |\n| 1 | Công ty Cổ phần Thực phẩm Cholimex (\"Cholimex\") | (vii) | Sản xuất và kinh doanh gia vị | 32,8% | 32,8% |\n| 2 | Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (\"Vissan\") | (viii) | Sản xuất thực phẩm và bán lẻ | 24,9% | 24,9% |",
+            "ticker": "MSN",
+            "page_end": 19,
+            "concept_id": "associates",
+            "page_start": 19,
+            "evidence_ids": [
+              "qualitative:associates:32fedf139fb424f9e19230290868aafc45e2f2a1a7271fe3f3ca231d800a2c2a"
+            ],
+            "document_version_id": "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5",
+            "verification_status": "verified"
+          }
+        ],
+        "routing": {
+          "closed": false,
+          "coverage": [
+            "none",
+            "exact"
+          ],
+          "extractor": "qualitative-extractive/v1",
+          "supported": true,
+          "confidence": 0.85,
+          "structured": true,
+          "value_rows": 0,
+          "anchor_kind": "table",
+          "member_rows": 0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "graph_relation_unavailable",
+            "relationship_document_fallback_covered"
+          ],
+          "document_intent": "associates",
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R3",
+              "reason_code": "graph_relation_unavailable",
+              "obligation_id": "relationship-1"
+            },
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "relationship_document_fallback_covered",
+              "obligation_id": "relationship-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "semantic_validation": {
+            "passed": true,
+            "version": "answer-obligation-validator/v2",
+            "failures": [],
+            "operation": "lookup",
+            "missing_facets": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_concepts": [],
+            "required_metrics": [],
+            "required_concepts": [
+              "associates"
+            ],
+            "completeness_required": false
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "partial_structured_block",
+        "capability_id": "document_explanation",
+        "text": "Kỳ báo cáo 2026-03-31: | **Công ty liên kết sở hữu trực tiếp** | | | | | |\n| 1 | Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam (\"Techcombank\") | | Ngân hàng | Thuyết minh 15(c) | - |\n| **Công ty liên kết sở hữu gián tiếp** | | | | | |\n| 1 | Công ty Cổ phần Thực phẩm Cholimex (\"Cholimex\") | (vii) | Sản xuất và kinh doanh gia vị | 32,8% | 32,8% |\n| 2 | Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (\"Vissan\") | (viii) | Sản xuất thực phẩm và bán lẻ | 24,9% | 24,9% |"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "qualitative:associates:32fedf139fb424f9e19230290868aafc45e2f2a1a7271fe3f3ca231d800a2c2a",
+          "source_type": "document_chunk",
+          "source_ref": "32fedf139fb424f9e19230290868aafc45e2f2a1a7271fe3f3ca231d800a2c2a",
+          "claim_scope": "associates",
+          "metadata": {
+            "quote": "| **Công ty liên kết sở hữu trực tiếp** | | | | | |\n| 1 | Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam (\"Techcombank\") | | Ngân hàng | Thuyết minh 15(c) | - |\n| **Công ty liên kết sở hữu gián tiếp** | | | | | |\n| 1 | Công ty Cổ phần Thực phẩm Cholimex (\"Cholimex\") | (vii) | Sản xuất và kinh doanh gia vị | 32,8% | 32,8% |\n| 2 | Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (\"Vissan\") | (viii) | Sản xuất thực phẩm và bán lẻ | 24,9% | 24,9% |",
+            "scope": "consolidated",
+            "ticker": "MSN",
+            "page_end": 19,
+            "extractor": "qualitative-extractive/v1",
+            "concept_id": "associates",
+            "offset_end": 857,
+            "page_start": 19,
+            "period_end": "2026-03-31",
+            "source_uri": "urn:sha256:0e7e5adc22780fa9559d5d21ab393244f5655cc347cbc28d5f5443303a5020d5",
+            "report_type": "quarterly_financial_statement",
+            "source_file": "MSN_BCTC_HN_Q1_2026.pdf",
+            "audit_status": null,
+            "offset_start": 416,
+            "section_path": "1. ĐƠN VỊ BÁO CÁO (tiếp theo)",
+            "document_version_id": "sha256:03746a7152644d4ae66ade0bc4623bb19da0e325bab5bffc12f42da991f364e5"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/c5bd0745-529b-4c6c-b45e-a9d2499eb57a/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 515
+}

@@ -1,0 +1,183 @@
+{
+  "id": "Q005",
+  "question": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-5",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:46:56.018378+00:00"
+    }
+  ],
+  "request": {
+    "text": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-5"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"98ae60d3-e931-48fa-a42c-f01fd3b00608\", \"conversation_id\": \"74fab329-f03f-48e2-9d0d-b73334b58cd9\", \"input_text\": \"Ho\\u1ea1t \\u0111\\u1ed9ng t\\u1ef1 doanh c\\u1ee7a VIX \\u0111ang n\\u1eafm gi\\u1eef c\\u1ed5 phi\\u1ebfu n\\u00e0o trong qu\\u00fd 1 n\\u0103m 2026? Gi\\u00e1 tr\\u1ecb n\\u1eafm gi\\u1eef l\\u00e0 bao nhi\\u00eau? \\u0110ang l\\u1eddi hay l\\u1ed7?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/98ae60d3-e931-48fa-a42c-f01fd3b00608/events\"}",
+    "elapsed_ms": 109,
+    "body": {
+      "turn_id": "98ae60d3-e931-48fa-a42c-f01fd3b00608",
+      "conversation_id": "74fab329-f03f-48e2-9d0d-b73334b58cd9",
+      "input_text": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/98ae60d3-e931-48fa-a42c-f01fd3b00608/events"
+    }
+  },
+  "turn_id": "98ae60d3-e931-48fa-a42c-f01fd3b00608",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — - Cổ phiếu: 2.349.741.723.200 VND (2026-03-31; separate) [claim:5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 563
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"98ae60d3-e931-48fa-a42c-f01fd3b00608\", \"conversation_id\": \"74fab329-f03f-48e2-9d0d-b73334b58cd9\", \"input_text\": \"Ho\\u1ea1t \\u0111\\u1ed9ng t\\u1ef1 doanh c\\u1ee7a VIX \\u0111ang n\\u1eafm gi\\u1eef c\\u1ed5 phi\\u1ebfu n\\u00e0o trong qu\\u00fd 1 n\\u0103m 2026? Gi\\u00e1 tr\\u1ecb n\\u1eafm gi\\u1eef l\\u00e0 bao nhi\\u00eau? \\u0110ang l\\u1eddi hay l\\u1ed7?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"separate\", \"value\": \"2349741723200\", \"period\": \"2026-03-31\", \"status\": \"accepted\", \"subject\": \"- C\\u1ed5 phi\\u1ebfu\", \"claim_id\": \"5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1\", \"predicate\": \"value\", \"claim_type\": \"observed\", \"evidence_ids\": [\"5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1:39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f\"], \"execution_trace_id\": \"6261647f220acf2452802c9200e1671f746bf41fd27dc11e97c5775493a571a0\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_out_of_scope_document_fallback\"], \"fallback_from\": {\"state\": \"out_of_scope\", \"degradation\": \"unknown_metric\", \"capability_id\": \"financial_fact\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_out_of_scope_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 - C\\u1ed5 phi\\u1ebfu: 2.349.741.723.200 VND (2026-03-31; separate) [claim:5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1:39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9:395a581ee8b81492b3ca80aadb8c41e30bc94e642566512b443d40bce4a6fdfa:line:16\", \"claim_scope\": \"5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1\", \"metadata\": {\"scope\": \"separate\", \"period\": \"2026-03-31\", \"ticker\": \"VIX\", \"cell_id\": \"39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f\", \"page_end\": 32, \"position\": \"\", \"row_path\": [\"- C\\u1ed5 phi\\u1ebfu\"], \"table_id\": \"395a581ee8b81492b3ca80aadb8c41e30bc94e642566512b443d40bce4a6fdfa\", \"operation\": \"point_lookup\", \"page_start\": 32, \"column_path\": [\"Gi\\u00e1 tr\\u1ecb kh\\u1ed1i l\\u01b0\\u1ee3ng giao d\\u1ecbch th\\u1ef1c hi\\u1ec7n trong k\\u1ef3 <br> VND\"], \"report_type\": \"\", \"source_line\": 16, \"table_title\": \"6. GI\\u00c1 TR\\u1eca, KH\\u1ed0I L\\u01af\\u1ee2NG GIAO D\\u1ecaCH TH\\u1ef0C HI\\u1ec6N TRONG K\\u1ef2\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9:page:32:lines:13-23\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"6261647f220acf2452802c9200e1671f746bf41fd27dc11e97c5775493a571a0\", \"document_version_id\": \"sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/98ae60d3-e931-48fa-a42c-f01fd3b00608/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "98ae60d3-e931-48fa-a42c-f01fd3b00608",
+      "conversation_id": "74fab329-f03f-48e2-9d0d-b73334b58cd9",
+      "input_text": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "separate",
+            "value": "2349741723200",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "- Cổ phiếu",
+            "claim_id": "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1:39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f"
+            ],
+            "execution_trace_id": "6261647f220acf2452802c9200e1671f746bf41fd27dc11e97c5775493a571a0",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — - Cổ phiếu: 2.349.741.723.200 VND (2026-03-31; separate) [claim:5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1:39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9:395a581ee8b81492b3ca80aadb8c41e30bc94e642566512b443d40bce4a6fdfa:line:16",
+          "claim_scope": "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1",
+          "metadata": {
+            "scope": "separate",
+            "period": "2026-03-31",
+            "ticker": "VIX",
+            "cell_id": "39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f",
+            "page_end": 32,
+            "position": "",
+            "row_path": [
+              "- Cổ phiếu"
+            ],
+            "table_id": "395a581ee8b81492b3ca80aadb8c41e30bc94e642566512b443d40bce4a6fdfa",
+            "operation": "point_lookup",
+            "page_start": 32,
+            "column_path": [
+              "Giá trị khối lượng giao dịch thực hiện trong kỳ <br> VND"
+            ],
+            "report_type": "",
+            "source_line": 16,
+            "table_title": "6. GIÁ TRỊ, KHỐI LƯỢNG GIAO DỊCH THỰC HIỆN TRONG KỲ",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9:page:32:lines:13-23",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "6261647f220acf2452802c9200e1671f746bf41fd27dc11e97c5775493a571a0",
+            "document_version_id": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/98ae60d3-e931-48fa-a42c-f01fd3b00608/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 734
+}

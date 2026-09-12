@@ -1,0 +1,226 @@
+{
+  "id": "Q083",
+  "question": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-83",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:50:49.972693+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-83"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"deda71fc-722e-4630-90f0-5fb4274d7f75\", \"conversation_id\": \"b928ff57-51c8-409e-b969-445ffd958118\", \"input_text\": \"T\\u1ed3n kho HPG t\\u0103ng ch\\u1ee7 y\\u1ebfu \\u1edf nguy\\u00ean v\\u1eadt li\\u1ec7u, s\\u1ea3n ph\\u1ea9m d\\u1edf dang hay th\\u00e0nh ph\\u1ea9m?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/deda71fc-722e-4630-90f0-5fb4274d7f75/events\"}",
+    "elapsed_ms": 110,
+    "body": {
+      "turn_id": "deda71fc-722e-4630-90f0-5fb4274d7f75",
+      "conversation_id": "b928ff57-51c8-409e-b969-445ffd958118",
+      "input_text": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/deda71fc-722e-4630-90f0-5fb4274d7f75/events"
+    }
+  },
+  "turn_id": "deda71fc-722e-4630-90f0-5fb4274d7f75",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — Chi phí sản xuất kinh doanh dở dang: 1.531.098.265.273 VND (2026-03-31; consolidated) [claim:9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c]\\n- Đã xác minh — Thành phẩm: 11.443.444.800.563 VND (2026-03-31; consolidated) [claim:20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 234
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"deda71fc-722e-4630-90f0-5fb4274d7f75\", \"conversation_id\": \"b928ff57-51c8-409e-b969-445ffd958118\", \"input_text\": \"T\\u1ed3n kho HPG t\\u0103ng ch\\u1ee7 y\\u1ebfu \\u1edf nguy\\u00ean v\\u1eadt li\\u1ec7u, s\\u1ea3n ph\\u1ea9m d\\u1edf dang hay th\\u00e0nh ph\\u1ea9m?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"1531098265273\", \"period\": \"2026-03-31\", \"status\": \"accepted\", \"subject\": \"Chi ph\\u00ed s\\u1ea3n xu\\u1ea5t kinh doanh d\\u1edf dang\", \"claim_id\": \"9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c\", \"predicate\": \"inventory_amount\", \"claim_type\": \"observed\", \"evidence_ids\": [\"9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c:0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a\"], \"execution_trace_id\": \"26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}, {\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"11443444800563\", \"period\": \"2026-03-31\", \"status\": \"accepted\", \"subject\": \"Th\\u00e0nh ph\\u1ea9m\", \"claim_id\": \"20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0\", \"predicate\": \"inventory_amount\", \"claim_type\": \"observed\", \"evidence_ids\": [\"20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0:2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8\"], \"execution_trace_id\": \"26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 Chi ph\\u00ed s\\u1ea3n xu\\u1ea5t kinh doanh d\\u1edf dang: 1.531.098.265.273 VND (2026-03-31; consolidated) [claim:9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c]\\n- \\u0110\\u00e3 x\\u00e1c minh \\u2014 Th\\u00e0nh ph\\u1ea9m: 11.443.444.800.563 VND (2026-03-31; consolidated) [claim:20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c:0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708:line:28\", \"claim_scope\": \"9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2026-03-31\", \"ticker\": \"HPG\", \"cell_id\": \"0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a\", \"page_end\": 18, \"position\": \"closing\", \"row_path\": [\"Chi ph\\u00ed s\\u1ea3n xu\\u1ea5t kinh doanh d\\u1edf dang\"], \"table_id\": \"494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708\", \"operation\": \"row_lookup\", \"page_start\": 18, \"column_path\": [\"31/03/2026\", \"Gi\\u00e1 tr\\u1ecb** <br> **VND\"], \"report_type\": \"\", \"source_line\": 28, \"table_title\": \"5. H\\u00e0ng t\\u1ed3n kho\", \"answer_shape\": \"table\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:18:lines:22-32\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4\", \"document_version_id\": \"sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e\", \"verification_status\": \"verified\"}}, {\"evidence_id\": \"20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0:2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708:line:29\", \"claim_scope\": \"20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"2026-03-31\", \"ticker\": \"HPG\", \"cell_id\": \"2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8\", \"page_end\": 18, \"position\": \"closing\", \"row_path\": [\"Th\\u00e0nh ph\\u1ea9m\"], \"table_id\": \"494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708\", \"operation\": \"row_lookup\", \"page_start\": 18, \"column_path\": [\"31/03/2026\", \"Gi\\u00e1 tr\\u1ecb** <br> **VND\"], \"report_type\": \"\", \"source_line\": 29, \"table_title\": \"5. H\\u00e0ng t\\u1ed3n kho\", \"answer_shape\": \"table\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:18:lines:22-32\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4\", \"document_version_id\": \"sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/deda71fc-722e-4630-90f0-5fb4274d7f75/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "deda71fc-722e-4630-90f0-5fb4274d7f75",
+      "conversation_id": "b928ff57-51c8-409e-b969-445ffd958118",
+      "input_text": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "1531098265273",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "Chi phí sản xuất kinh doanh dở dang",
+            "claim_id": "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c",
+            "predicate": "inventory_amount",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c:0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a"
+            ],
+            "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          },
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "11443444800563",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "Thành phẩm",
+            "claim_id": "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0",
+            "predicate": "inventory_amount",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0:2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8"
+            ],
+            "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — Chi phí sản xuất kinh doanh dở dang: 1.531.098.265.273 VND (2026-03-31; consolidated) [claim:9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c]\n- Đã xác minh — Thành phẩm: 11.443.444.800.563 VND (2026-03-31; consolidated) [claim:20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c:0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708:line:28",
+          "claim_scope": "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2026-03-31",
+            "ticker": "HPG",
+            "cell_id": "0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a",
+            "page_end": 18,
+            "position": "closing",
+            "row_path": [
+              "Chi phí sản xuất kinh doanh dở dang"
+            ],
+            "table_id": "494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708",
+            "operation": "row_lookup",
+            "page_start": 18,
+            "column_path": [
+              "31/03/2026",
+              "Giá trị** <br> **VND"
+            ],
+            "report_type": "",
+            "source_line": 28,
+            "table_title": "5. Hàng tồn kho",
+            "answer_shape": "table",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:18:lines:22-32",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+            "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+            "verification_status": "verified"
+          }
+        },
+        {
+          "evidence_id": "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0:2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708:line:29",
+          "claim_scope": "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "2026-03-31",
+            "ticker": "HPG",
+            "cell_id": "2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8",
+            "page_end": 18,
+            "position": "closing",
+            "row_path": [
+              "Thành phẩm"
+            ],
+            "table_id": "494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708",
+            "operation": "row_lookup",
+            "page_start": 18,
+            "column_path": [
+              "31/03/2026",
+              "Giá trị** <br> **VND"
+            ],
+            "report_type": "",
+            "source_line": 29,
+            "table_title": "5. Hàng tồn kho",
+            "answer_shape": "table",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:18:lines:22-32",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+            "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/deda71fc-722e-4630-90f0-5fb4274d7f75/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 407
+}

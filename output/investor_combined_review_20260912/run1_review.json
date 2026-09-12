@@ -1,0 +1,2526 @@
+{
+  "review_title": "Rà soát ngữ nghĩa độc lập đủ 98 câu đợt 1",
+  "review_date": "2026-09-12",
+  "method": "Đọc đủ question và answer.text của 98 JSON; đọc claims/evidence/routing ở các ca có nội dung hoặc tín hiệu cần kiểm tra. Đây không phải chấm gold tài chính; chưa đối chiếu toàn bộ PDF gốc.",
+  "review_level_legend": {
+    "direct_semantic_observation": "Nhận xét có thể chứng minh trực tiếp từ câu hỏi, câu trả lời và metadata trong baseline; không xác nhận độ đúng của số tài chính.",
+    "source_audit_still_required": "Pipeline từ chối/chặn; chưa đủ bằng chứng phân biệt thiếu công bố, thiếu corpus, retrieval thất bại hoặc guard chặn đúng/sai."
+  },
+  "systemic_observation": "Semantic planner request_error ở 98/98. Mọi ca chạy trong trạng thái fallback; không phải 98 phép thử planner khỏe độc lập.",
+  "status_counts": {
+    "full": 8,
+    "insufficient": 28,
+    "clarify": 20,
+    "out_of_scope": 22,
+    "partial": 10,
+    "review_required": 10
+  },
+  "assessment_counts": {
+    "answer_mismatch": 8,
+    "unresolved_insufficient": 28,
+    "clarification_needs_audit": 20,
+    "intent_mismatch": 2,
+    "universe_misclassified": 19,
+    "incomplete_analysis": 9,
+    "blocked_review": 10,
+    "partial_relevant_evidence": 1,
+    "valid_clarification_wrong_slot": 1
+  },
+  "review_level_counts": {
+    "direct_semantic_observation": 60,
+    "source_audit_still_required": 38
+  },
+  "records": [
+    {
+      "id": "Q001",
+      "source": "../investor_diagnostics_20260912_full/Q001.json",
+      "question": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "wrong_metric",
+        "period_selection"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tiền gửi nhà đầu tư nhưng trả tiền của SSI từ bảng TIỀN VÀ CÁC KHOẢN TƯƠNG ĐƯƠNG TIỀN, cột Số đầu năm 2026-01-01; không có bằng chứng số này thuộc nhà đầu tư hoặc là số mới nhất.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — Tiền: 1.174.260.187.483 VND (2026-01-01; consolidated) [claim:17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae]",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q002",
+      "source": "../investor_diagnostics_20260912_full/Q002.json",
+      "question": "Khối lượng giao dịch của khách hang tại SSI trong năm 2025 là bao nhiêu?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "wrong_metric",
+        "unit_dimension"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi khối lượng giao dịch khách hàng năm 2025 nhưng trả dòng Khác của TÀI SẢN NGẮN HẠN KHÁC, đơn vị VND. Table/row/column trực tiếp không chứng minh chỉ tiêu giao dịch được hỏi.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — - *Khác: 974.970.900 VND (2025-12-31; consolidated) [claim:ed58bd9f9b4ae176134a831da1b5e9163b9a4a27ca8d365ffb158171ca1a67f9]",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q003",
+      "source": "../investor_diagnostics_20260912_full/Q003.json",
+      "question": "Hiện tại các công ty chứng khoán nào đang nắm giữ VIC trong hoạt động tự doanh? Tỷ lệ là bao nhiêu?",
+      "status": "insufficient",
+      "degradation": "operand_has_no_eligible_coordinate",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "reverse_relationship",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không có operand đủ điều kiện; chưa xác định CTCK giữ VIC hoặc tỷ lệ. Cần audit corpus các bên nắm giữ và truy vấn quan hệ ngược; không suy ra thị trường không có bên giữ VIC.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q004",
+      "source": "../investor_diagnostics_20260912_full/Q004.json",
+      "question": "Công ty chứng khoán nào có doanh thu từ hoạt động cho vay margin lớn nhất trong quý 1 năm 2026?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi đứng đầu ngành theo doanh thu margin Q1/2026, hệ thống báo chưa có corpus. Chưa biết thiếu issuer, kỳ hay truy xuất toàn ngành chưa được hỗ trợ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q005",
+      "source": "../investor_diagnostics_20260912_full/Q005.json",
+      "question": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "wrong_metric",
+        "holdings_vs_transactions",
+        "multi_obligation"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi danh mục tự doanh VIX, giá trị nắm giữ và lời/lỗ Q1/2026; evidence thực tế là dòng Cổ phiếu trong bảng GIÁ TRỊ, KHỐI LƯỢNG GIAO DỊCH THỰC HIỆN TRONG KỲ. Số được trả là giá trị giao dịch, chưa chứng minh là giá trị holdings; thiếu tên cổ phiếu và lời/lỗ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — - Cổ phiếu: 2.349.741.723.200 VND (2026-03-31; separate) [claim:5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1]",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q006",
+      "source": "../investor_diagnostics_20260912_full/Q006.json",
+      "question": "Hiện có bao nhiêu công ty đang nắm giữ cổ phiếu TCB?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "reverse_relationship",
+        "set_operation",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi số công ty giữ TCB nhưng nhận cùng thông báo nhiều giá trị; không thực hiện truy vấn ngược/count và không chỉ ra tọa độ cần làm rõ. Kỳ hiện tại vẫn cần chính sách mặc định rõ ràng.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q007",
+      "source": "../investor_diagnostics_20260912_full/Q007.json",
+      "question": "TCB hiện đang cho các công ty nào vay?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "relationship_list",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi danh sách bên vay TCB, nhưng các giá trị khác nhau được trình bày như mơ hồ cần người dùng bổ sung khoản mục/cột/kỳ. Chưa có danh sách và chưa chứng minh dữ liệu danh tính bên vay được công bố.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q008",
+      "source": "../investor_diagnostics_20260912_full/Q008.json",
+      "question": "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?",
+      "status": "insufficient",
+      "degradation": "operand_has_no_eligible_coordinate",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "breakdown_ratio",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không tìm được operand theo ngành nghề cho TCB. Cần audit bảng phân ngành tín dụng, mẫu số tổng dư nợ và kỳ; chưa có bằng chứng kho không có dữ liệu.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q009",
+      "source": "../investor_diagnostics_20260912_full/Q009.json",
+      "question": "MBB hiện đang cho các công ty bất động sản nào vay vốn?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "wrong_metric",
+        "relationship_list"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tên doanh nghiệp BĐS vay MBB; trả số dư Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá. Không có borrower hoặc bộ lọc ngành BĐS.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — Dư nợ cho vay / Cho vay chiết khấu công cụ chuyển nhượng và các giấy tờ có giá: 3.007.877.000.000 VND (2025-12-31; consolidated) [claim:63d5d4171308b316d6eb763b4f4ac800d688db18326804c957a2e5340d1c8d8d]",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q010",
+      "source": "../investor_diagnostics_20260912_full/Q010.json",
+      "question": "Các thành phần cấu thành nên doanh thu của VCB trong năm 2025 là gì? có giá trị bao nhiêu?",
+      "status": "out_of_scope",
+      "degradation": "unsupported_concept",
+      "assessment": "intent_mismatch",
+      "issue_groups": [
+        "education_misrouting",
+        "metric_ontology"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi các thành phần doanh thu VCB năm 2025 và giá trị, nhưng trả thông báo khái niệm chưa có trong kiến thức nội bộ. Routing có education-1; không giải quyết breakdown tài chính.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [
+        "R1"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q011",
+      "source": "../investor_diagnostics_20260912_full/Q011.json",
+      "question": "Ngân hang nào hiện tại có tổng giá trị nợ xấu lớn nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng có tổng nợ xấu lớn nhất nhưng yêu cầu nhập một ticker; phạm vi ngành bị biến thành thiếu mã cổ phiếu.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q012",
+      "source": "../investor_diagnostics_20260912_full/Q012.json",
+      "question": "Nợ xấu nhóm 2, 3,4 của ngân hang VPB hiện tại là bao nhiêu? Năm 2025 có thay đổi gì so với năm 2024 không?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "multi_period",
+        "credit_taxonomy",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Báo chưa có corpus cho VPB nhóm nợ 2/3/4 và so sánh 2024–2025. Chưa audit nguồn; cách gọi nhóm 2 là nợ xấu trong câu hỏi cũng cần được hệ thống phân biệt/giải thích thay vì kế thừa mù quáng.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q013",
+      "source": "../investor_diagnostics_20260912_full/Q013.json",
+      "question": "NVL đang vay ngân hang nào nhiều nhất?",
+      "status": "partial",
+      "degradation": "semantic_validation_partial",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "ranking",
+        "relationship_list",
+        "stale_period",
+        "validator_useful"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng NVL vay nhiều nhất nhưng trả tổng vay ngắn hạn FY2024. Hệ thống hạ partial vì thiếu facet và công bố dữ liệu cũ; đây là kiểm soát có ích nhưng chưa tìm ngân hàng hoặc xếp hạng.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì còn thiếu một hoặc nhiều thành phần bắt buộc.\nDữ liệu structured gần nhất của NVL:\n- Vay ngắn hạn: 6.050,9 tỷ VND (FY 2024)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [
+        "R1"
+      ],
+      "semantic_validation": {
+        "passed": false,
+        "version": "answer-obligation-validator/v2",
+        "failures": [
+          "missing_facets"
+        ],
+        "operation": "lookup",
+        "missing_facets": [
+          "short_term_bank_borrowings"
+        ],
+        "matched_metrics": [
+          "short_term_borrowings"
+        ],
+        "missing_metrics": [],
+        "required_facets": [
+          "short_term_bank_borrowings"
+        ],
+        "missing_concepts": [],
+        "required_metrics": [
+          "short_term_borrowings"
+        ],
+        "required_concepts": [],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q014",
+      "source": "../investor_diagnostics_20260912_full/Q014.json",
+      "question": "NVL ĐANG CÓ Những tài sản hoặc dự án nào đang được thế chấp? Chúng bảo đảm cho khoản vay của chính doanh nghiệp, công ty con hay bên thứ ba?",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "relationship_chain",
+        "coverage_retrieval",
+        "coverage_semantics"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R3 candidate graph_relation_unavailable; R2 được gắn exact nhưng qualitative_no_evidence. Chưa biết thiếu dữ liệu tài sản bảo đảm hay truy xuất; chưa được hiểu là NVL không có thế chấp.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q015",
+      "source": "../investor_diagnostics_20260912_full/Q015.json",
+      "question": "Khoản phải thu lớn nhất của VIC hiện tại là công ty nào?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "ranking",
+        "relationship_list",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi đối tác phải thu lớn nhất VIC nhưng phản hồi nhiều giá trị; không xếp hạng, không đưa phương án kỳ/khoản mục thực sự đang xung đột.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q016",
+      "source": "../investor_diagnostics_20260912_full/Q016.json",
+      "question": "VIC có Khoản phải thu nào tăng nhanh hơn doanh thu, và thay đổi đó được giải thích thế nào?",
+      "status": "out_of_scope",
+      "degradation": "unsupported_concept",
+      "assessment": "intent_mismatch",
+      "issue_groups": [
+        "education_misrouting",
+        "period_comparison",
+        "metric_ontology"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi khoản phải thu VIC tăng nhanh hơn doanh thu và lý do nhưng trả khái niệm chưa hỗ trợ. Không thực hiện phép so sánh; câu hỏi tài chính cụ thể bị trả theo mẫu kiến thức.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Khái niệm này chưa có trong bộ kiến thức nội bộ hiện tại. Hãy nêu rõ thuật ngữ khác hoặc chọn một chủ đề được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [
+        "R1"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q017",
+      "source": "../investor_diagnostics_20260912_full/Q017.json",
+      "question": "VIC và những bên đang nợ tiền có đồng thời nhận cho vay, tạm ứng hoặc bảo lãnh từ doanh nghiệp không?",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "relationship_intersection",
+        "semantic_validator_gap",
+        "extract_only"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Trích bảng nghiệp vụ bên liên quan VIC 2025 về cổ tức, mua hàng, đi vay; không giao các tập bên nợ/nhận cho vay/tạm ứng/bảo lãnh. Validator passed với operation=lookup và concept ownership_shareholders, thiếu nghĩa vụ quan hệ gốc.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2025-12-31: | Cổ đông lớn của công ty con 1 (ii) | Cổ đông lớn của công ty con | Chi trả cổ tức | 987.000 | - |\n| Cổ đông lớn của công ty con 2 | Cổ đông lớn của công ty con | Chi trả cổ tức | 1.274.521 | - |\n| Công ty V-G | Công ty liên doanh | Mua hàng hóa | 4.158.982 | - |\n| | | Doanh thu từ hợp đồng xây dựng | - | 213.639 |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Đi vay | 197.000 | - |\n| | | Lãi đi vay | 101.637 | 111.369 |\n| Công ty TNHH Đầu tư và Phát triển SDI | Công ty liên kết đến ngày 4 tháng 9 năm 2024 | Lãi chia sẻ lợi nhuận hợp đồng hợp tác đầu tư và kinh doanh | - | 247.730 |\n| Cá nhân 1 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 475.430 |\n| Cá nhân 2 | Thành viên mật thiết trong gia đình của cá nhân quản lý Tập đoàn | Nhận chuyển nhượng cổ phần trong công ty con | - | 85.458 |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "ownership_shareholders"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q018",
+      "source": "../investor_diagnostics_20260912_full/Q018.json",
+      "question": "VIC Trong kỳ này, phần tăng lợi nhuận đến từ mảng kinh doanh nào? Bao nhiêu được giải thích bởi thay đổi doanh thu, biên lợi nhuận, chi phí tài chính, chuyển nhượng tài sản, chuyển nhượng khoản đầu tư và hoàn nhập dự phòng?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "education_misrouting",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Chỉ có định nghĩa biên lợi nhuận và thông báo dữ liệu cần kiểm tra; không phân rã tăng lợi nhuận VIC. Chặn dấu gạch có thể đúng, nhưng không lưu evidence ô bị chặn trong snapshot để reviewer quyết định.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Biên lợi nhuận\n- Định nghĩa: Biên lợi nhuận cho biết phần doanh thu còn lại ở một tầng lợi nhuận cụ thể.\n- Công thức: Biên lợi nhuận = lợi nhuận tương ứng / doanh thu thuần × 100%.\n- Cách đọc: Nên phân biệt biên gộp, biên hoạt động và biên ròng để tìm nguồn thay đổi.\n- Lưu ý: Cơ cấu sản phẩm, chu kỳ, kế toán và thu nhập bất thường có thể làm biên lợi nhuận khó so sánh.\n\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q019",
+      "source": "../investor_diagnostics_20260912_full/Q019.json",
+      "question": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "multi_obligation",
+        "relationship_quality",
+        "semantic_validator_gap",
+        "unit_audit"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi đối tác làm tăng phải thu, quá hạn, bảo đảm, gia hạn và dự phòng; trả tổng trade_receivables FY2025. Validator passed với lookup và completeness_required=false. Đơn vị 23.488.063 VND cần audit bảng gốc; không kết luận sai hệ số từ độ lớn.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Dữ liệu structured gần nhất của VHM:\n- Phải thu khách hàng: 23.488.063 VND (FY 2025)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [
+        "R1"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [
+          "trade_receivables"
+        ],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [
+          "trade_receivables"
+        ],
+        "required_concepts": [],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q020",
+      "source": "../investor_diagnostics_20260912_full/Q020.json",
+      "question": "đối với VHM, Hãy giải thích chênh lệch giữa lợi nhuận và dòng tiền kinh doanh. Những khoản mục nào đóng góp lớn nhất: phải thu, tồn kho, phải trả, người mua trả tiền trước hay các khoản điều chỉnh không bằng tiền?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "cash_flow_bridge",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi đối chiếu lợi nhuận và CFO VHM cùng các khoản đóng góp nhưng trả mẫu nhiều tọa độ. Thiếu phép reconciliation; câu hỏi làm rõ không nêu kỳ hoặc cách định nghĩa lợi nhuận nào đang xung đột.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q021",
+      "source": "../investor_diagnostics_20260912_full/Q021.json",
+      "question": "Tồn kho của HPG trong năm 2025 là bao nhiêu>? thay đổi thế nào so với năm 2024?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "period_comparison",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi tồn kho HPG 2025 so với 2024 và bị chặn do dấu gạch. Cần audit đúng hàng/cột có dấu gạch; snapshot không chứa candidate evidence để kết luận chặn đúng hay chọn nhầm ô.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q022",
+      "source": "../investor_diagnostics_20260912_full/Q022.json",
+      "question": "MSN có Những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "relationship_contribution",
+        "semantic_validator_gap",
+        "extract_only"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Có trích danh sách công ty liên kết MSN Q1/2026 và tỷ lệ sở hữu, nhưng không có đóng góp kết quả kinh doanh, công ty con hoặc xếp hạng đóng góp. Validator passed lookup chỉ kiểm concept associates.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2026-03-31: | **Công ty liên kết sở hữu trực tiếp** | | | | | |\n| 1 | Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam (\"Techcombank\") | | Ngân hàng | Thuyết minh 15(c) | - |\n| **Công ty liên kết sở hữu gián tiếp** | | | | | |\n| 1 | Công ty Cổ phần Thực phẩm Cholimex (\"Cholimex\") | (vii) | Sản xuất và kinh doanh gia vị | 32,8% | 32,8% |\n| 2 | Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (\"Vissan\") | (viii) | Sản xuất thực phẩm và bán lẻ | 24,9% | 24,9% |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "associates"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q023",
+      "source": "../investor_diagnostics_20260912_full/Q023.json",
+      "question": "Công ty nào hiện có tiền mặt nhiều nhất trên sàn HOSE?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi công ty nhiều tiền mặt nhất HOSE nhưng no_eligible_cells; chưa có universe/coverage rõ ràng. Cần audit trước khi kết luận thiếu dữ liệu toàn sàn.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q024",
+      "source": "../investor_diagnostics_20260912_full/Q024.json",
+      "question": "Trong giao dịch với các bên liên quan trong năm 2025, đâu là những giao dịch có thay đổi lớn cần phải để ý của BID?",
+      "status": "partial",
+      "degradation": "semantic_validation_partial",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "period_comparison",
+        "extract_only",
+        "validator_useful"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Trả bảng thù lao HĐQT/ban điều hành BID trong phần bên liên quan; không tính mức thay đổi hoặc chọn giao dịch đáng chú ý. Validator đã phát hiện operation_incomplete và hạ partial.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì chưa thực hiện đủ phép tính, so sánh hoặc tổng hợp.\nKỳ báo cáo 2025-12-31: # 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": false,
+        "version": "answer-obligation-validator/v2",
+        "failures": [
+          "operation_incomplete"
+        ],
+        "operation": "period_comparison",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "related_parties"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q025",
+      "source": "../investor_diagnostics_20260912_full/Q025.json",
+      "question": "Tỷ lệ cho vay oối với ngành bất động sản của ngân hang nào đang lớn nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng có tỷ lệ cho vay BĐS lớn nhất nhưng yêu cầu một ticker; không biểu diễn universe ngành và ranking theo tỷ lệ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q026",
+      "source": "../investor_diagnostics_20260912_full/Q026.json",
+      "question": "CII hiện đang đầu tư vào các dự án nào? Giá trị đầu tư bao nhiêu?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "project_breakdown",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Danh sách dự án và vốn đầu tư CII chưa trả do dấu gạch mơ hồ. Cần audit source/ô bị chặn trước khi sửa parser hoặc mặc định dấu gạch thành 0.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q027",
+      "source": "../investor_diagnostics_20260912_full/Q027.json",
+      "question": "SSI hiện đang cho vay margin bao nhiêu? Tăng hay giảm bao nhiêu so với cuối năm 2025?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "period_comparison",
+        "clarification_quality",
+        "coverage_semantics"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "R2 được gắn exact nhưng hỏi margin SSI hiện tại so với cuối 2025 vẫn trả nhiều tọa độ. Không hiển thị ngày hiện tại được chọn hoặc những cột đang mâu thuẫn.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q028",
+      "source": "../investor_diagnostics_20260912_full/Q028.json",
+      "question": "Công ty chứng khoán nào có dư nợ margin lớn nhất tại cuối quý 2/2026? Top 5 gồm những công ty nào?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi top 5 dư nợ margin Q2/2026 nhưng báo chưa có corpus. Thiếu coverage kỳ/issuer cần được audit; không có bằng chứng đúng tài chính để chấm lỗi số.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q029",
+      "source": "../investor_diagnostics_20260912_full/Q029.json",
+      "question": "Công ty chứng khoán nào có tỷ lệ dư nợ margin/vốn chủ sở hữu cao nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi CTCK có margin/vốn chủ cao nhất nhưng yêu cầu ticker; thiếu truy vấn toàn tập và tính tỷ lệ trước xếp hạng.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q030",
+      "source": "../investor_diagnostics_20260912_full/Q030.json",
+      "question": "Trong danh mục FVTPL của VIX, SHS, SSI và HCM, những cổ phiếu nào được nhiều công ty cùng nắm giữ nhất?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "multi_entity",
+        "holdings_intersection",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Đã nêu VIX/SHS/SSI/HCM nhưng R1/R2 không tìm ô đủ điều kiện để đếm cổ phiếu cùng nắm giữ. Cần audit holdings theo issuer, đối tượng được đầu tư và thời điểm.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q031",
+      "source": "../investor_diagnostics_20260912_full/Q031.json",
+      "question": "Các công ty chứng khoán nào đang nắm giữ VPB trong danh mục tự doanh? Tổng giá trị là bao nhiêu?",
+      "status": "insufficient",
+      "degradation": "operand_has_no_eligible_coordinate",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "reverse_relationship",
+        "aggregation",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi CTCK nắm VPB và tổng giá trị; không có operand đủ điều kiện. Cần phân biệt VPB là đối tượng đầu tư với issuer của nguồn dữ liệu.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q032",
+      "source": "../investor_diagnostics_20260912_full/Q032.json",
+      "question": "Danh mục tự doanh của VIX thay đổi thế nào từ cuối 2025 sang quý 1/2026? Cổ phiếu nào được mua thêm và cổ phiếu nào bị bán giảm?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "multi_period",
+        "holdings_change",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Đã chỉ rõ cuối 2025 và Q1/2026 nhưng vẫn yêu cầu khoản mục/cột/kỳ chung chung. Chưa so sánh holdings; thay đổi giá trị cũng không tự chứng minh mua/bán nếu thiếu điều chỉnh giá và giao dịch.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q033",
+      "source": "../investor_diagnostics_20260912_full/Q033.json",
+      "question": "Công ty chứng khoán nào có lãi từ tài sản FVTPL lớn nhất trong năm 2025?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi CTCK lãi FVTPL cao nhất năm 2025, kết quả no_eligible_cells. Cần audit universe và metric lãi đã thực hiện/chưa thực hiện theo định nghĩa báo cáo.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q034",
+      "source": "../investor_diagnostics_20260912_full/Q034.json",
+      "question": "Công ty chứng khoán nào có chi phí lãi vay lớn nhất so với doanh thu môi giới?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tỷ lệ chi phí lãi vay/doanh thu môi giới lớn nhất toàn nhóm CTCK nhưng bị yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q035",
+      "source": "../investor_diagnostics_20260912_full/Q035.json",
+      "question": "Thu nhập từ cho vay margin của SSI tăng bao nhiêu so với tăng trưởng dư nợ margin? Điều này nói gì về lợi suất cho vay bình quân?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "period_comparison",
+        "ratio",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tăng thu nhập margin so với dư nợ và suy ra lợi suất bình quân SSI; trả nhiều tọa độ. Kỳ so sánh chưa được nêu nên làm rõ kỳ có thể hợp lý, nhưng mẫu hiện tại không nêu lựa chọn cụ thể và không xác định số dư bình quân.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q036",
+      "source": "../investor_diagnostics_20260912_full/Q036.json",
+      "question": "Những cổ phiếu nào chiếm tỷ trọng lớn nhất trong danh mục tự doanh của SHS và giá trị hợp lý thay đổi ra sao?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "holdings_breakdown",
+        "ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R1/R2 không hoàn thành tỷ trọng danh mục SHS và thay đổi giá trị hợp lý. Cần audit bảng danh mục đủ chi tiết, không đánh đồng thiếu retrieval với không công bố.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q037",
+      "source": "../investor_diagnostics_20260912_full/Q037.json",
+      "question": "TCB hiện có 10 khách hàng hoặc nhóm khách hàng lớn nhất nào được trình bày trong thuyết minh tín dụng?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "ranking",
+        "relationship_list",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi 10 khách hàng/nhóm khách hàng TCB lớn nhất được thuyết minh nhưng nhận nhiều tọa độ. Chưa thực hiện top-k; danh tính có công bố hay không vẫn cần source audit.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q038",
+      "source": "../investor_diagnostics_20260912_full/Q038.json",
+      "question": "Ngân hàng nào có dư nợ bất động sản tuyệt đối lớn nhất, và ngân hàng nào có tỷ trọng bất động sản/tổng dư nợ cao nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "multi_obligation",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng lớn nhất theo dư nợ BĐS tuyệt đối và theo tỷ trọng; trả thiếu ticker, bỏ hai phép ranking khác nhau.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q039",
+      "source": "../investor_diagnostics_20260912_full/Q039.json",
+      "question": "Dư nợ cho vay bất động sản của TCB, MBB, VPB và HDB thay đổi thế nào từ 2024 đến 2025?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "multi_entity",
+        "multi_period",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Nêu đủ TCB/MBB/VPB/HDB và hai năm nhưng báo chưa có corpus. Cần audit coverage theo từng issuer/kỳ thay vì trả thiếu dữ liệu chung cho cả nhóm.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q040",
+      "source": "../investor_diagnostics_20260912_full/Q040.json",
+      "question": "Ngân hàng nào có nợ nhóm 2 tăng nhanh nhất trong năm 2025?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "period_comparison"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi nợ nhóm 2 tăng nhanh nhất năm 2025 trong ngân hàng nhưng yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q041",
+      "source": "../investor_diagnostics_20260912_full/Q041.json",
+      "question": "VPB có bao nhiêu nợ nhóm 2 chuyển thành nợ nhóm 3–5 trong kỳ?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "credit_transition",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi lượng chuyển nhóm 2 sang nhóm 3–5 VPB nhưng trả nhiều tọa độ. Đây là yêu cầu dòng chuyển nhóm, không thể lấy hiệu hai số dư để thay thế; còn cần audit thuyết minh chuyển nhóm.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q042",
+      "source": "../investor_diagnostics_20260912_full/Q042.json",
+      "question": "Ngân hàng nào có tỷ lệ bao phủ nợ xấu thấp nhất hiện nay?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng có bao phủ nợ xấu thấp nhất nhưng yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q043",
+      "source": "../investor_diagnostics_20260912_full/Q043.json",
+      "question": "Nợ xấu của BID tăng chủ yếu ở nhóm nào và ngành nghề nào?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "credit_breakdown",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không phân tích BID theo nhóm nợ và ngành vì gặp dấu gạch. Không có candidate evidence bị chặn trong snapshot để xác minh guard đúng hay retrieval sai.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q044",
+      "source": "../investor_diagnostics_20260912_full/Q044.json",
+      "question": "TCB có các khoản cho vay nào được bảo đảm bằng cổ phiếu, bất động sản, dự án hoặc quyền tài sản?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "collateral_relationship",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi các khoản vay TCB theo tài sản bảo đảm; trả mẫu nhiều giá trị. Không liệt kê hay nối khoản vay-tài sản bảo đảm và không nêu đúng slot còn thiếu.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q045",
+      "source": "../investor_diagnostics_20260912_full/Q045.json",
+      "question": "Ngân hàng nào có tỷ trọng cho vay doanh nghiệp xây dựng + bất động sản lớn nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "aggregation"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tỷ trọng gộp xây dựng+BĐS cao nhất trong ngân hàng nhưng yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q046",
+      "source": "../investor_diagnostics_20260912_full/Q046.json",
+      "question": "Thu nhập lãi thuần của MBB tăng chủ yếu do tăng dư nợ, tăng NIM hay thay đổi cấu trúc tài sản sinh lãi?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "driver_decomposition",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi động lực tăng thu nhập lãi thuần MBB; chưa xác định kỳ, các thành phần và mô hình phân rã, chỉ trả nhiều tọa độ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q047",
+      "source": "../investor_diagnostics_20260912_full/Q047.json",
+      "question": "VCB có nguồn thu ngoài lãi nào tăng mạnh nhất trong 2025? Khoản tăng đó có tính lặp lại hay bất thường?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "period_comparison",
+        "recurrence_classification",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không xác định nguồn thu ngoài lãi VCB tăng mạnh 2025 hoặc tính lặp lại; guard dấu gạch cần kiểm tra ô nguồn trước khi coi là lỗi parser.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q048",
+      "source": "../investor_diagnostics_20260912_full/Q048.json",
+      "question": "Ngân hàng nào có lãi dự thu/tổng thu nhập lãi cao nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi lãi dự thu/tổng thu nhập lãi cao nhất trong ngân hàng; yêu cầu ticker thay vì thực hiện ranking tỷ lệ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q049",
+      "source": "../investor_diagnostics_20260912_full/Q049.json",
+      "question": "Ngân hàng nào có trái phiếu doanh nghiệp lớn nhất trong danh mục đầu tư? Bao nhiêu thuộc bất động sản?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "multi_obligation"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng nắm trái phiếu DN lớn nhất và phần BĐS; yêu cầu ticker, chưa đáp ứng ranking và breakdown.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q050",
+      "source": "../investor_diagnostics_20260912_full/Q050.json",
+      "question": "Các ngân hàng nào đang có khoản phải thu, cho vay hoặc đầu tư liên quan tới cùng một tập đoàn bất động sản?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_relationship",
+        "entity_model",
+        "relationship_intersection"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi các ngân hàng cùng tiếp xúc một tập đoàn BĐS qua phải thu/cho vay/đầu tư; yêu cầu ticker thay cho truy vấn discovery trên tập thực thể.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q051",
+      "source": "../investor_diagnostics_20260912_full/Q051.json",
+      "question": "NVL hiện có những khoản vay nào đáo hạn trong 12 tháng tới? Giá trị từng khoản?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "maturity_schedule",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi các khoản NVL đáo hạn 12 tháng tới và từng giá trị; nhận nhiều tọa độ. Không xác định ngày neo hoặc dựng lịch đáo hạn; cần audit công bố chi tiết.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q052",
+      "source": "../investor_diagnostics_20260912_full/Q052.json",
+      "question": "Các khoản vay lớn nhất của NVL đang được bảo đảm bằng dự án nào, cổ phần công ty nào hoặc tài sản nào?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "collateral_relationship",
+        "ranking",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tài sản bảo đảm của các khoản vay lớn NVL; nhận nhiều tọa độ. Chưa xếp hạng khoản vay hoặc nối tài sản/dự án/cổ phần.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q053",
+      "source": "../investor_diagnostics_20260912_full/Q053.json",
+      "question": "VHM hiện có bao nhiêu tiền người mua trả trước? Những dự án nào đóng góp lớn nhất?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "project_breakdown",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không trả số người mua trả trước VHM và dự án đóng góp do dấu gạch mơ hồ; cần audit bảng/cell và coverage dự án.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q054",
+      "source": "../investor_diagnostics_20260912_full/Q054.json",
+      "question": "Doanh thu chưa thực hiện của VHM liên quan tới những dự án nào và dự kiến ghi nhận khi nào?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "project_relationship",
+        "recognition_schedule",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi doanh thu chưa thực hiện VHM theo dự án và lịch ghi nhận; trả nhiều tọa độ, không chỉ ra kỳ hoặc dự án cần làm rõ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q055",
+      "source": "../investor_diagnostics_20260912_full/Q055.json",
+      "question": "VIC có khoản vay hoặc trái phiếu nào được bảo đảm bằng cổ phiếu VHM, VRE hoặc cổ phần công ty con khác không?",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "collateral_relationship",
+        "coverage_retrieval",
+        "coverage_semantics"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R2 được gắn exact cho VIC nhưng không có bằng chứng định tính về thế chấp VHM/VRE/công ty con. Không được diễn giải insufficient thành không có tài sản bảo đảm dạng này.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q056",
+      "source": "../investor_diagnostics_20260912_full/Q056.json",
+      "question": "VIC đang bảo lãnh nghĩa vụ tài chính cho những công ty con nào? Giá trị bao nhiêu?",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "guarantee_relationship",
+        "coverage_retrieval",
+        "coverage_semantics"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R2 exact nhưng không có bằng chứng bảo lãnh VIC cho công ty con. Cần audit thuyết minh cam kết/nghĩa vụ trước khi kết luận thiếu công bố.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q057",
+      "source": "../investor_diagnostics_20260912_full/Q057.json",
+      "question": "Các công ty con nào của VIC có dòng tiền âm nhưng vẫn nhận tài trợ vốn đáng kể từ tập đoàn?",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "multi_entity",
+        "relationship_intersection",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không tìm evidence nối CFO âm công ty con VIC với tài trợ từ tập đoàn. Cần nguồn riêng công ty con và loại bỏ giao dịch hợp nhất khi tổng hợp.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q058",
+      "source": "../investor_diagnostics_20260912_full/Q058.json",
+      "question": "CII hiện có khoản đầu tư nào vào BOT, bất động sản hoặc công ty liên kết đang ghi nhận lỗ?",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "investment_relationship",
+        "loss_filter",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R2 exact nhưng không có evidence các khoản CII đầu tư bị lỗ. Cần audit BOT/dự án/liên kết và cách xác định lỗ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q059",
+      "source": "../investor_diagnostics_20260912_full/Q059.json",
+      "question": "Các dự án của CII có tổng vốn đầu tư bao nhiêu, vốn đã giải ngân bao nhiêu và nghĩa vụ vốn còn lại bao nhiêu?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "project_breakdown",
+        "multi_obligation",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi vốn đầu tư, giải ngân và nghĩa vụ còn lại từng dự án CII; nhận nhiều tọa độ. Không thể thay câu hỏi nhiều dự án bằng yêu cầu chọn một ô.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q060",
+      "source": "../investor_diagnostics_20260912_full/Q060.json",
+      "question": "Doanh nghiệp bất động sản nào trên HOSE có hàng tồn kho lớn nhất? Bao nhiêu phần trăm là bất động sản dở dang?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "ratio",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không tìm ô đủ điều kiện cho tồn kho lớn nhất nhóm BĐS HOSE và tỷ lệ dở dang. Cần universe/coverage và mẫu số đầy đủ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q061",
+      "source": "../investor_diagnostics_20260912_full/Q061.json",
+      "question": "Doanh nghiệp nào có người mua trả tiền trước lớn nhất so với doanh thu?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi người mua trả trước/doanh thu cao nhất trong doanh nghiệp; trả thiếu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q062",
+      "source": "../investor_diagnostics_20260912_full/Q062.json",
+      "question": "Công ty bất động sản nào có phải thu liên quan tới hợp đồng hợp tác kinh doanh/BCC lớn nhất",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không tìm ô đủ điều kiện để so khoản phải thu hợp tác kinh doanh/BCC lớn nhất nhóm BĐS. Cần ontology BCC và coverage toàn tập.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q063",
+      "source": "../investor_diagnostics_20260912_full/Q063.json",
+      "question": "Khoản phải thu lớn nhất của MSN hiện đến từ đối tác nào? Có phải bên liên quan không?",
+      "status": "partial",
+      "degradation": "semantic_validation_partial",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "ranking",
+        "relationship_quality",
+        "extract_only",
+        "validator_useful"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi đối tác phải thu lớn nhất MSN và có liên quan không; trả bảng giao dịch Techcombank gồm dòng vay/cho vay/thu lãi, chưa chọn số dư phải thu lớn nhất. Validator phát hiện operation_incomplete/ranking và hạ partial.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa thể xác nhận đây là câu trả lời đầy đủ vì chưa thực hiện đủ phép tính, so sánh hoặc tổng hợp.\nKỳ báo cáo 2026-03-31: # 33 CÁC GIAO DỊCH CHỦ YẾU VỚI CÁC BÊN LIÊN QUAN\n## 33. CÁC GIAO DỊCH CHỦ YẾU VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Tính chất giao dịch | Từ 1/1/2026 đến 31/3/2026 Triệu VND | Từ 1/1/2025 đến 31/3/2025 Triệu VND |\n|---|---|---|---|\n| **Công ty liên kết** | | | |\n| Techcombank và các công ty con của Techcombank | Khoản cho vay đã nhận | 377.138 | 313.145 |\n| | Khoản cho vay đã trả | 653.161 | 718.857 |\n| | Chi phí lãi vay, trái phiếu | 90.535 | 67.120 |\n| | Khoản cho vay đã cấp | 1.781.000 | - |\n| | Khoản cho vay đã thu hồi | 1.781.000 | - |\n| | Thu nhập lãi vay | 6.043 | - |\n| | Bán chứng khoán kinh doanh (môi giới chứng khoán) | 550.000 | - |\n| | Chia sẻ chi phí | 5.297 | - |\n| **Các bên liên quan khác** | | | |\n| Ban quản lý chủ chốt | Thù lao trả cho Ban quản lý chủ chốt (*) | 27.712 | 26.323 |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": false,
+        "version": "answer-obligation-validator/v2",
+        "failures": [
+          "operation_incomplete"
+        ],
+        "operation": "ranking",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "related_parties"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q064",
+      "source": "../investor_diagnostics_20260912_full/Q064.json",
+      "question": "Doanh nghiệp nào trên HOSE có phải thu khác/tổng tài sản cao nhất?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "ratio",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không tìm ô cho tỷ lệ phải thu khác/tổng tài sản cao nhất HOSE. Không có bảng coverage các doanh nghiệp đã xét.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q065",
+      "source": "../investor_diagnostics_20260912_full/Q065.json",
+      "question": "VIC có những khoản phải thu nào đồng thời xuất hiện dưới dạng cho vay, đặt cọc, tạm ứng hoặc hợp tác đầu tư với cùng đối tác?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "relationship_intersection",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi cùng đối tác VIC xuất hiện qua phải thu/cho vay/đặt cọc/tạm ứng/hợp tác đầu tư; nhận nhiều tọa độ. Chưa nối thực thể hoặc giao tập quan hệ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q066",
+      "source": "../investor_diagnostics_20260912_full/Q066.json",
+      "question": "Những đối tác nào vừa là khách hàng, nhà cung cấp, bên vay tiền và bên liên quan của VIC?",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "relationship_intersection",
+        "semantic_validator_gap",
+        "extract_only"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Trích bảng phải thu bên liên quan VIC Q1/2026 nhưng không tìm đối tác đồng thời khách hàng, nhà cung cấp, bên vay, bên liên quan. Validator passed vì operation=lookup, required_concepts chỉ related_parties.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2026-03-31: # 30 NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\n## 30. NGHIỆP VỤ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số tiền Triệu VND |\n|---|---|---|---|\n| **Phải thu ngắn hạn của khách hàng** | | | |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải thu từ bán hàng | 2.487.396 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 471.249 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 266.269 |\n| | | Phải thu khác | 42.936 |\n| Công ty V-G | Công ty liên doanh | Phải thu từ hợp đồng xây dựng | 140.534 |\n| Bên liên quan khác | Các bên liên quan khác | Phải thu khác | 177.078 |\n| | | | **3.585.462** |\n| **Phải thu ngắn hạn khác** | | | |\n| Công ty Cổ phần Phát triển Trạm sạc V-Green | Chịu sự kiểm soát chung | Phải thu từ chi hộ | 310.535 |\n| Công ty Vincom Retail | Công ty liên kết | Phải thu từ hợp đồng cho thuê tài chính | 40.794 |\n| Công ty TNHH Vận hành Vincom Retail | Công ty liên kết | Phải thu lãi cọc hợp tác kinh doanh | 66.060 |\n| Công ty TNHH Phát triển Công Viên Trung Tâm | Chịu sự kiểm soát chung | Phải thu từ chia sẻ lợi nhuận hợp đồng hợp tác kinh doanh | 52.080 |\n| | | | **469.469** |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "related_parties"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q067",
+      "source": "../investor_diagnostics_20260912_full/Q067.json",
+      "question": "BID có giao dịch nào với bên liên quan tăng trên 50% trong năm 2025?",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "threshold_filter",
+        "period_comparison",
+        "semantic_validator_gap",
+        "extract_only"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi giao dịch BID tăng trên 50% năm 2025; trả nguyên bảng thù lao mà không tính tăng trưởng/lọc ngưỡng. Validator passed với lookup, khác Q024 cùng bảng đã bắt được yêu cầu so sánh.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2025-12-31: # 44 NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\n## 44. NGHIỆP VỤ VÀ SỐ DƯ VỚI CÁC BÊN LIÊN QUAN\nĐơn vị: Triệu VND\n| Họ và tên | Chức vụ | Năm nay | Năm trước | Ghi chú |\n|---|---|---|---|---|\n| | | Triệu VND | Triệu VND | |\n| THÀNH VIÊN HỘI ĐỒNG QUẢN TRỊ | | | | |\n| Thù lao, thưởng | | | | |\n| Ông Phan Đức Tú | Chủ tịch | 3.153 | 2.731 | |\n| Ông Lê Ngọc Lâm | Ủy viên kiêm Tổng Giám đốc | 2.839 | 2.327 | |\n| Ông Ngô Văn Dũng | Ủy viên | 2.443 | 1.995 | |\n| Ông Yoo Je Bong | Ủy viên | 4.153 | 4.264 | |\n| Ông Phạm Quang Tùng | Ủy viên | 2.504 | 2.095 | |\n| Ông Trần Xuân Hoàng | Ủy viên | 2.836 | 2.393 | |\n| Ông Lê Kim Hòa | Ủy viên | 2.545 | 2.180 | |\n| Ông Đặng Văn Tuyên | Ủy viên | 2.149 | 1.720 | |\n| Ông Quách Hùng Hiệp | Ủy viên | 2.664 | 2.301 | |\n| Ông Lê Quốc Nghị | Ủy viên | 1.328 | - | Bổ nhiệm ngày 26 tháng 4 năm 2025 |\n| Ông Nguyễn Văn Thạnh | Ủy viên độc lập | 600 | 600 | |\n| THÀNH VIÊN BAN ĐIỀU HÀNH VÀ KẾ TOÁN TRƯỞNG | | | | |\n| Lương, thưởng | | | | |\n| Ông Trần Phương | Phó Tổng Giám đốc | 2.394 | 2.095 | |\n| Ông Lê Trung Thành | Phó Tổng Giám đốc | 2.362 | 1.994 | Miễn nhiệm ngày 01 tháng 01 năm 2026 |\n| Ông Nguyễn Thiên Hoàng | Phó Tổng Giám đốc | 2.284 | 1.954 | |\n| Ông Trần Long | Phó Tổng Giám đốc | 2.089 | 1.789 | |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "related_parties"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q068",
+      "source": "../investor_diagnostics_20260912_full/Q068.json",
+      "question": "Công ty nào có khoản phải thu bên liên quan tăng mạnh nhất nhưng doanh thu với bên liên quan không tăng tương ứng?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "period_comparison",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không có corpus cho yêu cầu so tăng phải thu bên liên quan với tăng doanh thu liên quan. Cần coverage nhiều doanh nghiệp/hai kỳ và định nghĩa tăng mạnh nhất.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q069",
+      "source": "../investor_diagnostics_20260912_full/Q069.json",
+      "question": "Các khoản phải thu của VHM từ những đối tác lớn có được thế chấp hoặc bảo lãnh không?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "collateral_relationship",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi bảo đảm/bảo lãnh của khoản phải thu lớn VHM; trả nhiều tọa độ. Chưa nối đối tác-khoản phải thu-tài sản bảo đảm.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q070",
+      "source": "../investor_diagnostics_20260912_full/Q070.json",
+      "question": "Có khoản phải thu nào của VHM đã quá hạn nhưng chưa bị trích lập dự phòng không?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "receivable_quality",
+        "relationship_intersection",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi khoản VHM quá hạn nhưng chưa dự phòng; nhận nhiều tọa độ. Chưa lọc giao hai điều kiện và không phân biệt không có công bố với không trích dự phòng.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q071",
+      "source": "../investor_diagnostics_20260912_full/Q071.json",
+      "question": "Doanh nghiệp nào có phải trả cho bên liên quan lớn nhất trên HOSE?",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi phải trả bên liên quan lớn nhất HOSE nhưng qualitative_no_evidence; chưa audit universe và thuyết minh các issuer.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q072",
+      "source": "../investor_diagnostics_20260912_full/Q072.json",
+      "question": "Có trường hợp một bên liên quan vừa cho doanh nghiệp vay tiền vừa mua tài sản hoặc nhận chuyển nhượng dự án từ doanh nghiệp không?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_relationship",
+        "relationship_intersection",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi bên liên quan vừa cho vay vừa mua tài sản/nhận dự án, báo chưa có corpus. Đây là tìm mô thức quan hệ; thiếu một ticker không mặc nhiên làm câu hỏi vô nghĩa.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q073",
+      "source": "../investor_diagnostics_20260912_full/Q073.json",
+      "question": "Lợi nhuận sau thuế của VIC năm 2025 đến bao nhiêu từ hoạt động kinh doanh cốt lõi và bao nhiêu từ các khoản bất thường?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "profit_quality",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Đã nêu VIC năm 2025 nhưng vẫn hỏi khoản mục/cột/kỳ chung chung. Phân loại cốt lõi/bất thường có thể cần làm rõ định nghĩa, nhưng thông báo không hỏi đúng định nghĩa này.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q074",
+      "source": "../investor_diagnostics_20260912_full/Q074.json",
+      "question": "Doanh nghiệp nào có lợi nhuận tăng mạnh nhưng dòng tiền kinh doanh âm trong năm 2025?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_screening",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi doanh nghiệp lợi nhuận tăng mạnh nhưng CFO âm năm 2025; yêu cầu ticker, không thực hiện lọc toàn tập.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q075",
+      "source": "../investor_diagnostics_20260912_full/Q075.json",
+      "question": "VHM có bao nhiêu lợi nhuận đến từ bàn giao bất động sản, bao nhiêu từ chuyển nhượng khoản đầu tư?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "profit_breakdown",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không phân rã lợi nhuận VHM bàn giao BĐS/chuyển nhượng đầu tư vì guard dấu gạch. Chưa audit source nên không kết luận chặn sai.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q076",
+      "source": "../investor_diagnostics_20260912_full/Q076.json",
+      "question": "Khoản lợi nhuận nào của MSN trong 2025 đến từ công ty liên kết thay vì công ty con?",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "partial_relevant_evidence",
+      "issue_groups": [
+        "extract_only",
+        "useful_counterexample"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Bảng MSN 2025 có đúng dòng phần lợi nhuận của công ty liên kết theo Techcombank/Cholimex/Vissan và tổng, đúng chủ đề. Nhãn partial thận trọng; thiếu tổng hợp trực tiếp nhưng đây là evidence hữu ích, không nên gộp thành trả sai như các partial lệch yêu cầu.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2025-12-31: Biến động các khoản đầu tư vào các công ty liên kết trong năm như sau:\n\n| | Techcombank Triệu VND | Cholimex Triệu VND | Vissan Triệu VND | Tổng Triệu VND |\n| --- | --- | --- | --- | --- |\n| Số dư đầu năm | 30.949.350 | 346.526 | 2.114.055 | 33.409.931 |\n| Phần lợi nhuận phát sinh trong năm của các công ty liên kết | 4.997.100 | 82.957 | - | 5.080.057 |\n| Phần chia liên quan đến các thay đổi khác trong vốn chủ sở hữu trong năm (Thuyết minh 22) | 1.231.807 | - | - | 1.231.807 |\n| Cổ tức đã công bố | (1.397.773) | (13.296) | (10.090) | (1.421.159) |\n| Khác | (333.403) | - | - | (333.403) |\n| **Số dư cuối năm** | **35.447.081** | **416.187** | **2.103.965** | **37.967.233** |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "associates"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q077",
+      "source": "../investor_diagnostics_20260912_full/Q077.json",
+      "question": "HPG có lợi nhuận tăng chủ yếu do giá bán, sản lượng, biên gộp hay giảm chi phí tài chính?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "driver_decomposition",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không phân rã tăng lợi nhuận HPG theo giá/sản lượng/biên/chi phí. Guard dấu gạch và R1 exact không chứng minh nguồn đủ cho phân tích; cần audit operands.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R1"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q078",
+      "source": "../investor_diagnostics_20260912_full/Q078.json",
+      "question": "Công ty nào trên HOSE có chênh lệch lớn nhất giữa LNST và CFO?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "cash_flow_bridge",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R1/R2 không hoàn thành xếp hạng chênh LNST-CFO HOSE; cần chuẩn hóa dấu, kỳ và universe trước khi audit kết quả.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q079",
+      "source": "../investor_diagnostics_20260912_full/Q079.json",
+      "question": "Doanh nghiệp nào có CFO âm liên tục 3 năm nhưng LNST vẫn dương?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_screening",
+        "multi_period",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi doanh nghiệp CFO âm liên tục 3 năm nhưng LNST dương; yêu cầu ticker, bỏ điều kiện chuỗi kỳ/toàn tập.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q080",
+      "source": "../investor_diagnostics_20260912_full/Q080.json",
+      "question": "Khoản mục vốn lưu động nào giải thích phần lớn chênh lệch giữa lợi nhuận và CFO của VHM?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "education_misrouting",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Chỉ định nghĩa CFO và thông báo cần kiểm tra dữ liệu; không bridge vốn lưu động VHM. Định nghĩa được gắn verified là giáo dục, không phải bằng chứng số tài chính.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "CFO (dòng tiền từ hoạt động kinh doanh)\n- Định nghĩa: CFO là dòng tiền vào/ra phát sinh từ hoạt động kinh doanh cốt lõi.\n- Công thức: Theo phương pháp gián tiếp: CFO bắt đầu từ lợi nhuận, điều chỉnh khoản phi tiền mặt và biến động vốn lưu động.\n- Cách đọc: CFO dương và tương xứng với lợi nhuận qua nhiều kỳ thường hỗ trợ chất lượng lợi nhuận.\n- Lưu ý: Biến động vốn lưu động có thể làm CFO dao động mạnh; CFO một kỳ không đủ kết luận.\n\nĐã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q081",
+      "source": "../investor_diagnostics_20260912_full/Q081.json",
+      "question": "Công ty nào có thu nhập tài chính chiếm tỷ trọng lớn nhất trong lợi nhuận trước thuế?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tỷ trọng thu nhập tài chính/LNTT cao nhất nhưng yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q082",
+      "source": "../investor_diagnostics_20260912_full/Q082.json",
+      "question": "Những doanh nghiệp nào ghi nhận lợi nhuận đáng kể từ hoàn nhập dự phòng trong năm 2025?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_screening",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Báo chưa có corpus cho doanh nghiệp có hoàn nhập dự phòng đáng kể 2025. Cần định nghĩa ngưỡng đáng kể và coverage thuyết minh toàn tập.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q083",
+      "source": "../investor_diagnostics_20260912_full/Q083.json",
+      "question": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "period_comparison",
+        "multi_obligation"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi thành phần làm tồn kho HPG tăng; chỉ trả dở dang và thành phẩm tại 31/03/2026, không nguyên vật liệu, kỳ gốc hay delta. Số dư lớn hơn không chứng minh đóng góp tăng lớn hơn.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — Chi phí sản xuất kinh doanh dở dang: 1.531.098.265.273 VND (2026-03-31; consolidated) [claim:9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c]\n- Đã xác minh — Thành phẩm: 11.443.444.800.563 VND (2026-03-31; consolidated) [claim:20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0]",
+      "evidence_count": 2,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q084",
+      "source": "../investor_diagnostics_20260912_full/Q084.json",
+      "question": "Số ngày tồn kho của HPG năm 2025 thay đổi như thế nào so với 2024?",
+      "status": "review_required",
+      "degradation": "dash_is_ambiguous_zero_or_missing",
+      "assessment": "blocked_review",
+      "issue_groups": [
+        "ambiguous_dash",
+        "ratio",
+        "period_comparison",
+        "review_trace_gap"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Không tính số ngày tồn kho HPG 2025/2024 do dấu gạch. Cần audit tồn kho đầu-cuối kỳ/giá vốn và công thức; chưa biết ô bị chặn có liên quan thật không.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q085",
+      "source": "../investor_diagnostics_20260912_full/Q085.json",
+      "question": "Doanh nghiệp nào có hàng tồn kho tăng nhanh hơn doanh thu lớn nhất?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "period_comparison"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tồn kho tăng nhanh hơn doanh thu lớn nhất trong doanh nghiệp; yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q086",
+      "source": "../investor_diagnostics_20260912_full/Q086.json",
+      "question": "MSN hiện có bao nhiêu lợi thế thương mại? Lợi thế thương mại tập trung ở những thương vụ nào?",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "period_selection",
+        "multi_obligation"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi lợi thế thương mại MSN hiện tại và thương vụ; trả Giá trị còn lại/Số dư đầu kỳ 01/01/2026 từ bảng đến 31/03/2026. Không có số cuối kỳ hoặc breakdown thương vụ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — Giá trị còn lại / Số dư đầu kỳ: 2.967.798.000.000 VND (2026-01-01; consolidated) [claim:e388ee4dcdcf5b6fdc726da57ec76a1822491d3aa64a8c3db54c441ac18a2f5e]",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q087",
+      "source": "../investor_diagnostics_20260912_full/Q087.json",
+      "question": "Công ty nào có tài sản dở dang dài hạn lớn nhất trên HOSE?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R1/R2 không tìm ô đủ điều kiện cho tài sản dở dang dài hạn lớn nhất HOSE. Cần coverage theo ticker và ontology mục tài sản.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q088",
+      "source": "../investor_diagnostics_20260912_full/Q088.json",
+      "question": "HPG đang có những dự án đầu tư xây dựng cơ bản lớn nào? Giá trị đã đầu tư và cam kết vốn còn lại?",
+      "status": "clarify",
+      "degradation": "multiple_material_coordinates",
+      "assessment": "clarification_needs_audit",
+      "issue_groups": [
+        "project_breakdown",
+        "multi_obligation",
+        "clarification_quality"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi dự án XDCB HPG và vốn đã đầu tư/cam kết còn lại; nhận nhiều tọa độ. Nhiều dự án là dạng kết quả cần trả, chưa đủ để kết luận câu hỏi mơ hồ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Có nhiều giá trị phù hợp nhưng khác nhau. Vui lòng bổ sung khoản mục, cột hoặc kỳ cần tra.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q089",
+      "source": "../investor_diagnostics_20260912_full/Q089.json",
+      "question": "Doanh nghiệp nào có CAPEX lớn nhất năm 2025?",
+      "status": "insufficient",
+      "degradation": "no_eligible_cells",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "universe_ranking",
+        "coverage_retrieval"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "R1/R2 không hoàn thành CAPEX lớn nhất năm 2025. Cần thống nhất CAPEX theo CFO đầu tư/tăng tài sản và coverage toàn tập.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng đủ điều kiện trong báo cáo đã được lập chỉ mục.\nR1 structured cũng không hoàn thành được yêu cầu với dữ liệu hiện có.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q090",
+      "source": "../investor_diagnostics_20260912_full/Q090.json",
+      "question": "Công ty nào có tài sản thế chấp chiếm tỷ lệ lớn nhất so với tổng tài sản?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_ranking",
+        "entity_model",
+        "ratio"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi tỷ lệ tài sản thế chấp/tổng tài sản lớn nhất; yêu cầu ticker.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q091",
+      "source": "../investor_diagnostics_20260912_full/Q091.json",
+      "question": "hững ngân hàng nào đang tài trợ vốn cho cùng một doanh nghiệp bất động sản, tổng dư nợ được công bố là bao nhiêu?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_relationship",
+        "entity_model",
+        "aggregation"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi ngân hàng cùng tài trợ một DN BĐS và tổng dư nợ được công bố; trả thiếu ticker, chưa tìm nhóm quan hệ hoặc hỏi đúng tập đoàn nếu muốn thu hẹp.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q092",
+      "source": "../investor_diagnostics_20260912_full/Q092.json",
+      "question": "Một dự án bất động sản cụ thể đang được dùng làm tài sản bảo đảm cho bao nhiêu khoản vay và tại những ngân hàng nào?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "valid_clarification_wrong_slot",
+      "issue_groups": [
+        "clarification_quality",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Câu hỏi nói một dự án cụ thể nhưng không nêu tên; làm rõ thực thể là hợp lý. Tuy nhiên hệ thống yêu cầu mã cổ phiếu thay vì tên dự án/chủ đầu tư và gắn out_of_scope, nên không nên tính như một câu ranking toàn ngành bị lỗi.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q093",
+      "source": "../investor_diagnostics_20260912_full/Q093.json",
+      "question": "VIC, VHM và VRE có những giao dịch nào với cùng một bên liên quan trong năm 2025?",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "multi_entity",
+        "relationship_intersection",
+        "semantic_validator_gap",
+        "extract_only"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi giao dịch VIC/VHM/VRE với cùng bên liên quan năm 2025; evidence chỉ một bảng của VIC. Không có nguồn VHM/VRE hay phép nối; validator vẫn passed lookup.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2025-12-31: # 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\n## 37.2 Chi tiết các khoản phải thu và phải trả với bên liên quan\nĐơn vị: triệu VND\n| Bên liên quan | Mối quan hệ | Nội dung nghiệp vụ | Số cuối năm | Số đầu năm |\n| :--- | :--- | :--- | :--- | :--- |\n| **Tài sản dài hạn khác (Thuyết minh số 13)** | | | | |\n| Tập đoàn Đầu tư Việt Nam | Chịu sự kiểm soát chung | Đặt cọc cho mục đích hợp tác kinh doanh | 25.200.000 | - |\n| Công ty Cổ phần Đầu tư và Phát triển Đô thị Sài Đồng | Chịu sự kiểm soát chung | Đặt cọc cho mục đích nhận chuyển nhượng tài sản | - | 61.666 |\n| | | | **25.200.000** | **61.666** |\n| **Phải trả người bán ngắn hạn (Thuyết minh số 21.1)** | | | | |\n| Công ty V-Green | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 508.425 | 144.822 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 199.784 | 310.688 |\n| Công ty GSM | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 81.413 | 56.285 |\n| Công ty Green Future | Chịu sự kiểm soát chung | Phải trả liên quan đến cung cấp dịch vụ | 64.332 | - |\n| Công ty Vincom Retail | Công ty liên kết | Phải trả liên quan đến cung cấp dịch vụ | 20.648 | 49.571 |\n| | | | **874.602** | **561.366** |\n| **Người mua trả tiền trước ngắn hạn (Thuyết minh số 21.2)** | | | | |\n| Công ty Vincom Retail | Công ty liên kết | Nhận tiền trả trước cho mục đích chuyển nhượng bất động sản | 1.184.412 | - |\n| Công ty V-G | Công ty liên doanh | Nhận tiền từ khách hàng liên quan đến hợp đồng xây dựng | - | 9.596 |\n| | | | **1.184.412** | **9.596** |\n| **Chi phí phải trả ngắn hạn (Thuyết minh số 23)** | | | | |\n| Cổ đông lớn của công ty con 3 | Cổ đông lớn của công ty con | Chi phí lãi vay phải trả | 156.955 | - |\n| Công ty Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 111.089 | 163.262 |\n| Công ty Vận hành Vincom Retail | Công ty liên kết | Chi phí lãi cọc phải trả | 21.711 | 117.405 |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "related_parties"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q094",
+      "source": "../investor_diagnostics_20260912_full/Q094.json",
+      "question": "Những công ty chứng khoán nào đang cùng nắm giữ cổ phiếu của một doanh nghiệp, trong khi ngân hàng thuộc cùng hệ sinh thái lại đang cho doanh nghiệp đó vay?",
+      "status": "out_of_scope",
+      "degradation": "missing_entity",
+      "assessment": "universe_misclassified",
+      "issue_groups": [
+        "universe_relationship",
+        "relationship_chain",
+        "entity_model"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi mô thức CTCK cùng nắm cổ phiếu và ngân hàng cùng hệ sinh thái cho vay; trả thiếu ticker, không biểu diễn quan hệ nhiều bước trên universe.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q095",
+      "source": "../investor_diagnostics_20260912_full/Q095.json",
+      "question": "Từ một doanh nghiệp như NVL, hãy dựng chuỗi: doanh nghiệp → công ty con → dự án → ngân hàng cho vay → tài sản bảo đảm → trái chủ.",
+      "status": "insufficient",
+      "degradation": "qualitative_no_evidence",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "relationship_chain",
+        "coverage_retrieval",
+        "coverage_semantics"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "NVL → công ty con → dự án → ngân hàng → tài sản bảo đảm → trái chủ không được dựng; R3 unavailable, R2 exact nhưng không có evidence định tính. Chưa thể kết luận graph không có dữ liệu vì R3 không được attempt.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q096",
+      "source": "../investor_diagnostics_20260912_full/Q096.json",
+      "question": "Từ TCB, hãy dựng quan hệ: ngân hàng → khách hàng vay → ngành nghề → tài sản bảo đảm → bên liên quan của khách hàng.",
+      "status": "partial",
+      "degradation": "partial_structured_block",
+      "assessment": "incomplete_analysis",
+      "issue_groups": [
+        "wrong_relation_direction",
+        "relationship_chain",
+        "semantic_validator_gap",
+        "extract_only"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Hỏi TCB → bên vay → ngành → tài sản bảo đảm → bên liên quan; trả bảng tiền gửi có kỳ hạn của bên liên quan. Tiền gửi không chứng minh quan hệ cho vay; validator passed lookup chỉ related_parties.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Kỳ báo cáo 2026-03-31: # 39 GIAO DỊCH VỚI CÁC BÊN LIÊN QUAN\n## Giao dịch tiền gửi có kỳ hạn\nĐơn vị: triệu đồng\n| Bên liên quan | Quan hệ | Số dư đầu kỳ | Cho giai đoạn từ 1/1/2026 đến 31/3/2026 - Phát sinh tăng | Cho giai đoạn từ 1/1/2026 đến 31/3/2026 - Phát sinh giảm | Số dư cuối kỳ |\n| --- | --- | --- | --- | --- | --- |\n| **Công ty Cổ phần Tư vấn Đầu tư và Thương mại P&N** | (iii) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 100 | - | - | 100 |\n| Lãi phải trả tiền gửi khách hàng | | - | 1 | - | 1 |\n| **Công ty Cổ phần Thanh toán số Mobifone** | (iv) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 280.000 | 295.000 | (300.000) | 275.000 |\n| Lãi phải trả tiền gửi khách hàng | | 5.413 | 4.444 | (6.668) | 3.189 |\n| **Nhóm các công ty liên quan đến Công ty Cổ phần Tập đoàn Masan** | (v) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 4.612.500 | 5.714.400 | (7.812.400) | 2.514.500 |\n| Lãi phải trả tiền gửi khách hàng | | 16.107 | 40.237 | (45.073) | 11.271 |\n| **Thành viên Hội đồng Quản trị, Ban Kiểm soát, Ban Lãnh đạo và các cá nhân liên quan khác** | (vi) | | | | |\n| Số dư tiền gửi có kỳ hạn của khách hàng | | 2.307.879 | 918.202 | (1.237.113) | 1.988.968 |\n| Lãi phải trả tiền gửi khách hàng | | 11.400 | 8.273 | (1.912) | 17.761 |",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R2"
+      ],
+      "semantic_validation": {
+        "passed": true,
+        "version": "answer-obligation-validator/v2",
+        "failures": [],
+        "operation": "lookup",
+        "missing_facets": [],
+        "matched_metrics": [],
+        "missing_metrics": [],
+        "required_facets": [],
+        "missing_concepts": [],
+        "required_metrics": [],
+        "required_concepts": [
+          "related_parties"
+        ],
+        "completeness_required": false
+      }
+    },
+    {
+      "id": "Q097",
+      "source": "../investor_diagnostics_20260912_full/Q097.json",
+      "question": "Có doanh nghiệp nào vừa vay ngân hàng A, phát hành trái phiếu cho tổ chức B, thế chấp tài sản tại A và đồng thời có B là cổ đông lớn không?",
+      "status": "insufficient",
+      "degradation": "insufficient_data",
+      "assessment": "unresolved_insufficient",
+      "issue_groups": [
+        "relationship_intersection",
+        "coverage_retrieval",
+        "intent_decomposition"
+      ],
+      "review_level": "source_audit_still_required",
+      "observation_vi": "Hỏi mô thức doanh nghiệp có ngân hàng A, trái chủ B, thế chấp và cổ đông B; R1 corporate-action/R2 không có corpus. Chưa chứng minh A/B được nhận là biến logic đúng; cần inspect planner/IR và corpus.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
+      "evidence_count": 0,
+      "attempted_routes": [
+        "R1",
+        "R2"
+      ],
+      "coverage_qualified_routes": [
+        "R1"
+      ],
+      "semantic_validation": null
+    },
+    {
+      "id": "Q098",
+      "source": "../investor_diagnostics_20260912_full/Q098.json",
+      "question": "Với VIC, hãy xác định tất cả các đối tác xuất hiện đồng thời trong ít nhất hai loại quan hệ: phải thu, phải trả, cho vay, vay vốn, đầu tư, bảo lãnh, chuyển nhượng tài sản.",
+      "status": "full",
+      "degradation": null,
+      "assessment": "answer_mismatch",
+      "issue_groups": [
+        "false_full",
+        "relationship_intersection",
+        "completeness",
+        "period_missing"
+      ],
+      "review_level": "direct_semantic_observation",
+      "observation_vi": "Yêu cầu tất cả đối tác VIC có ít nhất hai loại quan hệ; trả một tổng phải thu chuyển nhượng BĐS, không đối tác/quan hệ thứ hai/tính đầy đủ. Claim period rỗng dù verified; evidence là cột Số đầu kỳ.",
+      "financial_truth": "not_graded_against_original_source",
+      "answer_text": "- Đã xác minh — Phải thu từ chuyển nhượng bất động sản: 13.308.759.000.000 VND (; consolidated) [claim:47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74]",
+      "evidence_count": 1,
+      "attempted_routes": [
+        "R2"
+      ],
+      "coverage_qualified_routes": [],
+      "semantic_validation": null
+    }
+  ]
+}

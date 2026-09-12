@@ -1,0 +1,123 @@
+{
+  "id": "Q043",
+  "question": "Nợ xấu của BID tăng chủ yếu ở nhóm nào và ngành nghề nào?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-43",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:48:48.982005+00:00"
+    }
+  ],
+  "request": {
+    "text": "Nợ xấu của BID tăng chủ yếu ở nhóm nào và ngành nghề nào?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-43"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"92e29e13-5204-43c2-a09f-f45d16e4a991\", \"conversation_id\": \"5ddd2e15-d38d-49b9-a1d0-3e2d1f8cce83\", \"input_text\": \"N\\u1ee3 x\\u1ea5u c\\u1ee7a BID t\\u0103ng ch\\u1ee7 y\\u1ebfu \\u1edf nh\\u00f3m n\\u00e0o v\\u00e0 ng\\u00e0nh ngh\\u1ec1 n\\u00e0o?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/92e29e13-5204-43c2-a09f-f45d16e4a991/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "92e29e13-5204-43c2-a09f-f45d16e4a991",
+      "conversation_id": "5ddd2e15-d38d-49b9-a1d0-3e2d1f8cce83",
+      "input_text": "Nợ xấu của BID tăng chủ yếu ở nhóm nào và ngành nghề nào?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/92e29e13-5204-43c2-a09f-f45d16e4a991/events"
+    }
+  },
+  "turn_id": "92e29e13-5204-43c2-a09f-f45d16e4a991",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"review_required\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"review_required\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 375
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"92e29e13-5204-43c2-a09f-f45d16e4a991\", \"conversation_id\": \"5ddd2e15-d38d-49b9-a1d0-3e2d1f8cce83\", \"input_text\": \"N\\u1ee3 x\\u1ea5u c\\u1ee7a BID t\\u0103ng ch\\u1ee7 y\\u1ebfu \\u1edf nh\\u00f3m n\\u00e0o v\\u00e0 ng\\u00e0nh ngh\\u1ec1 n\\u00e0o?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"review_required\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\", \"unknown\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\", \"r1_insufficient_document_fallback\"], \"fallback_from\": {\"state\": \"insufficient\", \"degradation\": \"insufficient_data\", \"capability_id\": \"financial_ratio\"}, \"selected_routes\": [\"R1\", \"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\", \"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"r1_insufficient_document_fallback\", \"obligation_id\": \"fallback-document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"dash_is_ambiguous_zero_or_missing\", \"capability_id\": \"document_explanation\", \"text\": \"\\u0110\\u00e3 t\\u00ecm th\\u1ea5y d\\u1eef li\\u1ec7u li\\u00ean quan nh\\u01b0ng c\\u1ea5u tr\\u00fac ho\\u1eb7c gi\\u00e1 tr\\u1ecb c\\u1ea7n \\u0111\\u01b0\\u1ee3c ki\\u1ec3m tra tr\\u01b0\\u1edbc khi c\\u00f4ng b\\u1ed1.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/92e29e13-5204-43c2-a09f-f45d16e4a991/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "92e29e13-5204-43c2-a09f-f45d16e4a991",
+      "conversation_id": "5ddd2e15-d38d-49b9-a1d0-3e2d1f8cce83",
+      "input_text": "Nợ xấu của BID tăng chủ yếu ở nhóm nào và ngành nghề nào?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "review_required",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_insufficient_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "insufficient",
+            "degradation": "insufficient_data",
+            "capability_id": "financial_ratio"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_insufficient_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "dash_is_ambiguous_zero_or_missing",
+        "capability_id": "document_explanation",
+        "text": "Đã tìm thấy dữ liệu liên quan nhưng cấu trúc hoặc giá trị cần được kiểm tra trước khi công bố."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/92e29e13-5204-43c2-a09f-f45d16e4a991/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 484
+}

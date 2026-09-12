@@ -1,0 +1,103 @@
+{
+  "id": "Q20",
+  "case_id": "Q20",
+  "question": "Trên bảng cân đối kế toán của HAH, lấy giá trị dòng “Hàng tồn kho” tại cột ngày 31/12/2025. Trả riêng mã số chỉ tiêu, số tham chiếu thuyết minh nếu có và giá trị tiền; không nhầm các số tham chiếu với giá trị tài chính.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-20",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:55.593914+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trên bảng cân đối kế toán của HAH, lấy giá trị dòng “Hàng tồn kho” tại cột ngày 31/12/2025. Trả riêng mã số chỉ tiêu, số tham chiếu thuyết minh nếu có và giá trị tiền; không nhầm các số tham chiếu với giá trị tài chính.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-20"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"30ea984b-6316-4e54-88a6-691bc885553b\", \"conversation_id\": \"f25ad329-c091-426a-bd9d-ed9698b34d87\", \"input_text\": \"Tr\\u00ean b\\u1ea3ng c\\u00e2n \\u0111\\u1ed1i k\\u1ebf to\\u00e1n c\\u1ee7a HAH, l\\u1ea5y gi\\u00e1 tr\\u1ecb d\\u00f2ng \\u201cH\\u00e0ng t\\u1ed3n kho\\u201d t\\u1ea1i c\\u1ed9t ng\\u00e0y 31/12/2025. Tr\\u1ea3 ri\\u00eang m\\u00e3 s\\u1ed1 ch\\u1ec9 ti\\u00eau, s\\u1ed1 tham chi\\u1ebfu thuy\\u1ebft minh n\\u1ebfu c\\u00f3 v\\u00e0 gi\\u00e1 tr\\u1ecb ti\\u1ec1n; kh\\u00f4ng nh\\u1ea7m c\\u00e1c s\\u1ed1 tham chi\\u1ebfu v\\u1edbi gi\\u00e1 tr\\u1ecb t\\u00e0i ch\\u00ednh.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/30ea984b-6316-4e54-88a6-691bc885553b/events\"}",
+    "elapsed_ms": 62,
+    "body": {
+      "turn_id": "30ea984b-6316-4e54-88a6-691bc885553b",
+      "conversation_id": "f25ad329-c091-426a-bd9d-ed9698b34d87",
+      "input_text": "Trên bảng cân đối kế toán của HAH, lấy giá trị dòng “Hàng tồn kho” tại cột ngày 31/12/2025. Trả riêng mã số chỉ tiêu, số tham chiếu thuyết minh nếu có và giá trị tiền; không nhầm các số tham chiếu với giá trị tài chính.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/30ea984b-6316-4e54-88a6-691bc885553b/events"
+    }
+  },
+  "turn_id": "30ea984b-6316-4e54-88a6-691bc885553b",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa tìm thấy ô BCTC có nhãn chỉ tiêu đúng với yêu cầu; không sử dụng kết quả gần giống về từ khóa.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 735
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"30ea984b-6316-4e54-88a6-691bc885553b\", \"conversation_id\": \"f25ad329-c091-426a-bd9d-ed9698b34d87\", \"input_text\": \"Tr\\u00ean b\\u1ea3ng c\\u00e2n \\u0111\\u1ed1i k\\u1ebf to\\u00e1n c\\u1ee7a HAH, l\\u1ea5y gi\\u00e1 tr\\u1ecb d\\u00f2ng \\u201cH\\u00e0ng t\\u1ed3n kho\\u201d t\\u1ea1i c\\u1ed9t ng\\u00e0y 31/12/2025. Tr\\u1ea3 ri\\u00eang m\\u00e3 s\\u1ed1 ch\\u1ec9 ti\\u00eau, s\\u1ed1 tham chi\\u1ebfu thuy\\u1ebft minh n\\u1ebfu c\\u00f3 v\\u00e0 gi\\u00e1 tr\\u1ecb ti\\u1ec1n; kh\\u00f4ng nh\\u1ea7m c\\u00e1c s\\u1ed1 tham chi\\u1ebfu v\\u1edbi gi\\u00e1 tr\\u1ecb t\\u00e0i ch\\u00ednh.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"exact\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"exact\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": [\"R2\"]}, \"degradation\": \"metric_mismatch\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a t\\u00ecm th\\u1ea5y \\u00f4 BCTC c\\u00f3 nh\\u00e3n ch\\u1ec9 ti\\u00eau \\u0111\\u00fang v\\u1edbi y\\u00eau c\\u1ea7u; kh\\u00f4ng s\\u1eed d\\u1ee5ng k\\u1ebft qu\\u1ea3 g\\u1ea7n gi\\u1ed1ng v\\u1ec1 t\\u1eeb kh\\u00f3a.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/30ea984b-6316-4e54-88a6-691bc885553b/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "30ea984b-6316-4e54-88a6-691bc885553b",
+      "conversation_id": "f25ad329-c091-426a-bd9d-ed9698b34d87",
+      "input_text": "Trên bảng cân đối kế toán của HAH, lấy giá trị dòng “Hàng tồn kho” tại cột ngày 31/12/2025. Trả riêng mã số chỉ tiêu, số tham chiếu thuyết minh nếu có và giá trị tiền; không nhầm các số tham chiếu với giá trị tài chính.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R2"
+          ]
+        },
+        "degradation": "metric_mismatch",
+        "capability_id": "document_explanation",
+        "text": "Chưa tìm thấy ô BCTC có nhãn chỉ tiêu đúng với yêu cầu; không sử dụng kết quả gần giống về từ khóa."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/30ea984b-6316-4e54-88a6-691bc885553b/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 828
+}

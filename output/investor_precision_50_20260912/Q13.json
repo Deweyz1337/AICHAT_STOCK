@@ -1,0 +1,101 @@
+{
+  "id": "Q13",
+  "case_id": "Q13",
+  "question": "Trong hồ sơ BCTC năm 2025 của GEX, có công bố số dư vay của riêng pháp nhân Tổng công ty Viglacera – CTCP, mã VGC, tại ngày 31/12/2025 không? Nếu có, trả số và nguồn; không lấy tổng nợ vay của tập đoàn GEX hoặc của nhóm hợp nhất VGC để thay thế.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-13",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:55:34.927411+00:00"
+    }
+  ],
+  "request": {
+    "text": "Trong hồ sơ BCTC năm 2025 của GEX, có công bố số dư vay của riêng pháp nhân Tổng công ty Viglacera – CTCP, mã VGC, tại ngày 31/12/2025 không? Nếu có, trả số và nguồn; không lấy tổng nợ vay của tập đoàn GEX hoặc của nhóm hợp nhất VGC để thay thế.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-13"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"2bc827dd-f7e8-432a-8335-e2183653fa95\", \"conversation_id\": \"acc4f6ab-2f35-453a-a1bc-8cc285f2b80c\", \"input_text\": \"Trong h\\u1ed3 s\\u01a1 BCTC n\\u0103m 2025 c\\u1ee7a GEX, c\\u00f3 c\\u00f4ng b\\u1ed1 s\\u1ed1 d\\u01b0 vay c\\u1ee7a ri\\u00eang ph\\u00e1p nh\\u00e2n T\\u1ed5ng c\\u00f4ng ty Viglacera \\u2013 CTCP, m\\u00e3 VGC, t\\u1ea1i ng\\u00e0y 31/12/2025 kh\\u00f4ng? N\\u1ebfu c\\u00f3, tr\\u1ea3 s\\u1ed1 v\\u00e0 ngu\\u1ed3n; kh\\u00f4ng l\\u1ea5y t\\u1ed5ng n\\u1ee3 vay c\\u1ee7a t\\u1eadp \\u0111o\\u00e0n GEX ho\\u1eb7c c\\u1ee7a nh\\u00f3m h\\u1ee3p nh\\u1ea5t VGC \\u0111\\u1ec3 thay th\\u1ebf.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2bc827dd-f7e8-432a-8335-e2183653fa95/events\"}",
+    "elapsed_ms": 63,
+    "body": {
+      "turn_id": "2bc827dd-f7e8-432a-8335-e2183653fa95",
+      "conversation_id": "acc4f6ab-2f35-453a-a1bc-8cc285f2b80c",
+      "input_text": "Trong hồ sơ BCTC năm 2025 của GEX, có công bố số dư vay của riêng pháp nhân Tổng công ty Viglacera – CTCP, mã VGC, tại ngày 31/12/2025 không? Nếu có, trả số và nguồn; không lấy tổng nợ vay của tập đoàn GEX hoặc của nhóm hợp nhất VGC để thay thế.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2bc827dd-f7e8-432a-8335-e2183653fa95/events"
+    }
+  },
+  "turn_id": "2bc827dd-f7e8-432a-8335-e2183653fa95",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 109
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"2bc827dd-f7e8-432a-8335-e2183653fa95\", \"conversation_id\": \"acc4f6ab-2f35-453a-a1bc-8cc285f2b80c\", \"input_text\": \"Trong h\\u1ed3 s\\u01a1 BCTC n\\u0103m 2025 c\\u1ee7a GEX, c\\u00f3 c\\u00f4ng b\\u1ed1 s\\u1ed1 d\\u01b0 vay c\\u1ee7a ri\\u00eang ph\\u00e1p nh\\u00e2n T\\u1ed5ng c\\u00f4ng ty Viglacera \\u2013 CTCP, m\\u00e3 VGC, t\\u1ea1i ng\\u00e0y 31/12/2025 kh\\u00f4ng? N\\u1ebfu c\\u00f3, tr\\u1ea3 s\\u1ed1 v\\u00e0 ngu\\u1ed3n; kh\\u00f4ng l\\u1ea5y t\\u1ed5ng n\\u1ee3 vay c\\u1ee7a t\\u1eadp \\u0111o\\u00e0n GEX ho\\u1eb7c c\\u1ee7a nh\\u00f3m h\\u1ee3p nh\\u1ea5t VGC \\u0111\\u1ec3 thay th\\u1ebf.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/2bc827dd-f7e8-432a-8335-e2183653fa95/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "2bc827dd-f7e8-432a-8335-e2183653fa95",
+      "conversation_id": "acc4f6ab-2f35-453a-a1bc-8cc285f2b80c",
+      "input_text": "Trong hồ sơ BCTC năm 2025 của GEX, có công bố số dư vay của riêng pháp nhân Tổng công ty Viglacera – CTCP, mã VGC, tại ngày 31/12/2025 không? Nếu có, trả số và nguồn; không lấy tổng nợ vay của tập đoàn GEX hoặc của nhóm hợp nhất VGC để thay thế.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/2bc827dd-f7e8-432a-8335-e2183653fa95/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 219
+}

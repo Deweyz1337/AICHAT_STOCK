@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from django.db import transaction
 
+from ai_chat.domain.intent import narrow_metric_obligations
 from clawdata.factor_ic_queries import fetch_factor_ic_summary
 from clawdata.financial_facts import fetch_financial_facts, resolve_metric_keys
 from clawdata.chat_macro_facts import fetch_macro_series_snapshot
@@ -27,10 +28,12 @@ class ClawdataFinancialRepository:
         return fetch_financial_facts(ticker, metric_keys, as_of)
 
     def probe_coverage(self, obligation) -> bool:
+        query = str(getattr(obligation, "query_text", "") or "")
         metrics, _unknown = resolve_metric_keys(
             None,
-            user_message=str(getattr(obligation, "query_text", "") or ""),
+            user_message=query,
         )
+        metrics = narrow_metric_obligations(query, metrics)
         return bool(metrics)
 
     def ticker_universe(self) -> set[str]:

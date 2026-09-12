@@ -97,6 +97,15 @@ def resolve_temporal_intent(text: str, explicit_as_of: str | None = None) -> Tem
 def narrow_metric_obligations(text: str, metrics: list[str]) -> list[str]:
     """Prevent a specific requested metric from expanding to adjacent metrics."""
     folded = text.casefold()
+    # ``Vay ngân hàng ngắn hạn`` is a note-table child row, not the balance
+    # sheet aggregate ``Vay ngắn hạn``.  Substring alias matching can discover
+    # the aggregate, but it must not let R1 answer a more specific question
+    # with the parent value (or an older parent value).
+    if (
+        any(term in folded for term in ("vay ngân hàng", "short-term bank borrowings", "short term bank borrowings"))
+        and any(term in folded for term in ("ngắn hạn", "short-term", "short term"))
+    ):
+        metrics = [metric for metric in metrics if metric != "short_term_borrowings"]
     if any(term in folded for term in (
         "tỷ trọng tài sản dài hạn", "tài sản dài hạn chiếm bao nhiêu phần trăm",
         "non-current assets to total assets",

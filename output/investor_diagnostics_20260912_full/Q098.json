@@ -1,0 +1,168 @@
+{
+  "id": "Q098",
+  "question": "Với VIC, hãy xác định tất cả các đối tác xuất hiện đồng thời trong ít nhất hai loại quan hệ: phải thu, phải trả, cho vay, vay vốn, đầu tư, bảo lãnh, chuyển nhượng tài sản.",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-98",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:51:34.431664+00:00"
+    }
+  ],
+  "request": {
+    "text": "Với VIC, hãy xác định tất cả các đối tác xuất hiện đồng thời trong ít nhất hai loại quan hệ: phải thu, phải trả, cho vay, vay vốn, đầu tư, bảo lãnh, chuyển nhượng tài sản.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-98"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"cdff970b-17f7-4636-aede-283cacd56959\", \"conversation_id\": \"7de11bd2-b120-4d61-8372-f2a8261a8f49\", \"input_text\": \"V\\u1edbi VIC, h\\u00e3y x\\u00e1c \\u0111\\u1ecbnh t\\u1ea5t c\\u1ea3 c\\u00e1c \\u0111\\u1ed1i t\\u00e1c xu\\u1ea5t hi\\u1ec7n \\u0111\\u1ed3ng th\\u1eddi trong \\u00edt nh\\u1ea5t hai lo\\u1ea1i quan h\\u1ec7: ph\\u1ea3i thu, ph\\u1ea3i tr\\u1ea3, cho vay, vay v\\u1ed1n, \\u0111\\u1ea7u t\\u01b0, b\\u1ea3o l\\u00e3nh, chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/cdff970b-17f7-4636-aede-283cacd56959/events\"}",
+    "elapsed_ms": 437,
+    "body": {
+      "turn_id": "cdff970b-17f7-4636-aede-283cacd56959",
+      "conversation_id": "7de11bd2-b120-4d61-8372-f2a8261a8f49",
+      "input_text": "Với VIC, hãy xác định tất cả các đối tác xuất hiện đồng thời trong ít nhất hai loại quan hệ: phải thu, phải trả, cho vay, vay vốn, đầu tư, bảo lãnh, chuyển nhượng tài sản.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/cdff970b-17f7-4636-aede-283cacd56959/events"
+    }
+  },
+  "turn_id": "cdff970b-17f7-4636-aede-283cacd56959",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"full\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"- Đã xác minh — Phải thu từ chuyển nhượng bất động sản: 13.308.759.000.000 VND (; consolidated) [claim:47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74]\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"full\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 297
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"cdff970b-17f7-4636-aede-283cacd56959\", \"conversation_id\": \"7de11bd2-b120-4d61-8372-f2a8261a8f49\", \"input_text\": \"V\\u1edbi VIC, h\\u00e3y x\\u00e1c \\u0111\\u1ecbnh t\\u1ea5t c\\u1ea3 c\\u00e1c \\u0111\\u1ed1i t\\u00e1c xu\\u1ea5t hi\\u1ec7n \\u0111\\u1ed3ng th\\u1eddi trong \\u00edt nh\\u1ea5t hai lo\\u1ea1i quan h\\u1ec7: ph\\u1ea3i thu, ph\\u1ea3i tr\\u1ea3, cho vay, vay v\\u1ed1n, \\u0111\\u1ea7u t\\u01b0, b\\u1ea3o l\\u00e3nh, chuy\\u1ec3n nh\\u01b0\\u1ee3ng t\\u00e0i s\\u1ea3n.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"full\", \"claims\": [{\"unit\": \"VND\", \"scope\": \"consolidated\", \"value\": \"13308759000000\", \"period\": \"\", \"status\": \"accepted\", \"subject\": \"Ph\\u1ea3i thu t\\u1eeb chuy\\u1ec3n nh\\u01b0\\u1ee3ng b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n\", \"claim_id\": \"47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74\", \"predicate\": \"value\", \"claim_type\": \"observed\", \"evidence_ids\": [\"47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74:509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9\"], \"schema_version\": \"verified-financial-claim/v2\", \"source_cell_ids\": [\"509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9\"], \"execution_trace_id\": \"24388e9ea1d9d63f74780a7215aef10138556eba46e256b97312e5a09ba95b37\", \"verification_status\": \"verified\", \"verification_reasons\": [\"verified\"]}], \"routing\": {\"coverage\": [\"none\", \"unknown\"], \"confidence\": 0.45, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [\"R2\"], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"unknown\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": null, \"capability_id\": \"document_explanation\", \"text\": \"- \\u0110\\u00e3 x\\u00e1c minh \\u2014 Ph\\u1ea3i thu t\\u1eeb chuy\\u1ec3n nh\\u01b0\\u1ee3ng b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n: 13.308.759.000.000 VND (; consolidated) [claim:47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74]\"}, \"error\": null, \"evidence\": [{\"evidence_id\": \"47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74:509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9\", \"source_type\": \"typed_financial_table_cell\", \"source_ref\": \"sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:eab41d2ddabd7ea6e81a9534ad7f5285d8992fa72502d18b14bb9dd4a9f2f9c0:line:15\", \"claim_scope\": \"47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74\", \"metadata\": {\"scope\": \"consolidated\", \"period\": \"\", \"ticker\": \"VIC\", \"cell_id\": \"509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9\", \"page_end\": 32, \"position\": \"opening\", \"row_path\": [\"Ph\\u1ea3i thu t\\u1eeb chuy\\u1ec3n nh\\u01b0\\u1ee3ng b\\u1ea5t \\u0111\\u1ed9ng s\\u1ea3n\"], \"table_id\": \"eab41d2ddabd7ea6e81a9534ad7f5285d8992fa72502d18b14bb9dd4a9f2f9c0\", \"operation\": \"point_lookup\", \"page_start\": 32, \"column_path\": [\"S\\u1ed1 \\u0111\\u1ea7u k\\u1ef3\"], \"report_type\": \"\", \"source_line\": 15, \"table_title\": \"6. PH\\u1ea2I THU NG\\u1eaeN H\\u1ea0N T\\u1eea KH\\u00c1CH H\\u00c0NG\", \"answer_shape\": \"scalar\", \"parser_version\": \"canonical-financial-table-parser/v2\", \"source_locator\": \"sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:page:32:lines:13-23\", \"executor_version\": \"financial-table-executor/v2\", \"execution_trace_id\": \"24388e9ea1d9d63f74780a7215aef10138556eba46e256b97312e5a09ba95b37\", \"document_version_id\": \"sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa\", \"verification_status\": \"verified\"}}], \"events_url\": \"/api/v2/ai/chat/turns/cdff970b-17f7-4636-aede-283cacd56959/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "cdff970b-17f7-4636-aede-283cacd56959",
+      "conversation_id": "7de11bd2-b120-4d61-8372-f2a8261a8f49",
+      "input_text": "Với VIC, hãy xác định tất cả các đối tác xuất hiện đồng thời trong ít nhất hai loại quan hệ: phải thu, phải trả, cho vay, vay vốn, đầu tư, bảo lãnh, chuyển nhượng tài sản.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "full",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "13308759000000",
+            "period": "",
+            "status": "accepted",
+            "subject": "Phải thu từ chuyển nhượng bất động sản",
+            "claim_id": "47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74:509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9"
+            ],
+            "execution_trace_id": "24388e9ea1d9d63f74780a7215aef10138556eba46e256b97312e5a09ba95b37",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "routing": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": null,
+        "capability_id": "document_explanation",
+        "text": "- Đã xác minh — Phải thu từ chuyển nhượng bất động sản: 13.308.759.000.000 VND (; consolidated) [claim:47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74]"
+      },
+      "error": null,
+      "evidence": [
+        {
+          "evidence_id": "47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74:509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9",
+          "source_type": "typed_financial_table_cell",
+          "source_ref": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:eab41d2ddabd7ea6e81a9534ad7f5285d8992fa72502d18b14bb9dd4a9f2f9c0:line:15",
+          "claim_scope": "47fe6fda28015be502934a9a9f25e04758eb1b7b0e07fad9003980e9062a6a74",
+          "metadata": {
+            "scope": "consolidated",
+            "period": "",
+            "ticker": "VIC",
+            "cell_id": "509562b35261e15b763b366094edfa6aba41e2ebddc510ce4f7912c222c7b3b9",
+            "page_end": 32,
+            "position": "opening",
+            "row_path": [
+              "Phải thu từ chuyển nhượng bất động sản"
+            ],
+            "table_id": "eab41d2ddabd7ea6e81a9534ad7f5285d8992fa72502d18b14bb9dd4a9f2f9c0",
+            "operation": "point_lookup",
+            "page_start": 32,
+            "column_path": [
+              "Số đầu kỳ"
+            ],
+            "report_type": "",
+            "source_line": 15,
+            "table_title": "6. PHẢI THU NGẮN HẠN TỪ KHÁCH HÀNG",
+            "answer_shape": "scalar",
+            "parser_version": "canonical-financial-table-parser/v2",
+            "source_locator": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa:page:32:lines:13-23",
+            "executor_version": "financial-table-executor/v2",
+            "execution_trace_id": "24388e9ea1d9d63f74780a7215aef10138556eba46e256b97312e5a09ba95b37",
+            "document_version_id": "sha256:1901f3313a6b502718535f9753d55c07263d60560c66708324df167da90d1dfa",
+            "verification_status": "verified"
+          }
+        }
+      ],
+      "events_url": "/api/v2/ai/chat/turns/cdff970b-17f7-4636-aede-283cacd56959/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 781
+}

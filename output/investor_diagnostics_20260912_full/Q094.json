@@ -1,0 +1,108 @@
+{
+  "id": "Q094",
+  "question": "Những công ty chứng khoán nào đang cùng nắm giữ cổ phiếu của một doanh nghiệp, trong khi ngân hàng thuộc cùng hệ sinh thái lại đang cho doanh nghiệp đó vay?",
+  "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-94",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:51:22.161502+00:00"
+    }
+  ],
+  "request": {
+    "text": "Những công ty chứng khoán nào đang cùng nắm giữ cổ phiếu của một doanh nghiệp, trong khi ngân hàng thuộc cùng hệ sinh thái lại đang cho doanh nghiệp đó vay?",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-75b71cac15b7468fa864e553d0b716c1-94"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"975b431e-c730-41d9-b057-e71dd4bb2064\", \"conversation_id\": \"094ea097-68cd-4ea3-a639-f5ba47ae7ef4\", \"input_text\": \"Nh\\u1eefng c\\u00f4ng ty ch\\u1ee9ng kho\\u00e1n n\\u00e0o \\u0111ang c\\u00f9ng n\\u1eafm gi\\u1eef c\\u1ed5 phi\\u1ebfu c\\u1ee7a m\\u1ed9t doanh nghi\\u1ec7p, trong khi ng\\u00e2n h\\u00e0ng thu\\u1ed9c c\\u00f9ng h\\u1ec7 sinh th\\u00e1i l\\u1ea1i \\u0111ang cho doanh nghi\\u1ec7p \\u0111\\u00f3 vay?\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/975b431e-c730-41d9-b057-e71dd4bb2064/events\"}",
+    "elapsed_ms": 188,
+    "body": {
+      "turn_id": "975b431e-c730-41d9-b057-e71dd4bb2064",
+      "conversation_id": "094ea097-68cd-4ea3-a639-f5ba47ae7ef4",
+      "input_text": "Những công ty chứng khoán nào đang cùng nắm giữ cổ phiếu của một doanh nghiệp, trong khi ngân hàng thuộc cùng hệ sinh thái lại đang cho doanh nghiệp đó vay?",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/975b431e-c730-41d9-b057-e71dd4bb2064/events"
+    }
+  },
+  "turn_id": "975b431e-c730-41d9-b057-e71dd4bb2064",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"out_of_scope\", \"capability_id\": \"financial_fact\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"out_of_scope\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 219
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"975b431e-c730-41d9-b057-e71dd4bb2064\", \"conversation_id\": \"094ea097-68cd-4ea3-a639-f5ba47ae7ef4\", \"input_text\": \"Nh\\u1eefng c\\u00f4ng ty ch\\u1ee9ng kho\\u00e1n n\\u00e0o \\u0111ang c\\u00f9ng n\\u1eafm gi\\u1eef c\\u1ed5 phi\\u1ebfu c\\u1ee7a m\\u1ed9t doanh nghi\\u1ec7p, trong khi ng\\u00e2n h\\u00e0ng thu\\u1ed9c c\\u00f9ng h\\u1ec7 sinh th\\u00e1i l\\u1ea1i \\u0111ang cho doanh nghi\\u1ec7p \\u0111\\u00f3 vay?\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"financial_fact\", \"answer\": {\"state\": \"out_of_scope\", \"claims\": [], \"routing\": {\"coverage\": [\"none\", \"none\"], \"confidence\": 0.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"structured_metric_unresolved\", \"document_fallback_unresolved\"], \"selected_routes\": [\"R1\"], \"answering_routes\": [], \"attempted_routes\": [\"R1\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R1\", \"reason_code\": \"structured_metric_unresolved\", \"obligation_id\": \"structured-1\"}, {\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_fallback_unresolved\", \"obligation_id\": \"structured-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"missing_entity\", \"capability_id\": \"financial_fact\", \"text\": \"Ch\\u01b0a x\\u00e1c \\u0111\\u1ecbnh \\u0111\\u01b0\\u1ee3c m\\u00e3 c\\u1ed5 phi\\u1ebfu. H\\u00e3y cung c\\u1ea5p m\\u00e3 ni\\u00eam y\\u1ebft, v\\u00ed d\\u1ee5 FPT ho\\u1eb7c HPG.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/975b431e-c730-41d9-b057-e71dd4bb2064/events\"}",
+    "elapsed_ms": 47,
+    "body": {
+      "turn_id": "975b431e-c730-41d9-b057-e71dd4bb2064",
+      "conversation_id": "094ea097-68cd-4ea3-a639-f5ba47ae7ef4",
+      "input_text": "Những công ty chứng khoán nào đang cùng nắm giữ cổ phiếu của một doanh nghiệp, trong khi ngân hàng thuộc cùng hệ sinh thái lại đang cho doanh nghiệp đó vay?",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "financial_fact",
+      "answer": {
+        "state": "out_of_scope",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none",
+            "none"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "missing_entity",
+        "capability_id": "financial_fact",
+        "text": "Chưa xác định được mã cổ phiếu. Hãy cung cấp mã niêm yết, ví dụ FPT hoặc HPG."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/975b431e-c730-41d9-b057-e71dd4bb2064/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 469
+}

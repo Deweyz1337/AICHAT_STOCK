@@ -1,0 +1,101 @@
+{
+  "id": "Q29",
+  "case_id": "Q29",
+  "question": "Tính doanh thu thuần riêng quý IV/2025 của FPT từ doanh thu cả năm 2025 và doanh thu lũy kế 9 tháng năm 2025. Chỉ tính khi hai số cùng phạm vi và cơ sở trình bày; ghi rõ đây là số tính toán và dẫn nguồn cho từng đầu vào.",
+  "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-29",
+  "polls": [
+    {
+      "http_status": 200,
+      "status": "completed",
+      "at": "2026-09-12T04:56:21.338267+00:00"
+    }
+  ],
+  "request": {
+    "text": "Tính doanh thu thuần riêng quý IV/2025 của FPT từ doanh thu cả năm 2025 và doanh thu lũy kế 9 tháng năm 2025. Chỉ tính khi hai số cùng phạm vi và cơ sở trình bày; ghi rõ đây là số tính toán và dẫn nguồn cho từng đầu vào.",
+    "known_as_of": "2026-09-12",
+    "locale": "vi",
+    "idempotency_key": "investor-965db5f20a1849a78dc0671575be7da1-29"
+  },
+  "admission": {
+    "http_status": 202,
+    "raw_body": "{\"turn_id\": \"c772e7eb-b0ce-4af7-9209-1730b532de38\", \"conversation_id\": \"6110e984-9ea2-4f2a-9044-64a26d7042aa\", \"input_text\": \"T\\u00ednh doanh thu thu\\u1ea7n ri\\u00eang qu\\u00fd IV/2025 c\\u1ee7a FPT t\\u1eeb doanh thu c\\u1ea3 n\\u0103m 2025 v\\u00e0 doanh thu l\\u0169y k\\u1ebf 9 th\\u00e1ng n\\u0103m 2025. Ch\\u1ec9 t\\u00ednh khi hai s\\u1ed1 c\\u00f9ng ph\\u1ea1m vi v\\u00e0 c\\u01a1 s\\u1edf tr\\u00ecnh b\\u00e0y; ghi r\\u00f5 \\u0111\\u00e2y l\\u00e0 s\\u1ed1 t\\u00ednh to\\u00e1n v\\u00e0 d\\u1eabn ngu\\u1ed3n cho t\\u1eebng \\u0111\\u1ea7u v\\u00e0o.\", \"status\": \"admitted\", \"sequence\": 0, \"capability_id\": \"unknown\", \"answer\": null, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c772e7eb-b0ce-4af7-9209-1730b532de38/events\"}",
+    "elapsed_ms": 78,
+    "body": {
+      "turn_id": "c772e7eb-b0ce-4af7-9209-1730b532de38",
+      "conversation_id": "6110e984-9ea2-4f2a-9044-64a26d7042aa",
+      "input_text": "Tính doanh thu thuần riêng quý IV/2025 của FPT từ doanh thu cả năm 2025 và doanh thu lũy kế 9 tháng năm 2025. Chỉ tính khi hai số cùng phạm vi và cơ sở trình bày; ghi rõ đây là số tính toán và dẫn nguồn cho từng đầu vào.",
+      "status": "admitted",
+      "sequence": 0,
+      "capability_id": "unknown",
+      "answer": null,
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c772e7eb-b0ce-4af7-9209-1730b532de38/events"
+    }
+  },
+  "turn_id": "c772e7eb-b0ce-4af7-9209-1730b532de38",
+  "events": {
+    "http_status": 200,
+    "raw_body": "id: 1\nevent: meta\ndata: {\"state\": \"insufficient\", \"capability_id\": \"document_explanation\"}\n\nid: 2\nevent: token\ndata: {\"text\": \"Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.\"}\n\nid: 3\nevent: done\ndata: {\"state\": \"insufficient\", \"sequence\": 3}\n\n",
+    "elapsed_ms": 125
+  },
+  "snapshot": {
+    "http_status": 200,
+    "raw_body": "{\"turn_id\": \"c772e7eb-b0ce-4af7-9209-1730b532de38\", \"conversation_id\": \"6110e984-9ea2-4f2a-9044-64a26d7042aa\", \"input_text\": \"T\\u00ednh doanh thu thu\\u1ea7n ri\\u00eang qu\\u00fd IV/2025 c\\u1ee7a FPT t\\u1eeb doanh thu c\\u1ea3 n\\u0103m 2025 v\\u00e0 doanh thu l\\u0169y k\\u1ebf 9 th\\u00e1ng n\\u0103m 2025. Ch\\u1ec9 t\\u00ednh khi hai s\\u1ed1 c\\u00f9ng ph\\u1ea1m vi v\\u00e0 c\\u01a1 s\\u1edf tr\\u00ecnh b\\u00e0y; ghi r\\u00f5 \\u0111\\u00e2y l\\u00e0 s\\u1ed1 t\\u00ednh to\\u00e1n v\\u00e0 d\\u1eabn ngu\\u1ed3n cho t\\u1eebng \\u0111\\u1ea7u v\\u00e0o.\", \"status\": \"completed\", \"sequence\": 3, \"capability_id\": \"document_explanation\", \"answer\": {\"state\": \"insufficient\", \"claims\": [], \"routing\": {\"coverage\": [\"none\"], \"confidence\": 1.0, \"plan_version\": \"coverage-first-v2\", \"reason_codes\": [\"document_coordinate_coverage\"], \"selected_routes\": [\"R2\"], \"answering_routes\": [], \"attempted_routes\": [\"R2\"], \"route_candidates\": [{\"coverage\": \"none\", \"route_id\": \"R2\", \"reason_code\": \"document_coordinate_coverage\", \"obligation_id\": \"document-1\"}], \"semantic_planner\": {\"mode\": \"primary\", \"model\": \"glm-5.3-flash\", \"called\": true, \"status\": \"fallback_error\", \"provider\": \"openai_compatible\", \"error_type\": \"request_error\"}, \"coverage_qualified_routes\": []}, \"degradation\": \"insufficient_data\", \"capability_id\": \"document_explanation\", \"text\": \"Ch\\u01b0a c\\u00f3 corpus t\\u00e0i li\\u1ec7u \\u0111\\u00e3 \\u0111\\u01b0\\u1ee3c publish v\\u00e0 ki\\u1ec3m ch\\u1ee9ng cho y\\u00eau c\\u1ea7u n\\u00e0y.\"}, \"error\": null, \"evidence\": [], \"events_url\": \"/api/v2/ai/chat/turns/c772e7eb-b0ce-4af7-9209-1730b532de38/events\"}",
+    "elapsed_ms": 31,
+    "body": {
+      "turn_id": "c772e7eb-b0ce-4af7-9209-1730b532de38",
+      "conversation_id": "6110e984-9ea2-4f2a-9044-64a26d7042aa",
+      "input_text": "Tính doanh thu thuần riêng quý IV/2025 của FPT từ doanh thu cả năm 2025 và doanh thu lũy kế 9 tháng năm 2025. Chỉ tính khi hai số cùng phạm vi và cơ sở trình bày; ghi rõ đây là số tính toán và dẫn nguồn cho từng đầu vào.",
+      "status": "completed",
+      "sequence": 3,
+      "capability_id": "document_explanation",
+      "answer": {
+        "state": "insufficient",
+        "claims": [],
+        "routing": {
+          "coverage": [
+            "none"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "document_coordinate_coverage"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_coordinate_coverage",
+              "obligation_id": "document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        },
+        "degradation": "insufficient_data",
+        "capability_id": "document_explanation",
+        "text": "Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này."
+      },
+      "error": null,
+      "evidence": [],
+      "events_url": "/api/v2/ai/chat/turns/c772e7eb-b0ce-4af7-9209-1730b532de38/events"
+    }
+  },
+  "execution": "completed",
+  "elapsed_ms": 234
+}
