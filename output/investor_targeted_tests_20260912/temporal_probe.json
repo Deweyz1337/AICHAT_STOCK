@@ -1,0 +1,44 @@
+{
+  "experiment": "same observation period, two knowledge horizons",
+  "calls": [
+    {
+      "known_as_of": "2026-03-31",
+      "temporal_intent": {
+        "requested_as_of": "2025-12-31",
+        "knowledge_as_of": "2026-03-31",
+        "period_explicit": true
+      },
+      "financial_port_calls": [
+        {
+          "ticker": "FPT",
+          "metric_keys": [
+            "net_revenue"
+          ],
+          "as_of": "2025-12-31"
+        }
+      ],
+      "answer_state": "insufficient"
+    },
+    {
+      "known_as_of": "2026-09-12",
+      "temporal_intent": {
+        "requested_as_of": "2025-12-31",
+        "knowledge_as_of": "2026-09-12",
+        "period_explicit": true
+      },
+      "financial_port_calls": [
+        {
+          "ticker": "FPT",
+          "metric_keys": [
+            "net_revenue"
+          ],
+          "as_of": "2025-12-31"
+        }
+      ],
+      "answer_state": "insufficient"
+    }
+  ],
+  "financial_port_inputs_identical": true,
+  "conclusion": "Horizon parsed but not supplied to financial port; no actual future-source leak tested.",
+  "scope": "Real executor; recording repository with no facts; no database writes or provider calls."
+}

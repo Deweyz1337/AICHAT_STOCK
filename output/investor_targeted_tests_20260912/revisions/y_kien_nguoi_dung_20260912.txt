@@ -1,0 +1,251 @@
+1. Những phần nào thực sự là vấn đề kiến trúc?
+
+Ở đây, cần phân biệt kiến trúc logic — trách nhiệm, dữ liệu và hợp đồng giữa các module — với kiến trúc triển khai — service, queue, database, hạ tầng.
+
+Report hiện đưa ra bằng chứng mạnh hơn về nhóm thứ nhất:
+
+Phát hiện trong report	Cách phân loại phù hợp	Phạm vi sửa có cơ sở
+Planner lỗi toàn bộ lượt; D2 xác nhận ConnectionError.	Trước hết là lỗi vận hành/tích hợp. Chưa chứng minh thiết kế planner sai.	Xác minh kết nối và hành vi khi lỗi, không mặc định thay planner.
+Nhận III, II là ticker.	Có thể là lỗi triển khai parser.	Sửa nhận diện theo ngữ cảnh; chỉ mở rộng thiết kế nếu cách biểu diễn entity hiện tại không đủ.
+Ngữ cảnh chỉ được khôi phục từ một số trạng thái trả lời thành công.	Vấn đề trách nhiệm và mô hình trạng thái: “hiểu yêu cầu” đang phụ thuộc vào “tìm được đáp án”.	Tách trạng thái yêu cầu khỏi trạng thái bằng chứng.
+Không nhận diện được nghĩa vụ thì validator có thể trả nguyên answer.	Vấn đề ở hợp đồng kiểm chứng: chưa hiểu được yêu cầu lại có thể bỏ qua kiểm tra.	Thay điều kiện cho phép công bố, không chỉ sửa prompt.
+Obligation chưa biểu diễn universe; R3 chưa có quan hệ tài chính cần hỏi.	Thiếu năng lực biểu diễn và thực thi.	Mở rộng hợp đồng/tác vụ có mục tiêu, chưa đủ lý do đổi storage.
+
+Các nhận định trên bám vào những cơ chế report đã ghi nhận, không phải kết quả tôi trực tiếp chạy lại repo.
+
+Phép phân biệt quan trọng nhất
+
+Tôi sẽ hỏi với từng lỗi:
+
+“Đầu ra đúng có thể được biểu diễn, truyền qua và kiểm tra bằng cấu trúc hiện tại không?”
+
+Nếu có, nhưng code điền sai hoặc làm rơi trường, trước hết đó là ứng viên cho một bản sửa cục bộ.
+
+Nếu không, chẳng hạn câu hỏi cần xếp hạng một tập doanh nghiệp nhưng hợp đồng bắt buộc chỉ có một ticker, thì cần thay đổi hợp đồng. Thêm ví dụ vào prompt không thể tự tạo ra năng lực mà giao diện không biểu diễn được.
+
+Một thay đổi kiến trúc đúng có thể chỉ là sửa một cấu trúc dữ liệu và trách nhiệm của vài module. Không nhất thiết phải thêm service, agent hay database.
+
+2. Hướng test phù hợp: kiểm thử tại ranh giới, không chỉ chấm câu trả lời cuối
+
+Tôi sẽ dùng ba góc nhìn đồng thời: kết quả cuối, đường thực thi, và từng bước độc lập. Đây cũng là ba cấp đánh giá được tài liệu LangSmith phân biệt; phương pháp không bắt buộc phải sử dụng framework của họ.
+
+Phần dưới là thiết kế kiểm thử tôi đề xuất cho dự án, chưa phải kết quả đo.
+
+2.1. Trước tiên, có một tập nhỏ nhưng biết rõ điều đúng
+
+Giữ toàn bộ 151 lượt hiện tại để theo dõi regression, nhưng không cần biến ngay toàn bộ chúng thành bộ gold đầy đủ.
+
+Có thể bắt đầu bằng khoảng 30–50 tình huống hoặc chuỗi hội thoại đại diện, lựa chọn từ các nhóm lỗi trong report. Đây chỉ là quy mô khởi đầu, không phải ngưỡng bảo đảm chất lượng.
+
+Với mỗi tình huống, cần biết ba điều:
+
+Thành phần chuẩn	Cần xác nhận điều gì?
+Yêu cầu đúng	Ticker/pháp nhân, kỳ, scope, chỉ tiêu, phép toán, từng vế bắt buộc và phần thực sự chưa rõ.
+Bằng chứng đúng	Tài liệu, bảng/ô, số gốc, đơn vị, kỳ, scope, nguồn từng toán hạng.
+Giới hạn trả lời đúng	Có thể trả đầy đủ, chỉ một phần, hay chưa có bằng chứng trong tập nguồn đã kiểm tra?
+
+Điều này phù hợp với phần bổ sung gold của report, vốn yêu cầu duyệt theo ô, giữ holdout và xác định trước universe/đối tác cho gold quan hệ.
+
+Không nên chỉ có một đoạn “đáp án mẫu”. Một đoạn văn đúng không đủ để biết hệ thống sai ở bước hiểu câu hỏi, chọn nguồn hay tính toán.
+
+Cũng không cần bắt mọi câu phải đi qua đúng một chuỗi tool cố định. Hai đường thực thi khác nhau vẫn có thể hợp lệ nếu bảo toàn cùng yêu cầu và có bằng chứng đủ điều kiện.
+
+2.2. Cấp đầu vào chuẩn tại từng ranh giới
+
+Đây là phép thử có giá trị chẩn đoán lớn nhất.
+
+Trong môi trường kiểm thử, tạm thay đầu ra của một bước bằng đầu ra đã được người duyệt xác nhận, rồi kiểm tra bước kế tiếp. Đó là cách tách lỗi upstream khỏi lỗi của chính module đang kiểm tra.
+
+Tầng cần kiểm tra	Đầu vào chủ động kiểm soát	Kiểm tra đầu ra nào?	Kết quả giúp xác định
+Trạng thái hội thoại	Lịch sử có yêu cầu rõ, nhưng lượt trước lần lượt là full, insufficient, review_required.	Yêu cầu kế thừa sau câu “đổi sang PNJ”, “dùng báo cáo riêng”.	Có mất thông tin chỉ vì lượt trước không có đáp án không?
+Hiểu yêu cầu / plan	Câu hỏi và context đã xác nhận đúng.	Các trường và nghĩa vụ trong plan, so với yêu cầu chuẩn.	Planner/parser bỏ hoặc đổi phần nào?
+Router / retrieval / adapter	Cấp plan đúng, giữ truy xuất thực tế.	Bộ lọc, tài liệu và ô được lấy về.	Lỗi nằm sau bước hiểu câu hỏi hay không?
+Phép tính / tổng hợp	Cấp plan và các ô nguồn đúng, đủ toán hạng.	Công thức, đơn vị, kết quả, tập đối tác.	Có cần sửa executor thay vì retrieval không?
+Công bố câu trả lời	Cấp kết quả đúng; sau đó thử kết quả bị cố tình thay sai một thuộc tính.	Claim nào được xuất ra, claim nào bị chặn, nhãn đầy đủ/thiếu.	Validator có thực sự bảo vệ ý nghĩa câu trả lời không?
+
+Điểm quan trọng: chấm đầu ra ngay tại ranh giới, không chỉ xem câu cuối cùng đã đúng chưa.
+
+Ví dụ, cấp plan đúng mà câu trả lời cuối vẫn sai không chứng minh planner không có lỗi. Có thể planner đã được sửa bằng đầu vào chuẩn nhưng một lỗi downstream vẫn che khuất cải thiện đó.
+
+Ngược lại, cấp plan đúng làm toàn bộ phần còn lại hoạt động tốt thì đó là bằng chứng nên tập trung vào hiểu yêu cầu hoặc truyền plan — chưa phải bằng chứng phải viết lại toàn bộ tầng planner.
+
+Các lượt cấp đầu vào chuẩn chỉ phục vụ định vị lỗi. Sau khi sửa, vẫn phải chạy E2E với câu hỏi và truy xuất thật.
+
+2.3. Với retrieval, phải tìm đúng chỗ mất dữ liệu
+
+Tôi sẽ dùng cùng một ô gold để đi ngược qua chuỗi:
+
+Nguồn gốc → dữ liệu đã parse → dữ liệu được lưu/index → kết quả truy xuất → kết quả adapter.
+
+Cách diễn giải:
+
+Nguồn cần thiết chưa có trong corpus: vấn đề độ bao phủ dữ liệu.
+Nguồn có thông tin nhưng bản parse thiếu hoặc sai: vấn đề ingestion/parser.
+Dữ liệu lưu đúng, truy cập trực tiếp được, nhưng tìm kiếm không lấy ra: vấn đề truy xuất hoặc bộ lọc.
+Đã lấy đúng ô nhưng adapter làm đổi kỳ, đơn vị hoặc scope: vấn đề chuyển đổi/hợp đồng adapter.
+
+Như vậy, “không trả lời được” không tự dẫn tới đề xuất đổi embedding, tăng top_k hay thêm reranker.
+
+Report hiện cũng chưa xác nhận mức thiếu của kho dữ liệu, và các bất nhất metadata vẫn cần đối chiếu bảng gốc. Vì thế chưa nên re-ingest toàn kho hoặc thay retrieval chỉ dựa trên số ca insufficient.
+
+3. Ba nhóm test giúp tránh “sửa đúng câu mẫu nhưng sai thiết kế”
+A. Test biến đổi có kiểm soát
+
+Giữ nguyên ý nghĩa, chỉ đổi cách diễn đạt:
+
+“Quý III/2025” → “Q3/2025” → “quý 3 năm 2025”.
+
+Kết quả hiểu kỳ phải tương đương.
+
+Sau đó đổi đúng một thuộc tính có ý nghĩa:
+
+“Báo cáo hợp nhất” → “báo cáo riêng”.
+
+Chỉ phạm vi tương ứng được đổi; ticker, chỉ tiêu và kỳ không được tự thay đổi theo.
+
+Với hội thoại:
+
+Lượt trước chưa tìm được số → người dùng yêu cầu quy đổi sang triệu đồng.
+
+Hệ thống phải giữ được yêu cầu trước, nhưng không được lấy một số khác để quy đổi.
+
+Những biến thể về quý, scope, context, thiếu toán hạng và phiên bản sau mốc đã được report đề xuất. Tôi sẽ dùng chúng để kiểm tra tính chất cần giữ, thay vì thêm điều kiện riêng cho từng mã Q.
+
+B. Test cố tình đưa bằng chứng sai nhưng “trông rất hợp lý”
+
+Đây là phần đặc biệt cần thiết cho các lỗi đã thấy.
+
+Cấp cho validator một nguồn đúng ticker nhưng sai scope; đúng chỉ tiêu nhưng sai kỳ; hoặc một bảng giao dịch trong kỳ khi người dùng hỏi danh mục nắm giữ tại cuối kỳ.
+
+Kỳ vọng không chỉ là chuyển từ full thành partial. Khẳng định sai phải bị loại khỏi câu trả lời.
+
+Đồng thời cần test đối chứng bằng bằng chứng đúng để tránh một validator chỉ biết chặn mọi thứ. Report cho thấy đã có các chốt hữu ích như metric_mismatch và xử lý dấu gạch ngang mơ hồ; không nên phá chúng để tăng tỷ lệ trả lời.
+
+C. Test hai chế độ vận hành riêng biệt
+
+Chạy cùng tập kiểm thử trong hai chế độ:
+
+Planner khỏe: đo khả năng hiểu và thực thi thông thường.
+
+Planner bị chủ động gây lỗi: đo khả năng fallback trả đúng phần nó hỗ trợ, từ chối đúng phần vượt năng lực, và không diễn giải lỗi kỹ thuật thành “không có dữ liệu”.
+
+Không gộp hai chế độ thành một điểm chất lượng. Report hiện chủ yếu đo chế độ thứ hai, nên đây là điều kiện để có baseline đáng dùng.
+
+Với các bước dùng model, nên chạy lặp lại những ca nhạy cảm để biết cải thiện có ổn định hay chỉ xuất hiện trong một lượt. Với phép tính và kiểm tra trường xác định, ưu tiên kiểm thử bằng code.
+
+4. Khi nào đủ bằng chứng để thay kiến trúc thay vì sửa cục bộ?
+
+Tôi sẽ quyết định theo ba trường hợp.
+
+Trường hợp 1: hợp đồng đủ, triển khai sai → sửa cục bộ
+
+Ví dụ: plan đã có scope=separate, nhưng adapter không truyền trường đó xuống truy xuất.
+
+Bản sửa đầu tiên nên là khôi phục truyền trường và thêm test tại ranh giới. Không cần tạo một “scope agent”.
+
+Tương tự, nhận sai số La Mã chưa tự động đòi hỏi một hệ thống entity resolution mới. Phải xem bản sửa nhỏ có vượt qua biến thể và holdout hay không.
+
+Trường hợp 2: hợp đồng không thể biểu diễn yêu cầu → thay đổi kiến trúc logic
+
+Ví dụ: người dùng hỏi cả riêng và hợp nhất, nhưng toàn bộ đường xử lý chỉ cho phép một nhánh scope; hoặc hỏi universe ngân hàng nhưng cấu trúc bắt buộc một ticker.
+
+Khi đó cần mở rộng mô hình yêu cầu và cách thực thi. Không cần mất công thử hàng chục prompt để khắc phục một giới hạn của schema.
+
+Report có bằng chứng cụ thể cho thiếu universe và thiếu predicate tài chính ở R3; đây là ứng viên thay đổi hợp đồng rõ hơn các nghi ngờ về storage.
+
+Trường hợp 3: nhiều module tự diễn giải lại cùng một ý → hợp nhất trách nhiệm
+
+Ví dụ giả định cần xác minh bằng trace: planner hiểu một kỳ, router hiểu lại từ câu chữ theo cách khác, adapter tiếp tục tự suy kỳ từ tiêu đề.
+
+Nếu quan sát được cơ chế đó lặp lại, hướng sửa hợp lý là xác định nơi chịu trách nhiệm tạo giá trị chuẩn, rồi buộc các tầng sau sử dụng hoặc báo không hỗ trợ — không tự diễn giải lại âm thầm.
+
+Report đã đề xuất hợp nhất plan/obligation thay vì thêm parser thứ ba. Tôi đồng ý với hướng này, nhưng chỉ mở rộng những phần được các ca thực tế chứng minh cần thiết.
+
+Chống over-engineering không có nghĩa luôn chọn bản vá ít dòng nhất. Một bản vá ngắn nhưng buộc phải lặp lại ở nhiều nơi có thể kém hơn một thay đổi hợp đồng nhỏ giải quyết chung cả nhóm lỗi.
+
+Nguyên tắc tăng độ phức tạp chỉ khi có cải thiện đo được cũng phù hợp với hướng dẫn kỹ thuật của Anthropic về xây dựng hệ thống agent.
+
+5. Những tầng nào nhiều khả năng đem lại hiệu quả thực tế tốt nhất?
+
+Dưới đây là thứ tự ưu tiên dự kiến từ bằng chứng report, không phải bảng ROI đã đo.
+
+Ưu tiên	Tầng / thay đổi nhỏ nhất nên thử	Giá trị thực tế cần đo
+P0 — Công bố và kiểm chứng	Không bỏ qua nghĩa vụ chưa hiểu; kiểm tra từng claim; phân biệt đúng một phần với đủ toàn bộ.	Giảm khẳng định sai mà không chặn nhầm các phần đúng.
+P0 — Runtime, làm song song	Khôi phục planner; phân loại lỗi; giới hạn fallback theo khả năng đã kiểm chứng.	Có baseline bình thường; khi lỗi vẫn trả lời an toàn và giải thích đúng nguyên nhân.
+P1 — Plan và trạng thái hội thoại	Giữ ticker, kỳ, scope, phép toán, từng vế; lưu yêu cầu độc lập với kết quả.	Giảm truy vấn sai và hỏi lại thông tin đã có; tăng hoàn thành câu nhiều vế/lượt.
+P1 — Hợp đồng evidence và chọn ô	Giữ loại số, đơn vị, kỳ, scope, phiên bản và lineage qua adapter.	Giảm sai số có citation; chọn đúng ô thay vì chỉ tìm được bảng gần đúng.
+P1 — Phép toán/tổng hợp xác định	Bổ sung các operation thực sự cần: so sánh, chênh lệch, breakdown, ranking… với toán hạng có nguồn.	Chuyển các câu phân tích từ “trả một số gần liên quan” thành kết quả tái tính được.
+P2 — Universe và quan hệ tài chính	Mở rộng theo nhóm câu hỏi nhỏ, có gold và coverage rõ.	Tăng số tác vụ nghiên cứu mới thực sự dùng được.
+Sau khi có bằng chứng — Storage/hạ tầng lớn	Chỉ đổi khi workload đúng ngữ nghĩa vẫn không đạt yêu cầu về truy vấn, hiệu năng hoặc vận hành.	Giải quyết một giới hạn đã đo, không phải giới hạn giả định.
+Tôi đánh giá cao nhất tầng plan + trạng thái về khả năng cải thiện nhiều nhóm câu hỏi
+
+Lý do là report ghi nhận lỗi ở đây lan sang nhiều đầu ra: sai entity, bỏ vế, mất context, sai scope và biến phép phân tích thành lookup. Đây là suy luận về phạm vi tác động, chưa phải tỷ lệ cải thiện thực nghiệm.
+
+Ví dụ, sửa trạng thái hội thoại không cần một hệ thống “long-term memory” mới. Một phương án tối thiểu đáng thử là lưu snapshot yêu cầu đã hiểu trong cơ chế lưu conversation hiện có, không phụ thuộc lượt trước có tìm được số hay không.
+
+Còn ở tầng phép tính, với các câu như “tồn kho tăng ở thành phần nào”, hướng thử đầu tiên nên là lấy đủ số hai kỳ và thực hiện phép so sánh rõ ràng — chưa cần một agent phân tích tài chính riêng.
+
+Tầng validator đem lại giá trị an toàn trước, chưa chắc tăng khả năng trả lời
+
+Điểm này cần nhìn đúng: sửa validator có thể làm số câu trả lời được công bố giảm trong giai đoạn đầu.
+
+Điều đó có ích nếu nó loại khẳng định sai, nhưng không được coi là hoàn tất cải thiện sản phẩm. Sau đó vẫn phải sửa upstream để các câu đủ nguồn được trả đúng.
+
+Report cũng yêu cầu tách khả năng hoàn thành trên ca đủ nguồn khỏi khả năng từ chối đúng, tránh đạt chất lượng bằng cách từ chối mọi câu.
+
+6. Khi nào nên đổi model, mở rộng GraphRAG hoặc đổi database?
+Đổi model: khi đầu vào và giao diện đã đủ nhưng model vẫn làm sai
+
+Một phép thử hợp lý là giữ nguyên corpus, context, schema và executor; chỉ thay model hoặc prompt ở bước đang nghi ngờ.
+
+Nếu model khác cải thiện plan trên holdout, ổn định qua nhiều lượt và có chi phí phù hợp, thay model có thể là bản sửa đơn giản hơn việc bổ sung nhiều lớp điều phối.
+
+Nhưng không nên kỳ vọng đổi model tự khắc phục trường bị adapter làm rơi, context bị lọc bỏ, hoặc operation chưa được hỗ trợ.
+
+Mở rộng GraphRAG: khi thiếu biểu diễn hoặc thực thi quan hệ đã được chứng minh
+
+Chọn một nhóm nhỏ như:
+
+“Doanh nghiệp → khoản vay → bên cho vay → tài sản bảo đảm.”
+
+Duyệt trước các pháp nhân, vai trò, số tiền, thời điểm và nguồn. Sau đó kiểm tra từng bước từ intent tới câu trả lời.
+
+Không lấy tiêu chí “câu hỏi quan hệ phải gọi R3” làm mục tiêu tự thân. Mục tiêu là trả đúng quan hệ với nguồn và không cộng trùng. Một truy vấn bảng hoặc phép nối đơn giản có thể là baseline để so sánh.
+
+Report hiện chưa có đủ bằng chứng để kết luận storage R3 hỏng hoặc phải đổi graph database.
+
+Đổi database hoặc tách service: sau khi đã chứng minh giới hạn cụ thể
+
+Chẳng hạn, trên dữ liệu quan hệ đã đúng và workload đại diện, phương án hiện tại không đạt yêu cầu truy vấn hoặc độ trễ; hoặc có yêu cầu cách ly/tải/vận hành mà mô hình hiện tại không đáp ứng.
+
+Hai đợt đo chưa kiểm thử worker, tải đồng thời hoặc đa người dùng. Vì vậy, hiện chưa đủ cơ sở dùng chúng để quyết định những thay đổi triển khai lớn đó.
+
+7. Đo thế nào để biết một thay đổi thực sự đáng giữ?
+
+Tôi sẽ không dùng full rate làm chỉ số chính. Một bảng đánh giá thay đổi tối thiểu nên có:
+
+Chỉ số	Ý nghĩa
+Hoàn thành đúng trên ca đủ nguồn	Có giải quyết được yêu cầu thực sự hay chỉ tìm ra thông tin liên quan?
+Khẳng định sai được công bố	Có số, quan hệ hoặc diễn giải nào sai/không đủ bằng chứng, kể cả trong partial?
+Mức hoàn thành từng vế	Phần nào được trả đúng, phần nào bị bỏ?
+Giới hạn/từ chối đúng	Hệ thống thiếu thật hay truy vấn sai rồi đổ cho thiếu dữ liệu?
+Ca được cứu và ca bị làm hỏng	Bản sửa có gây regression ở nhóm khác không?
+Độ trễ, chi phí trên tác vụ hoàn thành đúng	Cải thiện có đáng với chi phí vận hành không?
+
+Việc tách retrieval, groundedness, relevance và completeness cũng được tài liệu Microsoft phân biệt rõ: bám nguồn và trả lời đủ yêu cầu là các chiều khác nhau.
+
+Để so sánh công bằng, mỗi thử nghiệm nên giữ nguyên code nền, corpus, cấu hình và tập câu hỏi, chỉ thay nhóm yếu tố đang kiểm tra. Với thay đổi liên quan nhiều tầng, phải ghi rõ phần nào thay cùng nhau.
+
+Tập holdout nên giữ riêng theo tình huống/ngữ nghĩa; không chỉ đổi vài từ của chính câu đã dùng để sửa. Khi cần quyết định kiến trúc lớn, bộ kiểm thử nhỏ là bằng chứng chẩn đoán ban đầu, không đủ để tuyên bố độ chính xác toàn sản phẩm.
+
+Điều kiện giữ một bản sửa
+
+Tôi sẽ giữ bản sửa khi nó:
+
+giải quyết đúng nhóm lỗi mục tiêu, không tạo lỗi nghiêm trọng mới, có cải thiện trên ca ngoài mẫu, và không tăng độ phức tạp vượt quá lợi ích.
+
+Nếu hai phương án đạt chất lượng tương đương, chọn phương án ít thành phần và dễ tái hiện lỗi hơn.
+
+Đầu ra hữu ích nhất của đợt audit tiếp theo nên là một bảng như sau, thay vì chỉ một sơ đồ kiến trúc đích:
+
+Nhóm lỗi → ranh giới sai đầu tiên → bằng chứng → bản sửa nhỏ đã thử → kết quả trước/sau → giới hạn còn lại → có cần mở rộng kiến trúc hay không.

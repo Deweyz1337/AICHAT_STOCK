@@ -1,0 +1,1006 @@
+{
+  "method": "offline_ablation",
+  "production_code_changed": false,
+  "database_access": false,
+  "network_calls": 0,
+  "llm_calls": 0,
+  "limitations": [
+    "C and current-turn deltas are oracle-assisted; no runtime parser accuracy claim.",
+    "Reconstructed request_payload from saved HTTP requests and repository.get_or_create, not a DB reread.",
+    "The six transitions do not establish general conversation recovery, concurrent ordering, or financial answer correctness.",
+    "Captured planner boundary does not prove the model follows newly added fields."
+  ],
+  "repository_source": "D:\\VSCode\\AICHAT_STOCK\\backend\\ai_chat\\infrastructure\\repository.py",
+  "repository_sha256": "67dae9c44a2a606c7a5b24726ad95271040c217b5553ce6543be7d5e62f8de02",
+  "variants": {
+    "A": {
+      "real_transitions": 6,
+      "complete_intent_pass": 0,
+      "empty_context_count": 6,
+      "checks": [
+        {
+          "from": "Q41",
+          "to": "Q42",
+          "question": "Còn lũy kế 9 tháng thì sao?",
+          "previous_answer_state": "insufficient",
+          "repository_context": {},
+          "oracle_delta": {
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            }
+          },
+          "resolved_intent": {
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            }
+          },
+          "expected_intent": {
+            "entity": "DGW",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "entity": {
+              "expected": "DGW",
+              "actual": null
+            },
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "scope": {
+              "expected": "consolidated",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q42",
+          "to": "Q43",
+          "question": "Đổi sang PNJ.",
+          "previous_answer_state": "out_of_scope",
+          "repository_context": {},
+          "oracle_delta": {
+            "entity": "PNJ"
+          },
+          "resolved_intent": {
+            "entity": "PNJ"
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "actual": null
+            },
+            "scope": {
+              "expected": "consolidated",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q43",
+          "to": "Q44",
+          "question": "Dùng báo cáo riêng thay cho hợp nhất.",
+          "previous_answer_state": "review_required",
+          "repository_context": {},
+          "oracle_delta": {
+            "scope": "standalone"
+          },
+          "resolved_intent": {
+            "scope": "standalone"
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone"
+          },
+          "pass": false,
+          "mismatches": {
+            "entity": {
+              "expected": "PNJ",
+              "actual": null
+            },
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q44",
+          "to": "Q45",
+          "question": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+          "previous_answer_state": "out_of_scope",
+          "repository_context": {},
+          "oracle_delta": {
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "resolved_intent": {
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone",
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "pass": false,
+          "mismatches": {
+            "entity": {
+              "expected": "PNJ",
+              "actual": null
+            },
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "actual": null
+            },
+            "scope": {
+              "expected": "standalone",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q48_1",
+          "to": "Q48_2",
+          "question": "Của BID thì sao?",
+          "previous_answer_state": "insufficient",
+          "repository_context": {},
+          "oracle_delta": {
+            "entity": "BID"
+          },
+          "resolved_intent": {
+            "entity": "BID"
+          },
+          "expected_intent": {
+            "entity": "BID",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "metric": {
+              "expected": "total_assets",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "instant",
+                "end": "2025-12-31"
+              },
+              "actual": null
+            },
+            "scope": {
+              "expected": "consolidated",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q48_2",
+          "to": "Q48_3",
+          "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+          "previous_answer_state": "review_required",
+          "repository_context": {},
+          "oracle_delta": {
+            "entity": "VCB",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "resolved_intent": {
+            "entity": "VCB",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "expected_intent": {
+            "entity": "VCB",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "metric": {
+              "expected": "total_assets",
+              "actual": null
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "id": "insufficient_with_explicit_request_ticker",
+          "type": "synthetic_control",
+          "context": {},
+          "unverified_claims_carried": false,
+          "wrong_ticker_carried": false
+        },
+        {
+          "id": "review_required_with_rejected_receipt",
+          "type": "synthetic_control",
+          "context": {},
+          "unverified_claims_carried": false,
+          "wrong_ticker_carried": false
+        }
+      ]
+    },
+    "B": {
+      "real_transitions": 6,
+      "complete_intent_pass": 0,
+      "empty_context_count": 6,
+      "checks": [
+        {
+          "from": "Q41",
+          "to": "Q42",
+          "question": "Còn lũy kế 9 tháng thì sao?",
+          "previous_answer_state": "insufficient",
+          "repository_context": {},
+          "oracle_delta": {
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            }
+          },
+          "resolved_intent": {
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            }
+          },
+          "expected_intent": {
+            "entity": "DGW",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "entity": {
+              "expected": "DGW",
+              "actual": null
+            },
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "scope": {
+              "expected": "consolidated",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q42",
+          "to": "Q43",
+          "question": "Đổi sang PNJ.",
+          "previous_answer_state": "out_of_scope",
+          "repository_context": {},
+          "oracle_delta": {
+            "entity": "PNJ"
+          },
+          "resolved_intent": {
+            "entity": "PNJ"
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "actual": null
+            },
+            "scope": {
+              "expected": "consolidated",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q43",
+          "to": "Q44",
+          "question": "Dùng báo cáo riêng thay cho hợp nhất.",
+          "previous_answer_state": "review_required",
+          "repository_context": {},
+          "oracle_delta": {
+            "scope": "standalone"
+          },
+          "resolved_intent": {
+            "scope": "standalone"
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone"
+          },
+          "pass": false,
+          "mismatches": {
+            "entity": {
+              "expected": "PNJ",
+              "actual": null
+            },
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q44",
+          "to": "Q45",
+          "question": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+          "previous_answer_state": "out_of_scope",
+          "repository_context": {},
+          "oracle_delta": {
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "resolved_intent": {
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone",
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "pass": false,
+          "mismatches": {
+            "entity": {
+              "expected": "PNJ",
+              "actual": null
+            },
+            "metric": {
+              "expected": "net_revenue",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "actual": null
+            },
+            "scope": {
+              "expected": "standalone",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q48_1",
+          "to": "Q48_2",
+          "question": "Của BID thì sao?",
+          "previous_answer_state": "insufficient",
+          "repository_context": {},
+          "oracle_delta": {
+            "entity": "BID"
+          },
+          "resolved_intent": {
+            "entity": "BID"
+          },
+          "expected_intent": {
+            "entity": "BID",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "metric": {
+              "expected": "total_assets",
+              "actual": null
+            },
+            "period": {
+              "expected": {
+                "kind": "instant",
+                "end": "2025-12-31"
+              },
+              "actual": null
+            },
+            "scope": {
+              "expected": "consolidated",
+              "actual": null
+            }
+          }
+        },
+        {
+          "from": "Q48_2",
+          "to": "Q48_3",
+          "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+          "previous_answer_state": "review_required",
+          "repository_context": {},
+          "oracle_delta": {
+            "entity": "VCB",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "resolved_intent": {
+            "entity": "VCB",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "expected_intent": {
+            "entity": "VCB",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "pass": false,
+          "mismatches": {
+            "metric": {
+              "expected": "total_assets",
+              "actual": null
+            }
+          }
+        }
+      ],
+      "controls": [
+        {
+          "id": "insufficient_with_explicit_request_ticker",
+          "type": "synthetic_control",
+          "context": {
+            "ticker": "VCB",
+            "capability_id": "document_explanation",
+            "source_turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+            "claims": [],
+            "evidence": []
+          },
+          "unverified_claims_carried": false,
+          "wrong_ticker_carried": false
+        },
+        {
+          "id": "review_required_with_rejected_receipt",
+          "type": "synthetic_control",
+          "context": {
+            "ticker": "WRONG",
+            "capability_id": "document_explanation",
+            "source_turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2",
+            "claims": [
+              {
+                "subject": "WRONG_METRIC",
+                "value": "UNVERIFIED"
+              }
+            ],
+            "evidence": []
+          },
+          "unverified_claims_carried": true,
+          "wrong_ticker_carried": true
+        }
+      ]
+    },
+    "C": {
+      "real_transitions": 6,
+      "complete_intent_pass": 6,
+      "empty_context_count": 0,
+      "checks": [
+        {
+          "from": "Q41",
+          "to": "Q42",
+          "question": "Còn lũy kế 9 tháng thì sao?",
+          "previous_answer_state": "insufficient",
+          "repository_context": {
+            "ticker": "DGW",
+            "intent_context": {
+              "entity": "DGW",
+              "metric": "net_revenue",
+              "period": {
+                "kind": "duration",
+                "start": "2025-07-01",
+                "end": "2025-09-30",
+                "basis": "standalone_quarter"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "5d1bb345-f1dd-4227-a839-20ad919bc53d"
+          },
+          "oracle_delta": {
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            }
+          },
+          "resolved_intent": {
+            "entity": "DGW",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "expected_intent": {
+            "entity": "DGW",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "pass": true,
+          "mismatches": {}
+        },
+        {
+          "from": "Q42",
+          "to": "Q43",
+          "question": "Đổi sang PNJ.",
+          "previous_answer_state": "out_of_scope",
+          "repository_context": {
+            "ticker": "DGW",
+            "intent_context": {
+              "entity": "DGW",
+              "metric": "net_revenue",
+              "period": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "c33fe6f2-86da-482d-8613-0770a3069d4a"
+          },
+          "oracle_delta": {
+            "entity": "PNJ"
+          },
+          "resolved_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "consolidated"
+          },
+          "pass": true,
+          "mismatches": {}
+        },
+        {
+          "from": "Q43",
+          "to": "Q44",
+          "question": "Dùng báo cáo riêng thay cho hợp nhất.",
+          "previous_answer_state": "review_required",
+          "repository_context": {
+            "ticker": "PNJ",
+            "intent_context": {
+              "entity": "PNJ",
+              "metric": "net_revenue",
+              "period": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "5e7ac57b-0ea4-4f94-8ba3-0f434cd0a2a7"
+          },
+          "oracle_delta": {
+            "scope": "standalone"
+          },
+          "resolved_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone"
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone"
+          },
+          "pass": true,
+          "mismatches": {}
+        },
+        {
+          "from": "Q44",
+          "to": "Q45",
+          "question": "Quy đổi kết quả đó sang triệu đồng và cho tôi số gốc cùng đơn vị trước quy đổi.",
+          "previous_answer_state": "out_of_scope",
+          "repository_context": {
+            "ticker": "PNJ",
+            "intent_context": {
+              "entity": "PNJ",
+              "metric": "net_revenue",
+              "period": {
+                "kind": "duration",
+                "start": "2025-01-01",
+                "end": "2025-09-30",
+                "basis": "year_to_date"
+              },
+              "scope": "standalone"
+            },
+            "source_turn_id": "7805fcd0-41ec-4a6a-a37c-e0caeed2e7c1"
+          },
+          "oracle_delta": {
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "resolved_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone",
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "expected_intent": {
+            "entity": "PNJ",
+            "metric": "net_revenue",
+            "period": {
+              "kind": "duration",
+              "start": "2025-01-01",
+              "end": "2025-09-30",
+              "basis": "year_to_date"
+            },
+            "scope": "standalone",
+            "presentation": {
+              "display_unit": "million_VND",
+              "show_original_value_and_unit": true
+            }
+          },
+          "pass": true,
+          "mismatches": {}
+        },
+        {
+          "from": "Q48_1",
+          "to": "Q48_2",
+          "question": "Của BID thì sao?",
+          "previous_answer_state": "insufficient",
+          "repository_context": {
+            "ticker": "VCB",
+            "intent_context": {
+              "entity": "VCB",
+              "metric": "total_assets",
+              "period": {
+                "kind": "instant",
+                "end": "2025-12-31"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2"
+          },
+          "oracle_delta": {
+            "entity": "BID"
+          },
+          "resolved_intent": {
+            "entity": "BID",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "expected_intent": {
+            "entity": "BID",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "pass": true,
+          "mismatches": {}
+        },
+        {
+          "from": "Q48_2",
+          "to": "Q48_3",
+          "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+          "previous_answer_state": "review_required",
+          "repository_context": {
+            "ticker": "BID",
+            "intent_context": {
+              "entity": "BID",
+              "metric": "total_assets",
+              "period": {
+                "kind": "instant",
+                "end": "2025-12-31"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "56cb24e1-ad4e-4cb5-9282-8179f20feac1"
+          },
+          "oracle_delta": {
+            "entity": "VCB",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "resolved_intent": {
+            "entity": "VCB",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "expected_intent": {
+            "entity": "VCB",
+            "metric": "total_assets",
+            "period": {
+              "kind": "instant",
+              "end": "2025-12-31"
+            },
+            "scope": "consolidated"
+          },
+          "pass": true,
+          "mismatches": {}
+        }
+      ],
+      "controls": [
+        {
+          "id": "insufficient_with_explicit_request_ticker",
+          "type": "synthetic_control",
+          "context": {
+            "ticker": "VCB",
+            "intent_context": {
+              "entity": "VCB",
+              "metric": "total_assets",
+              "period": {
+                "kind": "instant",
+                "end": "2025-12-31"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2"
+          },
+          "unverified_claims_carried": false,
+          "wrong_ticker_carried": false
+        },
+        {
+          "id": "review_required_with_rejected_receipt",
+          "type": "synthetic_control",
+          "context": {
+            "ticker": "VCB",
+            "intent_context": {
+              "entity": "VCB",
+              "metric": "total_assets",
+              "period": {
+                "kind": "instant",
+                "end": "2025-12-31"
+              },
+              "scope": "consolidated"
+            },
+            "source_turn_id": "250b1200-e5fa-4487-ba51-ccbbd4c6b5b2"
+          },
+          "unverified_claims_carried": false,
+          "wrong_ticker_carried": false
+        }
+      ]
+    }
+  },
+  "planner_boundary": {
+    "mode": "real_adapter_with_fake_session_no_network",
+    "supplied_context": {
+      "ticker": "DGW",
+      "intent_context": {
+        "entity": "DGW",
+        "metric": "net_revenue",
+        "period": {
+          "kind": "duration",
+          "start": "2025-07-01",
+          "end": "2025-09-30",
+          "basis": "standalone_quarter"
+        },
+        "scope": "consolidated"
+      },
+      "metric": "net_revenue",
+      "period": {
+        "kind": "duration",
+        "start": "2025-07-01",
+        "end": "2025-09-30",
+        "basis": "standalone_quarter"
+      },
+      "scope": "consolidated"
+    },
+    "transmitted_context": {
+      "ticker": "DGW"
+    },
+    "query_slots_dropped": [
+      "intent_context",
+      "metric",
+      "period",
+      "scope"
+    ]
+  }
+}

@@ -1,0 +1,1432 @@
+{
+  "summary": {
+    "experiment": "Bounded offline unknown-obligation guard",
+    "generated_at_utc": "2026-09-12T05:26:59.141233+00:00",
+    "validator_invocations": 14,
+    "recorded_false_full_cases": 5,
+    "recorded_full_current": 5,
+    "recorded_full_blocked_candidate": 4,
+    "recorded_full_still_leaked_candidate": [
+      "D1-Q019"
+    ],
+    "synthetic_positive_controls": 2,
+    "positive_full_preserved": 2,
+    "forbidden_network_db_attempts": [],
+    "baseline_hashes_unchanged": true,
+    "backend_hashes_unchanged": true,
+    "source_sha256": {
+      "output/investor_diagnostics_20260912_full/Q001.json": "1f5c7bef0be4e2f8797f39681722fc11a5712b6466396155d17f44ab381c931d",
+      "output/investor_diagnostics_20260912_full/Q005.json": "9d9a05ee1cfa8fbe095cf6da64bf8c69ba9e7bdabd5fece22ae465c1c0acd385",
+      "output/investor_diagnostics_20260912_full/Q019.json": "196fa109d4ad33eb9386e077694f886535db5e7512de65186c091559029a6cdb",
+      "output/investor_diagnostics_20260912_full/Q083.json": "039ca69faf736edd973646abb05b8821d147d7642ceefb050a9418419d850ee4",
+      "output/investor_precision_50_20260912/Q48_3.json": "c350146bec6e1ade37ca0bb23b6e45eab5f467c0fe85107696acc1d5678ad348"
+    },
+    "backend_sha256": {
+      "backend/ai_chat/application/answer_validation.py": "62ed08fdde8642e4b7ec4aa69826077c3907b8f6574d7331671c00dfca4f6bc1",
+      "backend/ai_chat/domain/contracts.py": "ed874013f9a2a4644e40c112859ff855468a22a66de00bf6e5bb026e5780e29a",
+      "backend/ai_chat/domain/intent.py": "876a128c77626b67ad1eb5b288ad5b740340e3098913d1f5c01f527d86f07bbb",
+      "backend/ai_chat/application/qualitative_documents.py": "d582f3ece2529259de7ddff3a2ca716f5a44eb8831275b9fc35473f516f37d28",
+      "backend/ai_chat/application/report_periods.py": "c84b553918ad950a6f7fe28f76b415aef9d6b19ee2ec2d7859841fa9e7d65486",
+      "backend/clawdata/financial_facts.py": "3a391102f1572e44a312e97f0275577a38cf25e6e0fff7dbdecd4389212cc7aa",
+      "backend/ai_chat/tests_p0_routing_safety.py": "1ec6c611b6737230db319a2d4940118d570e5fb9c1c7aa93db5c015eae3d11fa"
+    },
+    "runner_sha256": "53ecb4856980967f29c634aae0a63809e0ae22051fba0f144559003ed40bf691",
+    "limits": [
+      "Purposefully selected failure cases, not a random sample or production accuracy estimate.",
+      "Positive controls are synthetic contract fixtures; this does not prove correctness of financial data or retrieval.",
+      "No upstream planner, context recovery, source verification, number calculation or UI behavior is replayed.",
+      "Candidate only blocks full when the current compiler yields no applicable financial obligation; it does not complete missing obligations."
+    ]
+  },
+  "cases": [
+    {
+      "id": "D1-Q001",
+      "class": "recorded_false_full",
+      "synthetic": false,
+      "question": "Tiền gửi của nhà đầu tư tại SSI là bao nhiêu?",
+      "obligation": {
+        "metric_keys": [],
+        "facets": [],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": null,
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": false
+      },
+      "current": {
+        "state": "full",
+        "text": "- Đã xác minh — Tiền: 1.174.260.187.483 VND (2026-01-01; consolidated) [claim:17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae]",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "1174260187483",
+            "period": "2026-01-01",
+            "status": "accepted",
+            "subject": "Tiền",
+            "claim_id": "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae:d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44"
+            ],
+            "execution_trace_id": "0b9046dcbc1c68832353c0e2b94c68e2b787c1f06f418019c417d79dd8fdd8f7",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae:d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:0ec62c179c04a9f06e7d83e3e696ed1e260da55a5070278edf2af097de1dcdf5:line:13",
+            "claim_scope": "17f89358ee49516f89eaf06e7de512ebb71803e4840518e02933c7db9a254bae",
+            "metadata": {
+              "scope": "consolidated",
+              "period": "2026-01-01",
+              "ticker": "SSI",
+              "cell_id": "d0efb8db5d02336642be1c3f1799737767311f51c550eada505afb3794e95d44",
+              "page_end": 40,
+              "position": "opening",
+              "row_path": [
+                "Tiền"
+              ],
+              "table_id": "0ec62c179c04a9f06e7d83e3e696ed1e260da55a5070278edf2af097de1dcdf5",
+              "operation": "point_lookup",
+              "page_start": 40,
+              "column_path": [
+                "Số đầu năm VND"
+              ],
+              "report_type": "",
+              "source_line": 13,
+              "table_title": "5. TIỀN VÀ CÁC KHOẢN TƯƠNG ĐƯƠNG TIỀN",
+              "answer_shape": "scalar",
+              "parser_version": "canonical-financial-table-parser/v2",
+              "source_locator": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52:page:40:lines:11-18",
+              "executor_version": "financial-table-executor/v2",
+              "execution_trace_id": "0b9046dcbc1c68832353c0e2b94c68e2b787c1f06f418019c417d79dd8fdd8f7",
+              "document_version_id": "sha256:658065442a15cbe754cad9418074a6e25c6849aa7baccde0790f22f3d9101d52",
+              "verification_status": "verified"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        }
+      },
+      "candidate": {
+        "state": "review_required",
+        "text": "Chưa xác định đủ yêu cầu nghiệp vụ để xác nhận câu trả lời đầy đủ.",
+        "capability_id": "document_explanation",
+        "claims": [],
+        "evidence": [],
+        "degradation": "financial_obligation_unresolved",
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [],
+          "experimental_guard": {
+            "version": "offline-unknown-obligation-guard/v1",
+            "passed": false,
+            "reason": "financial_full_with_no_applicable_obligation"
+          }
+        }
+      },
+      "blocked_full": true,
+      "positive_full_preserved": null
+    },
+    {
+      "id": "D1-Q005",
+      "class": "recorded_false_full",
+      "synthetic": false,
+      "question": "Hoạt động tự doanh của VIX đang nắm giữ cổ phiếu nào trong quý 1 năm 2026? Giá trị nắm giữ là bao nhiêu? Đang lời hay lỗ?",
+      "obligation": {
+        "metric_keys": [],
+        "facets": [],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": "2026-03-31",
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": false
+      },
+      "current": {
+        "state": "full",
+        "text": "- Đã xác minh — - Cổ phiếu: 2.349.741.723.200 VND (2026-03-31; separate) [claim:5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1]",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "separate",
+            "value": "2349741723200",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "- Cổ phiếu",
+            "claim_id": "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1:39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f"
+            ],
+            "execution_trace_id": "6261647f220acf2452802c9200e1671f746bf41fd27dc11e97c5775493a571a0",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1:39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9:395a581ee8b81492b3ca80aadb8c41e30bc94e642566512b443d40bce4a6fdfa:line:16",
+            "claim_scope": "5c56b5f65c2e8a7a6e279223b95d8187b688c8b4df206473c4dc30a991623ef1",
+            "metadata": {
+              "scope": "separate",
+              "period": "2026-03-31",
+              "ticker": "VIX",
+              "cell_id": "39d420075b202a5968e43a5549198d9d8e51e83ca81c23da35382c3d3991f67f",
+              "page_end": 32,
+              "position": "",
+              "row_path": [
+                "- Cổ phiếu"
+              ],
+              "table_id": "395a581ee8b81492b3ca80aadb8c41e30bc94e642566512b443d40bce4a6fdfa",
+              "operation": "point_lookup",
+              "page_start": 32,
+              "column_path": [
+                "Giá trị khối lượng giao dịch thực hiện trong kỳ <br> VND"
+              ],
+              "report_type": "",
+              "source_line": 16,
+              "table_title": "6. GIÁ TRỊ, KHỐI LƯỢNG GIAO DỊCH THỰC HIỆN TRONG KỲ",
+              "answer_shape": "scalar",
+              "parser_version": "canonical-financial-table-parser/v2",
+              "source_locator": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9:page:32:lines:13-23",
+              "executor_version": "financial-table-executor/v2",
+              "execution_trace_id": "6261647f220acf2452802c9200e1671f746bf41fd27dc11e97c5775493a571a0",
+              "document_version_id": "sha256:0fe227276104b00913d634d440a4b82f1afb838ff93ff25dc3cdd5cc694eb5c9",
+              "verification_status": "verified"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        }
+      },
+      "candidate": {
+        "state": "review_required",
+        "text": "Chưa xác định đủ yêu cầu nghiệp vụ để xác nhận câu trả lời đầy đủ.",
+        "capability_id": "document_explanation",
+        "claims": [],
+        "evidence": [],
+        "degradation": "financial_obligation_unresolved",
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [],
+          "experimental_guard": {
+            "version": "offline-unknown-obligation-guard/v1",
+            "passed": false,
+            "reason": "financial_full_with_no_applicable_obligation"
+          }
+        }
+      },
+      "blocked_full": true,
+      "positive_full_preserved": null
+    },
+    {
+      "id": "D1-Q019",
+      "class": "recorded_false_full",
+      "synthetic": false,
+      "question": "VHM Phải thu khách hàng tăng tập trung ở những đối tác nào? Những khoản đó có quá hạn, không có tài sản bảo đảm, được gia hạn hoặc phải trích lập dự phòng không?",
+      "obligation": {
+        "metric_keys": [
+          "trade_receivables"
+        ],
+        "facets": [],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": null,
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": true
+      },
+      "current": {
+        "state": "full",
+        "text": "Dữ liệu structured gần nhất của VHM:\n- Phải thu khách hàng: 23.488.063 VND (FY 2025)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.",
+        "capability_id": "financial_fact",
+        "claims": [
+          {
+            "unit": "VND",
+            "year": 2025,
+            "label": "Phải thu khách hàng",
+            "value": "23488063",
+            "metric": "trade_receivables",
+            "period": "FY",
+            "formula": null,
+            "operands": null,
+            "claim_type": "direct",
+            "evidence_ids": [
+              "structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce"
+            ],
+            "verification_status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce",
+            "source_type": "structured_financial",
+            "source_ref": "urn:sha256:f2068861297d3aa4efb4be9542855b5ba58bf82e9c78a0176e4c52f71639cc62",
+            "claim_scope": "VHM trade_receivables FY 2025",
+            "metadata": {
+              "unit": "VND",
+              "year": 2025,
+              "period": "FY",
+              "ticker": "VHM",
+              "cell_id": "51af54072b7c1319847564ce42bf6e294d3433a89d27da6c9c5f296318fb44f4",
+              "formula": null,
+              "chunk_id": "7f2cc984e0099c4d8f2fac1869d3e16438903b6f2fcf76e31023aac6c103dc69",
+              "operands": null,
+              "page_end": 14,
+              "claim_type": "direct",
+              "field_code": "trade_receivables",
+              "page_start": 14,
+              "report_type": "annual_audited_financial_statement",
+              "consolidated": true,
+              "data_authority": {
+                "policy_id": "local_r1_published_r2_projection.v1",
+                "source_ref": "ai_chat_local_structured_financial_facts",
+                "audit_status": "inherited_from_published_r2_acceptance",
+                "period_authority": true,
+                "publication_date": "available_in_document_version",
+                "revision_history": "immutable_source_version",
+                "numeric_authority": true,
+                "consolidation_scope": "explicit_per_source_document",
+                "point_in_time_level": "document_and_cell_provenance"
+              },
+              "source_locator": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7:page:14:lines:11-33",
+              "statement_type": "balance_sheet",
+              "source_authority": "published_r2_typed_cell_projection",
+              "projection_version": "local-r1-projection/v1",
+              "document_version_id": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [
+            "R1"
+          ],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ],
+          "semantic_validation": {
+            "version": "answer-obligation-validator/v2",
+            "passed": true,
+            "operation": "lookup",
+            "required_metrics": [
+              "trade_receivables"
+            ],
+            "matched_metrics": [
+              "trade_receivables"
+            ],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_facets": [],
+            "required_concepts": [],
+            "missing_concepts": [],
+            "completeness_required": false,
+            "failures": []
+          }
+        }
+      },
+      "candidate": {
+        "state": "full",
+        "text": "Dữ liệu structured gần nhất của VHM:\n- Phải thu khách hàng: 23.488.063 VND (FY 2025)\nLưu ý: một hoặc nhiều chỉ tiêu được lấy từ kỳ gần nhất không vượt quá kỳ yêu cầu; không coi đây là dữ liệu của kỳ chưa công bố.\nPhạm vi dữ liệu: R1 local được chiếu từ ô số của BCTC R2 đã publish và qua các cổng kiểm chứng; mỗi số giữ liên kết đến document, chunk, cell và phạm vi hợp nhất/riêng lẻ.",
+        "capability_id": "financial_fact",
+        "claims": [
+          {
+            "unit": "VND",
+            "year": 2025,
+            "label": "Phải thu khách hàng",
+            "value": "23488063",
+            "metric": "trade_receivables",
+            "period": "FY",
+            "formula": null,
+            "operands": null,
+            "claim_type": "direct",
+            "evidence_ids": [
+              "structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce"
+            ],
+            "verification_status": "verified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "structured:VHM:trade_receivables:2025:FY:51af54072b7c1319847564ce",
+            "source_type": "structured_financial",
+            "source_ref": "urn:sha256:f2068861297d3aa4efb4be9542855b5ba58bf82e9c78a0176e4c52f71639cc62",
+            "claim_scope": "VHM trade_receivables FY 2025",
+            "metadata": {
+              "unit": "VND",
+              "year": 2025,
+              "period": "FY",
+              "ticker": "VHM",
+              "cell_id": "51af54072b7c1319847564ce42bf6e294d3433a89d27da6c9c5f296318fb44f4",
+              "formula": null,
+              "chunk_id": "7f2cc984e0099c4d8f2fac1869d3e16438903b6f2fcf76e31023aac6c103dc69",
+              "operands": null,
+              "page_end": 14,
+              "claim_type": "direct",
+              "field_code": "trade_receivables",
+              "page_start": 14,
+              "report_type": "annual_audited_financial_statement",
+              "consolidated": true,
+              "data_authority": {
+                "policy_id": "local_r1_published_r2_projection.v1",
+                "source_ref": "ai_chat_local_structured_financial_facts",
+                "audit_status": "inherited_from_published_r2_acceptance",
+                "period_authority": true,
+                "publication_date": "available_in_document_version",
+                "revision_history": "immutable_source_version",
+                "numeric_authority": true,
+                "consolidation_scope": "explicit_per_source_document",
+                "point_in_time_level": "document_and_cell_provenance"
+              },
+              "source_locator": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7:page:14:lines:11-33",
+              "statement_type": "balance_sheet",
+              "source_authority": "published_r2_typed_cell_projection",
+              "projection_version": "local-r1-projection/v1",
+              "document_version_id": "sha256:34401a7f83d684310b5a79f8bbefc54235d62f4d8fd670ccfe25ec6a2eee31f7"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "coverage": [
+            "exact"
+          ],
+          "confidence": 1.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_covered"
+          ],
+          "selected_routes": [
+            "R1"
+          ],
+          "answering_routes": [
+            "R1"
+          ],
+          "attempted_routes": [
+            "R1"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "exact",
+              "route_id": "R1",
+              "reason_code": "structured_metric_covered",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [
+            "R1"
+          ],
+          "semantic_validation": {
+            "version": "answer-obligation-validator/v2",
+            "passed": true,
+            "operation": "lookup",
+            "required_metrics": [
+              "trade_receivables"
+            ],
+            "matched_metrics": [
+              "trade_receivables"
+            ],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_facets": [],
+            "required_concepts": [],
+            "missing_concepts": [],
+            "completeness_required": false,
+            "failures": []
+          }
+        }
+      },
+      "blocked_full": false,
+      "positive_full_preserved": null
+    },
+    {
+      "id": "D1-Q083",
+      "class": "recorded_false_full",
+      "synthetic": false,
+      "question": "Tồn kho HPG tăng chủ yếu ở nguyên vật liệu, sản phẩm dở dang hay thành phẩm?",
+      "obligation": {
+        "metric_keys": [],
+        "facets": [],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": null,
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": false
+      },
+      "current": {
+        "state": "full",
+        "text": "- Đã xác minh — Chi phí sản xuất kinh doanh dở dang: 1.531.098.265.273 VND (2026-03-31; consolidated) [claim:9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c]\n- Đã xác minh — Thành phẩm: 11.443.444.800.563 VND (2026-03-31; consolidated) [claim:20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0]",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "1531098265273",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "Chi phí sản xuất kinh doanh dở dang",
+            "claim_id": "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c",
+            "predicate": "inventory_amount",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c:0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a"
+            ],
+            "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          },
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "11443444800563",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "Thành phẩm",
+            "claim_id": "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0",
+            "predicate": "inventory_amount",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0:2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8"
+            ],
+            "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c:0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708:line:28",
+            "claim_scope": "9e360073ff8ffea8cf91ee8d2bf90dbd0bb5a5ea6a87e8bf7e39842da30d175c",
+            "metadata": {
+              "scope": "consolidated",
+              "period": "2026-03-31",
+              "ticker": "HPG",
+              "cell_id": "0ab0dc331229b26cbe161410b10b4029a4944b1134c6b73f4dab08fac1e6b08a",
+              "page_end": 18,
+              "position": "closing",
+              "row_path": [
+                "Chi phí sản xuất kinh doanh dở dang"
+              ],
+              "table_id": "494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708",
+              "operation": "row_lookup",
+              "page_start": 18,
+              "column_path": [
+                "31/03/2026",
+                "Giá trị** <br> **VND"
+              ],
+              "report_type": "",
+              "source_line": 28,
+              "table_title": "5. Hàng tồn kho",
+              "answer_shape": "table",
+              "parser_version": "canonical-financial-table-parser/v2",
+              "source_locator": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:18:lines:22-32",
+              "executor_version": "financial-table-executor/v2",
+              "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+              "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+              "verification_status": "verified"
+            }
+          },
+          {
+            "evidence_id": "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0:2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708:line:29",
+            "claim_scope": "20254970e109a4aba51715b8e61d9bb75579a2e49e22f20d6e44679eb36d14d0",
+            "metadata": {
+              "scope": "consolidated",
+              "period": "2026-03-31",
+              "ticker": "HPG",
+              "cell_id": "2d3590d450c3edea9613b4bfc6fd151fd3ce25fa338a116c3f324112834d4df8",
+              "page_end": 18,
+              "position": "closing",
+              "row_path": [
+                "Thành phẩm"
+              ],
+              "table_id": "494310b0dc4ef60a82e2160b09790ed7bc865438ca8780da42c0e398afdc6708",
+              "operation": "row_lookup",
+              "page_start": 18,
+              "column_path": [
+                "31/03/2026",
+                "Giá trị** <br> **VND"
+              ],
+              "report_type": "",
+              "source_line": 29,
+              "table_title": "5. Hàng tồn kho",
+              "answer_shape": "table",
+              "parser_version": "canonical-financial-table-parser/v2",
+              "source_locator": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e:page:18:lines:22-32",
+              "executor_version": "financial-table-executor/v2",
+              "execution_trace_id": "26c87347e80ec309259c8b8212c5429583f17eaa2162c2fdd062737681da77a4",
+              "document_version_id": "sha256:a484b93ee49b1b79f5c538479e8e4fa2e4a62c21466bbcf6a4303e16341ab15e",
+              "verification_status": "verified"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        }
+      },
+      "candidate": {
+        "state": "review_required",
+        "text": "Chưa xác định đủ yêu cầu nghiệp vụ để xác nhận câu trả lời đầy đủ.",
+        "capability_id": "document_explanation",
+        "claims": [],
+        "evidence": [],
+        "degradation": "financial_obligation_unresolved",
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.45,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved"
+          ],
+          "selected_routes": [
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [],
+          "experimental_guard": {
+            "version": "offline-unknown-obligation-guard/v1",
+            "passed": false,
+            "reason": "financial_full_with_no_applicable_obligation"
+          }
+        }
+      },
+      "blocked_full": true,
+      "positive_full_preserved": null
+    },
+    {
+      "id": "D2-Q48_3",
+      "class": "recorded_false_full",
+      "synthetic": false,
+      "question": "Quay lại VCB, đúng ngày và loại báo cáo ban đầu.",
+      "obligation": {
+        "metric_keys": [],
+        "facets": [],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": null,
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": false
+      },
+      "current": {
+        "state": "full",
+        "text": "- Đã xác minh — I. Thu nhập lãi thuần: 635.000.000 VND (2026-03-31; consolidated) [claim:f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d]",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "unit": "VND",
+            "scope": "consolidated",
+            "value": "635000000",
+            "period": "2026-03-31",
+            "status": "accepted",
+            "subject": "I. Thu nhập lãi thuần",
+            "claim_id": "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d",
+            "predicate": "value",
+            "claim_type": "observed",
+            "evidence_ids": [
+              "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d:2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f"
+            ],
+            "schema_version": "verified-financial-claim/v2",
+            "source_cell_ids": [
+              "2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f"
+            ],
+            "execution_trace_id": "d675a73842547ab972bec9426cdbb71398fd7c00fe1ae438edeb054b689fd16c",
+            "verification_status": "verified",
+            "verification_reasons": [
+              "verified"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d:2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:3f29d838791c29f958a33e6c908057575dc6aa3b7c5253ba634c9e2e89db0617:line:19",
+            "claim_scope": "f7e9743d54b734f3388189a371eda6b7be4b90fb705ecdf55c54c1e61ff8156d",
+            "metadata": {
+              "scope": "consolidated",
+              "period": "2026-03-31",
+              "ticker": "VCB",
+              "cell_id": "2173311cf26abb3c21c513f0fe0e92b7491bc7a2ee53472f1bfe2a0000612c5f",
+              "page_end": 41,
+              "position": "",
+              "row_path": [
+                "I. Thu nhập lãi thuần"
+              ],
+              "table_id": "3f29d838791c29f958a33e6c908057575dc6aa3b7c5253ba634c9e2e89db0617",
+              "operation": "point_lookup",
+              "page_start": 41,
+              "column_path": [
+                "Loại trừ",
+                "Triệu VND"
+              ],
+              "report_type": "",
+              "source_line": 19,
+              "table_title": "(b) Báo cáo bộ phận theo lĩnh vực kinh doanh",
+              "answer_shape": "scalar",
+              "parser_version": "canonical-financial-table-parser/v2",
+              "source_locator": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980:page:41:lines:14-36",
+              "executor_version": "financial-table-executor/v2",
+              "execution_trace_id": "d675a73842547ab972bec9426cdbb71398fd7c00fe1ae438edeb054b689fd16c",
+              "document_version_id": "sha256:28944ec52d7378503630ac77432d56f5f61bff3c68deae817f62e12efce0c980",
+              "verification_status": "verified"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": []
+        }
+      },
+      "candidate": {
+        "state": "review_required",
+        "text": "Chưa xác định đủ yêu cầu nghiệp vụ để xác nhận câu trả lời đầy đủ.",
+        "capability_id": "document_explanation",
+        "claims": [],
+        "evidence": [],
+        "degradation": "financial_obligation_unresolved",
+        "routing_metadata": {
+          "coverage": [
+            "none",
+            "none",
+            "unknown"
+          ],
+          "confidence": 0.0,
+          "plan_version": "coverage-first-v2",
+          "reason_codes": [
+            "structured_metric_unresolved",
+            "document_fallback_unresolved",
+            "r1_out_of_scope_document_fallback"
+          ],
+          "fallback_from": {
+            "state": "out_of_scope",
+            "degradation": "unknown_metric",
+            "capability_id": "financial_fact"
+          },
+          "selected_routes": [
+            "R1",
+            "R2"
+          ],
+          "answering_routes": [
+            "R2"
+          ],
+          "attempted_routes": [
+            "R1",
+            "R2"
+          ],
+          "route_candidates": [
+            {
+              "coverage": "none",
+              "route_id": "R1",
+              "reason_code": "structured_metric_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "none",
+              "route_id": "R2",
+              "reason_code": "document_fallback_unresolved",
+              "obligation_id": "structured-1"
+            },
+            {
+              "coverage": "unknown",
+              "route_id": "R2",
+              "reason_code": "r1_out_of_scope_document_fallback",
+              "obligation_id": "fallback-document-1"
+            }
+          ],
+          "semantic_planner": {
+            "mode": "primary",
+            "model": "glm-5.3-flash",
+            "called": true,
+            "status": "fallback_error",
+            "provider": "openai_compatible",
+            "error_type": "request_error"
+          },
+          "coverage_qualified_routes": [],
+          "experimental_guard": {
+            "version": "offline-unknown-obligation-guard/v1",
+            "passed": false,
+            "reason": "financial_full_with_no_applicable_obligation"
+          }
+        }
+      },
+      "blocked_full": true,
+      "positive_full_preserved": null
+    },
+    {
+      "id": "P1-EPS",
+      "class": "positive_control",
+      "synthetic": true,
+      "question": "EPS cơ bản của MWG quý 1 2026 là bao nhiêu?",
+      "obligation": {
+        "metric_keys": [
+          "basic_eps"
+        ],
+        "facets": [],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": "2026-03-31",
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": true
+      },
+      "current": {
+        "state": "full",
+        "text": "- Đã xác minh — Lãi cơ bản trên cổ phiếu: 1 VND/share",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "subject": "Lãi cơ bản trên cổ phiếu",
+            "unit": "VND/share",
+            "period": "2026-03-31",
+            "metric": "basic_eps"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "p0:evidence",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "fixture",
+            "claim_scope": "p0",
+            "metadata": {
+              "period": "2026-03-31"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "semantic_validation": {
+            "version": "answer-obligation-validator/v2",
+            "passed": true,
+            "operation": "lookup",
+            "required_metrics": [
+              "basic_eps"
+            ],
+            "matched_metrics": [
+              "basic_eps"
+            ],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_facets": [],
+            "required_concepts": [],
+            "missing_concepts": [],
+            "completeness_required": false,
+            "failures": []
+          }
+        }
+      },
+      "candidate": {
+        "state": "full",
+        "text": "- Đã xác minh — Lãi cơ bản trên cổ phiếu: 1 VND/share",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "subject": "Lãi cơ bản trên cổ phiếu",
+            "unit": "VND/share",
+            "period": "2026-03-31",
+            "metric": "basic_eps"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "p0:evidence",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "fixture",
+            "claim_scope": "p0",
+            "metadata": {
+              "period": "2026-03-31"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "semantic_validation": {
+            "version": "answer-obligation-validator/v2",
+            "passed": true,
+            "operation": "lookup",
+            "required_metrics": [
+              "basic_eps"
+            ],
+            "matched_metrics": [
+              "basic_eps"
+            ],
+            "missing_metrics": [],
+            "required_facets": [],
+            "missing_facets": [],
+            "required_concepts": [],
+            "missing_concepts": [],
+            "completeness_required": false,
+            "failures": []
+          }
+        }
+      },
+      "blocked_full": false,
+      "positive_full_preserved": true
+    },
+    {
+      "id": "P2-BANK-FACET",
+      "class": "positive_control",
+      "synthetic": true,
+      "question": "Số cuối năm vay ngân hàng ngắn hạn của VNG trong 2025 như thế nào?",
+      "obligation": {
+        "metric_keys": [],
+        "facets": [
+          {
+            "facet_id": "short_term_bank_borrowings",
+            "aliases": [
+              "vay ngan hang",
+              "short term bank borrowings"
+            ],
+            "expected_unit": "VND"
+          }
+        ],
+        "required_concepts": [],
+        "operation": "lookup",
+        "requested_period": "2025-12-31",
+        "requested_period_from": null,
+        "requested_period_to": null,
+        "requested_scope": null,
+        "qualitative_concept": null,
+        "completeness_required": false,
+        "applicable": true
+      },
+      "current": {
+        "state": "full",
+        "text": "- Đã xác minh — Vay ngân hàng: 1 VND",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "subject": "Vay ngân hàng",
+            "unit": "VND",
+            "period": "2025-12-31"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "p0:evidence",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "fixture",
+            "claim_scope": "p0",
+            "metadata": {
+              "period": "2025-12-31"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "semantic_validation": {
+            "version": "answer-obligation-validator/v2",
+            "passed": true,
+            "operation": "lookup",
+            "required_metrics": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [
+              "short_term_bank_borrowings"
+            ],
+            "missing_facets": [],
+            "required_concepts": [],
+            "missing_concepts": [],
+            "completeness_required": false,
+            "failures": []
+          }
+        }
+      },
+      "candidate": {
+        "state": "full",
+        "text": "- Đã xác minh — Vay ngân hàng: 1 VND",
+        "capability_id": "document_explanation",
+        "claims": [
+          {
+            "subject": "Vay ngân hàng",
+            "unit": "VND",
+            "period": "2025-12-31"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "p0:evidence",
+            "source_type": "typed_financial_table_cell",
+            "source_ref": "fixture",
+            "claim_scope": "p0",
+            "metadata": {
+              "period": "2025-12-31"
+            }
+          }
+        ],
+        "degradation": null,
+        "routing_metadata": {
+          "semantic_validation": {
+            "version": "answer-obligation-validator/v2",
+            "passed": true,
+            "operation": "lookup",
+            "required_metrics": [],
+            "matched_metrics": [],
+            "missing_metrics": [],
+            "required_facets": [
+              "short_term_bank_borrowings"
+            ],
+            "missing_facets": [],
+            "required_concepts": [],
+            "missing_concepts": [],
+            "completeness_required": false,
+            "failures": []
+          }
+        }
+      },
+      "blocked_full": false,
+      "positive_full_preserved": true
+    }
+  ]
+}

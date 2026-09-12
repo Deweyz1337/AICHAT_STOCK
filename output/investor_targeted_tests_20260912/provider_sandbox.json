@@ -1,0 +1,39 @@
+{
+  "label": "sandbox",
+  "git_sha": "20ab76b4c578037f820f9948a7f2a3e531111f2f",
+  "endpoint_fingerprint": "7439d7e0e9cc895737bc3e2bbc990842a9ddb9148bb6c53068747c1bd284a5b4",
+  "model": "glm-5.3-flash",
+  "proxy_variables_present": [],
+  "credential_configured": true,
+  "dns": {
+    "resolved": true,
+    "address_count": 2
+  },
+  "status": "error",
+  "exception": {
+    "type": "SemanticPlannerUnavailable",
+    "causes": [
+      {
+        "type": "ConnectionError",
+        "causes": [
+          {
+            "type": "MaxRetryError",
+            "causes": [
+              {
+                "type": "NewConnectionError",
+                "causes": [
+                  {
+                    "type": "PermissionError",
+                    "errno": 13,
+                    "winerror": 10013
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_ms": 15
+}

@@ -1,0 +1,17 @@
+{
+  "git_sha": "20ab76b4c578037f820f9948a7f2a3e531111f2f",
+  "baseline_151_unchanged": true,
+  "checked_backend_hashes_unchanged": true,
+  "guard_invocations": 14,
+  "retrieval_branches": 12,
+  "retrieval_transaction_read_only": true,
+  "context_real_transitions_per_variant": 6,
+  "context_variants": 3,
+  "context_controls_per_variant": 2,
+  "planner_payload_probe_fake_session": 1,
+  "temporal_executor_calls": 2,
+  "provider_attempts": 3,
+  "production_code_changed": false,
+  "local_links_checked": 29,
+  "financial_gold_graded": false
+}
