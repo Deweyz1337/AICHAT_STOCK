@@ -22,7 +22,16 @@ import subprocess
 def save(path, data):
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    temporary.replace(path)
+    for attempt in range(5):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            # Windows readers/indexers can briefly hold the destination open.
+            # Retry the same atomic checkpoint, never the admitted chat turn.
+            if attempt == 4:
+                raise
+            time.sleep(0.05 * (2 ** attempt))
 
 
 def request(opener, base, method, path, payload=None, headers=None, timeout=30):
@@ -107,10 +116,12 @@ def main():
     parser.add_argument('catalog', type=Path, help='UTF-8 text; one question per nonempty line')
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--base-url', default='http://127.0.0.1:8001')
+    parser.add_argument('--origin', help='Browser origin to reproduce proxy/CSRF checks, e.g. http://127.0.0.1:5177')
     parser.add_argument('--known-as-of', default='2026-09-12')
     parser.add_argument('--turn-timeout', type=float, default=180)
     parser.add_argument('--limit', type=int)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--allow-lexical', action='store_true', help='Explicit lexical baseline only; normal runs require live hybrid readiness')
     args = parser.parse_args()
     if args.turn_timeout <= 0 or (args.limit is not None and args.limit < 1):
         parser.error('timeouts and limits must be positive')
@@ -135,10 +146,13 @@ def main():
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         if (manifest['catalog_sha256'], manifest['known_as_of'], manifest['base_url']) != (digest, args.known_as_of, args.base_url):
             parser.error('resume configuration differs from original run')
+        if manifest.get('origin') != args.origin:
+            parser.error('resume Origin differs from original run')
     else:
         manifest = {'schema': 'investor-diagnostics/v1', 'run_id': uuid.uuid4().hex,
             'started_at': datetime.now(timezone.utc).isoformat(), 'catalog_sha256': digest,
             'case_count': len(cases), 'known_as_of': args.known_as_of, 'base_url': args.base_url,
+            'origin': args.origin,
             'conversation_policy': 'catalog_groups' if structured else 'independent_single_turn',
             'git_sha': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
             'git_status': subprocess.check_output(['git', 'status', '--short'], text=True),
@@ -150,6 +164,12 @@ def main():
     jar = LWPCookieJar(str(directory / 'session.cookies.local'))
     if args.resume and Path(jar.filename).exists(): jar.load(ignore_discard=True, ignore_expires=True)
     opener = build_opener(HTTPCookieProcessor(jar))
+    readiness = request(opener, args.base_url, 'GET', '/ready/')
+    save(directory / 'retrieval_readiness.json', readiness)
+    retrieval = body(readiness).get('retrieval') or {}
+    if readiness['http_status'] != 200 or (not args.allow_lexical and (retrieval.get('mode') != 'hybrid' or not retrieval.get('ok'))):
+        print(json.dumps({'hybrid_preflight_failed': readiness}, ensure_ascii=False))
+        return 2
     bootstrap = request(opener, args.base_url, 'GET', '/api/v2/ai/chat/capabilities')
     save(directory / 'preflight.json', bootstrap)
     csrf = next((c.value for c in jar if c.name == 'csrftoken'), None)
@@ -179,7 +199,8 @@ def main():
                 row['request']['conversation_id'] = conversations[group]
             save(path, row)
             row['admission'] = request(opener, args.base_url, 'POST', '/api/v2/ai/chat/turns', row['request'],
-                {'X-CSRFToken': csrf, 'Idempotency-Key': row['idempotency_key']})
+                {'X-CSRFToken': csrf, 'Idempotency-Key': row['idempotency_key'],
+                 'Origin': args.origin or args.base_url.rstrip('/')})
             row['turn_id'] = body(row['admission']).get('turn_id')
             if group and body(row['admission']).get('conversation_id'):
                 conversations[group] = body(row['admission'])['conversation_id']

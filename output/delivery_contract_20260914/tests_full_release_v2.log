@@ -1,0 +1,96 @@
+Creating test database for alias 'default'...
+
+System check identified some issues:
+
+WARNINGS:
+ai_knowledge.KnowledgeRelation: (models.W047) SQLite does not support unique constraints with nulls distinct.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+ai_knowledge.KnowledgeRelationSetCoverage: (models.W047) SQLite does not support unique constraints with nulls distinct.
+	HINT: A constraint won't be created. Silence this warning if you don't care about it.
+
+System check identified 2 issues (0 silenced).
+.{"capability":"unknown","chat_event":"admitted","scope":"dfe2cfd40bd211db","status":"admitted","turn_created":true,"turn_id":"128745bb-a2d8-4b1d-b310-269b40de9ea5"}
+.WARNING 2026-09-14 16:33:55,601 log Not Found: /api/v2/ai/chat/turns
+.{"capability":"document_explanation","chat_event":"admitted","scope":"1cbe8952c1a98f0d","status":"admitted","turn_created":true,"turn_id":"f51825be-0806-45af-9179-79a55f342df6"}
+.WARNING 2026-09-14 16:33:55,618 log Unauthorized: /api/v2/ai/chat/turns
+.{"capability":"unknown","chat_event":"admitted","scope":"e8fec12b82f88e89","status":"admitted","turn_created":true,"turn_id":"6015ea5e-dc0a-4d24-a393-d54137221a6d"}
+WARNING 2026-09-14 16:33:55,640 log Conflict: /api/v2/ai/chat/turns
+.{"capability":"unknown","chat_event":"admitted","scope":"3f66d330a0fdfc31","status":"admitted","turn_created":true,"turn_id":"5ce57ebc-950a-4e35-8f13-88e1408b05a5"}
+WARNING 2026-09-14 16:33:55,662 log Conflict: /api/v2/ai/chat/turns
+.{"capability":"unknown","chat_event":"admitted","scope":"2efff076ad5fd6cb","status":"admitted","turn_created":true,"turn_id":"2aa42b59-7d5d-4736-b9f1-c915095f2b00"}
+{"capability":"stable_education","chat_event":"admitted","scope":"2efff076ad5fd6cb","status":"completed","turn_created":false,"turn_id":"2aa42b59-7d5d-4736-b9f1-c915095f2b00"}
+.{"capability":"unknown","chat_event":"admitted","scope":"582f196c3f362da9","status":"admitted","turn_created":true,"turn_id":"f5c684ac-252d-4822-acc8-fa702a257a63"}
+.WARNING 2026-09-14 16:33:55,811 log Forbidden (CSRF token missing.): /api/v2/ai/chat/turns
+{"capability":"unknown","chat_event":"admitted","scope":"3aa97269d564a0bb","status":"admitted","turn_created":true,"turn_id":"1624fca4-2da1-417a-bb09-fbcaa659842d"}
+.WARNING 2026-09-14 16:33:55,841 log Not Found: /api/v2/ai/chat/turns
+....{"capability":"unknown","chat_event":"admitted","scope":"2b878dc1aee3fbc5","status":"admitted","turn_created":true,"turn_id":"b7beea96-0988-4b53-b52c-b3586ae4662e"}
+{"capability":"unknown","chat_event":"queue_published","scope":"2b878dc1aee3fbc5","status":"queued","turn_id":"b7beea96-0988-4b53-b52c-b3586ae4662e"}
+.{"capability":"unknown","chat_event":"admitted","scope":"4bc69cdf545a910b","status":"admitted","turn_created":true,"turn_id":"b6075938-946b-4196-8e6c-54e31916d67a"}
+{"capability":"unknown","chat_event":"queue_publish_failed","scope":"4bc69cdf545a910b","status":"queued","turn_id":"b6075938-946b-4196-8e6c-54e31916d67a"}
+ERROR 2026-09-14 16:33:56,009 log Service Unavailable: /api/v2/ai/chat/turns
+{"capability":"unknown","chat_event":"admitted","scope":"4bc69cdf545a910b","status":"queued","turn_created":false,"turn_id":"b6075938-946b-4196-8e6c-54e31916d67a"}
+{"capability":"unknown","chat_event":"queue_published","scope":"4bc69cdf545a910b","status":"queued","turn_id":"b6075938-946b-4196-8e6c-54e31916d67a"}
+.{"capability":"unknown","chat_event":"admitted","scope":"602c4e5e0cdfb8c6","status":"admitted","turn_created":true,"turn_id":"a3a5ec74-209f-4bce-b52e-cfea95c2b46f"}
+{"capability":"unknown","chat_event":"queue_published","scope":"602c4e5e0cdfb8c6","status":"queued","turn_id":"a3a5ec74-209f-4bce-b52e-cfea95c2b46f"}
+{"capability":"unknown","chat_event":"admitted","scope":"602c4e5e0cdfb8c6","status":"queued","turn_created":false,"turn_id":"a3a5ec74-209f-4bce-b52e-cfea95c2b46f"}
+{"capability":"unknown","chat_event":"queue_published","scope":"602c4e5e0cdfb8c6","status":"queued","turn_id":"a3a5ec74-209f-4bce-b52e-cfea95c2b46f"}
+.{"capability":"unknown","chat_event":"admitted","scope":"daa9db91eade2643","status":"admitted","turn_created":true,"turn_id":"637ab20f-c802-475d-b7e6-0a1dc2ad74e4"}
+{"capability":"unknown","chat_event":"queue_published","scope":"daa9db91eade2643","status":"queued","turn_id":"637ab20f-c802-475d-b7e6-0a1dc2ad74e4"}
+{"capability":"unknown","chat_event":"admitted","scope":"daa9db91eade2643","status":"queued","turn_created":false,"turn_id":"637ab20f-c802-475d-b7e6-0a1dc2ad74e4"}
+{"capability":"unknown","chat_event":"queue_publish_failed","scope":"daa9db91eade2643","status":"queued","turn_id":"637ab20f-c802-475d-b7e6-0a1dc2ad74e4"}
+ERROR 2026-09-14 16:33:56,073 log Service Unavailable: /api/v2/ai/chat/turns
+..{"capability":"unknown","chat_event":"worker_started","redelivered":false,"scope":"73a43e3d8d70a5c1","status":"running","turn_id":"555cedfd-95eb-4b7e-9f56-f794a9830e66"}
+..{"capability":"unknown","chat_event":"worker_started","redelivered":false,"scope":"ccc562f6a16ff0d5","status":"queued","turn_id":"aa3b90a3-18c5-40a7-8e23-7efcdd27aa00"}
+{"capability":"financial_fact","chat_event":"worker_finished","scope":"ccc562f6a16ff0d5","status":"completed","turn_id":"aa3b90a3-18c5-40a7-8e23-7efcdd27aa00"}
+.WARNING 2026-09-14 16:33:56,109 log Forbidden: /api/v2/ai/chat/turns
+.{"capability":"document_explanation","chat_event":"admitted","scope":"7cf3bc324422d413","status":"admitted","turn_created":true,"turn_id":"8e182250-c28a-44ac-8322-25a544364447"}
+{"capability":"document_explanation","chat_event":"queue_published","scope":"7cf3bc324422d413","status":"queued","turn_id":"8e182250-c28a-44ac-8322-25a544364447"}
+.....{"capability":"document_explanation","chat_event":"worker_started","redelivered":false,"scope":"7cf3bc324422d413","status":"queued","turn_id":"b3d102f6-05c3-4734-8e93-122120ce7f7b"}
+{"capability":"document_explanation","chat_event":"worker_finished","scope":"7cf3bc324422d413","status":"failed","turn_id":"b3d102f6-05c3-4734-8e93-122120ce7f7b"}
+..........................{"capability":"document_explanation","chat_event":"admitted","scope":"7cf3bc324422d413","status":"admitted","turn_created":true,"turn_id":"8443c5cf-7476-46da-ade0-c760395aea69"}
+{"capability":"document_explanation","chat_event":"queue_published","scope":"7cf3bc324422d413","status":"queued","turn_id":"8443c5cf-7476-46da-ade0-c760395aea69"}
+.WARNING 2026-09-14 16:33:57,134 log Unauthorized: /api/v2/ai/chat/capabilities
+.WARNING 2026-09-14 16:33:57,141 log Unauthorized: /api/v2/ai/chat/turns
+.WARNING 2026-09-14 16:33:57,149 log Unauthorized: /api/v2/ai/chat/turns
+WARNING 2026-09-14 16:33:57,152 log Unauthorized: /api/v2/ai/chat/turns
+.{"capability":"unknown","chat_event":"admitted","scope":"f7930a92a5fe9514","status":"admitted","turn_created":true,"turn_id":"79498a75-608a-4cb5-be11-bfa0e1db488e"}
+{"capability":"unknown","chat_event":"queue_published","scope":"f7930a92a5fe9514","status":"queued","turn_id":"79498a75-608a-4cb5-be11-bfa0e1db488e"}
+....ERROR 2026-09-14 16:33:57,176 log Service Unavailable: /ready/
+......{"capability":"unknown","chat_event":"admitted","scope":"0c10c503b66bd372","status":"admitted","turn_created":true,"turn_id":"511749a5-2175-4afc-bb35-cc442db3a82f"}
+{"capability":"unknown","chat_event":"queue_published","scope":"0c10c503b66bd372","status":"queued","turn_id":"511749a5-2175-4afc-bb35-cc442db3a82f"}
+.{"capability":"unknown","chat_event":"admitted","scope":"8f605f12f4a0ae07","status":"admitted","turn_created":true,"turn_id":"57514500-ed31-4fc4-b0d1-89c4aa544985"}
+{"capability":"unknown","chat_event":"queue_published","scope":"8f605f12f4a0ae07","status":"queued","turn_id":"57514500-ed31-4fc4-b0d1-89c4aa544985"}
+.{"capability":"unknown","chat_event":"admitted","scope":"4ba72082c2ff5665","status":"admitted","turn_created":true,"turn_id":"52381a91-e2d2-4e5d-8864-182c105905c3"}
+{"capability":"unknown","chat_event":"queue_published","scope":"4ba72082c2ff5665","status":"queued","turn_id":"52381a91-e2d2-4e5d-8864-182c105905c3"}
+WARNING 2026-09-14 16:33:57,268 log Bad Request: /api/v2/ai/chat/turns/52381a91-e2d2-4e5d-8864-182c105905c3/events
+.{"capability":"unknown","chat_event":"worker_started","redelivered":false,"scope":"03526847033a5c61","status":"queued","turn_id":"8874f49a-c19b-4952-aa44-3031363743a2"}
+{"capability":"unknown","chat_event":"worker_failed","error_code":"QUEUE_TIMEOUT","scope":"03526847033a5c61","status":"failed","turn_id":"8874f49a-c19b-4952-aa44-3031363743a2"}
+.{"capability":"unknown","chat_event":"worker_started","redelivered":false,"scope":"7cf3bc324422d413","status":"queued","turn_id":"98b64253-198d-4d44-ba0a-81402e9b7669"}
+{"capability":"unknown","chat_event":"worker_failed","error_code":"UNAUTHENTICATED","scope":"7cf3bc324422d413","status":"failed","turn_id":"98b64253-198d-4d44-ba0a-81402e9b7669"}
+.{"capability":"unknown","chat_event":"worker_started","redelivered":true,"scope":"33c4594444b59d42","status":"running","turn_id":"e700613a-4835-4b98-9052-96a20799d1c3"}
+{"capability":"financial_fact","chat_event":"worker_finished","scope":"33c4594444b59d42","status":"completed","turn_id":"e700613a-4835-4b98-9052-96a20799d1c3"}
+.{"capability":"unknown","chat_event":"worker_started","redelivered":false,"scope":"f5f352a50204fd96","status":"queued","turn_id":"62a95024-2630-4631-969a-bfe2e436f274"}
+{"capability":"unknown","chat_event":"worker_failed","error_code":"INTERNAL_ERROR","exception":"ConnectionError","scope":"f5f352a50204fd96","status":"failed","turn_id":"62a95024-2630-4631-969a-bfe2e436f274"}
+.{"capability":"unknown","chat_event":"worker_started","redelivered":false,"scope":"efde06dcd0d29872","status":"queued","turn_id":"1181afa5-f03b-442e-84d7-a1c8fa2c7617"}
+{"capability":"unknown","chat_event":"worker_failed","error_code":"CHAT_RUNTIME_DISABLED","scope":"efde06dcd0d29872","status":"failed","turn_id":"1181afa5-f03b-442e-84d7-a1c8fa2c7617"}
+......WARNING 2026-09-14 16:33:57,431 log Bad Request: /api/v2/ai/chat/conversations
+....WARNING 2026-09-14 16:33:57,457 log Bad Request: /api/v2/ai/chat/conversations/11834af4-c50f-46bc-9eba-d4cb646363c4/turns
+WARNING 2026-09-14 16:33:57,462 log Not Found: /api/v2/ai/chat/conversations/11834af4-c50f-46bc-9eba-d4cb646363c4/turns
+.WARNING 2026-09-14 16:33:57,471 log Bad Request: /api/v2/ai/chat/conversations/c5b7c1f7-4d59-4af2-9adf-11a007724998/turns
+...................{"capability":"relationship_graph","chat_event":"admitted","scope":"bc3b6b3d14238108","status":"admitted","turn_created":true,"turn_id":"8e64a161-53f2-412f-b55d-99128b74dcd5"}
+.............WARNING 2026-09-14 16:33:57,925 log Forbidden: /api/v2/ai/chat/turns
+.WARNING 2026-09-14 16:33:57,936 log Forbidden: /api/v2/ai/chat/turns
+.{"capability":"unknown","chat_event":"admitted","scope":"7c305d6c69665cc2","status":"admitted","turn_created":true,"turn_id":"5b9225a4-a731-4aa2-86f3-376d4e6c4eca"}
+{"capability":"unknown","chat_event":"queue_published","scope":"7c305d6c69665cc2","status":"queued","turn_id":"5b9225a4-a731-4aa2-86f3-376d4e6c4eca"}
+.{"capability":"unknown","chat_event":"admitted","scope":"741934bceee90cd5","status":"admitted","turn_created":true,"turn_id":"827814f9-e4d1-4637-a603-64a1a4a47415"}
+{"capability":"unknown","chat_event":"queue_published","scope":"741934bceee90cd5","status":"queued","turn_id":"827814f9-e4d1-4637-a603-64a1a4a47415"}
+...........................................................................WARNING 2026-09-14 16:33:59,115 log Forbidden (CSRF cookie not set.): /api/v2/ai/chat/turns
+.WARNING 2026-09-14 16:33:59,116 log Forbidden (Origin checking failed - http://untrusted.example does not match any trusted origins.): /api/v2/ai/chat/turns
+................................................................................................................................................................................................................................................................................ss.................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 792 tests in 42.960s
+
+OK (skipped=2)
+Destroying test database for alias 'default'...
+
+Found 792 test(s).

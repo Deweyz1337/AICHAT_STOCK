@@ -117,6 +117,12 @@ def runtime_status(*, probe_broker: bool = True) -> dict[str, Any]:
     knowledge_ok, knowledge_error = (
         _probe_knowledge_database() if knowledge_required else (True, None)
     )
+    hybrid_enabled = bool(getattr(settings, "AI_CHAT_R2_HYBRID_ENABLED", False))
+    if hybrid_enabled:
+        from ai_chat.infrastructure.hybrid_retrieval import hybrid_readiness
+        retrieval = hybrid_readiness()
+    else:
+        retrieval = {"ok": True, "mode": "lexical"}
     cache_ok, cache_error = _probe_cache()
     async_enabled = bool(
         getattr(settings, "AI_CHAT_V2_ENABLED", False)
@@ -130,11 +136,13 @@ def runtime_status(*, probe_broker: bool = True) -> dict[str, Any]:
         database_ok
         and structured_ok
         and knowledge_ok
+        and retrieval["ok"]
         and not config_errors
         and (not async_enabled or (cache_ok and broker_ok))
     )
     return {
         "ready": required_ok,
+        "retrieval": retrieval,
         "database": {"ok": database_ok, **({"error": database_error} if database_error else {})},
         "structured_database": {
             "ok": structured_ok,

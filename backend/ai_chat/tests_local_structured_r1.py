@@ -117,6 +117,16 @@ class LocalStructuredRepositoryTests(TestCase):
         self.assertEqual(payload["facts"][0]["document_version_id"], "sha256:version")
         self.assertEqual(payload["facts"][0]["cell_id"], "d" * 64)
 
+    def test_stored_quarter_year_contradiction_is_not_available_or_returned(self):
+        self.fact.column_label = "QUÝ I Năm 2024"
+        self.fact.save(update_fields=["column_label"])
+        repository = LocalStructuredFinancialRepository(corpus_id="corpus-v1")
+        self.assertEqual(repository.fetch_facts("FPT", ["net_income_after_tax"], "2024-12-31")["facts"], [])
+        self.assertFalse(repository.probe_coverage(Obligation(
+            "profit", "structured_fact", ("FPT",), concept_id="net_income_after_tax", period="2024",
+            query_text="Lợi nhuận sau thuế FPT năm 2024",
+        )))
+
     def test_local_metric_identity_survives_execution_and_publication(self):
         from ai_chat.application.answer_validation import validate_answer_obligations
         from ai_chat.application.executor import DeterministicExecutor

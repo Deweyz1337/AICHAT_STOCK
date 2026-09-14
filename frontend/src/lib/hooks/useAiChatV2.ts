@@ -10,6 +10,9 @@ import {
     type ChatV2ApiError,
     type ChatV2Capability,
     type ChatV2Evidence,
+    type ChatV2Event,
+    type ChatV2Presentation,
+    type ChatV2RoutingMetadata,
     type ChatV2Turn,
     type ChatV2Locale,
 } from '../api/aiChatV2'
@@ -21,6 +24,10 @@ export interface ChatV2Message {
     text: string
     status: 'streaming' | 'completed' | 'failed' | 'cancelled'
     evidence: ChatV2Evidence[]
+    state: string | null
+    claims: Record<string, unknown>[]
+    presentation: ChatV2Presentation | null
+    routing: ChatV2RoutingMetadata | null
     degradation: string | null
     routeId: string | null
     routes: ChatRoute[]
@@ -75,22 +82,50 @@ function messageStatusFromTurn(turn: ChatV2Turn): ChatV2Message['status'] {
     return 'streaming'
 }
 
-function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status']): ChatV2Message {
-    const routes = routesForRoutingMetadata(turn.answer?.routing)
+function isObject(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null
+}
+
+function routingFromAnswer(answer: ChatV2Turn['answer']): ChatV2RoutingMetadata | null {
+    const canonical = answer?.routing
+    const compatibility = answer?.routing_metadata
+    const routing = isObject(canonical) && (Object.keys(canonical).length > 0 || !isObject(compatibility))
+        ? canonical
+        : compatibility
+    return isObject(routing) ? routing as ChatV2RoutingMetadata : null
+}
+
+function presentationFromRouting(routing: ChatV2RoutingMetadata | null): ChatV2Presentation | null {
+    const presentation = routing?.presentation
+    if (!isObject(presentation) || typeof presentation.version !== 'string') return null
+    return presentation as ChatV2Presentation
+}
+
+export function isAnswerContentPresentation(presentation: ChatV2Presentation | null | undefined): boolean {
+    return presentation?.version === 'answer-content-v1'
+}
+
+export function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status'] = messageStatusFromTurn(turn)): ChatV2Message {
+    const routing = routingFromAnswer(turn.answer)
+    const routes = routesForRoutingMetadata(routing)
     const fallback = routeForCapability(turn.answer?.capability_id || turn.capability_id)
     return {
         id: turn.turn_id,
         role: 'assistant',
         text: turn.answer?.text || '',
         status,
-        evidence: turn.evidence,
+        evidence: Array.isArray(turn.evidence) ? turn.evidence : [],
+        state: turn.answer?.state ?? null,
+        claims: Array.isArray(turn.answer?.claims) ? turn.answer.claims : [],
+        presentation: presentationFromRouting(routing),
+        routing,
         degradation: turn.answer?.degradation || null,
         routeId: routes.length ? routes.join('+') : fallback,
         routes,
     }
 }
 
-function messagesFromTurns(turns: ChatV2Turn[]): ChatV2Message[] {
+export function messagesFromTurns(turns: ChatV2Turn[]): ChatV2Message[] {
     return turns.flatMap((turn) => [
         {
             id: `server-user-${turn.turn_id}`,
@@ -98,12 +133,53 @@ function messagesFromTurns(turns: ChatV2Turn[]): ChatV2Message[] {
             text: turn.input_text || '',
             status: 'completed' as const,
             evidence: [],
+            state: null,
+            claims: [],
+            presentation: null,
+            routing: null,
             degradation: null,
             routeId: null,
             routes: [],
         },
         messageFromTurn(turn, messageStatusFromTurn(turn)),
     ])
+}
+
+function eventAnswerData(event: ChatV2Event): Record<string, unknown> {
+    const nested = event.data.answer
+    return isObject(nested) ? nested : event.data
+}
+
+/**
+ * Merge only fields supplied by the server's event payload.  Token events are
+ * normally text-only, while a future/replayed meta or done event may carry the
+ * final answer metadata.  This keeps state, claims, and presentation intact
+ * until the authoritative terminal snapshot arrives.
+ */
+export function applyChatEvent(message: ChatV2Message, event: ChatV2Event): ChatV2Message {
+    const data = eventAnswerData(event)
+    let next = message
+    if (typeof data.state === 'string') next = { ...next, state: data.state }
+    if (Array.isArray(data.claims)) next = { ...next, claims: data.claims as Record<string, unknown>[] }
+    const rawRouting = data.routing ?? data.routing_metadata
+    if (isObject(rawRouting)) {
+        const routing = rawRouting as ChatV2RoutingMetadata
+        next = { ...next, routing, presentation: presentationFromRouting(routing) }
+    } else if (isObject(data.presentation) && typeof data.presentation.version === 'string') {
+        const routing = { ...(next.routing || {}), presentation: data.presentation } as ChatV2RoutingMetadata
+        next = { ...next, routing, presentation: data.presentation as ChatV2Presentation }
+    }
+    if (typeof data.degradation === 'string' || data.degradation === null) {
+        next = { ...next, degradation: data.degradation as string | null }
+    }
+    const rawEvidence = event.data.evidence ?? data.evidence
+    if (Array.isArray(rawEvidence)) next = { ...next, evidence: rawEvidence as ChatV2Evidence[] }
+    if (event.event !== 'token') return next
+    const rawToken = event.data.token
+    const token = typeof rawToken === 'string'
+        ? rawToken
+        : isObject(event.data.answer) ? '' : typeof event.data.text === 'string' ? event.data.text : ''
+    return token ? { ...next, text: `${next.text}${token}` } : next
 }
 
 function readPendingTurn(locale: ChatV2Locale): PendingTurn | null {
@@ -310,6 +386,10 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                             text: recoveryTurn!.input_text || '',
                             status: 'completed',
                             evidence: [],
+                            state: null,
+                            claims: [],
+                            presentation: null,
+                            routing: null,
                             degradation: null,
                             routeId: null,
                             routes: [],
@@ -343,11 +423,9 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                     locale,
                     after: recoveryTurn.sequence,
                     onEvent: (event) => {
-                        if (!isCurrentOperation(operation) || event.event !== 'token') return
-                        const token = String(event.data.token || event.data.text || '')
-                        if (!token) return
+                        if (!isCurrentOperation(operation)) return
                         setMessages((current) => current.map((item) => item.id === recoveryTurn!.turn_id
-                            ? { ...item, text: `${item.text}${token}` }
+                            ? applyChatEvent(item, event)
                             : item))
                     },
                 })
@@ -385,7 +463,8 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
         if (!operation) return
         setError(null)
         const userMessage: ChatV2Message = {
-            id: `user-${requestId()}`, role: 'user', text: normalized, status: 'completed', evidence: [], degradation: null, routeId: null,
+            id: `user-${requestId()}`, role: 'user', text: normalized, status: 'completed', evidence: [], state: null, claims: [],
+            presentation: null, routing: null, degradation: null, routeId: null,
             routes: [],
         }
         setMessages((current) => [...current, userMessage])
@@ -411,11 +490,9 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                 signal: operation.controller.signal,
                 locale,
                 onEvent: (event) => {
-                    if (!isCurrentOperation(operation) || event.event !== 'token') return
-                    const token = String(event.data.token || event.data.text || '')
-                    if (!token) return
+                    if (!isCurrentOperation(operation)) return
                     setMessages((current) => current.map((item) => item.id === turn.turn_id
-                        ? { ...item, text: `${item.text}${token}` }
+                        ? applyChatEvent(item, event)
                         : item))
                 },
             })
@@ -445,6 +522,10 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                             text: '',
                             status: 'streaming',
                             evidence: [],
+                            state: null,
+                            claims: [],
+                            presentation: null,
+                            routing: null,
                             degradation: null,
                             routeId: null,
                             routes: [],

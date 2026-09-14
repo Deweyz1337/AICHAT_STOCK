@@ -280,6 +280,12 @@ class DjangoKnowledgeSearchRepository:
                 ticker=filters.ticker, cutoff=filters.knowledge_as_of,
                 database_alias=alias,
             ))
+        if filters.latest_period_only:
+            latest_period = queryset.order_by("-version__document__period_end").values_list(
+                "version__document__period_end", flat=True,
+            ).first()
+            if latest_period is not None:
+                queryset = queryset.filter(version__document__period_end=latest_period)
         return queryset
 
     @staticmethod

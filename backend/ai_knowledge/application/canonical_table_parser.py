@@ -272,6 +272,8 @@ def infer_period(
     report_period: str,
     position: str,
 ) -> str:
+    from ai_knowledge.application.source_temporal import explicit_quarter_period
+
     explicit_period = _path_date(path)
     if explicit_period:
         return explicit_period
@@ -297,6 +299,9 @@ def infer_period(
         month = next(iter(quarters)) * 3 if quarters else anchor.month
         day = monthrange(year, month)[1] if quarters else min(anchor.day, monthrange(year, month)[1])
         return date(year, month, day).isoformat()
+    stated_quarter = explicit_quarter_period(path)
+    if stated_quarter:
+        return stated_quarter.isoformat()
     if position == "opening" and "dau nam" in folded and report_period:
         try:
             return date.fromisoformat(report_period).replace(

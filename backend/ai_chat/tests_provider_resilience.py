@@ -55,3 +55,20 @@ class ProviderResilienceTests(SimpleTestCase):
         with self.assertRaisesRegex(SemanticPlannerUnavailable,'request_timeout'):
             p.plan(TurnRequest(text='?',idempotency_key='timeout-test'),tickers=())
         self.assertEqual(s.post.call_count,1)
+
+    @patch('ai_chat.infrastructure.semantic_planner.time.sleep')
+    def test_attempt_diagnostics_preserve_retry_and_error(self, sleep):
+        p, _ = self.planner([response(503), response(200)])
+        attempts = []
+        with patch('ai_chat.infrastructure.semantic_planner.time.perf_counter', side_effect=[1, 1.25, 2, 2.5]):
+            p._post_completion('url', timeout=30, attempts=attempts)
+        self.assertEqual(attempts, [
+            {'attempt': 1, 'http_status': 503, 'elapsed_ms': 250},
+            {'attempt': 2, 'http_status': 200, 'elapsed_ms': 500},
+        ])
+        p, _ = self.planner([requests.Timeout()])
+        attempts = []
+        with self.assertRaises(requests.Timeout):
+            p._post_completion('url', timeout=30, attempts=attempts)
+        self.assertEqual(attempts[0]['error_type'], 'Timeout')
+        self.assertNotIn('url', attempts[0])

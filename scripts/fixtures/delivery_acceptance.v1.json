@@ -1,0 +1,493 @@
+{
+  "schema": "delivery-acceptance/v1",
+  "frozen_at": "2026-09-14",
+  "gold_source_policy": "Question text, manually reviewed recorded planner payloads, and accepted source receipts are the gold. Normalizer output and renderer output are observations only.",
+  "normalizer_is_gold": false,
+  "renderer_is_gold": false,
+  "source_bundles": {
+    "q207_hdc": {
+      "basis": "saved Q207 accepted source data",
+      "facts": [
+        {
+          "fact_id": "q207-current",
+          "claim_id": "d5db31fa7be80bbee939faeb9d1a13e8ae7408c6b71e6163f33de3a7ff588889",
+          "ticker": "HDC",
+          "metric": "net_revenue",
+          "period_end": "2026-03-31",
+          "period_kind": "quarter",
+          "scope": "consolidated",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "248696847347",
+          "source_cell_id": "83009e655c79a18a6f2db2aa7371f1cd8a0c49c5d7527cc69f74bf1c432bfa21",
+          "document_version_id": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+          "source_locator": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459:page:48:lines:21-24",
+          "evidence_id": "execution:df967ada59bb583ec3b69be8821ebb7ca6a8c565",
+          "source_type": "typed_financial_table_cell"
+        },
+        {
+          "fact_id": "q207-prior",
+          "claim_id": "531d8e724452b3c2bd894bd8b7c10fbec3119dfd79f652a007aaff807e3a2312",
+          "ticker": "HDC",
+          "metric": "net_revenue",
+          "period_end": "2025-03-31",
+          "period_kind": "quarter",
+          "scope": "consolidated",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "98970808366",
+          "source_cell_id": "fb4a6285224866e4ec0a836be0004d4a1c39129dd0700f97b12d037620b30b27",
+          "document_version_id": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459",
+          "source_locator": "sha256:0d4d730bb9720d76327778dbd8459eb4befb5613456e9d9a16562f7ec6d1b459:page:48:lines:21-24",
+          "evidence_id": "execution:baee387853d930913a6e1384d051dae935d88386",
+          "source_type": "typed_financial_table_cell"
+        }
+      ],
+      "calculations": [
+        {
+          "goal_id": "growth",
+          "operation": "percentage_change",
+          "value": "151.2830312826223521440809003",
+          "unit": "%",
+          "formula": "(248696847347 - 98970808366) / 98970808366 × 100",
+          "operand_fact_ids": ["q207-current", "q207-prior"],
+          "evidence_ids": [
+            "execution:df967ada59bb583ec3b69be8821ebb7ca6a8c565",
+            "execution:baee387853d930913a6e1384d051dae935d88386"
+          ]
+        }
+      ]
+    },
+    "q203_dgw": {
+      "basis": "saved Q203 accepted source data",
+      "facts": [
+        {
+          "fact_id": "q203-r1",
+          "claim_id": "q203-r1-claim",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2025-12-31",
+          "period_kind": "annual",
+          "period_label": "FY 2025",
+          "scope": "consolidated",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "26631545770247",
+          "source_cell_id": "6ad9ebc825ddf66a50542d35a740cb5267b9f8bd1809e9ef314f03bb7601279c",
+          "document_version_id": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1",
+          "source_locator": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1:page:10:lines:11-31",
+          "evidence_id": "execution:0dc875822e5752afdf29e208382c1db5620d8fea",
+          "source_type": "structured_financial"
+        },
+        {
+          "fact_id": "q203-r2",
+          "claim_id": "q203-r2-claim",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2025-12-31",
+          "period_kind": "annual",
+          "period_label": "2025-12-31",
+          "scope": "consolidated",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "26631545770247",
+          "source_cell_id": "6ad9ebc825ddf66a50542d35a740cb5267b9f8bd1809e9ef314f03bb7601279c",
+          "document_version_id": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1",
+          "source_locator": "sha256:42b0c44748816bac2686be9600afa49713b94d184a0c3580f2780e2835a552c1:page:10:lines:11-31",
+          "evidence_id": "execution:9c5348d072689afdf29e208382c1db5620d8fea",
+          "source_type": "typed_financial_table_cell"
+        }
+      ]
+    },
+    "dimension_controls": {
+      "basis": "synthetic accepted controls derived from the reviewed fact contract; not live financial gold",
+      "facts": [
+        {
+          "fact_id": "dim-period-2025",
+          "claim_id": "dim-period-2025",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2025-12-31",
+          "period_kind": "annual",
+          "scope": "consolidated",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "100",
+          "source_cell_id": "dim-cell-2025",
+          "document_version_id": "dim-doc-v1",
+          "evidence_id": "dim-e1",
+          "source_type": "reviewed_control"
+        },
+        {
+          "fact_id": "dim-period-2024",
+          "claim_id": "dim-period-2024",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2024-12-31",
+          "period_kind": "annual",
+          "scope": "consolidated",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "100",
+          "source_cell_id": "dim-cell-2024",
+          "document_version_id": "dim-doc-v1",
+          "evidence_id": "dim-e2",
+          "source_type": "reviewed_control"
+        },
+        {
+          "fact_id": "dim-scope-separate",
+          "claim_id": "dim-scope-separate",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2025-12-31",
+          "period_kind": "annual",
+          "scope": "separate",
+          "basis": "reported_amount",
+          "unit": "VND",
+          "value": "100",
+          "source_cell_id": "dim-cell-separate",
+          "document_version_id": "dim-doc-v1",
+          "evidence_id": "dim-e3",
+          "source_type": "reviewed_control"
+        },
+        {
+          "fact_id": "dim-basis-restated",
+          "claim_id": "dim-basis-restated",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2025-12-31",
+          "period_kind": "annual",
+          "scope": "consolidated",
+          "basis": "restated_amount",
+          "unit": "VND",
+          "value": "100",
+          "source_cell_id": "dim-cell-restated",
+          "document_version_id": "dim-doc-v2",
+          "evidence_id": "dim-e4",
+          "source_type": "reviewed_control"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "Q207-plan-a",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Hãy tính tỷ lệ tăng trưởng doanh thu thuần hợp nhất của HDC quý 1 năm 2026 so với quý 1 năm 2025 từ hai số liệu doanh thu, và nêu công thức cùng nguồn.",
+      "source_bundle": "q207_hdc",
+      "recorded_plan": {
+        "provider": "openai_compatible",
+        "model": "qwen3.8-flash",
+        "turn_id": "170b0294-4d59-4187-b175-31743341cc5e",
+        "obligations": [
+          {"obligation_id": "semantic-1", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": "2026-03-31", "operation": "lookup", "answer_role": "direct"},
+          {"obligation_id": "semantic-2", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": "2025-03-31", "operation": "lookup", "answer_role": "direct"},
+          {"obligation_id": "semantic-3", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": null, "operation": "percentage_change", "answer_role": "direct"}
+        ]
+      },
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [
+          {"goal_id": "current", "kind": "fact", "ticker": "HDC", "metric": "net_revenue", "period_end": "2026-03-31", "scope": "consolidated", "unit": "VND", "fact_id": "q207-current"},
+          {"goal_id": "prior", "kind": "fact", "ticker": "HDC", "metric": "net_revenue", "period_end": "2025-03-31", "scope": "consolidated", "unit": "VND", "fact_id": "q207-prior"},
+          {"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "operand_fact_ids": ["q207-current", "q207-prior"], "formula_required": true, "source_required": true}
+        ],
+        "required_components": [
+          {"goal_id": "growth", "component": "result"},
+          {"goal_id": "growth", "component": "formula"},
+          {"goal_id": "growth", "component": "operands"},
+          {"goal_id": "growth", "component": "source"},
+          {"goal_id": "current", "component": "value"},
+          {"goal_id": "prior", "component": "value"}
+        ],
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["semantic-1", "semantic-2", "semantic-3"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q207-plan-b",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Hãy tính tỷ lệ tăng trưởng doanh thu thuần hợp nhất của HDC quý 1 năm 2026 so với quý 1 năm 2025 từ hai số liệu doanh thu, và nêu công thức cùng nguồn.",
+      "source_bundle": "q207_hdc",
+      "recorded_plan": {
+        "provider": "openai_compatible",
+        "model": "qwen3.8-flash",
+        "turn_id": "731d7ded-5459-4a4b-83e2-191484569c4e",
+        "obligations": [
+          {"obligation_id": "semantic-1", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": "2026-03-31", "operation": "lookup", "answer_role": "direct"},
+          {"obligation_id": "semantic-2", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": "2025-03-31", "operation": "lookup", "answer_role": "direct"},
+          {"obligation_id": "semantic-3", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": null, "operation": "percentage_change", "answer_role": "direct"},
+          {"obligation_id": "semantic-4", "kind": "education", "entities": [], "concept_id": "revenue_growth_rate_formula", "period": null, "operation": "define", "answer_role": "direct"}
+        ]
+      },
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "planner_invariant": "The extra education-shaped node must not erase or downgrade the direct calculation and formula deliverable.",
+        "goals": [
+          {"goal_id": "current", "kind": "fact", "ticker": "HDC", "metric": "net_revenue", "period_end": "2026-03-31", "scope": "consolidated", "unit": "VND", "fact_id": "q207-current"},
+          {"goal_id": "prior", "kind": "fact", "ticker": "HDC", "metric": "net_revenue", "period_end": "2025-03-31", "scope": "consolidated", "unit": "VND", "fact_id": "q207-prior"},
+          {"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "operand_fact_ids": ["q207-current", "q207-prior"], "formula_required": true, "source_required": true}
+        ],
+        "required_components": [
+          {"goal_id": "growth", "component": "result"},
+          {"goal_id": "growth", "component": "formula"},
+          {"goal_id": "growth", "component": "operands"},
+          {"goal_id": "growth", "component": "source"},
+          {"goal_id": "current", "component": "value"},
+          {"goal_id": "prior", "component": "value"}
+        ],
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["semantic-1", "semantic-2", "semantic-3"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q207-paraphrase-formula",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Tính phần trăm thay đổi doanh thu thuần hợp nhất HDC quý 1/2026 so với quý 1/2025 và ghi rõ cách tính, kèm nguồn.",
+      "source_bundle": "q207_hdc",
+      "recorded_plan_ref": "Q207-plan-a",
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [{"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "operand_fact_ids": ["q207-current", "q207-prior"], "formula_required": true, "source_required": true}],
+        "required_components": [{"goal_id": "growth", "component": "result"}, {"goal_id": "growth", "component": "formula"}, {"goal_id": "growth", "component": "operands"}, {"goal_id": "growth", "component": "source"}],
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["semantic-1", "semantic-2", "semantic-3"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q207-paraphrase-substitution",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Doanh thu HDC quý 1 năm 2026 tăng bao nhiêu phần trăm so với quý 1 năm 2025? Hãy thay số vào công thức và dẫn nguồn.",
+      "source_bundle": "q207_hdc",
+      "recorded_plan_ref": "Q207-plan-a",
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [{"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "operand_fact_ids": ["q207-current", "q207-prior"], "formula_required": true, "source_required": true}],
+        "required_components": [{"goal_id": "growth", "component": "result"}, {"goal_id": "growth", "component": "formula"}, {"goal_id": "growth", "component": "operands"}, {"goal_id": "growth", "component": "source"}],
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["semantic-1", "semantic-2", "semantic-3"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q207-education-plus-numeric",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Giải thích ngắn gọn ROE là gì, đồng thời tính tăng trưởng doanh thu thuần hợp nhất HDC quý 1 năm 2026 so với quý 1 năm 2025, nêu công thức và nguồn.",
+      "source_bundle": "q207_hdc",
+      "recorded_plan": {
+        "provider": "recorded_local_plan",
+        "model": "fixture-plan",
+        "obligations": [
+          {"obligation_id": "numeric", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": null, "operation": "percentage_change", "answer_role": "direct"},
+          {"obligation_id": "education", "kind": "education", "entities": [], "concept_id": "roe", "period": null, "operation": "define", "answer_role": "direct"}
+        ]
+      },
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [
+          {"goal_id": "roe", "kind": "education", "topic_id": "roe", "required": true},
+          {"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "operand_fact_ids": ["q207-current", "q207-prior"], "formula_required": true, "source_required": true}
+        ],
+        "required_components": [{"goal_id": "roe", "component": "education"}, {"goal_id": "growth", "component": "result"}, {"goal_id": "growth", "component": "formula"}, {"goal_id": "growth", "component": "operands"}, {"goal_id": "growth", "component": "source"}],
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["numeric", "education"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q207-multigoal-binding",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Tính tăng trưởng doanh thu thuần HDC giữa quý 1/2026 và quý 1/2025, nêu công thức; đồng thời cho biết chênh lệch lợi nhuận gộp giữa hai kỳ.",
+      "source_bundle": "q207_hdc",
+      "recorded_plan": {
+        "provider": "recorded_local_plan",
+        "model": "fixture-plan",
+        "obligations": [
+          {"obligation_id": "growth", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "net_revenue", "period": null, "operation": "percentage_change", "answer_role": "direct"},
+          {"obligation_id": "profit-difference", "kind": "structured_fact", "entities": ["HDC"], "concept_id": "gross_profit", "period": null, "operation": "difference", "answer_role": "direct"}
+        ]
+      },
+      "source_data_override": {
+        "facts": [
+          {"fact_id": "profit-current", "claim_id": "profit-current", "ticker": "HDC", "metric": "gross_profit", "period_end": "2026-03-31", "period_kind": "quarter", "scope": "consolidated", "basis": "reported_amount", "unit": "VND", "value": "50", "source_cell_id": "profit-cell-current", "document_version_id": "profit-doc", "evidence_id": "profit-e1", "source_type": "reviewed_control"},
+          {"fact_id": "profit-prior", "claim_id": "profit-prior", "ticker": "HDC", "metric": "gross_profit", "period_end": "2025-03-31", "period_kind": "quarter", "scope": "consolidated", "basis": "reported_amount", "unit": "VND", "value": "30", "source_cell_id": "profit-cell-prior", "document_version_id": "profit-doc", "evidence_id": "profit-e2", "source_type": "reviewed_control"}
+        ],
+        "calculations": [{"goal_id": "profit-difference", "operation": "difference", "value": "20", "unit": "VND", "formula": "50 - 30", "operand_fact_ids": ["profit-current", "profit-prior"], "evidence_ids": ["profit-e1", "profit-e2"]}]
+      },
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [
+          {"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "operand_fact_ids": ["q207-current", "q207-prior"], "formula_required": true, "source_required": true},
+          {"goal_id": "profit-difference", "kind": "numeric_operation", "ticker": "HDC", "metric": "gross_profit", "operation": "difference", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "VND", "expected_value": "20", "formula_required": false, "source_required": true, "operand_fact_ids": ["profit-current", "profit-prior"]}
+        ],
+        "required_components": [{"goal_id": "growth", "component": "formula"}, {"goal_id": "growth", "component": "result"}, {"goal_id": "profit-difference", "component": "result"}, {"goal_id": "profit-difference", "component": "source"}],
+        "formula_binding": {"required_goal_id": "growth", "forbidden_goal_id": "profit-difference"},
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["growth", "profit-difference"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q203-original",
+      "status": "active",
+      "source_case_id": "Q203",
+      "question": "DGW doanh thu thuần hợp nhất năm 2025 thay đổi thế nào và công ty giải trình nguyên nhân gì?",
+      "source_bundle": "q203_dgw",
+      "recorded_plan": {
+        "provider": "openai_compatible",
+        "model": "qwen3.8-flash",
+        "turn_id": "3dd78c86-c690-4d0a-aa91-0745eab437c3",
+        "obligations": [
+          {"obligation_id": "semantic-1", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "period": "2025", "operation": "difference", "answer_role": "direct"},
+          {"obligation_id": "semantic-2", "kind": "document_fact", "entities": ["DGW"], "concept_id": "net_revenue", "period": "2025", "operation": "lookup", "action_types": ["explanation"], "answer_role": "direct"}
+        ]
+      },
+      "gold": {
+        "expected_state": "insufficient",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [
+          {"goal_id": "change", "kind": "numeric_operation", "ticker": "DGW", "metric": "net_revenue", "operation": "difference", "periods": ["2025-12-31", "2024-12-31"], "scope": "consolidated", "unit": "VND", "formula_required": false, "source_required": true},
+          {"goal_id": "explanation", "kind": "issuer_explanation", "ticker": "DGW", "metric": "net_revenue", "period_end": "2025-12-31", "scope": "consolidated", "required": true}
+        ],
+        "required_components": [{"goal_id": "change", "component": "limitation"}, {"goal_id": "explanation", "component": "limitation"}],
+        "reference_fact_policy": {"fact_key": ["DGW", "net_revenue", "2025-12-31", "consolidated", "reported_amount", "26631545770247"], "expected_display_count": 1, "must_be_reference_wording": true, "must_preserve_evidence_count": 2},
+        "gap_groups": [{"group_id": "missing-comparison", "signals": ["calculation", "period"], "max_occurrences": 1}, {"group_id": "missing-explanation", "signals": ["explanation"], "max_occurrences": 1}],
+        "answer_authority": {"source_state": "partial", "final_state": "insufficient", "direct_obligation_ids": [], "reference_claim_indices": [0, 1], "residual_reasons": ["operation_incomplete", "calculation_requires_two_operands:difference:net_revenue", "comparison_period_unresolved", "obligation_unanswered", "entities_incomplete"]}
+      }
+    },
+    {
+      "id": "Q203-r1r2-reference",
+      "status": "active",
+      "source_case_id": "Q203",
+      "question": "Cho biết doanh thu thuần DGW năm 2025 theo các nguồn đã đối chiếu; nếu chưa đủ kỳ thì giữ số liệu này ở vai trò tham khảo.",
+      "source_bundle": "q203_dgw",
+      "recorded_plan_ref": "Q203-original",
+      "gold": {
+        "expected_state": "insufficient",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [{"goal_id": "reference", "kind": "reference_fact", "ticker": "DGW", "metric": "net_revenue", "period_end": "2025-12-31", "scope": "consolidated", "unit": "VND", "expected_value": "26631545770247", "source_required": true}],
+        "required_components": [{"goal_id": "reference", "component": "reference_wording"}, {"goal_id": "reference", "component": "source"}],
+        "reference_fact_policy": {"fact_key": ["DGW", "net_revenue", "2025-12-31", "consolidated", "reported_amount", "26631545770247"], "expected_display_count": 1, "must_be_reference_wording": true, "must_preserve_evidence_count": 2},
+        "answer_authority": {"source_state": "partial", "final_state": "insufficient", "direct_obligation_ids": [], "reference_claim_indices": [0, 1], "residual_reasons": ["comparison_period_unresolved"]}
+      }
+    },
+    {
+      "id": "Q203-equal-values-dimensions",
+      "status": "active",
+      "source_case_id": "Q203",
+      "question": "Đối chiếu các số doanh thu có cùng giá trị nhưng khác kỳ, phạm vi, cơ sở và phiên bản báo cáo; giữ riêng từng ý nghĩa.",
+      "source_bundle": "dimension_controls",
+      "recorded_plan_ref": "Q203-original",
+      "gold": {
+        "expected_state": "full",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [
+          {"goal_id": "dim-period-2025", "kind": "fact", "ticker": "DGW", "metric": "net_revenue", "period_end": "2025-12-31", "scope": "consolidated", "basis": "reported_amount", "unit": "VND", "expected_value": "100", "fact_id": "dim-period-2025"},
+          {"goal_id": "dim-period-2024", "kind": "fact", "ticker": "DGW", "metric": "net_revenue", "period_end": "2024-12-31", "scope": "consolidated", "basis": "reported_amount", "unit": "VND", "expected_value": "100", "fact_id": "dim-period-2024"},
+          {"goal_id": "dim-scope-separate", "kind": "fact", "ticker": "DGW", "metric": "net_revenue", "period_end": "2025-12-31", "scope": "separate", "basis": "reported_amount", "unit": "VND", "expected_value": "100", "fact_id": "dim-scope-separate"},
+          {"goal_id": "dim-basis-restated", "kind": "fact", "ticker": "DGW", "metric": "net_revenue", "period_end": "2025-12-31", "scope": "consolidated", "basis": "restated_amount", "unit": "VND", "expected_value": "100", "fact_id": "dim-basis-restated"}
+        ],
+        "required_components": [{"goal_id": "dim-period-2025", "component": "value"}, {"goal_id": "dim-period-2024", "component": "value"}, {"goal_id": "dim-scope-separate", "component": "value"}, {"goal_id": "dim-basis-restated", "component": "value"}],
+        "distinct_fact_policy": {"expected_display_count": 4, "dimensions": ["period_end", "scope", "basis", "document_version_id"]},
+        "answer_authority": {"source_state": "full", "final_state": "full", "direct_obligation_ids": ["dim-period-2025", "dim-period-2024", "dim-scope-separate", "dim-basis-restated"], "reference_claim_indices": [], "residual_reasons": []}
+      }
+    },
+    {
+      "id": "Q203-one-failure-multiple-consequences",
+      "status": "active",
+      "source_case_id": "Q203",
+      "question": "Khi phép so sánh doanh thu DGW chưa đủ hai kỳ và chưa có giải trình, hãy nói rõ phần còn thiếu một lần cho mỗi nguyên nhân.",
+      "source_bundle": "q203_dgw",
+      "recorded_plan_ref": "Q203-original",
+      "observed_answer_override": {"claims": [], "evidence": [], "state": "insufficient"},
+      "gold": {
+        "expected_state": "insufficient",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [{"goal_id": "comparison", "kind": "missing_operation", "required": true}, {"goal_id": "explanation", "kind": "missing_explanation", "required": true}],
+        "required_components": [{"goal_id": "comparison", "component": "limitation"}, {"goal_id": "explanation", "component": "limitation"}],
+        "gap_groups": [{"group_id": "comparison-root", "signals": ["calculation", "period"], "max_occurrences": 1}, {"group_id": "explanation-root", "signals": ["explanation"], "max_occurrences": 1}],
+        "answer_authority": {"source_state": "insufficient", "final_state": "insufficient", "direct_obligation_ids": [], "reference_claim_indices": [], "residual_reasons": ["operation_incomplete", "calculation_requires_two_operands:difference:net_revenue", "comparison_period_unresolved", "explanation_source_unavailable"]}
+      }
+    },
+    {
+      "id": "Q203-independent-gaps",
+      "status": "active",
+      "source_case_id": "Q203",
+      "question": "Báo cáo phần thiếu kỳ so sánh và phần thiếu câu giải trình như hai thiếu sót độc lập, mỗi phần một lần.",
+      "source_bundle": "q203_dgw",
+      "recorded_plan_ref": "Q203-original",
+      "observed_answer_override": {"claims": [], "evidence": [], "state": "insufficient"},
+      "gold": {
+        "expected_state": "insufficient",
+        "source_status": "available",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [{"goal_id": "comparison", "kind": "missing_operation", "required": true}, {"goal_id": "explanation", "kind": "missing_explanation", "required": true}],
+        "required_components": [{"goal_id": "comparison", "component": "limitation"}, {"goal_id": "explanation", "component": "limitation"}],
+        "gap_groups": [{"group_id": "comparison-root", "signals": ["period"], "max_occurrences": 1}, {"group_id": "explanation-root", "signals": ["explanation"], "max_occurrences": 1}],
+        "answer_authority": {"source_state": "insufficient", "final_state": "insufficient", "direct_obligation_ids": [], "reference_claim_indices": [], "residual_reasons": ["comparison_period_unresolved", "explanation_source_unavailable"]}
+      }
+    },
+    {
+      "id": "Q207-source-unavailable",
+      "status": "active",
+      "source_case_id": "Q207",
+      "question": "Tính tăng trưởng doanh thu HDC quý 1/2026 so với quý 1/2025 và nêu công thức cùng nguồn.",
+      "source_bundle": null,
+      "gold": {
+        "expected_state": "not_gradable",
+        "source_status": "unavailable",
+        "source_mode": "structured_evidence_or_ref",
+        "goals": [{"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "formula_required": true, "source_required": true}],
+        "required_components": [{"goal_id": "growth", "component": "result"}, {"goal_id": "growth", "component": "formula"}, {"goal_id": "growth", "component": "source"}]
+      }
+    },
+    {
+      "id": "WITHHELD-Q207-01",
+      "status": "withheld",
+      "source_case_id": "Q207",
+      "question": "Tính tăng trưởng doanh thu thuần hợp nhất HDC quý 1 năm 2026 theo cách hỏi chưa dùng trong quá trình sửa.",
+      "source_bundle": null,
+      "recorded_plan": null,
+      "gold": {"expected_state": "withheld_reserved", "source_status": "withheld", "required_components": []}
+    },
+    {
+      "id": "WITHHELD-Q203-01",
+      "status": "withheld",
+      "source_case_id": "Q203",
+      "question": "Nêu số doanh thu DGW năm 2025 để tham khảo khi chưa có kỳ so sánh, dùng một cách diễn đạt mới.",
+      "source_bundle": null,
+      "recorded_plan": null,
+      "gold": {"expected_state": "withheld_reserved", "source_status": "withheld", "required_components": []}
+    },
+    {
+      "id": "WITHHELD-Q207-02",
+      "status": "withheld",
+      "source_case_id": "Q207",
+      "question": "So sánh doanh thu HDC giữa hai quý và viết phép thế số theo biến thể chưa công bố.",
+      "source_bundle": null,
+      "recorded_plan": null,
+      "gold": {"expected_state": "withheld_reserved", "source_status": "withheld", "required_components": []}
+    }
+  ],
+  "negative_controls": [
+    {"id": "remove_formula", "mutation": "remove formula text from a passing Q207 observation", "must_fail_components": ["formula"]},
+    {"id": "shift_goal_binding", "mutation": "attach the growth formula block to the unrelated profit-difference goal", "must_fail_components": ["formula_binding"]},
+    {"id": "remove_goal", "mutation": "delete the growth result while retaining the two operand facts", "must_fail_components": ["result", "goal_coverage"]},
+    {"id": "reference_wording_changed", "mutation": "replace reference-only wording with an unqualified assertion", "must_fail_components": ["reference_role"]},
+    {"id": "merge_wrong_facts", "mutation": "merge equal values from different period/scope/basis/version into one block", "must_fail_components": ["wrong_merge"]},
+    {"id": "delete_independent_gap", "mutation": "remove one independent limitation from a two-gap observation", "must_fail_components": ["independent_gap"]}
+  ]
+}

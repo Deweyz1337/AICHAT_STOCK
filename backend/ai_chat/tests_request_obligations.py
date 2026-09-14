@@ -285,7 +285,16 @@ class NormalizationTests(TestCase):
         request = TurnRequest("Tiền và tương đương tiền của VNM năm 2025 bao nhiêu? Giải thích khái niệm này.", "education")
         normalized = normalize_obligations(request, (Obligation("definition", "education"),
             Obligation("cash", "document_fact", ("VNM",), concept_id="cash")))
-        self.assertIsNone(normalized[0].requirements)
+        education_requirements = normalized[0].requirements
+        self.assertIsNotNone(education_requirements)
+        self.assertFalse(education_requirements.metric_keys)
+        self.assertFalse(education_requirements.facets)
+        self.assertFalse(education_requirements.required_concepts)
+        self.assertFalse(education_requirements.requested_periods)
+        self.assertIsNone(education_requirements.requested_period)
+        self.assertTrue(education_requirements.output_requirements)
+        self.assertTrue(all(component.component_kind == "education"
+                            for component in education_requirements.output_requirements))
         self.assertEqual(normalized[1].requirements.metric_keys, ("cash_and_equivalents",))
 
     def test_two_scopes_become_two_explicit_requirements(self):

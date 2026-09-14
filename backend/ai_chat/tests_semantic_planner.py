@@ -286,7 +286,11 @@ class SemanticPlannerServiceTests(SimpleTestCase):
                 {"fallback_low_confidence", "fallback_error"},
             )
             if semantic.error:
-                self.assertIn("dùng luồng dự phòng", turn.answer.text)
+                # Provider diagnostics stay in routing metadata. The final
+                # answer is a deterministic user-facing notice without
+                # internal fallback narration.
+                self.assertIn("Chưa có kết quả", turn.answer.text)
+                self.assertNotIn("dùng luồng dự phòng", turn.answer.text)
                 self.assertEqual(
                     turn.answer.routing_metadata["semantic_planner"]["error_type"],
                     "TimeoutError",

@@ -11,6 +11,44 @@ ObligationKind = Literal[
     "comparison", "relationship", "research",
 ]
 CoverageState = Literal["exact", "partial", "unknown", "none"]
+OutputComponentKind = Literal["result", "formula", "operands", "sources", "education"]
+
+
+@dataclass(frozen=True)
+class OutputRequirement:
+    """One user-visible component required for a normalized goal.
+
+    This is deliberately a small closed vocabulary.  It records the clause
+    that caused the component to be required so a provider cannot make a
+    prompt-level request disappear by choosing a different plan shape.
+    """
+
+    requirement_id: str
+    goal_id: str
+    component_kind: OutputComponentKind
+    originating_clause: str
+    required: bool = True
+    concept_id: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.component_kind not in {"result", "formula", "operands", "sources", "education"}:
+            raise ValueError(f"unsupported output component: {self.component_kind!r}")
+        if not str(self.requirement_id).strip():
+            raise ValueError("output requirement id must not be empty")
+        if not str(self.goal_id).strip():
+            raise ValueError("output requirement goal id must not be empty")
+        if not str(self.originating_clause).strip():
+            raise ValueError("output requirement originating clause must not be empty")
+
+    @property
+    def component_type(self) -> OutputComponentKind:
+        """Compatibility name for callers that use component_type."""
+        return self.component_kind
+
+
+# The two names describe the same contract.  Keep the alias so adapters and
+# focused tests can use the more natural term without creating a second type.
+OutputComponent = OutputRequirement
 
 
 @dataclass(frozen=True)
@@ -44,6 +82,7 @@ class AnswerRequirements:
     knowledge_as_of: str | None = None
     requested_unit: str | None = None
     unresolved: tuple[str, ...] = ()
+    output_requirements: tuple[OutputRequirement, ...] = ()
 
     @property
     def applicable(self) -> bool:
@@ -52,6 +91,11 @@ class AnswerRequirements:
             or self.qualitative_concept or self.completeness_required
             or self.operation == "source_arbitration"
         )
+
+    @property
+    def output_components(self) -> tuple[OutputRequirement, ...]:
+        """Read-only compatibility alias for the output contract."""
+        return self.output_requirements
 
 
 @dataclass(frozen=True)
@@ -70,6 +114,13 @@ class Obligation:
     query_text: str = ""
     relation_predicates: tuple[str, ...] = ()
     requirements: AnswerRequirements | None = None
+    # Normalization records whether a relation result is an explicit user
+    # deliverable or supporting context for a separate analysis obligation.
+    answer_role: Literal["direct", "support"] = "direct"
+
+    @property
+    def output_requirements(self) -> tuple[OutputRequirement, ...]:
+        return self.requirements.output_requirements if self.requirements else ()
 
 
 @dataclass(frozen=True)

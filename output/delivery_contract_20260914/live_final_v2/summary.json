@@ -1,0 +1,36 @@
+{
+  "total_questions": 10,
+  "recorded": 10,
+  "execution": {
+    "completed": 10
+  },
+  "answer_states": {
+    "full": 2,
+    "partial": 4,
+    "insufficient": 4
+  },
+  "degradations": {
+    "None": 2,
+    "semantic_validation_partial": 6,
+    "requirements_unresolved": 2
+  },
+  "semantic_planner_errors": {
+    "request_timeout": 1
+  },
+  "attempted_route_sets": {
+    "R2": 4,
+    "R1+R2": 4,
+    "R2+R1": 1,
+    "R1": 1
+  },
+  "latency_ms": {
+    "min": 10109,
+    "max": 31594,
+    "mean": 22170
+  },
+  "review_flags": {
+    "semantic_planner_error": 1,
+    "inspect_coverage_or_clarification": 8
+  },
+  "financial_truth": "not_graded"
+}

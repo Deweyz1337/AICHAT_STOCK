@@ -1,0 +1,33 @@
+{
+  "total_questions": 3,
+  "recorded": 3,
+  "execution": {
+    "completed": 3
+  },
+  "answer_states": {
+    "partial": 2,
+    "full": 1
+  },
+  "degradations": {
+    "semantic_validation_partial": 2,
+    "None": 1
+  },
+  "semantic_planner_errors": {
+    "request_timeout": 1
+  },
+  "attempted_route_sets": {
+    "R2": 1,
+    "R1": 1,
+    "R1+R2": 1
+  },
+  "latency_ms": {
+    "min": 16375,
+    "max": 31578,
+    "mean": 22568
+  },
+  "review_flags": {
+    "inspect_coverage_or_clarification": 2,
+    "semantic_planner_error": 1
+  },
+  "financial_truth": "not_graded"
+}

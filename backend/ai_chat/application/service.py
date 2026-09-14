@@ -10,7 +10,13 @@ from ai_chat.application.failures import ApplicationFailure
 from ai_chat.application.ports import SemanticPlanner, TurnRepository
 from ai_chat.application.routing import AutomaticRoutePlanner, CoverageResolver, EntityResolver
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
-from ai_chat.application.answer_validation import validate_answer_obligations
+from ai_chat.application.answer_validation import (
+    apply_delivery_acceptance,
+    reconcile_answer_obligations,
+    validate_answer_obligations,
+)
+from ai_chat.application.answer_composition import compose_answer, guard_presentation
+from ai_chat.application.answer_delivery import validate_postcompose_delivery
 from ai_chat.application.intent_state import resolve_conversation_request, build_intent_context
 from ai_chat.application.request_normalization import normalize_obligations
 from ai_chat.domain.contracts import (
@@ -25,6 +31,114 @@ from ai_chat.domain.contracts import (
 
 
 _USEFUL_ANSWER_STATES = {"full", "conditional", "partial"}
+
+# These authority fields affect the presentation projection. A delivery
+# acceptance record itself is operational metadata and does not require a new
+# render; a change to one of the fields below does.
+_PUBLICATION_DECISION_KEYS = (
+    "final_state",
+    "passed",
+    "direct_obligation_ids",
+    "partial_obligation_ids",
+    "unresolved_obligation_ids",
+    "reference_claim_indices",
+    "residual_reasons",
+)
+
+
+def _freeze_publication_value(value):
+    """Return a comparison-safe value for the bounded publication pass."""
+    if isinstance(value, dict):
+        return tuple(
+            (str(key), _freeze_publication_value(item))
+            for key, item in sorted(value.items(), key=lambda pair: str(pair[0]))
+        )
+    if isinstance(value, (list, tuple)):
+        return tuple(_freeze_publication_value(item) for item in value)
+    try:
+        hash(value)
+    except TypeError:
+        return repr(value)
+    return value
+
+
+def _publication_decision(answer: Answer):
+    """Capture only state/authority fields that affect presentation text."""
+    authority = answer.routing_metadata.get("answer_authority")
+    if not isinstance(authority, dict):
+        authority = {}
+    return (
+        answer.state,
+        answer.degradation,
+        tuple(
+            (key, _freeze_publication_value(authority.get(key)))
+            for key in _PUBLICATION_DECISION_KEYS
+        ),
+    )
+
+
+def _publication_projection_is_consistent(answer: Answer) -> bool:
+    """Check the persisted projection against the final accepted answer.
+
+    ``apply_delivery_acceptance`` owns state and residual reasons while the
+    composer owns the presentation projection.  This final boundary check
+    prevents a stale projection from being persisted if a custom composer or
+    a future authority helper changes either side after the bounded render.
+    """
+    routing = answer.routing_metadata
+    presentation = routing.get("presentation")
+    if not isinstance(presentation, dict):
+        return False
+    if presentation.get("state") != answer.state:
+        return False
+    blocks = presentation.get("blocks")
+    if not isinstance(blocks, (list, tuple)):
+        return False
+    expected_text = "\n\n".join(
+        str(block.get("text") or "")
+        for block in blocks
+        if isinstance(block, dict) and block.get("text")
+    )
+    if answer.text != expected_text:
+        return False
+    authority = routing.get("answer_authority")
+    if isinstance(authority, dict):
+        if authority.get("final_state") != answer.state:
+            return False
+        if bool(authority.get("passed")) != (answer.state == "full"):
+            return False
+        for key in (
+            "direct_obligation_ids", "partial_obligation_ids",
+            "unresolved_obligation_ids", "reference_claim_indices",
+            "residual_reasons",
+        ):
+            if presentation.get(key) != authority.get(key, []):
+                return False
+        acceptance = routing.get("delivery_acceptance")
+        if isinstance(acceptance, dict):
+            authority_delivery_reasons = tuple(
+                str(value) for value in authority.get("delivery_missing_reasons") or () if value
+            )
+            acceptance_delivery_reasons = tuple(
+                str(value) for value in acceptance.get("delivery_missing_reasons") or () if value
+            )
+            # A second bounded render may repair a delivery component. The
+            # existing authority helper is intentionally monotonic, so a
+            # repaired acceptance must not silently publish the old
+            # ``delivery_missing_*`` limitation. Fail closed until a future
+            # authority API can explicitly restore that source decision.
+            if authority_delivery_reasons != acceptance_delivery_reasons:
+                return False
+    guard = presentation.get("guard")
+    if not isinstance(guard, dict) or guard.get("status") != "passed":
+        return False
+    # Re-evaluate the independent guard against the object that will be
+    # persisted.  This also catches a final routing/text mutation that merely
+    # copied a previous ``guard`` marker.
+    try:
+        return bool(guard_presentation(answer, answer))
+    except Exception:
+        return False
 
 
 def _probe_with_tenant(probe, obligation, tenant_key):
@@ -316,15 +430,17 @@ class ChatApplicationService:
                                 for obligation in semantic_result.obligations
                             ],
                             "usage": semantic_result.usage,
+                            "diagnostics": getattr(semantic_result, "diagnostics", {}),
                         })
                         if self.semantic_planner_mode == "shadow":
                             semantic_metadata["status"] = "shadow"
                         elif semantic_result.clarification:
                             semantic_metadata["status"] = "clarification"
-                            return self.repository.publish(turn, Answer(
+                            clarification = Answer(
                                 "clarify", semantic_result.clarification, "financial_fact",
                                 routing_metadata={"semantic_planner": semantic_metadata},
-                            ))
+                            )
+                            return self.repository.publish(turn, compose_answer(clarification, locale=request.locale or auth.locale))
                         elif semantic_result.confidence < self.semantic_planner_min_confidence:
                             semantic_metadata["status"] = "fallback_low_confidence"
                         else:
@@ -436,8 +552,6 @@ class ChatApplicationService:
             if semantic_metadata is not None:
                 answer = replace(
                     answer,
-                    text=(answer.text + "\n\nBộ phân tích yêu cầu gặp lỗi; câu trả lời này dùng luồng dự phòng."
-                        if semantic_metadata.get("status") == "fallback_error" else answer.text),
                     routing_metadata={
                         **answer.routing_metadata,
                         "semantic_planner": semantic_metadata,
@@ -457,6 +571,51 @@ class ChatApplicationService:
                     "INTERNAL_ERROR",
                     "unverified_claims",
                 )
+            if not provenance_only:
+                answer = reconcile_answer_obligations(answer, obligations)
+            publication_obligations = () if provenance_only else obligations
+            answer = compose_answer(
+                answer,
+                publication_obligations,
+                locale=request.locale or auth.locale,
+            )
+            if not provenance_only:
+                # The composer is deliberately state-blind. Check its actual
+                # text against the request-derived components before allowing
+                # the existing authority helper to decide publication state.
+                acceptance = validate_postcompose_delivery(answer, obligations)
+                # Apply once after the initial render. If it changes the
+                # authority/state, render that changed decision exactly once so
+                # its limitation and presentation metadata describe what will
+                # be persisted. This is bounded and deterministic: no
+                # retrieval, model call, or retry loop.
+                before_acceptance = _publication_decision(answer)
+                accepted = apply_delivery_acceptance(answer, acceptance)
+                if _publication_decision(accepted) != before_acceptance:
+                    accepted = replace(
+                        accepted,
+                        routing_metadata={
+                            **accepted.routing_metadata,
+                            "delivery_recompose_attempted": True,
+                        },
+                    )
+                    accepted = compose_answer(
+                        accepted,
+                        publication_obligations,
+                        locale=request.locale or auth.locale,
+                    )
+                    acceptance = validate_postcompose_delivery(accepted, obligations)
+                    # Keep the acceptance record tied to this final text.  A
+                    # source/render gap remains partial even if the deterministic
+                    # projection itself is otherwise well formed.
+                    accepted = apply_delivery_acceptance(accepted, acceptance)
+                answer = accepted
+                if not _publication_projection_is_consistent(answer):
+                    return self.repository.fail(
+                        turn,
+                        "INTERNAL_ERROR",
+                        "publication_guard_failed",
+                    )
             return self.repository.publish(turn, answer)
         except ApplicationFailure as exc:
             return self.repository.fail(

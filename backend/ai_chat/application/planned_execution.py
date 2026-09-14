@@ -7,7 +7,7 @@ import inspect
 from dataclasses import replace
 from datetime import date
 
-from ai_chat.application.answer_validation import _claim_matches_metric, _claim_subjects, calculation_gap_text, validate_answer_obligations
+from ai_chat.application.answer_validation import _claim_matches_metric, _claim_subjects, calculation_gap_text, validate_answer_obligations, obligation_label
 from ai_chat.application.presenter import format_claim_value
 from ai_chat.application.financial_arithmetic import (
     ArithmeticError, convert_value, decimal_value as _decimal,
@@ -92,9 +92,21 @@ def _merge(answers: list[Answer], capability: str | None = None) -> Answer:
     useful = [answer for answer in answers if answer.state in _USEFUL and (answer.claims or answer.evidence)]
     complete = len(useful) == len(answers) and all(answer.state in {"full", "conditional"} for answer in answers)
     evidence = {receipt.evidence_id: receipt for answer in useful for receipt in answer.evidence}
+    # Component validators may each add a summary. The aggregate validator
+    # owns the overall summary; retain each component's specific evidence gaps.
+    prefixes = (
+        "Yêu cầu mới được đáp ứng một phần; chưa đủ bằng chứng để kết luận toàn bộ.\n",
+        "Chỉ xác nhận được các phần có bằng chứng phù hợp; yêu cầu chưa được đáp ứng đầy đủ.\n",
+    )
+    texts = []
+    for answer in answers:
+        text = answer.text
+        while prefix := next((p for p in prefixes if text.startswith(p)), None):
+            text = text[len(prefix):].lstrip('\n')
+        texts.append(text)
     return Answer(
         "full" if complete and all(answer.state == "full" for answer in answers) else "conditional" if complete else "partial" if useful else "insufficient",
-        "\n\n".join(dict.fromkeys(answer.text for answer in answers)),
+        "\n\n".join(dict.fromkeys(texts)),
         capability or next((answer.capability_id for answer in answers if answer.capability_id != "stable_education"), answers[0].capability_id),
         tuple(claim for answer in useful for claim in answer.claims), tuple(evidence.values()),
         degradation=None if complete else "obligations_incomplete",
@@ -191,9 +203,12 @@ def _execute_step(executor, request: TurnRequest, auth: AuthorizationContext, pl
             if start > date.fromisoformat(required.knowledge_as_of):
                 quarter = (period.month - 1) // 3 + 1
                 return _missing(capability, "requested_quarter_not_started", f"Tại ngày {required.knowledge_as_of}, quý {quarter}/{period.year} chưa bắt đầu (bắt đầu ngày {start}). Chưa thể có số liệu thực tế cho kỳ này trong BCTC đã công bố đến mốc bạn yêu cầu.")
-        return _missing(capability, "no_eligible_coverage", "Chưa có nguồn đủ điều kiện cho phần yêu cầu này.")
+        if required and required.unresolved:
+            return _missing(capability, 'requirements_unresolved', 'Chưa hoàn thành: ' + obligation_label(obligation) + '.')
+        return _missing(capability, "no_eligible_coverage", "Chưa tìm được bằng chứng phù hợp cho " + obligation_label(obligation) + ".")
     if obligation.kind == "education":
-        return executor._education.answer(text, request.locale or auth.locale)
+        return executor._education.answer(text, request.locale or auth.locale,
+            topic_ids=(obligation.concept_id,) if obligation.concept_id else None)
     if step.route_id == "R2":
         entities = obligation.entities or ((ticker,) if ticker else (None,))
         if len(entities) > 4:

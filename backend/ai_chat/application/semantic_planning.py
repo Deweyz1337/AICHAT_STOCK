@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ai_chat.domain.contracts import Obligation, ObligationKind
+from ai_chat.application.operation_contract import ALLOWED_OPERATIONS
 
 
 ALLOWED_KINDS: frozenset[str] = frozenset({
@@ -15,32 +16,6 @@ ALLOWED_KINDS: frozenset[str] = frozenset({
     "comparison",
     "relationship",
     "research",
-})
-ALLOWED_OPERATIONS: frozenset[str] = frozenset({
-    "lookup",
-    "define",
-    "coordinate",
-    "history",
-    "complete_set",
-    "set_intersection",
-    "set_difference",
-    "count",
-    "count_compare",
-    "temporal_diff",
-    "comparison",
-    "period_comparison",
-    "percentage_change",
-    "ratio",
-    "difference",
-    "reconciliation",
-    "aggregation",
-    "ranking",
-    "breakdown",
-    "list",
-    "multi_lookup",
-    "source_arbitration",
-    "maximum",
-    "minimum",
 })
 ALLOWED_RELATION_PREDICATES: frozenset[str] = frozenset({
     "HAS_BOARD_MEMBER",
@@ -77,6 +52,7 @@ class SemanticPlanResult:
     provider: str = "openai_compatible"
     model: str = ""
     usage: dict[str, int | None] = field(default_factory=dict)
+    diagnostics: dict[str, Any] = field(default_factory=dict)
 
 
 def validate_semantic_plan(

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import time
+from dataclasses import replace
 from typing import Any
 
 import requests
@@ -13,6 +14,7 @@ from ai_chat.application.semantic_planning import (
 )
 from ai_chat.domain.contracts import TurnRequest
 from clawdata.financial_facts import METRICS
+from ai_chat.application.operation_contract import ALLOWED_OPERATIONS
 
 
 SYSTEM_PROMPT = """You are a semantic compiler for a Vietnamese financial chatbot.
@@ -20,7 +22,7 @@ Never answer the user's question and never select R1, R2, R3, or R4. Return one 
 {"confidence":0.0,"clarification":null,"obligations":[{"kind":"structured_fact","entities":["FPT"],"concept_id":"net_revenue","period":"2025","operation":"lookup","fetch_all":false,"action_types":[],"relation_predicates":[]}]}
 
 Allowed kinds: education, structured_fact, document_fact, corporate_action, comparison, relationship, research.
-Allowed operations: lookup, define, coordinate, history, complete_set, set_intersection, set_difference, count, count_compare, temporal_diff, comparison, period_comparison, percentage_change, ratio, difference, reconciliation, aggregation, ranking, breakdown, list, multi_lookup, source_arbitration, maximum, minimum.
+Allowed operations: {allowed_operations}.
 Allowed relationship predicates: HAS_BOARD_MEMBER, HAS_EXECUTIVE, HAS_SUBSIDIARY, HAS_ASSOCIATE.
 
 Rules:
@@ -39,9 +41,17 @@ Rules:
 - For a canonical financial metric, use its exact ID from canonical_metric_ids. Do not rename IDs or replace a broader analysis with one matching metric.
 - Preserve every explicitly requested ticker, including symbols whose data may be unavailable. Do not treat exchange names as companies.
 - Preserve separate observation periods for separate lookups. Use period="latest" for a latest observation; do not replace it with another year named in the query.
+- Set period=null when neither the user nor resolved follow-up context requests a period. Never invent latest as a default.
+- A question combining current/latest and named historical years needs separate obligations. Do not apply current/latest to the historical comparison.
+- For numeric change over two periods use difference (currency change), percentage_change (growth percent), or period_comparison (two observations). temporal_diff is for changes in relationship membership, not financial amounts.
+- Count and set operations describe entities or membership; they are not aliases for comparing numeric values. Maximum/minimum require a defined comparison set; never replace counterparty detail with a company's aggregate metric.
+- Debt group balances (nhóm 2, 3, 4, 5) are document amounts, not npl_ratio. npl_ratio is a percentage and cannot answer a currency amount or each debt group. Keep detail as document_fact with concept_id=null if no canonical metric exists.
+- A lookup plus causal explanation are separate obligations. Preserve the lookup even when the explanation needs research.
+- A comparison of concepts without requested company values is education; a mixed education-and-values request has separate obligations.
 - A causal attribution or a multi-hop relation path is not a single metric or a single ownership predicate. Use research when no supported operation expresses the request.
 - Write clarification in the user's locale and ask only for the missing information.
 """
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace('{allowed_operations}', ', '.join(sorted(ALLOWED_OPERATIONS)))
 
 
 class OpenAICompatibleSemanticPlanner:
@@ -105,6 +115,7 @@ class OpenAICompatibleSemanticPlanner:
         }
         if self.reasoning_effort:
             body["reasoning_effort"] = self.reasoning_effort
+        attempts = []
         try:
             response = self._post_completion(
                 f"{self.base_url}/chat/completions",
@@ -114,6 +125,7 @@ class OpenAICompatibleSemanticPlanner:
                 },
                 json=body,
                 timeout=self.timeout_sec,
+                attempts=attempts,
             )
         except requests.Timeout as exc:
             raise SemanticPlannerUnavailable("request_timeout") from exc
@@ -147,7 +159,7 @@ class OpenAICompatibleSemanticPlanner:
             "input_tokens": _optional_int(raw_usage.get("prompt_tokens", raw_usage.get("input_tokens"))),
             "output_tokens": _optional_int(raw_usage.get("completion_tokens", raw_usage.get("output_tokens"))),
         }
-        return validate_semantic_plan(
+        result = validate_semantic_plan(
             payload,
             query_text=query_text,
             resolved_tickers=tickers,
@@ -155,11 +167,26 @@ class OpenAICompatibleSemanticPlanner:
             model=self.model,
             usage=usage,
         )
+        return replace(result, diagnostics={'provider_attempts': attempts})
 
-    def _post_completion(self, url, **kwargs):
+    def _post_completion(self, url, *, attempts=None, **kwargs):
         """One bounded retry for transient HTTP failures within the same budget."""
         deadline = time.monotonic() + self.timeout_sec
-        response = self._session.post(url, **kwargs)
+        attempts = attempts if attempts is not None else []
+        def send(options):
+            started = time.perf_counter()
+            observation = {'attempt': len(attempts) + 1}
+            try:
+                result = self._session.post(url, **options)
+                observation['http_status'] = getattr(result, 'status_code', None)
+                return result
+            except requests.RequestException as exc:
+                observation['error_type'] = type(exc).__name__
+                raise
+            finally:
+                observation['elapsed_ms'] = round((time.perf_counter() - started) * 1000)
+                attempts.append(observation)
+        response = send(kwargs)
         if getattr(response, "status_code", None) not in {429, 502, 503, 504}:
             return response
         try:
@@ -182,7 +209,7 @@ class OpenAICompatibleSemanticPlanner:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise requests.Timeout("semantic planner budget exhausted")
-        return self._session.post(url, **{**kwargs, "timeout": remaining})
+        return send({**kwargs, "timeout": remaining})
 
 
 def _optional_int(value: Any) -> int | None:

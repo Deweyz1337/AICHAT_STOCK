@@ -18,7 +18,12 @@ class RevenueFacetAssignmentTests(SimpleTestCase):
                 self.assertTrue(all(not r.requirements.unresolved for r in result))
                 for item in result:
                     plan = canonical_table_plan(FinancialQueryPlannerV2(), text, ticker='DGW',locale='vi',requirements=item.requirements,periods=('2025-12-31',))
-                    self.assertEqual(plan.table_families,('income_statement',))
+                    expected_families = (
+                        ('income_statement', 'revenue')
+                        if item.requirements.metric_keys == ('net_revenue',)
+                        else ('income_statement',)
+                    )
+                    self.assertEqual(plan.table_families, expected_families)
                     self.assertIn('annual',[c.value for c in plan.operands[0].column_dimensions if c.dimension=='period_kind'])
 
     def test_alias_does_not_invent_facet_absent_from_user_request(self):

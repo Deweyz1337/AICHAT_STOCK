@@ -12,11 +12,11 @@ from django.conf import settings
 from ai_chat.models import LocalStructuredFinancialFact
 from ai_chat.domain.intent import narrow_metric_obligations
 from ai_knowledge.infrastructure.repository import source_versions_within_cutoff
-from ai_knowledge.application.source_temporal import column_matches_period_kind
+from ai_knowledge.application.source_temporal import column_matches_period_kind, column_period_conflicts, explicit_quarter_period
 from clawdata.financial_facts import METRICS, FinancialMetric, resolve_metric_keys
 
 
-PROJECTION_VERSION = "local-r1-projection/v1"
+PROJECTION_VERSION = "local-r1-projection/v2"
 _METRICS = {metric.key: metric for metric in METRICS}
 _STATEMENT_FAMILY = {
     "balance_sheet": "balance_sheet",
@@ -31,6 +31,15 @@ _COMPARISON_MARKERS = (
     "% tang",
     "% giam",
 )
+
+# The R1 projection intentionally stores the accepted numeric cell and its
+# provenance, but not the typed-table coordinate contract (measure/table
+# title/row and column paths).  Margin lending is governed by the carrying
+# amount coordinate in the note table; sending it through R1 would therefore
+# expose a correct number without enough basis metadata for publication.  Let
+# the canonical R2 note executor resolve this metric so its claim and receipt
+# retain the source coordinate instead of manufacturing it at the R1 boundary.
+_NOTE_COORDINATE_METRICS = frozenset({"margin_lending"})
 
 
 def _fold(value: object) -> str:
@@ -82,16 +91,25 @@ def _metric_for_row(row_label: str, table_family: str) -> FinancialMetric | None
 
 
 def _period_from_cell(cell: dict[str, Any]) -> date | None:
-    column = _fold(" ".join(str(item) for item in (cell.get("column_path") or ())))
+    stated_quarter = explicit_quarter_period(cell.get("column_path") or ())
+    if stated_quarter:
+        return stated_quarter
+    raw_column = " ".join(str(item) for item in (cell.get("column_path") or ()))
+    column = _fold(raw_column)
     quarter = re.search(r"(?:^| )(?:q|quy)\s*([1-4])(?: |/|-)*(?:nam )?(20\d{2})(?: |$)", column)
     if quarter:
         month = int(quarter.group(1)) * 3
         day = {3: 31, 6: 30, 9: 30, 12: 31}[month]
         return date(int(quarter.group(2)), month, day)
-    explicit_date = re.search(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)", column)
-    if explicit_date:
+    # Preserve separators until date parsing. Folding punctuation first made
+    # 31/12/2024 invisible and silently reused the document's current period.
+    explicit_dates = re.findall(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)", raw_column)
+    explicit_dates += [(d,m,y) for y,m,d in re.findall(r"(?<!\d)(20\d{2})-(\d{2})-(\d{2})(?!\d)",raw_column)]
+    explicit_dates += re.findall(r"\bngay (\d{1,2}) thang (\d{1,2}) nam (20\d{2})\b",column)
+    if explicit_dates:
         try:
-            return date(int(explicit_date.group(3)), int(explicit_date.group(2)), int(explicit_date.group(1)))
+            dates = {date(int(y), int(m), int(d)) for d,m,y in explicit_dates}
+            return next(iter(dates)) if len(dates) == 1 else None
         except ValueError:
             return None
     annual = re.search(r"(?:^| )nam (20\d{2})(?: |$)", column)
@@ -110,6 +128,46 @@ def _cell_is_primary_value(cell: dict[str, Any]) -> bool:
         return False
     column = _fold(" ".join(str(item) for item in (cell.get("column_path") or ())))
     return not any(marker in column for marker in _COMPARISON_MARKERS)
+
+
+def statement_row_codes(contract):
+    codes = {}
+    if contract.get('table_family') != 'balance_sheet':
+        return codes
+    for cell in contract.get('cells') or ():
+        if not isinstance(cell, dict):
+            continue
+        # Some parsers retain the code in the row axis; others retain a
+        # separate reference column. Both refer to the same source dimension.
+        for part in cell.get('row_path') or ():
+            if re.fullmatch(r'\d{3}', str(part).strip()):
+                codes.setdefault(cell.get('row_index'), set()).add(str(part).strip())
+        if cell.get('role') == 'reference' and _fold(' '.join(cell.get('column_path') or ())) in {'ma so','code'}:
+            codes.setdefault(cell.get('row_index'), set()).add(str(cell.get('raw_value') or '').strip())
+    return codes
+
+
+def inventory_equation_failures(contract, codes):
+    groups = defaultdict(dict)
+    for cell in contract.get('cells') or ():
+        if not isinstance(cell, dict) or cell.get('role') != 'data' or cell.get('status') != 'numeric':
+            continue
+        code = codes.get(cell.get('row_index'), set())
+        if len(code) != 1 or next(iter(code)) not in {'140','141','149'}:
+            continue
+        key = (tuple(cell.get('column_path') or ()), cell.get('period'), cell.get('unit'))
+        groups[key].setdefault(next(iter(code)), []).append(cell)
+    rejected = set()
+    for group in groups.values():
+        if not all(len(group.get(code, [])) == 1 for code in ('140','141','149')):
+            continue
+        try:
+            net, gross, allowance = [Decimal(group[code][0]['normalized_value']) for code in ('140','141','149')]
+        except (KeyError, InvalidOperation):
+            continue
+        if net != gross + allowance or allowance > 0:
+            rejected.update(c['cell_id'] for cells in group.values() for c in cells)
+    return rejected
 
 
 def project_typed_contract(
@@ -142,8 +200,12 @@ def project_typed_contract(
     if not table_id:
         return []
     output: list[LocalStructuredFinancialFact] = []
+    statement_codes = statement_row_codes(contract)
+    inconsistent_inventory = inventory_equation_failures(contract, statement_codes)
     for cell in contract.get("cells") or ():
         if not isinstance(cell, dict) or not _cell_is_primary_value(cell):
+            continue
+        if cell.get('cell_id') in inconsistent_inventory:
             continue
         if table_family == "loans_and_credit_quality" and cell.get("measure") != "carrying_amount":
             continue
@@ -152,6 +214,14 @@ def project_typed_contract(
             continue
         row_label = " / ".join(str(item) for item in (cell.get("row_path") or ()) if str(item).strip())
         metric = _metric_for_row(row_label, table_family)
+        codes = statement_codes.get(cell.get('row_index'), set())
+        if len(codes) == 1 and metric and metric.key in {'net_inventories', 'inventory_at_cost', 'inventory_allowance'}:
+            # Statement rows 140 and 141 may both be labelled "Hàng tồn kho".
+            # A governed source code distinguishes the subtotal from gross cost;
+            # never select one of conflicting values by magnitude.
+            inventory_key = {'140': 'net_inventories', '141': 'inventory_at_cost', '149': 'inventory_allowance'}.get(next(iter(codes)))
+            if inventory_key:
+                metric = _METRICS[inventory_key]
         if metric is None:
             continue
         cell_unit = str(cell.get("unit") or contract_unit)
@@ -244,6 +314,12 @@ class LocalStructuredFinancialRepository:
         else:
             metrics, _unknown = self.resolve_metric_keys(query)
             metrics = narrow_metric_obligations(query, metrics)
+        # A source-specific coordinate is part of the accepted answer for
+        # margin lending (carrying amount, closing row/column).  The local R1
+        # projection has no typed-table measure or table title, so its numeric
+        # coverage must not outrank the canonical note-coordinate path.
+        if _NOTE_COORDINATE_METRICS.intersection(metrics):
+            return False
         entities = tuple(str(item).upper() for item in (getattr(obligation, "entities", ()) or ()))
         if not metrics or not entities:
             return False
@@ -289,6 +365,9 @@ class LocalStructuredFinancialRepository:
                     )
                 )]
                 rows = rows.filter(cell_id__in=eligible_cells)
+        eligible_cells = [cell_id for cell_id, column, period in rows.values_list("cell_id", "column_label", "period_end")
+                          if not column_period_conflicts((column,), period)]
+        rows = rows.filter(cell_id__in=eligible_cells)
         available = set(
             rows
             .values_list("ticker", "metric_key")
@@ -343,6 +422,8 @@ class LocalStructuredFinancialRepository:
             )
             rows = rows.filter(document_version_id__in=tuple(publications))
         for row in rows.order_by("-period_end", "-document_period_end", "-consolidated"):
+            if column_period_conflicts((row.column_label,), row.period_end):
+                continue
             spec = _METRICS.get(row.metric_key)
             if period_kind and spec and spec.statement_type in {"income_statement", "cash_flow"} and not column_matches_period_kind((row.column_label,), period_kind):
                 continue

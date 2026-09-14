@@ -598,7 +598,9 @@ class DeterministicExecutor:
             )
         capability_id = explicit_financial or detected_capability
         structured_answer = Answer(
-            state="full" if not payload.get("missing_metrics") else "conditional",
+            # Missing requested metrics are an incomplete result. Reserve
+            # ``conditional`` for a source that explicitly proves a condition.
+            state="full" if not payload.get("missing_metrics") else "partial",
             capability_id=capability_id,
             text="\n".join(lines),
             claims=tuple(claims),
@@ -1000,7 +1002,9 @@ class DeterministicExecutor:
             lines.append("Thiếu dữ liệu cho: " + ", ".join(missing))
         lines.append(FINANCIAL_AUTHORITY_DISCLOSURE_VI)
         return Answer(
-            state="conditional" if missing else "full",
+            # A missing comparison member leaves a partial set, not a
+            # conditional conclusion.
+            state="partial" if missing else "full",
             capability_id="comparison",
             text="\n".join(lines),
             claims=tuple(rows),

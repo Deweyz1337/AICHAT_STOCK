@@ -1,0 +1,154 @@
+{
+  "schema": "answer-contract-fixtures/v1",
+  "fixture_set": "numeric",
+  "description": "Controlled numeric and presentation cases. Values are synthetic and test meaning preservation, not source truth.",
+  "cases": [
+    {
+      "id": "NUM-001",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC07"],
+      "kind": "format",
+      "value": "-0.5",
+      "unit": "%",
+      "target": {"equals": "-0,5 %"}
+    },
+    {
+      "id": "NUM-002",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC07"],
+      "kind": "arithmetic",
+      "operation": "difference",
+      "operands": [{"value": "5", "unit": "%"}, {"value": "3", "unit": "%"}],
+      "target": {"value": "2", "unit": "percentage points", "formula": "5 - 3"}
+    },
+    {
+      "id": "NUM-003",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC07"],
+      "kind": "arithmetic",
+      "operation": "ratio",
+      "operands": [{"value": "10", "unit": "VND"}, {"value": "0", "unit": "VND"}],
+      "target": {"error_reason": "zero_denominator"}
+    },
+    {
+      "id": "NUM-004",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC07"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "dash", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"], "requested_period": "2025-12-31"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Doanh thu thuần: — VND", "claims": [{"metric": "net_revenue", "ticker": "DGW", "value": "—", "unit": "VND", "period": "2025-12-31", "evidence_ids": ["num-004-e1"]}], "evidence": [{"evidence_id": "num-004-e1", "source_type": "structured_cell", "source_ref": "fixture://dash", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["numeric_value_unverified"]}
+    },
+    {
+      "id": "NUM-005",
+      "group": "numeric",
+      "clause_ids": ["OC04"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "null", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"], "requested_period": "2025-12-31"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Doanh thu thuần chưa có số.", "claims": [{"metric": "net_revenue", "ticker": "DGW", "value": null, "unit": "VND", "period": "2025-12-31", "evidence_ids": ["num-005-e1"]}], "evidence": [{"evidence_id": "num-005-e1", "source_type": "structured_cell", "source_ref": "fixture://null", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["numeric_value_unverified"]}
+    },
+    {
+      "id": "NUM-006",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC05"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "unit", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"], "requested_period": "2025-12-31"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Doanh thu thuần: 10 %", "claims": [{"metric": "net_revenue", "ticker": "DGW", "value": "10", "unit": "%", "period": "2025-12-31", "evidence_ids": ["num-006-e1"]}], "evidence": [{"evidence_id": "num-006-e1", "source_type": "structured_cell", "source_ref": "fixture://unit", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "unit": "%"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["unit_mismatch"]}
+    },
+    {
+      "id": "NUM-007",
+      "group": "numeric",
+      "clause_ids": ["OC01", "OC04", "OC05"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "period", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"], "requested_period": "2025-12-31"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Doanh thu thuần năm 2024: 10 VND", "claims": [{"metric": "net_revenue", "ticker": "DGW", "value": "10", "unit": "VND", "period": "2024-12-31", "evidence_ids": ["num-007-e1"]}], "evidence": [{"evidence_id": "num-007-e1", "source_type": "structured_cell", "source_ref": "fixture://period", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2024-12-31", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["period_mismatch"]}
+    },
+    {
+      "id": "NUM-008",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC05"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 theo BCTC hợp nhất là bao nhiêu?",
+      "obligation": {"obligation_id": "scope", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"], "requested_period": "2025-12-31", "requested_scope": "consolidated"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Doanh thu thuần riêng lẻ: 10 VND", "claims": [{"metric": "net_revenue", "ticker": "DGW", "value": "10", "unit": "VND", "period": "2025-12-31", "scope": "separate", "evidence_ids": ["num-008-e1"]}], "evidence": [{"evidence_id": "num-008-e1", "source_type": "structured_cell", "source_ref": "fixture://scope", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "scope": "separate", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["scope_mismatch"]}
+    },
+    {
+      "id": "NUM-009",
+      "group": "numeric",
+      "clause_ids": ["OC01", "OC04", "OC05"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW quý I năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "period-kind", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"], "requested_period": "2025-03-31", "period_kind": "quarter"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Doanh thu cả năm: 10 VND", "claims": [{"metric": "net_revenue", "ticker": "DGW", "value": "10", "unit": "VND", "period": "2025-03-31", "period_kind": "annual", "evidence_ids": ["num-009-e1"]}], "evidence": [{"evidence_id": "num-009-e1", "source_type": "structured_cell", "source_ref": "fixture://period-kind", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-03-31", "period_kind": "annual", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["period_kind_mismatch"]}
+    },
+    {
+      "id": "NUM-010",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC07"],
+      "kind": "format",
+      "value": "38616232016646",
+      "unit": "VND",
+      "requested_display_unit": "billion VND",
+      "scale_policy": "auto_billions_round_1",
+      "target": {"equals": "38.616,2 tỷ VND"}
+    },
+    {
+      "id": "NUM-011",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC07"],
+      "kind": "conversion",
+      "value": "2000000000",
+      "source_unit": "VND",
+      "target_unit": "billion VND",
+      "target": {"decimal_equals": {"value": "2", "factor": "0.000000001"}}
+    },
+    {
+      "id": "NUM-012",
+      "group": "numeric",
+      "clause_ids": ["OC04"],
+      "kind": "arithmetic",
+      "operation": "difference",
+      "operands": [{"value": "5", "unit": "%"}, {"value": "3", "unit": "VND"}],
+      "target": {"error_reason": "incompatible_operand_units"}
+    },
+    {
+      "id": "NUM-013",
+      "group": "numeric",
+      "clause_ids": ["OC03", "OC04", "OC07"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 và 2024 chênh lệch bao nhiêu?",
+      "obligation": {"obligation_id": "operands", "kind": "comparison", "entities": ["DGW"], "concept_id": "net_revenue", "operation": "difference", "requirements": {"metric_keys": ["net_revenue"], "operation": "difference", "requested_periods": ["2024-12-31", "2025-12-31"]}},
+      "answer": {"state": "full", "capability_id": "comparison", "text": "Chênh lệch: 50 VND", "claims": [{"claim_type": "derived", "metric": "net_revenue", "ticker": "DGW", "value": "50", "unit": "VND", "period": "2025-12-31", "operation": "difference", "formula": "100 - 50", "operands": [{"value": "100", "unit": "VND", "period": "2025-12-31", "ticker": "DGW"}, {"value": "50", "unit": "VND", "period": "2024-12-31", "ticker": "DGW"}], "evidence_ids": ["num-013-e1"]}], "evidence": [{"evidence_id": "num-013-e1", "source_type": "structured_cell", "source_ref": "fixture://one-operand-only", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "rejections_contains": ["operands_unverified"]}
+    },
+    {
+      "id": "NUM-014",
+      "group": "numeric",
+      "clause_ids": ["OC03", "OC04", "OC05"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 và 2024 chênh lệch bao nhiêu?",
+      "obligation": {"obligation_id": "derived-value", "kind": "comparison", "entities": ["DGW"], "concept_id": "net_revenue", "operation": "difference", "requirements": {"metric_keys": ["net_revenue"], "operation": "difference", "requested_periods": ["2024-12-31", "2025-12-31"]}},
+      "answer": {"state": "full", "capability_id": "comparison", "text": "Chênh lệch: 60 VND", "claims": [{"claim_type": "derived", "metric": "net_revenue", "ticker": "DGW", "value": "60", "unit": "VND", "period": "2025-12-31", "operation": "difference", "formula": "100 - 50", "operands": [{"value": "100", "unit": "VND", "period": "2025-12-31", "ticker": "DGW", "scope": "consolidated", "evidence_ids": ["num-014-e1"]}, {"value": "50", "unit": "VND", "period": "2024-12-31", "ticker": "DGW", "scope": "consolidated", "evidence_ids": ["num-014-e2"]}], "evidence_ids": ["num-014-e1", "num-014-e2"]}], "evidence": [{"evidence_id": "num-014-e1", "source_type": "structured_cell", "source_ref": "fixture://revenue-2025", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "scope": "consolidated", "unit": "VND"}}, {"evidence_id": "num-014-e2", "source_type": "structured_cell", "source_ref": "fixture://revenue-2024", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2024-12-31", "scope": "consolidated", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "claim_count": 0, "rejections_nonempty": true}
+    },
+    {
+      "id": "NUM-015",
+      "group": "numeric",
+      "clause_ids": ["OC04", "OC05"],
+      "kind": "validate",
+      "request": "Tổng tài sản DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "hierarchy", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "total_assets", "requirements": {"metric_keys": ["total_assets"], "requested_period": "2025-12-31"}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "Tổng tài sản: 100 VND", "claims": [{"claim_type": "observed", "metric": "total_assets", "subject": "Tổng tài sản", "ticker": "DGW", "value": "100", "unit": "VND", "period": "2025-12-31", "evidence_ids": ["num-015-e1"]}], "evidence": [{"evidence_id": "num-015-e1", "source_type": "structured_cell", "source_ref": "fixture://child-row", "claim_scope": "total_assets", "metadata": {"ticker": "DGW", "metric": "total_assets", "row_path": ["Tài sản ngắn hạn"], "cell_period": "2025-12-31", "unit": "VND"}}]},
+      "target": {"state": "insufficient", "claim_count": 0, "rejections_nonempty": true}
+    }
+  ]
+}

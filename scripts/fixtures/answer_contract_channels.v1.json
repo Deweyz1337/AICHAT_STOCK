@@ -1,0 +1,21 @@
+{
+  "schema": "answer-contract-fixtures/v1",
+  "fixture_set": "channels",
+  "description": "Artifact-only channel, replay, SSR and runtime-profile checks. No new model calls are made.",
+  "live_case_ids": ["Q001", "Q002", "Q003", "Q004", "Q005", "Q006"],
+  "cases": [
+    {"id": "CHAN-001", "group": "channels", "clause_ids": ["OC11", "OC12"], "kind": "live_sse_schema", "target": {"all_valid": true}},
+    {"id": "CHAN-002", "group": "channels", "clause_ids": ["OC11"], "kind": "live_sse_sequence", "target": {"all_strictly_increasing": true}},
+    {"id": "CHAN-003", "group": "channels", "clause_ids": ["OC07", "OC11"], "kind": "live_stream_text", "target": {"all_token_text_equals_snapshot": true}},
+    {"id": "CHAN-004", "group": "channels", "clause_ids": ["OC02", "OC11"], "kind": "live_terminal_event", "target": {"all_terminal_states_match": true}},
+    {"id": "CHAN-005", "group": "channels", "clause_ids": ["OC05", "OC11"], "kind": "live_claim_evidence", "target": {"all_claim_receipts_resolve": true}},
+    {"id": "CHAN-006", "group": "channels", "clause_ids": ["OC11", "OC12"], "kind": "live_identity", "target": {"new_msn_and_old_q004_are_distinct": true, "audit_q004_is_education": true}},
+    {"id": "CHAN-007", "group": "channels", "clause_ids": ["OC11"], "kind": "live_raw_preservation", "target": {"sources_unchanged_and_traces_copied": true}},
+    {"id": "CHAN-008", "group": "channels", "clause_ids": ["OC11"], "kind": "live_history", "target": {"observed": true}},
+    {"id": "CHAN-009", "group": "channels", "clause_ids": ["OC11"], "kind": "live_replay", "target": {"observed": true}},
+    {"id": "CHAN-010", "group": "channels", "clause_ids": ["OC07", "OC08", "OC11"], "kind": "frontend_ssr_semantic", "target": {"all_ssr_checks": true}},
+    {"id": "CHAN-011", "group": "channels", "clause_ids": ["OC09"], "kind": "frontend_source_semantic", "target": {"all_source_checks": true}},
+    {"id": "CHAN-012", "group": "channels", "clause_ids": ["OC11", "OC13", "OC14"], "kind": "live_profile_timing", "target": {"sample_count": 6, "profile_checked": true}},
+    {"id": "CHAN-013", "group": "channels", "clause_ids": ["OC11"], "kind": "live_cancel", "target": {"blocked": true}}
+  ]
+}

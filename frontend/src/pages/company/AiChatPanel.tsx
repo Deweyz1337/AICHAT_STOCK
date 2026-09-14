@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bot, ExternalLink, Loader2, RotateCcw, Send, Square } from 'lucide-react'
+import { Bot, Loader2, RotateCcw, Send, Square } from 'lucide-react'
 
 import { capabilityForChatRoute, type ChatRouteMode } from '../../lib/aiChatRouting'
 import { useAiChatV2 } from '../../lib/hooks/useAiChatV2'
+import { ChatMarkdown } from './ChatMarkdown'
+import { ChatSources } from './ChatSources'
+import { chatNoticeKind } from '../../lib/aiChatPresentation'
 import { getLanguageLocale, t, type Language } from '../../lib/store/languageStore'
 
 interface AiChatPanelProps {
@@ -32,6 +35,21 @@ function degradationMessage(value: string, language: Language): string {
         empty_result: 'aiTools.chat.degradation.empty',
     }
     return t(keys[value] || 'aiTools.chat.degradation.insufficient', language)
+}
+
+function ChatNotice({ text, degradation, evidenceCount, policy, language }: {
+    text: string
+    degradation: string | null
+    evidenceCount: number
+    policy: Parameters<typeof chatNoticeKind>[3]
+    language: Language
+}) {
+    const kind = chatNoticeKind(text, degradation, evidenceCount, policy)
+    if (!kind) return null
+    const message = kind === 'partial' ? t('aiTools.chat.degradation.partial', language)
+        : kind === 'insufficient' ? t('aiTools.chat.degradation.insufficient', language)
+            : degradationMessage(degradation!, language)
+    return <p className="mt-3 border-l-2 border-amber-400 pl-2 text-xs text-amber-100">{message}</p>
 }
 
 export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
@@ -111,7 +129,7 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
                     </div>
                 ) : null}
                 {chat.messages.map((message) => (
-                    <article key={message.id} className={message.role === 'user' ? 'ml-8 border border-[#2a2a2a] bg-[#1a1a1a] p-3 text-sm' : 'mr-4 border border-[#2a2a2a] bg-[#0f0f0f] p-3 text-sm'}>
+                    <article key={message.id} className={message.role === 'user' ? 'ml-8 min-w-0 border border-[#2a2a2a] bg-[#1a1a1a] p-3 text-sm' : 'mr-4 min-w-0 border border-[#2a2a2a] bg-[#0f0f0f] p-3 text-sm'}>
                         <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                             {message.role === 'user' ? text('aiTools.chat.roleUser', 'You') : text('aiTools.chat.roleAssistant', 'Assistant')}
                             {message.role === 'assistant' && message.routeId ? ` · ${message.routeId}` : ''}
@@ -119,16 +137,20 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
                             {message.status === 'cancelled' ? ' · stopped' : ''}
                             {message.status === 'failed' ? ' · failed' : ''}
                         </div>
-                        <div className="whitespace-pre-wrap break-words">{message.text || (message.status === 'streaming' ? text('aiTools.chat.thinking', 'Processing…') : '')}</div>
-                        {message.degradation && !['macro_out_of_scope', 'capability_clarification'].includes(message.degradation) ? <p className="mt-3 border-l-2 border-amber-400 pl-2 text-xs text-amber-100">{degradationMessage(message.degradation, language)}</p> : null}
-                        {message.evidence.length > 0 ? (
-                            <details className="mt-3 border-t border-[#2a2a2a] pt-2 text-xs text-muted-foreground">
-                                <summary className="cursor-pointer font-semibold text-[#d5c4ab]">{text('aiTools.chat.evidence', 'Sources and data scope')} ({message.evidence.length})</summary>
-                                <ul className="mt-2 space-y-1">
-                                    {message.evidence.map((item) => <li key={item.evidence_id} className="flex gap-1"><ExternalLink className="mt-0.5 h-3 w-3 shrink-0" /><span>{item.claim_scope}: {item.source_ref}</span></li>)}
-                                </ul>
-                            </details>
-                        ) : null}
+                        {message.role === 'assistant'
+                            ? <ChatMarkdown
+                                text={message.text || (message.status === 'streaming' ? text('aiTools.chat.thinking', 'Processing…') : '')}
+                                policy={message.presentation}
+                            />
+                            : <div className="whitespace-pre-wrap break-words">{message.text}</div>}
+                        <ChatNotice text={message.text} degradation={message.degradation} evidenceCount={message.evidence.length}
+                            policy={message.presentation} language={language} />
+                        <ChatSources evidence={message.evidence} claims={message.claims} presentation={message.presentation}
+                            title={text('aiTools.chat.evidence', 'Sources and data scope')}
+                            pageLabel={language === 'vi' ? 'trang' : language === 'en' ? 'page' : '页'}
+                            documentLabel={language === 'vi' ? 'tài liệu' : language === 'en' ? 'document(s)' : '文档'}
+                            locationLabel={language === 'vi' ? 'vị trí trích dẫn' : language === 'en' ? 'citation location(s)' : '个引用位置'}
+                            excerptLabel={language === 'vi' ? 'Xem trích đoạn bằng chứng' : language === 'en' ? 'View evidence excerpt' : '查看证据摘录'} />
                     </article>
                 ))}
                 {chat.error ? <p role="alert" className="border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-100">{errorMessage(chat.error.code, chat.error.message, language)}</p> : null}

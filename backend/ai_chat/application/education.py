@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping
@@ -283,8 +283,16 @@ class EducationResolver:
             text=self._render(topic_ids, sections, comparison, selected_locale),
         )
 
-    def answer(self, text: str, locale: str | None = None) -> Answer:
-        return self.to_answer(self.resolve(text, locale))
+    def answer(self, text: str, locale: str | None = None, *, topic_ids: tuple[str, ...] | None = None) -> Answer:
+        result = self.resolve(text, locale)
+        if topic_ids is not None:
+            selected = tuple(topic for topic in topic_ids if topic in self.registry.topics)
+            if not selected:
+                return Answer('insufficient', self._unsupported_copy(result.locale), 'stable_education', degradation='education_topic_unsupported')
+            comparison = result.comparison and len(selected) > 1
+            result = replace(result, state='full', topic_ids=selected, comparison=comparison,
+                text=self._render(selected, result.sections, comparison, result.locale), degradation=None)
+        return self.to_answer(result)
 
     def capability_mismatch_answer(self, locale: str | None = None) -> Answer:
         selected_locale = _select_locale(locale)

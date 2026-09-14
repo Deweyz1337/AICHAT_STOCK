@@ -45,6 +45,7 @@ from ai_chat.infrastructure.canonical_retrieval import canonical_table_plan
 from ai_knowledge.application.verified_claims import VerifiedClaimLedger
 from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
 from clawdata.financial_facts import resolve_metric_keys as resolve_financial_metric_keys
+from ai_chat.infrastructure.hybrid_retrieval import chat_search_repository
 
 
 _DATE_RE = re.compile(
@@ -283,7 +284,7 @@ class DjangoFinancialNoteKnowledgeRepository:
         *,
         corpus_id: str | None = None,
     ):
-        self.repository = repository or DjangoKnowledgeSearchRepository()
+        self.repository = repository if repository is not None else chat_search_repository()
         self.corpus_id = corpus_id or str(
             getattr(settings, "AI_KNOWLEDGE_CORPUS_ID", "vn100-r2")
         )
@@ -455,7 +456,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         executor: FinancialTableExecutor | None = None,
         renderer: GroundedAnswerRenderer | None = None,
     ):
-        self.repository = repository or DjangoKnowledgeSearchRepository()
+        self.repository = repository if repository is not None else chat_search_repository()
         self.corpus_id = corpus_id or str(
             getattr(settings, "AI_KNOWLEDGE_CORPUS_ID", "vn100-r2")
         )
@@ -469,6 +470,12 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         self.executor = executor or FinancialTableExecutor()
         self.renderer = renderer or GroundedAnswerRenderer()
         self.qualitative = ExtractiveDocumentAdapter(self.repository, corpus_id=self.corpus_id)
+
+    def _tables(self, query, filters, **kwargs):
+        search = getattr(self.repository, "search_typed_tables", None)
+        if callable(search):
+            return search(query, filters, **kwargs)
+        return self.repository.iter_typed_tables(filters, **kwargs)
 
     def _canonical_plan_and_filter(self, text, ticker, auth, obligation):
         requirements = _obligation_requirements(obligation)
@@ -541,7 +548,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             if requirements.unresolved:
                 return Answer("review_required", "Yêu cầu còn phần chưa được xác định để truy xuất.", "document_explanation", degradation="canonical_requirements_unresolved")
             filters = _canonical_filter(requirements, ticker=(obligation.entities or (ticker,))[0], auth=auth, corpus_id=self.corpus_id)
-            return self._with_source_dates(self.qualitative.answer(text, ticker=filters.ticker, auth=auth, retrieval_filter=filters), filters)
+            return self._with_source_dates(self.qualitative.answer(text, ticker=filters.ticker, auth=auth,
+                retrieval_filter=filters, concept_id=requirements.qualitative_concept), filters)
         requested_report_type = _requested_report_type(text)
         requested_consolidation = _requested_consolidation(text)
         plan = self.planner.plan(
@@ -599,8 +607,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         )
         if canonical_filters is not None:
             filters = canonical_filters
-        tables = self.repository.iter_typed_tables(
-            filters,
+        tables = self._tables(
+            text, filters,
             limit=50,
             table_families=(
                 ()
@@ -671,8 +679,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
                 period_end=None,
                 period_end_from=date.fromisoformat(plan.periods[0]),
             )
-            fallback_tables = self.repository.iter_typed_tables(
-                fallback_filters,
+            fallback_tables = self._tables(
+                text, fallback_filters,
                 limit=50,
                 table_families=(
                     ()
@@ -770,8 +778,8 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
                 return False
             if planning.clarification_required:
                 return False
-            tables = self.repository.iter_typed_tables(
-                filters, limit=50,
+            tables = self._tables(
+                query, filters, limit=50,
                 table_families=(() if planning.explicit_table_title_terms else candidate_table_families(planning.table_families)),
                 table_title_terms=planning.table_title_terms,
             )
@@ -858,9 +866,9 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             "inventory": "inventory",
         }.get(str(obligation.concept_id or ""))
         families = (primary_family,) if primary_family else candidate_table_families(planning.table_families)
-        tables = self.repository.iter_typed_tables(
-            filters,
-            limit=1,
+        tables = self._tables(
+            query, filters,
+            limit=50,
             table_families=families,
             table_title_terms=planning.table_title_terms,
         )

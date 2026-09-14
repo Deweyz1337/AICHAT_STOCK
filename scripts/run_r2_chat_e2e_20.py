@@ -422,6 +422,7 @@ def cleanup(database: str, conversation_ids: list[str]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--allow-lexical", action="store_true", help="Explicit lexical baseline; normal live tests require hybrid")
     parser.add_argument("--base-url", default="http://127.0.0.1:8001")
     parser.add_argument(
         "--database",
@@ -494,6 +495,8 @@ def main() -> int:
     )
     run_id = f"r2-{args.suite_id}-{uuid.uuid4().hex[:10]}"
     client = Client(args.base_url)
+    from chat_hybrid_preflight import require_hybrid
+    require_hybrid(client, args.output_dir, allow_lexical=args.allow_lexical)
     bootstrap = client.request("GET", "/api/v2/ai/chat/capabilities")
     if bootstrap["status_code"] != 200 or not client.csrf_header():
         raise RuntimeError(f"Chat bootstrap failed: {bootstrap}")

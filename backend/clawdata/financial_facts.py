@@ -37,7 +37,7 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("net_revenue", "Doanh thu thuần", ("doanh thu thuần", "doanh thu thuần về bán hàng và cung cấp dịch vụ", "net revenue", "净收入", "营收"), "statement", "income_statement", "isa3"),
     FinancialMetric("profit_before_tax", "Lợi nhuận trước thuế", ("lợi nhuận trước thuế", "lntt", "profit before tax", "pbt"), "statement", "income_statement", "isa16"),
     FinancialMetric("net_income_after_tax", "Lợi nhuận sau thuế", ("lợi nhuận sau thuế", "lnst", "net income", "net profit", "profit after tax", "税后利润", "净利润", "稅後利潤", "淨利"), "statement", "income_statement", "isa20"),
-    FinancialMetric("net_income_attributable", "LNST cổ đông công ty mẹ", ("lợi nhuận sau thuế cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc về cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc cổ đông công ty mẹ", "lợi nhuận thuộc cổ đông công ty mẹ", "net income attributable"), "statement", "income_statement", "isa22"),
+    FinancialMetric("net_income_attributable", "LNST cổ đông công ty mẹ", ("lợi nhuận sau thuế cổ đông công ty mẹ", "lợi nhuận sau thuế của cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc về cổ đông công ty mẹ", "lợi nhuận sau thuế thuộc cổ đông công ty mẹ", "lợi nhuận thuộc cổ đông công ty mẹ", "net income attributable"), "statement", "income_statement", "isa22"),
     FinancialMetric("basic_eps", "EPS cơ bản", ("eps", "basic eps", "lãi cơ bản trên cổ phiếu", "每股收益"), "statement", "income_statement", "isa23", unit="VND/share"),
     FinancialMetric("net_interest_income", "Thu nhập lãi thuần", ("thu nhập lãi thuần", "net interest income", "nii"), "statement", "income_statement", "isb27"),
     FinancialMetric("total_operating_income", "Tổng thu nhập hoạt động", ("tổng thu nhập hoạt động", "total operating income"), "statement", "income_statement", "isb38"),
@@ -82,7 +82,7 @@ METRICS: tuple[FinancialMetric, ...] = (
     FinancialMetric("insurance_premium_revenue", "Doanh thu phí bảo hiểm", ("doanh thu phí bảo hiểm", "premium revenue"), "statement", "income_statement", "isi103"),
     FinancialMetric("minority_interest", "Lợi ích cổ đông thiểu số", ("lợi ích cổ đông thiểu số", "lợi ích cổ đông không kiểm soát", "cổ đông không kiểm soát", "non-controlling interests", "minority interest"), "statement", "income_statement", "isa21"),
     FinancialMetric("cost_of_goods_sold", "Giá vốn hàng bán", ("giá vốn hàng bán", "giá vốn", "cost of goods sold", "cogs"), "statement", "income_statement", "isa4"),
-    FinancialMetric("gross_profit", "Lợi nhuận gộp", ("lợi nhuận gộp", "gross profit"), "statement", "income_statement", "isa5"),
+    FinancialMetric("gross_profit", "Lợi nhuận gộp", ("lợi nhuận gộp", "lợi nhuận gộp về bán hàng và cung cấp dịch vụ", "gross profit"), "statement", "income_statement", "isa5"),
     FinancialMetric("financial_income", "Thu nhập tài chính", ("doanh thu hoạt động tài chính", "thu nhập tài chính", "financial income"), "statement", "income_statement", "isa6"),
     FinancialMetric("financial_expenses", "Chi phí tài chính", ("chi phí tài chính", "financial expenses", "finance costs"), "statement", "income_statement", "isa7"),
     FinancialMetric("interest_expense", "Chi phí lãi vay", ("chi phí lãi vay", "interest expense"), "statement", "income_statement", "isa8", parent_key="financial_expenses"),
@@ -183,7 +183,7 @@ def resolve_metric_keys(requested: list[str] | None, *, user_message: str = "") 
         text = _fold(user_message)
         matched_spans: dict[str, list[tuple[int, int]]] = {}
         for item in METRICS:
-            aliases = (item.key, *item.aliases)
+            aliases = (item.key, item.label, *item.aliases)
             spans = [
                 match.span()
                 for alias in aliases
@@ -198,23 +198,17 @@ def resolve_metric_keys(requested: list[str] | None, *, user_message: str = "") 
             if spans:
                 resolved.append(item.key)
                 matched_spans[item.key] = spans
-        # The total-income alias is also a prefix of attributable income.
-        # It is a separate request only when it appears outside that longer
-        # phrase; an explicit question asking for both metrics keeps both.
-        total_spans = matched_spans.get("net_income_after_tax", ())
-        attributable_spans = matched_spans.get("net_income_attributable", ())
-        if total_spans and attributable_spans and all(
-            any(owner_start <= start and end <= owner_end for owner_start, owner_end in attributable_spans)
-            for start, end in total_spans
-        ):
-            resolved.remove("net_income_after_tax")
-        loan_spans = matched_spans.get("customer_loans", ())
-        margin_spans = matched_spans.get("margin_lending", ())
-        if loan_spans and margin_spans and all(
-            any(owner_start <= start and end <= owner_end for owner_start, owner_end in margin_spans)
-            for start, end in loan_spans
-        ):
-            resolved.remove("customer_loans")
+        # A shorter registered name inside a longer name is not a separate
+        # operand (current assets/non-current assets; income/attributable
+        # income; debt/equity ratio). Keep it when independently mentioned.
+        # Equal spans remain ambiguous, rather than choosing an arbitrary id.
+        resolved = [key for key in resolved if not all(
+            any(other != key and owner_start <= start and end <= owner_end
+                and owner_end - owner_start > end - start
+                for other, owners in matched_spans.items()
+                for owner_start, owner_end in owners)
+            for start, end in matched_spans[key]
+        )]
         for aliases, family_keys in METRIC_FAMILIES:
             if any(_fold(alias) in text for alias in aliases):
                 resolved.extend(family_keys)
@@ -235,7 +229,7 @@ def resolve_metric_keys(requested: list[str] | None, *, user_message: str = "") 
         text = _fold(str(raw or "").strip())
         match = _BY_KEY.get(str(raw or "").strip())
         if match is None:
-            match = next((item for item in METRICS if text in {_fold(item.key), *(_fold(alias) for alias in item.aliases)}), None)
+            match = next((item for item in METRICS if text in {_fold(item.key), _fold(item.label), *(_fold(alias) for alias in item.aliases)}), None)
         if match is None and text:
             match = next((item for item in METRICS if any(_fold(alias) in text for alias in item.aliases)), None)
         if match is None:

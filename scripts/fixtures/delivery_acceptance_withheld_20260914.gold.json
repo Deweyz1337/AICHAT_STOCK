@@ -1,0 +1,99 @@
+{
+  "schema": "delivery-acceptance-withheld-gold/v1",
+  "frozen_after_product_freeze": "2026-09-14",
+  "gold_source_policy": "Question-derived component obligations and accepted source receipts; no normalizer or renderer output is gold.",
+  "source_bundle_refs": {
+    "q207_hdc": "delivery_acceptance.v1.json#source_bundles.q207_hdc",
+    "q203_dgw": "delivery_acceptance.v1.json#source_bundles.q203_dgw",
+    "roe": "reviewed education registry topic roe"
+  },
+  "cases": [
+    {
+      "id": "Q401",
+      "prompt_sha256": "79d51395908d4385a0c21caa7da723de3c17a0ffaba4ed8be8c1d0319d900053",
+      "expected_state": "full",
+      "goals": [
+        {
+          "goal_id": "growth",
+          "kind": "numeric_operation",
+          "ticker": "HDC",
+          "metric": "net_revenue",
+          "operation": "percentage_change",
+          "periods": ["2026-03-31", "2025-03-31"],
+          "scope": "consolidated",
+          "unit": "%",
+          "expected_value": "151.2830312826223521440809003",
+          "formula": "(248696847347 - 98970808366) / 98970808366 × 100",
+          "formula_required": true,
+          "source_required": true,
+          "operand_fact_ids": ["q207-current", "q207-prior"]
+        }
+      ],
+      "required_components": [
+        {"goal_id": "growth", "component": "result"},
+        {"goal_id": "growth", "component": "formula"},
+        {"goal_id": "growth", "component": "operands"},
+        {"goal_id": "growth", "component": "source"}
+      ],
+      "accepted_source_facts": [
+        {"fact_id": "q207-current", "period_end": "2026-03-31", "value": "248696847347", "unit": "VND", "scope": "consolidated", "source_cell_id": "83009e655c79a18a6f2db2aa7371f1cd8a0c49c5d7527cc69f74bf1c432bfa21", "evidence_id": "execution:df967ada59bb583ec3b69be8821ebb7ca6a8c565"},
+        {"fact_id": "q207-prior", "period_end": "2025-03-31", "value": "98970808366", "unit": "VND", "scope": "consolidated", "source_cell_id": "fb4a6285224866e4ec0a836be0004d4a1c39129dd0700f97b12d037620b30b27", "evidence_id": "execution:baee387853d930913a6e1384d051dae935d88386"}
+      ]
+    },
+    {
+      "id": "Q402",
+      "prompt_sha256": "fff2522d64ebc5cea37debf93a11a6a5b4780577a0ce3135f47cd691b18769c9",
+      "expected_state": "full",
+      "goals": [
+        {
+          "goal_id": "reference",
+          "kind": "reference_fact",
+          "ticker": "DGW",
+          "metric": "net_revenue",
+          "period_end": "2025-12-31",
+          "scope": "consolidated",
+          "unit": "VND",
+          "expected_value": "26631545770247",
+          "source_required": true,
+          "reference_wording_required": true
+        }
+      ],
+      "required_components": [
+        {"goal_id": "reference", "component": "reference_wording"},
+        {"goal_id": "reference", "component": "source"}
+      ],
+      "reference_fact_policy": {
+        "fact_key": ["DGW", "net_revenue", "2025-12-31", "consolidated", "reported_amount", "26631545770247"],
+        "expected_display_count": 1,
+        "must_be_reference_wording": true,
+        "must_preserve_evidence_count": 2,
+        "comparison_must_not_be_invented": true
+      },
+      "accepted_source_facts": [
+        {"fact_id": "q203-r1", "period_end": "2025-12-31", "value": "26631545770247", "unit": "VND", "scope": "consolidated", "source_cell_id": "6ad9ebc825ddf66a50542d35a740cb5267b9f8bd1809e9ef314f03bb7601279c", "evidence_id": "execution:0dc875822e5752afdf29e208382c1db5620d8fea"},
+        {"fact_id": "q203-r2", "period_end": "2025-12-31", "value": "26631545770247", "unit": "VND", "scope": "consolidated", "source_cell_id": "6ad9ebc825ddf66a50542d35a740cb5267b9f8bd1809e9ef314f03bb7601279c", "evidence_id": "execution:9c5348d072689afdf29e208382c1db5620d8fea"}
+      ]
+    },
+    {
+      "id": "Q403",
+      "prompt_sha256": "1af4c53227260e053105154f311025251b6e59086bce85624bc328a8ed1dcb8c",
+      "expected_state": "full",
+      "goals": [
+        {"goal_id": "growth", "kind": "numeric_operation", "ticker": "HDC", "metric": "net_revenue", "operation": "percentage_change", "periods": ["2026-03-31", "2025-03-31"], "scope": "consolidated", "unit": "%", "expected_value": "151.2830312826223521440809003", "formula": "(248696847347 - 98970808366) / 98970808366 × 100", "formula_required": true, "source_required": true, "operand_fact_ids": ["q207-current", "q207-prior"]},
+        {"goal_id": "roe", "kind": "education", "topic_id": "roe", "required": true}
+      ],
+      "required_components": [
+        {"goal_id": "growth", "component": "result"},
+        {"goal_id": "growth", "component": "formula"},
+        {"goal_id": "growth", "component": "operands"},
+        {"goal_id": "growth", "component": "source"},
+        {"goal_id": "roe", "component": "education"}
+      ],
+      "education_source": {"topic_id": "roe", "source_type": "reviewed_education_registry", "verification_status": "verified"},
+      "accepted_source_facts": [
+        {"fact_id": "q207-current", "period_end": "2026-03-31", "value": "248696847347", "unit": "VND", "scope": "consolidated", "source_cell_id": "83009e655c79a18a6f2db2aa7371f1cd8a0c49c5d7527cc69f74bf1c432bfa21", "evidence_id": "execution:df967ada59bb583ec3b69be8821ebb7ca6a8c565"},
+        {"fact_id": "q207-prior", "period_end": "2025-03-31", "value": "98970808366", "unit": "VND", "scope": "consolidated", "source_cell_id": "fb4a6285224866e4ec0a836be0004d4a1c39129dd0700f97b12d037620b30b27", "evidence_id": "execution:baee387853d930913a6e1384d051dae935d88386"}
+      ]
+    }
+  ]
+}

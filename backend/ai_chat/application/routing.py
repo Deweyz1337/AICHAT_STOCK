@@ -12,7 +12,7 @@ from ai_chat.application.relationship_roles import is_role_lookup_query, resolve
 from ai_chat.application.education import looks_like_education_request, resolve_education
 from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionStep, Obligation, RouteId, TurnRequest
 from ai_chat.domain.intent import is_valuation_snapshot_request
-from clawdata.financial_facts import resolve_metric_keys
+from clawdata.financial_facts import METRICS, resolve_metric_keys
 
 DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "bao cao tai chinh", "bctc", "financial statements", "notes to")
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
@@ -23,6 +23,7 @@ _NON_ISSUER_SYMBOLS = frozenset({
     "EBITDA", "NIM", "NPL", "FVTPL", "OCI", "CEO", "CFO", "USD", "VND",
     "GDP", "CPI", "ETF", "NAV", "YTD", "FY", "PDF", "CAPEX", "OCF", "FCF",
 })
+_REGISTERED_METRIC_KEYS = frozenset(metric.key for metric in METRICS)
 
 
 def _fold(value: str) -> str:
@@ -106,6 +107,10 @@ class ObligationCompiler:
             if curated_education and not tickers and not self._looks_document(lowered):
                 return tuple(obligations)
         corporate = any(token in lowered for token in ("co tuc", "cổ tức", "corporate action", "chia co tuc", "quyen mua", "phat hanh"))
+        if corporate and 'dividends_paid' in resolve_metric_keys(None, user_message=text)[0] and any(
+            marker in lowered for marker in ('bao cao', 'bctc', 'luu chuyen tien', 'cash flow', 'financial statement')
+        ):
+            corporate = False
         if corporate:
             actions = ("cash_dividend", "stock_dividend") if any(token in lowered for token in ("co tuc", "cổ tức")) else ()
             obligations.append(Obligation("corporate-action-1", "corporate_action", tickers, operation="history", evidence_requirement="structured", action_types=actions, fetch_all=any(token in lowered for token in ("toan bo", "toàn bộ", "lich su", "lịch sử")), query_text=text))
@@ -250,6 +255,9 @@ class ObligationCompiler:
     def _concept(lowered: str) -> str | None:
         policy = resolve_business_concept(lowered)
         if policy is not None:
+            metrics = resolve_metric_keys(None, user_message=lowered)[0]
+            if policy.concept_id in _REGISTERED_METRIC_KEYS and len(metrics) == 1:
+                return metrics[0]
             return policy.concept_id
         if is_valuation_snapshot_request(lowered):
             return "valuation_snapshot"
@@ -276,9 +284,17 @@ class CoverageResolver:
         self.corpus_snapshot = corpus_snapshot
 
     def candidates(self, obligation: Obligation) -> tuple[CandidateRoute, ...]:
+        required = obligation.requirements
+        if required and required.unresolved:
+            route, capability = ('R3', 'relationship_graph') if obligation.kind == 'relationship' else ('R2', 'document_explanation') if obligation.kind == 'document_fact' else ('R1', 'financial_fact')
+            return (CandidateRoute(obligation.obligation_id, route, capability, 'none', 0.0, 'requirements_unresolved'),)
+        if obligation.kind == 'comparison' and not obligation.entities:
+            return (CandidateRoute(obligation.obligation_id, 'R1', 'financial_fact', 'none', 0.0, 'missing_input_entity'),)
         if obligation.kind == "document_fact":
             coverage = self.document_probe(obligation) if self.document_probe else None
             state = "exact" if coverage is True else "none" if coverage is False else "unknown"
+            if state == 'exact' and required and required.qualitative_concept:
+                state = 'partial'
             return (CandidateRoute(obligation.obligation_id, "R2", "document_explanation", state, 1.0, "document_coordinate_coverage", self.corpus_snapshot),)
         if obligation.kind == "research":
             return (CandidateRoute(obligation.obligation_id, "R4", "directional_outlook", "none", 0.0, "runtime_gated"),)
@@ -303,13 +319,15 @@ class CoverageResolver:
                     evidence_requirement="document",
                 ))
                 document_state = "exact" if document_coverage is True else "none" if document_coverage is False else "unknown"
+                if document_state == 'exact' and required and required.qualitative_concept:
+                    document_state = 'partial'
                 candidates.append(CandidateRoute(
                     obligation.obligation_id,
                     "R2",
                     "document_explanation",
                     document_state,
-                    0.85 if document_state == "exact" else 0.45 if document_state == "unknown" else 0.0,
-                    "relationship_document_fallback_covered" if document_state == "exact" else "relationship_document_fallback_unresolved",
+                    0.85 if document_state in {'exact', 'partial'} else 0.45 if document_state == "unknown" else 0.0,
+                    "relationship_document_candidate_found" if document_state == 'partial' else "relationship_document_fallback_covered" if document_state == "exact" else "relationship_document_fallback_unresolved",
                     self.corpus_snapshot,
                 ))
             return tuple(candidates)
@@ -323,7 +341,7 @@ class CoverageResolver:
             if obligation.kind == "structured_fact" and concept_policy is not None
             else "financial_fact"
         )
-        if obligation.kind != "structured_fact":
+        if obligation.kind not in {"structured_fact", "comparison"}:
             return (CandidateRoute(obligation.obligation_id, "R1", capability, "exact", 1.0, "structured_capability_coverage"),)
         # Without an injected structured catalog probe, preserve the legacy
         # deterministic contract. Production adapters inject the real probe.

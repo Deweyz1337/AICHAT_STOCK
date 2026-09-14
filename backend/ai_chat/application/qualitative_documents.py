@@ -40,6 +40,74 @@ class QualitativeIntent:
     document_aliases: tuple[str, ...] = ()
 
 
+EXPLANATION_CONCEPT_ID = "issuer_performance_explanation"
+EXPLANATION_CLAIM_TYPE = "company_published_explanation"
+
+# The explanation adapter deliberately accepts only the two statement metrics
+# for which the current corpus has an issuer-written performance narrative.
+# Generic ``doanh thu``/``profit`` wording is left unresolved so an incidental
+# line cannot be promoted into a claim about a different measure.
+_EXPLANATION_REVENUE_TERMS = (
+    "doanh thu thuần",
+    "doanh thu thuần hợp nhất",
+    "net revenue",
+)
+_EXPLANATION_REVENUE_EVIDENCE_TERMS = (
+    "doanh thu thuần",
+    "doanh thu hợp nhất",
+    "net revenue",
+)
+_EXPLANATION_PROFIT_TERMS = (
+    "lợi nhuận sau thuế",
+    "lợi nhuận sau thuế tndn",
+    "lợi nhuận hợp nhất sau thuế",
+    "lnst",
+    "net income after tax",
+    "profit after tax",
+    "net profit",
+)
+_EXPLANATION_CAUSE_TERMS = (
+    "nguyên nhân",
+    "chủ yếu do",
+    "tăng mạnh do",
+    "giảm do",
+    "phản ánh",
+    "do",
+    "because",
+    "due to",
+    "reflects",
+    "resulting from",
+)
+_EXPLANATION_REQUEST_TERMS = (
+    "giải trình",
+    "nguyên nhân",
+    "vì sao",
+    "why",
+    "explain",
+    "explanation",
+    "reason",
+    "driver",
+)
+_EXPLANATION_ADJUSTED_SOURCE_TERMS = (
+    "thay đổi phương pháp hợp nhất",
+    "thay đổi phương pháp kế toán",
+    "điều chỉnh lại số liệu cùng kỳ",
+    "theo cùng một phương pháp kế toán",
+    "adjusted comparative",
+    "restated comparative",
+    "consolidation method",
+)
+_EXPLANATION_ADJUSTED_REQUEST_TERMS = (
+    "điều chỉnh",
+    "điều chỉnh lại",
+    "trình bày lại",
+    "restated",
+    "adjusted",
+    "cùng một phương pháp",
+    "same accounting method",
+)
+
+
 # This is deliberately a closed registry.  It prevents an arbitrary question
 # (especially live-price/recommendation questions) from being sent to BCTC.
 QUALITATIVE_INTENTS: tuple[QualitativeIntent, ...] = (
@@ -57,7 +125,293 @@ QUALITATIVE_INTENTS: tuple[QualitativeIntent, ...] = (
     QualitativeIntent("company_information", ("thông tin chung", "thong tin chung", "company information"), ("thong tin chung",)),
     QualitativeIntent("accounting_policy", ("chính sách kế toán", "chinh sach ke toan", "phương pháp kế toán", "phuong phap ke toan", "accounting policy"), ("chinh sach ke toan",)),
     QualitativeIntent("related_parties", ("bên liên quan", "ben lien quan", "giao dịch với bên liên quan", "giao dich voi ben lien quan", "related parties"), ("ben lien quan",)),
+    QualitativeIntent(
+        EXPLANATION_CONCEPT_ID,
+        (
+            "giải trình tăng giảm doanh thu - lợi nhuận",
+            "giải trình tăng giảm doanh thu lợi nhuận",
+            "giải trình biến động kết quả kinh doanh",
+            "giải trình kết quả kinh doanh",
+            "giải trình nguyên nhân",
+            "issuer performance explanation",
+            "company-published explanation",
+        ),
+        (
+            "giải trình tăng giảm doanh thu - lợi nhuận",
+            "giải trình biến động kết quả kinh doanh",
+            "giải trình nguyên nhân",
+        ),
+        document_aliases=(
+            "giải trình tăng giảm doanh thu - lợi nhuận",
+            "giải trình tăng giảm doanh thu lợi nhuận",
+            "giải trình biến động kết quả kinh doanh",
+            "giải trình kết quả kinh doanh",
+            "giải trình nguyên nhân",
+            "issuer performance explanation",
+            "company-published explanation",
+        ),
+    ),
 )
+
+
+def _contains_folded_term(value: str, term: str) -> bool:
+    pattern = re.escape(fold(term)).replace(r"\ ", r"\s+")
+    return bool(re.search(rf"(?<![a-z0-9]){pattern}(?![a-z0-9])", value))
+
+
+def _has_folded_term(value: str, terms: tuple[str, ...]) -> bool:
+    return any(_contains_folded_term(value, term) for term in terms)
+
+
+def resolve_explanation_metric(text: str) -> str | None:
+    """Resolve one explicit statement metric for an issuer explanation.
+
+    The helper is intentionally public for normalization and validation.  It
+    returns ``None`` for generic or multi-metric wording; callers must not
+    choose a metric merely because a source paragraph happens to mention it.
+    """
+
+    value = fold(text)
+    metrics: list[str] = []
+    if _has_folded_term(value, _EXPLANATION_REVENUE_TERMS):
+        metrics.append("net_revenue")
+    if _has_folded_term(value, _EXPLANATION_PROFIT_TERMS):
+        metrics.append("net_income_after_tax")
+    return metrics[0] if len(metrics) == 1 else None
+
+
+def _explanation_metric_in_quote(quote: str, preferred: str | None = None) -> str | None:
+    value = fold(quote)
+    available: list[str] = []
+    if _has_folded_term(value, _EXPLANATION_REVENUE_EVIDENCE_TERMS):
+        available.append("net_revenue")
+    if _has_folded_term(value, _EXPLANATION_PROFIT_TERMS):
+        available.append("net_income_after_tax")
+    if preferred and preferred in available:
+        return preferred
+    return available[0] if len(available) == 1 else None
+
+
+def _explanation_has_cause(quote: str) -> bool:
+    return _has_folded_term(fold(quote), _EXPLANATION_CAUSE_TERMS)
+
+
+def _explanation_metric_cause_supported(quote: str, metric: str) -> bool:
+    """Require a cause tied to the requested metric, not an adjacent row."""
+
+    value = fold(quote)
+    if not _explanation_has_cause(value):
+        return False
+    if metric == "net_revenue":
+        target_terms = _EXPLANATION_REVENUE_EVIDENCE_TERMS
+        other_terms = _EXPLANATION_PROFIT_TERMS
+    else:
+        target_terms = _EXPLANATION_PROFIT_TERMS
+        other_terms = _EXPLANATION_REVENUE_EVIDENCE_TERMS
+    shared_cause = False
+    shared_markers = ("nguyên nhân", "phản ánh", "reflects", "resulting from")
+
+    def _cause_lead(value_after_marker: str) -> str:
+        """Keep only the clause immediately introduced by a cause marker."""
+
+        return re.split(r"[.!?;]", value_after_marker, maxsplit=1)[0]
+
+    def _shared_cause_sentence_supported() -> bool:
+        """Accept one cause only when it follows both metrics in one sentence.
+
+        A generic marker such as ``nguyên nhân`` is not enough on its own:
+        ``Doanh thu ... . Nguyên nhân lợi nhuận ...`` must not answer a
+        revenue question.  The source may still use one shared attribution
+        after two metrics, as the HDC disclosure does, so require both metric
+        mentions before the marker and no metric-specific lead after it.
+        """
+
+        all_metric_terms = (*target_terms, *other_terms)
+        sentence_breaks = ".!?"
+        shared_connectors = ("và", "and", "cùng", "đồng thời", "both")
+        for shared in shared_markers:
+            marker = fold(shared)
+            search_from = 0
+            while True:
+                marker_start = value.find(marker, search_from)
+                if marker_start < 0:
+                    break
+                sentence_start = max(
+                    (value.rfind(boundary, 0, marker_start) for boundary in sentence_breaks),
+                    default=-1,
+                ) + 1
+                before = value[sentence_start:marker_start]
+                after_raw = value[marker_start + len(marker): marker_start + len(marker) + 180]
+                after = _cause_lead(after_raw)
+                if (
+                    _has_folded_term(before, target_terms)
+                    and _has_folded_term(before, other_terms)
+                    and (
+                        re.match(r"\s*:", after_raw) is not None
+                        or _has_folded_term(before, shared_connectors)
+                    )
+                    and not _has_folded_term(after, all_metric_terms)
+                ):
+                    return True
+                search_from = marker_start + max(len(marker), 1)
+        return False
+
+    shared_cause = _shared_cause_sentence_supported()
+    cause_terms = (
+        "do",
+        "because",
+        "due to",
+        "phản ánh",
+        "reflects",
+        "resulting from",
+    )
+    for target in target_terms:
+        start = value.find(fold(target))
+        while start >= 0:
+            tail = value[start : start + 180]
+            for cause in cause_terms:
+                marker = fold(cause)
+                # Do not treat the ``do`` in ``doanh`` as a cause and do not
+                # cross a second metric when deciding which row the cause
+                # belongs to.
+                if cause == "do":
+                    match = re.search(r"(?<![a-z0-9])do(?![a-z0-9])", tail)
+                    if match is None:
+                        continue
+                    cause_start = match.start()
+                else:
+                    cause_start = tail.find(marker)
+                if cause_start < 0:
+                    continue
+                segment = tail[:cause_start]
+                if _has_folded_term(segment, other_terms):
+                    continue
+                # A generic marker can introduce a second metric's cause
+                # (``nguyên nhân lợi nhuận ...``).  Do not let that marker
+                # discharge the requested metric merely because it is nearby.
+                if _has_folded_term(_cause_lead(tail[cause_start:]), other_terms):
+                    continue
+                return True
+            next_start = value.find(fold(target), start + 1)
+            if next_start < 0:
+                break
+            start = next_start
+    # A sentence-level explanation can intentionally place the cause after
+    # two metrics (as HDC does). Keep it only when the language explicitly
+    # makes that shared attribution clear.
+    return shared_cause
+
+
+def _explanation_quote(content: str, metric: str) -> str | None:
+    """Return one literal narrative line with the requested metric and cause."""
+
+    revenue = metric == "net_revenue"
+    for line in str(content or "").splitlines():
+        folded = fold(line)
+        if revenue:
+            # ``doanh thu từ chuyển nhượng`` in a profit explanation is not a
+            # net-revenue statement.  A consolidated revenue phrase is valid.
+            metric_present = _has_folded_term(folded, _EXPLANATION_REVENUE_EVIDENCE_TERMS)
+            metric_present = metric_present and not (
+                "doanh thu tu" in folded
+                and not _has_folded_term(folded, _EXPLANATION_REVENUE_TERMS)
+            )
+        else:
+            metric_present = _has_folded_term(folded, _EXPLANATION_PROFIT_TERMS)
+        if metric_present and _explanation_metric_cause_supported(line, metric):
+            return line
+    return None
+
+
+def _explanation_scope(chunk: Any) -> str | None:
+    value = getattr(chunk, "consolidated", None)
+    if value is True:
+        return "consolidated"
+    if value is False:
+        return "separate"
+    return None
+
+
+def _explanation_basis(text: str, content: str) -> str | None:
+    """Return the comparable basis, or reject a source with an unrequested one."""
+
+    source = fold(content)
+    if _has_folded_term(source, _EXPLANATION_ADJUSTED_SOURCE_TERMS):
+        if not _has_folded_term(fold(text), _EXPLANATION_ADJUSTED_REQUEST_TERMS):
+            return None
+        return "adjusted"
+    return "reported"
+
+
+def _explanation_source_features(
+    text: str,
+    chunk: Any,
+    quote: str,
+    *,
+    requested_ticker: str | None = None,
+) -> dict[str, object]:
+    metric = resolve_explanation_metric(text)
+    if metric is None:
+        return {"supported": False, "explanation_rejection_reason": "explanation_metric_unresolved"}
+    source_metric = _explanation_metric_in_quote(quote, preferred=metric)
+    if source_metric != metric:
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_metric_mismatch",
+        }
+    if not _explanation_metric_cause_supported(quote, metric):
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_cause_unverified",
+        }
+    chunk_ticker = str(getattr(chunk, "ticker", "") or "").upper()
+    if not chunk_ticker:
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_issuer_unverified",
+        }
+    if requested_ticker and chunk_ticker != str(requested_ticker).upper():
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_issuer_mismatch",
+        }
+    period_end = str(getattr(chunk, "period_end", "") or "")
+    if not period_end:
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_period_unverified",
+        }
+    scope = _explanation_scope(chunk)
+    if scope is None:
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_scope_unverified",
+        }
+    basis = _explanation_basis(text, getattr(chunk, "content", ""))
+    if basis is None:
+        return {
+            "supported": False,
+            "explanation_metric": metric,
+            "explanation_rejection_reason": "explanation_basis_unverified",
+        }
+    issuer = chunk_ticker
+    return {
+        "supported": True,
+        "explanation_metric": metric,
+        "source_metric": source_metric,
+        "source_kind": "company_published",
+        "claim_type": EXPLANATION_CLAIM_TYPE,
+        "attribution": f"{issuer} công bố trong BCTC {'hợp nhất' if scope == 'consolidated' else 'riêng'}",
+        "scope": scope,
+        "period_end": period_end,
+        "comparability_basis": basis,
+    }
 
 
 def resolve_intent(text: str) -> QualitativeIntent | None:
@@ -131,11 +485,27 @@ _IDENTITY_CONFLICT_PREDICATES = (
 )
 
 
-def is_supported_qualitative_request(text: str) -> bool:
-    intent = resolve_intent(text)
+def is_supported_qualitative_request(
+    text: str,
+    *,
+    concept_id: str | None = None,
+) -> bool:
+    intent = (
+        next(
+            (item for item in QUALITATIVE_INTENTS if item.concept_id == concept_id),
+            None,
+        )
+        if concept_id
+        else resolve_intent(text)
+    )
     if intent is None:
         return False
     value = fold(text)
+    if intent.concept_id == EXPLANATION_CONCEPT_ID:
+        return bool(
+            resolve_explanation_metric(text)
+            and _has_folded_term(value, _EXPLANATION_REQUEST_TERMS)
+        )
     roster = {"board_of_directors", "executive_management", "supervisory_board"}
     roster_shape = ("ai", "gom", "thanh phan", "danh sach", "who", "members")
     if intent.concept_id in roster:
@@ -198,6 +568,13 @@ def _qualitative_evidence_matches_request(
     """Require the excerpt to contain the role/subtype actually requested."""
     requested = fold(text)
     evidence = fold(quote)
+    if intent.concept_id == EXPLANATION_CONCEPT_ID:
+        metric = resolve_explanation_metric(text)
+        return bool(
+            metric
+            and _explanation_metric_in_quote(quote, preferred=metric) == metric
+            and _explanation_has_cause(quote)
+        )
     board_requested = any(
         term in requested
         for term in ("hoi dong quan tri", "hdqt", "board of directors")
@@ -299,6 +676,26 @@ def _bounded_quote(content: str, intent: QualitativeIntent, preferred_aliases: t
     # block, but do not quote an unrelated paragraph.
     if hit and (lines[hit - 1].lstrip().startswith("#") or re.match(r"^\s*\d+(?:\.\d+)*[.)]", lines[hit - 1])):
         start = hit - 1
+    # When an anchor lands on a data row, retain the genuine table header and
+    # separator immediately above it. This keeps bounded evidence interpretable
+    # without inventing a header in the final composer.
+    if "|" in lines[hit]:
+        separator = None
+        cursor = hit - 1
+        while cursor >= 0 and "|" in lines[cursor] and lines[cursor].strip():
+            if re.match(r"^\s*\|?\s*:?-{2,}", lines[cursor]):
+                separator = cursor
+                break
+            cursor -= 1
+        if separator is not None and separator > 0:
+            header = separator - 1
+            header_folded = folded_lines[header]
+            header_tokens = (
+                "ten", "name", "company", "ownership", "so huu", "ty le",
+                "gia tri", "value", "don vi", "unit", "vnd", "nam", "year",
+            )
+            if "|" in lines[header] and any(token in header_folded for token in header_tokens):
+                start = min(start, header)
     end = min(len(lines), hit + 1)
     in_table = "|" in lines[hit]
     table_boundaries = ("ban kiem soat", "ban tong giam doc", "ban dieu hanh", "hoi dong quan tri")
@@ -502,18 +899,21 @@ class ExtractiveDocumentAdapter:
         self.repository = repository
         self.corpus_id = corpus_id
 
-    def answer(self, text: str, *, ticker: str, auth: AuthorizationContext, retrieval_filter: RetrievalFilter | None = None) -> Answer:
-        if _requests_set_intersection(text):
+    def answer(self, text: str, *, ticker: str, auth: AuthorizationContext, retrieval_filter: RetrievalFilter | None = None, concept_id: str | None = None) -> Answer:
+        if concept_id is None and _requests_set_intersection(text):
             return self._answer_set_intersection(
                 text,
                 ticker=ticker,
                 auth=auth,
                 retrieval_filter=retrieval_filter,
             )
-        intent = resolve_intent(text)
+        intent = next((item for item in QUALITATIVE_INTENTS if item.concept_id == concept_id), None) if concept_id else resolve_intent(text)
         if intent is None:
             return Answer("insufficient", "Chưa xác định được loại thông tin định tính cần tra cứu trong BCTC.", "document_explanation", degradation="qualitative_intent_unknown")
-        if not is_supported_qualitative_request(text):
+        if not is_supported_qualitative_request(
+            text,
+            concept_id=intent.concept_id,
+        ):
             return Answer(
                 "insufficient",
                 "Loại phép hỏi này chưa được hỗ trợ bởi bộ trích xuất BCTC định tính.",
@@ -550,6 +950,7 @@ class ExtractiveDocumentAdapter:
                     seen.add(chunk.chunk_id)
                     chunks.append(chunk)
         candidates = []
+        explanation_rejections: list[str] = []
         excerpt_only = {
             "subsidiaries",
             "associates",
@@ -562,12 +963,50 @@ class ExtractiveDocumentAdapter:
             fallback_aliases = _fallback_aliases(intent, requested_aliases)
             quote = _bounded_quote(chunk.content, intent, requested_aliases, fallback_aliases)
             if quote and not _is_toc(chunk.content, quote):
-                offset = chunk.content.find(quote)
+                candidate_quote = quote
                 features = _extractor_features(chunk.content, quote, intent)
+                if intent.concept_id == EXPLANATION_CONCEPT_ID:
+                    target_metric = resolve_explanation_metric(text)
+                    source_quote = (
+                        # The section anchor may be followed by a markdown
+                        # table and a blank line before the issuer's narrative
+                        # (the HDC filing does this). Search the same admitted
+                        # chunk for the literal line, then retain its exact
+                        # source offset in the receipt.
+                        _explanation_quote(chunk.content, target_metric)
+                        if target_metric
+                        else None
+                    )
+                    if source_quote is None:
+                        # Keep the rejection typed so a revenue request cannot
+                        # be discharged by an adjacent profit explanation.
+                        source_metric = _explanation_metric_in_quote(quote)
+                        explanation_rejections.append(
+                            "explanation_metric_mismatch"
+                            if source_metric and target_metric and source_metric != target_metric
+                            else "explanation_cause_unverified"
+                        )
+                        continue
+                    candidate_quote = source_quote
+                    features = {
+                        **features,
+                        **_explanation_source_features(
+                            text,
+                            chunk,
+                            source_quote,
+                            requested_ticker=ticker,
+                        ),
+                    }
+                    if not features.get("supported"):
+                        reason = features.get("explanation_rejection_reason")
+                        if reason:
+                            explanation_rejections.append(str(reason))
+                        continue
+                offset = chunk.content.find(candidate_quote)
                 if (
                     offset < 0
                     or not features["supported"]
-                    or not _qualitative_evidence_matches_request(text, intent, quote)
+                    or not _qualitative_evidence_matches_request(text, intent, candidate_quote)
                 ):
                     continue
                 state = "full"
@@ -580,8 +1019,8 @@ class ExtractiveDocumentAdapter:
                 candidates.append(
                     (
                         chunk,
-                        quote,
-                        _candidate_quality(chunk.content, quote, intent, features),
+                        candidate_quote,
+                        _candidate_quality(chunk.content, candidate_quote, intent, features),
                         features,
                         state,
                     )
@@ -593,7 +1032,12 @@ class ExtractiveDocumentAdapter:
                 if period_from <= date.fromisoformat(str(item[0].period_end)) <= period_to
             ]
         if not candidates:
-            return Answer("insufficient", "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.", "document_explanation", degradation="qualitative_no_evidence")
+            degradation = (
+                next(iter(dict.fromkeys(explanation_rejections)), "qualitative_no_evidence")
+                if intent.concept_id == EXPLANATION_CONCEPT_ID
+                else "qualitative_no_evidence"
+            )
+            return Answer("insufficient", "Chưa tìm thấy bằng chứng phù hợp trong các BCTC đã được publish và kiểm chứng.", "document_explanation", degradation=degradation)
         if period is None:
             newest = max(str(item[0].period_end) for item in candidates)
             candidates = [item for item in candidates if str(item[0].period_end) == newest]
@@ -969,11 +1413,11 @@ def _compose_ranking_answer(
     )
 
 
-def _qualitative_receipt(intent, ticker, chunk, quote):
+def _qualitative_receipt(intent, ticker, chunk, quote, *, extra_metadata=None):
     offset_start = chunk.content.find(quote)
     evidence_id = f"qualitative:{intent.concept_id}:{chunk.chunk_id}"
     chunk_metadata = dict(getattr(chunk, "metadata", None) or {})
-    return EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, {
+    metadata = {
         "ticker": ticker.upper(),
         "concept_id": intent.concept_id,
         "document_version_id": chunk.document_version_id,
@@ -994,7 +1438,15 @@ def _qualitative_receipt(intent, ticker, chunk, quote):
         "offset_end": offset_start + len(quote),
         "extractor": "qualitative-extractive/v1",
         "quote": quote,
-    })
+    }
+    # Preserve source locators supplied by typed table/page contracts without
+    # making the qualitative adapter depend on one parser implementation.
+    for key in ("source_locator", "table_id", "table_family", "typed_table_contract"):
+        if chunk_metadata.get(key) is not None:
+            metadata[key] = chunk_metadata[key]
+    if extra_metadata:
+        metadata.update({key: value for key, value in dict(extra_metadata).items() if value is not None})
+    return EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, metadata)
 
 
 def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state="full"):
@@ -1006,8 +1458,33 @@ def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state=
     # remains in immutable metadata while this stable key uses the bounded
     # concept and chunk identity.
     claim = {"concept_id": intent.concept_id, "ticker": ticker.upper(), "quote": quote, "document_version_id": chunk.document_version_id, "page_start": chunk.page_start, "page_end": chunk.page_end}
-    receipt = _qualitative_receipt(intent, ticker, chunk, quote)
-    text_answer = f"Kỳ báo cáo {chunk.period_end}: {quote}"
+    extra_metadata = None
+    if intent.concept_id == EXPLANATION_CONCEPT_ID:
+        explanation_fields = {
+            "claim_type": EXPLANATION_CLAIM_TYPE,
+            "metric": features.get("explanation_metric"),
+            "subject": features.get("explanation_metric"),
+            "period_end": str(chunk.period_end),
+            "scope": features.get("scope"),
+            "source_kind": "company_published",
+            "attribution": features.get("attribution"),
+            "comparability_basis": features.get("comparability_basis"),
+        }
+        claim.update({key: value for key, value in explanation_fields.items() if value is not None})
+        extra_metadata = explanation_fields
+    receipt = _qualitative_receipt(
+        intent,
+        ticker,
+        chunk,
+        quote,
+        extra_metadata=extra_metadata,
+    )
+    if intent.concept_id == EXPLANATION_CONCEPT_ID:
+        attribution = str(features.get("attribution") or "").strip()
+        source_text = f"{attribution}: {quote}" if attribution else quote
+        text_answer = f"Kỳ báo cáo {chunk.period_end}:\n\n{source_text}"
+    else:
+        text_answer = f"Kỳ báo cáo {chunk.period_end}:\n\n{quote}"
     return Answer(state, text_answer, "document_explanation", (claim,), (receipt,), degradation=("partial_structured_block" if state == "partial" else None), routing_metadata={"document_intent": intent.concept_id, "extractor": "qualitative-extractive/v1", **features})
 
 
@@ -1125,6 +1602,11 @@ def _extractor_features(content: str, quote: str, intent: QualitativeIntent) -> 
         "company_information",
     }:
         supported = structured or heading_excerpt
+    elif concept == EXPLANATION_CONCEPT_ID:
+        supported = bool(
+            _has_folded_term(fold(quote), _EXPLANATION_REVENUE_EVIDENCE_TERMS)
+            or _has_folded_term(fold(quote), _EXPLANATION_PROFIT_TERMS)
+        ) and _explanation_has_cause(quote)
     else:
         supported = False
     return {

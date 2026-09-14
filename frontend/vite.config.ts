@@ -6,7 +6,7 @@ const chatProxyEnabled =
   process.env.VITE_CHAT_PROXY === '1' || process.env.VITE_CHAT_PROXY === 'true'
 
 const mainTarget = 'http://127.0.0.1:8000'
-const chatTarget = 'http://127.0.0.1:8001'
+const chatTarget = process.env.VITE_CHAT_TARGET || 'http://127.0.0.1:8001'
 
 type ProxyEntry = {
   target: string

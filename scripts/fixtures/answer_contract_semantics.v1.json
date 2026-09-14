@@ -1,0 +1,370 @@
+{
+  "schema": "answer-contract-fixtures/v1",
+  "fixture_set": "semantics",
+  "description": "Controlled semantic obligations and evidence cases. Values are synthetic presentation gold; they are not financial gold.",
+  "cases": [
+    {
+      "id": "SEM-001",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC02", "OC03"],
+      "kind": "normalize",
+      "request": "MSN có những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?",
+      "obligation": {
+        "obligation_id": "document-1",
+        "kind": "document_fact",
+        "entities": ["MSN"],
+        "operation": "list",
+        "action_types": ["subsidiaries", "associates", "contribution_analysis"],
+        "query_text": "MSN có những công ty con và công ty liên kết nào đóng góp lớn vào kết quả kinh doanh?"
+      },
+      "target": {
+        "required_concepts_contains": ["subsidiaries", "associates"],
+        "unresolved_contains": ["entity_contribution_analysis_unsupported"]
+      }
+    },
+    {
+      "id": "SEM-002",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC03", "OC05"],
+      "kind": "validate",
+      "request": "MSN mức đóng góp lợi nhuận của các công ty liên kết là bao nhiêu?",
+      "obligation": {
+        "obligation_id": "contribution-1",
+        "kind": "document_fact",
+        "entities": ["MSN"],
+        "concept_id": "contribution_to_business_results",
+        "operation": "ranking",
+        "requirements": {
+          "required_concepts": ["contribution_to_business_results"],
+          "operation": "ranking",
+          "completeness_required": true
+        }
+      },
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "MSN có các đơn vị liên quan theo danh sách sở hữu.",
+        "claims": [
+          {
+            "claim_type": "observed",
+            "concept_id": "associates",
+            "ticker": "MSN",
+            "subject": "Công ty liên kết",
+            "quote": "Danh sách sở hữu: Techcombank, Cholimex, Vissan.",
+            "evidence_ids": ["sem-002-e1"]
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "sem-002-e1",
+            "source_type": "document_chunk",
+            "source_ref": "fixture://ownership-list",
+            "claim_scope": "associates",
+            "metadata": {"ticker": "MSN", "scope": "consolidated", "period_end": "2025-12-31"}
+          }
+        ]
+      },
+      "target": {
+        "state": "insufficient",
+        "claim_count": 0
+      }
+    },
+    {
+      "id": "SEM-003",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC02", "OC10"],
+      "kind": "validate",
+      "request": "MSN có những công ty con và công ty liên kết nào?",
+      "obligations": [
+        {
+          "obligation_id": "subsidiaries",
+          "kind": "document_fact",
+          "entities": ["MSN"],
+          "concept_id": "subsidiaries",
+          "requirements": {"required_concepts": ["subsidiaries"]}
+        },
+        {
+          "obligation_id": "associates",
+          "kind": "document_fact",
+          "entities": ["MSN"],
+          "concept_id": "associates",
+          "requirements": {"required_concepts": ["associates"]}
+        }
+      ],
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "Các công ty liên kết được nêu trong tài liệu gồm Techcombank và Cholimex.",
+        "claims": [
+          {"claim_type": "observed", "concept_id": "associates", "ticker": "MSN", "quote": "Techcombank; Cholimex", "evidence_ids": ["sem-003-e1"]}
+        ],
+        "evidence": [
+          {"evidence_id": "sem-003-e1", "source_type": "document_chunk", "source_ref": "fixture://associates", "claim_scope": "associates", "metadata": {"ticker": "MSN", "scope": "consolidated", "period_end": "2025-12-31"}}
+        ]
+      },
+      "target": {"state": "partial", "claim_count": 1, "failures_contains": ["obligation_unanswered"]}
+    },
+    {
+      "id": "SEM-004",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC06"],
+      "kind": "validate",
+      "request": "MSN có những công ty liên kết nào?",
+      "obligation": {
+        "obligation_id": "associates",
+        "kind": "document_fact",
+        "entities": ["MSN"],
+        "concept_id": "associates",
+        "operation": "list",
+        "requirements": {"required_concepts": ["associates"], "operation": "list"}
+      },
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "Theo trích đoạn nguồn, các công ty liên kết gồm Techcombank và Cholimex.",
+        "claims": [
+          {"claim_type": "quote", "concept_id": "associates", "ticker": "MSN", "quote": "1. Techcombank\n2. Cholimex", "evidence_ids": ["sem-004-e1"]}
+        ],
+        "evidence": [
+          {"evidence_id": "sem-004-e1", "source_type": "document_chunk", "source_ref": "fixture://associates-list", "claim_scope": "associates", "metadata": {"ticker": "MSN", "scope": "consolidated", "period_end": "2025-12-31"}}
+        ]
+      },
+      "target": {"state": "full", "claim_count": 1}
+    },
+    {
+      "id": "SEM-005",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC03"],
+      "kind": "validate",
+      "request": "Đơn vị nào đóng góp lớn nhất vào kết quả kinh doanh của MSN?",
+      "obligation": {
+        "obligation_id": "ranking",
+        "kind": "document_fact",
+        "entities": ["MSN"],
+        "concept_id": "contribution_to_business_results",
+        "operation": "ranking",
+        "requirements": {"required_concepts": ["contribution_to_business_results"], "operation": "ranking"}
+      },
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "Đơn vị lớn nhất là Techcombank.",
+        "claims": [
+          {"claim_type": "observed", "concept_id": "contribution_to_business_results", "ticker": "MSN", "subject": "Techcombank", "value": "1315881", "unit": "million VND", "evidence_ids": ["sem-005-e1"]},
+          {"claim_type": "observed", "concept_id": "contribution_to_business_results", "ticker": "MSN", "subject": "Cholimex", "value": "25312", "unit": "million VND", "evidence_ids": ["sem-005-e1"]}
+        ],
+        "evidence": [
+          {"evidence_id": "sem-005-e1", "source_type": "document_chunk", "source_ref": "fixture://associate-investment", "claim_scope": "contribution_to_business_results", "metadata": {"ticker": "MSN", "scope": "consolidated", "period_end": "2025-12-31", "unit": "million VND"}}
+        ]
+      },
+      "target": {"state": "partial", "claim_count": 2, "failures_contains": ["operation_incomplete"], "text_not_contains": ["lớn nhất", "largest"]}
+    },
+    {
+      "id": "SEM-006",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC05"],
+      "kind": "normalize",
+      "request": "Có bao nhiêu công ty nắm giữ cổ phiếu TCB năm 2025?",
+      "obligation": {
+        "obligation_id": "owners",
+        "kind": "relationship",
+        "entities": ["TCB"],
+        "concept_id": "shareholders",
+        "period": "2025",
+        "operation": "count",
+        "relation_predicates": ["HAS_ASSOCIATE"]
+      },
+      "target": {"unresolved_contains": ["shareholder_relation_unsupported"]}
+    },
+    {
+      "id": "SEM-007",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC02"],
+      "kind": "compiler_normalize",
+      "request": "ROE và ROA khác nhau thế nào?",
+      "target": {"kinds_contains": ["education"], "entities_empty": true}
+    },
+    {
+      "id": "SEM-008",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC02"],
+      "kind": "compile",
+      "request": "Còn năm 2024?",
+      "target": {"requested_period": "2024-12-31"}
+    },
+    {
+      "id": "SEM-009",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC03"],
+      "kind": "normalize",
+      "request": "Doanh thu thuần DGW năm 2025 thay đổi thế nào so với năm 2024?",
+      "obligation": {
+        "obligation_id": "temporal",
+        "kind": "structured_fact",
+        "entities": ["DGW"],
+        "concept_id": "net_revenue",
+        "period": "2025",
+        "operation": "period_comparison"
+      },
+      "target": {"replay_equal": true, "periods_contains": ["2024-12-31", "2025-12-31"]}
+    },
+    {
+      "id": "SEM-010",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC02", "OC10"],
+      "kind": "validate",
+      "request": "MSN có công ty liên kết nào và đơn vị nào đóng góp lớn nhất?",
+      "obligations": [
+        {"obligation_id": "associates", "kind": "document_fact", "entities": ["MSN"], "concept_id": "associates", "requirements": {"required_concepts": ["associates"]}},
+        {"obligation_id": "unexecuted-analysis", "kind": "document_fact", "entities": ["MSN"], "concept_id": "contribution_to_business_results", "operation": "ranking", "requirements": {"required_concepts": ["contribution_to_business_results"], "operation": "ranking", "unresolved": ["entity_contribution_analysis_unsupported"]}}
+      ],
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "MSN có các công ty liên kết gồm Techcombank và Cholimex.",
+        "claims": [{"claim_type": "observed", "concept_id": "associates", "ticker": "MSN", "quote": "Techcombank; Cholimex", "evidence_ids": ["sem-010-e1"]}],
+        "evidence": [{"evidence_id": "sem-010-e1", "source_type": "document_chunk", "source_ref": "fixture://associates", "claim_scope": "associates", "metadata": {"ticker": "MSN", "period_end": "2025-12-31", "scope": "consolidated"}}]
+      },
+      "target": {"state": "partial", "unresolved_reasons_contains": ["entity_contribution_analysis_unsupported"]}
+    },
+    {
+      "id": "SEM-011",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC03", "OC07"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 và 2024 chênh lệch bao nhiêu?",
+      "obligation": {
+        "obligation_id": "difference",
+        "kind": "comparison",
+        "entities": ["DGW"],
+        "concept_id": "net_revenue",
+        "operation": "difference",
+        "requirements": {"metric_keys": ["net_revenue"], "operation": "difference", "requested_periods": ["2024-12-31", "2025-12-31"]}
+      },
+      "answer": {
+        "state": "full",
+        "capability_id": "comparison",
+        "text": "Chênh lệch doanh thu là 50 VND.",
+        "claims": [{"claim_type": "derived", "metric": "net_revenue", "ticker": "DGW", "value": "50", "unit": "VND", "period": "2025-12-31", "operands": [{"value": "100", "unit": "VND", "period": "2025-12-31", "ticker": "DGW"}, {"value": "50", "unit": "VND", "period": "2024-12-31", "ticker": "DGW"}], "evidence_ids": ["sem-011-e1"], "formula": "100 - 50"}],
+        "evidence": [{"evidence_id": "sem-011-e1", "source_type": "structured_cell", "source_ref": "fixture://dgw-revenue-2025", "claim_scope": "net_revenue", "metadata": {"ticker": "DGW", "metric": "net_revenue", "cell_period": "2025-12-31", "unit": "VND"}}]
+      },
+      "target": {"state": "insufficient", "claim_count": 0, "rejections_contains": ["derived_operation_unverified"]}
+    },
+    {
+      "id": "SEM-012",
+      "group": "semantics",
+      "clause_ids": ["OC01", "OC02", "OC03"],
+      "kind": "compiler_normalize",
+      "request": "Doanh thu thuần FPT năm 2025 là bao nhiêu và nguyên nhân tăng là gì?",
+      "target": {"unresolved_contains": ["causal_analysis_unsupported"], "obligation_count_min": 2}
+    },
+    {
+      "id": "SEM-013",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC05", "OC06"],
+      "kind": "validate",
+      "request": "Đơn vị nào đóng góp lợi nhuận lớn nhất cho MSN?",
+      "obligation": {
+        "obligation_id": "contribution-rank",
+        "kind": "document_fact",
+        "entities": ["MSN"],
+        "concept_id": "contribution_to_business_results",
+        "operation": "ranking",
+        "requirements": {"required_concepts": ["contribution_to_business_results"], "operation": "ranking"}
+      },
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "Theo danh sách sở hữu, Techcombank là công ty liên kết.",
+        "claims": [{"claim_type": "quote", "concept_id": "associates", "ticker": "MSN", "quote": "Techcombank là công ty liên kết.", "evidence_ids": ["sem-013-e1"]}],
+        "evidence": [{"evidence_id": "sem-013-e1", "source_type": "document_chunk", "source_ref": "fixture://ownership", "claim_scope": "associates", "metadata": {"ticker": "MSN", "period_end": "2025-12-31"}}]
+      },
+      "target": {"state": "insufficient", "claim_count": 0}
+    },
+    {
+      "id": "SEM-014",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC10"],
+      "kind": "validate",
+      "request": "Liệt kê đầy đủ công ty liên kết của MSN.",
+      "obligation": {
+        "obligation_id": "complete-list",
+        "kind": "document_fact",
+        "entities": ["MSN"],
+        "concept_id": "associates",
+        "operation": "list",
+        "requirements": {"required_concepts": ["associates"], "operation": "list", "completeness_required": true}
+      },
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "Trích đoạn nêu Techcombank và Cholimex.",
+        "claims": [{"claim_type": "quote", "concept_id": "associates", "ticker": "MSN", "quote": "Techcombank\nCholimex", "evidence_ids": ["sem-014-e1"]}],
+        "evidence": [{"evidence_id": "sem-014-e1", "source_type": "document_chunk", "source_ref": "fixture://partial-list", "claim_scope": "associates", "metadata": {"ticker": "MSN", "period_end": "2025-12-31"}}]
+      },
+      "target": {"state": "partial", "failures_contains": ["completeness_unverified"]}
+    },
+    {
+      "id": "SEM-015",
+      "group": "semantics",
+      "clause_ids": ["OC05", "OC14"],
+      "kind": "live_truth_label",
+      "target": {"financial_truth": "not_graded"}
+    },
+    {
+      "id": "SEM-016",
+      "group": "semantics",
+      "clause_ids": ["OC05"],
+      "kind": "validate",
+      "request": "MSN có công ty liên kết nào?",
+      "obligation": {"obligation_id": "role", "kind": "document_fact", "entities": ["MSN"], "concept_id": "associates", "requirements": {"required_concepts": ["associates"]}},
+      "answer": {
+        "state": "full",
+        "capability_id": "document_explanation",
+        "text": "Techcombank là công ty liên kết của MSN.",
+        "claims": [{"claim_type": "observed", "concept_id": "associates", "ticker": "MSN", "subject": "Techcombank", "predicate": "HAS_SHAREHOLDER", "evidence_ids": ["sem-016-e1"]}],
+        "evidence": [{"evidence_id": "sem-016-e1", "source_type": "document_chunk", "source_ref": "fixture://role-conflict", "claim_scope": "associates", "metadata": {"ticker": "MSN", "period_end": "2025-12-31"}}]
+      },
+      "target": {"state": "insufficient", "claim_count": 0, "rejections_contains": ["role_mismatch"]}
+    },
+    {
+      "id": "SEM-017",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC03"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "no-result", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"]}},
+      "answer": {"state": "full", "capability_id": "financial_fact", "text": "", "claims": [], "evidence": []},
+      "target": {"state": "insufficient", "claim_count": 0}
+    },
+    {
+      "id": "SEM-018",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC05"],
+      "kind": "validate",
+      "request": "Doanh thu thuần DGW năm 2025 là bao nhiêu?",
+      "obligation": {"obligation_id": "metric", "kind": "structured_fact", "entities": ["DGW"], "concept_id": "net_revenue", "requirements": {"metric_keys": ["net_revenue"]}},
+      "answer": {
+        "state": "full",
+        "capability_id": "financial_fact",
+        "text": "Tổng tài sản của DGW là 100 VND.",
+        "claims": [{"claim_type": "observed", "metric": "total_assets", "ticker": "DGW", "value": "100", "unit": "VND", "period": "2025-12-31", "evidence_ids": ["sem-018-e1"]}],
+        "evidence": [{"evidence_id": "sem-018-e1", "source_type": "structured_cell", "source_ref": "fixture://wrong-metric", "claim_scope": "total_assets", "metadata": {"ticker": "DGW", "metric": "total_assets", "cell_period": "2025-12-31", "unit": "VND"}}]
+      },
+      "target": {"state": "insufficient", "claim_count": 0, "rejections_nonempty": true}
+    },
+    {
+      "id": "SEM-019",
+      "group": "semantics",
+      "clause_ids": ["OC02", "OC03"],
+      "kind": "source_static",
+      "description": "Code-only guard: a missing-metric branch must not grant conditional status as a substitute for an unsupported result.",
+      "patterns": [
+        {"file": "backend/ai_chat/application/executor.py", "regex": "state\\s*=\\s*\\\"full\\\"\\s+if\\s+not\\s+payload\\.get\\(\\\"missing_metrics\\\"\\)\\s+else\\s+\\\"conditional\\\""},
+        {"file": "backend/ai_chat/application/executor.py", "regex": "state\\s*=\\s*\\\"conditional\\\"\\s+if\\s+missing\\s+else\\s+\\\"full\\\""},
+        {"file": "backend/ai_chat/application/extended_handlers.py", "regex": "return\\s+Answer\\(\\\"conditional\\\"\\s+if\\s+missing\\s+else\\s+\\\"full\\\""}
+      ],
+      "target": {"matching_branches": 0}
+    }
+  ]
+}

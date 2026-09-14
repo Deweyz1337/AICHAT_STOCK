@@ -15,11 +15,18 @@ import re
 import unicodedata
 from dataclasses import asdict, replace
 from datetime import date
-from typing import Iterable
+from typing import Any, Iterable
 
-from ai_chat.application.qualitative_documents import resolve_intent
+from ai_chat.application.qualitative_documents import (
+    EXPLANATION_CLAIM_TYPE,
+    EXPLANATION_CONCEPT_ID,
+    _explanation_metric_cause_supported,
+    resolve_explanation_metric,
+    resolve_intent,
+)
 from ai_chat.application.financial_arithmetic import (
-    ArithmeticError as FinancialArithmeticError, convert_value, decimal_value, evaluate_binary,
+    ArithmeticError as FinancialArithmeticError, canonical_unit, convert_value,
+    decimal_value, evaluate_binary, unit_spec,
 )
 from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_chat.domain.contracts import (
@@ -34,7 +41,19 @@ from clawdata.financial_facts import (
 )
 
 
-_VALIDATION_VERSION = "answer-obligation-validator/v4"
+_VALIDATION_VERSION = "answer-obligation-validator/v5"
+
+
+def obligation_label(item: Obligation) -> str:
+    labels = {'subsidiaries': 'công ty con', 'associates': 'công ty liên kết',
+        'contribution_to_business_results': 'mức đóng góp vào kết quả kinh doanh'}
+    req = item.requirements
+    if item.obligation_id == 'unexecuted-analysis':
+        label = 'phần phân tích được yêu cầu'
+    else:
+        concept = item.concept_id or (req.qualitative_concept if req else None)
+        label = labels.get(concept) or (_METRICS_BY_KEY[concept].label if concept in _METRICS_BY_KEY else 'phần yêu cầu này')
+    return label + (' (' + ', '.join(item.entities) + ')' if item.entities else '')
 _VALIDATABLE_STATES = {"full", "conditional", "partial"}
 
 
@@ -51,17 +70,112 @@ def _fold(value: object) -> str:
 _METRICS_BY_KEY = {item.key: item for item in METRICS}
 
 
+# ``margin_lending`` is a point-in-time carrying amount.  The current
+# governed registry has no margin-only interest/revenue measure, and a broad
+# income row in an issuer report cannot be safely treated as one.  Keep the
+# wording test here so the standalone validator and the request normalizer
+# share the same semantic boundary.
+MARGIN_LENDING_INCOME_MEASURE_REASON = "margin_lending_income_measure_unsupported"
+_MARGIN_FLOW_TERMS = (
+    "thu nhap", "doanh thu", "lai", "income", "revenue", "interest",
+)
+_MARGIN_LENDING_TERMS = (
+    "cho vay margin", "cho vay ky quy", "du no margin",
+    "du no cho vay ky quy", "margin lending", "margin loan",
+    "margin balance", "margin debt", "margin interest",
+)
+_MARGIN_CLAUSE_BREAK = re.compile(r"\b(?:va|and|so voi|compared with|versus|vs)\b")
+
+
+def _has_margin_lending_income_request(value: object) -> bool:
+    """Recognize an explicit margin-income phrase without broad aliases.
+
+    The check requires an income/revenue/interest word to be close to a
+    margin-lending phrase.  Clause connectors are excluded from the middle so
+    a request such as ``operating revenue ... and margin balance`` remains two
+    independent requirements instead of being misclassified as margin
+    revenue.  A bare ``margin`` or a broad ``lãi từ các khoản cho vay`` row is
+    intentionally insufficient evidence for this unsupported measure.
+    """
+    folded = _fold(value)
+    if not folded:
+        return False
+    flow_re = re.compile(
+        rf"(?<![a-z0-9])(?:{'|'.join(re.escape(term) for term in _MARGIN_FLOW_TERMS)})(?![a-z0-9])"
+    )
+    margin_re = re.compile(
+        rf"(?<![a-z0-9])(?:{'|'.join(re.escape(term) for term in sorted(_MARGIN_LENDING_TERMS, key=len, reverse=True))})(?![a-z0-9])"
+    )
+    flows = tuple(flow_re.finditer(folded))
+    margins = tuple(margin_re.finditer(folded))
+    for flow in flows:
+        for margin in margins:
+            if margin.start() >= flow.end():
+                middle = folded[flow.end():margin.start()]
+            elif flow.start() >= margin.end():
+                middle = folded[margin.end():flow.start()]
+            else:
+                # A flow token can be contained in ``margin interest``; the
+                # separate trailing ``income`` token still establishes the
+                # requested measure.
+                continue
+            if len(middle.split()) <= 10 and not _MARGIN_CLAUSE_BREAK.search(middle):
+                return True
+    # ``income from margin`` is a common compact English form.  Requiring the
+    # preposition keeps ``gross margin`` and generic margin ratios out.
+    return bool(re.search(
+        r"\b(?:income|revenue|interest)\b\s+(?:from|of)\s+margin\b",
+        folded,
+    ))
+
+
+EXPLANATION_METRIC_FACET_ID = "issuer_performance_metric"
+EXPLANATION_METRIC_UNRESOLVED_REASON = "explanation_metric_unresolved"
+
+
+def _requested_explanation_metric(value: object) -> str | None:
+    """Return the closed qualitative metric resolver's single metric.
+
+    The qualitative adapter owns the vocabulary and intentionally returns
+    ``None`` for generic or multi-metric causal wording.  Keeping this call
+    behind one helper lets the planner and validator share that decision
+    without copying aliases into either boundary.
+    """
+    try:
+        metric = resolve_explanation_metric(str(value or ""))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    metric = str(metric or "").strip()
+    return metric or None
+
+
 def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     text = request.text
     folded = _fold(text)
     metrics, _unknown = resolve_metric_keys(None, user_message=text)
     metrics = narrow_metric_obligations(text, metrics)
+    if not _contains_phrase(folded, 'vay ngan han') and not _contains_phrase(folded, 'short term borrowings'):
+        # Accent folding makes "ngân hàng" start with "ngắn hạn". Require
+        # word boundaries before accepting that specific maturity metric.
+        metrics = [m for m in metrics if m != 'short_term_borrowings']
     facets: list[RequiredFacet] = []
     required_concepts: list[str] = []
 
+    # Preserve requested group amounts as document facets. The broad "nợ xấu"
+    # alias in the shared metric catalog must not turn them into a percentage.
+    group_numbers = []
+    if 'no' in folded.split() and not any(cue in folded for cue in ('ty le', 'ratio', 'percentage')):
+        for match in re.finditer(r'\bnhom\s+([1-5](?:\s*(?:,|va|hoac)?\s*(?:nhom\s+)?[1-5])*)\b', folded):
+            group_numbers.extend(re.findall(r'\b[1-5]\b', match.group(1)))
+    if group_numbers:
+        metrics = [m for m in metrics if m not in {'npl_ratio', 'customer_loans'}]
+        group_labels = {'1':'no du tieu chuan', '2':'no can chu y', '3':'no duoi tieu chuan', '4':'no nghi ngo', '5':'no co kha nang mat von'}
+        for number in dict.fromkeys(group_numbers):
+            facets.append(RequiredFacet('debt_group_' + number, (group_labels[number], 'no nhom ' + number, 'nhom ' + number), 'VND'))
+
     if (
         any(term in folded for term in ("vay ngan hang", "short term bank borrowings"))
-        and any(term in folded for term in ("ngan han", "short term"))
+        and any(_contains_phrase(folded, term) for term in ("ngan han", "short term"))
     ):
         facets.append(RequiredFacet(
             "short_term_bank_borrowings",
@@ -164,8 +278,38 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
         ))
 
     qualitative = resolve_intent(text)
+    explanation_metric = _requested_explanation_metric(text)
+    inferred_explanation = bool(
+        explanation_metric
+        and any(
+            _contains_phrase(folded, cue)
+            for cue in (
+                "giai trinh", "issuer performance explanation",
+                "company published explanation",
+            )
+        )
+        and (qualitative is None or qualitative.concept_id == EXPLANATION_CONCEPT_ID)
+    )
     if qualitative:
         required_concepts.append(qualitative.concept_id)
+    if inferred_explanation and EXPLANATION_CONCEPT_ID not in required_concepts:
+        required_concepts.append(EXPLANATION_CONCEPT_ID)
+    if inferred_explanation:
+        # Explanation is a document claim with a metric facet.  It must not
+        # become a numeric R1 metric requirement merely because the question
+        # names the statement row that the issuer explains.
+        facets.append(RequiredFacet(
+            EXPLANATION_METRIC_FACET_ID,
+            (explanation_metric,),
+        ))
+        if any(term in folded for term in (
+            "dieu chinh", "trinh bay lai", "restated", "adjusted",
+            "cung mot phuong phap", "same accounting method",
+        )):
+            facets.append(RequiredFacet(
+                "issuer_performance_basis",
+                ("adjusted", "restated", "recast", "dieu chinh", "trinh bay lai"),
+            ))
 
     board_requested = any(
         term in folded
@@ -225,6 +369,18 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
     from ai_chat.domain.intent import reporting_scopes
     scopes = reporting_scopes(text)
     requested_scope = scopes[0] if len(scopes) == 1 else None
+    unresolved: list[str] = []
+    if _has_margin_lending_income_request(folded):
+        unresolved.append(MARGIN_LENDING_INCOME_MEASURE_REASON)
+    if (
+        qualitative
+        and qualitative.concept_id == EXPLANATION_CONCEPT_ID
+        and explanation_metric is None
+    ):
+        # A generic "why"/"explain" request cannot select a source metric.
+        # Preserve the existing causal-analysis gate instead of allowing a
+        # document mention to discharge an unspecified explanation.
+        unresolved.append(EXPLANATION_METRIC_UNRESOLVED_REASON)
     return AnswerObligation(
         metric_keys=tuple(dict.fromkeys(metrics)),
         facets=tuple(_deduplicate_facets(facets)),
@@ -234,21 +390,31 @@ def compile_answer_obligation(request: TurnRequest) -> AnswerObligation:
         requested_period_from=requested_period_from,
         requested_period_to=requested_period_to,
         requested_scope=requested_scope,
-        qualitative_concept=qualitative.concept_id if qualitative else None,
+        qualitative_concept=(
+            qualitative.concept_id if qualitative
+            else EXPLANATION_CONCEPT_ID if inferred_explanation
+            else None
+        ),
         completeness_required=explicit_completeness or roster_list,
+        unresolved=tuple(dict.fromkeys(unresolved)),
     )
 
 
 def _operation(folded: str, metrics: list[str]) -> str:
     if any(phrase in folded for phrase in ("neu co nhieu nguon", "hai tai lieu", "nguon nao nen duoc uu tien")):
         return "source_arbitration"
-    if any(phrase in folded for phrase in ("lon nhat", "cao nhat", "thap nhat", "xep hang", "ranking")):
+    if any(phrase in folded for phrase in ("lon nhat", "cao nhat", "thap nhat", "nhieu nhat", "it nhat", "xep hang", "ranking")):
         return "ranking"
-    if any(phrase in folded for phrase in ("phan tram thay doi", "ty le tang truong", "tang bao nhieu phan tram", "percentage change")):
+    if any(phrase in folded for phrase in ("phan tram thay doi", "ty le tang truong", "tang bao nhieu phan tram", "percentage change", "tang truong")):
         return "percentage_change"
+    if metrics and len(re.findall(r"\b20\d{2}\b", folded)) >= 2:
+        if re.search(r"\btru\b", folded) and not any(cue in folded for cue in ("giam tru", "ngoai tru", "tru khi")):
+            return "difference"
+        if any(cue in folded for cue in ("ty le", "ratio")) and any(cue in folded for cue in (" tren ", " over ", " divided by ")):
+            return "ratio"
     if "chenh lech" in folded or "difference" in folded or re.search(r"(?:rieng(?: le)?|hop nhat)\s+tru\s+(?:rieng(?: le)?|hop nhat)", folded) or re.search(r"\b20\d{2}\s+tru\s+(?:nam\s+)?20\d{2}\b", folded):
         return "difference"
-    if any(phrase in folded for phrase in ("co thay doi", "bien dong", "toc do tang", "tang hay giam", "thay doi ra sao")):
+    if any(phrase in folded for phrase in ("thay doi", "bien dong", "toc do tang", "tang hay giam")):
         return "period_comparison"
     if any(phrase in folded for phrase in ("tinh tong", "cong lai", "tong vay ngan han va dai han")):
         return "aggregation"
@@ -344,12 +510,22 @@ def validate_answer_obligations(
     ))
     if answer.state == "insufficient" and constraint_gaps:
         return replace(answer, text=_requirement_gap_text(constraint_gaps),
+            degradation="requirements_unresolved",
             routing_metadata={**answer.routing_metadata, "requirement_gaps": list(constraint_gaps)})
     if answer.state not in _VALIDATABLE_STATES:
         return answer
     if obligations is None:
         requirement = compile_answer_obligation(request)
-        return _validate_requirement(answer, requirement)
+        context = request.context if isinstance(request.context, dict) else {}
+        entities = tuple(dict.fromkeys(
+            str(entity).upper()
+            for entity in (
+                *(context.get("requested_tickers") or ()),
+                request.ticker or "",
+            )
+            if str(entity).strip()
+        ))
+        return _validate_requirement(answer, requirement, entities=entities)
     fingerprint = hashlib.sha256(json.dumps(
         [asdict(item) for item in obligations], default=str, sort_keys=True,
         ensure_ascii=False, separators=(",", ":"),
@@ -412,7 +588,11 @@ def validate_answer_obligations(
         # Scope and source compatibility were checked per claim (including
         # every operand of a cross-scope calculation), not across an answer's
         # union of evidence from several legitimate scopes.
-        result = _validate_requirement(scoped, replace(item.requirements, requested_scope=None))
+        result = _validate_requirement(
+            scoped,
+            replace(item.requirements, requested_scope=None),
+            entities=item.entities,
+        )
         detail = dict(result.routing_metadata.get("semantic_validation") or {})
         detail["obligation_id"] = item.obligation_id
         detail["requested_scope"] = item.requirements.requested_scope
@@ -455,18 +635,983 @@ def validate_answer_obligations(
     else:
         safe = replace(safe, text=text)
         if safe.state == "partial":
-            safe = replace(safe, text="Yêu cầu mới được đáp ứng một phần; chưa đủ bằng chứng để kết luận toàn bộ.\n" + text)
+            prefix = "Yêu cầu mới được đáp ứng một phần; chưa đủ bằng chứng để kết luận toàn bộ.\n"
+            while text.startswith(prefix):
+                text = text[len(prefix):]
+            safe = replace(safe, text=prefix + text)
     if constraint_gaps:
         safe = replace(safe, text=safe.text + "\n\n" + _requirement_gap_text(constraint_gaps))
-    missing = sorted({entity for detail in evaluations for entity in detail.get("missing_entities", ())})
-    if missing:
-        safe = replace(safe, text=safe.text + "\n\nChưa có bằng chứng đáp ứng yêu cầu cho: " + ", ".join(missing) + ".")
+    missing_parts = [obligation_label(item) for item in obligations
+        if any(detail.get('obligation_id') == item.obligation_id and detail.get('missing_entities') for detail in evaluations)]
+    if missing_parts:
+        safe = replace(safe, text=safe.text + "\n\nChưa đủ bằng chứng cho: " + "; ".join(dict.fromkeys(missing_parts)) + ".")
     if failures:
         gap = calculation_gap_text(safe.claims, obligations, answer.routing_metadata.get("operation_failures", ()))
         if gap:
             safe = replace(safe, text=safe.text + "\n\n" + gap)
     validation["content_fingerprint"] = _answer_fingerprint(safe)
     return replace(safe, routing_metadata={**answer.routing_metadata, "semantic_validation": validation})
+
+
+_FINAL_AUTHORITY_VERSION = "answer-authority/v1"
+_NUMERIC_OPERATIONS = {"difference", "percentage_change", "ratio", "sum", "aggregation"}
+_RESEARCH_ANALYSIS_GAPS = {
+    "causal_analysis_unsupported",
+    "entity_contribution_analysis_unsupported",
+    "cross_metric_growth_analysis_unsupported",
+}
+_RESEARCH_EXECUTION_CASCADE_REASONS = {
+    # R1 can report these generic empty-result diagnostics when a typed
+    # research obligation is intentionally unsupported. They remain in the
+    # raw validation metadata, but do not become separate user-facing limits
+    # for that analysis obligation.
+    "obligation_unanswered",
+    "financial_requirement_unresolved",
+    "entities_incomplete",
+    "missing_entities",
+    "missing_metrics",
+    "entity_unverified",
+}
+
+
+def _claim_obligation_ids(claim: dict[str, Any]) -> tuple[str, ...]:
+    values: list[str] = []
+    for key in ("obligation_ids", "obligation_id"):
+        raw = claim.get(key)
+        if isinstance(raw, (list, tuple, set)):
+            values.extend(str(value) for value in raw if value)
+        elif raw:
+            values.append(str(raw))
+    return tuple(dict.fromkeys(values))
+
+
+def _validation_obligation_details(answer: Answer) -> dict[str, dict[str, Any]]:
+    validation = answer.routing_metadata.get("semantic_validation")
+    if not isinstance(validation, dict):
+        return {}
+    details = validation.get("obligations")
+    if not isinstance(details, (list, tuple)):
+        return {}
+    return {
+        str(detail.get("obligation_id")): dict(detail)
+        for detail in details
+        if isinstance(detail, dict) and detail.get("obligation_id")
+    }
+
+
+def _authority_reason_codes(
+    item: Obligation,
+    detail: dict[str, Any] | None,
+    answer: Answer,
+) -> tuple[str, ...]:
+    reasons: list[str] = []
+    requirements = item.requirements
+    if requirements is not None:
+        reasons.extend(str(value) for value in requirements.unresolved if value)
+    if detail:
+        for key in ("failures", "unresolved"):
+            values = detail.get(key) or ()
+            if isinstance(values, str):
+                values = (values,)
+            reasons.extend(str(value) for value in values if value)
+    operation_failures = answer.routing_metadata.get("operation_failures") or ()
+    if isinstance(operation_failures, dict):
+        operation_failures = operation_failures.values()
+    requirement = item.requirements
+    for failure in operation_failures:
+        if isinstance(failure, dict):
+            failure_id = failure.get("obligation_id")
+            reason = failure.get("reason") or failure.get("code")
+            if (not failure_id or str(failure_id) == item.obligation_id) and reason:
+                reasons.append(str(reason))
+            continue
+        failure = str(failure or "")
+        parts = failure.split(":")
+        operation = requirement.operation if requirement is not None else item.operation
+        metric_keys = set(requirement.metric_keys if requirement is not None else ())
+        belongs = False
+        if failure.startswith("unsupported_operation:"):
+            belongs = len(parts) > 1 and parts[1] == item.obligation_id
+        elif failure.startswith(("calculation_requires_two_operands:", "duplicate_operand_coordinates:", "incompatible_operand_periods:", "conflicting_operand_order:")):
+            belongs = len(parts) >= 3 and parts[1] == operation and parts[2] in metric_keys
+        elif failure.startswith(("zero_denominator:", "unsupported_unit_conversion:")):
+            belongs = len(parts) >= 3 and (parts[1] == operation and parts[2] in metric_keys or parts[-1] == item.obligation_id)
+        elif failure == "conflicting_requested_units":
+            belongs = bool(requirement and requirement.requested_unit)
+        if belongs:
+            reasons.append(failure)
+    if (
+        item.kind == "research"
+        and requirements is not None
+        and set(requirements.unresolved) & _RESEARCH_ANALYSIS_GAPS
+    ):
+        reasons = [
+            reason for reason in reasons
+            if reason not in _RESEARCH_EXECUTION_CASCADE_REASONS
+        ]
+    return tuple(dict.fromkeys(reasons))
+
+
+def _authority_claim_is_direct(
+    claim: dict[str, Any],
+    item: Obligation,
+    *,
+    contribution_goal: bool = False,
+    receipts: tuple[EvidenceReceipt, ...] = (),
+    all_obligations: tuple[Obligation, ...] = (),
+) -> bool:
+    """Return whether a verified claim answers this obligation's question.
+
+    A relation roster or investment-balance quote is useful evidence for a
+    contribution question, but it is not itself a contribution conclusion.
+    This distinction is intentionally made from typed claim concepts and
+    operation metadata; the final boundary never re-parses the user prompt.
+    """
+    requirements = item.requirements
+    if item.kind == "education":
+        topic = str(claim.get("topic_id") or claim.get("concept_id") or "")
+        return claim.get("output_type") == "education" and (
+            not item.concept_id or topic == str(item.concept_id)
+        )
+    if requirements is None:
+        return False
+    if _is_explanation_requirement(requirements):
+        return not _explanation_claim_rejections(claim, receipts, item)
+    # A support obligation may carry an unresolved parent analysis while its
+    # typed source claim remains useful as evidence. Direct obligations keep
+    # the stricter fail-closed behavior.
+    if requirements.unresolved and item.answer_role != "support":
+        causal_research = (
+            item.kind == "research"
+            and set(requirements.unresolved) <= _RESEARCH_ANALYSIS_GAPS
+            and _is_typed_research_result(claim)
+        )
+        if not causal_research:
+            return False
+    concept = str(claim.get("concept_id") or "")
+    required_concepts = {
+        str(value) for value in requirements.required_concepts if value
+    }
+    required_concepts.add(str(requirements.qualitative_concept or ""))
+    required_concepts.discard("")
+    if contribution_goal:
+        if concept in {"subsidiaries", "associates", "related_parties", "investment_in_associates"}:
+            return False
+        if concept == "contribution_to_business_results" or claim.get("contribution") is not None:
+            return True
+        # A derived/ranked claim can answer the analysis only when the source
+        # contract explicitly labels it as the requested contribution result.
+        operation = str(claim.get("operation") or claim.get("claim_type") or "")
+        return bool(
+            operation in {"contribution", "contribution_analysis"}
+            and concept not in {"subsidiaries", "associates"}
+        )
+    if required_concepts and concept not in required_concepts:
+        return False
+    if requirements.metric_keys:
+        subjects = _claim_subjects(claim)
+        if not any(_claim_matches_metric(claim, subjects, metric) for metric in requirements.metric_keys):
+            return False
+    if requirements.facets:
+        subjects = _claim_subjects(claim)
+        if not any(
+            any(_contains_phrase(subject, alias) for subject in subjects for alias in facet.aliases)
+            for facet in requirements.facets
+        ) and not required_concepts:
+            return False
+    return bool(required_concepts or requirements.metric_keys or requirements.facets or not requirements.applicable)
+
+
+def _authority_claim_matches(
+    claim: dict[str, Any],
+    index: int,
+    item: Obligation,
+    all_items: tuple[Obligation, ...],
+    answer: Answer | None = None,
+) -> bool:
+    owners = set(_claim_obligation_ids(claim))
+    if owners and item.obligation_id not in owners:
+        return False
+    contribution_goal = bool(
+        item.concept_id == "contribution_to_business_results"
+        or item.requirements and (
+            "contribution_to_business_results" in item.requirements.required_concepts
+            or item.requirements.qualitative_concept == "contribution_to_business_results"
+            or "entity_contribution_analysis_unsupported" in item.requirements.unresolved
+        )
+    )
+    # Unowned claims are common in legacy adapters. Assign them by their
+    # typed metric/concept only; this keeps stable index refs without letting
+    # an unscoped prose string discharge a different multi-part obligation.
+    receipts = _receipts_for_claim(answer, claim, index) if answer is not None else ()
+    return _authority_claim_is_direct(
+        claim,
+        item,
+        contribution_goal=contribution_goal,
+        receipts=receipts,
+        all_obligations=all_items,
+    )
+
+
+def _authority_has_derived_result(claims: tuple[dict[str, Any], ...], item: Obligation) -> bool:
+    operation = _authority_item_operation(item)
+    if operation in {"ranking", "maximum", "minimum"}:
+        return any(_claim_has_typed_rank_result(claim, operation) for claim in claims)
+    if operation not in _NUMERIC_OPERATIONS:
+        return True
+    return any(
+        _is_derived(claim)
+        and str(claim.get("operation") or "").lower() == operation
+        and isinstance(claim.get("operands"), (list, tuple, dict))
+        and len(claim.get("operands") or ()) >= 2
+        for claim in claims
+    )
+
+
+def _authority_period_comparison_is_incomplete(
+    claim_indexes: tuple[int, ...],
+    answer: Answer,
+) -> bool:
+    """Return whether a comparison has fewer than two observed periods.
+
+    ``period_comparison`` is satisfied by two verified observations, so it is
+    intentionally excluded from ``_NUMERIC_OPERATIONS`` (which require a
+    derived claim).  At the final authority boundary, however, one observed
+    period is source evidence for the comparison rather than a direct answer.
+    Scope the period scan to this obligation so a separate amount lookup
+    cannot accidentally supply the missing comparison period.
+    """
+    if not claim_indexes:
+        return False
+    claims = tuple(answer.claims[index] for index in claim_indexes)
+    if any(_is_derived(claim) for claim in claims):
+        return False
+    evidence_ids = {
+        str(evidence_id)
+        for claim in claims
+        for evidence_id in claim.get("evidence_ids") or ()
+    }
+    receipt_ids = {
+        receipt.evidence_id
+        for index in claim_indexes
+        for receipt in _receipts_for_claim(answer, answer.claims[index], index)
+    }
+    scoped_evidence = tuple(
+        evidence for evidence in answer.evidence
+        if evidence.evidence_id in evidence_ids or evidence.evidence_id in receipt_ids
+    )
+    scoped_answer = replace(answer, claims=claims, evidence=scoped_evidence)
+    return len(set(_claim_periods(scoped_answer))) < 2
+
+
+def _authority_item_operation(item: Obligation) -> str:
+    operation = item.operation
+    if operation in {"lookup", "coordinate"} and item.requirements is not None:
+        operation = item.requirements.operation
+    operation = operation.lower()
+    return operation
+
+
+_COMPARISON_DEPENDENCY_OPERATIONS = frozenset({
+    "difference", "percentage_change", "ratio", "period_comparison", "comparison",
+})
+_COMPARISON_MISSING_PERIOD_REASONS = frozenset({
+    "comparison_period_unresolved", "operation_incomplete", "derived_operation_unverified",
+})
+_KNOWN_PERIOD_MISSING_REASONS = frozenset({
+    "missing_known_period_value", "known_period_value_missing",
+    "missing_period_value", "period_value_missing", "missing_comparison_period_value",
+})
+
+
+def _dependency_period_tokens(item: Obligation) -> tuple[str, ...]:
+    requirements = item.requirements
+    if requirements is None:
+        return ()
+    values = tuple(requirements.requested_periods or ())
+    if not values:
+        values = tuple(value for value in (
+            requirements.requested_period,
+            requirements.requested_period_from,
+            requirements.requested_period_to,
+        ) if value is not None)
+    return tuple(dict.fromkeys(str(value) for value in values if value is not None))
+
+
+def _comparison_dependency_signature(item: Obligation) -> tuple[object, ...] | None:
+    """Return normalized comparison-input identity, or ``None`` if unproven."""
+    requirements = item.requirements
+    if item.answer_role == "support" or requirements is None:
+        return None
+    operation = _authority_item_operation(item)
+    if operation not in _COMPARISON_DEPENDENCY_OPERATIONS:
+        return None
+    metrics = tuple(dict.fromkeys(
+        str(value) for value in (
+            *(requirements.metric_keys or ()),
+            item.concept_id or "",
+        ) if value
+    ))
+    entities = tuple(sorted(dict.fromkeys(
+        str(value).upper() for value in item.entities if str(value).strip()
+    )))
+    scope = str(requirements.requested_scope or "").strip().casefold()
+    periods = _dependency_period_tokens(item)
+    # A dependency edge must be based on a concrete input contract.  Missing
+    # entity/metric/scope/period context is precisely where two obligations
+    # can look similar while referring to different source cells.
+    if not metrics or not entities or not scope or not periods:
+        return None
+    return entities, metrics, scope, periods, str(requirements.period_kind or "")
+
+
+def _comparison_receipt_signature(
+    answer: Answer,
+    item: Obligation,
+) -> tuple[tuple[str, ...], ...]:
+    """Collect stable source identity used to confirm shared inputs.
+
+    Period labels and claim scopes may legitimately differ between a direct
+    source fact and the period-comparison adapter even when both point to the
+    same typed source cell.  Cell/version identity is the conservative common
+    provenance signal here; normalized obligation periods and scope are
+    checked separately by ``_comparison_dependency_signature``.
+    """
+    records: set[tuple[str, ...]] = set()
+    for index, claim in enumerate(answer.claims):
+        owners = _claim_obligation_ids(claim)
+        if owners and item.obligation_id not in owners:
+            continue
+        if not owners and len(answer.claims) != 1:
+            continue
+        sources: list[dict[str, Any]] = [claim]
+        sources.extend(
+            receipt.metadata for receipt in _receipts_for_claim(answer, claim, index)
+            if isinstance(receipt.metadata, dict)
+        )
+        for source in sources:
+            if not isinstance(source, dict):
+                continue
+            raw_cells: list[object] = []
+            for key in ("source_cell_id", "cell_id", "source_cell", "source_cell_ids"):
+                value = source.get(key)
+                if isinstance(value, (list, tuple, set)):
+                    raw_cells.extend(value)
+                elif value:
+                    raw_cells.append(value)
+            versions = tuple(
+                str(source.get(key) or "").strip().casefold()
+                for key in ("document_version_id", "version_id", "document_version")
+                if source.get(key)
+            )
+            for cell in raw_cells:
+                cell_value = str(cell).strip().casefold()
+                if cell_value:
+                    records.add((cell_value, *versions))
+    return tuple(sorted(records))
+
+
+def _comparison_dependency_reason_class(reasons: Iterable[str]) -> str:
+    values = tuple(str(reason) for reason in reasons if reason)
+    if any(
+        reason in _KNOWN_PERIOD_MISSING_REASONS
+        or reason.startswith("missing_known_period_value:")
+        or reason.startswith("known_period_value_missing:")
+        for reason in values
+    ):
+        return "known_period_missing"
+    if any(
+        reason in _COMPARISON_MISSING_PERIOD_REASONS
+        or reason.startswith("calculation_requires_two_operands:")
+        for reason in values
+    ):
+        return "comparison_incomplete"
+    return "other"
+
+
+def _comparison_goal_label(item: Obligation) -> str:
+    operation = _authority_item_operation(item)
+    operation_labels = {
+        "difference": "chênh lệch",
+        "percentage_change": "tỷ lệ thay đổi",
+        "ratio": "tỷ lệ",
+        "period_comparison": "so sánh giữa các kỳ",
+        "comparison": "so sánh",
+    }
+    return f"{operation_labels.get(operation, operation)} {obligation_label(item)}".strip()
+
+
+def _comparison_dependency_contexts(
+    answer: Answer,
+    items: tuple[Obligation, ...],
+) -> dict[str, dict[str, Any]]:
+    """Build explicit shared-input edges without merging obligation outcomes."""
+    details = _validation_obligation_details(answer)
+    groups: dict[tuple[object, ...], list[tuple[Obligation, str, tuple[tuple[str, ...], ...]]]] = {}
+    for item in items:
+        signature = _comparison_dependency_signature(item)
+        if signature is None:
+            continue
+        reasons = _authority_reason_codes(item, details.get(item.obligation_id), answer)
+        reason_class = _comparison_dependency_reason_class(reasons)
+        if reason_class == "other":
+            continue
+        groups.setdefault(signature, []).append((
+            item,
+            reason_class,
+            _comparison_receipt_signature(answer, item),
+        ))
+
+    contexts: dict[str, dict[str, Any]] = {}
+    for signature, members in groups.items():
+        operations = {_authority_item_operation(item) for item, _reason_class, _receipts in members}
+        reason_classes = {reason_class for _item, reason_class, _receipts in members}
+        receipt_sets = [
+            set(receipts) for _item, _reason_class, receipts in members if receipts
+        ]
+        # Pair a calculation with its period-comparison consequence.  Do not
+        # connect two unresolved labels merely because their metric matches,
+        # and do not connect known-period-missing with unknown comparison data.
+        if "period_comparison" not in operations or not operations.intersection(
+            _COMPARISON_DEPENDENCY_OPERATIONS - {"period_comparison"}
+        ):
+            continue
+        if len(reason_classes) != 1 or reason_classes != {"comparison_incomplete"}:
+            continue
+        if len(receipt_sets) > 1 and not set.intersection(*receipt_sets):
+            continue
+        entities, metrics, scope, periods, period_kind = signature
+        readable = "-".join(
+            str(value).replace(" ", "_")
+            for value in (*entities, *metrics, scope, *periods)
+            if value
+        )
+        dependency_id = f"comparison:{readable}"[:180]
+        for item, _reason_class, _receipts in members:
+            contexts[item.obligation_id] = {
+                "dependency_id": dependency_id,
+                "dependency_scope": {
+                    "entities": list(entities),
+                    "metric_keys": list(metrics),
+                    "requested_scope": scope,
+                    "requested_periods": list(periods),
+                    "period_kind": period_kind,
+                },
+                "goal_id": item.obligation_id,
+                "goal_label": _comparison_goal_label(item),
+            }
+    return contexts
+
+
+def _claim_has_typed_list_identity(claim: dict[str, Any]) -> bool:
+    """Return whether a list claim carries an accepted member identity."""
+    for key in ("members", "member_names", "identities", "identity_claims"):
+        values = claim.get(key)
+        if isinstance(values, dict):
+            values = tuple(values.values())
+        if isinstance(values, (list, tuple, set)) and any(
+            value not in (None, "") for value in values
+        ):
+            return True
+    claim_type = str(claim.get("claim_type") or "").lower()
+    if claim_type in {"identity", "entity_identity", "member", "roster_member"}:
+        return any(
+            claim.get(key) not in (None, "")
+            for key in (
+                "identity", "name", "member_name", "person_name",
+                "holder_name", "shareholder_name", "company_name", "entity_name",
+            )
+        )
+    return False
+
+
+def _claim_has_typed_rank_result(claim: dict[str, Any], operation: str) -> bool:
+    """Return whether a claim carries a selected, typed ranking result.
+
+    A related-party table or prose excerpt may be useful evidence while still
+    lacking the winner required by ``maximum``/``minimum``.  Only a typed
+    ranking claim or an explicit selected/winner marker may discharge that
+    operation.
+    """
+    claim_operation = str(claim.get("operation") or "").lower()
+    claim_type = str(claim.get("claim_type") or "").lower()
+    accepted_operations = {operation}
+    if operation in {"maximum", "minimum"}:
+        accepted_operations.add("ranking")
+    if claim_operation not in accepted_operations and claim_type not in {
+        "ranking", "ranked", "maximum", "minimum",
+    }:
+        return False
+    has_identity_or_marker = _claim_has_typed_list_identity(claim) or any(
+        claim.get(key) not in (None, "", (), [], {})
+        for key in (
+            "winner", "winner_name", "selected", "selected_member", "top",
+            "rank", "ranked", "ranking_result", "maximum", "minimum",
+        )
+    )
+    if not has_identity_or_marker:
+        return False
+    if claim_type in {"ranking", "ranked", "maximum", "minimum"}:
+        return True
+    return any(
+        claim.get(key) not in (None, "", (), [], {})
+        for key in (
+            "winner", "winner_name", "selected", "selected_member", "top",
+            "rank", "ranked", "ranking_result",
+        )
+    )
+
+
+def _is_typed_research_result(claim: dict[str, Any]) -> bool:
+    claim_type = str(claim.get("claim_type") or "").lower()
+    operation = str(claim.get("operation") or "").lower()
+    return (
+        claim_type in {"research", "causal", "causal_analysis", "analysis", "explanation"}
+        or operation in {"research", "causal_analysis"}
+        or any(claim.get(key) not in (None, "", (), [], {}) for key in ("cause", "causes", "drivers", "explanation"))
+    )
+
+
+def _list_quote_requires_reference(
+    item: Obligation,
+    claim_indexes: tuple[int, ...],
+    answer: Answer,
+    detail: dict[str, Any] | None,
+) -> bool:
+    """Keep an incomplete quote-only roster as evidence, not an answer."""
+    operation = _authority_item_operation(item)
+    if operation in {"ranking", "maximum", "minimum"}:
+        return bool(claim_indexes) and not any(
+            _claim_has_typed_rank_result(answer.claims[index], operation)
+            for index in claim_indexes
+        )
+    if operation not in {"list", "complete_set"} or not claim_indexes:
+        return False
+    failures = detail.get("failures") if isinstance(detail, dict) else ()
+    if isinstance(failures, str):
+        failures = (failures,)
+    if "operation_incomplete" not in set(failures or ()) and not (
+        item.requirements and item.requirements.completeness_required
+    ):
+        return False
+    return not any(
+        _claim_has_typed_list_identity(answer.claims[index])
+        for index in claim_indexes
+    )
+
+
+def _authority_final_status(
+    item: Obligation,
+    direct_claims: tuple[dict[str, Any], ...],
+    detail: dict[str, Any] | None,
+    reasons: tuple[str, ...],
+    answer: Answer,
+) -> tuple[str, bool]:
+    requirements = item.requirements
+    if requirements is None:
+        return ("full" if direct_claims else "insufficient", bool(direct_claims))
+    if not direct_claims:
+        return "insufficient", False
+    failures = list(reasons)
+    if detail and detail.get("passed") is False:
+        failures.extend(str(value) for value in detail.get("failures") or () if value)
+    if requirements.unresolved:
+        causal_research = (
+            item.kind == "research"
+            and set(requirements.unresolved) <= _RESEARCH_ANALYSIS_GAPS
+            and any(_is_typed_research_result(claim) for claim in direct_claims)
+        )
+        if not causal_research:
+            return "partial", False
+        failures = [
+            failure for failure in failures
+            if failure not in _RESEARCH_ANALYSIS_GAPS
+        ]
+    if not _authority_has_derived_result(direct_claims, item):
+        # Missing operands are a partial computation, never a conditional
+        # result. The operation failure remains visible in routing metadata.
+        return "partial", False
+    if failures:
+        return "partial", False
+    return "full", True
+
+
+def reconcile_answer_obligations(
+    answer: Answer,
+    obligations: tuple[Obligation, ...] | None = None,
+) -> Answer:
+    """Give the final answer one authoritative state and residual ledger.
+
+    This runs after all source fallback and semantic validation. It consumes
+    accepted claims and their existing validation metadata; it does not invoke
+    retrieval, parsing, calculation, or an LLM. The composer can therefore
+    render the exact result of this reconciliation for every publication
+    channel.
+    """
+    # Education is an independent direct deliverable. It has no financial
+    # requirements, but it must remain in the final authority ledger so a
+    # mixed education + financial turn cannot lose the valid definition while
+    # the numeric obligation is downgraded.
+    items = tuple(obligations or ())
+    if not items:
+        return answer
+    details = _validation_obligation_details(answer)
+    comparison_contexts = _comparison_dependency_contexts(answer, items)
+    contribution_items = tuple(
+        item for item in items
+        if item.concept_id == "contribution_to_business_results"
+        or item.requirements and (
+            "contribution_to_business_results" in item.requirements.required_concepts
+            or item.requirements.qualitative_concept == "contribution_to_business_results"
+            or "entity_contribution_analysis_unsupported" in item.requirements.unresolved
+        )
+    )
+    authority_items: list[dict[str, Any]] = []
+    reference_indexes: set[int] = set()
+    direct_obligation_ids: list[str] = []
+    partial_obligation_ids: list[str] = []
+    unresolved_obligation_ids: list[str] = []
+    residual_reasons: list[str] = []
+    statuses: dict[str, str] = {}
+    for item in items:
+        detail = details.get(item.obligation_id)
+        claim_indexes = tuple(
+            index for index, claim in enumerate(answer.claims)
+            if _authority_claim_matches(claim, index, item, items, answer)
+        )
+        # Roster and investment claims are references when an explicit
+        # contribution-analysis obligation is still unresolved.
+        # Normalization records the user's purpose.  A source adapter may
+        # choose ``list`` for a roster lookup even when that lookup is only
+        # evidence for an unsupported contribution analysis, so operation
+        # alone cannot establish an independent list deliverable.  Preserve
+        # the legacy operation fallback for obligations created before the
+        # typed role was introduced.
+        explicit_list_goal = item.answer_role == "direct" and (
+            item.operation in {"list", "complete_set"} or bool(
+                item.requirements and item.requirements.operation in {"list", "complete_set"}
+            )
+        )
+        support_role = item.answer_role == "support"
+        legacy_related_context = item.answer_role == "direct" and not explicit_list_goal
+        reference_insufficient = _list_quote_requires_reference(
+            item, claim_indexes, answer, detail,
+        )
+        reference = support_role and bool(claim_indexes)
+        reference = reference or (bool(contribution_items) and item not in contribution_items and (
+            support_role or legacy_related_context
+        ) and any(
+            str(answer.claims[index].get("concept_id") or "") in {
+                "subsidiaries", "associates", "related_parties", "investment_in_associates",
+            }
+            for index in claim_indexes
+        ))
+        reference = reference or reference_insufficient
+        reference_claims = claim_indexes if reference else ()
+        if reference:
+            reference_indexes.update(claim_indexes)
+            claim_indexes = ()
+
+        # Source operands are useful evidence but cannot answer a pure
+        # calculation request when the derived result was never produced.
+        # Keep an explicitly requested scalar amount direct when normalization
+        # created a separate lookup obligation for it.  A period comparison
+        # has a different success shape (two observed periods rather than a
+        # derived claim), but its single-period source is still reference
+        # evidence at this final authority boundary.
+        operation = _authority_item_operation(item)
+        period_comparison_incomplete = (
+            operation == "period_comparison"
+            and _authority_period_comparison_is_incomplete(claim_indexes, answer)
+        )
+        calculation_incomplete = bool(
+            operation in _NUMERIC_OPERATIONS
+            and claim_indexes
+            and not _authority_has_derived_result(
+                tuple(answer.claims[index] for index in claim_indexes), item,
+            )
+        ) or period_comparison_incomplete
+        if calculation_incomplete:
+            direct_elsewhere: set[int] = set()
+            for index in claim_indexes:
+                claim = answer.claims[index]
+                if _is_derived(claim):
+                    continue
+                if any(
+                    other is not item
+                    and other.answer_role == "direct"
+                    and _authority_item_operation(other) not in (
+                        _NUMERIC_OPERATIONS | {"period_comparison", "comparison"}
+                    )
+                    and _authority_claim_matches(claim, index, other, items, answer)
+                    for other in items
+                ):
+                    direct_elsewhere.add(index)
+            operand_references = tuple(
+                index for index in claim_indexes
+                if index not in direct_elsewhere and not _is_derived(answer.claims[index])
+            )
+            if operand_references:
+                reference_claims = tuple(dict.fromkeys((*reference_claims, *operand_references)))
+                reference_indexes.update(operand_references)
+                claim_indexes = tuple(index for index in claim_indexes if index not in operand_references)
+                reference = True
+        scoped_claims = tuple(answer.claims[index] for index in claim_indexes)
+        reasons = _authority_reason_codes(item, detail, answer)
+        if period_comparison_incomplete:
+            # The final ledger should tell the user which part is missing;
+            # semantic validation keeps ``operation_incomplete`` in its raw
+            # diagnostics, while authority uses this scoped explanation.
+            reasons = tuple(
+                reason for reason in reasons if reason != "operation_incomplete"
+            )
+            reasons = tuple(dict.fromkeys((*reasons, "comparison_period_unresolved")))
+        status, passed = _authority_final_status(item, scoped_claims, detail, reasons, answer)
+        if (
+            status == "partial"
+            and item.requirements is not None
+            and item.requirements.operation in _NUMERIC_OPERATIONS
+            and not _authority_has_derived_result(scoped_claims, item)
+        ):
+            reasons = tuple(dict.fromkeys((*reasons, "operation_incomplete")))
+        # A source validation detail can be stale after fallback; claims are
+        # the accepted publication set, while the detail supplies reasons.
+        if reference:
+            status, passed = ("insufficient", False) if reference_insufficient else ("partial", False)
+        statuses[item.obligation_id] = status
+        if passed:
+            direct_obligation_ids.append(item.obligation_id)
+        elif status == "partial":
+            partial_obligation_ids.append(item.obligation_id)
+        else:
+            unresolved_obligation_ids.append(item.obligation_id)
+        if not passed and item.answer_role != "support":
+            residual_reasons.extend(reasons or ("obligation_unanswered",))
+        authority_item = {
+            "obligation_id": item.obligation_id,
+            "kind": item.kind,
+            "concept_id": item.concept_id,
+            "qualitative_concept": (
+                item.requirements.qualitative_concept
+                if item.requirements is not None
+                else None
+            ),
+            "operation": operation,
+            "answer_role": item.answer_role,
+            "direct_claim_indices": list(claim_indexes),
+            "reference_claim_indices": list(reference_claims),
+            "status": status,
+            "passed": passed,
+            "reasons": list(dict.fromkeys(reasons)),
+            "unresolved": list(item.requirements.unresolved if item.requirements else ()),
+            "reference_only": reference,
+        }
+        # This metadata is an explicit shared-input edge for the composer.
+        # It does not alter status, direct/reference ownership, or residual
+        # reason cardinality for either obligation.
+        authority_item.update(comparison_contexts.get(item.obligation_id, {}))
+        authority_items.append(authority_item)
+
+    if not authority_items:
+        return answer
+    # A reference-only roster is useful context but cannot make the turn a
+    # partial contribution answer. Count only obligations with accepted direct
+    # claim indexes here; reference indexes remain separately expandable.
+    has_direct = any(bool(item.get("direct_claim_indices")) for item in authority_items)
+    has_reference = bool(reference_indexes)
+    required_authority_items = [
+        item for item in authority_items if item["answer_role"] != "support"
+    ]
+    passed_all = bool(required_authority_items) and all(
+        item["passed"] for item in required_authority_items
+    )
+    # Preserve terminal states selected by admission/policy. Reconciliation
+    # governs only publishable execution states.
+    if answer.state in {"clarify", "out_of_scope", "review_required", "failed"}:
+        final_state = answer.state
+    elif passed_all and not residual_reasons:
+        # Preserve a source-supported condition; only incomplete obligations
+        # are downgraded by this boundary.
+        final_state = "conditional" if answer.state == "conditional" else "full"
+    elif has_direct:
+        final_state = "partial"
+    elif has_reference:
+        final_state = "insufficient"
+    else:
+        final_state = "insufficient"
+    residual_reasons = list(dict.fromkeys(residual_reasons))
+    authority = {
+        "version": _FINAL_AUTHORITY_VERSION,
+        "source_state": answer.state,
+        "final_state": final_state,
+        "passed": final_state == "full",
+        "obligations": authority_items,
+        "direct_obligation_ids": list(dict.fromkeys(direct_obligation_ids)),
+        "partial_obligation_ids": list(dict.fromkeys(partial_obligation_ids)),
+        "unresolved_obligation_ids": list(dict.fromkeys(unresolved_obligation_ids)),
+        "reference_claim_indices": sorted(reference_indexes),
+        "residual_reasons": residual_reasons,
+    }
+    metadata = dict(answer.routing_metadata)
+    metadata["answer_authority"] = authority
+    outcomes = metadata.get("obligation_results")
+    if isinstance(outcomes, (list, tuple)):
+        updated_outcomes = []
+        for outcome in outcomes:
+            if not isinstance(outcome, dict):
+                updated_outcomes.append(outcome)
+                continue
+            outcome = dict(outcome)
+            obligation_id = str(outcome.get("obligation_id") or "")
+            if obligation_id in statuses:
+                outcome["source_status"] = outcome.get("source_status", outcome.get("status"))
+                outcome["status"] = statuses[obligation_id]
+                outcome["final_status"] = statuses[obligation_id]
+            updated_outcomes.append(outcome)
+        metadata["obligation_results"] = updated_outcomes
+    component_states = metadata.get("component_states")
+    if isinstance(component_states, dict):
+        updated_states = dict(component_states)
+        route_statuses: dict[str, list[str]] = {}
+        for outcome in metadata.get("obligation_results", ()):
+            if isinstance(outcome, dict) and outcome.get("route_id") and outcome.get("status"):
+                route_statuses.setdefault(str(outcome["route_id"]), []).append(str(outcome["status"]))
+        for route_id, route_values in route_statuses.items():
+            updated_states[route_id] = "full" if all(value == "full" for value in route_values) else "partial" if any(value in {"full", "partial"} for value in route_values) else "insufficient"
+        metadata["component_states"] = updated_states
+    degradation = answer.degradation
+    if final_state == "full":
+        degradation = None
+    elif final_state == "partial" and not degradation:
+        degradation = "obligations_incomplete"
+    elif final_state == "insufficient" and not degradation:
+        degradation = "obligations_unresolved"
+    return replace(answer, state=final_state, degradation=degradation, routing_metadata=metadata)
+
+
+def apply_delivery_acceptance(answer: Answer, acceptance: Any) -> Answer:
+    """Apply the post-compose result at the existing authority boundary.
+
+    The composer never changes business state.  This helper records the
+    independent delivery check and, when a verified direct claim was omitted
+    from the final text, downgrades publication to ``partial`` with a scoped
+    delivery reason.  Source/evidence gaps stay separate and retain the
+    authority's data-status semantics.
+    """
+    if acceptance is None:
+        return answer
+    try:
+        acceptance_data = acceptance.as_dict()
+    except AttributeError:
+        acceptance_data = {
+            "valid": bool(getattr(acceptance, "valid", False)),
+            "missing_components": list(getattr(acceptance, "missing_components", ()) or ()),
+            "delivery_missing_reasons": list(getattr(acceptance, "delivery_missing_reasons", ()) or ()),
+            "evidence_complete": bool(getattr(acceptance, "evidence_complete", True)),
+            "blocked_components": list(getattr(acceptance, "blocked_components", ()) or ()),
+            "source_missing_reasons": list(getattr(acceptance, "source_missing_reasons", ()) or ()),
+        }
+    metadata = dict(answer.routing_metadata)
+    metadata["delivery_acceptance"] = acceptance_data
+    authority = metadata.get("answer_authority")
+    if not isinstance(authority, dict) or acceptance_data.get("valid"):
+        if not isinstance(authority, dict):
+            return replace(answer, routing_metadata=metadata)
+        # A bounded retry may call this helper after a previous delivery
+        # failure was applied. Rebuild from the preserved source authority so
+        # stale delivery reasons cannot survive a successful recomposition or
+        # erase an independent source gap.
+        source_authority = metadata.get("delivery_source_authority")
+        if not isinstance(source_authority, dict):
+            return replace(answer, routing_metadata=metadata)
+        restored = dict(source_authority)
+        restored.pop("delivery_missing_components", None)
+        restored.pop("delivery_missing_reasons", None)
+        restored["evidence_complete"] = bool(
+            restored.get("evidence_complete", acceptance_data.get("evidence_complete", True))
+        )
+        metadata["answer_authority"] = restored
+        source_state = str(metadata.get("delivery_source_state") or restored.get("final_state") or answer.state)
+        if source_state not in {
+            "full", "conditional", "partial", "clarify", "insufficient",
+            "review_required", "out_of_scope", "failed",
+        }:
+            source_state = answer.state
+        source_degradation = metadata.get("delivery_source_degradation")
+        if source_state == "full":
+            degradation = source_degradation
+        elif source_state == "partial":
+            degradation = source_degradation or "obligations_incomplete"
+        elif source_state == "insufficient":
+            degradation = source_degradation or "obligations_unresolved"
+        else:
+            degradation = source_degradation
+        return replace(answer, state=source_state, degradation=degradation, routing_metadata=metadata)
+
+    # Preserve the authority before this delivery decision changes its final
+    # state. The snapshot is intentionally source-only and is reused on each
+    # later call; obligation statuses and source residuals are never merged.
+    source_authority = metadata.get("delivery_source_authority")
+    if not isinstance(source_authority, dict):
+        source_authority = dict(authority)
+        source_authority.pop("delivery_missing_components", None)
+        source_authority.pop("delivery_missing_reasons", None)
+        metadata["delivery_source_authority"] = dict(source_authority)
+        metadata["delivery_source_state"] = answer.state
+        metadata["delivery_source_degradation"] = answer.degradation
+    authority = dict(source_authority)
+    delivery_reasons = tuple(dict.fromkeys(
+        str(reason) for reason in acceptance_data.get("delivery_missing_reasons") or () if reason
+    ))
+    blocked = tuple(dict.fromkeys(
+        str(value) for value in acceptance_data.get("blocked_components") or () if value
+    ))
+    source_reasons = tuple(dict.fromkeys(
+        str(reason) for reason in acceptance_data.get("source_missing_reasons") or () if reason
+    ))
+    residual = list(dict.fromkeys(str(value) for value in authority.get("residual_reasons") or () if value))
+    residual.extend(reason for reason in delivery_reasons if reason not in residual)
+    # A source gap normally already has a precise semantic reason (for
+    # example missing_metrics or operation_incomplete).  Keep a bounded
+    # fallback only when no such reason exists; never label a valid source as
+    # insufficient data merely because the renderer omitted a component.
+    if blocked and not residual:
+        residual.extend(reason for reason in source_reasons if reason not in residual)
+    authority["residual_reasons"] = list(dict.fromkeys(residual))
+    authority["delivery_missing_components"] = list(dict.fromkeys(
+        str(value) for value in acceptance_data.get("missing_components") or () if value
+    ))
+    authority["delivery_missing_reasons"] = list(delivery_reasons)
+    authority["evidence_complete"] = bool(acceptance_data.get("evidence_complete", True))
+
+    current_state = answer.state
+    if current_state in {"clarify", "out_of_scope", "review_required", "failed"}:
+        final_state = current_state
+    elif delivery_reasons:
+        # The independent check proved that the source-backed component exists
+        # but was not delivered.  This is useful partial content, never an
+        # ``insufficient`` data claim.
+        final_state = "partial" if answer.claims else "insufficient"
+    elif blocked:
+        # Keep source authority's state when available.  If it was incorrectly
+        # full because a required output component was missing from an older
+        # normalized contract, derive the conservative state from claims.
+        final_state = current_state
+        if final_state == "full":
+            final_state = "partial" if answer.claims else "insufficient"
+    else:
+        final_state = current_state
+    authority["final_state"] = final_state
+    authority["passed"] = final_state == "full"
+    metadata["answer_authority"] = authority
+    degradation = answer.degradation
+    if delivery_reasons and final_state == "partial":
+        degradation = "delivery_incomplete"
+    elif final_state == "partial" and not degradation:
+        degradation = "obligations_incomplete"
+    elif final_state == "insufficient" and not degradation:
+        degradation = "obligations_unresolved"
+    return replace(answer, state=final_state, degradation=degradation, routing_metadata=metadata)
 
 
 def _answer_fingerprint(answer: Answer) -> str:
@@ -490,6 +1635,259 @@ def _receipts_for_claim(answer: Answer, claim: dict, index: int) -> tuple[Eviden
     return ()
 
 
+_EXPLANATION_ISSUER_KEYS = ("ticker",)
+_EXPLANATION_METRIC_KEYS = ("metric",)
+_EXPLANATION_PERIOD_KEYS = ("period_end",)
+_EXPLANATION_SCOPE_KEYS = ("scope",)
+_EXPLANATION_BASIS_KEYS = ("comparability_basis",)
+
+
+def _is_explanation_requirement(req: AnswerObligation | None) -> bool:
+    if req is None:
+        return False
+    return bool(
+        req.qualitative_concept == EXPLANATION_CONCEPT_ID
+        or EXPLANATION_CONCEPT_ID in req.required_concepts
+    ) and any(
+        facet.facet_id == EXPLANATION_METRIC_FACET_ID
+        for facet in req.facets
+    )
+
+
+def _explanation_period(value: Any, source: dict[str, Any] | None = None) -> date | None:
+    if isinstance(value, date):
+        return value
+    parsed = _parse_date(value)
+    if parsed:
+        return parsed
+    raw = str(value or "").strip()
+    year = (source or {}).get("year") if isinstance(source, dict) else None
+    # Keep quarter forms useful for typed source metadata without guessing a
+    # year from the surrounding question.
+    match = re.fullmatch(r"(?:(20\d{2})[-/]?)?Q([1-4])", raw, re.IGNORECASE)
+    if match and (match.group(1) or year):
+        actual_year = int(match.group(1) or year)
+        month = int(match.group(2)) * 3
+        return date(actual_year, month, {3: 31, 6: 30, 9: 30, 12: 31}[month])
+    return None
+
+
+def _explanation_source_periods(
+    claim: dict[str, Any],
+    receipts: tuple[EvidenceReceipt, ...],
+) -> tuple[date, ...]:
+    periods: list[date] = []
+    sources = (claim, *(receipt.metadata for receipt in receipts))
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        for key in _EXPLANATION_PERIOD_KEYS:
+            parsed = _explanation_period(source.get(key), source)
+            if parsed:
+                periods.append(parsed)
+    return tuple(dict.fromkeys(periods))
+
+
+def _canonical_explanation_scope(value: Any) -> str | None:
+    folded = _fold(value)
+    return (
+        "consolidated" if folded in {"consolidated", "hop nhat"}
+        else "separate" if folded in {"separate", "standalone", "rieng le"}
+        else None
+    )
+
+
+def _canonical_explanation_basis(value: Any) -> str | None:
+    folded = _fold(value)
+    if any(token in folded for token in ("adjusted", "restated", "recast", "dieu chinh", "trinh bay lai")):
+        return "adjusted"
+    if any(token in folded for token in ("reported", "as reported", "original", "bao cao", "cong bo")):
+        return "reported"
+    return None
+
+
+def _explanation_quote_has_cause(quote: Any, metric: str) -> bool:
+    """Use the literal source line as a cause only when it is metric-linked."""
+    canonical_metric = {
+        "net revenue": "net_revenue",
+        "doanh thu thuan": "net_revenue",
+        "net income after tax": "net_income_after_tax",
+        "profit after tax": "net_income_after_tax",
+    }.get(_fold(metric), metric)
+    if canonical_metric not in _METRICS_BY_KEY:
+        return False
+    # Reuse the adapter's linkage rule so a shared HDC revenue/profit causal
+    # sentence remains admissible while adjacent-metric explanations stay
+    # rejected consistently at both boundaries.
+    return bool(_explanation_metric_cause_supported(str(quote or ""), canonical_metric))
+
+
+def _explanation_claim_rejections(
+    claim: dict[str, Any],
+    receipts: tuple[EvidenceReceipt, ...],
+    obligation: Obligation,
+) -> tuple[str, ...]:
+    """Validate the closed issuer-explanation claim contract.
+
+    The claim is accepted only when its typed metric, cause, source issuer,
+    period, scope, and comparison basis are independently present.  A
+    request ticker copied onto a claim is not treated as proof of the source
+    issuer; source metadata must carry an issuer identity as well.
+    """
+    req = obligation.requirements
+    if not _is_explanation_requirement(req):
+        return ()
+    failures: list[str] = []
+
+    def field(source: dict[str, Any], keys: tuple[str, ...]) -> Any:
+        for key in keys:
+            value = source.get(key)
+            if value not in (None, "", (), [], {}):
+                return value
+        return None
+
+    def canonical_metric(value: Any) -> str | None:
+        folded = _fold(value)
+        if not folded:
+            return None
+        for key, spec in _METRICS_BY_KEY.items():
+            if folded in {_fold(key), _fold(spec.label), *(_fold(alias) for alias in spec.aliases)}:
+                return key
+        return folded
+
+    claim_type = str(claim.get("claim_type") or "").strip().lower()
+    if claim_type != EXPLANATION_CLAIM_TYPE:
+        failures.append("explanation_claim_type_mismatch")
+    if str(claim.get("concept_id") or "") != EXPLANATION_CONCEPT_ID:
+        failures.append("explanation_concept_mismatch")
+
+    metric_facets = tuple(
+        facet for facet in req.facets
+        if facet.facet_id == EXPLANATION_METRIC_FACET_ID
+    )
+    expected_metrics = {
+        canonical_metric(alias)
+        for facet in metric_facets
+        for alias in facet.aliases
+        if canonical_metric(alias)
+    }
+    claim_metric = canonical_metric(field(claim, _EXPLANATION_METRIC_KEYS))
+
+    # The adapter duplicates source coordinates on the bound receipt. Compare
+    # claim and receipt independently; a correct claim must not mask a wrong
+    # source coordinate, and vice versa.
+    bound_receipts = tuple(
+        receipt for receipt in receipts
+        if _fold(receipt.metadata.get("source_kind")) == "company published"
+    )
+    if not bound_receipts:
+        failures.append("explanation_source_unverified")
+    receipt_metrics: list[str | None] = []
+    receipt_issuers: list[str] = []
+    receipt_periods: list[date] = []
+    receipt_scopes: list[str] = []
+    receipt_bases: list[str] = []
+    claim_periods = _explanation_source_periods(claim, ())
+    claim_scope = _canonical_explanation_scope(field(claim, _EXPLANATION_SCOPE_KEYS))
+    claim_basis = _canonical_explanation_basis(field(claim, _EXPLANATION_BASIS_KEYS))
+    claim_issuer = str(field(claim, _EXPLANATION_ISSUER_KEYS) or "").strip().upper()
+
+    if claim_metric is None or not expected_metrics or claim_metric not in expected_metrics:
+        failures.append("explanation_metric_mismatch")
+    if not claim_periods:
+        failures.append("explanation_period_unverified")
+    if claim_scope is None:
+        failures.append("explanation_scope_unverified")
+    if claim_basis is None:
+        failures.append("explanation_basis_unverified")
+
+    claim_quote = str(claim.get("quote") or claim.get("text") or "").strip()
+    metric = next(iter(expected_metrics), "")
+    if not _explanation_quote_has_cause(claim_quote, metric):
+        failures.append("explanation_cause_unverified")
+
+    for receipt in bound_receipts:
+        metadata = receipt.metadata
+        receipt_metric = canonical_metric(field(metadata, _EXPLANATION_METRIC_KEYS))
+        receipt_metrics.append(receipt_metric)
+        if receipt_metric is None or not expected_metrics or receipt_metric not in expected_metrics:
+            failures.append("explanation_metric_mismatch")
+        if claim_metric is not None and receipt_metric is not None and receipt_metric != claim_metric:
+            failures.append("explanation_metric_mismatch")
+
+        issuer = str(field(metadata, _EXPLANATION_ISSUER_KEYS) or "").strip().upper()
+        if issuer:
+            receipt_issuers.append(issuer)
+        else:
+            failures.append("explanation_issuer_unverified")
+        if claim_issuer and issuer and claim_issuer != issuer:
+            failures.append("explanation_issuer_mismatch")
+
+        periods = _explanation_source_periods({}, (receipt,))
+        receipt_periods.extend(periods)
+        if not periods:
+            failures.append("explanation_period_unverified")
+        elif claim_periods and not set(periods).intersection(claim_periods):
+            failures.append("explanation_period_mismatch")
+
+        scope = _canonical_explanation_scope(field(metadata, _EXPLANATION_SCOPE_KEYS))
+        if scope:
+            receipt_scopes.append(scope)
+        else:
+            failures.append("explanation_scope_unverified")
+        if claim_scope and scope and claim_scope != scope:
+            failures.append("explanation_scope_mismatch")
+
+        basis = _canonical_explanation_basis(field(metadata, _EXPLANATION_BASIS_KEYS))
+        if basis:
+            receipt_bases.append(basis)
+        else:
+            failures.append("explanation_basis_unverified")
+        if claim_basis and basis and claim_basis != basis:
+            failures.append("explanation_basis_mismatch")
+
+        receipt_quote = str(metadata.get("quote") or "").strip()
+        if not claim_quote or not receipt_quote or receipt_quote != claim_quote:
+            failures.append("explanation_quote_unverified")
+        if not metadata.get("document_version_id"):
+            failures.append("explanation_source_unverified")
+
+    requested_issuers = {str(value).strip().upper() for value in obligation.entities if str(value).strip()}
+    if not receipt_issuers:
+        failures.append("explanation_issuer_unverified")
+    elif requested_issuers and not set(receipt_issuers).intersection(requested_issuers):
+        failures.append("explanation_issuer_mismatch")
+    if claim_issuer and requested_issuers and claim_issuer not in requested_issuers:
+        failures.append("explanation_issuer_mismatch")
+
+    source_periods = tuple(dict.fromkeys((*claim_periods, *receipt_periods)))
+    expected_periods = tuple(req.requested_periods or ())
+    if not expected_periods and req.requested_period is not None:
+        expected_periods = (req.requested_period,)
+    if req.requested_period_from and req.requested_period_to:
+        if not any(req.requested_period_from <= value <= req.requested_period_to for value in source_periods):
+            failures.append("explanation_period_mismatch" if source_periods else "explanation_period_unverified")
+    elif expected_periods and not any(value in expected_periods for value in source_periods):
+        failures.append("explanation_period_mismatch" if source_periods else "explanation_period_unverified")
+
+    if req.requested_scope and receipt_scopes and req.requested_scope not in receipt_scopes:
+        failures.append("explanation_scope_mismatch")
+    if not receipt_scopes:
+        failures.append("explanation_scope_unverified")
+
+    expected_bases = {
+        "adjusted"
+        if any(_fold(alias) in {"adjusted", "restated", "dieu chinh", "trinh bay lai"}
+               for facet in req.facets if facet.facet_id == "issuer_performance_basis" for alias in facet.aliases)
+        else "reported"
+    }
+    if not receipt_bases:
+        failures.append("explanation_basis_unverified")
+    elif not set(receipt_bases).issubset(expected_bases):
+        failures.append("explanation_basis_mismatch")
+    return tuple(dict.fromkeys(failures))
+
+
 def _claim_rejections(
     claim: dict,
     receipts: tuple[EvidenceReceipt, ...],
@@ -501,6 +1899,12 @@ def _claim_rejections(
         # Claims for a weaker surrogate requirement cannot stand in for an
         # unsupported original request, even when the source itself is valid.
         return tuple(req.unresolved)
+    if _is_explanation_requirement(req):
+        return _explanation_claim_rejections(claim, receipts, obligation)
+    if _is_derived(claim) and not claim.get('operation'):
+        # R2's accepted/verified label is not a substitute for a calculation
+        # contract. Missing operation previously bypassed operand validation.
+        return ('derived_operation_unverified',)
     if _is_derived(claim) and str(claim.get("operation") or "") in {
         "difference", "percentage_change", "ratio", "sum", "aggregation", "comparison", "period_comparison",
     }:
@@ -572,6 +1976,8 @@ def _claim_rejections(
     if _hierarchy_failures(one, req, metrics):
         reasons.append("metric_hierarchy_mismatch")
     reasons.extend(_source_consistency_rejections(claim, receipts, req, metrics, facets))
+    if _relation_role_failures(claim, receipts, obligation):
+        reasons.append("role_mismatch")
     if claim.get("unit_conversion") is not None:
         reasons.extend(_conversion_rejections(claim, receipts, obligation, all_obligations or (obligation,)))
     cutoff = _parse_date(req.knowledge_as_of)
@@ -586,6 +1992,94 @@ def _claim_rejections(
         if any(value is not None and value > cutoff for value in published):
             reasons.append("knowledge_cutoff_mismatch")
     return tuple(dict.fromkeys(reasons))
+
+
+_RELATION_CONCEPT_PREDICATES = {
+    "subsidiaries": "HAS_SUBSIDIARY",
+    "associates": "HAS_ASSOCIATE",
+    "board_of_directors": "HAS_BOARD_MEMBER",
+    "executive_management": "HAS_EXECUTIVE",
+}
+
+
+def _relation_role_failures(
+    claim: dict,
+    receipts: tuple[EvidenceReceipt, ...],
+    obligation: Obligation,
+) -> bool:
+    """Reject an explicitly reported relation predicate with the wrong role.
+
+    R2 document quotes often do not carry a graph predicate, so absence of a
+    predicate remains acceptable.  When a claim or receipt does provide one,
+    however, it must agree with the obligation's requested relation.  This is
+    deliberately a small boundary check: it does not infer a relation from a
+    company name or from prose in ``Answer.text``.
+    """
+    requirements = obligation.requirements
+    if requirements is None:
+        return False
+    expected = {str(value).upper() for value in obligation.relation_predicates if value}
+    if not expected:
+        concepts = (
+            *requirements.required_concepts,
+            requirements.qualitative_concept,
+            obligation.concept_id,
+        )
+        expected = {
+            _RELATION_CONCEPT_PREDICATES[str(value)]
+            for value in concepts
+            if str(value) in _RELATION_CONCEPT_PREDICATES
+        }
+    if not expected:
+        return False
+
+    canonical_predicates = {
+        "HAS_ASSOCIATE", "HAS_SUBSIDIARY", "HAS_BOARD_MEMBER", "HAS_EXECUTIVE",
+        "HAS_SHAREHOLDER",
+    }
+    role_aliases = {
+        "ASSOCIATE": "HAS_ASSOCIATE", "ASSOCIATES": "HAS_ASSOCIATE",
+        "SUBSIDIARY": "HAS_SUBSIDIARY", "SUBSIDIARIES": "HAS_SUBSIDIARY",
+        "BOARD_MEMBER": "HAS_BOARD_MEMBER", "BOARD_OF_DIRECTORS": "HAS_BOARD_MEMBER",
+        "EXECUTIVE": "HAS_EXECUTIVE", "EXECUTIVE_MANAGEMENT": "HAS_EXECUTIVE",
+        "SHAREHOLDER": "HAS_SHAREHOLDER", "SHAREHOLDERS": "HAS_SHAREHOLDER",
+    }
+    expected = {
+        role_aliases.get(value, value)
+        for value in expected
+    }
+
+    def values(source: object) -> set[str]:
+        if not isinstance(source, dict):
+            return set()
+        result: set[str] = set()
+        for key in ("predicate", "relation_predicate", "relation_role"):
+            value = source.get(key)
+            if isinstance(value, (list, tuple, set)):
+                result.update(str(item).upper() for item in value if item)
+            elif value:
+                result.add(str(value).upper())
+        raw = source.get("relation_predicates")
+        if isinstance(raw, (list, tuple, set)):
+            result.update(str(item).upper() for item in raw if item)
+        elif raw:
+            result.add(str(raw).upper())
+        return result
+
+    actual = values(claim)
+    for receipt in receipts:
+        actual.update(values(receipt.metadata))
+    if not actual:
+        return False
+    # Accept canonical graph predicates and common role labels emitted by
+    # adapters. Ignore arbitrary financial field names: a ``predicate`` such
+    # as ``carrying_amount`` is a measure, not proof of a relation role.
+    normalized = {
+        role_aliases.get(value, value)
+        for value in actual
+        if value in canonical_predicates or value in role_aliases
+    }
+    return bool(normalized) and not normalized.issubset(expected)
 
 
 def _claim_numeric_value(claim: dict, metrics: tuple[str, ...]):
@@ -610,6 +2104,8 @@ def _needs_period_kind(requirement: AnswerObligation) -> bool:
 def _source_consistency_rejections(claim: dict, receipts: tuple[EvidenceReceipt, ...], req: AnswerObligation,
                                   metrics: dict, facets: dict) -> tuple[str, ...]:
     """Check explicit cell attributes, without confusing document and cell time."""
+    from ai_knowledge.application.source_temporal import column_period_conflicts
+
     failures: list[str] = []
     claimed_period = _parse_claim_period(claim)
     claimed_metric = str(claim.get("metric") or "")
@@ -621,6 +2117,9 @@ def _source_consistency_rejections(claim: dict, receipts: tuple[EvidenceReceipt,
         # period_end on document evidence can be 2025 while its comparative
         # cell is 2024. Only an explicit cell period / period+year is binding.
         source_period = _parse_date(metadata.get("cell_period")) or _parse_claim_period(metadata)
+        column_path = metadata.get("column_path") or metadata.get("column_label") or ()
+        if column_period_conflicts(column_path, source_period or claimed_period):
+            failures.append("source_column_period_mismatch")
         if claimed_period and source_period and claimed_period != source_period:
             failures.append("source_period_mismatch")
         source_unit = metadata.get("unit")
@@ -770,8 +2269,17 @@ def _has_financial_values(claims: tuple[dict, ...]) -> bool:
 
 
 def _requested_unit_matches(actual: str, requested: str) -> bool:
-    units = {"ty dong": "billion vnd", "trieu dong": "million vnd", "dong": "vnd"}
-    return units.get(_fold(actual), _fold(actual)) == units.get(_fold(requested), _fold(requested))
+    actual_spec = unit_spec(actual)
+    requested_spec = unit_spec(requested)
+    if actual_spec is not None or requested_spec is not None:
+        # The arithmetic registry owns aliases and semantic dimensions.
+        # Comparing dimension plus scale keeps percentage points distinct from
+        # percent and keeps a requested billion conversion distinct from
+        # million-scale output.
+        return actual_spec is not None and actual_spec == requested_spec
+    # Preserve the historical behavior for an unregistered custom unit while
+    # refusing to equate it with a registered unit above.
+    return _fold(actual) == _fold(requested)
 
 
 def _render_kept_claims(claims: tuple[dict, ...], *, locale: str = "vi") -> str:
@@ -807,7 +2315,12 @@ def _render_kept_claims(claims: tuple[dict, ...], *, locale: str = "vi") -> str:
     return "\n".join(lines)
 
 
-def _validate_requirement(answer: Answer, obligation: AnswerObligation) -> Answer:
+def _validate_requirement(
+    answer: Answer,
+    obligation: AnswerObligation,
+    *,
+    entities: tuple[str, ...] = (),
+) -> Answer:
     """Downgrade a publishable answer that does not satisfy its obligations.
 
     This function never upgrades an answer.  Source verification remains the
@@ -822,6 +2335,37 @@ def _validate_requirement(answer: Answer, obligation: AnswerObligation) -> Answe
         )
         if not non_education:
             return answer
+
+    if obligation.unresolved:
+        # A direct validator call may arrive without the normalized
+        # obligation tuple.  Preserve the same fail-closed semantic boundary
+        # used by ``bind_verified_claims`` rather than allowing a matching
+        # surrogate claim to publish.
+        failures = tuple(dict.fromkeys((
+            "financial_requirement_unresolved",
+            *obligation.unresolved,
+        )))
+        validation = {
+            "version": _VALIDATION_VERSION,
+            "passed": False,
+            "required_metrics": list(obligation.metric_keys),
+            "required_periods": [value.isoformat() for value in obligation.requested_periods],
+            "unresolved": list(obligation.unresolved),
+            "failures": list(failures),
+        }
+        return replace(
+            answer,
+            state="insufficient",
+            text=_requirement_gap_text(obligation.unresolved),
+            claims=(),
+            evidence=(),
+            degradation="requirements_unresolved",
+            routing_metadata={
+                **answer.routing_metadata,
+                "requirement_gaps": list(obligation.unresolved),
+                "semantic_validation": validation,
+            },
+        )
 
     if not obligation.applicable:
         return answer
@@ -873,6 +2417,26 @@ def _validate_requirement(answer: Answer, obligation: AnswerObligation) -> Answe
 
     failures: list[str] = []
     fatal: list[str] = []
+    if _is_explanation_requirement(obligation):
+        explanation_candidates = tuple(
+            (index, claim)
+            for index, claim in enumerate(answer.claims)
+            if str(claim.get("claim_type") or "").lower() == EXPLANATION_CLAIM_TYPE
+            or str(claim.get("concept_id") or "") == EXPLANATION_CONCEPT_ID
+        )
+        if not explanation_candidates:
+            fatal.append("explanation_claim_missing")
+        for index, claim in explanation_candidates:
+            fatal.extend(_explanation_claim_rejections(
+                claim,
+                _receipts_for_claim(answer, claim, index),
+                Obligation(
+                    obligation_id="validation",
+                    kind="document_fact",
+                    entities=entities,
+                    requirements=obligation,
+                ),
+            ))
     if obligation.metric_keys and not any(metric_matches.values()):
         fatal.append("metric_mismatch")
     elif missing_metrics:
@@ -927,6 +2491,12 @@ def _validate_requirement(answer: Answer, obligation: AnswerObligation) -> Answe
 
     if not _operation_satisfied(obligation, answer, metric_matches, matched_indexes):
         failures.append("operation_incomplete")
+        if obligation.operation == "period_comparison":
+            observed_periods = set(_claim_periods(answer))
+            if len(observed_periods) < 2 and not any(
+                _is_derived(claim) for claim in answer.claims
+            ):
+                failures.append("comparison_period_unresolved")
 
     if obligation.completeness_required and not _completeness_satisfied(answer):
         failures.append("completeness_unverified")
@@ -1131,7 +2701,7 @@ def _unit_failures(
     for metric, indexes in metric_matches.items():
         expected = getattr(_METRICS_BY_KEY.get(metric), "unit", None)
         for index in indexes:
-            if _is_derived(answer.claims[index]) and answer.claims[index].get("operation") in {"percentage_change", "ratio"}:
+            if _is_display_dimensionless_derived(answer.claims[index]):
                 # The result has a dimensionless unit; its financial operand
                 # units are checked separately against their source metrics.
                 continue
@@ -1142,12 +2712,24 @@ def _unit_failures(
     for facet_id, indexes in facet_matches.items():
         expected = facets[facet_id].expected_unit
         for index in indexes:
-            if _is_derived(answer.claims[index]) and answer.claims[index].get("operation") in {"percentage_change", "ratio"}:
+            if _is_display_dimensionless_derived(answer.claims[index]):
                 continue
             unit = answer.claims[index].get("unit")
             if expected and unit and not _unit_compatible(str(unit), expected):
                 failures.append(facet_id)
     return tuple(dict.fromkeys(failures))
+
+
+def _is_display_dimensionless_derived(claim: dict) -> bool:
+    if not _is_derived(claim):
+        return False
+    operation = str(claim.get("operation") or "")
+    if operation in {"percentage_change", "ratio"}:
+        return True
+    if operation != "difference":
+        return False
+    unit = _fold(claim.get("unit"))
+    return unit in {"percentage points", "percentage point", "percentage_point", "percentage_points", "pp", "diem phan tram", "diem %"}
 
 
 def _unit_compatible(actual: str, expected: str) -> bool:
@@ -1355,6 +2937,7 @@ _REASON_TEXT = {
     "metric_mismatch": "bằng chứng không khớp chỉ tiêu được hỏi",
     "facet_mismatch": "bằng chứng không khớp thành phần nghiệp vụ được hỏi",
     "concept_mismatch": "bằng chứng không khớp loại quan hệ hoặc thực thể nghiệp vụ được hỏi",
+    "role_mismatch": "vai trò quan hệ của bằng chứng không khớp vai trò được hỏi",
     "missing_metrics": "còn thiếu một hoặc nhiều chỉ tiêu bắt buộc",
     "missing_facets": "còn thiếu một hoặc nhiều thành phần bắt buộc",
     "missing_concepts": "còn thiếu một hoặc nhiều tập dữ liệu quan hệ bắt buộc",
@@ -1365,8 +2948,34 @@ _REASON_TEXT = {
     "scope_mismatch": "phạm vi hợp nhất/riêng lẻ không khớp",
     "scope_unverified": "chưa xác minh được phạm vi hợp nhất/riêng lẻ",
     "operation_incomplete": "chưa thực hiện đủ phép tính, so sánh hoặc tổng hợp",
+    "comparison_period_unresolved": "chưa có đủ hai kỳ báo cáo để xác định mức thay đổi",
     "completeness_unverified": "chưa chứng minh được danh sách là đầy đủ",
     "source_arbitration_incomplete": "chưa có đủ nguồn và lý do để lựa chọn nguồn ưu tiên",
+    "delivery_missing_result": "bản trả lời cuối chưa hiển thị kết quả của mục tiêu này",
+    "delivery_missing_formula": "bản trả lời cuối chưa hiển thị công thức của phép tính đã kiểm chứng",
+    "delivery_missing_operands": "bản trả lời cuối chưa hiển thị các số đầu vào của phép tính đã kiểm chứng",
+    "delivery_missing_sources": "bản trả lời cuối chưa gắn đủ nguồn với mục tiêu tương ứng",
+    "delivery_missing_education": "bản trả lời cuối chưa hiển thị phần kiến thức được yêu cầu",
+    "component_blocked_by_source": "chưa có bằng chứng đã kiểm chứng để cung cấp thành phần bắt buộc",
+    "education_concept_unsupported": "khái niệm kiến thức được hỏi chưa nằm trong nội dung được hỗ trợ",
+    "education_concept_unresolved": "chưa xác định được khái niệm kiến thức cần trả lời",
+    "education_concept_unavailable": "nội dung kiến thức hiện chưa sẵn sàng để trả lời",
+    MARGIN_LENDING_INCOME_MEASURE_REASON: "chưa có chỉ tiêu thu nhập hoặc doanh thu riêng từ cho vay margin được kiểm chứng; không thể dùng dư nợ margin hoặc dòng doanh thu/lãi tổng hợp để thay thế",
+    "explanation_claim_missing": "chưa có tuyên bố giải trình do chính công ty công bố phù hợp với chỉ tiêu được hỏi",
+    "explanation_claim_type_mismatch": "bằng chứng giải thích không mang đúng loại tuyên bố do công ty công bố",
+    "explanation_concept_mismatch": "bằng chứng giải thích không thuộc đúng loại nội dung được hỏi",
+    "explanation_metric_mismatch": "bằng chứng giải thích không gắn với đúng chỉ tiêu được hỏi",
+    "explanation_cause_unverified": "chưa xác minh được nguyên nhân gắn với đúng chỉ tiêu từ nguồn công ty công bố",
+    "explanation_issuer_unverified": "chưa xác minh được doanh nghiệp thực sự công bố nội dung giải thích",
+    "explanation_issuer_mismatch": "doanh nghiệp trong nguồn giải thích không khớp doanh nghiệp được hỏi",
+    "explanation_period_unverified": "chưa xác minh được kỳ báo cáo của nội dung giải thích",
+    "explanation_period_mismatch": "kỳ báo cáo của nội dung giải thích không khớp kỳ được hỏi",
+    "explanation_scope_unverified": "chưa xác minh được phạm vi hợp nhất hoặc riêng lẻ của nội dung giải thích",
+    "explanation_scope_mismatch": "phạm vi hợp nhất hoặc riêng lẻ của nội dung giải thích không khớp",
+    "explanation_basis_unverified": "chưa xác minh được cơ sở so sánh của nội dung giải thích",
+    "explanation_basis_mismatch": "cơ sở so sánh của nội dung giải thích không khớp yêu cầu hoặc nguồn",
+    "explanation_quote_unverified": "chưa xác minh được đoạn trích giải thích gắn đúng với nguồn",
+    "explanation_source_unverified": "chưa xác minh được nguồn công ty công bố cho nội dung giải thích",
 }
 
 
@@ -1375,10 +2984,49 @@ def _requirement_gap_text(reasons: Iterable[str]) -> str:
         "unsupported_concept": "Hệ thống chưa hỗ trợ đầy đủ loại phân tích được hỏi; chưa thể dùng một chỉ tiêu đơn lẻ để thay cho kết luận đó.",
         "causal_analysis_unsupported": "Chưa có phép phân tích nguyên nhân được kiểm chứng cho yêu cầu này; các số liệu riêng lẻ chưa đủ để xác định yếu tố đóng góp chính.",
         "relationship_path_unsupported": "Hệ thống chưa hỗ trợ kiểm chứng toàn bộ chuỗi quan hệ được hỏi; bảng bên liên quan riêng lẻ chưa đủ để dựng chuỗi này.",
-        "latest_period_unverified": "Chưa xác minh được kỳ công bố mới nhất cho phần yêu cầu hiện tại; không thể dùng năm được nhắc trong câu để thay thế.",
+        "latest_period_unverified": "Chưa xác minh được dữ liệu mới nhất tại thời điểm hiện tại. Báo cáo mới nhất trong kho tài liệu chưa chắc là báo cáo mới nhất đã công bố; cần xác định kỳ báo cáo trước khi kết luận.",
+        "shareholder_relation_unsupported": "Hệ thống chưa hỗ trợ kiểm chứng danh sách đầy đủ các công ty nắm giữ cổ phiếu của doanh nghiệp được hỏi. Quan hệ công ty liên kết không thể dùng thay cho danh sách cổ đông này.",
+        "operation_unrecognized": "Bộ phân tích đã đề xuất một phép xử lý chưa được luồng thực thi hỗ trợ thống nhất; chưa thể tính hoặc xếp hạng theo yêu cầu.",
+        "operation_not_supported_for_financial_request": "Phép xử lý được yêu cầu chưa được hỗ trợ cho các chỉ tiêu số này; hệ thống không thay nó bằng một phép tra cứu số đơn lẻ.",
+        "comparison_period_unresolved": "Chưa có đủ hai kỳ báo cáo đã kiểm chứng để xác định mức thay đổi; số liệu của một kỳ không thể thay cho phép so sánh.",
+        "semantic_metric_conflict": "Chỉ tiêu do bộ phân tích chọn chưa khớp với chỉ tiêu trong câu hỏi; hệ thống đã dừng để tránh trả số của khoản khác.",
+        "semantic_concept_conflict": "Các bước xử lý đang xác định đối tượng hoặc quan hệ không nhất quán; phần này được giữ lại để kiểm tra, chưa dùng dữ liệu của một quan hệ khác để trả lời.",
+        "semantic_concept_unassigned": "Còn đối tượng hoặc quan hệ được hỏi chưa được phân bổ đầy đủ vào kế hoạch; kết quả chưa đáp ứng toàn bộ phạm vi yêu cầu.",
+        "metric_requirement_conflict": "Các bước xử lý đang xác định chỉ tiêu không nhất quán; chưa thể sử dụng số liệu để trả lời.",
+        "requirement_assignment_uncertain": "Chưa phân bổ được đầy đủ các chỉ tiêu vào từng phần so sánh và giải thích; hệ thống chưa xử lý trọn vẹn câu hỏi nhiều phần này.",
         "margin_fair_value_measure_unsupported": "Chỉ tiêu cho vay ký quỹ hiện được kiểm chứng theo giá trị ghi sổ. Chưa hỗ trợ kiểm chứng riêng giá trị hợp lý cho yêu cầu này, nên chưa thể dùng số ghi sổ để trả lời hoặc tính chênh lệch giữa hai giá trị.",
+        "sale_proceeds_advances_operand_unsupported": "Ứng trước tiền bán và cho vay ký quỹ là hai khoản khác nhau. Hệ thống chưa hỗ trợ kiểm chứng riêng chỉ tiêu ứng trước tiền bán trong luồng trả lời này; không thể dùng dư nợ ký quỹ thay thế. Đây là giới hạn xử lý chỉ tiêu, chưa phải kết luận tài liệu không có số liệu.",
+        MARGIN_LENDING_INCOME_MEASURE_REASON: "Chưa có chỉ tiêu thu nhập hoặc doanh thu riêng từ cho vay margin được kiểm chứng. Dư nợ margin và dòng doanh thu/lãi tổng hợp không thể dùng thay thế cho chỉ tiêu này.",
         "entity_requirement_unassigned": "Chưa xử lý đủ các doanh nghiệp được yêu cầu; cần giữ nguyên phạm vi trước khi đưa ra kết luận.",
+        "period_requirement_unassigned": "Chưa xử lý đủ các kỳ báo cáo được yêu cầu; kết quả của một kỳ không thể thay cho toàn bộ khoảng so sánh.",
+        "cross_metric_growth_analysis_unsupported": "Chưa thực hiện được việc so sánh tốc độ tăng của từng khoản với doanh thu và kiểm chứng phần giải thích biến động; các số tra cứu riêng lẻ chưa đủ để kết luận.",
+        "entity_contribution_analysis_unsupported": "Chưa kiểm chứng đầy đủ mức đóng góp vào kết quả kinh doanh của các công ty con và công ty liên kết; danh sách hoặc giá trị khoản đầu tư chưa đủ để xếp hạng mức đóng góp.",
         "financial_requirement_unresolved": "Chưa xác định được chỉ tiêu hoặc phép xử lý phù hợp với yêu cầu; chưa thể kết luận rằng nguồn không có dữ liệu.",
+        "explanation_metric_unresolved": "Chưa xác định được một chỉ tiêu duy nhất cho yêu cầu giải thích; không thể chọn một dòng nguồn thay thế.",
+        "explanation_claim_missing": "Chưa có tuyên bố giải trình do chính công ty công bố phù hợp với chỉ tiêu được hỏi.",
+        "explanation_claim_type_mismatch": "Bằng chứng giải thích chưa mang đúng loại tuyên bố do công ty công bố.",
+        "explanation_concept_mismatch": "Bằng chứng giải thích chưa thuộc đúng loại nội dung được hỏi.",
+        "explanation_metric_mismatch": "Bằng chứng giải thích chưa gắn với đúng chỉ tiêu được hỏi.",
+        "explanation_cause_unverified": "Chưa xác minh được nguyên nhân gắn với đúng chỉ tiêu từ nguồn công ty công bố.",
+        "explanation_issuer_unverified": "Chưa xác minh được doanh nghiệp thực sự công bố nội dung giải thích.",
+        "explanation_issuer_mismatch": "Doanh nghiệp trong nguồn giải thích không khớp doanh nghiệp được hỏi.",
+        "explanation_period_unverified": "Chưa xác minh được kỳ báo cáo của nội dung giải thích.",
+        "explanation_period_mismatch": "Kỳ báo cáo của nội dung giải thích không khớp kỳ được hỏi.",
+        "explanation_scope_unverified": "Chưa xác minh được phạm vi hợp nhất hoặc riêng lẻ của nội dung giải thích.",
+        "explanation_scope_mismatch": "Phạm vi hợp nhất hoặc riêng lẻ của nội dung giải thích không khớp.",
+        "explanation_basis_unverified": "Chưa xác minh được cơ sở so sánh của nội dung giải thích.",
+        "explanation_basis_mismatch": "Cơ sở so sánh của nội dung giải thích không khớp yêu cầu hoặc nguồn.",
+        "explanation_quote_unverified": "Chưa xác minh được đoạn trích giải thích gắn đúng với nguồn.",
+        "explanation_source_unverified": "Chưa xác minh được nguồn công ty công bố cho nội dung giải thích.",
+        "delivery_missing_result": "Bản trả lời cuối chưa hiển thị kết quả của mục tiêu được yêu cầu.",
+        "delivery_missing_formula": "Bản trả lời cuối chưa hiển thị công thức của phép tính đã kiểm chứng.",
+        "delivery_missing_operands": "Bản trả lời cuối chưa hiển thị các số đầu vào của phép tính đã kiểm chứng.",
+        "delivery_missing_sources": "Bản trả lời cuối chưa gắn đủ nguồn với mục tiêu tương ứng.",
+        "delivery_missing_education": "Bản trả lời cuối chưa hiển thị phần kiến thức được yêu cầu.",
+        "component_blocked_by_source": "Chưa có bằng chứng đã kiểm chứng để cung cấp thành phần bắt buộc.",
+        "education_concept_unsupported": "Khái niệm kiến thức được hỏi chưa nằm trong nội dung được hỗ trợ; hệ thống không tự suy đoán câu trả lời.",
+        "education_concept_unresolved": "Chưa xác định được khái niệm kiến thức cần trả lời; hệ thống không tự suy đoán câu trả lời.",
+        "education_concept_unavailable": "Nội dung kiến thức hiện chưa sẵn sàng để trả lời.",
     }
     return "\n".join(dict.fromkeys(messages.get(reason,
         "Chưa thống nhất được các ràng buộc của yêu cầu để thực hiện và kiểm chứng kết quả.") for reason in reasons))

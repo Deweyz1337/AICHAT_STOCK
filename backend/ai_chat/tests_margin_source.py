@@ -27,6 +27,51 @@ def project(table):
         source_sha256='a'*64,chunk_id='b'*64,page_start=50,page_end=50)
 
 class MarginSourceTests(SimpleTestCase):
+    def test_pdf_gold_rejects_neighbor_cells_when_correct_cell_removed(self):
+        from ai_chat.infrastructure.canonical_retrieval import canonical_table_plan
+        from ai_chat.domain.contracts import AnswerRequirements
+        from ai_knowledge.application.query_planner_v2 import FinancialQueryPlannerV2
+        from ai_knowledge.application.coordinate_resolver import FinancialCoordinateResolver
+        from ai_knowledge.application.financial_coordinates import ResolutionStatus
+        table = parse()
+        req = AnswerRequirements(metric_keys=('margin_lending',), operation='lookup',
+            requested_period=date(2025, 12, 31), requested_scope='consolidated')
+        plan = canonical_table_plan(FinancialQueryPlannerV2(), 'Giá trị ghi sổ cho vay ký quỹ SSI cuối năm 2025?',
+            ticker='SSI', locale='vi', requirements=req, periods=('2025-12-31',))
+        resolver = FinancialCoordinateResolver()
+        correct = resolver.resolve(plan, (table,))
+        self.assertEqual(correct.status, ResolutionStatus.RESOLVED)
+        self.assertEqual(Decimal(correct.resolved[0].coordinate.cell.scaled_value), Decimal('38616232016646'))
+        cell_id = correct.resolved[0].coordinate.cell.cell_id
+        missing = replace(table, cells=tuple(c for c in table.cells if c.cell_id != cell_id))
+        self.assertNotEqual(resolver.resolve(plan, (missing,)).status, ResolutionStatus.RESOLVED)
+        self.assertNotEqual(resolver.resolve(plan, (replace(table, consolidated=False),)).status, ResolutionStatus.RESOLVED)
+
+    def test_r2_canonical_margin_keeps_book_value_basis(self):
+        from ai_chat.infrastructure.canonical_retrieval import canonical_table_plan
+        from ai_chat.domain.contracts import AnswerRequirements
+        from ai_knowledge.application.query_planner_v2 import FinancialQueryPlannerV2
+        from ai_knowledge.application.coordinate_resolver import FinancialCoordinateResolver
+        from ai_knowledge.application.financial_coordinates import ResolutionStatus
+        req = AnswerRequirements(metric_keys=('margin_lending',), operation='lookup',
+            requested_period=date(2025, 12, 31), requested_scope='consolidated')
+        plan = canonical_table_plan(FinancialQueryPlannerV2(), 'Giá trị ghi sổ cho vay ký quỹ SSI năm 2025?',
+            ticker='SSI', locale='vi', requirements=req, periods=('2025-12-31',))
+        resolution = FinancialCoordinateResolver().resolve(plan, (parse(),))
+        self.assertEqual(plan.measure, 'carrying_amount')
+        self.assertEqual(resolution.status, ResolutionStatus.RESOLVED)
+
+    def test_advance_proceeds_cannot_be_substituted_with_margin(self):
+        from ai_chat.application.request_normalization import normalize_obligations
+        from ai_chat.domain.contracts import TurnRequest, Obligation
+        for text in (
+            'Cho vay hoạt động ứng trước tiền bán SSI cuối năm 2025 là bao nhiêu?',
+            'Cho vay ký quỹ và ứng trước tiền bán SSI năm 2025 là bao nhiêu?',
+        ):
+            items = normalize_obligations(TurnRequest(text, 'advance'), (
+                Obligation('margin', 'structured_fact', ('SSI',), concept_id='margin_lending'),))
+            self.assertIn('sale_proceeds_advances_operand_unsupported', items[0].requirements.unresolved)
+
     def test_deterministic_fallback_uses_canonical_margin_fact(self):
         from ai_chat.application.routing import ObligationCompiler
         from ai_chat.domain.contracts import TurnRequest

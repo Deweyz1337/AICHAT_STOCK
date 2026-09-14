@@ -152,6 +152,40 @@ export interface ChatV2Evidence {
     metadata: Record<string, unknown>
 }
 
+export type ChatV2Claim = Record<string, unknown>
+
+export interface ChatV2PresentationBlock {
+    block_id?: string
+    type?: string
+    claim_ids?: string[]
+    evidence_ids?: string[]
+    [key: string]: unknown
+}
+
+export interface ChatV2Presentation {
+    version: string
+    blocks?: ChatV2PresentationBlock[]
+    [key: string]: unknown
+}
+
+export interface ChatV2RoutingMetadata {
+    selected_routes?: unknown
+    presentation?: ChatV2Presentation | null
+    [key: string]: unknown
+}
+
+export interface ChatV2Answer {
+    state: string
+    capability_id: string
+    text: string
+    claims?: Record<string, unknown>[]
+    degradation?: string | null
+    /** Canonical API name: views._turn_payload maps Answer.routing_metadata here. */
+    routing?: ChatV2RoutingMetadata | null
+    /** Compatibility for clients/replays that expose the domain name directly. */
+    routing_metadata?: ChatV2RoutingMetadata | null
+}
+
 export interface ChatV2Turn {
     turn_id: string
     conversation_id: string
@@ -159,14 +193,7 @@ export interface ChatV2Turn {
     status: ChatV2TurnStatus
     sequence: number
     capability_id: string
-    answer: {
-        state: string
-        capability_id: string
-        text: string
-        claims?: Record<string, unknown>[]
-        degradation?: string | null
-        routing?: { selected_routes?: unknown; [key: string]: unknown }
-    } | null
+    answer: ChatV2Answer | null
     error: { code: string; message?: string } | null
     evidence: ChatV2Evidence[]
     events_url: string

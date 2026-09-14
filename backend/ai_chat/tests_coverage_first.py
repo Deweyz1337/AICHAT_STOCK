@@ -280,6 +280,9 @@ class RoutingMetadataContractTests(SimpleTestCase):
                 "component_states",
                 "obligation_results",
                 "operation_failures",
+                "answer_authority",
+                "presentation",
+                "delivery_acceptance",
             },
         )
         self.assertEqual(turn.answer.routing_metadata["selected_routes"], ["R2"])
