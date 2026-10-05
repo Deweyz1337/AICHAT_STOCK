@@ -26,6 +26,18 @@ class RetrievalFilter:
     latest_period_only: bool = False
     # Official source publication/version cutoff, not the internal ingest time.
     knowledge_as_of: date | None = None
+    # Optional source-text gates for bounded relation discovery.  Each entry
+    # is matched as a phrase by the PostgreSQL repository before either
+    # lexical or vector ranking.  Empty keeps the ordinary hybrid semantics.
+    required_text_anchors: tuple[str, ...] = ()
+    # Optional issuer exclusions for a bounded cross-issuer discovery lane.
+    # This is empty for ordinary retrieval and is always applied together
+    # with the normal tenant/corpus/acceptance predicates.
+    excluded_tickers: tuple[str, ...] = ()
+    # Explicit opt-in for issuer diversity in a bounded hybrid result.  The
+    # default preserves the ordinary score ordering even when another caller
+    # uses anchor/exclusion predicates for a different purpose.
+    issuer_diversity: bool = False
 
 
 @dataclass(frozen=True)

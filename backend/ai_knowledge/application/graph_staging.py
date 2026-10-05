@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
+from pathlib import Path
 from typing import Iterable
+
+from django.db import connections
 
 
 GRAPH_SCHEMA_VERSION = "ai-knowledge-graph/v1"
@@ -57,6 +61,338 @@ def authority_ref(entity_type: str, canonical_name: str) -> str:
     normalized = fold_text(canonical_name)
     digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
     return f"derived:{entity_type}:{digest}"
+
+
+def source_occurrence_authority_ref(
+    entity_type: str,
+    canonical_name: str,
+    *,
+    source_version_id: str,
+    source_chunk_id: str,
+    raw_line: str,
+) -> str:
+    """Build a deterministic key for one unreviewed source occurrence.
+
+    A name alone is not evidence that two mentions identify the same person or
+    organization. Keep the legacy ``authority_ref`` contract untouched and
+    scope new staging identities to their source version, chunk, and extracted
+    row text until a reviewer explicitly resolves them.
+    """
+
+    normalized_line = " ".join(unicodedata.normalize("NFKC", raw_line or "").split())
+    payload = "\x1f".join(
+        (
+            "source-occurrence/v1",
+            str(entity_type).strip().casefold(),
+            str(source_version_id).strip(),
+            str(source_chunk_id).strip(),
+            fold_text(canonical_name),
+            normalized_line,
+        )
+    )
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return f"source-occurrence:{entity_type}:{digest}"
+
+
+class GraphIdentityResolutionError(ValueError):
+    """A reviewed source-occurrence mapping could not be trusted or applied."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+def lock_graph_scope(*, tenant_key: str, corpus_id: str, database_alias: str) -> None:
+    """Serialize graph mutations for one tenant/corpus on PostgreSQL.
+
+    The signed 64-bit advisory key is stable across Python processes. Callers
+    acquire it inside their transaction before row locks or decision reads.
+    SQLite keeps the same code paths usable for isolated unit tests.
+    """
+
+    connection = connections[database_alias]
+    if connection.vendor != "postgresql":
+        return
+    if not connection.in_atomic_block:
+        raise RuntimeError("graph scope advisory lock requires an active transaction")
+    scope = f"ai-knowledge-graph-scope/v1\x00{tenant_key}\x00{corpus_id}".encode("utf-8")
+    key = int.from_bytes(hashlib.blake2b(scope, digest_size=8).digest(), "big", signed=True)
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT pg_advisory_xact_lock(%s)", [key])
+
+
+def _review_artifact_matches(
+    decision,
+    *,
+    entity,
+    canonical_entity_id: str | None,
+) -> bool:
+    """Verify the immutable artifact and authority snapshot behind an identity decision."""
+
+    if (
+        decision.decision != "accepted"
+        or decision.authority_kind_snapshot != entity.authority_kind
+        or decision.authority_ref_snapshot != entity.authority_ref
+        or not decision.artifact_path
+        or not decision.artifact_sha256
+    ):
+        return False
+    try:
+        raw = Path(decision.artifact_path).read_bytes()
+        payload = json.loads(raw.decode("utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    if hashlib.sha256(raw).hexdigest() != decision.artifact_sha256 or not isinstance(payload, dict):
+        return False
+    expected = {
+        "schema": "ai-knowledge-graph-gate-review/v1",
+        "gate": "identity",
+        "target_id": str(entity.id),
+        "decision": "accepted",
+        "passed": True,
+        "reviewer_id": decision.reviewer_id,
+        "reason": decision.reason,
+    }
+    if any(payload.get(key) != value for key, value in expected.items()):
+        return False
+    evidence = payload.get("evidence_artifacts")
+    if not isinstance(evidence, list) or not evidence or not all(isinstance(item, str) and item for item in evidence):
+        return False
+    if (decision.metadata or {}).get("evidence_artifacts") != evidence:
+        return False
+    if canonical_entity_id is None:
+        return "canonical_entity_id" not in payload
+    return payload.get("canonical_entity_id") == canonical_entity_id
+
+
+def validate_canonical_identity_target(entity, *, database_alias: str) -> None:
+    """Require a reviewed, non-redirect identity before using an entity as canonical."""
+
+    from ai_knowledge.models import GraphReviewStatus, KnowledgeEntityReviewDecision
+
+    if entity.graph_eligible is not True or entity.review_status != GraphReviewStatus.ACCEPTED:
+        raise GraphIdentityResolutionError(
+            "canonical_target_not_accepted",
+            "canonical entity must be accepted and graph eligible",
+        )
+    decisions = KnowledgeEntityReviewDecision.objects.using(database_alias).filter(entity=entity)
+    latest = decisions.order_by("-created_at", "-id").first()
+    if latest is None:
+        raise GraphIdentityResolutionError(
+            "canonical_target_review_missing",
+            "canonical entity has no append-only identity review evidence",
+        )
+    if decisions.filter(metadata__has_key="canonical_entity_id").exists():
+        raise GraphIdentityResolutionError(
+            "canonical_target_is_redirect",
+            "a mapped source occurrence cannot be used as another mapping target",
+        )
+    if not _review_artifact_matches(latest, entity=entity, canonical_entity_id=None):
+        raise GraphIdentityResolutionError(
+            "canonical_target_review_invalid",
+            "latest canonical identity review does not match its authority snapshot and artifact",
+        )
+    if (latest.metadata or {}).get("entity_graph_eligible_after_decision") is not True:
+        raise GraphIdentityResolutionError(
+            "canonical_target_review_invalid",
+            "latest canonical identity review did not authorize graph eligibility",
+        )
+
+
+def _canonical_mapping_decision(entity, *, database_alias: str):
+    from ai_knowledge.models import KnowledgeEntityReviewDecision
+
+    decisions = KnowledgeEntityReviewDecision.objects.using(database_alias).filter(entity=entity).order_by(
+        "-created_at", "-id"
+    )
+    latest = decisions.first()
+    if latest is None:
+        return None
+    if "canonical_entity_id" in (latest.metadata or {}):
+        return latest
+    if decisions.filter(metadata__has_key="canonical_entity_id").exists():
+        raise GraphIdentityResolutionError(
+            "source_mapping_not_latest",
+            "a prior canonical mapping is superseded by a later identity decision",
+        )
+    return None
+
+
+def resolve_reviewed_source_occurrence(entity, *, database_alias: str):
+    """Resolve a staged occurrence only through its latest artifact-backed mapping.
+
+    Unmapped occurrences remain isolated source entities. Invalid or stale mapping
+    evidence fails closed, so restaging cannot silently recreate a proxy node.
+    """
+
+    from django.core.exceptions import ValidationError
+    from ai_knowledge.models import GraphReviewStatus, KnowledgeEntity
+
+    if entity.authority_kind != "source_occurrence":
+        return entity
+    decision = _canonical_mapping_decision(entity, database_alias=database_alias)
+    if decision is None:
+        return entity
+    metadata = decision.metadata or {}
+    canonical_id = str(metadata.get("canonical_entity_id") or "")
+    if (
+        decision.decision != GraphReviewStatus.ACCEPTED
+        or entity.review_status != GraphReviewStatus.PENDING
+        or entity.graph_eligible
+        or decision.authority_kind_snapshot != entity.authority_kind
+        or decision.authority_ref_snapshot != entity.authority_ref
+        or metadata.get("entity_graph_eligible_after_decision") is not False
+        or metadata.get("source_occurrence_id") != str(entity.id)
+        or not canonical_id
+        or not _review_artifact_matches(decision, entity=entity, canonical_entity_id=canonical_id)
+    ):
+        raise GraphIdentityResolutionError(
+            "source_mapping_review_invalid",
+            "source occurrence mapping is missing a matching accepted review artifact",
+        )
+    try:
+        canonical = KnowledgeEntity.objects.using(database_alias).get(pk=canonical_id)
+    except (KnowledgeEntity.DoesNotExist, ValueError, ValidationError) as exc:
+        raise GraphIdentityResolutionError(
+            "canonical_target_missing",
+            "reviewed canonical identity target no longer exists",
+        ) from exc
+    if (
+        canonical.id == entity.id
+        or canonical.tenant_key != entity.tenant_key
+        or canonical.corpus_id != entity.corpus_id
+        or canonical.entity_type != entity.entity_type
+    ):
+        raise GraphIdentityResolutionError(
+            "canonical_target_scope_mismatch",
+            "canonical target must be a different entity of the same type, tenant, and corpus",
+        )
+    validate_canonical_identity_target(canonical, database_alias=database_alias)
+    return canonical
+
+
+def resolve_candidate_identity_mapping(candidate, *, database_alias: str) -> dict | None:
+    """Validate any occurrence mapping on a staged candidate.
+
+    Candidate object foreign keys are redirected to the reviewed canonical
+    entity during mapping. The append-only source decision therefore provides
+    the reverse binding from a candidate ID to its source occurrence. Recheck
+    the decision artifact, target, mentions, and exact source-row fingerprint
+    whenever the candidate is admitted or published.
+    """
+
+    from ai_knowledge.models import KnowledgeEntity, KnowledgeEntityMention, KnowledgeEntityReviewDecision
+
+    source_entities = KnowledgeEntity.objects.using(database_alias).filter(
+        tenant_key=candidate.tenant_key,
+        corpus_id=candidate.corpus_id,
+        authority_kind="source_occurrence",
+    )
+    candidate_id = str(candidate.id)
+    decisions = KnowledgeEntityReviewDecision.objects.using(database_alias).filter(
+        entity__in=source_entities,
+        metadata__has_key="mapped_candidate_ids",
+    )
+    if connections[database_alias].vendor == "postgresql":
+        decisions = decisions.filter(metadata__mapped_candidate_ids__contains=[candidate_id])
+    decisions = decisions.select_related("entity").order_by("-created_at", "-id")
+    matches = [
+        item
+        for item in decisions
+        if candidate_id in [str(value) for value in ((item.metadata or {}).get("mapped_candidate_ids") or [])]
+    ]
+    if not matches:
+        return None
+    if len(matches) != 1:
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_ambiguous",
+            "candidate is bound to more than one source-occurrence identity review",
+        )
+
+    decision = matches[0]
+    source = decision.entity
+    metadata = decision.metadata or {}
+    if metadata.get("source_occurrence_id") != str(source.id):
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_invalid",
+            "mapping decision does not bind its source occurrence",
+        )
+    canonical = resolve_reviewed_source_occurrence(source, database_alias=database_alias)
+    if canonical.id != candidate.object_id:
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_target_mismatch",
+            "candidate endpoint differs from its reviewed canonical identity target",
+        )
+
+    attributes = candidate.attributes if isinstance(candidate.attributes, dict) else {}
+    raw_line = attributes.get("raw_line")
+    if not isinstance(raw_line, str):
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_row_missing",
+            "mapped candidate no longer has its source row text",
+        )
+    try:
+        actual_source_ref = source_occurrence_authority_ref(
+            str(source.entity_type),
+            source.canonical_name,
+            source_version_id=candidate.source_version.version_id,
+            source_chunk_id=candidate.source_chunk.chunk_id,
+            raw_line=raw_line,
+        )
+    except (AttributeError, TypeError) as exc:
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_row_invalid",
+            "candidate source-row binding is incomplete",
+        ) from exc
+    if actual_source_ref != source.authority_ref:
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_row_mismatch",
+            "candidate version, chunk, name, or raw row differs from the reviewed occurrence",
+        )
+
+    recorded_mentions = sorted(str(value) for value in (metadata.get("source_mention_ids") or []))
+    actual_mentions = sorted(
+        str(value)
+        for value in KnowledgeEntityMention.objects.using(database_alias)
+        .filter(entity=source)
+        .values_list("id", flat=True)
+    )
+    if recorded_mentions != actual_mentions:
+        raise GraphIdentityResolutionError(
+            "candidate_identity_mapping_mentions_mismatch",
+            "source occurrence mentions differ from the reviewed mapping receipt",
+        )
+    return {
+        "source_occurrence_id": str(source.id),
+        "canonical_entity_id": str(canonical.id),
+        "review_id": str(decision.id),
+        "artifact_sha256": decision.artifact_sha256,
+        "source_authority_ref": source.authority_ref,
+    }
+
+
+def evidence_binding_signature(evidence) -> tuple[tuple[str, str, str], ...] | None:
+    """Normalize a coverage receipt without discarding source-version bindings."""
+
+    if not isinstance(evidence, list):
+        return None
+    normalized = []
+    for item in evidence:
+        if not isinstance(item, dict):
+            return None
+        candidate_id = item.get("candidate_id")
+        version_id = item.get("document_version_id")
+        chunk_id = item.get("chunk_id")
+        if not all(isinstance(value, str) and value for value in (candidate_id, version_id, chunk_id)):
+            return None
+        normalized.append((candidate_id, version_id, chunk_id))
+    return tuple(sorted(normalized))
+
+
+def coverage_evidence_matches(stored_evidence, expected_evidence) -> bool:
+    stored = evidence_binding_signature(stored_evidence)
+    expected = evidence_binding_signature(expected_evidence)
+    return stored is not None and expected is not None and stored == expected
 
 
 @dataclass(frozen=True)

@@ -12,7 +12,8 @@ BCTC_FULL_MD_SCHEMA = "bctc-full-md/v1"
 
 CANONICAL_FILENAME_RE = re.compile(
     r"^(?P<ticker>[A-Z0-9]{2,16})__(?P<period_end>\d{4}-\d{2}-\d{2})__"
-    r"(?P<scope>HN|SINGLE)__(?P<kind>ANNUAL_AUDITED|QUARTERLY)\.md$",
+    r"(?P<scope>HN|SINGLE)__"
+    r"(?P<kind>ANNUAL_AUDITED|INTERIM_REVIEWED|QUARTERLY)\.md$",
     re.IGNORECASE,
 )
 FULL_EXPORT_FILENAME_RE = re.compile(
@@ -25,6 +26,35 @@ SOURCE_TICKER_RE = re.compile(
     re.IGNORECASE,
 )
 TICKER_RE = re.compile(r"^[A-Z0-9]{2,16}$")
+_REPORTER_DIRECT_ID_RE = re.compile(
+    r"^(?:(?:co|la)\s+)?(?:ma so thue|ma so doanh nghiep)\s*"
+    r"(?P<historical>cu|truoc day|former|previous)?\s*"
+    r"(?:(?::|la|so)\s*)?(?P<code>\d{10,14})\b",
+    re.IGNORECASE,
+)
+_REPORTER_REGISTRATION_RE = re.compile(
+    r"\b(?:duoc thanh lap va hoat dong theo|hoat dong theo)\s+"
+    r"giay chung nhan dang ky kinh doanh\s+"
+    r"(?P<historical>cu|truoc day|former|previous)?\s*"
+    r"so\s+(?P<code>\d{10,14})\b",
+    re.IGNORECASE,
+)
+_THIRD_PARTY_CONTEXT_RE = re.compile(
+    r"\b(?:hop dong voi|doi tac|counterparty|bao lanh cho|khach hang|"
+    r"nha cung cap|supplier|cong ty con|cong ty lien ket|subsidiary|"
+    r"kiem toan|auditor)\b",
+    re.IGNORECASE,
+)
+_HISTORICAL_ID_CONTEXT_RE = re.compile(
+    r"\b(?:truoc day|formerly|previous|historical|old|ma so thue cu|"
+    r"ma so doanh nghiep cu|giay chung nhan dang ky kinh doanh cu)\b",
+    re.IGNORECASE,
+)
+_REPORTER_SELF_CLAUSE_RE = re.compile(
+    r"^(?:la|co ma so (?:thue|doanh nghiep)|duoc|dang|ma so thue|ma so doanh nghiep|"
+    r"sau day goi (?:tat )?la)\b",
+    re.IGNORECASE,
+)
 
 PAGE_MARKER_RE = re.compile(
     r"<!--\s*page:\s*(?P<page>\d+)\s*;\s*source:\s*(?P<source>[^;>]+?)"
@@ -151,11 +181,11 @@ def _filename_identity(filename: str) -> _FilenameIdentity:
             contract="canonical_v1",
             ticker=canonical.group("ticker").upper(),
             period_end=canonical.group("period_end"),
-            report_type=(
-                "annual_audited_financial_statement"
-                if canonical.group("kind").upper() == "ANNUAL_AUDITED"
-                else "quarterly_financial_statement"
-            ),
+            report_type={
+                "ANNUAL_AUDITED": "annual_audited_financial_statement",
+                "INTERIM_REVIEWED": "interim_reviewed_financial_statement",
+                "QUARTERLY": "quarterly_financial_statement",
+            }[canonical.group("kind").upper()],
             consolidated=canonical.group("scope").upper() == "HN",
         )
 
@@ -323,6 +353,69 @@ def normalize_bctc_metadata(
         }
     )
     return normalized
+
+
+def validate_reporter_tax_code(metadata: dict[str, Any], body: str) -> None:
+    """Reject only a clear conflict with the reporting entity's own declaration.
+
+    A number elsewhere in a report is not an issuer identity claim. This check
+    reads only the first sentence of a paragraph that starts with the exact
+    declared company name, then accepts an explicit tax/business ID label or a
+    registration certificate used in an active-operation statement. That
+    excludes incidental digits and identifiers for auditors, subsidiaries,
+    counterparties, and old registrations.
+    """
+
+    declared_code = str(metadata.get("tax_code") or "").strip()
+    company_name = str(metadata.get("company_name") or "").strip()
+    if not declared_code or not company_name:
+        return
+
+    company_key = _identity_tokens(company_name)
+    if not company_key:
+        return
+
+    identifiers: set[str] = set()
+    for paragraph in re.split(r"\n\s*\n", body):
+        paragraph = re.sub(r"\s+", " ", paragraph).strip()
+        sentence = re.split(r"(?<=[.!?])\s+", paragraph, maxsplit=1)[0]
+        sentence_key = _identity_tokens(sentence)
+        if not sentence_key.startswith(company_key + " "):
+            continue
+
+        tail = sentence_key[len(company_key) :].strip()
+        if not _REPORTER_SELF_CLAUSE_RE.match(tail):
+            continue
+        if not tail or _THIRD_PARTY_CONTEXT_RE.search(tail):
+            continue
+        if _HISTORICAL_ID_CONTEXT_RE.search(tail):
+            continue
+
+        direct = _REPORTER_DIRECT_ID_RE.match(tail)
+        if direct and not direct.group("historical"):
+            identifiers.add(direct.group("code"))
+
+        registration = _REPORTER_REGISTRATION_RE.search(tail)
+        if registration and not registration.group("historical"):
+            identifiers.add(registration.group("code"))
+
+    if len(identifiers) > 1:
+        raise BctcMetadataError(
+            "identity_ambiguous",
+            "reporter self-identification contains multiple registration IDs",
+        )
+    if len(identifiers) == 1:
+        reporter_code = next(iter(identifiers))
+        if reporter_code != declared_code:
+            raise BctcMetadataError(
+                "identity_mismatch",
+                f"frontmatter tax_code {declared_code!r} conflicts with "
+                f"reporter self-identification {reporter_code!r}",
+            )
+
+
+def _identity_tokens(value: str) -> str:
+    return re.sub(r"[^A-Z0-9]+", " ", _fold(value)).strip()
 
 
 def parse_page_markers(

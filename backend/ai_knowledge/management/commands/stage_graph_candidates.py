@@ -11,10 +11,16 @@ from django.db.models import Q
 from ai_knowledge.application.graph_staging import (
     ALLOWED_PREDICATES,
     DETERMINISTIC_EXTRACTOR_VERSION,
-    authority_ref,
+    GraphIdentityResolutionError,
+    coverage_evidence_matches,
     extract_relation_rows,
     fold_text,
     identity_warning_codes,
+    lock_graph_scope,
+    resolve_candidate_identity_mapping,
+    resolve_reviewed_source_occurrence,
+    source_occurrence_authority_ref,
+    validate_canonical_identity_target,
 )
 from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
@@ -90,10 +96,17 @@ class Command(BaseCommand):
         raw_candidate_row_count = len(rows)
         deduplicated = {}
         for item in rows:
+            occurrence_ref = source_occurrence_authority_ref(
+                item[5].object_type,
+                item[5].object_name,
+                source_version_id=item[1].version_id,
+                source_chunk_id=item[2].chunk_id,
+                raw_line=item[5].raw_line,
+            )
             key = (
                 item[1].version_id,
                 item[5].predicate,
-                authority_ref(item[5].object_type, item[5].object_name),
+                occurrence_ref,
             )
             deduplicated.setdefault(key, item)
         rows = list(deduplicated.values())
@@ -139,7 +152,16 @@ class Command(BaseCommand):
         coverage_groups = defaultdict(
             lambda: {"objects": set(), "evidence": {}},
         )
+        scopes = sorted({(item[0].tenant_key, item[0].corpus_id) for item in rows})
+        if len(scopes) > 1:
+            raise CommandError("graph_staging_requires_one_tenant_corpus_scope")
         with transaction.atomic(using=alias):
+            for tenant_key, corpus_id in scopes:
+                lock_graph_scope(
+                    tenant_key=tenant_key,
+                    corpus_id=corpus_id,
+                    database_alias=alias,
+                )
             for document, version, chunk, metadata, warnings, extracted in rows:
                 tax_code = str(metadata.get("tax_code") or "").strip()
                 subject_ref = f"tax_code:{tax_code}" if tax_code and len(tax_codes) == 1 else f"ticker:{ticker}"
@@ -172,11 +194,100 @@ class Command(BaseCommand):
                     if extracted.object_type == "person"
                     else GraphEntityType.ORGANIZATION
                 )
-                object_entity, _ = KnowledgeEntity.objects.using(alias).get_or_create(
+                expected_attributes = {**extracted.attributes, "raw_line": extracted.raw_line}
+                valid_from = (
+                    date.fromisoformat(extracted.attributes["valid_from"])
+                    if extracted.attributes.get("valid_from")
+                    else None
+                )
+                valid_to = (
+                    date.fromisoformat(extracted.attributes["valid_to"])
+                    if extracted.attributes.get("valid_to")
+                    else None
+                )
+                object_authority_ref = source_occurrence_authority_ref(
+                    extracted.object_type,
+                    extracted.object_name,
+                    source_version_id=version.version_id,
+                    source_chunk_id=chunk.chunk_id,
+                    raw_line=extracted.raw_line,
+                )
+
+                # Reuse only one exact, already-reviewed source observation.
+                # This keeps legacy Q1 candidates stable without guessing from
+                # a name or silently moving their reviewed endpoint.
+                prior_rows = list(
+                    KnowledgeRelationCandidate.objects.using(alias)
+                    .filter(
+                        tenant_key=document.tenant_key,
+                        corpus_id=document.corpus_id,
+                        subject=subject,
+                        predicate=extracted.predicate,
+                        source_version=version,
+                        source_chunk=chunk,
+                        attributes__raw_line=extracted.raw_line,
+                    )
+                    .select_related("subject", "object", "source_version", "source_chunk")
+                    .order_by("id")
+                )
+                if prior_rows:
+                    if len(prior_rows) != 1:
+                        raise CommandError(
+                            "exact_source_observation_ambiguous: multiple candidates match the same source row"
+                        )
+                    prior = prior_rows[0]
+                    prior_attributes = prior.attributes if isinstance(prior.attributes, dict) else {}
+                    equivalent = (
+                        prior.reporting_period_end == document.period_end
+                        and prior.extraction_method == "deterministic_table"
+                        and prior.extraction_version == DETERMINISTIC_EXTRACTOR_VERSION
+                        and prior_attributes == expected_attributes
+                        and prior.valid_from == valid_from
+                        and prior.valid_to == valid_to
+                        and prior.object.tenant_key == document.tenant_key
+                        and prior.object.corpus_id == document.corpus_id
+                        and prior.object.entity_type == object_type
+                    )
+                    if not equivalent:
+                        raise CommandError(
+                            "exact_source_observation_conflict: source row exists with different assertion data"
+                    )
+                    try:
+                        if prior.object.authority_kind == "source_occurrence":
+                            mapping = resolve_candidate_identity_mapping(prior, database_alias=alias)
+                            if mapping is None and prior.object.authority_ref != object_authority_ref:
+                                raise GraphIdentityResolutionError(
+                                    "exact_source_observation_occurrence_mismatch",
+                                    "candidate is attached to a different source occurrence",
+                                )
+                        else:
+                            if (
+                                prior.object.review_status != GraphReviewStatus.ACCEPTED
+                                or not prior.object.graph_eligible
+                            ):
+                                raise GraphIdentityResolutionError(
+                                    "exact_source_observation_endpoint_unverified",
+                                    "existing canonical endpoint is not reviewed",
+                                )
+                            validate_canonical_identity_target(prior.object, database_alias=alias)
+                            resolve_candidate_identity_mapping(prior, database_alias=alias)
+                    except GraphIdentityResolutionError as exc:
+                        raise CommandError(f"{exc.code}: {exc}") from exc
+                    candidate = prior
+                    coverage_key = (subject.id, extracted.predicate, document.period_end)
+                    coverage_groups[coverage_key]["objects"].add(str(candidate.object_id))
+                    coverage_groups[coverage_key]["evidence"][str(candidate.id)] = {
+                        "candidate_id": str(candidate.id),
+                        "document_version_id": version.version_id,
+                        "chunk_id": chunk.chunk_id,
+                    }
+                    continue
+
+                source_occurrence_entity, _ = KnowledgeEntity.objects.using(alias).get_or_create(
                     tenant_key=document.tenant_key,
                     corpus_id=document.corpus_id,
-                    authority_kind="derived_document_name",
-                    authority_ref=authority_ref(extracted.object_type, extracted.object_name),
+                    authority_kind="source_occurrence",
+                    authority_ref=object_authority_ref,
                     defaults={
                         "entity_type": object_type,
                         "canonical_name": extracted.object_name,
@@ -185,8 +296,20 @@ class Command(BaseCommand):
                         "metadata": {"requires_identity_review": True},
                     },
                 )
+                source_occurrence_entity = (
+                    KnowledgeEntity.objects.using(alias)
+                    .select_for_update()
+                    .get(pk=source_occurrence_entity.pk)
+                )
+                try:
+                    object_entity = resolve_reviewed_source_occurrence(
+                        source_occurrence_entity,
+                        database_alias=alias,
+                    )
+                except GraphIdentityResolutionError as exc:
+                    raise CommandError(f"{exc.code}: {exc}") from exc
                 KnowledgeEntityAlias.objects.using(alias).get_or_create(
-                    entity=object_entity,
+                    entity=source_occurrence_entity,
                     alias_normalized=fold_text(extracted.object_name),
                     language="vi",
                     defaults={
@@ -197,7 +320,7 @@ class Command(BaseCommand):
                     },
                 )
                 mention, _ = KnowledgeEntityMention.objects.using(alias).get_or_create(
-                    entity=object_entity,
+                    entity=source_occurrence_entity,
                     chunk=chunk,
                     raw_text=extracted.object_name,
                     normalized_text=fold_text(extracted.object_name),
@@ -220,16 +343,8 @@ class Command(BaseCommand):
                     defaults={
                         "source_chunk": chunk,
                         "reporting_period_end": document.period_end,
-                        "valid_from": (
-                            date.fromisoformat(extracted.attributes["valid_from"])
-                            if extracted.attributes.get("valid_from")
-                            else None
-                        ),
-                        "valid_to": (
-                            date.fromisoformat(extracted.attributes["valid_to"])
-                            if extracted.attributes.get("valid_to")
-                            else None
-                        ),
+                        "valid_from": valid_from,
+                        "valid_to": valid_to,
                         "known_as_of": metadata.get("official_published_at") or metadata.get("known_as_of"),
                         "attributes": {**extracted.attributes, "raw_line": extracted.raw_line},
                         "extraction_method": "deterministic_table",
@@ -244,7 +359,7 @@ class Command(BaseCommand):
                 created_candidates += int(created)
                 coverage_key = (subject.id, extracted.predicate, document.period_end)
                 coverage_groups[coverage_key]["objects"].add(str(object_entity.id))
-                coverage_groups[coverage_key]["evidence"][chunk.chunk_id] = {
+                coverage_groups[coverage_key]["evidence"][str(candidate.id)] = {
                     "candidate_id": str(candidate.id),
                     "document_version_id": version.version_id,
                     "chunk_id": chunk.chunk_id,
@@ -267,19 +382,30 @@ class Command(BaseCommand):
                 if created:
                     continue
                 extracted_cardinality = len(values["objects"])
-                if coverage.review_status == GraphReviewStatus.ACCEPTED:
-                    if (
-                        coverage.completeness_status != GraphCompletenessStatus.COMPLETE
-                        or coverage.expected_cardinality != extracted_cardinality
-                    ):
-                        raise CommandError(
-                            "reviewed coverage drift detected for "
-                            f"{predicate}/{period_end}: expected "
-                            f"{coverage.expected_cardinality}, extracted {extracted_cardinality}; "
-                            "reconcile and review the relation set before restaging"
+                terminal = (
+                    coverage.review_status in {GraphReviewStatus.ACCEPTED, GraphReviewStatus.REJECTED}
+                    or coverage.completeness_status
+                    in {GraphCompletenessStatus.COMPLETE, GraphCompletenessStatus.REJECTED}
+                )
+                if terminal:
+                    evidence_matches = coverage_evidence_matches(
+                        coverage.evidence,
+                        list(values["evidence"].values()),
+                    )
+                    cardinality_matches = (
+                        coverage.extracted_cardinality == extracted_cardinality
+                        and (
+                            coverage.review_status != GraphReviewStatus.ACCEPTED
+                            or coverage.expected_cardinality == extracted_cardinality
                         )
-                    # A repeated staging run must never downgrade or rewrite a
-                    # terminal completeness decision.
+                    )
+                    if not evidence_matches or not cardinality_matches:
+                        raise CommandError(
+                            "terminal coverage evidence drift detected for "
+                            f"{predicate}/{period_end}; reconcile and review the relation set before restaging"
+                        )
+                    # A repeated stage may verify a terminal receipt, never
+                    # downgrade it or replace its source/version/chunk bindings.
                     continue
                 coverage.extracted_cardinality = extracted_cardinality
                 coverage.expected_cardinality = None

@@ -265,6 +265,12 @@ class ActiveGraphRepository:
                 Q(valid_from__isnull=True) | Q(valid_from__lte=as_of),
                 Q(valid_to__isnull=True) | Q(valid_to__gte=as_of),
             )
+            if reporting_period_end is None:
+                # This is business-date filtering; unknown valid_from needs period evidence.
+                relations = relations.filter(
+                    Q(valid_from__lte=as_of)
+                    | Q(valid_from__isnull=True, reporting_period_end__lte=as_of)
+                )
         if reporting_period_end is not None:
             relations = relations.filter(reporting_period_end=reporting_period_end)
         admitted = []

@@ -9,7 +9,10 @@ from django.utils import timezone
 from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
     KnowledgeDocumentVersion,
+    KnowledgeRelation,
+    KnowledgeRelationCandidate,
     KnowledgeRelationCorrection,
+    KnowledgeRelationEvidence,
 )
 
 
@@ -34,48 +37,79 @@ def reconcile_graph_source_version(
     reconciled_at: datetime | None = None,
 ) -> GraphSourceReconciliationResult:
     alias = database_alias or knowledge_database_alias()
-    version = (
-        KnowledgeDocumentVersion.objects.using(alias)
-        .prefetch_related("chunks", "graph_relation_candidates__published_relations__evidence")
-        .get(version_id=version_id)
-    )
-    source_answer_eligible = bool(
-        version.is_active
-        and version.lifecycle == "published"
-        and version.answer_acceptance == "accepted"
-        and version.chunks.filter(searchable=True).exists()
-    )
-    candidates = version.graph_relation_candidates.filter(graph_eligible=True)
-    relations = []
-    evidence = []
-    for candidate in version.graph_relation_candidates.all():
-        for relation in candidate.published_relations.filter(tombstoned_at__isnull=True):
-            relations.append(relation)
-            evidence.extend(item for item in relation.evidence.all() if not item.revocation_ref)
-    if source_answer_eligible:
-        return GraphSourceReconciliationResult(
-            version_id=version_id,
-            source_answer_eligible=True,
-            candidates_ineligible=0,
-            corrections_appended=0,
-            relations_tombstoned=0,
-            evidence_revoked=0,
-            dry_run=not apply,
-        )
-    candidate_count = candidates.count()
-    if not apply:
-        return GraphSourceReconciliationResult(
-            version_id=version_id,
-            source_answer_eligible=False,
-            candidates_ineligible=candidate_count,
-            corrections_appended=candidate_count,
-            relations_tombstoned=len(relations),
-            evidence_revoked=len(evidence),
-            dry_run=True,
-        )
-    timestamp = reconciled_at or timezone.now()
-    revocation_ref = f"source-version:{version_id}:{reason}"
+    # Resolve the immutable scope first, then serialize and take every mutable
+    # snapshot inside that scope's transaction. This closes the gap where a
+    # release or review could commit between the reconciliation read and write.
+    scope = KnowledgeDocumentVersion.objects.using(alias).values(
+        "document__tenant_key",
+        "document__corpus_id",
+    ).get(version_id=version_id)
     with transaction.atomic(using=alias):
+        from ai_knowledge.application.graph_staging import lock_graph_scope
+
+        lock_graph_scope(
+            tenant_key=scope["document__tenant_key"],
+            corpus_id=scope["document__corpus_id"],
+            database_alias=alias,
+        )
+        version = (
+            KnowledgeDocumentVersion.objects.using(alias)
+            .select_for_update()
+            .get(version_id=version_id)
+        )
+        source_answer_eligible = bool(
+            version.is_active
+            and version.lifecycle == "published"
+            and version.answer_acceptance == "accepted"
+            and version.chunks.filter(searchable=True).exists()
+        )
+        if source_answer_eligible:
+            return GraphSourceReconciliationResult(
+                version_id=version_id,
+                source_answer_eligible=True,
+                candidates_ineligible=0,
+                corrections_appended=0,
+                relations_tombstoned=0,
+                evidence_revoked=0,
+                dry_run=not apply,
+            )
+
+        all_candidates = list(
+            KnowledgeRelationCandidate.objects.using(alias)
+            .filter(source_version=version)
+            .select_for_update()
+            .order_by("id")
+        )
+        candidates = [candidate for candidate in all_candidates if candidate.graph_eligible]
+        eligible_candidate_ids = [candidate.id for candidate in candidates]
+        candidate_ids = [candidate.id for candidate in all_candidates]
+        relations = list(
+            KnowledgeRelation.objects.using(alias)
+            .filter(source_candidate_id__in=candidate_ids, tombstoned_at__isnull=True)
+            .select_for_update()
+            .order_by("id")
+        )
+        relation_ids = [relation.id for relation in relations]
+        evidence = list(
+            KnowledgeRelationEvidence.objects.using(alias)
+            .filter(relation_id__in=relation_ids, revocation_ref="")
+            .select_for_update()
+            .order_by("id")
+        )
+        candidate_count = len(candidates)
+        if not apply:
+            return GraphSourceReconciliationResult(
+                version_id=version_id,
+                source_answer_eligible=False,
+                candidates_ineligible=candidate_count,
+                corrections_appended=candidate_count,
+                relations_tombstoned=len(relations),
+                evidence_revoked=len(evidence),
+                dry_run=True,
+            )
+
+        timestamp = reconciled_at or timezone.now()
+        revocation_ref = f"source-version:{version_id}:{reason}"
         corrections = [
             KnowledgeRelationCorrection(
                 candidate=candidate,
@@ -88,9 +122,8 @@ def reconcile_graph_source_version(
             for candidate in candidates
         ]
         KnowledgeRelationCorrection.objects.using(alias).bulk_create(corrections)
-        candidates.update(
-            graph_eligible=False,
-            ineligibility_code="source_revoked_or_superseded",
+        KnowledgeRelationCandidate.objects.using(alias).filter(pk__in=eligible_candidate_ids).update(
+            graph_eligible=False, ineligibility_code="source_revoked_or_superseded"
         )
         for relation in relations:
             relation.tombstoned_at = timestamp
@@ -98,12 +131,12 @@ def reconcile_graph_source_version(
         for item in evidence:
             item.revocation_ref = revocation_ref
             item.save(using=alias, update_fields=["revocation_ref"])
-    return GraphSourceReconciliationResult(
-        version_id=version_id,
-        source_answer_eligible=False,
-        candidates_ineligible=candidate_count,
-        corrections_appended=len(corrections),
-        relations_tombstoned=len(relations),
-        evidence_revoked=len(evidence),
-        dry_run=False,
-    )
+        return GraphSourceReconciliationResult(
+            version_id=version_id,
+            source_answer_eligible=False,
+            candidates_ineligible=candidate_count,
+            corrections_appended=len(corrections),
+            relations_tombstoned=len(relations),
+            evidence_revoked=len(evidence),
+            dry_run=False,
+        )

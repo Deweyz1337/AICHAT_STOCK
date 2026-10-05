@@ -10,7 +10,12 @@ from typing import Any
 from django.db import transaction
 from django.utils.dateparse import parse_datetime
 
-from ai_knowledge.application.graph_staging import graph_candidate_eligibility
+from ai_knowledge.application.graph_staging import (
+    GraphIdentityResolutionError,
+    graph_candidate_eligibility,
+    lock_graph_scope,
+    resolve_candidate_identity_mapping,
+)
 from ai_knowledge.models import (
     GraphCompletenessStatus,
     GraphReviewStatus,
@@ -47,6 +52,7 @@ def load_review_artifact(
     decision: str,
     reviewer_id: str,
     reason: str,
+    canonical_entity_id: str | None = None,
 ) -> LoadedReviewArtifact:
     resolved = path.resolve()
     if not resolved.is_file():
@@ -76,6 +82,33 @@ def load_review_artifact(
         raise GraphGateReviewError(
             "artifact_mismatch",
             json.dumps(mismatches, ensure_ascii=False, sort_keys=True),
+        )
+    actual_canonical_id = payload.get("canonical_entity_id")
+    if canonical_entity_id is None and actual_canonical_id is not None:
+        raise GraphGateReviewError(
+            "artifact_canonical_target_unexpected",
+            "canonical_entity_id is only valid when the identity review command names that target",
+        )
+    if canonical_entity_id is not None:
+        if gate != "identity" or decision != GraphReviewStatus.ACCEPTED:
+            raise GraphGateReviewError(
+                "artifact_canonical_target_invalid_gate",
+                "canonical entity mapping is only valid for an accepted identity review",
+            )
+        if actual_canonical_id != canonical_entity_id:
+            raise GraphGateReviewError(
+                "artifact_canonical_target_mismatch",
+                f"expected canonical_entity_id={canonical_entity_id!r}, got {actual_canonical_id!r}",
+            )
+        if canonical_entity_id == target_id:
+            raise GraphGateReviewError(
+                "artifact_canonical_target_self_reference",
+                "source occurrence cannot map to itself",
+            )
+    elif "canonical_entity_id" in payload:
+        raise GraphGateReviewError(
+            "artifact_canonical_target_invalid",
+            "canonical_entity_id must be a non-empty string",
         )
     evidence = payload.get("evidence_artifacts")
     if not isinstance(evidence, list) or not evidence or not all(isinstance(item, str) and item for item in evidence):
@@ -109,7 +142,14 @@ def refresh_candidate_gate_state(candidate: KnowledgeRelationCandidate, *, datab
         if rights and rights.decision == GraphReviewStatus.ACCEPTED
         else "rights-pending"
     )
-    if temporal is None:
+    identity_error = None
+    try:
+        resolve_candidate_identity_mapping(candidate, database_alias=database_alias)
+    except GraphIdentityResolutionError as exc:
+        identity_error = exc
+    if identity_error is not None:
+        eligible, code = False, identity_error.code
+    elif temporal is None:
         eligible, code = False, "temporal_gate_pending"
     elif temporal.decision != GraphReviewStatus.ACCEPTED:
         eligible, code = False, "temporal_gate_rejected"
@@ -162,6 +202,20 @@ class SourceGateReviewService:
         database_alias: str,
     ) -> KnowledgeGraphSourceGateDecision:
         with transaction.atomic(using=database_alias):
+            try:
+                scope = (
+                    KnowledgeDocumentVersion.objects.using(database_alias)
+                    .select_related("document")
+                    .only("version_id", "document__tenant_key", "document__corpus_id")
+                    .get(version_id=version_id)
+                )
+            except KnowledgeDocumentVersion.DoesNotExist as exc:
+                raise GraphGateReviewError("version_not_found", version_id) from exc
+            lock_graph_scope(
+                tenant_key=scope.document.tenant_key,
+                corpus_id=scope.document.corpus_id,
+                database_alias=database_alias,
+            )
             return self._decide(
                 version_id=version_id,
                 gate=gate,
@@ -198,7 +252,12 @@ class SourceGateReviewService:
             reason=reason,
         )
         try:
-            version = KnowledgeDocumentVersion.objects.using(database_alias).select_for_update().get(version_id=version_id)
+            version = (
+                KnowledgeDocumentVersion.objects.using(database_alias)
+                .select_for_update(of=("self",))
+                .select_related("document")
+                .get(version_id=version_id)
+            )
         except KnowledgeDocumentVersion.DoesNotExist as exc:
             raise GraphGateReviewError("version_not_found", version_id) from exc
         known_as_of: datetime | None = None
@@ -241,6 +300,19 @@ class CoverageReviewService:
         database_alias: str,
     ) -> KnowledgeRelationSetReviewDecision:
         with transaction.atomic(using=database_alias):
+            try:
+                scope = (
+                    KnowledgeRelationSetCoverage.objects.using(database_alias)
+                    .only("tenant_key", "corpus_id")
+                    .get(pk=coverage_id)
+                )
+            except KnowledgeRelationSetCoverage.DoesNotExist as exc:
+                raise GraphGateReviewError("coverage_not_found", coverage_id) from exc
+            lock_graph_scope(
+                tenant_key=scope.tenant_key,
+                corpus_id=scope.corpus_id,
+                database_alias=database_alias,
+            )
             return self._decide(
                 coverage_id=coverage_id,
                 decision=decision,
@@ -273,7 +345,11 @@ class CoverageReviewService:
             reason=reason,
         )
         try:
-            coverage = KnowledgeRelationSetCoverage.objects.using(database_alias).select_for_update().get(pk=coverage_id)
+            coverage = (
+                KnowledgeRelationSetCoverage.objects.using(database_alias)
+                .select_for_update(of=("self",))
+                .get(pk=coverage_id)
+            )
         except (KnowledgeRelationSetCoverage.DoesNotExist, ValueError) as exc:
             raise GraphGateReviewError("coverage_not_found", coverage_id) from exc
         expected = artifact.payload.get("expected_cardinality")

@@ -7,7 +7,7 @@ from operator import or_
 
 from django.contrib.postgres.search import SearchQuery, SearchRank
 from django.db import connections
-from django.db.models import F, QuerySet, Value
+from django.db.models import F, Q, QuerySet, Value
 from django.db.models.functions import Cast
 from django.db.models import FloatField
 from pgvector.django import CosineDistance
@@ -26,6 +26,7 @@ from ai_knowledge.models import (
 
 
 MAX_LEXICAL_QUERY_TERMS = 64
+MAX_REQUIRED_TEXT_ANCHORS = 8
 
 
 def source_versions_within_cutoff(*, tenant_key, corpus_id, cutoff, database_alias=None, ticker=None, version_ids=None):
@@ -91,6 +92,33 @@ def recall_search_query(value: str) -> SearchQuery | None:
         (
             SearchQuery(term, config="simple", search_type="plain")
             for term in terms
+        ),
+    )
+
+
+def required_text_anchor_query(values) -> SearchQuery | None:
+    """Build a bounded OR of exact source-text phrases.
+
+    Normal retrieval intentionally uses OR token recall.  Relation discovery
+    has a stronger source predicate: a lender alias must occur as a contiguous
+    phrase before an item is eligible for either hybrid channel.  Keep this
+    helper separate so ordinary callers retain their existing recall policy.
+    """
+
+    anchors = tuple(
+        dict.fromkeys(
+            str(value).strip()
+            for value in tuple(values or ())[:MAX_REQUIRED_TEXT_ANCHORS]
+            if str(value).strip()
+        )
+    )
+    if not anchors:
+        return None
+    return reduce(
+        or_,
+        (
+            SearchQuery(anchor, config="simple", search_type="phrase")
+            for anchor in anchors
         ),
     )
 
@@ -258,6 +286,14 @@ class DjangoKnowledgeSearchRepository:
             queryset = queryset.filter(version__answer_acceptance=AcceptanceStatus.ACCEPTED)
         if filters.ticker:
             queryset = queryset.filter(version__document__ticker=filters.ticker.upper())
+        if filters.excluded_tickers:
+            excluded = tuple(
+                str(ticker).strip().upper()
+                for ticker in filters.excluded_tickers
+                if str(ticker).strip()
+            )
+            if excluded:
+                queryset = queryset.exclude(version__document__ticker__in=excluded)
         if filters.period_end:
             queryset = queryset.filter(version__document__period_end=filters.period_end)
         if filters.period_end_from:
@@ -280,6 +316,19 @@ class DjangoKnowledgeSearchRepository:
                 ticker=filters.ticker, cutoff=filters.knowledge_as_of,
                 database_alias=alias,
             ))
+        if filters.required_text_anchors:
+            if connections[alias].vendor == "postgresql":
+                anchor_query = required_text_anchor_query(filters.required_text_anchors)
+                if anchor_query is not None:
+                    queryset = queryset.filter(search_vector=anchor_query)
+            else:
+                anchor_predicates = tuple(
+                    Q(content__icontains=str(anchor))
+                    for anchor in tuple(filters.required_text_anchors)[:MAX_REQUIRED_TEXT_ANCHORS]
+                    if str(anchor).strip()
+                )
+                if anchor_predicates:
+                    queryset = queryset.filter(reduce(or_, anchor_predicates))
         if filters.latest_period_only:
             latest_period = queryset.order_by("-version__document__period_end").values_list(
                 "version__document__period_end", flat=True,
@@ -345,15 +394,40 @@ class DjangoKnowledgeVectorSearchRepository:
             filters,
             database_alias=self.database_alias,
         ).values("chunk_id")
-        entries = (
-            KnowledgeChunkEmbedding.objects.using(self.database_alias).select_related("chunk__version__document")
+        # Keep the exact distance semantics, but do not carry a 1024-element
+        # vector or joined source rows through the full-corpus distance sort.
+        # The first phase returns only the bounded ordered identifiers and
+        # distances.  The second phase hydrates those identifiers with the
+        # same admitted chunk/version/document rows used by lexical search.
+        # This is intentionally a two-phase exact scan, not an ANN shortcut;
+        # ACL, corpus and acceptance filters remain in ``eligible_chunks``.
+        ranked_entries = (
+            KnowledgeChunkEmbedding.objects.using(self.database_alias)
             .filter(index=index, chunk_id__in=eligible_chunks)
             .annotate(distance=CosineDistance("embedding", query_embedding))
-            .order_by("distance", "chunk_id")[:bounded_limit]
+            .order_by("distance", "chunk_id")
+            .values("chunk_id", "distance")[:bounded_limit]
         )
+        ranked = tuple(
+            (str(row["chunk_id"]), float(row["distance"]))
+            for row in ranked_entries
+        )
+        if not ranked:
+            return ()
+        chunk_rows = DjangoKnowledgeSearchRepository._eligible_queryset(
+            filters,
+            database_alias=self.database_alias,
+        ).filter(
+            chunk_id__in=tuple(chunk_id for chunk_id, _distance in ranked),
+        )
+        chunks_by_id = {str(chunk.chunk_id): chunk for chunk in chunk_rows}
         results: list[RetrievedChunk] = []
-        for entry in entries:
-            chunk = entry.chunk
-            chunk.rank = 1.0 - float(entry.distance)
+        for chunk_id, distance in ranked:
+            chunk = chunks_by_id.get(chunk_id)
+            if chunk is None:
+                # The corpus is immutable while published, but a concurrent
+                # lifecycle change must not invent an unhydrated source row.
+                continue
+            chunk.rank = 1.0 - distance
             results.append(DjangoKnowledgeSearchRepository._to_result(chunk))
         return tuple(results)

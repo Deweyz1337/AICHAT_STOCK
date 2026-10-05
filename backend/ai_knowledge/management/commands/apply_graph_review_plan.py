@@ -13,8 +13,11 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from jsonschema import Draft202012Validator, FormatChecker
 
+from ai_knowledge.application.graph_staging import lock_graph_scope
 from ai_knowledge.db_router import knowledge_database_alias
 from ai_knowledge.models import (
+    GraphCompletenessStatus,
+    GraphReviewStatus,
     KnowledgeDocumentVersion,
     KnowledgeEntityReviewDecision,
     KnowledgeGraphSourceGateDecision,
@@ -81,18 +84,22 @@ class Command(BaseCommand):
             raise CommandError(f"review plan schema validation failed: {details}")
 
         alias = knowledge_database_alias()
-        reviews, summary = self._resolve(plan=plan, database_alias=alias)
         artifact_dir = (
             options["artifact_dir"].resolve()
             if options["artifact_dir"]
             else plan_path.parent / f"{plan_path.stem}.artifacts"
         )
-        materialized = self._materialize(reviews=reviews, artifact_dir=artifact_dir)
-
         applied = 0
         skipped = 0
         if options["apply"]:
             with transaction.atomic(using=alias):
+                lock_graph_scope(
+                    tenant_key=plan["tenant_key"],
+                    corpus_id=plan["corpus_id"],
+                    database_alias=alias,
+                )
+                reviews, summary = self._resolve(plan=plan, database_alias=alias)
+                materialized = self._materialize(reviews=reviews, artifact_dir=artifact_dir)
                 for review, artifact_path, artifact_sha256 in materialized:
                     if self._already_applied(
                         review=review,
@@ -103,6 +110,9 @@ class Command(BaseCommand):
                         continue
                     self._apply_one(review=review, artifact_path=artifact_path)
                     applied += 1
+        else:
+            reviews, summary = self._resolve(plan=plan, database_alias=alias)
+            materialized = self._materialize(reviews=reviews, artifact_dir=artifact_dir)
 
         result = {
             "schema": "ai-knowledge-graph-review-plan-result/v1",
@@ -296,8 +306,7 @@ class Command(BaseCommand):
 
     @staticmethod
     def _materialize(*, reviews: list[dict], artifact_dir: Path):
-        artifact_dir.mkdir(parents=True, exist_ok=True)
-        materialized = []
+        planned = []
         for index, review in enumerate(reviews, start=1):
             artifact_payload = {
                 key: value
@@ -307,9 +316,35 @@ class Command(BaseCommand):
             raw = _canonical_json(artifact_payload)
             name = f"{index:03d}-{review['gate']}-{_safe_name(review['target_id'])}.json"
             path = artifact_dir / name
-            path.write_bytes(raw)
-            materialized.append((review, path.resolve(), hashlib.sha256(raw).hexdigest()))
-        return materialized
+            planned.append((review, path.resolve(), raw, hashlib.sha256(raw).hexdigest()))
+
+        # Artifact names are part of the review receipt. Never overwrite a
+        # prior proof when a revised plan resolves to the same gate/target.
+        # Inspect every destination before creating any new files so a later
+        # collision cannot leave a partially replaced review bundle.
+        pending_writes = []
+        for review, path, raw, digest in planned:
+            if not path.exists():
+                pending_writes.append((review, path, raw, digest))
+                continue
+            if not path.is_file() or path.read_bytes() != raw:
+                raise CommandError(
+                    f"review artifact path is immutable and already contains different bytes: {path}"
+                )
+
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        for review, path, raw, digest in pending_writes:
+            try:
+                with path.open("xb") as artifact_file:
+                    artifact_file.write(raw)
+            except FileExistsError:
+                # Another writer may have materialized the same plan between
+                # preflight and create. Reuse only identical bytes.
+                if not path.is_file() or path.read_bytes() != raw:
+                    raise CommandError(
+                        f"review artifact path is immutable and already contains different bytes: {path}"
+                    )
+        return [(review, path, digest) for review, path, _raw, digest in planned]
 
     @staticmethod
     def _already_applied(*, review: dict, artifact_sha256: str, database_alias: str) -> bool:
@@ -336,11 +371,57 @@ class Command(BaseCommand):
             ),
         }
         model, filters = lookups[review["gate"]]
-        return model.objects.using(database_alias).filter(
-            **filters,
+        decisions = model.objects.using(database_alias).filter(**filters)
+        latest = decisions.order_by("-created_at", "-id").first()
+        exact_decision = (
+            latest is not None
+            and latest.decision == review["decision"]
+            and latest.artifact_sha256 == artifact_sha256
+        )
+        if exact_decision:
+            state_matches = True
+            if review["gate"] == "identity":
+                entity = latest.entity
+                state_matches = (
+                    entity.review_status == review["decision"]
+                    and entity.graph_eligible == (review["decision"] == GraphReviewStatus.ACCEPTED)
+                    and (latest.metadata or {}).get("entity_graph_eligible_after_decision") == entity.graph_eligible
+                )
+            elif review["gate"] == "relation":
+                candidate = latest.candidate
+                state_matches = candidate.review_status == review["decision"]
+            elif review["gate"] == "completeness":
+                coverage = latest.coverage
+                expected_status = (
+                    GraphCompletenessStatus.COMPLETE
+                    if review["decision"] == GraphReviewStatus.ACCEPTED
+                    else GraphCompletenessStatus.REJECTED
+                )
+                state_matches = (
+                    coverage.review_status == review["decision"]
+                    and coverage.completeness_status == expected_status
+                    and (
+                        review["decision"] != GraphReviewStatus.ACCEPTED
+                        or coverage.expected_cardinality == coverage.extracted_cardinality
+                    )
+                )
+            if not state_matches:
+                raise CommandError(
+                    f"latest {review['gate']} review artifact no longer matches current target state: "
+                    f"{review['target_id']}"
+                )
+            return True
+
+        historical_match = decisions.filter(
             decision=review["decision"],
             artifact_sha256=artifact_sha256,
         ).exists()
+        if historical_match:
+            raise CommandError(
+                f"stale {review['gate']} review artifact was superseded by a later decision: "
+                f"{review['target_id']}"
+            )
+        return False
 
     @staticmethod
     def _apply_one(*, review: dict, artifact_path: Path) -> None:

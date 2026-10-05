@@ -34,6 +34,7 @@ _REFERENCE_COLUMN_RE = re.compile(
     r"\b(?:stt|so thu tu|ma so|ma chi tieu|thuyet minh|note|reference|ref)\b"
 )
 _NUMERIC_SURFACE_RE = re.compile(r"^\(?[-+]?\d[\d.,\s%]*\)?$")
+_ACCOUNT_CODE_RE = re.compile(r"^(?:\d{1,4}|[ivxlcdm]{1,6})$", re.IGNORECASE)
 
 _MEASURE_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("accumulated_depreciation", ("hao mon luy ke", "khau hao luy ke")),
@@ -151,6 +152,32 @@ def _stub_column_count(data_rows: tuple[tuple[str, ...], ...], column_paths: tup
         if index and _fold(" ".join(path)) in {"chi tieu", "noi dung", "item", "items", "description"}:
             if all(_is_reference_column(prior) for prior in column_paths[:index]):
                 return index + 1
+    # Some bank income statements omit the first two header cells, then label
+    # the next column "Thuyết minh". In that layout a numeric/Roman row code
+    # precedes the unlabeled textual description; the note-reference column
+    # proves that both leading data columns are row labels.
+    for reference_index, path in enumerate(column_paths):
+        if reference_index < 2 or not _is_reference_column(path):
+            continue
+        if any(column_paths[:reference_index]):
+            continue
+        if reference_index != 2:
+            continue
+        code_values = tuple(row[0].strip() for row in data_rows if row[0].strip())
+        description_values = tuple(row[1].strip() for row in data_rows if row[1].strip())
+        reference_values = tuple(
+            row[reference_index].strip()
+            for row in data_rows
+            if row[reference_index].strip()
+        )
+        if (
+            code_values
+            and description_values
+            and all(_ACCOUNT_CODE_RE.fullmatch(_fold(value)) for value in code_values)
+            and all(not _looks_numeric(value) for value in description_values)
+            and all(_looks_numeric(value) for value in reference_values)
+        ):
+            return reference_index + 1
     width = len(data_rows[0]) if data_rows else 0
     count = 0
     for column_index in range(width):
@@ -208,61 +235,158 @@ def infer_measure(path: tuple[str, ...], table_family: str) -> str:
     return "value"
 
 
-def _path_date(path: tuple[str, ...]) -> str:
+def _path_dates(path: tuple[str, ...]) -> tuple[str, ...]:
     joined = " ".join(path)
-    match = re.search(
-        r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)",
-        joined,
+    folded = _fold(joined)
+    matches: list[tuple[int, str]] = []
+    for expression, candidate in (
+        (
+            re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)"),
+            joined,
+        ),
+        (
+            re.compile(r"\bngay\s+(\d{1,2})\s+thang\s+(\d{1,2})\s+nam\s+(20\d{2})\b"),
+            folded,
+        ),
+    ):
+        for match in expression.finditer(candidate):
+            try:
+                parsed = date(
+                    int(match.group(3)),
+                    int(match.group(2)),
+                    int(match.group(1)),
+                ).isoformat()
+            except ValueError:
+                continue
+            matches.append((match.start(), parsed))
+    # A date can be repeated at nested header levels without making the period
+    # ambiguous. Keep the first occurrence of each distinct date.
+    return tuple(dict.fromkeys(value for _, value in sorted(matches)))
+
+
+def _explicit_date_range(path: tuple[str, ...]) -> bool:
+    folded = _fold(" ".join(path))
+    return bool(
+        re.search(r"\btu\b.*\bden\b", folded)
+        or re.search(r"\bfrom\b.*\bto\b", folded)
     )
-    if not match:
-        match = re.search(
-            r"\bngay\s+(\d{1,2})\s+thang\s+(\d{1,2})\s+nam\s+(20\d{2})\b",
-            _fold(joined),
+
+
+def _path_date(path: tuple[str, ...]) -> str:
+    dates = _path_dates(path)
+    if len(dates) == 1:
+        return dates[0]
+    if len(dates) == 2 and dates[0] <= dates[1] and _explicit_date_range(path):
+        return dates[-1]
+    return ""
+
+
+def _quarter_numbers(folded: str) -> set[int]:
+    roman = {"i": 1, "ii": 2, "iii": 3, "iv": 4}
+    return {
+        roman.get(value, int(value) if value.isdigit() else 0)
+        for value in re.findall(r"\b(?:quy\s*|quarter\s*|q)(iv|iii|ii|i|[1-4])\b", folded)
+    } - {0}
+
+
+def _year_to_date_months(folded: str) -> set[int]:
+    if not re.search(
+        r"\b(?:luy ke|ytd|year to date|from the start of the year|"
+        r"tu dau nam|dau nam den)\b",
+        folded,
+    ):
+        return set()
+    month_words = {"ba": 3, "sau": 6, "chin": 9, "muoi hai": 12}
+    values: set[int] = set()
+    for match in re.finditer(r"\b(?P<count>12|9|6|3|muoi hai|chin|sau|ba)\s+thang\b", folded):
+        count = match.group("count")
+        values.add(int(count) if count.isdigit() else month_words[count])
+    return values
+
+
+def _is_duration_path(path: tuple[str, ...]) -> bool:
+    folded = _fold(" ".join(path))
+    return bool(
+        _quarter_numbers(folded)
+        or re.search(r"\b(?:luy ke|ytd|year to date)\b", folded)
+        or re.search(r"\b(?:sau thang|six months|ky .* thang .* ket thuc)\b", folded)
+        or _explicit_date_range(path)
+    )
+
+
+def _has_temporal_column_evidence(path: tuple[str, ...]) -> bool:
+    folded = _fold(" ".join(path))
+    return bool(
+        _path_dates(path)
+        or re.search(
+            r"\b(?:20\d{2}|nam nay|nam truoc|current year|previous year|prior year|"
+            r"quy\s*(?:i{1,3}|iv|[1-4])|quarter\s*(?:i{1,3}|iv|[1-4])|q[1-4]|"
+            r"luy ke|ytd|year to date|sau thang|six months|ky nay|ky truoc|"
+            r"current period|previous period)\b",
+            folded,
         )
-    if not match:
-        return ""
-    try:
-        return date(
-            int(match.group(3)),
-            int(match.group(2)),
-            int(match.group(1)),
-        ).isoformat()
-    except ValueError:
-        return ""
+    )
+
+
+def _is_point_in_time_row(path: tuple[str, ...]) -> bool:
+    folded = _fold(" ".join(path))
+    return bool(
+        re.search(
+            r"\b(?:so du|so cuoi ky|so dau ky|so cuoi nam|so dau nam|tai ngay|as at|balance)\b",
+            folded,
+        )
+    )
 
 
 def infer_position(
     path: tuple[str, ...],
     report_period: str = "",
+    *,
+    period_path: tuple[str, ...] | None = None,
+    position_path: tuple[str, ...] | None = None,
 ) -> str:
     folded = _fold(" ".join(path))
-    if any(
-        value in folded
-        for value in (
-            "so cuoi ky",
-            "cuoi ky",
-            "cuoi nam",
-            "ky nay",
-            "current period",
-        )
-    ):
+    period_path = path if period_path is None else period_path
+    period_folded = _fold(" ".join(period_path))
+    position_path = path if position_path is None else position_path
+    closing_terms = ("so cuoi ky", "so cuoi nam", "closing balance", "ending balance")
+    opening_terms = ("so dau ky", "so dau nam", "opening balance", "beginning balance")
+    if any(value in period_folded for value in closing_terms):
         return "closing"
-    if any(
-        value in folded
-        for value in (
-            "so dau ky",
-            "dau ky",
-            "dau nam",
-            "ky truoc",
-            "previous period",
-        )
-    ):
+    if any(value in period_folded for value in opening_terms):
         return "opening"
-    explicit_period = _path_date(path)
+    duration = _is_duration_path(period_path)
+    if not duration and any(value in folded for value in closing_terms):
+        return "closing"
+    if not duration and any(value in folded for value in opening_terms):
+        return "opening"
+    # A named quarter, YTD interval, six-month period, or explicit start/end
+    # range is a duration. Its end date identifies the flow period but does
+    # not make it an opening or closing balance position. Duration proof comes
+    # from the column axis, not an incidental row label such as accumulated
+    # depreciation.
+    if duration:
+        return ""
+    if any(value in folded for value in ("cuoi ky", "cuoi nam", "ky nay", "current period")):
+        return "closing"
+    if any(value in folded for value in ("dau ky", "dau nam", "ky truoc", "previous period")):
+        return "opening"
+    explicit_period = _path_date(period_path)
     if explicit_period and report_period:
         if explicit_period == report_period:
             return "closing"
         if explicit_period < report_period:
+            return "opening"
+    row_period = _path_date(position_path)
+    if (
+        row_period
+        and report_period
+        and not _has_temporal_column_evidence(period_path)
+        and _is_point_in_time_row(position_path)
+    ):
+        if row_period == report_period:
+            return "closing"
+        if row_period < report_period:
             return "opening"
     return ""
 
@@ -271,17 +395,27 @@ def infer_period(
     path: tuple[str, ...],
     report_period: str,
     position: str,
+    *,
+    position_path: tuple[str, ...] | None = None,
 ) -> str:
     from ai_knowledge.application.source_temporal import explicit_quarter_period
 
-    explicit_period = _path_date(path)
-    if explicit_period:
-        return explicit_period
+    explicit_dates = _path_dates(path)
+    if len(explicit_dates) == 1:
+        return explicit_dates[0]
+    if len(explicit_dates) > 1:
+        if len(explicit_dates) == 2 and explicit_dates[0] <= explicit_dates[1] and _explicit_date_range(path):
+            return explicit_dates[-1]
+        return ""
+
     folded = _fold(" ".join(path))
     # Comparative duration columns refer to the same reporting interval one
     # year earlier, not to an opening balance or the current reporting date.
     previous_year = bool(re.search(r"\b(?:nam truoc|previous year|prior year)\b", folded))
     current_year = bool(re.search(r"\b(?:nam nay|current year)\b", folded))
+    explicit_years = {int(value) for value in re.findall(r"\b20\d{2}\b", folded)}
+    quarters = _quarter_numbers(folded)
+    ytd_months = _year_to_date_months(folded)
     if previous_year or current_year:
         if previous_year and current_year:
             return ""
@@ -290,19 +424,68 @@ def infer_period(
         except ValueError:
             return ""
         year = anchor.year - int(previous_year)
-        explicit_years = {int(value) for value in re.findall(r"\b20\d{2}\b", folded)}
         if explicit_years and explicit_years != {year}:
             return ""
-        quarters = {int(value) for value in re.findall(r"\b(?:quy\s*|quarter\s*|q)([1-4])\b", folded)}
-        if len(quarters) > 1:
+        if len(quarters) > 1 or len(ytd_months) > 1:
             return ""
-        month = next(iter(quarters)) * 3 if quarters else anchor.month
-        day = monthrange(year, month)[1] if quarters else min(anchor.day, monthrange(year, month)[1])
+        quarter_month = next(iter(quarters)) * 3 if quarters else None
+        ytd_month = next(iter(ytd_months)) if ytd_months else None
+        if quarter_month and ytd_month and quarter_month != ytd_month:
+            return ""
+        month = quarter_month or ytd_month or anchor.month
+        day = (
+            monthrange(year, month)[1]
+            if quarter_month or ytd_month
+            else min(anchor.day, monthrange(year, month)[1])
+        )
         return date(year, month, day).isoformat()
+
+    # An explicit comparative year is usable only with a clear quarter,
+    # calendar-YTD month, or same-year report anchor. A bare three-month
+    # duration does not identify which quarter it covers.
+    if len(explicit_years) > 1 or len(quarters) > 1 or len(ytd_months) > 1:
+        return ""
+    if explicit_years:
+        year = next(iter(explicit_years))
+        quarter_month = next(iter(quarters)) * 3 if quarters else None
+        ytd_month = next(iter(ytd_months)) if ytd_months else None
+        if quarter_month and ytd_month and quarter_month != ytd_month:
+            return ""
+        month = quarter_month or ytd_month
+        if month is not None:
+            return date(year, month, monthrange(year, month)[1]).isoformat()
+        try:
+            anchor = date.fromisoformat(report_period)
+        except ValueError:
+            return ""
+        return report_period if anchor.year == year else ""
+
     stated_quarter = explicit_quarter_period(path)
     if stated_quarter:
         return stated_quarter.isoformat()
-    if position == "opening" and "dau nam" in folded and report_period:
+
+    if ytd_months:
+        try:
+            anchor = date.fromisoformat(report_period)
+        except ValueError:
+            return ""
+        month = next(iter(ytd_months))
+        return (
+            date(anchor.year, month, monthrange(anchor.year, month)[1]).isoformat()
+            if anchor.month == month
+            else ""
+        )
+
+    position_context = position_path if position_path is not None else path
+    if (
+        position in {"opening", "closing"}
+        and not _has_temporal_column_evidence(path)
+        and _is_point_in_time_row(position_context)
+        and _path_date(position_context)
+    ):
+        return _path_date(position_context)
+    opening_context = _fold(" ".join(position_context))
+    if position == "opening" and "dau nam" in opening_context and report_period:
         try:
             return date.fromisoformat(report_period).replace(
                 month=1,
@@ -509,11 +692,17 @@ class CanonicalFinancialTableParserV2:
                 ):
                     validation_issues.append(f"unresolved_unit:{cell_id}")
                 coordinate_path = (*row_path, *path)
-                position = infer_position(coordinate_path, report_period)
-                period = infer_period(
+                position = infer_position(
                     coordinate_path,
                     report_period,
+                    period_path=path,
+                    position_path=row_path,
+                )
+                period = infer_period(
+                    path,
+                    report_period,
                     position,
+                    position_path=row_path,
                 )
                 cells.append(
                     TypedFinancialCell(

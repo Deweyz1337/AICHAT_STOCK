@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.test import TestCase
 
 from ai_knowledge.models import (
@@ -189,4 +190,82 @@ class GraphReviewPlanCommandTests(TestCase):
         self.assertEqual(KnowledgeEntityReviewDecision.objects.count(), 2)
         self.assertEqual(KnowledgeGraphSourceGateDecision.objects.count(), 2)
         self.assertEqual(KnowledgeRelationReviewDecision.objects.count(), 1)
+        self.assertEqual(KnowledgeRelationSetReviewDecision.objects.count(), 1)
+
+    def test_revised_plan_cannot_overwrite_materialized_review_artifacts(self):
+        self._command()
+        original_bytes = {
+            path.name: path.read_bytes()
+            for path in self.artifact_dir.glob("*.json")
+        }
+        self.assertEqual(len(original_bytes), 6)
+
+        plan = json.loads(self.plan_path.read_text(encoding="utf-8"))
+        plan["identity_reason"] = "Revised evidence-based identity rationale"
+        self.plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+        with self.assertRaisesRegex(CommandError, "immutable and already contains different bytes"):
+            self._command()
+
+        self.assertEqual(
+            {path.name: path.read_bytes() for path in self.artifact_dir.glob("*.json")},
+            original_bytes,
+        )
+        self.assertFalse(KnowledgeEntityReviewDecision.objects.exists())
+        self.assertFalse(KnowledgeGraphSourceGateDecision.objects.exists())
+        self.assertFalse(KnowledgeRelationReviewDecision.objects.exists())
+        self.assertFalse(KnowledgeRelationSetReviewDecision.objects.exists())
+
+    def test_replay_of_plan_is_refused_after_its_acceptance_was_rejected(self):
+        first = self._command(apply=True)
+        self.assertEqual(first["applied"], 6)
+        accepted_artifact_bytes = {
+            path.name: path.read_bytes()
+            for path in self.artifact_dir.glob("*.json")
+        }
+
+        rejection_path = Path(self._temp_dir.name) / "later-rejection.json"
+        rejection_path.write_text(
+            json.dumps(
+                {
+                    "schema": "ai-knowledge-graph-gate-review/v1",
+                    "gate": "relation",
+                    "target_id": str(self.candidate.id),
+                    "decision": GraphReviewStatus.REJECTED,
+                    "passed": False,
+                    "reviewer_id": "reviewer-later",
+                    "reason": "A later review rejected this relation",
+                    "evidence_artifacts": ["source-row:updated-review"],
+                }
+            ),
+            encoding="utf-8",
+        )
+        call_command(
+            "review_graph_candidate",
+            str(self.candidate.id),
+            GraphReviewStatus.REJECTED,
+            reviewer="reviewer-later",
+            reason_code="later_rejection",
+            reason="A later review rejected this relation",
+            artifact=rejection_path,
+            stdout=StringIO(),
+        )
+        self.candidate.refresh_from_db()
+        self.assertEqual(self.candidate.review_status, GraphReviewStatus.REJECTED)
+        self.assertFalse(self.candidate.graph_eligible)
+
+        with self.assertRaisesRegex(CommandError, "stale relation review artifact"):
+            self._command(apply=True)
+
+        self.candidate.refresh_from_db()
+        self.assertEqual(self.candidate.review_status, GraphReviewStatus.REJECTED)
+        self.assertFalse(self.candidate.graph_eligible)
+        self.assertEqual(KnowledgeRelationReviewDecision.objects.count(), 2)
+        self.assertEqual(
+            {
+                path.name: path.read_bytes()
+                for path in self.artifact_dir.glob("[0-9][0-9][0-9]-*.json")
+            },
+            accepted_artifact_bytes,
+        )
         self.assertEqual(KnowledgeRelationSetReviewDecision.objects.count(), 1)

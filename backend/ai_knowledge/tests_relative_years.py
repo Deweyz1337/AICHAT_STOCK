@@ -7,6 +7,10 @@ from django.test import SimpleTestCase
 from ai_knowledge.application.canonical_table_parser import CanonicalFinancialTableParserV2, infer_period
 from ai_knowledge.application.note_tables import FinancialNoteTable
 from ai_knowledge.application.table_candidates import _canonical_metric_match
+from ai_knowledge.application.source_temporal import (
+    column_matches_period_kind,
+    official_publication_date,
+)
 from ai_knowledge.application.typed_query import QueryConstraint
 from ai_knowledge.application.coordinate_resolver import FinancialCoordinateResolver
 from ai_knowledge.application.financial_coordinates import CoordinateIdentity, ResolvedCoordinate
@@ -16,6 +20,208 @@ from clawdata.financial_facts import METRICS
 
 
 class RelativeYearSourceTests(SimpleTestCase):
+    @staticmethod
+    def _parse_small_table(markdown, *, table_id, report_period, table_family):
+        lines = markdown.splitlines()
+        table = FinancialNoteTable(
+            table_id=table_id,
+            group_key=table_id,
+            page_start=1,
+            page_end=1,
+            table_ordinal_on_page=0,
+            note_number="8",
+            note_title="Thông tin báo cáo",
+            table_title="Bảng kiểm tra kỳ báo cáo",
+            table_family=table_family,
+            industry_profile="generic",
+            unit="Triệu VND",
+            unit_source="table",
+            column_labels=(),
+            row_labels=(),
+            source_line_start=1,
+            source_line_end=len(lines),
+            row_count=max(0, len(lines) - 2),
+            column_count=len(lines[0].strip("|").split("|")),
+            raw_markdown=markdown,
+        )
+        return CanonicalFinancialTableParserV2().parse(
+            table,
+            document_version_id=f"source:{table_id}",
+            ticker="TST",
+            report_period=report_period,
+            report_type="quarterly_financial_statement",
+            consolidated=True,
+            document_unit="VND",
+        )
+
+    def test_q2_and_six_month_ytd_columns_keep_distinct_paths_and_prior_periods(self):
+        table = self._parse_small_table(
+            """| Mã số | Chỉ tiêu | Quý II Năm nay | Quý II Năm trước | Lũy kế từ đầu năm đến cuối kỳ này Năm nay | Lũy kế từ đầu năm đến cuối kỳ này Năm trước |
+|---|---|---:|---:|---:|---:|
+| 01 | Doanh thu thuần | 100 | 80 | 250 | 190 |""",
+            table_id="mixed-q2-ytd",
+            report_period="2026-06-30",
+            table_family="revenue",
+        )
+        revenue = next(cell for cell in table.cells if cell.row_path[-1] == "Doanh thu thuần")
+        self.assertEqual(
+            [
+                (cell.column_path[-1], cell.period, cell.scaled_value)
+                for cell in sorted(
+                    (item for item in table.cells if item.row_path[-1] == "Doanh thu thuần"),
+                    key=lambda item: item.column_index,
+                )
+            ],
+            [
+                ("Quý II Năm nay", "2026-06-30", "100000000"),
+                ("Quý II Năm trước", "2025-06-30", "80000000"),
+                (
+                    "Lũy kế từ đầu năm đến cuối kỳ này Năm nay",
+                    "2026-06-30",
+                    "250000000",
+                ),
+                (
+                    "Lũy kế từ đầu năm đến cuối kỳ này Năm trước",
+                    "2025-06-30",
+                    "190000000",
+                ),
+            ],
+        )
+        self.assertTrue(column_matches_period_kind(revenue.column_path, "quarter"))
+        self.assertFalse(column_matches_period_kind(revenue.column_path, "year_to_date"))
+        ytd = next(
+            cell
+            for cell in table.cells
+            if cell.column_path[-1] == "Lũy kế từ đầu năm đến cuối kỳ này Năm nay"
+        )
+        self.assertFalse(column_matches_period_kind(ytd.column_path, "quarter"))
+        self.assertTrue(column_matches_period_kind(ytd.column_path, "year_to_date"))
+        self.assertEqual(
+            [
+                (cell.period, cell.position)
+                for cell in table.cells
+                if "Lũy kế từ đầu năm" in cell.column_path[-1]
+            ],
+            [("2026-06-30", ""), ("2025-06-30", "")],
+        )
+
+    def test_balance_columns_use_june_close_opening_and_prior_year_end(self):
+        table = self._parse_small_table(
+            """| Mã số | Chỉ tiêu | Số cuối kỳ 30/06/2026 | Số đầu năm 01/01/2026 | Số cuối năm trước 31/12/2025 |
+|---|---|---:|---:|---:|
+| 123 | Hao mòn lũy kế | 100 | 80 | 95 |""",
+            table_id="balance-points",
+            report_period="2026-06-30",
+            table_family="fixed_assets",
+        )
+        cells = sorted(
+            (cell for cell in table.cells if cell.row_path[-1] == "Hao mòn lũy kế"),
+            key=lambda cell: cell.column_index,
+        )
+        self.assertEqual(
+            [(cell.period, cell.position) for cell in cells],
+            [
+                ("2026-06-30", "closing"),
+                ("2026-01-01", "opening"),
+                ("2025-12-31", "closing"),
+            ],
+        )
+        self.assertTrue(
+            all(not column_matches_period_kind(cell.column_path, "year_to_date") for cell in cells)
+        )
+
+    def test_point_in_time_row_date_is_fallback_only_when_column_has_no_period(self):
+        row_dated = self._parse_small_table(
+            """| Chỉ tiêu | Nhà cửa |
+|---|---:|
+| Số dư tại ngày 31/12/2025 | 100 |""",
+            table_id="row-axis-balance-date",
+            report_period="2026-06-30",
+            table_family="fixed_assets",
+        )
+        row_cell = row_dated.cells[0]
+        self.assertEqual((row_cell.period, row_cell.position), ("2025-12-31", "opening"))
+
+        column_dated = self._parse_small_table(
+            """| Chỉ tiêu | Số cuối kỳ 30/06/2026 |
+|---|---:|
+| Số dư tại ngày 31/12/2025 | 100 |""",
+            table_id="column-axis-balance-date",
+            report_period="2026-06-30",
+            table_family="fixed_assets",
+        )
+        column_cell = column_dated.cells[0]
+        self.assertEqual((column_cell.period, column_cell.position), ("2026-06-30", "closing"))
+
+    def test_bank_income_layout_keeps_row_code_description_and_note_reference_as_stubs(self):
+        table = self._parse_small_table(
+            """| | | Thuyết minh | Kỳ sáu tháng kết thúc ngày<br>30.6.2026<br>Triệu VND | Kỳ sáu tháng kết thúc ngày<br>30.6.2025<br>Triệu VND |
+|---|---|---|---:|---:|
+| I | Thu nhập lãi thuần | | 14.773.853 | 13.042.713 |""",
+            table_id="bank-six-month-income",
+            report_period="2026-06-30",
+            table_family="income_statement",
+        )
+        cells = sorted(table.cells, key=lambda cell: cell.column_index)
+        self.assertEqual(len(cells), 2)
+        self.assertTrue(all(cell.row_path[-1] == "Thu nhập lãi thuần" for cell in cells))
+        self.assertEqual(
+            [(cell.period, cell.position, cell.raw_value, cell.scaled_value) for cell in cells],
+            [
+                ("2026-06-30", "", "14.773.853", "14773853000000"),
+                ("2025-06-30", "", "13.042.713", "13042713000000"),
+            ],
+        )
+
+    def test_ytd_year_and_explicit_date_ranges_resolve_conservatively(self):
+        self.assertEqual(
+            infer_period(("Lũy kế 6 tháng Năm 2025",), "2026-06-30", ""),
+            "2025-06-30",
+        )
+        self.assertEqual(
+            infer_period(
+                ("Từ ngày 01/01/2026 đến ngày 30/06/2026",),
+                "2026-06-30",
+                "",
+            ),
+            "2026-06-30",
+        )
+        self.assertEqual(infer_period(("Năm trước",), "2026-06-15", ""), "2025-06-15")
+        self.assertEqual(
+            infer_period(("Ngày 30/06/2026 ngày 30/06/2026",), "2026-06-30", ""),
+            "2026-06-30",
+        )
+        self.assertEqual(
+            infer_period(("Kỳ ba tháng Năm 2025",), "2026-06-30", ""),
+            "",
+        )
+        self.assertEqual(
+            infer_period(("Từ ngày 01/01/2026 hoặc ngày 30/06/2026",), "2026-06-30", ""),
+            "",
+        )
+        self.assertEqual(
+            infer_period(("Từ ngày 30/06/2026 đến ngày 01/01/2026",), "2026-06-30", ""),
+            "",
+        )
+        self.assertEqual(
+            infer_period(("Từ ngày 01/01/2026 đến ngày 30/06/2026 và ngày 31/12/2026",), "2026-06-30", ""),
+            "",
+        )
+        self.assertFalse(column_matches_period_kind(("Kỳ hiện tại",), "quarter"))
+        self.assertFalse(column_matches_period_kind(("Kỳ hiện tại",), "year_to_date"))
+
+    def test_publication_date_does_not_fall_back_to_event_or_knowledge_dates(self):
+        metadata = {
+            "period_end": "2026-06-30",
+            "event_date": "2026-08-03",
+            "effective_date": "2026-08-01",
+            "known_at": "2026-08-05T00:00:00Z",
+            "reviewed_at": "2026-08-06T00:00:00Z",
+        }
+        self.assertIsNone(official_publication_date(metadata))
+        metadata["official_published_at"] = "2026-08-07T01:30:00+07:00"
+        self.assertEqual(str(official_publication_date(metadata)), "2026-08-07")
+
     def test_archived_dgw_source_rows_keep_values_ids_and_resolve_distinct_years(self):
         fixture = Path(__file__).parent / 'test_fixtures/typed_tables/dgw_relative_years_live_20260912.json'
         for row in json.loads(fixture.read_text(encoding='utf-8')):

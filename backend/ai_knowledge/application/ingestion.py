@@ -19,6 +19,7 @@ from ai_knowledge.application.bctc_markdown import (
     normalize_bctc_metadata,
     parse_page_markers,
     recognize_statement_families,
+    validate_reporter_tax_code,
 )
 from ai_knowledge.application.ports import SourceReader
 from ai_knowledge.application.canonical_table_parser import (
@@ -125,6 +126,10 @@ def parse_financial_markdown(raw: bytes, filename: str) -> ParsedMarkdown:
         raise IngestionError(exc.code, str(exc)) from exc
 
     body = "\n".join(lines[end + 1 :]).strip() + "\n"
+    try:
+        validate_reporter_tax_code(metadata, body)
+    except BctcMetadataError as exc:
+        raise IngestionError(exc.code, str(exc)) from exc
     parsed_markers = parse_page_markers(body)
     matches = [item[0] for item in parsed_markers]
     markers = tuple(item[1] for item in parsed_markers)

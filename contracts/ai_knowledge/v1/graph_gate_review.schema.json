@@ -21,8 +21,21 @@
       "minItems": 1,
       "items": {"type": "string", "minLength": 1, "maxLength": 1000}
     },
+    "canonical_entity_id": {"type": "string", "minLength": 1, "maxLength": 160},
     "official_known_as_of": {"type": "string", "format": "date-time"},
     "access_policy_key": {"type": "string", "minLength": 1, "maxLength": 96},
     "expected_cardinality": {"type": "integer", "minimum": 0}
-  }
+  },
+  "allOf": [
+    {
+      "if": {"required": ["canonical_entity_id"]},
+      "then": {
+        "properties": {
+          "gate": {"const": "identity"},
+          "decision": {"const": "accepted"},
+          "passed": {"const": true}
+        }
+      }
+    }
+  ]
 }

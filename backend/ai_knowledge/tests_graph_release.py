@@ -12,6 +12,11 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 from jsonschema import Draft202012Validator, FormatChecker
 
+from ai_knowledge.application.graph_staging import (
+    DETERMINISTIC_EXTRACTOR_VERSION,
+    extract_relation_rows,
+)
+
 from ai_knowledge.models import (
     AcceptanceStatus,
     GraphCompletenessStatus,
@@ -35,6 +40,8 @@ class GraphReleaseCommandTests(TestCase):
     databases = {"default"}
 
     def setUp(self):
+        self._temp_dir = TemporaryDirectory()
+        self.addCleanup(self._temp_dir.cleanup)
         document = KnowledgeDocument.objects.create(
             tenant_key="public",
             corpus_id="release-test-corpus",
@@ -74,6 +81,11 @@ class GraphReleaseCommandTests(TestCase):
             content_sha256="5" * 64,
             searchable=True,
         )
+        self.extracted_row = next(
+            row
+            for row in extract_relation_rows(self.chunk.content)
+            if row.predicate == GraphPredicate.HAS_BOARD_MEMBER
+        )
         self.subject = KnowledgeEntity.objects.create(
             tenant_key="public",
             corpus_id="release-test-corpus",
@@ -95,6 +107,33 @@ class GraphReleaseCommandTests(TestCase):
             review_status=GraphReviewStatus.ACCEPTED,
             graph_eligible=True,
         )
+        identity_artifact = Path(self._temp_dir.name) / "person-identity.json"
+        identity_reason = "Synthetic identity reviewed for graph release tests"
+        identity_artifact.write_text(
+            json.dumps(
+                {
+                    "schema": "ai-knowledge-graph-gate-review/v1",
+                    "gate": "identity",
+                    "target_id": str(self.person.id),
+                    "decision": GraphReviewStatus.ACCEPTED,
+                    "passed": True,
+                    "reviewer_id": "release-test-reviewer",
+                    "reason": identity_reason,
+                    "evidence_artifacts": ["synthetic-release-source-row"],
+                }
+            ),
+            encoding="utf-8",
+        )
+        call_command(
+            "review_graph_entity",
+            str(self.person.id),
+            GraphReviewStatus.ACCEPTED,
+            reviewer="release-test-reviewer",
+            reason_code="identity_accepted_for_synthetic_release_test",
+            reason=identity_reason,
+            artifact=identity_artifact,
+            stdout=StringIO(),
+        )
         self.candidate = KnowledgeRelationCandidate.objects.create(
             tenant_key="public",
             corpus_id="release-test-corpus",
@@ -104,10 +143,20 @@ class GraphReleaseCommandTests(TestCase):
             source_version=self.version,
             source_chunk=self.chunk,
             reporting_period_end=date(2025, 12, 31),
+            valid_from=(
+                date.fromisoformat(self.extracted_row.attributes["valid_from"])
+                if self.extracted_row.attributes.get("valid_from")
+                else None
+            ),
+            valid_to=(
+                date.fromisoformat(self.extracted_row.attributes["valid_to"])
+                if self.extracted_row.attributes.get("valid_to")
+                else None
+            ),
             known_as_of=datetime(2026, 3, 19, tzinfo=timezone.utc),
-            attributes={"role": "Chủ tịch"},
-            extraction_method="test",
-            extraction_version="test/v1",
+            attributes={**self.extracted_row.attributes, "raw_line": self.extracted_row.raw_line},
+            extraction_method="deterministic_table",
+            extraction_version=DETERMINISTIC_EXTRACTOR_VERSION,
             confidence=Decimal("0.9500"),
             review_status=GraphReviewStatus.ACCEPTED,
             graph_eligible=True,
@@ -123,6 +172,13 @@ class GraphReleaseCommandTests(TestCase):
             extracted_cardinality=1,
             completeness_status=GraphCompletenessStatus.COMPLETE,
             review_status=GraphReviewStatus.ACCEPTED,
+            evidence=[
+                {
+                    "candidate_id": str(self.candidate.id),
+                    "document_version_id": self.version.version_id,
+                    "chunk_id": self.chunk.chunk_id,
+                }
+            ],
         )
 
     def _command(self, *, activate=False):
@@ -286,13 +342,15 @@ class GraphReleaseCommandTests(TestCase):
         self.assertEqual(self.coverage.expected_cardinality, 1)
 
     def test_restaging_fails_closed_when_reviewed_cardinality_drifts(self):
+        candidate_count_before = KnowledgeRelationCandidate.objects.count()
+        coverage_evidence_before = list(self.coverage.evidence)
         self.chunk.content = """
 Hội đồng quản trị | Ông Trương Gia Bình | Chủ tịch
 | Ông Bùi Quang Ngọc | Thành viên HĐQT
 """
         self.chunk.save(update_fields=["content"])
 
-        with self.assertRaisesMessage(CommandError, "reviewed coverage drift detected"):
+        with self.assertRaisesMessage(CommandError, "terminal coverage evidence drift detected"):
             call_command(
                 "stage_graph_candidates",
                 corpus_id="release-test-corpus",
@@ -303,3 +361,30 @@ Hội đồng quản trị | Ông Trương Gia Bình | Chủ tịch
         self.coverage.refresh_from_db()
         self.assertEqual(self.coverage.review_status, GraphReviewStatus.ACCEPTED)
         self.assertEqual(self.coverage.expected_cardinality, 1)
+        self.assertEqual(self.coverage.evidence, coverage_evidence_before)
+        self.assertEqual(KnowledgeRelationCandidate.objects.count(), candidate_count_before)
+
+    def test_release_rejects_wrong_coverage_candidate_binding_at_same_cardinality(self):
+        valid_binding = {
+            "candidate_id": str(self.candidate.id),
+            "document_version_id": self.version.version_id,
+            "chunk_id": self.chunk.chunk_id,
+        }
+        drift_cases = (
+            ("candidate_id", "00000000-0000-0000-0000-000000000001"),
+            ("document_version_id", "sha256:" + "9" * 64),
+            ("chunk_id", "9" * 64),
+        )
+        for field, wrong_value in drift_cases:
+            with self.subTest(binding_field=field):
+                self.coverage.evidence = [{**valid_binding, field: wrong_value}]
+                self.coverage.save(update_fields=["evidence"])
+
+                with self.assertRaisesMessage(
+                    CommandError,
+                    "coverage source evidence does not match selected candidates",
+                ):
+                    self._command(activate=True)
+
+                self.assertEqual(self.coverage.extracted_cardinality, 1)
+                self.assertFalse(KnowledgeGraphRelease.objects.exists())

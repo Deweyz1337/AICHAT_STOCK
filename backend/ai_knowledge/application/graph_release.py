@@ -9,6 +9,12 @@ from typing import Iterable
 from django.db import transaction
 from django.utils import timezone
 
+from ai_knowledge.application.graph_staging import (
+    GraphIdentityResolutionError,
+    coverage_evidence_matches,
+    lock_graph_scope,
+    resolve_candidate_identity_mapping,
+)
 from ai_knowledge.models import (
     AcceptanceStatus,
     GraphCompletenessStatus,
@@ -21,6 +27,7 @@ from ai_knowledge.models import (
     KnowledgeRelation,
     KnowledgeRelationCandidate,
     KnowledgeRelationEvidence,
+    KnowledgeRelationReviewDecision,
     KnowledgeRelationSetCoverage,
 )
 
@@ -100,6 +107,39 @@ def build_graph_release(
     activate: bool = False,
     replace_active: bool = False,
 ) -> GraphReleaseBuild:
+    with transaction.atomic(using=database_alias):
+        lock_graph_scope(
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            database_alias=database_alias,
+        )
+        return _build_graph_release_locked(
+            database_alias=database_alias,
+            release_id=release_id,
+            tenant_key=tenant_key,
+            corpus_id=corpus_id,
+            tickers=tickers,
+            periods=periods,
+            graph_schema_version=graph_schema_version,
+            extractor_version=extractor_version,
+            activate=activate,
+            replace_active=replace_active,
+        )
+
+
+def _build_graph_release_locked(
+    *,
+    database_alias: str,
+    release_id: str,
+    tenant_key: str,
+    corpus_id: str,
+    tickers: Iterable[str],
+    periods: Iterable[date] = (),
+    graph_schema_version: str = "v1",
+    extractor_version: str = "graph-candidate-extractor/v1",
+    activate: bool = False,
+    replace_active: bool = False,
+) -> GraphReleaseBuild:
     normalized_tickers = tuple(sorted({str(value).upper().strip() for value in tickers if str(value).strip()}))
     normalized_periods = tuple(sorted(set(periods)))
     if not release_id or len(release_id) > 96:
@@ -140,6 +180,33 @@ def build_graph_release(
         raise GraphReleaseError("eligible selection contains a candidate without known_as_of")
     if any(candidate.access_policy_key in {"", "rights-pending", "rights-rejected"} for candidate in selected):
         raise GraphReleaseError("eligible selection contains an unapproved access policy")
+    for candidate in selected:
+        try:
+            identity_mapping = resolve_candidate_identity_mapping(candidate, database_alias=database_alias)
+        except GraphIdentityResolutionError as exc:
+            raise GraphReleaseError(
+                f"candidate {candidate.id} identity mapping is invalid: {exc.code}"
+            ) from exc
+        latest_relation_review = (
+            KnowledgeRelationReviewDecision.objects.using(database_alias)
+            .filter(candidate=candidate)
+            .order_by("-created_at", "-id")
+            .first()
+        )
+        reviewed_mapping = (latest_relation_review.metadata or {}).get("identity_mapping_review") if latest_relation_review else None
+        if identity_mapping is not None:
+            if (
+                latest_relation_review is None
+                or latest_relation_review.decision != GraphReviewStatus.ACCEPTED
+                or reviewed_mapping != identity_mapping
+            ):
+                raise GraphReleaseError(
+                    f"candidate {candidate.id} relation review does not bind its current identity mapping"
+                )
+        elif reviewed_mapping is not None:
+            raise GraphReleaseError(
+                f"candidate {candidate.id} has stale identity-mapping review metadata"
+            )
     included_tickers = tuple(sorted({candidate.source_version.document.ticker for candidate in selected}))
     excluded_tickers = tuple(sorted(set(normalized_tickers) - set(included_tickers)))
 
@@ -187,6 +254,18 @@ def build_graph_release(
         if coverage.extracted_cardinality != len(group):
             raise GraphReleaseError(
                 f"selected candidate count does not match complete coverage for relation set {key}"
+            )
+        expected_evidence = [
+            {
+                "candidate_id": str(candidate.id),
+                "document_version_id": candidate.source_version.version_id,
+                "chunk_id": candidate.source_chunk.chunk_id,
+            }
+            for candidate in group
+        ]
+        if not coverage_evidence_matches(coverage.evidence, expected_evidence):
+            raise GraphReleaseError(
+                f"coverage source evidence does not match selected candidates for relation set {key}"
             )
         selected_coverage.append(coverage)
 
