@@ -10,8 +10,78 @@ ObligationKind = Literal[
     "education", "structured_fact", "document_fact", "corporate_action",
     "comparison", "relationship", "research",
 ]
-CoverageState = Literal["exact", "partial", "unknown", "none"]
+CoverageState = Literal["exact", "partial", "unknown", "none", "error"]
 OutputComponentKind = Literal["result", "formula", "operands", "sources", "education"]
+
+# Probe adapters may add a bounded detail after the stable prefix (for
+# example ``financial_discovery_error:TimeoutError``).  Keep the shared
+# vocabulary here so validation and presentation do not accidentally turn a
+# typed source failure into an unqualified "no evidence" result.
+PROBE_REASON_CODES = frozenset({
+    "requirements_unresolved",
+    "unsupported_plan",
+    "discovery_not_run",
+    "no_evidence_found",
+    "partial_evidence_found",
+    "planning_error",
+    "coverage_probe_error",
+    "coverage_unavailable",
+    "source_probe_negative",
+    "financial_topic_unrecognized",
+    "financial_discovery_search_unavailable",
+    "financial_document_complete_observation",
+    "financial_document_partial_observation",
+    "searched_but_no_support",
+    "financial_discovery_not_attempted",
+    "missing_input_entity",
+    # Bounded financial-document extraction details.  These remain scoped
+    # observations; they never imply that a topic is fully answered.
+    "industry_header_unverified",
+    "industry_loan_source_anchor_unverified",
+    "industry_period_binding_unverified",
+    "industry_amount_or_percentage_unverified",
+    "related_party_table_not_borrower_evidence",
+    "lender_to_borrower_direction_unverified",
+    "named_real_estate_borrowers_unverified",
+    "lender_debt_table_unverified",
+    "lender_column_unverified",
+    "lender_amount_columns_unverified",
+    "lender_amounts_unverified",
+    "collateral_relationship_unverified",
+    "named_collateral_unverified",
+})
+
+
+def is_probe_reason_code(value: object) -> bool:
+    """Return whether a probe reason belongs to the shared status contract."""
+
+    reason = str(value or "").strip()
+    return reason in PROBE_REASON_CODES or reason.startswith("financial_discovery_error:")
+
+
+@dataclass(frozen=True)
+class ProbeResult:
+    """Typed outcome of a bounded source-coverage probe.
+
+    A boolean probe cannot distinguish an adapter that was never called from a
+    searched corpus with no matching evidence, or from a source planner that
+    failed.  Keeping this small result in the shared domain contract lets
+    routing retain that distinction without coupling it to a repository.
+    Existing adapters may continue returning ``True``/``False``/``None``;
+    routing converts those legacy values at the boundary.
+    """
+
+    status: CoverageState
+    reason_code: str = ""
+    discovery_attempted: bool = False
+    candidates_found: int | None = None
+    corpus_snapshot: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.status not in {"exact", "partial", "unknown", "none", "error"}:
+            raise ValueError(f"unsupported probe status: {self.status!r}")
+        if self.candidates_found is not None and self.candidates_found < 0:
+            raise ValueError("probe candidate count must not be negative")
 
 
 @dataclass(frozen=True)
@@ -86,9 +156,13 @@ class AnswerRequirements:
 
     @property
     def applicable(self) -> bool:
+        # Completeness is a constraint on an identified result.  It cannot
+        # supply the semantic identity that tells routing and validation what
+        # the user asked for; a ``complete_set``/roster flag alone therefore
+        # remains an unresolved request.
         return bool(
             self.metric_keys or self.facets or self.required_concepts
-            or self.qualitative_concept or self.completeness_required
+            or self.qualitative_concept
             or self.operation == "source_arbitration"
         )
 

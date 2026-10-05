@@ -16,6 +16,10 @@ FINANCIAL_OPERATIONS = frozenset({
     'source_arbitration', 'difference', 'percentage_change', 'sum', 'ratio',
 })
 
+# A source relation is collected as evidence and reconciled by the source
+# comparison contract. It must never be mistaken for numeric comparison.
+SOURCE_COMPARISON_OPERATIONS = frozenset({'source_arbitration'})
+
 
 def canonical_operation(kind: str, operation: str, requested: str) -> str:
     if kind in {'structured_fact', 'document_fact', 'comparison'}:

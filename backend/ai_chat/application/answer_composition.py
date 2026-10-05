@@ -24,6 +24,7 @@ from ai_chat.application.answer_validation import (
 )
 from ai_chat.application.presenter import format_claim_value
 from ai_chat.application.financial_arithmetic import convert_value, display_unit, unit_spec
+from ai_chat.application.source_comparison import compare_sources, source_observations
 from ai_chat.domain.contracts import Answer, EvidenceReceipt, Obligation
 from clawdata.financial_facts import METRICS
 
@@ -37,8 +38,33 @@ _RELATION_CONCEPTS = {
     "ownership_shareholders": "cổ đông",
     "board_of_directors": "hội đồng quản trị",
     "executive_management": "ban điều hành",
+    "chief_accountant": "kế toán trưởng",
+    "chief_accountants": "kế toán trưởng",
     "supervisory_board": "ban kiểm soát",
     "shareholders": "cổ đông",
+}
+_FINANCIAL_DOCUMENT_TOPIC_LABELS = {
+    "loan_industry_breakdown": "cơ cấu dư nợ cho vay theo ngành",
+    "borrower_companies": "các doanh nghiệp được ngân hàng cho vay",
+    "lender_debt_ranking": "các bên cho vay và số dư nợ",
+    "collateral_assets": "tài sản hoặc dự án dùng làm tài sản bảo đảm",
+}
+_FINANCIAL_DOCUMENT_TOPIC_KINDS = {
+    "loan_industry_breakdown": "industry_breakdown",
+    "borrower_companies": "borrower",
+    "lender_debt_ranking": "lender_debt",
+    "collateral_assets": "collateral",
+}
+_FINANCIAL_TOPIC_UNIT_LABELS = {
+    "nghin dong": "nghìn đồng",
+    "trieu dong": "triệu đồng",
+    "ty dong": "tỷ đồng",
+    "nghin vnd": "nghìn VND",
+    "trieu vnd": "triệu VND",
+    "ty vnd": "tỷ VND",
+    "vnd": "VND",
+    "usd": "USD",
+    "eur": "EUR",
 }
 _NUMERIC_FIELDS = {
     "value", "value_scaled", "amount", "numeric_value", "result", "contribution",
@@ -225,6 +251,21 @@ def _scope_text(claim: dict[str, Any], receipts: Iterable[EvidenceReceipt] = ())
     # Unknown scope identifiers are useful in provenance metadata but are not
     # safe user-facing labels.  The UI follows the same known-label policy.
     return ""
+
+
+def _source_observation_text(claim: dict[str, Any]) -> str:
+    """Render an explicit point observation without implying validity dates."""
+    if (
+        claim.get("validity_status") != "point_observation"
+        or claim.get("source_observed_as_of_precision") != "day"
+    ):
+        return ""
+    raw = str(claim.get("source_observed_as_of") or "").strip()
+    try:
+        observed = date.fromisoformat(raw[:10])
+    except ValueError:
+        return ""
+    return f"theo nguồn tại ngày {observed:%d/%m/%Y}"
 
 
 def _value_from_claim(claim: dict[str, Any]) -> Any:
@@ -660,6 +701,17 @@ def _primary_display_value(value: Any, unit: str | None) -> str:
     return rendered
 
 
+def _source_comparison_display_value(value: Any, unit: str | None) -> str:
+    """Keep conflicting source values distinguishable in the final text."""
+
+    number = _decimal(value)
+    if number is None:
+        return f"{value} {unit}".rstrip()
+    rendered = _format_exact(number)
+    label = display_unit(unit) or str(unit or "").strip()
+    return f"{rendered} {label}".rstrip()
+
+
 def _relation_claim(claim: dict[str, Any]) -> bool:
     return str(claim.get("concept_id") or "") in _RELATION_CONCEPTS
 
@@ -679,12 +731,395 @@ def _typed_roster_names(claim: dict[str, Any]) -> tuple[str, ...]:
     return ()
 
 
+def _financial_topic_kind(claim: dict[str, Any]) -> tuple[str, str] | None:
+    concept = str(claim.get("concept_id") or claim.get("topic") or "").strip()
+    kind = _FINANCIAL_DOCUMENT_TOPIC_KINDS.get(concept)
+    return (concept, kind) if kind else None
+
+
+def _financial_topic_facts(
+    claim: dict[str, Any],
+) -> tuple[dict[str, Any], ...]:
+    """Return only source facts that satisfy the topic's typed shape.
+
+    Topic claims may carry a supporting quote while extraction is incomplete.
+    The composer must not turn that quote or an arbitrary ``facts`` payload
+    into a user-facing result.  The typed fields are the small acceptance
+    seam shared with the topic validator; ``direct`` controls the result or
+    reference role, so an accepted supporting observation can still be shown
+    with its limitation.
+    """
+
+    topic = _financial_topic_kind(claim)
+    if topic is None:
+        return ()
+    raw_facts = claim.get("facts")
+    if not isinstance(raw_facts, (list, tuple)):
+        return ()
+    concept, kind = topic
+    facts: list[dict[str, Any]] = []
+    for raw in raw_facts:
+        raw_kind = str(raw.get("kind") or "")
+        accepted_kinds = (kind, "borrower_company") if concept == "borrower_companies" else (kind,)
+        if not isinstance(raw, dict) or raw_kind not in accepted_kinds:
+            continue
+        if concept == "loan_industry_breakdown":
+            if not str(raw.get("industry") or "").strip():
+                continue
+            has_amount = raw.get("amount") is not None and str(raw.get("amount_unit") or "").strip()
+            has_percentage = raw.get("percentage") is not None and str(raw.get("percentage_unit") or "").strip() == "%"
+            if not (has_amount or has_percentage):
+                continue
+        elif concept == "borrower_companies":
+            if not str(raw.get("borrower") or "").strip() or str(raw.get("relationship") or "") != "lender_to_borrower":
+                continue
+        elif concept == "lender_debt_ranking":
+            if not str(raw.get("lender") or "").strip() or raw.get("amount") is None or not str(raw.get("amount_unit") or "").strip():
+                continue
+        elif concept == "collateral_assets":
+            if not str(raw.get("asset_or_project") or "").strip() or str(raw.get("relationship") or "") != "collateral_for_debt":
+                continue
+        facts.append(dict(raw))
+    return tuple(facts)
+
+
+def _financial_topic_unit(value: object) -> str:
+    raw = _clean_markup(value)
+    if not raw:
+        return ""
+    return _FINANCIAL_TOPIC_UNIT_LABELS.get(_fold(raw), raw)
+
+
+def _financial_topic_quantity(
+    fact: dict[str, Any],
+    value_key: str,
+    raw_key: str,
+    unit_key: str,
+    *,
+    percent: bool = False,
+    exact_integer: bool = False,
+) -> str:
+    value = fact.get(value_key)
+    if value is None:
+        return ""
+    raw = _clean_markup(fact.get(raw_key) or "")
+    unit = _clean_markup(fact.get(unit_key) or "")
+    unit_label = _financial_topic_unit(unit)
+    if exact_integer and unit_label == "VND":
+        number = _decimal(value)
+        if number is not None and number.is_finite() and number == number.to_integral_value():
+            # Aggregated lender rows often retain a plain digit string in
+            # ``amount_raw``.  Group the already accepted Decimal without
+            # converting scale or going through float; a source-formatted
+            # integer yields the same value and a plain one becomes readable.
+            rendered = _format_exact(number)
+        else:
+            rendered = raw or _clean_markup(value)
+    elif raw:
+        rendered = raw
+    elif exact_integer:
+        number = _decimal(value)
+        rendered = _format_exact(number) if number is not None and number.is_finite() else _clean_markup(value)
+    else:
+        rendered = _clean_markup(value)
+    if not rendered:
+        return ""
+    # Narrative disclosures sometimes include the unit in the raw quantity;
+    # table cells normally do not. Preserve the source spelling where present
+    # and append the typed unit only when it is absent.
+    if percent:
+        return rendered if "%" in rendered else f"{rendered}%"
+    if unit_label and _fold(unit_label) not in _fold(rendered):
+        return f"{rendered} {unit_label}"
+    return rendered
+
+
+_FINANCIAL_TOPIC_MISSING = "Chưa trích xuất được"
+
+
+def _financial_topic_cell(value: object) -> str:
+    """Keep a typed value readable and safe inside a Markdown table cell."""
+
+    text = _clean_markup(value)
+    text = re.sub(r"[\r\n]+", " ", text)
+    return text.replace("|", r"\|")
+
+
+def _borrower_scope_kind(fact: dict[str, Any]) -> str:
+    scope = _fold(
+        fact.get("borrower_scope")
+        or fact.get("entity_scope")
+        or fact.get("relationship_scope")
+        or ""
+    ).replace(" ", "_")
+    if scope == "consolidated_group_reference":
+        return "consolidated_group"
+    if scope == "reporting_entity_reference":
+        return "reporting_entity"
+    if fact.get("exact_legal_borrower_confirmed") is False:
+        return "unresolved_legal_entity"
+    return "legal_entity"
+
+
+def _financial_topic_fact_row(
+    concept: str,
+    fact: dict[str, Any],
+    claim: dict[str, Any],
+) -> tuple[str, ...]:
+    if concept == "loan_industry_breakdown":
+        label = _clean_markup(fact.get("industry") or "")
+        amount = _financial_topic_quantity(fact, "amount", "amount_raw", "amount_unit")
+        percentage = _financial_topic_quantity(
+            fact, "percentage", "percentage_raw", "percentage_unit", percent=True,
+        )
+        return (
+            label,
+            amount or _FINANCIAL_TOPIC_MISSING,
+            percentage or _FINANCIAL_TOPIC_MISSING,
+        )
+    elif concept == "borrower_companies":
+        label = _clean_markup(fact.get("borrower") or "")
+        scope_kind = _borrower_scope_kind(fact)
+        if scope_kind == "consolidated_group":
+            label = f"{label} (nhóm hợp nhất)" if label else "Nhóm doanh nghiệp được ghi nhận"
+        elif scope_kind == "reporting_entity":
+            label = f"{label} (phạm vi đơn vị báo cáo)" if label else "Phạm vi đơn vị báo cáo"
+        elif scope_kind == "unresolved_legal_entity":
+            label = f"{label} (chưa xác định pháp nhân)" if label else "Đối tượng vay chưa xác định pháp nhân"
+        industry = _clean_markup(fact.get("industry") or "")
+        if _fold(industry).replace("_", " ") in {"real estate", "real estate business"}:
+            industry = "bất động sản"
+        lender = _clean_markup(
+            fact.get("lender_ticker")
+            or fact.get("lender")
+            or fact.get("query_lender")
+            or ""
+        )
+        source_issuer = _clean_markup(
+            fact.get("source_issuer_ticker")
+            or fact.get("source_ticker")
+            or fact.get("source_issuer")
+            or ""
+        )
+        relationship = "ngân hàng cho doanh nghiệp vay"
+        if lender:
+            relationship = f"{lender} cho vay"
+        if source_issuer and _fold(source_issuer) != _fold(lender):
+            relationship += f"; nguồn {source_issuer.upper()}"
+        return (
+            label,
+            industry or _FINANCIAL_TOPIC_MISSING,
+            relationship,
+        )
+    elif concept == "lender_debt_ranking":
+        lender = _clean_markup(fact.get("lender") or "")
+        amount = _financial_topic_quantity(
+            fact,
+            "amount",
+            "amount_raw",
+            "amount_unit",
+            exact_integer=True,
+        )
+        return (lender, amount or _FINANCIAL_TOPIC_MISSING)
+    else:
+        asset = _clean_markup(fact.get("asset_or_project") or "")
+        amount = _financial_topic_quantity(fact, "amount", "amount_raw", "amount_unit")
+        return (asset, amount or _FINANCIAL_TOPIC_MISSING)
+
+
+def _financial_topic_table(
+    concept: str,
+    facts: tuple[dict[str, Any], ...],
+    claim: dict[str, Any],
+) -> str:
+    """Render accepted observations in a compact topic-specific table."""
+
+    group_reference = concept == "borrower_companies" and any(
+        _borrower_scope_kind(fact) == "consolidated_group"
+        for fact in facts
+    )
+    reporting_reference = concept == "borrower_companies" and any(
+        _borrower_scope_kind(fact) == "reporting_entity"
+        for fact in facts
+    )
+    unresolved_legal_entity = concept == "borrower_companies" and any(
+        _borrower_scope_kind(fact) == "unresolved_legal_entity"
+        for fact in facts
+    )
+    # The borrower adapter can prove the borrower/lender relationship while
+    # leaving the industry facet unobserved.  In that case an empty industry
+    # column is an invented deliverable: omit the column until at least one
+    # accepted typed fact supplies a value.  This is deliberately scoped to
+    # the borrower roster renderer; other financial topic tables retain their
+    # fixed schemas.
+    borrower_industry_observed = concept == "borrower_companies" and any(
+        str(fact.get("industry") or "").strip() for fact in facts
+    )
+    borrower_header = (
+        "Nhóm doanh nghiệp được ghi nhận trong BCTC hợp nhất"
+        if group_reference
+        else "Phạm vi đơn vị/nhóm được ghi nhận trong báo cáo"
+        if reporting_reference or unresolved_legal_entity
+        else "Doanh nghiệp"
+    )
+    headers = {
+        "loan_industry_breakdown": ("Ngành/nhóm cho vay", "Giá trị", "Tỷ trọng"),
+        "borrower_companies": (
+            (borrower_header, "Ngành/hoạt động theo nguồn", "Quan hệ")
+            if borrower_industry_observed
+            else (borrower_header, "Quan hệ")
+        ),
+        "lender_debt_ranking": ("Bên cho vay", "Dư nợ ghi nhận"),
+        "collateral_assets": ("Tài sản/dự án", "Giá trị ghi nhận"),
+    }[concept]
+    lines = [
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join("---" for _ in headers) + " |",
+    ]
+    claim_period = str(claim.get("period_end") or claim.get("period") or "").strip()
+    seen_borrower_rows: set[tuple[str, ...]] = set()
+    for fact in facts:
+        row = list(_financial_topic_fact_row(concept, fact, claim))
+        if concept == "borrower_companies" and not borrower_industry_observed:
+            # _financial_topic_fact_row keeps the stable three-cell shape so
+            # the industry-aware path remains unchanged; remove the absent
+            # facet only at the final table projection.
+            row.pop(1)
+        fact_period = str(fact.get("period") or fact.get("period_end") or "").strip()
+        if fact_period and fact_period != claim_period:
+            row[-1] = f"{row[-1]} (kỳ {fact_period})"
+        rendered_row = tuple(_financial_topic_cell(value) for value in row)
+        if concept == "borrower_companies":
+            # Branch-level source joins can repeat the same borrower row.  A
+            # duplicate is only visual when borrower, canonical scope,
+            # lender, period, and the final displayed cells all agree.  Keep
+            # the original fact/receipt payload intact for provenance and
+            # validation; this set controls rendered rows only.
+            fact_period = fact_period or claim_period
+            fact_scope = (
+                fact.get("scope")
+                or fact.get("consolidation_scope")
+                or claim.get("scope")
+                or ""
+            )
+            lender = (
+                fact.get("lender_ticker")
+                or fact.get("lender")
+                or fact.get("query_lender")
+                or ""
+            )
+            row_key = (
+                _fold(fact.get("borrower")),
+                _fold(_borrower_scope_kind(fact)),
+                _fold(fact_scope),
+                _fold(lender),
+                _fold(fact_period),
+                *(_fold(value) for value in rendered_row),
+            )
+            if row_key in seen_borrower_rows:
+                continue
+            seen_borrower_rows.add(row_key)
+        lines.append("| " + " | ".join(rendered_row) + " |")
+    return "\n".join(lines)
+
+
+def _lender_facts_are_aggregated(facts: tuple[dict[str, Any], ...]) -> bool:
+    """Whether the lender table contains a source-backed multi-row sum."""
+
+    for fact in facts:
+        if fact.get("aggregated_amount") is True:
+            return True
+        try:
+            if int(fact.get("aggregated_from") or 0) > 1:
+                return True
+        except (TypeError, ValueError):
+            # Presentation must remain best-effort for persisted legacy facts;
+            # an invalid count cannot establish that a row was aggregated.
+            continue
+    return False
+
+
+def _financial_topic_text(
+    claim: dict[str, Any],
+    receipts: tuple[EvidenceReceipt, ...],
+    *,
+    reference_only: bool,
+) -> str | None:
+    topic = _financial_topic_kind(claim)
+    if topic is None:
+        return None
+    facts = _financial_topic_facts(claim)
+    if not facts:
+        return None
+    concept, _kind = topic
+    ticker = _ticker(claim, receipts)
+    label = _FINANCIAL_DOCUMENT_TOPIC_LABELS[concept]
+    company = f" của {ticker}" if ticker else ""
+    period = _period_text(claim, receipts)
+    scope = _scope_text(claim, receipts)
+    details = ", ".join(value for value in (period, scope) if value)
+    prefix = "Nguồn ghi nhận" if reference_only else "Tài liệu ghi nhận"
+    group_reference = concept == "borrower_companies" and any(
+        _borrower_scope_kind(fact) == "consolidated_group"
+        for fact in facts
+    )
+    reporting_reference = concept == "borrower_companies" and any(
+        _borrower_scope_kind(fact) == "reporting_entity"
+        for fact in facts
+    )
+    unresolved_legal_entity = concept == "borrower_companies" and any(
+        _borrower_scope_kind(fact) == "unresolved_legal_entity"
+        for fact in facts
+    )
+    if group_reference:
+        heading = f"{prefix} nhóm doanh nghiệp được ghi nhận trong BCTC hợp nhất liên quan đến {ticker or 'bên cho vay'}"
+    elif reporting_reference or unresolved_legal_entity:
+        heading = f"{prefix} phạm vi đối tượng vay được ghi nhận trong báo cáo liên quan đến {ticker or 'bên cho vay'}"
+    else:
+        heading = f"{prefix} {label}{company}"
+    if details:
+        heading += f" ({details})"
+    # Keep a blank line around the Markdown table so clients that render
+    # CommonMark do not join the heading or limitation sentence to a row.
+    lines = [heading + ":", "", _financial_topic_table(concept, facts, claim)]
+    if concept == "loan_industry_breakdown":
+        lines.extend(
+            [
+                "",
+                "Các dòng là những nhóm cho vay được nguồn công bố; tỷ trọng chỉ hiển thị khi nguồn ghi rõ. Không cộng nhóm tổng hợp với nhóm con.",
+            ]
+        )
+    if concept == "lender_debt_ranking" and _lender_facts_are_aggregated(facts):
+        lines.extend(
+            [
+                "",
+                "Các khoản vay được cộng theo tên bên cho vay; các chi nhánh cùng tên ngân hàng được cộng chung.",
+            ]
+        )
+    if group_reference:
+        source_text = _source_context_text(claim, receipts)
+        if source_text:
+            lines.extend(["", source_text])
+    return "\n".join(lines)
+
+
 def _obligation_label(item: Obligation | None, claim: dict[str, Any]) -> str:
-    concept = str(claim.get("concept_id") or (item.concept_id if item else "") or "")
+    concept = str(
+        claim.get("concept_id")
+        or claim.get("topic")
+        or (item.concept_id if item else "")
+        or ""
+    )
+    if concept in _FINANCIAL_DOCUMENT_TOPIC_LABELS:
+        return _FINANCIAL_DOCUMENT_TOPIC_LABELS[concept]
     if concept in _RELATION_CONCEPTS:
         return _RELATION_CONCEPTS[concept]
-    if item and item.requirements and item.requirements.qualitative_concept in _RELATION_CONCEPTS:
-        return _RELATION_CONCEPTS[item.requirements.qualitative_concept]
+    if item and item.requirements:
+        qualitative = item.requirements.qualitative_concept
+        if qualitative in _FINANCIAL_DOCUMENT_TOPIC_LABELS:
+            return _FINANCIAL_DOCUMENT_TOPIC_LABELS[qualitative]
+        if qualitative in _RELATION_CONCEPTS:
+            return _RELATION_CONCEPTS[qualitative]
     return _metric_label(claim)
 
 
@@ -755,6 +1190,10 @@ def _claim_output_components(
     neighboring lookup goal in a mixed request.
     """
     by_id = obligations_by_id or {}
+    source_comparison_claim = (
+        str(claim.get("operation") or "").strip().lower() == "source_arbitration"
+        or claim.get("source_comparison_source") is True
+    )
     requirements: list[object] = []
     for obligation_id in obligation_ids:
         item = by_id.get(str(obligation_id))
@@ -763,6 +1202,21 @@ def _claim_output_components(
         requirements.extend(getattr(item, "output_requirements", ()) or ())
     explicit = _ordered_components(requirements)
     if explicit:
+        if any(
+            item is not None
+            and (
+                item.operation == "source_arbitration"
+                or item.requirements is not None
+                and item.requirements.operation == "source_arbitration"
+            )
+            for item in (by_id.get(str(obligation_id)) for obligation_id in obligation_ids)
+        ) and "sources" not in explicit:
+            # Source arbitration always needs a visible source context.  A
+            # normalized output contract may predate this component, so add
+            # the bounded source projection at the composition seam.
+            return tuple(dict.fromkeys((*explicit, "sources")))
+        if source_comparison_claim and "sources" not in explicit:
+            return tuple(dict.fromkeys((*explicit, "sources")))
         return explicit
     # Legacy callers did not carry the output contract.  Keep the already
     # verified calculation legible in that path without deriving any new
@@ -771,7 +1225,192 @@ def _claim_output_components(
         claim.get("operands"), (dict, list, tuple),
     ) and len(claim.get("operands") or ()) >= 2:
         return ("result", "formula", "operands", "sources")
+    if source_comparison_claim:
+        return ("result", "sources")
     return ("result",)
+
+
+def _source_comparison_status(
+    answer: Answer,
+    obligation_ids: Iterable[str],
+) -> str | None:
+    """Read one obligation's verified comparison status for presentation."""
+
+    wanted = {str(value) for value in obligation_ids if value}
+    authority = answer.routing_metadata.get("answer_authority")
+    if isinstance(authority, dict):
+        for raw in authority.get("obligations") or ():
+            if not isinstance(raw, dict) or str(raw.get("obligation_id") or "") not in wanted:
+                continue
+            comparison = raw.get("source_comparison")
+            if isinstance(comparison, dict):
+                status = str(comparison.get("status") or "").strip()
+                if status:
+                    return status
+    comparison = answer.routing_metadata.get("source_comparison")
+    if isinstance(comparison, dict):
+        status = str(comparison.get("status") or "").strip()
+        if status:
+            return status
+    validation = answer.routing_metadata.get("semantic_validation")
+    if isinstance(validation, dict):
+        for raw in validation.get("obligations") or ():
+            if not isinstance(raw, dict) or str(raw.get("obligation_id") or "") not in wanted:
+                continue
+            comparison = raw.get("source_comparison")
+            if isinstance(comparison, dict):
+                status = str(comparison.get("status") or "").strip()
+                if status:
+                    return status
+    return None
+
+
+def _is_source_comparison_obligation(item: Obligation | None) -> bool:
+    if item is None:
+        return False
+    return bool(
+        item.operation == "source_arbitration"
+        or (
+            item.requirements is not None
+            and item.requirements.operation == "source_arbitration"
+        )
+    )
+
+
+def _claim_has_source_comparison(
+    claim: dict[str, Any],
+    obligation_ids: Iterable[str],
+    obligations_by_id: dict[str, Obligation] | None = None,
+) -> bool:
+    if (
+        str(claim.get("operation") or "").strip().lower() == "source_arbitration"
+        or claim.get("source_comparison_source") is True
+    ):
+        return True
+    by_id = obligations_by_id or {}
+    return any(
+        _is_source_comparison_obligation(by_id.get(str(obligation_id)))
+        for obligation_id in obligation_ids
+    )
+
+
+def _source_comparison_obligation_ids(
+    answer: Answer,
+    obligations: Iterable[Obligation] = (),
+) -> set[str]:
+    """Return obligation IDs whose accepted facts belong to source comparison.
+
+    A source-comparison execution may produce an R1 claim without an
+    ``operation`` field and an R2 claim with ``source_arbitration``.  The
+    authority ledger or the normalized obligations is therefore the scoped
+    signal; a claim-level marker is only a compatibility fallback.  Keeping
+    this scope here prevents the special coalescing rule from changing normal
+    lookup, period comparison, or arithmetic presentation.
+    """
+    result = {
+        str(item.obligation_id)
+        for item in obligations
+        if _is_source_comparison_obligation(item)
+    }
+    authority = answer.routing_metadata.get("answer_authority")
+    if isinstance(authority, dict):
+        for raw in authority.get("obligations") or ():
+            if not isinstance(raw, dict):
+                continue
+            operation = str(raw.get("operation") or "").strip().lower()
+            comparison = raw.get("source_comparison")
+            if operation == "source_arbitration" or isinstance(comparison, dict):
+                obligation_id = str(raw.get("obligation_id") or "").strip()
+                if obligation_id:
+                    result.add(obligation_id)
+    for claim in answer.claims:
+        if (
+            str(claim.get("operation") or "").strip().lower() == "source_arbitration"
+            or claim.get("source_comparison_source") is True
+        ):
+            raw_ids = claim.get("obligation_ids") or claim.get("obligation_id") or ()
+            if isinstance(raw_ids, str):
+                raw_ids = (raw_ids,)
+            if isinstance(raw_ids, (list, tuple, set)):
+                result.update(str(value) for value in raw_ids if value)
+    return result
+
+
+def _verified_source_comparison_claim(claim: dict[str, Any]) -> bool:
+    """Require the same accepted, non-derived claim contract as validation."""
+    return bool(
+        not _is_derived(claim)
+        and str(claim.get("verification_status") or "").strip().lower()
+        not in {"unverified", "rejected", "invalid"}
+        and claim.get("verified") is not False
+    )
+
+
+def _source_comparison_duplicate_pair(
+    answer: Answer,
+    left_index: int,
+    right_index: int,
+) -> bool:
+    """Whether two claims are verified duplicate observations of one source.
+
+    ``compare_sources`` is deliberately used as the source gate.  It binds
+    each receipt to its own claim and requires typed metric, period, scope,
+    unit, and value fields before returning ``duplicate``.  This allows the
+    source-comparison branch to normalize an annual-vs-date spelling while
+    keeping operation and period-kind distinctions in ordinary fact keys.
+    """
+    if left_index == right_index:
+        return False
+    if not (0 <= left_index < len(answer.claims) and 0 <= right_index < len(answer.claims)):
+        return False
+    left = answer.claims[left_index]
+    right = answer.claims[right_index]
+    if not (_verified_source_comparison_claim(left) and _verified_source_comparison_claim(right)):
+        return False
+    left_receipts = _receipts_for_claim(answer, left, left_index)
+    right_receipts = _receipts_for_claim(answer, right, right_index)
+    # A block is one accepted claim.  Multiple receipts on one claim have no
+    # per-receipt value binding and must not be synthesized into a duplicate
+    # source observation here.
+    left_observations = source_observations((left,), left_receipts)
+    right_observations = source_observations((right,), right_receipts)
+    if len(left_observations) != 1 or len(right_observations) != 1:
+        return False
+    comparison = compare_sources((*left_observations, *right_observations))
+    return bool(
+        comparison.status == "duplicate"
+        and comparison.reason_code == "source_comparison_duplicate_source"
+    )
+
+
+def _source_comparison_group_is_valid(
+    answer: Answer,
+    indexes: Iterable[int],
+) -> bool:
+    """Check every member of a merged block is one verified source copy."""
+    values = tuple(int(index) for index in indexes)
+    if len(values) < 2:
+        return False
+    source_obligation_ids = _source_comparison_obligation_ids(answer)
+    if not source_obligation_ids:
+        return False
+    for index in values:
+        claim = answer.claims[index]
+        raw_ids = claim.get("obligation_ids") or claim.get("obligation_id") or ()
+        if isinstance(raw_ids, str):
+            raw_ids = (raw_ids,)
+        claim_ids = {str(value) for value in raw_ids if value} if isinstance(raw_ids, (list, tuple, set)) else set()
+        if not (
+            claim.get("source_comparison_source") is True
+            or str(claim.get("operation") or "").strip().lower() == "source_arbitration"
+            or source_obligation_ids.intersection(claim_ids)
+        ):
+            return False
+    return all(
+        _source_comparison_duplicate_pair(answer, values[left], values[right])
+        for left in range(len(values))
+        for right in range(left + 1, len(values))
+    )
 
 
 def _iter_operands(claim: dict[str, Any]) -> tuple[dict[str, Any], ...]:
@@ -902,8 +1541,33 @@ def _source_context_labels(
     receipts: Iterable[EvidenceReceipt] = (),
 ) -> tuple[str, ...]:
     """Return short human source labels while leaving technical IDs in metadata."""
+
+    def source_marker(source: dict[str, Any]) -> str:
+        for key in (
+            "primary_source_ref", "source_uri", "source_url", "source_file",
+            "table_id", "document_name", "document_version_id", "source_locator",
+        ):
+            value = source.get(key)
+            if value in (None, ""):
+                continue
+            marker = _clean_markup(value)
+            if marker:
+                # A publication ref or file name is useful for distinguishing
+                # source rows.  Keep hashes/locators bounded so provenance
+                # remains readable in the answer text; full values stay in
+                # the receipt metadata and presentation contract.
+                return marker if len(marker) <= 96 else marker[:93] + "..."
+        return ""
+
     receipts = tuple(receipts)
     sources: list[dict[str, Any]] = [claim]
+    # Relation facts keep the reporting issuer separately from the queried
+    # lender.  Include those nested source labels in the presentation input,
+    # while leaving the claim ticker untouched for entity validation.
+    sources.extend(
+        fact for fact in claim.get("facts", ())
+        if isinstance(fact, dict)
+    )
     sources.extend(
         receipt.metadata for receipt in receipts
         if isinstance(receipt.metadata, dict)
@@ -929,11 +1593,35 @@ def _source_context_labels(
             label = _clean_markup(title)
             if page:
                 label += f" (trang {page})"
+            marker = source_marker(source)
+            if marker and marker.casefold() not in label.casefold():
+                label += f"; nguồn {marker}"
+            if page and marker:
+                # Keep the page marker in the same parenthetical citation
+                # while making the stable source distinction explicit.
+                label = label.replace(f" (trang {page}); nguồn {marker}", f" (trang {page}; nguồn {marker})")
             labels.append(label)
             continue
         source_label = source.get("source_label") or source.get("source")
         if isinstance(source_label, str) and source_label.strip():
-            labels.append(_clean_markup(source_label))
+            label = _clean_markup(source_label)
+            marker = source_marker(source)
+            if marker and marker.casefold() not in label.casefold():
+                label += f"; nguồn {marker}"
+            labels.append(label)
+            continue
+        source_issuer = (
+            source.get("source_issuer_ticker")
+            or source.get("source_ticker")
+            or source.get("source_issuer")
+            or source.get("document_issuer")
+        )
+        if source_issuer:
+            labels.append(f"nguồn phát hành {_clean_markup(source_issuer).upper()}")
+            continue
+        marker = source_marker(source)
+        if marker:
+            labels.append(f"nguồn {marker}")
     labels = list(dict.fromkeys(label for label in labels if label))
     if labels:
         return tuple(labels)
@@ -1010,20 +1698,54 @@ def _claim_text(
     period = _period_text(claim, receipts)
     scope = _scope_text(claim, receipts)
     company = f" của {ticker}" if ticker else ""
+    financial_topic_text = _financial_topic_text(
+        claim,
+        receipts,
+        reference_only=reference_only,
+    )
+    if financial_topic_text is not None:
+        if "sources" in selected_components:
+            source_text = _source_context_text(claim, receipts)
+            if source_text:
+                financial_topic_text += "\n" + source_text
+        return financial_topic_text
     if _relation_claim(claim):
         label = _obligation_label(item, claim)
+        predicate = str(claim.get("predicate") or claim.get("relation_predicate") or "").upper()
+        if claim.get("g2_ui_source_table_disclosure") and predicate == "HAS_BOARD_MEMBER":
+            names = _typed_roster_names(claim)
+            raw_role = _clean_markup(claim.get("role") or claim.get("role_raw") or "")
+            if names:
+                role_suffix = f" — {raw_role}" if raw_role else ""
+                text = f"Thành viên HĐQT{company}: " + "; ".join(f"{name}{role_suffix}" for name in names) + "."
+            else:
+                text = f"Tài liệu ghi nhận thành viên HĐQT{company}."
+            point = _source_observation_text(claim)
+            return text + (f" ({point})" if point else "")
+        role = str(claim.get("role") or "").strip().casefold()
+        role_label = None
+        if predicate == "HAS_CHIEF_ACCOUNTANT":
+            role_label = "Kế toán trưởng"
+        elif predicate == "HAS_EXECUTIVE":
+            if role in {"general director", "chief executive officer", "ceo"}:
+                role_label = "Tổng giám đốc"
+            elif role in {"deputy general director", "deputy chief executive", "deputy ceo"}:
+                role_label = "Phó tổng giám đốc"
+        if role_label:
+            label = role_label
         if reference_only:
             prefix = "Tài liệu có thông tin liên quan về" if concept == "ownership_shareholders" else "Tài liệu có thông tin về"
             text = f"{prefix} {label}{company}"
         else:
             names = _typed_roster_names(claim)
             if names:
-                text = f"Danh sách {label}{company}: " + "; ".join(names) + "."
+                prefix = f"{role_label}{company}: " if role_label else f"Danh sách {label}{company}: "
+                text = prefix + "; ".join(names) + "."
             else:
                 text = f"Tài liệu ghi nhận {label}{company}."
-            if claim.get("complete") is not True and claim.get("completeness_verified") is not True:
+            if not role_label and claim.get("complete") is not True and claim.get("completeness_verified") is not True:
                 text += " Danh sách trong nguồn chưa được xác nhận là đầy đủ."
-        details = ", ".join(value for value in (period, scope) if value)
+        details = ", ".join(value for value in (period, scope, _source_observation_text(claim)) if value)
         return text + (f" ({details})" if details else "")
 
     # An issuer-written explanation is a source claim with its own provenance
@@ -1131,6 +1853,8 @@ def _reason_text(reason: str) -> str:
         return "Chưa đủ hai số liệu đã kiểm chứng để thực hiện phép tính theo yêu cầu."
     if reason in {"operation_incomplete", "derived_operation_unverified"}:
         return "Chưa có kết quả đã được kiểm chứng cho phần yêu cầu này."
+    if reason == "deposit_at_bank_unsupported":
+        return "Hiện chatbot chưa hỗ trợ xác minh chi tiết khoản tiền gửi của doanh nghiệp tại ngân hàng được hỏi."
     if reason.startswith("zero_denominator"):
         return "Chưa thể tính tỷ lệ vì số ở mẫu số bằng 0."
     if reason == "entity_contribution_analysis_unsupported":
@@ -1309,6 +2033,14 @@ def _context_goal_label(context: dict[str, Any]) -> str:
     ))
     if label:
         return re.sub(r"\s+", " ", label).strip()[:120]
+    topic = str(
+        context.get("concept_id")
+        or context.get("qualitative_concept")
+        or context.get("topic")
+        or ""
+    ).strip()
+    if topic in _FINANCIAL_DOCUMENT_TOPIC_LABELS:
+        return _FINANCIAL_DOCUMENT_TOPIC_LABELS[topic]
     operation = _fold(context.get("operation"))
     labels = {
         "period_comparison": "so sánh giữa các kỳ",
@@ -1565,15 +2297,513 @@ def _limitation_groups(
     return output
 
 
+_FINANCIAL_LIMITATION_TOPICS = frozenset(_FINANCIAL_DOCUMENT_TOPIC_LABELS)
+_FINANCIAL_LIMITATION_GLOBAL_REASONS = frozenset({
+    "financial_document_partial_observation",
+    "financial_requirement_unresolved",
+    "topic_facts_unverified",
+    "topic_concept_mismatch",
+    "topic_observation_support_only",
+    "operation_incomplete",
+    "derived_operation_unverified",
+    "completeness_unverified",
+    "delivery_missing_result",
+    "component_blocked_by_source",
+    "latest_period_unverified",
+    "obligation_unanswered",
+})
+_FINANCIAL_LIMITATION_REASON_HINTS = {
+    "loan_industry_breakdown": frozenset({
+        "industry_header_unverified",
+        "industry_loan_source_anchor_unverified",
+        "industry_period_binding_unverified",
+        "industry_amount_or_percentage_unverified",
+        "topic_industry_unverified",
+        "topic_industry_values_unverified",
+    }),
+    "borrower_companies": frozenset({
+        "related_party_table_not_borrower_evidence",
+        "lender_to_borrower_direction_unverified",
+        "named_real_estate_borrowers_unverified",
+        "topic_borrower_unverified",
+        "topic_direction_unverified",
+        "relation_industry_filter_unrequested",
+        "relation_industry_mismatch",
+        "relation_industry_unsupported",
+        "relation_source_evidence_unverified",
+        "relation_fact_locator_unverified",
+        "relation_source_version_mismatch",
+        "relation_source_chunk_mismatch",
+        "relation_fact_role_unverified",
+        "relation_lender_anchor_unverified",
+        "relation_source_issuer_unverified",
+        "relation_source_issuer_mismatch",
+        "relation_cross_issuer_unverified",
+        "relation_period_unverified",
+        "relation_period_mismatch",
+        "relation_scope_unverified",
+        "relation_group_scope_mismatch",
+        "relation_industry_evidence_unverified",
+        "relation_industry_evidence_mismatch",
+        "relation_industry_version_mismatch",
+        "relation_industry_chunk_mismatch",
+        "relation_industry_period_mismatch",
+        "legal_borrower_unresolved",
+    }),
+    "lender_debt_ranking": frozenset({
+        "lender_debt_table_unverified",
+        "lender_column_unverified",
+        "lender_amount_columns_unverified",
+        "lender_amounts_unverified",
+        "topic_lender_amount_unverified",
+    }),
+    "collateral_assets": frozenset({
+        "collateral_relationship_unverified",
+        "named_collateral_unverified",
+        "topic_collateral_unverified",
+    }),
+}
+_FINANCIAL_LIMITATION_PARTIAL_REASONS = frozenset({
+    "financial_document_partial_observation",
+    "financial_requirement_unresolved",
+    "topic_facts_unverified",
+    "topic_concept_mismatch",
+    "topic_observation_support_only",
+    "operation_incomplete",
+    "derived_operation_unverified",
+    "completeness_unverified",
+    "delivery_missing_result",
+    "component_blocked_by_source",
+    "obligation_unanswered",
+})
+
+
+def _financial_limitation_topic(value: object) -> str | None:
+    topic = str(value or "").strip()
+    return topic if topic in _FINANCIAL_LIMITATION_TOPICS else None
+
+
+def _financial_limitation_issuer(claim: dict[str, Any]) -> str:
+    for key in ("ticker", "issuer", "entity", "company"):
+        value = _clean_markup(claim.get(key) or "")
+        if value:
+            return value
+    return ""
+
+
+def _financial_limitation_entries(
+    answer: Answer | None,
+    reasons: tuple[str, ...],
+) -> list[dict[str, Any]]:
+    """Collect topic-scoped claims and authority reasons for final copy.
+
+    This is presentation-only.  It reads the accepted claims and final
+    authority ledger, while leaving both objects untouched.  Authority
+    obligation boundaries are preferred so a mixed answer cannot attach one
+    issuer's limitation to another topic.
+    """
+
+    if answer is None:
+        return []
+    entries: list[dict[str, Any]] = []
+    authority = answer.routing_metadata.get("answer_authority")
+    authority_has_obligations = False
+    authority_has_nonfinancial = False
+    nonfinancial_reason_codes: set[str] = set()
+
+    def indexes_from(raw: object) -> tuple[int, ...]:
+        values: list[int] = []
+        for value in raw or () if isinstance(raw, (list, tuple, set)) else ():
+            try:
+                index = int(value)
+            except (TypeError, ValueError):
+                continue
+            if 0 <= index < len(answer.claims):
+                values.append(index)
+        return tuple(dict.fromkeys(values))
+
+    def claim_topic(claim: dict[str, Any]) -> str | None:
+        return _financial_limitation_topic(
+            claim.get("concept_id") or claim.get("topic")
+        )
+
+    def claim_indexes(entry: dict[str, Any]) -> tuple[int, ...]:
+        return tuple(entry.get("claim_indexes") or ())
+
+    def append_claim(entry: dict[str, Any], index: int) -> None:
+        if index not in entry["claim_indexes"]:
+            entry["claim_indexes"].append(index)
+        claim = answer.claims[index]
+        if claim not in entry["claims"]:
+            entry["claims"].append(claim)
+        issuer = _financial_limitation_issuer(claim)
+        if issuer and not entry.get("issuer"):
+            entry["issuer"] = issuer
+
+    def add_entry(
+        topic: str,
+        *,
+        obligation_id: str = "",
+        indexes: tuple[int, ...] = (),
+        local_reasons: tuple[str, ...] = (),
+        context: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        context = context or {}
+        entry = {
+            "topic": topic,
+            "obligation_id": obligation_id,
+            "claim_indexes": [],
+            "claims": [],
+            "reasons": list(dict.fromkeys(local_reasons)),
+            "issuer": "",
+        }
+        for index in indexes:
+            append_claim(entry, index)
+        if not entry["issuer"]:
+            for key in ("ticker", "issuer", "entity", "company"):
+                value = _clean_markup(context.get(key) or "")
+                if value:
+                    entry["issuer"] = value
+                    break
+        entries.append(entry)
+        return entry
+
+    if isinstance(authority, dict):
+        for raw in authority.get("obligations") or ():
+            if not isinstance(raw, dict):
+                continue
+            authority_has_obligations = True
+            raw_codes = {
+                str(value)
+                for value in (*raw.get("reasons", ()), *raw.get("unresolved", ()))
+                if value and str(value) in reasons
+            }
+            topic = _financial_limitation_topic(
+                raw.get("concept_id") or raw.get("qualitative_concept") or raw.get("topic")
+            )
+            if topic is None:
+                authority_has_nonfinancial = True
+                nonfinancial_reason_codes.update(raw_codes)
+                continue
+            local_codes = tuple(
+                code for code in reasons
+                if code in raw_codes
+            )
+            indexes = tuple(dict.fromkeys((
+                *indexes_from(raw.get("direct_claim_indices")),
+                *indexes_from(raw.get("reference_claim_indices")),
+            )))
+            add_entry(
+                topic,
+                obligation_id=str(raw.get("obligation_id") or ""),
+                indexes=indexes,
+                local_reasons=local_codes,
+                context=raw,
+            )
+
+    # Claims can be present before final authority reconciliation or can carry
+    # a topic index that the authority did not repeat.  Attach them to the
+    # matching obligation entry when possible; otherwise create a bounded
+    # presentation entry for that accepted claim.
+    for index, claim in enumerate(answer.claims):
+        topic = claim_topic(claim)
+        if topic is None:
+            continue
+        obligation_id = str(claim.get("obligation_id") or "")
+        issuer = _financial_limitation_issuer(claim)
+        entry = next(
+            (
+                value for value in entries
+                if value["topic"] == topic
+                and (not obligation_id or not value["obligation_id"] or value["obligation_id"] == obligation_id)
+                and (not issuer or not value.get("issuer") or value.get("issuer") == issuer)
+            ),
+            None,
+        )
+        if entry is None:
+            entry = add_entry(topic, obligation_id=obligation_id, indexes=(), context=claim)
+        append_claim(entry, index)
+
+    if not entries:
+        metadata_topic = _financial_limitation_topic(
+            answer.routing_metadata.get("financial_document_topic")
+        )
+        if metadata_topic:
+            add_entry(metadata_topic)
+    if not entries:
+        return []
+
+    # Unscoped reasons are assigned only when authority has no unrelated
+    # obligation.  This prevents a cash/revenue gap from being swallowed by
+    # the sole financial-document entry, while still supporting legacy
+    # answers whose top-level ledger contains the only available detail.
+    for entry in entries:
+        local = set(entry["reasons"])
+        if not authority_has_obligations:
+            if len(entries) == 1:
+                local.update(reasons)
+            else:
+                hints = _FINANCIAL_LIMITATION_REASON_HINTS[entry["topic"]]
+                local.update(reason for reason in reasons if reason in hints)
+        elif not authority_has_nonfinancial:
+            if len(entries) == 1:
+                local.update(reason for reason in reasons if reason not in nonfinancial_reason_codes)
+            else:
+                hints = _FINANCIAL_LIMITATION_REASON_HINTS[entry["topic"]]
+                local.update(reason for reason in reasons if reason in hints)
+        else:
+            hints = _FINANCIAL_LIMITATION_REASON_HINTS[entry["topic"]]
+            local.update(
+                reason for reason in reasons if reason in hints
+            )
+        entry["reasons"] = list(dict.fromkeys(local))
+        facts: list[dict[str, Any]] = []
+        for claim in entry["claims"]:
+            for fact in _financial_topic_facts(claim):
+                if fact not in facts:
+                    facts.append(fact)
+        entry["facts"] = facts
+        entry["nonfinancial_reasons"] = tuple(nonfinancial_reason_codes)
+    return entries
+
+
+def _financial_limitation_message(
+    entry: dict[str, Any],
+) -> tuple[str, frozenset[str]]:
+    """Render one topic's user-facing limitation without exposing codes."""
+
+    topic = str(entry.get("topic") or "")
+    reasons = frozenset(str(value) for value in entry.get("reasons") or () if value)
+    facts = tuple(entry.get("facts") or ())
+    has_facts = bool(facts)
+    has_latest = "latest_period_unverified" in reasons
+    claim_incomplete = has_facts and any(
+        claim.get("complete") is not True
+        for claim in entry.get("claims") or ()
+    )
+    partial_gap = bool(reasons & _FINANCIAL_LIMITATION_PARTIAL_REASONS) or claim_incomplete
+    consumed = frozenset(
+        reason for reason in reasons
+        if reason in _FINANCIAL_LIMITATION_GLOBAL_REASONS
+        or reason in _FINANCIAL_LIMITATION_REASON_HINTS.get(topic, ())
+    )
+    messages: list[str] = []
+
+    if topic == "loan_industry_breakdown":
+        has_amount = any(
+            fact.get("amount") is not None and str(fact.get("amount_unit") or "").strip()
+            for fact in facts
+        )
+        has_percentage = any(
+            fact.get("percentage") is not None and str(fact.get("percentage_unit") or "").strip() == "%"
+            for fact in facts
+        )
+        if has_amount and has_percentage:
+            messages.append("Đã xác nhận các giá trị và tỷ trọng trong bảng.")
+        elif has_amount:
+            messages.append("Đã xác nhận các giá trị trong bảng.")
+        elif has_percentage:
+            messages.append("Đã xác nhận các tỷ trọng được nêu trong bảng.")
+        else:
+            messages.append("Chưa xác nhận được cơ cấu dư nợ cho vay theo ngành từ phần tài liệu đã đọc.")
+        if has_amount and not has_percentage and reasons & {
+            "industry_amount_or_percentage_unverified",
+            "topic_industry_values_unverified",
+            "topic_facts_unverified",
+        }:
+            messages.append("Chưa trích xuất được tỷ trọng tương ứng.")
+        elif has_percentage and not has_amount and reasons & {
+            "industry_amount_or_percentage_unverified",
+            "topic_industry_values_unverified",
+        }:
+            messages.append("Chưa trích xuất được giá trị tương ứng.")
+        if has_facts and partial_gap:
+            messages.append("Chưa xác nhận đầy đủ toàn bộ cơ cấu theo yêu cầu.")
+    elif topic == "collateral_assets":
+        collateral_gap = partial_gap or bool(reasons & _FINANCIAL_LIMITATION_REASON_HINTS[topic])
+        if has_facts and collateral_gap:
+            messages.append("Đây là phần tài sản tìm được trong báo cáo; chưa xác nhận được toàn bộ danh sách.")
+        elif not has_facts and reasons & {
+            "named_collateral_unverified",
+            "topic_collateral_unverified",
+            "collateral_relationship_unverified",
+            "financial_document_partial_observation",
+            "topic_facts_unverified",
+            "searched_but_no_support",
+            "no_evidence_found",
+        }:
+            messages.append("Chưa xác nhận được tên tài sản hoặc dự án thế chấp từ phần tài liệu đã đọc.")
+    elif topic == "borrower_companies":
+        borrower_gap = partial_gap or bool(reasons & _FINANCIAL_LIMITATION_REASON_HINTS[topic])
+        real_estate = "named_real_estate_borrowers_unverified" in reasons
+        subject = "doanh nghiệp bất động sản" if real_estate else "doanh nghiệp"
+        if has_facts and borrower_gap:
+            messages.append(f"Đã xác nhận được một số {subject} trong trích đoạn; chưa xác nhận được đầy đủ danh sách.")
+        elif not has_facts and borrower_gap:
+            messages.append(f"Chưa xác nhận được tên từng {subject} vay vốn từ phần tài liệu đã đọc.")
+        if "legal_borrower_unresolved" in reasons:
+            if any(_borrower_scope_kind(fact) == "consolidated_group" for fact in facts):
+                messages.append(
+                    "Nguồn chỉ xác nhận phạm vi nhóm hợp nhất; chưa xác định được pháp nhân vay cụ thể."
+                )
+            else:
+                messages.append(
+                    "Nguồn chưa xác định được pháp nhân vay cụ thể trong phạm vi đơn vị báo cáo được ghi nhận."
+                )
+    elif topic == "lender_debt_ranking":
+        lender_gap = partial_gap or bool(reasons & _FINANCIAL_LIMITATION_REASON_HINTS[topic])
+        if has_facts and lender_gap:
+            messages.append("Đã trích xuất được một số số dư theo từng ngân hàng; chưa đủ cơ sở để xác định bên cho vay lớn nhất.")
+        elif not has_facts and lender_gap:
+            messages.append("Chưa trích xuất được số dư theo từng ngân hàng để xác định bên cho vay lớn nhất.")
+
+    if has_latest:
+        messages.append("Chưa xác nhận được đây là dữ liệu mới nhất đã công bố.")
+    if not messages:
+        messages.append("Chưa xác nhận được phần yêu cầu này từ tài liệu đã đọc.")
+    return " ".join(dict.fromkeys(messages)), consumed
+
+
+def _nonfinancial_shared_limitation_groups(
+    answer: Answer | None,
+    reasons: Iterable[str],
+) -> tuple[dict[str, Any], ...]:
+    """Keep a shared reason visible for unrelated authority obligations.
+
+    A reason may legitimately occur on both a financial-document goal and a
+    cash/revenue goal.  The financial copy consumes the code for its own
+    sentence, so render a filtered authority view for the unrelated goals to
+    retain their existing scoped wording without duplicating the financial
+    topic's technical text.
+    """
+
+    if answer is None:
+        return ()
+    authority = answer.routing_metadata.get("answer_authority")
+    if not isinstance(authority, dict):
+        return ()
+    obligations: list[dict[str, Any]] = []
+    for raw in authority.get("obligations") or ():
+        if not isinstance(raw, dict):
+            continue
+        topic = _financial_limitation_topic(
+            raw.get("concept_id") or raw.get("qualitative_concept") or raw.get("topic")
+        )
+        if topic is not None:
+            continue
+        codes = {
+            str(value)
+            for value in (*raw.get("reasons", ()), *raw.get("unresolved", ()))
+            if value
+        }
+        if codes.intersection(str(reason) for reason in reasons if reason):
+            obligations.append(raw)
+    if not obligations:
+        return ()
+    filtered_authority = dict(authority)
+    filtered_authority["obligations"] = obligations
+    filtered_answer = replace(
+        answer,
+        routing_metadata={
+            **answer.routing_metadata,
+            "answer_authority": filtered_authority,
+        },
+    )
+    return tuple(
+        _limitation_groups(filtered_answer, reasons)
+    )
+
+
+def _financial_limitation_has_mixed_authority(answer: Answer | None) -> bool:
+    if answer is None:
+        return False
+    authority = answer.routing_metadata.get("answer_authority")
+    if not isinstance(authority, dict):
+        return False
+    has_financial = False
+    has_nonfinancial = False
+    for raw in authority.get("obligations") or ():
+        if not isinstance(raw, dict):
+            continue
+        topic = _financial_limitation_topic(
+            raw.get("concept_id") or raw.get("qualitative_concept") or raw.get("topic")
+        )
+        if topic is None:
+            has_nonfinancial = True
+        else:
+            has_financial = True
+    return has_financial and has_nonfinancial
+
+
 def _limitation_text(
     reasons: Iterable[str],
     answer: Answer | None = None,
 ) -> str:
-    return " ".join(
-        str(group["text"])
-        for group in _limitation_groups(answer, reasons)
-        if group.get("text")
+    values = tuple(dict.fromkeys(str(reason) for reason in reasons if reason))
+    entries = _financial_limitation_entries(answer, values)
+    if not entries:
+        return " ".join(
+            str(group["text"])
+            for group in _limitation_groups(answer, values)
+            if group.get("text")
+        )
+
+    messages: list[str] = []
+    consumed: set[str] = set()
+    multiple = len(entries) > 1 or _financial_limitation_has_mixed_authority(answer)
+    for entry in entries:
+        if not entry.get("reasons") and not entry.get("facts"):
+            continue
+        message, entry_consumed = _financial_limitation_message(entry)
+        consumed.update(entry_consumed)
+        if multiple:
+            label = _FINANCIAL_DOCUMENT_TOPIC_LABELS[entry["topic"]]
+            issuer = _clean_markup(entry.get("issuer") or "")
+            prefix = f"{issuer} — {label}" if issuer else label
+            message = f"{prefix}: {message}"
+        if message not in messages:
+            messages.append(message)
+
+    nonfinancial_owned = {
+        str(reason)
+        for entry in entries
+        for reason in entry.get("nonfinancial_reasons") or ()
+    }
+    shared_nonfinancial = consumed.intersection(nonfinancial_owned)
+    if shared_nonfinancial:
+        messages.extend(
+            str(group["text"])
+            for group in _nonfinancial_shared_limitation_groups(answer, shared_nonfinancial)
+            if group.get("text") and str(group["text"]) not in messages
+        )
+    # Keep an unowned global financial marker readable when a mixed answer
+    # lacks a precise authority edge.  A reason owned by another obligation
+    # remains with the ordinary scoped renderer below.
+    unowned_global = tuple(
+        reason for reason in values
+        if reason not in consumed
+        and reason not in nonfinancial_owned
+        and reason in _FINANCIAL_LIMITATION_GLOBAL_REASONS
     )
+    if unowned_global:
+        if "latest_period_unverified" in unowned_global:
+            messages.append("Chưa xác nhận được đây là dữ liệu mới nhất đã công bố.")
+        if any(
+            reason in unowned_global
+            for reason in _FINANCIAL_LIMITATION_GLOBAL_REASONS
+            if reason != "latest_period_unverified"
+        ):
+            messages.append("Chưa xác nhận đầy đủ thông tin từ phần tài liệu đã đọc.")
+        consumed.update(unowned_global)
+
+    remaining = tuple(reason for reason in values if reason not in consumed)
+    if remaining:
+        messages.extend(
+            str(group["text"])
+            for group in _limitation_groups(answer, remaining)
+            if group.get("text") and str(group["text"]) not in messages
+        )
+    return " ".join(messages)
 
 
 def _safe_existing_text(answer: Answer) -> str:
@@ -1642,6 +2872,7 @@ def _presentation_blocks(
             kind = "education"
             related = False
             components = ("education",)
+            comparison_status = None
         else:
             related = index in reference_indexes
             components = _claim_output_components(claim, obligation_ids, by_id)
@@ -1654,11 +2885,24 @@ def _presentation_blocks(
                 mapping,
                 reference_indexes,
             )
+            source_comparison = _claim_has_source_comparison(
+                claim, obligation_ids, by_id,
+            )
+            comparison_status = (
+                _source_comparison_status(answer, obligation_ids)
+                if source_comparison else None
+            )
+            value_renderer = (
+                _source_comparison_display_value
+                if comparison_status == "conflict"
+                else _primary_display_value
+            )
             text = _claim_text(
                 claim,
                 item,
                 receipts,
                 reference_only=related,
+                value_renderer=value_renderer,
                 components=components,
             )
             kind = "reference" if related else "result"
@@ -1679,10 +2923,12 @@ def _presentation_blocks(
             "text_source_index": index,
             "reference_claim_indices": [index] if related else [],
         }
+        if comparison_status == "conflict":
+            block["source_comparison_exact"] = True
         if kind == "reference":
             block["related_only"] = True
         blocks.append(block)
-    blocks = _deduplicate_financial_blocks(answer, blocks)
+    blocks = _deduplicate_financial_blocks(answer, blocks, obligations)
     authority = answer.routing_metadata.get("answer_authority") or {}
     reasons = list(_residual_reasons(answer))
     if reasons and answer.state in {"partial", "insufficient"}:
@@ -1766,6 +3012,7 @@ def _canonical_claim_text(
     item: Obligation | None = None,
     components: Iterable[str] | None = None,
     mixed_reference: bool = False,
+    value_renderer: Callable[[Any, str | None], str] = _independent_display_value,
 ) -> str:
     """Return the projection the guard can recompute without the presenter."""
     return _claim_text(
@@ -1773,7 +3020,7 @@ def _canonical_claim_text(
         item,
         receipts,
         reference_only=reference_only,
-        value_renderer=_independent_display_value,
+        value_renderer=value_renderer,
         components=components,
         mixed_reference=mixed_reference,
     )
@@ -1795,6 +3042,8 @@ def _merge_block_references(
     target["required_output_components"] = list(_ordered_components(
         (*target.get("required_output_components", ()), *source.get("required_output_components", ()))
     ))
+    if target.get("source_comparison_exact") or source.get("source_comparison_exact"):
+        target["source_comparison_exact"] = True
     indexes = [int(value) for value in target.get("claim_indices") or () if str(value).lstrip("-").isdigit()]
     reference_indexes = set(int(value) for value in target.get("reference_claim_indices") or () if str(value).lstrip("-").isdigit())
     direct_indexes = [index for index in indexes if index not in reference_indexes]
@@ -1814,6 +3063,11 @@ def _merge_block_references(
             reference_only=not direct_indexes,
             components=target.get("required_output_components") or None,
             mixed_reference=bool(direct_indexes and reference_indexes),
+            value_renderer=(
+                _source_comparison_display_value
+                if target.get("source_comparison_exact") is True
+                else _independent_display_value
+            ),
         )
     target["provenance"] = {
         "claim_indices": list(target.get("claim_indices") or ()),
@@ -1824,6 +3078,7 @@ def _merge_block_references(
 def _deduplicate_financial_blocks(
     answer: Answer,
     blocks: list[dict[str, Any]],
+    obligations: Iterable[Obligation] = (),
 ) -> list[dict[str, Any]]:
     """Coalesce repeated source facts in the rendered projection only.
 
@@ -1833,6 +3088,8 @@ def _deduplicate_financial_blocks(
     complete accepted graph after the visual duplicate is removed.
     """
     grouped: dict[tuple[Any, ...], int] = {}
+    source_group_claims: dict[int, list[int]] = {}
+    source_obligation_ids = _source_comparison_obligation_ids(answer, obligations)
     result: list[dict[str, Any]] = []
     for block in blocks:
         if block.get("kind") not in {"result", "reference"}:
@@ -1851,12 +3108,42 @@ def _deduplicate_financial_blocks(
             result.append(block)
             continue
         claim = answer.claims[index]
+        block_obligation_ids = {
+            str(value) for value in block.get("obligation_ids") or () if value
+        }
+        source_comparison_block = bool(
+            source_obligation_ids.intersection(block_obligation_ids)
+            or claim.get("source_comparison_source") is True
+            or str(claim.get("operation") or "").strip().lower() == "source_arbitration"
+        )
+        source_target: int | None = None
+        if source_comparison_block:
+            # R1 and R2 may describe the same accepted publication with
+            # different operation/period-kind labels.  Only coalesce after
+            # the provenance-aware helper proves that both observations are
+            # typed, equal, and in one publication group.
+            for previous_index, claim_indexes in source_group_claims.items():
+                if any(
+                    _source_comparison_duplicate_pair(answer, previous_claim, index)
+                    for previous_claim in claim_indexes
+                ):
+                    previous = result[previous_index]
+                    _merge_block_references(previous, block, answer)
+                    claim_indexes.append(index)
+                    source_target = previous_index
+                    break
+            if source_target is not None:
+                # The current block was merged into an earlier source group.
+                continue
         key = _financial_fact_semantic_key(
             claim,
             _receipts_for_claim(answer, claim, index),
         )
         if key is None:
+            source_target = len(result)
             result.append(block)
+            if source_comparison_block:
+                source_group_claims[source_target] = [index]
             continue
         # Direct/observed/reference are presentation roles.  They do not
         # split an otherwise identical financial identity; the merge below
@@ -1866,10 +3153,15 @@ def _deduplicate_financial_blocks(
         previous_index = grouped.get(grouped_key)
         if previous_index is None:
             grouped[grouped_key] = len(result)
+            source_target = len(result)
             result.append(block)
+            if source_comparison_block:
+                source_group_claims[source_target] = [index]
             continue
         previous = result[previous_index]
         _merge_block_references(previous, block, answer)
+        if source_comparison_block:
+            source_group_claims.setdefault(previous_index, []).append(index)
     return result
 
 
@@ -1963,7 +3255,14 @@ def _grouped_claim_order_is_valid(
                 for index in indexes
             ]
             if keys[0] is None or any(key != keys[0] for key in keys[1:]):
-                return False
+                if _source_comparison_group_is_valid(answer, indexes):
+                    # Source comparison deliberately permits equivalent
+                    # annual/date and operation labels after provenance has
+                    # proved one publication.  Other presentation groups
+                    # retain the strict semantic key above.
+                    pass
+                else:
+                    return False
             reference_indexes = _authority_reference_indexes(answer)
             expected_group_kind = "result" if any(index not in reference_indexes for index in indexes) else "reference"
             if block.get("kind") != expected_group_kind:
@@ -2022,6 +3321,11 @@ def _canonical_block_text(
         reference_only=all_reference,
         components=block.get("required_output_components") or None,
         mixed_reference=bool(direct and reference_indexes.intersection(indexes)),
+        value_renderer=(
+            _source_comparison_display_value
+            if block.get("source_comparison_exact") is True
+            else _independent_display_value
+        ),
     ), source_index
 
 
@@ -2268,6 +3572,7 @@ def _minimal_claim_text(
     locale: str = "vi",
     components: Iterable[str] | None = None,
     mixed_reference: bool = False,
+    value_renderer: Callable[[Any, str | None], str] = _independent_display_value,
 ) -> str:
     """Render accepted fields without extraction or list inference."""
     if claim.get("output_type") == "education":
@@ -2281,6 +3586,7 @@ def _minimal_claim_text(
         reference_only=reference_only,
         components=components,
         mixed_reference=mixed_reference,
+        value_renderer=value_renderer,
     )
 
 
@@ -2360,6 +3666,11 @@ def _build_minimal_presentation(
                 mapping,
                 _authority_reference_indexes(answer),
             )
+            comparison_status = (
+                _source_comparison_status(answer, obligation_ids)
+                if _claim_has_source_comparison(claim, obligation_ids, by_id)
+                else None
+            )
             block_text = _minimal_claim_text(
                 claim,
                 receipts,
@@ -2367,6 +3678,11 @@ def _build_minimal_presentation(
                 reference_only=block_kind == "reference",
                 locale=locale,
                 components=components,
+                value_renderer=(
+                    _source_comparison_display_value
+                    if comparison_status == "conflict"
+                    else _independent_display_value
+                ),
             )
             block = {
                 "kind": block_kind,
@@ -2383,10 +3699,12 @@ def _build_minimal_presentation(
                 "text_source_index": index,
                 "reference_claim_indices": [index] if block_kind == "reference" else [],
             }
+            if comparison_status == "conflict":
+                block["source_comparison_exact"] = True
             if block_kind == "reference":
                 block["related_only"] = True
             blocks.append(block)
-        blocks = _deduplicate_financial_blocks(answer, blocks)
+        blocks = _deduplicate_financial_blocks(answer, blocks, obligations)
     authority = answer.routing_metadata.get("answer_authority") or {}
     reasons = list(_residual_reasons(answer))
     if reasons and answer.state in {"partial", "insufficient"}:

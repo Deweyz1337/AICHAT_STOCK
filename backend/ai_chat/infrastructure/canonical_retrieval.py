@@ -23,6 +23,10 @@ def canonical_table_plan(planner, text, *, ticker, locale, requirements, periods
         # subtraction of the first and last row in a multi-metric table.
         "comparison": (FinancialOperation.MULTI_TABLE_COMPOSITION, AnswerShape.COMPOSITION),
         "period_comparison": (FinancialOperation.MULTI_TABLE_COMPOSITION, AnswerShape.COMPOSITION),
+        # Source arbitration collects same-period observations from separate
+        # publications. Keep the accepted relation on the obligation; this
+        # bridge only asks the typed-table adapter for source operands.
+        "source_arbitration": (FinancialOperation.MULTI_TABLE_COMPOSITION, AnswerShape.COMPOSITION),
         "aggregation": (FinancialOperation.AGGREGATION, AnswerShape.AGGREGATE),
         # Return verified source operands. The accepted operation remains on
         # Obligation and is calculated once by planned_execution's kernel.

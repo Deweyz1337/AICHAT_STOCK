@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -15,7 +15,22 @@ from ai_chat.application.evidence_operations import (
     execute_set_intersection,
 )
 from ai_chat.application.report_periods import resolve_qualitative_report_period
-from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, ProbeResult
+from ai_chat.application.financial_document_discovery import (
+    FinancialDocumentObservation,
+    FinancialDocumentTopic,
+    classify_financial_document_request,
+    classify_financial_document_topics,
+    extract_financial_document_observation,
+    extract_financial_document_relation_observation,
+    extract_relation_industry_evidence,
+    is_financial_document_request,
+    relation_lender_aliases,
+    relation_lender_canonical_name,
+    relation_lender_key,
+    topic_search_aliases,
+    topic_spec,
+)
 from ai_chat.application.relationship_roles import (
     is_role_lookup_query,
     resolve_relationship_role,
@@ -28,6 +43,37 @@ def fold(value: str) -> str:
     return "".join(
         c for c in unicodedata.normalize("NFD", value).casefold()
         if unicodedata.category(c) != "Mn"
+    )
+
+
+_RELATION_REAL_ESTATE_TERMS = (
+    "bat dong san",
+    "bds",
+    "real estate",
+    "property developer",
+)
+
+# Cross-issuer borrower discovery can return several distinct reporting
+# issuers in one bounded hybrid pass.  Keep a small presentation budget so a
+# lower-scored but source-distinct observation is not hidden by the old
+# six-item cap, while retaining an explicit truncation signal and the normal
+# incomplete-list caveat.
+_BORROWER_OBSERVATION_BUDGET = 12
+_RELATION_CROSS_QUERY_BUDGET = 60
+_RELATION_SAME_ISSUER_BUDGET = 20
+
+
+def _relation_requests_real_estate(text: str) -> bool:
+    folded = fold(text)
+    return any(term in folded for term in _RELATION_REAL_ESTATE_TERMS)
+
+
+def _relation_fact_has_real_estate_evidence(fact: dict[str, Any]) -> bool:
+    """Keep only facts with an explicit requested industry qualification."""
+
+    industry = fold(str(fact.get("industry") or fact.get("industry_label") or ""))
+    return "real_estate" in industry or any(
+        term in industry for term in _RELATION_REAL_ESTATE_TERMS
     )
 
 
@@ -490,6 +536,9 @@ def is_supported_qualitative_request(
     *,
     concept_id: str | None = None,
 ) -> bool:
+    financial_topic = topic_spec(concept_id) if concept_id else classify_financial_document_request(text)
+    if financial_topic is not None:
+        return True
     intent = (
         next(
             (item for item in QUALITATIVE_INTENTS if item.concept_id == concept_id),
@@ -898,8 +947,39 @@ class ExtractiveDocumentAdapter:
     def __init__(self, repository: Any, *, corpus_id: str):
         self.repository = repository
         self.corpus_id = corpus_id
+        # Coverage-first routing and execution share one adapter for a turn.
+        # Keep a tiny request-local candidate cache so a typed probe does not
+        # repeat the same hybrid scan immediately before answer composition.
+        # The filter (including tenant/cutoff/scope) is part of the key; this
+        # cache is never process-global and cannot cross the adapter's source
+        # authorization boundary.
+        self._financial_candidate_cache: dict[tuple[Any, ...], tuple[RetrievalFilter, tuple[tuple[Any, FinancialDocumentObservation], ...], bool]] = {}
 
-    def answer(self, text: str, *, ticker: str, auth: AuthorizationContext, retrieval_filter: RetrievalFilter | None = None, concept_id: str | None = None) -> Answer:
+    def answer(
+        self,
+        text: str,
+        *,
+        ticker: str,
+        auth: AuthorizationContext,
+        retrieval_filter: RetrievalFilter | None = None,
+        concept_id: str | None = None,
+        operation: str | None = None,
+    ) -> Answer:
+        topic_specification = topic_spec(concept_id) if concept_id else None
+        financial_topic = (
+            topic_specification.topic
+            if topic_specification is not None
+            else classify_financial_document_request(text)
+        )
+        if financial_topic is not None:
+            return self._answer_financial_topic(
+                text,
+                topic=financial_topic,
+                ticker=ticker,
+                auth=auth,
+                retrieval_filter=retrieval_filter,
+                operation=operation,
+            )
         if concept_id is None and _requests_set_intersection(text):
             return self._answer_set_intersection(
                 text,
@@ -1069,6 +1149,1344 @@ class ExtractiveDocumentAdapter:
             narrowed_features,
             state="full" if narrowed_quote != quote else state,
         )
+
+    def _financial_topic_filters(
+        self,
+        text: str,
+        *,
+        topic: FinancialDocumentTopic | None = None,
+        ticker: str,
+        auth: AuthorizationContext,
+        retrieval_filter: RetrievalFilter | None,
+    ) -> RetrievalFilter:
+        if retrieval_filter is not None:
+            # A borrower-company question names the lender, while the
+            # requested companies may be reported by many issuers.  Keep the
+            # canonical tenant/corpus/period/scope/cutoff constraints and
+            # relax only the issuer ticker for this one bounded discovery
+            # family.  Other document topics remain issuer-scoped.
+            retrieval_filter = replace(retrieval_filter, answer_eligible_only=True)
+            if (topic or classify_financial_document_request(text)) == FinancialDocumentTopic.BORROWER_COMPANIES:
+                return replace(retrieval_filter, ticker=None)
+            return retrieval_filter
+        from ai_chat.infrastructure.knowledge import _requested_consolidation, _requested_report_type
+
+        selection = resolve_qualitative_report_period(text)
+        topic = topic or classify_financial_document_request(text)
+        return RetrievalFilter(
+            tenant_key=auth.tenant_key,
+            corpus_id=self.corpus_id,
+            ticker=(
+                None
+                if topic == FinancialDocumentTopic.BORROWER_COMPANIES
+                else str(ticker or "").upper() or None
+            ),
+            period_end=selection.exact,
+            period_end_from=selection.period_from,
+            period_end_to=selection.period_to,
+            report_type=_requested_report_type(text),
+            consolidated=_requested_consolidation(text),
+            answer_eligible_only=True,
+        )
+
+    def _relation_industry_evidence(
+        self,
+        chunk: Any,
+        *,
+        filters: RetrievalFilter,
+        borrower_names: tuple[str, ...] = (),
+    ) -> tuple[Any, dict[str, Any]] | None:
+        """Find activity evidence in the same admitted document version.
+
+        The lookup is deliberately small and post-filters the immutable
+        version id.  Matching only ticker/date would allow a duplicate or a
+        different report to lend an industry label to a relation.
+        """
+
+        search = getattr(self.repository, "search_text", None)
+        if not callable(search):
+            return None
+        version_id = str(getattr(chunk, "document_version_id", "") or "")
+        if not version_id:
+            return None
+        source_ticker = str(getattr(chunk, "ticker", "") or "").upper() or None
+        period = self._topic_period(chunk)
+        try:
+            period_end = date.fromisoformat(period) if period else None
+        except ValueError:
+            period_end = None
+        context_filters = replace(
+            filters,
+            ticker=source_ticker,
+            period_end=period_end,
+            required_text_anchors=(),
+            excluded_tickers=(),
+        )
+        # This is a bounded same-version enrichment lookup.  The extractor
+        # still validates the activity predicate in the returned chunk; one
+        # folded anchor is sufficient and avoids four identical hybrid
+        # vector scans for the same document version.
+        # Prefer principal-activity wording so the bounded result window is
+        # less likely to be filled by subsidiary or investment rows.  The
+        # deterministic extractor still applies the entity-bound guard; this
+        # query is only a retrieval hint.
+        aliases = ("hoạt động kinh doanh chính lĩnh vực kinh doanh bất động sản",)
+        seen: set[str] = set()
+        for alias in aliases:
+            for context_chunk in search(alias, context_filters, limit=8) or ():
+                context_id = str(getattr(context_chunk, "chunk_id", "") or id(context_chunk))
+                if context_id in seen:
+                    continue
+                seen.add(context_id)
+                if str(getattr(context_chunk, "document_version_id", "") or "") != version_id:
+                    continue
+                evidence = extract_relation_industry_evidence(
+                    str(getattr(context_chunk, "content", "") or ""),
+                    entity_names=borrower_names,
+                )
+                if evidence is not None:
+                    evidence = dict(evidence)
+                    evidence.update(
+                        {
+                            "document_version_id": version_id,
+                            "chunk_id": context_id,
+                            "source_ticker": source_ticker,
+                            "period_end": self._topic_period(context_chunk),
+                            "source_file": getattr(context_chunk, "source_file", ""),
+                            "source_uri": getattr(context_chunk, "source_uri", ""),
+                            "page_start": getattr(context_chunk, "page_start", None),
+                            "page_end": getattr(context_chunk, "page_end", None),
+                        }
+                    )
+                    return context_chunk, evidence
+        return None
+
+    def _attach_relation_context(
+        self,
+        chunk: Any,
+        observation: FinancialDocumentObservation,
+        *,
+        filters: RetrievalFilter,
+        industry_context: tuple[Any, dict[str, Any]] | None = None,
+    ) -> tuple[FinancialDocumentObservation, tuple[tuple[Any, dict[str, Any]], ...]]:
+        """Attach only same-version activity evidence to relation facts."""
+
+        context = industry_context
+        if context is None:
+            facts = tuple(dict(fact) for fact in observation.facts)
+            for fact in facts:
+                fact.setdefault("industry_evidence_status", "unverified")
+            return replace(
+                observation,
+                facts=facts,
+                supports_requested_fields=False,
+                reason=observation.reason or "industry_evidence_unverified",
+            ), ()
+        context_chunk, evidence = context
+        evidence_id = f"financial-document:borrower-industry:{getattr(context_chunk, 'chunk_id', '')}"
+        evidence = {
+            **evidence,
+            "source_issuer": next(
+                (
+                    str(fact.get("source_issuer") or "").strip()
+                    for fact in observation.facts
+                    if str(fact.get("source_issuer") or "").strip()
+                ),
+                None,
+            ),
+            "scope": self._topic_scope(context_chunk),
+        }
+        matched_entity = str(evidence.get("matched_entity") or "").strip()
+        facts: list[dict[str, Any]] = []
+        for original in observation.facts:
+            fact = dict(original)
+            if matched_entity:
+                borrower = fold(str(fact.get("borrower") or "").strip())
+                matched = fold(matched_entity)
+                # Entity-specific activity rows are attached only to the
+                # exact named borrower.  A short ticker cannot stand in for
+                # that legal-name proof.
+                if not borrower or not matched or borrower != matched:
+                    continue
+            fact.update(
+                {
+                    "industry": "real_estate",
+                    "industry_evidence_ids": [evidence_id],
+                    "industry_evidence_status": "same_document_version_activity",
+                    "industry_evidence": {
+                        "evidence_id": evidence_id,
+                        **evidence,
+                    },
+                }
+            )
+            facts.append(fact)
+        return (
+            replace(
+                observation,
+                facts=tuple(facts),
+                supports_requested_fields=bool(facts),
+                reason="" if facts else "industry_evidence_unverified",
+            ),
+            ((context_chunk, {**evidence, "evidence_id": evidence_id}),),
+        )
+
+    @staticmethod
+    def _topic_period(chunk: Any) -> str:
+        return str(getattr(chunk, "period_end", "") or "").strip()
+
+    @staticmethod
+    def _topic_scope(chunk: Any) -> str | None:
+        consolidated = getattr(chunk, "consolidated", None)
+        if consolidated is True:
+            return "consolidated"
+        if consolidated is False:
+            return "separate"
+        metadata = dict(getattr(chunk, "metadata", None) or {})
+        raw = metadata.get("scope") or metadata.get("reporting_scope")
+        return str(raw).strip() if raw else None
+
+    def _financial_topic_candidates(
+        self,
+        text: str,
+        *,
+        topic: FinancialDocumentTopic,
+        ticker: str,
+        auth: AuthorizationContext,
+        retrieval_filter: RetrievalFilter | None = None,
+    ) -> tuple[RetrievalFilter, tuple[tuple[Any, FinancialDocumentObservation], ...], bool]:
+        """Run one bounded lexical discovery pass and guarded extraction.
+
+        The search is deliberately finite: a small alias registry, deduped
+        chunks, and one source-shaped observation per chunk.  The method keeps
+        unsupported observations so callers can explain a searched-but-
+        unverified result without converting it to a corpus miss.
+        """
+
+        filters = self._financial_topic_filters(
+            text,
+            topic=topic,
+            ticker=ticker,
+            auth=auth,
+            retrieval_filter=retrieval_filter,
+        )
+        cache_key = (
+            str(text),
+            topic.value if isinstance(topic, FinancialDocumentTopic) else str(topic),
+            str(ticker or "").upper(),
+            filters,
+        )
+        cached = self._financial_candidate_cache.get(cache_key)
+        if cached is not None:
+            return cached
+        search = getattr(self.repository, "search_text", None)
+        if not callable(search):
+            raise LookupError("financial_discovery_search_unavailable")
+        requested = fold(text)
+        relation_topic = topic == FinancialDocumentTopic.BORROWER_COMPANIES
+        relation_aliases = relation_lender_aliases(text, ticker) if relation_topic else ()
+        # A relation request is anchored by the named lender.  Generic loan
+        # aliases remain a small fallback for an explicit lender name that a
+        # backend tokenizer does not index as one phrase, but no unbounded
+        # bank scan is introduced.
+        if relation_topic and not relation_aliases:
+            # Unknown lenders are not allowed to fall back to a generic bank
+            # or loan scan.  The finite alias registry is an identity guard,
+            # not a hardcoded ticker success path.
+            return filters, (), False
+        relation_key_value = relation_lender_key(text, ticker) if relation_topic else None
+        if relation_topic:
+            # The bank name is a source predicate for this cross-issuer lane,
+            # not merely a ranking hint.  The repository applies each safe
+            # alias as a phrase before both hybrid channels rank candidates.
+            # Keep all resolved aliases so reports using ``MB Bank`` or the
+            # legal Vietnamese name remain eligible.
+            filters = replace(
+                filters,
+                required_text_anchors=relation_aliases,
+                excluded_tickers=((relation_key_value,) if relation_key_value else ()),
+                issuer_diversity=True,
+            )
+        aliases = tuple(relation_aliases) if relation_topic else tuple(topic_search_aliases(topic))
+        ordered_aliases = tuple(
+            sorted(
+                aliases,
+                key=lambda alias: (fold(alias) not in requested, -len(fold(alias))),
+            )
+        )
+        if not ordered_aliases:
+            ordered_aliases = (text,)
+        chunks: list[Any] = []
+        seen: set[str] = set()
+        searched = False
+        # A relation alias set is one lender identity, not four independent
+        # retrieval intents.  Use at most two source-shaped forms so a table
+        # whose lender column is headed ``Bên cho vay`` is not evicted by
+        # repeated bank mentions in other report pages.  Each form still
+        # goes through the same hard alias predicate in both hybrid channels;
+        # this is a bounded complement, not a generic bank scan.
+        search_aliases = ordered_aliases
+        if relation_topic:
+            canonical_name = relation_lender_canonical_name(text, ticker)
+            if canonical_name:
+                # The lender phrase remains a hard source predicate in
+                # ``required_text_anchors``.  The first form preserves the
+                # proven legal-name recall; the second targets an explicit
+                # lender-column heading found in borrower loan tables.  Do
+                # not add an unrelated bank name or an unbounded loan scan.
+                # These are the two bounded cross-issuer passes; only the
+                # canonical form is reused for the issuer-scoped compatibility
+                # lane below.
+                search_aliases = (
+                    canonical_name,
+                    f"{canonical_name} Bên cho vay",
+                )
+            else:
+                search_aliases = ordered_aliases[:1]
+        search_lanes = ((filters, search_aliases),)
+        if relation_topic and relation_key_value:
+            # The issuer's own report is a separate compatibility lane for
+            # bank-side customer tables.  It is ticker-scoped and has no
+            # phrase gate because typed table chunks may omit the report
+            # heading; the cross-issuer lane remains issuer-excluded.
+            same_issuer_filters = replace(
+                filters,
+                ticker=relation_key_value,
+                required_text_anchors=(),
+                excluded_tickers=(),
+                issuer_diversity=False,
+            )
+            search_lanes = (
+                (filters, search_aliases),
+                (same_issuer_filters, search_aliases[:1]),
+            )
+        for lane_index, (lane_filters, lane_aliases) in enumerate(search_lanes):
+            # Keep the cross-issuer complement and the issuer-scoped
+            # compatibility lane independently bounded.  A full first lane
+            # must not suppress the bank-side query, and a second source form
+            # must receive a fair slice of the existing 80-chunk envelope.
+            lane_budget = (
+                _RELATION_CROSS_QUERY_BUDGET
+                if relation_topic and lane_index == 0
+                else _RELATION_SAME_ISSUER_BUDGET
+                if relation_topic
+                else 80
+            )
+            lane_results: list[tuple[Any, ...]] = []
+            for alias in lane_aliases:
+                searched = True
+                results = search(alias, lane_filters, limit=50 if relation_topic else 20)
+                unique_results: list[Any] = []
+                local_seen: set[str] = set()
+                for chunk in results or ():
+                    chunk_id = str(getattr(chunk, "chunk_id", "") or id(chunk))
+                    if chunk_id in local_seen:
+                        continue
+                    local_seen.add(chunk_id)
+                    unique_results.append(chunk)
+                lane_results.append(tuple(unique_results))
+            if not lane_results:
+                continue
+            # For the two cross-issuer forms, reserve an equal bounded slice
+            # before filling remaining capacity by original result order.
+            # This lets the source-heading complement contribute a table even
+            # when the legal-name form returns many repeated bank-report
+            # pages.  The issuer lane receives the remainder afterwards.
+            per_alias_budget = max(1, lane_budget // len(lane_results))
+            selected_lane: list[Any] = []
+            lane_seen: set[str] = set()
+            for result_rows in lane_results:
+                for chunk in result_rows[:per_alias_budget]:
+                    chunk_id = str(getattr(chunk, "chunk_id", "") or id(chunk))
+                    if chunk_id in lane_seen:
+                        continue
+                    lane_seen.add(chunk_id)
+                    selected_lane.append(chunk)
+            if len(selected_lane) < lane_budget:
+                for result_rows in lane_results:
+                    for chunk in result_rows[per_alias_budget:]:
+                        chunk_id = str(getattr(chunk, "chunk_id", "") or id(chunk))
+                        if chunk_id in lane_seen:
+                            continue
+                        lane_seen.add(chunk_id)
+                        selected_lane.append(chunk)
+                        if len(selected_lane) >= lane_budget:
+                            break
+                    if len(selected_lane) >= lane_budget:
+                        break
+            for chunk in selected_lane:
+                chunk_id = str(getattr(chunk, "chunk_id", "") or id(chunk))
+                if chunk_id in seen:
+                    continue
+                seen.add(chunk_id)
+                chunks.append(chunk)
+
+        observations: list[tuple[Any, FinancialDocumentObservation]] = []
+        industry_cache: dict[tuple[str, tuple[str, ...]], tuple[Any, dict[str, Any]] | None] = {}
+        exact_period = filters.period_end.isoformat() if filters.period_end is not None else None
+        for chunk in chunks:
+            chunk_ticker = str(getattr(chunk, "ticker", "") or "").upper()
+            if not relation_topic and ticker and chunk_ticker and chunk_ticker != str(ticker).upper():
+                continue
+            period = self._topic_period(chunk)
+            if not period:
+                continue
+            if exact_period and period != exact_period:
+                continue
+            try:
+                period_date = date.fromisoformat(period)
+            except ValueError:
+                continue
+            if filters.period_end_from and period_date < filters.period_end_from:
+                continue
+            if filters.period_end_to and period_date > filters.period_end_to:
+                continue
+            content = str(getattr(chunk, "content", "") or "")
+            if relation_topic:
+                observation = extract_financial_document_relation_observation(
+                    content,
+                    lender_aliases=relation_aliases,
+                    requested_text=text,
+                    source_issuer=chunk_ticker or None,
+                    source_ticker=chunk_ticker or None,
+                    consolidated=getattr(chunk, "consolidated", None),
+                    period_end=period,
+                    lender_ticker=ticker or None,
+                )
+                if observation is not None and observation.facts:
+                    # Generic borrower lists already satisfy their requested
+                    # fields from the relation row.  Activity enrichment is
+                    # required only when the user asks for real-estate
+                    # borrowers; skipping it for a generic list avoids an
+                    # unnecessary hybrid lookup per source version.
+                    requests_real_estate = _relation_requests_real_estate(text)
+                    if requests_real_estate:
+                        version_id = str(getattr(chunk, "document_version_id", "") or "")
+                        borrower_names = tuple(
+                            dict.fromkeys(
+                                str(fact.get("borrower") or "").strip()
+                                for fact in observation.facts
+                                if str(fact.get("borrower") or "").strip()
+                            )
+                        )
+                        industry_cache_key = (version_id, tuple(sorted(borrower_names)))
+                        if industry_cache_key not in industry_cache:
+                            industry_cache[industry_cache_key] = (
+                                self._relation_industry_evidence(
+                                    chunk,
+                                    filters=filters,
+                                    borrower_names=borrower_names,
+                                )
+                                if len(industry_cache) < _BORROWER_OBSERVATION_BUDGET
+                                else None
+                            )
+                        observation, _industry_context = self._attach_relation_context(
+                            chunk,
+                            observation,
+                            filters=filters,
+                            industry_context=industry_cache.get(industry_cache_key),
+                        )
+                # Keep the established bank-side borrower roster path when a
+                # source explicitly provides named customers and a local
+                # lender-to-borrower direction.  It is narrower than a
+                # generic table fallback and does not inherit the new
+                # cross-issuer activity lookup.
+                bank_side_source = bool(
+                    chunk_ticker
+                    and relation_lender_key("", chunk_ticker)
+                    and relation_lender_key("", chunk_ticker)
+                    == relation_lender_key(text, ticker)
+                )
+                if bank_side_source and (observation is None or not observation.facts):
+                    legacy_observation = extract_financial_document_observation(
+                        content,
+                        topic,
+                        requested_text=text,
+                    )
+                    if legacy_observation is not None and legacy_observation.facts:
+                        legacy_facts: list[dict[str, Any]] = []
+                        for original_fact in legacy_observation.facts:
+                            legacy_fact = dict(original_fact)
+                            # This is the established bank-side roster shape:
+                            # the issuer itself is the lender and each row is
+                            # a named customer with an industry cell.
+                            legacy_fact.update(
+                                {
+                                    "lender_ticker": ticker or chunk_ticker or None,
+                                    "query_lender": ticker or chunk_ticker or None,
+                                    "source_ticker": chunk_ticker or ticker or None,
+                                    "source_issuer": chunk_ticker or ticker or None,
+                                    "borrower_scope": "legal_entity",
+                                    "exact_legal_borrower_confirmed": True,
+                                    "industry_evidence_scope": "borrower_row",
+                                    "document_version_id": str(getattr(chunk, "document_version_id", "") or "") or None,
+                                    "chunk_id": str(getattr(chunk, "chunk_id", "") or "") or None,
+                                }
+                            )
+                            legacy_facts.append(legacy_fact)
+                        observation = replace(legacy_observation, facts=tuple(legacy_facts))
+            else:
+                observation = extract_financial_document_observation(
+                    content,
+                    topic,
+                    requested_text=text,
+                )
+            if observation is not None:
+                observations.append((chunk, observation))
+        result = (filters, tuple(observations), searched)
+        # One turn normally needs at most a probe and an execution.  Keep a
+        # few entries for multi-obligation requests while bounding retained
+        # source objects if an adapter is reused by an embedding host.
+        if len(self._financial_candidate_cache) >= 8:
+            self._financial_candidate_cache.pop(next(iter(self._financial_candidate_cache)))
+        self._financial_candidate_cache[cache_key] = result
+        return result
+
+    @staticmethod
+    def _topic_fact_text(fact: dict[str, Any]) -> str:
+        def unit_label(value: object) -> str:
+            raw = str(value or "").strip()
+            return {
+                "trieu dong": "triệu đồng",
+                "nghin dong": "nghìn đồng",
+                "ty dong": "tỷ đồng",
+                "vnd": "VND",
+                "usd": "USD",
+                "eur": "EUR",
+            }.get(fold(raw), raw)
+
+        kind = str(fact.get("kind") or "")
+        if kind == "industry_breakdown":
+            label = str(fact.get("industry") or "").strip()
+            parts: list[str] = []
+            if fact.get("amount") is not None and fact.get("amount_unit"):
+                parts.append(f"giá trị {fact['amount']} {unit_label(fact['amount_unit'])}")
+            if fact.get("percentage") is not None and fact.get("percentage_unit") == "%":
+                parts.append(f"tỷ lệ {fact['percentage']}%")
+            period = fact.get("period")
+            if period:
+                parts.append(f"cột {period}")
+            return f"{label}: {', '.join(parts)}" if parts else label
+        if kind in {"borrower", "borrower_company"}:
+            details: list[str] = []
+            industry = str(fact.get("industry") or "").strip()
+            if industry:
+                details.append(f"ngành {industry}")
+            if kind == "borrower_company" and fact.get("borrower_scope") == "consolidated_group_reference":
+                details.append("tham chiếu nhóm hợp nhất; chưa xác định pháp nhân vay")
+            relationship = str(fact.get("relationship") or "").strip()
+            relationship_label = {
+                "lender_to_borrower": "ngân hàng cho doanh nghiệp vay",
+                "borrower_to_lender": "doanh nghiệp vay ngân hàng",
+            }.get(relationship)
+            if relationship_label:
+                details.append(relationship_label)
+            if fact.get("amount") is not None and fact.get("amount_unit"):
+                details.append(f"{fact['amount']} {unit_label(fact['amount_unit'])}")
+            if fact.get("period_end"):
+                details.append(f"kỳ {fact['period_end']}")
+            return (
+                f"{fact.get('borrower')} ({'; '.join(details)})"
+                if details
+                else str(fact.get("borrower") or "")
+            )
+        if kind == "lender_debt":
+            display_value = fact.get("amount")
+            raw_value = str(fact.get("amount_raw") or "").strip()
+            unit = fold(str(fact.get("amount_unit") or ""))
+            # Keep source decimals/literal grouping intact.  Aggregated VND
+            # rows and narrative integers may be ungrouped, so format only
+            # an unambiguous integer amount for readable presentation.
+            if not raw_value and display_value is not None and unit in {"vnd", "dong"}:
+                raw_value = str(display_value).strip()
+            if raw_value.isdigit() and len(raw_value) > 3 and unit in {"vnd", "dong"}:
+                digits = raw_value
+                groups: list[str] = []
+                while digits:
+                    groups.insert(0, digits[-3:])
+                    digits = digits[:-3]
+                raw_value = ".".join(groups)
+            amount = (
+                f"{raw_value or fact.get('amount')} {fact.get('amount_unit')}"
+                if fact.get("amount") is not None and fact.get("amount_unit")
+                else "giá trị chưa có đơn vị nguồn"
+            )
+            if fact.get("amount") is not None and fact.get("amount_unit"):
+                amount = f"{raw_value or fact.get('amount')} {unit_label(fact.get('amount_unit'))}"
+            return f"{fact.get('lender')}: {amount}"
+        if kind == "collateral":
+            amount = (
+                f"; {fact.get('amount')} {unit_label(fact.get('amount_unit'))}"
+                if fact.get("amount") is not None and fact.get("amount_unit")
+                else ""
+            )
+            return f"{fact.get('asset_or_project')}{amount}"
+        return str(fact.get("label") or fact)
+
+    @staticmethod
+    def _topic_numeric(fact: dict[str, Any]) -> Decimal | None:
+        raw = fact.get("amount")
+        if raw is None or not fact.get("amount_unit"):
+            return None
+        try:
+            return Decimal(str(raw))
+        except (InvalidOperation, ValueError):
+            return None
+
+    @staticmethod
+    def _lender_group_key(value: object) -> str:
+        """Normalize only obvious branch suffixes for lender aggregation."""
+
+        folded = fold(str(value or "")).strip()
+        folded = re.sub(r"\s*\([^)]*\)\s*$", "", folded)
+        folded = re.sub(r"\b(?:chi nhanh|branch|filiale|cn)\b.*$", "", folded).strip(" -")
+        return folded
+
+    @staticmethod
+    def _lender_fact_coordinate(fact: dict[str, Any]) -> tuple[str, ...]:
+        """Return the bounded source coordinate for one lender observation.
+
+        ``source_line`` is local to a retrieved chunk and is therefore not a
+        sufficient identity by itself.  Keep the document/chunk, table
+        header, row, amount column, and debt section together.  This removes
+        repeated reads of one cell while retaining equal amounts from
+        different chunks, columns, or short/long-term sections.
+        """
+
+        evidence_ids = tuple(str(value) for value in (fact.get("source_evidence_ids") or ()) if value)
+        source_version = str(fact.get("document_version_id") or "")
+        source_chunk = str(fact.get("chunk_id") or "")
+        source_table = fact.get("source_table_line")
+        if source_table is None:
+            source_table = fact.get("source_table_id")
+        source_line = fact.get("source_line")
+        source_column = fact.get("source_column")
+        has_explicit_coordinate = bool(
+            source_version
+            or source_chunk
+            or source_table is not None
+            or source_line is not None
+            or source_column is not None
+        )
+        return (
+            source_version,
+            source_chunk,
+            str(source_table if source_table is not None else ""),
+            str(source_line if source_line is not None else ""),
+            str(source_column if source_column is not None else ""),
+            str(fact.get("debt_type") or ""),
+            str(fact.get("source_shape") or ""),
+            # Receipt IDs are aliases rather than source identity.  Use them
+            # only as a last-resort coordinate when the producer supplied no
+            # document/chunk/table/row information.
+            "|".join(evidence_ids) if not has_explicit_coordinate else "",
+        )
+
+    @classmethod
+    def _aggregate_lender_facts(cls, source_facts: tuple[dict[str, Any], ...]) -> tuple[dict[str, Any], ...]:
+        """Aggregate compatible same-bank rows while retaining source links.
+
+        The parser marks an explicit narrative ``tổng dư nợ`` as ``total``.
+        Such a fact wins over facility rows for the same bank/period/unit;
+        ordinary rows are summed only when the lender identity and unit match.
+        Distinct total values remain visible as a conflict and can never feed
+        a derived ranking.
+        """
+
+        groups: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+        for original in source_facts:
+            fact = dict(original)
+            lender_group = cls._lender_group_key(fact.get("lender"))
+            period = str(fact.get("period") or fact.get("period_end") or "")
+            unit = fold(str(fact.get("amount_unit") or ""))
+            if not lender_group or not unit:
+                continue
+            fact["lender_group"] = lender_group
+            groups.setdefault((lender_group, period, unit), []).append(fact)
+
+        aggregated: list[dict[str, Any]] = []
+        for (_group_key, _period, _unit), entries in groups.items():
+            # Identical observations are often returned once per lexical
+            # alias.  Merge their receipt links before any numeric operation.
+            deduped: list[dict[str, Any]] = []
+            seen_rows: dict[tuple[str, ...], dict[str, Any]] = {}
+            for fact in entries:
+                row_key = (
+                    cls._lender_group_key(fact.get("lender")),
+                    str(fact.get("balance_role") or "row"),
+                    *cls._lender_fact_coordinate(fact),
+                )
+                previous = seen_rows.get(row_key)
+                if previous is None:
+                    seen_rows[row_key] = fact
+                    deduped.append(fact)
+                    continue
+                previous_amount = str(previous.get("amount") or "")
+                current_amount = str(fact.get("amount") or "")
+                if previous_amount and current_amount and previous_amount != current_amount:
+                    # Conflicting values bound to one cell are not two
+                    # facilities.  Keep both for an honest partial result;
+                    # the ranking path excludes conflict-marked facts.
+                    previous["balance_conflict"] = True
+                    fact["balance_conflict"] = True
+                    deduped.append(fact)
+                    continue
+                evidence_ids = list(previous.get("source_evidence_ids") or ())
+                for evidence_id in fact.get("source_evidence_ids") or ():
+                    if evidence_id not in evidence_ids:
+                        evidence_ids.append(evidence_id)
+                if evidence_ids:
+                    previous["source_evidence_ids"] = evidence_ids
+
+            totals = [fact for fact in deduped if fact.get("balance_role") == "total"]
+            if totals:
+                amounts = {str(fact.get("amount") or "") for fact in totals}
+                if len(amounts) > 1:
+                    for fact in totals:
+                        fact["balance_conflict"] = True
+                aggregated.extend(totals)
+                continue
+            conflicting = [fact for fact in deduped if fact.get("balance_conflict")]
+            if conflicting:
+                # Keep disputed source values visible, but never include them
+                # in a same-bank facility sum.
+                aggregated.extend(conflicting)
+            numeric = [
+                (fact, cls._topic_numeric(fact))
+                for fact in deduped
+                if not fact.get("balance_conflict")
+            ]
+            numeric = [(fact, value) for fact, value in numeric if value is not None]
+            if not numeric:
+                # Conflicting rows were already retained above.  Add only
+                # any remaining non-conflicting, non-numeric observations so
+                # the same disputed row is not emitted twice.
+                aggregated.extend(
+                    fact for fact in deduped if not fact.get("balance_conflict")
+                )
+                continue
+            if len(numeric) == 1:
+                fact = numeric[0][0]
+                fact.setdefault("lender_group", _group_key)
+                aggregated.append(fact)
+                continue
+            first = dict(numeric[0][0])
+            total = sum((value for _fact, value in numeric), Decimal("0"))
+            first["amount"] = format(total, "f")
+            first["amount_raw"] = None
+            first["aggregated_amount"] = True
+            first["aggregated_from"] = len(numeric)
+            evidence_ids: list[str] = []
+            for fact, _value in numeric:
+                for evidence_id in fact.get("source_evidence_ids") or ():
+                    if evidence_id not in evidence_ids:
+                        evidence_ids.append(evidence_id)
+            if evidence_ids:
+                first["source_evidence_ids"] = evidence_ids
+            aggregated.append(first)
+        return tuple(aggregated)
+
+    @staticmethod
+    def _lender_display_facts(source_facts: tuple[dict[str, Any], ...]) -> tuple[dict[str, Any], ...]:
+        """Add readable grouping while retaining the typed numeric amount."""
+
+        displayed: list[dict[str, Any]] = []
+        for original in source_facts:
+            fact = dict(original)
+            unit = fold(str(fact.get("amount_unit") or ""))
+            raw = str(fact.get("amount_raw") or fact.get("amount") or "").strip()
+            if raw.isdigit() and len(raw) > 3 and unit in {"vnd", "dong"}:
+                fact.setdefault("source_amount_raw", raw)
+                digits = raw
+                groups: list[str] = []
+                while digits:
+                    groups.insert(0, digits[-3:])
+                    digits = digits[:-3]
+                fact["amount_raw"] = ".".join(groups)
+            displayed.append(fact)
+        return tuple(displayed)
+
+    def _answer_financial_topic(
+        self,
+        text: str,
+        *,
+        topic: FinancialDocumentTopic,
+        ticker: str,
+        auth: AuthorizationContext,
+        retrieval_filter: RetrievalFilter | None = None,
+        operation: str | None = None,
+    ) -> Answer:
+        try:
+            filters, observations, searched = self._financial_topic_candidates(
+                text,
+                topic=topic,
+                ticker=ticker,
+                auth=auth,
+                retrieval_filter=retrieval_filter,
+            )
+        except LookupError:
+            return Answer(
+                "insufficient",
+                "Chưa có bộ tìm kiếm tài liệu đủ điều kiện cho yêu cầu này.",
+                "document_explanation",
+                degradation="coverage_unavailable",
+            )
+        except Exception as error:
+            return Answer(
+                "failed",
+                "Không thể hoàn tất bước tìm kiếm tài liệu có kiểm chứng.",
+                "document_explanation",
+                degradation="coverage_probe_error",
+                routing_metadata={"financial_discovery_error": type(error).__name__},
+            )
+        if not observations:
+            if topic == FinancialDocumentTopic.LOAN_INDUSTRY_BREAKDOWN:
+                issuer = str(ticker or "").strip().upper()
+                if searched:
+                    text_answer = (
+                        f"Trong kho tài liệu đủ điều kiện hiện dùng, chưa tìm thấy bảng cơ cấu dư nợ theo ngành của {issuer}. "
+                        "Vì vậy, chưa thể xác nhận cả giá trị dư nợ lẫn tỷ lệ, hoặc xác minh đây là số liệu mới nhất."
+                    )
+                    reason = "searched_but_no_support"
+                else:
+                    text_answer = (
+                        f"Chưa thể xác nhận cơ cấu dư nợ theo ngành của {issuer}: chưa có nguồn đủ điều kiện để kiểm tra cả giá trị và tỷ lệ."
+                    )
+                    reason = "discovery_not_run"
+                return Answer(
+                    "insufficient",
+                    text_answer,
+                    "document_explanation",
+                    degradation=reason,
+                    routing_metadata={
+                        "financial_document_topic": topic.value,
+                        "discovery_attempted": searched,
+                        "eligible_source_found": False,
+                        "required_source_fields": ["industry", "amount", "percentage"],
+                        "latest_period_verified": False,
+                    },
+                )
+            return Answer(
+                "insufficient",
+                "Đã tìm trong các BCTC đủ điều kiện nhưng chưa tìm thấy trích đoạn chứng minh đúng yêu cầu.",
+                "document_explanation",
+                degradation="searched_but_no_support" if searched else "discovery_not_run",
+                routing_metadata={"financial_document_topic": topic.value, "discovery_attempted": searched},
+            )
+
+        # Prefer supported evidence, then the newest document period and the
+        # extractor's bounded source score.  Never merge unrelated chunks into
+        # an apparently complete list.
+        observations = tuple(
+            sorted(
+                observations,
+                key=lambda item: (
+                    # For borrower requests the industry qualifier is part
+                    # of the requested evidence.  A newer relation mention
+                    # without same-version activity proof must not hide an
+                    # older supported source.
+                    bool(item[1].supports_requested_fields)
+                    if topic == FinancialDocumentTopic.BORROWER_COMPANIES
+                    else bool(item[1].direct),
+                    bool(item[1].direct),
+                    bool(item[1].facts),
+                    self._topic_period(item[0]),
+                    item[1].score,
+                    float(getattr(item[0], "rank", 0.0) or 0.0),
+                ),
+                reverse=True,
+            )
+        )
+        # A real-estate borrower request has two evidence predicates: the
+        # source must show the lender relation and the same fact must carry
+        # the requested industry qualification.  Retrieval can return both
+        # qualifying and merely related loan rows.  Keep the latter in the
+        # probe/candidate path for diagnostics, but never aggregate their
+        # names into the published relation claim alongside valid rows.
+        if topic == FinancialDocumentTopic.BORROWER_COMPANIES and _relation_requests_real_estate(text):
+            qualified_observations: list[tuple[Any, FinancialDocumentObservation]] = []
+            for candidate_chunk, candidate_observation in observations:
+                if not candidate_observation.supports_requested_fields:
+                    continue
+                qualified_facts = tuple(
+                    fact
+                    for fact in candidate_observation.facts
+                    if _relation_fact_has_real_estate_evidence(fact)
+                )
+                if not qualified_facts:
+                    continue
+                if len(qualified_facts) != len(candidate_observation.facts):
+                    candidate_observation = replace(
+                        candidate_observation,
+                        facts=qualified_facts,
+                        complete=False,
+                        supports_requested_fields=True,
+                        reason="industry_evidence_partial",
+                    )
+                qualified_observations.append((candidate_chunk, candidate_observation))
+            if not qualified_observations:
+                return Answer(
+                    "insufficient",
+                    "Đã tìm thấy ghi nhận khoản vay, nhưng chưa xác minh được doanh nghiệp thuộc ngành bất động sản từ nguồn cùng phiên bản.",
+                    "document_explanation",
+                    degradation="searched_but_no_support" if searched else "discovery_not_run",
+                    routing_metadata={
+                        "financial_document_topic": topic.value,
+                        "discovery_attempted": searched,
+                        "observation_status": "supporting",
+                        "observation_reason": "industry_evidence_unverified",
+                    },
+                )
+            observations = tuple(qualified_observations)
+        selected_observations: tuple[tuple[Any, FinancialDocumentObservation], ...] = (observations[0],)
+        borrower_selection_metadata: dict[str, Any] = {}
+        if topic == FinancialDocumentTopic.BORROWER_COMPANIES:
+            # Keep a small, source-distinct result set.  It remains bounded
+            # and incomplete; observations from the same issuer/version are
+            # represented once so a repeated chunk cannot look like a roster.
+            selected: list[tuple[Any, FinancialDocumentObservation]] = []
+            seen_relation_keys: set[tuple[str, str, str]] = set()
+            eligible_observations = 0
+            for candidate in observations:
+                candidate_facts = candidate[1].facts
+                if not candidate_facts:
+                    continue
+                first_fact = candidate_facts[0]
+                relation_key = (
+                    str(first_fact.get("borrower") or ""),
+                    self._topic_period(candidate[0]),
+                    str(
+                        first_fact.get("lender_canonical")
+                        or first_fact.get("lender_ticker")
+                        or relation_lender_key(text, ticker)
+                        or first_fact.get("lender")
+                        or ""
+                    ).upper(),
+                )
+                if relation_key in seen_relation_keys:
+                    continue
+                seen_relation_keys.add(relation_key)
+                eligible_observations += 1
+                if len(selected) < _BORROWER_OBSERVATION_BUDGET:
+                    selected.append(candidate)
+            if selected:
+                selected_observations = tuple(selected)
+            borrower_selection_metadata = {
+                "eligible_observation_count": eligible_observations,
+                "selected_observation_count": len(selected_observations),
+                "selected_observation_truncated": eligible_observations > len(selected_observations),
+                "selection_budget": _BORROWER_OBSERVATION_BUDGET,
+            }
+        elif topic == FinancialDocumentTopic.LENDER_DEBT_RANKING:
+            # Continuation pages frequently hold one explicit bank total per
+            # chunk.  Keep one bounded document-version/period group so those
+            # rows can contribute to a useful partial table without mixing
+            # unrelated reports or periods.
+            grouped: dict[tuple[str, str, str | None], list[tuple[Any, FinancialDocumentObservation]]] = {}
+            for candidate in observations:
+                candidate_chunk, candidate_observation = candidate
+                if not candidate_observation.direct or not candidate_observation.facts:
+                    continue
+                version = str(getattr(candidate_chunk, "document_version_id", "") or "")
+                source = str(
+                    getattr(candidate_chunk, "source_uri", "")
+                    or getattr(candidate_chunk, "source_file", "")
+                    or getattr(candidate_chunk, "ticker", "")
+                    or ""
+                )
+                identity = version or source
+                if not identity:
+                    continue
+                grouped.setdefault(
+                    (identity, self._topic_period(candidate_chunk), self._topic_scope(candidate_chunk)),
+                    [],
+                ).append(candidate)
+            if grouped:
+                best_group = max(
+                    grouped.values(),
+                    key=lambda group: (
+                        sum(len(item[1].facts) for item in group),
+                        any(item[1].complete for item in group),
+                        self._topic_period(group[0][0]),
+                    ),
+                )
+                selected: list[tuple[Any, FinancialDocumentObservation]] = []
+                seen_chunks: set[str] = set()
+                for candidate in best_group:
+                    chunk_id = str(getattr(candidate[0], "chunk_id", "") or id(candidate[0]))
+                    if chunk_id in seen_chunks:
+                        continue
+                    seen_chunks.add(chunk_id)
+                    selected.append(candidate)
+                    if len(selected) >= 16:
+                        break
+                if selected:
+                    table_selected = [
+                        candidate
+                        for candidate in selected
+                        if any(
+                            str(fact.get("source_shape") or "") == "table"
+                            for fact in candidate[1].facts
+                        )
+                    ]
+                    if table_selected:
+                        # A verified lender table is the authoritative
+                        # bounded shape for this ranking.  Do not mix a
+                        # neighbouring rate/arranger narrative into it;
+                        # narrative totals remain a fallback when no table
+                        # row is available in the selected source version.
+                        selected = table_selected
+                    selected_observations = tuple(selected)
+        chunk, observation = selected_observations[0]
+        period_end = self._topic_period(chunk)
+        scope = self._topic_scope(chunk)
+        facts_list: list[dict[str, Any]] = []
+        seen_fact_keys: set[tuple[str, ...]] = set()
+        for source_chunk, source_observation in selected_observations:
+            source_evidence_id = f"financial-document:{topic.value}:{getattr(source_chunk, 'chunk_id', '')}"
+            for original in source_observation.facts:
+                fact = dict(original)
+                chunk_period = self._topic_period(source_chunk)
+                fact_period = str(fact.get("period") or chunk_period)
+                fact.setdefault("period_end", fact_period)
+                fact.setdefault("period", fact_period)
+                if topic in {
+                    FinancialDocumentTopic.BORROWER_COMPANIES,
+                    FinancialDocumentTopic.LENDER_DEBT_RANKING,
+                }:
+                    fact["source_evidence_ids"] = [source_evidence_id]
+                    fact.setdefault(
+                        "document_version_id",
+                        str(getattr(source_chunk, "document_version_id", "") or "") or None,
+                    )
+                    fact.setdefault(
+                        "chunk_id",
+                        str(getattr(source_chunk, "chunk_id", "") or "") or None,
+                    )
+                if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING:
+                    # Bind the local fact coordinate after attaching the
+                    # source identity.  A repeated line number in another
+                    # chunk/table is a separate observation and must remain
+                    # available for bounded same-bank aggregation.
+                    fact["source_table_line"] = fact.get("source_table_line")
+                    fact["source_column"] = fact.get("source_column")
+                    fact_key = (
+                        "lender",
+                        self._lender_group_key(fact.get("lender")),
+                        str(fact.get("amount") or ""),
+                        fold(str(fact.get("amount_unit") or "")),
+                        str(fact_period),
+                        str(fact.get("balance_role") or "row"),
+                        *self._lender_fact_coordinate(fact),
+                    )
+                else:
+                    fact_key = (
+                        str(fact.get("source_ticker") or getattr(source_chunk, "ticker", "") or "").upper(),
+                        str(fact.get("source_issuer") or fact.get("borrower") or ""),
+                        str(fact.get("borrower") or ""),
+                        str(fact.get("lender") or ""),
+                        str(fact.get("amount") or ""),
+                        str(chunk_period),
+                    )
+                if fact_key in seen_fact_keys:
+                    continue
+                seen_fact_keys.add(fact_key)
+                facts_list.append(fact)
+        facts = tuple(facts_list)
+        if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING:
+            facts = self._aggregate_lender_facts(facts)
+            facts = self._lender_display_facts(facts)
+        observation_direct = any(item[1].direct for item in selected_observations)
+        observation_complete = bool(selected_observations) and all(
+            (not item[1].facts) or item[1].complete for item in selected_observations
+        )
+        has_balance_conflict = bool(
+            topic == FinancialDocumentTopic.LENDER_DEBT_RANKING
+            and any(fact.get("balance_conflict") for fact in facts)
+        )
+        if has_balance_conflict:
+            # A source-level conflict invalidates the complete universe for a
+            # lender ranking even when the extractor's coverage marker says
+            # the table is complete.  Keep the observed rows available as a
+            # partial answer, but do not let the remaining banks produce a
+            # fabricated winner.
+            observation_complete = False
+        observation_reason = next(
+            (item[1].reason for item in selected_observations if item[1].reason),
+            "",
+        )
+        primary_evidence_id = f"financial-document:{topic.value}:{getattr(chunk, 'chunk_id', '')}"
+        evidence_ids: list[str] = []
+        receipts: list[EvidenceReceipt] = []
+        for source_chunk, source_observation in selected_observations:
+            source_evidence_id = f"financial-document:{topic.value}:{getattr(source_chunk, 'chunk_id', '')}"
+            if source_evidence_id in evidence_ids:
+                continue
+            evidence_ids.append(source_evidence_id)
+            source_facts = tuple(
+                fact
+                for fact in facts
+                if (
+                    source_evidence_id in (fact.get("source_evidence_ids") or ())
+                    if topic in {
+                        FinancialDocumentTopic.BORROWER_COMPANIES,
+                        FinancialDocumentTopic.LENDER_DEBT_RANKING,
+                    }
+                    else (
+                        str(fact.get("source_ticker") or getattr(source_chunk, "ticker", "") or "").upper()
+                        == str(getattr(source_chunk, "ticker", "") or "").upper()
+                        and str(fact.get("period_end") or "") == self._topic_period(source_chunk)
+                    )
+                )
+            )
+            receipts.append(
+                _financial_topic_receipt(
+                    topic,
+                    ticker,
+                    source_chunk,
+                    source_observation.quote,
+                    evidence_id=source_evidence_id,
+                    facts=source_facts,
+                )
+            )
+        evidence_id = primary_evidence_id
+        if not receipts:
+            receipts.append(
+                _financial_topic_receipt(
+                    topic,
+                    ticker,
+                    chunk,
+                    observation.quote,
+                    evidence_id=evidence_id,
+                    facts=facts,
+                )
+            )
+        if topic == FinancialDocumentTopic.BORROWER_COMPANIES:
+            for fact in facts:
+                industry_evidence = fact.get("industry_evidence")
+                if not isinstance(industry_evidence, dict):
+                    continue
+                industry_receipt = _financial_relation_industry_receipt(
+                    ticker,
+                    topic,
+                    industry_evidence,
+                )
+                if industry_receipt is not None and all(
+                    item.evidence_id != industry_receipt.evidence_id for item in receipts
+                ):
+                    receipts.append(industry_receipt)
+        claim = {
+            "claim_type": "observed",
+            "concept_id": topic.value,
+            "topic": topic.value,
+            "ticker": str(ticker).upper(),
+            "period_end": period_end,
+            "scope": scope,
+            "facts": list(facts),
+            "quote": observation.quote,
+            "complete": bool(observation_complete if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING else observation.complete),
+            "direct": bool(observation_direct if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING else observation.direct),
+            "relationship_direction": observation.relationship_direction,
+            "evidence_ids": list(evidence_ids or [evidence_id]),
+        }
+        if topic == FinancialDocumentTopic.BORROWER_COMPANIES and facts:
+            first_relation = facts[0]
+            for key in (
+                "source_issuer",
+                "source_ticker",
+                "borrower_scope",
+                "exact_legal_borrower_confirmed",
+                "lender_canonical",
+            ):
+                if first_relation.get(key) is not None:
+                    claim[key] = first_relation[key]
+            claim["query_anchor"] = str(ticker).upper()
+            claim["source_evidence_ids"] = list(evidence_ids or [evidence_id])
+            claim["evidence_ids"] = list(
+                dict.fromkeys(
+                    [*(evidence_ids or [evidence_id]), *(
+                        evidence_id
+                        for fact in facts
+                        for evidence_id in (fact.get("industry_evidence_ids") or ())
+                    )]
+                )
+            )
+        scope_label = {
+            "consolidated": "hợp nhất",
+            "separate": "riêng lẻ",
+        }.get(str(scope or ""), scope)
+        lines = [f"Kỳ báo cáo {period_end}{f' ({scope_label})' if scope_label else ''}:"]
+        rendered_facts = [self._topic_fact_text(fact) for fact in facts if self._topic_fact_text(fact)]
+        if rendered_facts:
+            lines.extend(f"- {line}" for line in rendered_facts)
+        else:
+            lines.append("- Nguồn có nhắc đến chủ đề nhưng chưa xác minh được giá trị hoặc tên thực thể cần trả lời.")
+
+        derived: dict[str, Any] | None = None
+        if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING:
+            if observation_complete and observation_direct and not has_balance_conflict:
+                numeric = [
+                    (fact, self._topic_numeric(fact))
+                    for fact in facts
+                    if self._topic_numeric(fact) is not None and not fact.get("balance_conflict")
+                ]
+                units = {
+                    fold(str(fact.get("amount_unit") or ""))
+                    for fact, _value in numeric
+                    if str(fact.get("amount_unit") or "").strip()
+                }
+                if numeric and len(units) == 1:
+                    selected_fact, selected_value = max(numeric, key=lambda item: item[1])
+                    derived = {
+                        "claim_type": "derived",
+                        "concept_id": topic.value,
+                        "ticker": str(ticker).upper(),
+                        "period_end": period_end,
+                        "scope": scope,
+                        "subject": selected_fact.get("lender"),
+                        "value": format(selected_value, "f"),
+                        "unit": selected_fact.get("amount_unit"),
+                        "operation": operation if operation in {"ranking", "maximum"} else "ranking",
+                        "formula": "max(complete lender debt observations)",
+                        "operands": [
+                            {
+                                "claim_type": "observed",
+                                "concept_id": topic.value,
+                                "ticker": str(ticker).upper(),
+                                "subject": fact.get("lender"),
+                                "value": fact.get("amount"),
+                                "unit": fact.get("amount_unit"),
+                                "period_end": period_end,
+                                "scope": scope,
+                                "quote": observation.quote,
+                                "evidence_ids": [evidence_id],
+                            }
+                            for fact, _value in numeric
+                        ],
+                        "winner": selected_fact.get("lender"),
+                        "winner_name": selected_fact.get("lender"),
+                        "ranking_result": selected_fact.get("lender"),
+                        "complete": True,
+                        "evidence_ids": [evidence_id],
+                    }
+                    lines.append(
+                        f"Ngân hàng có dư nợ lớn nhất trong tập nguồn được đánh dấu đầy đủ: "
+                        f"{selected_fact.get('lender')} ({selected_fact.get('amount')} {selected_fact.get('amount_unit')})."
+                    )
+                else:
+                    lines.append(
+                        "Nguồn không cung cấp một đơn vị tiền tệ thống nhất đủ rõ để xếp hạng."
+                    )
+            elif has_balance_conflict:
+                lines.append(
+                    "Chưa thể kết luận ngân hàng nào lớn nhất vì nguồn có số dư mâu thuẫn tại cùng vị trí chứng từ."
+                )
+            else:
+                lines.append("Chưa thể kết luận ngân hàng nào lớn nhất vì trích đoạn không chứng minh tập người cho vay đầy đủ.")
+        elif topic == FinancialDocumentTopic.LOAN_INDUSTRY_BREAKDOWN:
+            if not observation.direct:
+                lines.append("Chỉ ghi nhận được một phần bảng; nguồn chưa chứng minh đủ cả giá trị và tỷ lệ theo yêu cầu.")
+        elif topic == FinancialDocumentTopic.BORROWER_COMPANIES:
+            if not observation.complete:
+                if any(fact.get("borrower_scope") == "consolidated_group_reference" for fact in facts):
+                    lines.append(
+                        "Bảng xác nhận khoản vay của nhóm hợp nhất; nguồn chưa xác định từng pháp nhân vay và chưa xác nhận toàn bộ danh sách doanh nghiệp."
+                    )
+                else:
+                    lines.append("Đây là các doanh nghiệp quan sát được trong trích đoạn; nguồn chưa xác nhận danh sách đầy đủ.")
+        elif topic == FinancialDocumentTopic.COLLATERAL_ASSETS:
+            if not observation.complete:
+                lines.append("Đây là tài sản/dự án được nêu trong trích đoạn; nguồn chưa xác nhận toàn bộ danh sách tài sản thế chấp.")
+
+        state = "full" if (
+            (observation_direct if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING else observation.direct)
+            and (observation_complete if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING else observation.complete)
+            and (
+                derived is not None
+                or topic != FinancialDocumentTopic.LENDER_DEBT_RANKING
+            )
+        ) else "partial"
+        claims = (claim, derived) if derived is not None else (claim,)
+        return Answer(
+            state,
+            "\n".join(lines),
+            "document_explanation",
+            claims=tuple(item for item in claims if item is not None),
+            evidence=tuple(receipts),
+            # Keep the detailed extractor reason in metadata.  The public
+            # degradation is a closed source-status code consumed by the
+            # validator/composer, so a local parser detail cannot turn into a
+            # second, incompatible contract vocabulary.
+            degradation=None if state == "full" else "partial_evidence_found",
+            routing_metadata={
+                "financial_document_topic": topic.value,
+                "extractor": "financial-document-discovery/v1",
+                "discovery_attempted": searched,
+                "observation_status": "direct" if (observation_direct if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING else observation.direct) else "supporting",
+                "complete": bool(observation_complete if topic == FinancialDocumentTopic.LENDER_DEBT_RANKING else observation.complete),
+                "observation_reason": observation_reason or observation.reason or None,
+                "source_period_end": period_end,
+                "source_scope": scope,
+                "candidate_count": len(observations),
+                "filter_period_end": filters.period_end.isoformat() if filters.period_end else None,
+                **borrower_selection_metadata,
+            },
+        )
+
+    def probe_coverage_result(
+        self,
+        obligation: Any,
+        *,
+        tenant_key: str = "public",
+        retrieval_filter: RetrievalFilter | None = None,
+    ) -> ProbeResult:
+        """Probe bounded document coverage while preserving failure causes."""
+
+        ticker = str((getattr(obligation, "entities", ()) or ("",))[0] or "").upper()
+        query = str(getattr(obligation, "query_text", "") or "").strip()
+        requirements = getattr(obligation, "requirements", None)
+        concept_id = str(getattr(obligation, "concept_id", "") or "")
+        if not query and requirements is not None:
+            concept_id = concept_id or str(getattr(requirements, "qualitative_concept", "") or "")
+            query = str(getattr(requirements, "qualitative_concept", "") or "")
+        topic_specification = topic_spec(concept_id) if concept_id else None
+        topic = topic_specification.topic if topic_specification is not None else classify_financial_document_request(query)
+        if topic is None:
+            return ProbeResult("unknown", "financial_topic_unrecognized", discovery_attempted=False)
+        if not ticker and not (
+            topic == FinancialDocumentTopic.BORROWER_COMPANIES
+            and relation_lender_aliases(query)
+        ):
+            return ProbeResult("none", "missing_input_entity", discovery_attempted=False, candidates_found=0)
+        auth = AuthorizationContext(tenant_key, "coverage-probe")
+        try:
+            _filters, observations, searched = self._financial_topic_candidates(
+                query,
+                topic=topic,
+                ticker=ticker,
+                auth=auth,
+                retrieval_filter=retrieval_filter,
+            )
+        except LookupError:
+            return ProbeResult("unknown", "financial_discovery_search_unavailable", discovery_attempted=False)
+        except Exception as error:
+            return ProbeResult("error", f"financial_discovery_error:{type(error).__name__}", discovery_attempted=searched if "searched" in locals() else False)
+        direct = tuple(item for item in observations if item[1].direct)
+        if any(item[1].complete for item in direct):
+            return ProbeResult("exact", "financial_document_complete_observation", discovery_attempted=searched, candidates_found=len(observations), corpus_snapshot=self.corpus_id)
+        if direct or any(item[1].facts for item in observations):
+            return ProbeResult("partial", "financial_document_partial_observation", discovery_attempted=searched, candidates_found=len(observations), corpus_snapshot=self.corpus_id)
+        if observations:
+            # A topic anchor with an unverified layout is a source
+            # observation, not an empty corpus.  Preserve its candidate count
+            # and typed limitation for routing and final explanation.
+            return ProbeResult(
+                "partial",
+                "financial_document_partial_observation",
+                discovery_attempted=searched,
+                candidates_found=len(observations),
+                corpus_snapshot=self.corpus_id,
+            )
+        return ProbeResult("none", "searched_but_no_support", discovery_attempted=searched, candidates_found=0, corpus_snapshot=self.corpus_id)
 
     def _answer_set_intersection(
         self,
@@ -1449,6 +2867,109 @@ def _qualitative_receipt(intent, ticker, chunk, quote, *, extra_metadata=None):
     return EvidenceReceipt(evidence_id, "document_chunk", chunk.chunk_id, intent.concept_id, metadata)
 
 
+def _financial_topic_receipt(
+    topic: FinancialDocumentTopic,
+    ticker: str,
+    chunk: Any,
+    quote: str,
+    *,
+    evidence_id: str,
+    facts: tuple[dict[str, Any], ...] = (),
+) -> EvidenceReceipt:
+    """Build the same source locator contract for bounded topic evidence."""
+
+    offset_start = str(getattr(chunk, "content", "") or "").find(quote)
+    chunk_metadata = dict(getattr(chunk, "metadata", None) or {})
+    scope = (
+        "consolidated"
+        if getattr(chunk, "consolidated", None) is True
+        else "separate"
+        if getattr(chunk, "consolidated", None) is False
+        else chunk_metadata.get("scope") or chunk_metadata.get("reporting_scope")
+    )
+    period_end = str(getattr(chunk, "period_end", "") or "")
+    metadata: dict[str, Any] = {
+        "ticker": str(ticker).upper(),
+        "topic": topic.value,
+        "concept_id": topic.value,
+        "document_version_id": getattr(chunk, "document_version_id", ""),
+        "chunk_id": getattr(chunk, "chunk_id", ""),
+        "period_end": period_end,
+        "report_type": getattr(chunk, "report_type", ""),
+        "scope": scope,
+        "source_uri": getattr(chunk, "source_uri", ""),
+        "source_file": getattr(chunk, "source_file", ""),
+        "audit_status": chunk_metadata.get("audit_status") or chunk_metadata.get("assurance_status"),
+        "page_start": getattr(chunk, "page_start", None),
+        "page_end": getattr(chunk, "page_end", None),
+        "section_path": getattr(chunk, "section_path", ""),
+        "offset_start": offset_start,
+        "offset_end": offset_start + len(quote) if offset_start >= 0 else None,
+        "extractor": "financial-document-discovery/v1",
+        "quote": quote,
+        "source_periods": [fact.get("period") for fact in facts if fact.get("period")],
+        "facts": [dict(fact) for fact in facts],
+    }
+    if topic == FinancialDocumentTopic.BORROWER_COMPANIES and facts:
+        relation = facts[0]
+        source_ticker = str(relation.get("source_ticker") or "").upper()
+        if source_ticker:
+            metadata["ticker"] = source_ticker
+            metadata["query_anchor"] = str(ticker or "").upper()
+        for key in (
+            "lender_ticker",
+            "lender_canonical",
+            "source_issuer",
+            "source_ticker",
+            "borrower_scope",
+            "exact_legal_borrower_confirmed",
+            "relationship",
+            "industry_evidence_ids",
+        ):
+            if relation.get(key) is not None:
+                metadata[key] = relation[key]
+        metadata.setdefault("query_anchor", str(ticker or "").upper())
+    for key in ("source_locator", "table_id", "table_family", "typed_table_contract"):
+        if chunk_metadata.get(key) is not None:
+            metadata[key] = chunk_metadata[key]
+    return EvidenceReceipt(evidence_id, "document_chunk", getattr(chunk, "chunk_id", ""), topic.value, metadata)
+
+
+def _financial_relation_industry_receipt(
+    ticker: str,
+    topic: FinancialDocumentTopic,
+    evidence: dict[str, Any],
+) -> EvidenceReceipt | None:
+    """Turn a same-version industry context into an auditable receipt."""
+
+    evidence_id = str(evidence.get("evidence_id") or "").strip()
+    source_ref = str(evidence.get("chunk_id") or "").strip()
+    if not evidence_id or not source_ref:
+        return None
+    source_ticker = str(evidence.get("source_ticker") or ticker or "").upper()
+    metadata = {
+        "ticker": source_ticker,
+        "query_anchor": str(ticker or "").upper(),
+        "topic": topic.value,
+        "concept_id": topic.value,
+        "document_version_id": evidence.get("document_version_id"),
+        "period_end": evidence.get("period_end"),
+        "source_ticker": evidence.get("source_ticker"),
+        "source_issuer": evidence.get("source_issuer"),
+        "chunk_id": source_ref,
+        "source_file": evidence.get("source_file"),
+        "source_uri": evidence.get("source_uri"),
+        "page_start": evidence.get("page_start"),
+        "page_end": evidence.get("page_end"),
+        "quote": evidence.get("quote"),
+        "industry": evidence.get("industry"),
+        "scope": evidence.get("scope"),
+        "industry_evidence_scope": "same_document_version_activity",
+        "extractor": "financial-document-discovery/v1",
+    }
+    return EvidenceReceipt(evidence_id, "document_chunk", source_ref, topic.value, metadata)
+
+
 def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state="full"):
     offset_start = chunk.content.find(quote)
     if offset_start < 0:
@@ -1489,16 +3010,28 @@ def _compose_extractive_answer(intent, ticker, chunk, quote, features, *, state=
 
 
 def is_qualitative_request(text: str) -> bool:
-    return is_supported_qualitative_request(text)
+    return is_supported_qualitative_request(text) or classify_financial_document_request(text) is not None
 
 
 QUALITATIVE_ROUTE_MARKERS = tuple(
-    dict.fromkeys(fold(alias) for intent in QUALITATIVE_INTENTS for alias in intent.aliases)
+    dict.fromkeys(
+        fold(alias)
+        for alias in (
+            *(alias for intent in QUALITATIVE_INTENTS for alias in intent.aliases),
+            *(alias for topic in FinancialDocumentTopic for alias in topic_search_aliases(topic)),
+        )
+    )
 )
 
 
 def qualitative_route_markers() -> tuple[str, ...]:
     return QUALITATIVE_ROUTE_MARKERS
+
+
+def financial_document_topics(text: str) -> tuple[FinancialDocumentTopic, ...]:
+    """Expose the multi-topic classifier to normalization/routing callers."""
+
+    return classify_financial_document_topics(text)
 
 
 def _is_toc(content: str, quote: str) -> bool:

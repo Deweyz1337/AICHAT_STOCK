@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, replace
+from datetime import date
 from typing import Callable, Literal
 
 from ai_chat.application.catalog import get_capability
@@ -10,13 +11,25 @@ from ai_chat.application.business_semantics import policy_for_concept, resolve_b
 from ai_chat.application.qualitative_documents import qualitative_route_markers, is_supported_qualitative_request
 from ai_chat.application.relationship_roles import is_role_lookup_query, resolve_relationship_role
 from ai_chat.application.education import looks_like_education_request, resolve_education
-from ai_chat.domain.contracts import CandidateRoute, ExecutionPlan, ExecutionStep, Obligation, RouteId, TurnRequest
+from ai_chat.domain.contracts import (
+    CandidateRoute,
+    ExecutionPlan,
+    ExecutionStep,
+    Obligation,
+    ProbeResult,
+    RouteId,
+    TurnRequest,
+)
 from ai_chat.domain.intent import is_valuation_snapshot_request
 from clawdata.financial_facts import METRICS, resolve_metric_keys
 
 DOCUMENT_MARKERS = ("thuyết minh", "thuyet minh", "báo cáo tài chính", "bao cao tai chinh", "bctc", "financial statements", "notes to")
 DOCUMENT_COORDINATE_MARKERS = ("dư nợ", "du no", "cho vay", "tiền mặt", "tien mat", "khoản phải thu", "khoan phai thu", "hàng tồn kho", "hang ton kho", "nợ xấu", "no xau", "dự phòng", "du phong", "tài sản cố định", "tai san co dinh", "vốn chủ sở hữu", "von chu so huu", "doanh thu thuần", "doanh thu thuan")
 DOCUMENT_QUALITATIVE_MARKERS = qualitative_route_markers()
+_FINANCIAL_DOCUMENT_TOPIC_IDS = frozenset({
+    "loan_industry_breakdown", "borrower_companies",
+    "lender_debt_ranking", "collateral_assets",
+})
 _TICKER_RE = re.compile(r"(?<!\w)([A-Za-z]{2,5})(?!\w)")
 _NON_ISSUER_SYMBOLS = frozenset({
     "HOSE", "HNX", "UPCOM", "VNINDEX", "BCTC", "ROE", "ROA", "EPS", "EBIT",
@@ -25,10 +38,165 @@ _NON_ISSUER_SYMBOLS = frozenset({
 })
 _REGISTERED_METRIC_KEYS = frozenset(metric.key for metric in METRICS)
 
+# A latest/current request is still semantically meaningful when it has a
+# governed metric, facet, or qualitative topic.  The source adapter may make a
+# bounded observation of the dated corpus in that case, but the freshness
+# obligation stays unresolved until the publication date is proved.
+_DISCOVERY_ALLOWED_UNRESOLVED = frozenset({"latest_period_unverified"})
+
+
+def coerce_probe_result(
+    value: object,
+    *,
+    exact_reason: str,
+    none_reason: str = "no_evidence_found",
+    unknown_reason: str = "discovery_not_run",
+) -> ProbeResult:
+    """Normalize legacy repository probe values at the routing boundary.
+
+    Document and graph adapters historically returned ``bool | None``.  New
+    bounded discovery adapters return :class:`ProbeResult`; accepting a small
+    mapping as well keeps test doubles and integration adapters independent of
+    dataclass construction while retaining a single status vocabulary.
+    """
+    if isinstance(value, ProbeResult):
+        return value
+    if isinstance(value, dict):
+        raw_status = value.get("status")
+        status = getattr(raw_status, "value", raw_status)
+        if status in {"exact", "partial", "unknown", "none", "error"}:
+            try:
+                count = value.get("candidates_found")
+                count = int(count) if count is not None else None
+            except (TypeError, ValueError):
+                count = None
+            return ProbeResult(
+                status=status,
+                reason_code=str(value.get("reason_code") or "").strip(),
+                discovery_attempted=bool(value.get("discovery_attempted", False)),
+                candidates_found=count,
+                corpus_snapshot=(
+                    str(value.get("corpus_snapshot")).strip()
+                    if value.get("corpus_snapshot") is not None
+                    else None
+                ),
+            )
+    # Legacy probes predate the typed discovery contract.  Their boolean
+    # result is enough to preserve the old route state, but it does not prove
+    # that a corpus search happened or that exactly one candidate was found.
+    # Keep those fields empty so callers cannot publish a false search/count
+    # assertion from an adapter that may only have checked capability.
+    if value is True:
+        return ProbeResult("exact", exact_reason, discovery_attempted=False)
+    if value is False:
+        return ProbeResult("none", "source_probe_negative", discovery_attempted=False)
+    return ProbeResult("unknown", unknown_reason, discovery_attempted=False)
+
+
+def _probe(
+    callback: Callable[[Obligation], object] | None,
+    obligation: Obligation,
+    *,
+    exact_reason: str,
+    none_reason: str = "no_evidence_found",
+    unknown_reason: str = "discovery_not_run",
+) -> ProbeResult:
+    if not callable(callback):
+        return ProbeResult("unknown", unknown_reason, discovery_attempted=False)
+    try:
+        value = callback(obligation)
+    except Exception:
+        # A coverage probe is an observability boundary.  A source planner
+        # failure must not be reported as an empty corpus or trigger an
+        # unguarded document execution.
+        return ProbeResult("error", "coverage_probe_error", discovery_attempted=False)
+    result = coerce_probe_result(
+        value,
+        exact_reason=exact_reason,
+        none_reason=none_reason,
+        unknown_reason=unknown_reason,
+    )
+    if not result.reason_code:
+        fallback = {
+            "exact": exact_reason,
+            "partial": "partial_evidence_found",
+            "none": none_reason,
+            "unknown": unknown_reason,
+            "error": "coverage_probe_error",
+        }[result.status]
+        result = replace(result, reason_code=fallback)
+    return result
+
+
+def _requirements_block_routing(obligation: Obligation) -> bool:
+    """Whether unresolved requirements make source discovery unsafe.
+
+    Latest freshness is a publication constraint and may coexist with a
+    bounded dated-corpus observation. All other unresolved identity or plan
+    constraints remain a pre-retrieval stop.
+    """
+    requirements = obligation.requirements
+    if requirements is None or not requirements.unresolved:
+        return False
+    if not requirements.applicable:
+        return True
+    return not set(requirements.unresolved).issubset(_DISCOVERY_ALLOWED_UNRESOLVED)
+
 
 def _fold(value: str) -> str:
     translated = str(value).translate({0x0110: "D", 0x0111: "d"})
     return "".join(c for c in unicodedata.normalize("NFD", translated).casefold() if unicodedata.category(c) != "Mn")
+
+
+def _financial_document_topics(text: str) -> tuple[str, ...]:
+    """Read every closed document topic without making it a routing policy."""
+    try:
+        from ai_chat.application.financial_document_discovery import (
+            classify_financial_document_topics,
+        )
+        raw_topics = classify_financial_document_topics(str(text or ""))
+    except (ImportError, AttributeError, TypeError, ValueError):
+        try:
+            from ai_chat.application.financial_document_discovery import (
+                classify_financial_document_request,
+            )
+            raw_topics = (classify_financial_document_request(str(text or "")),)
+        except (ImportError, AttributeError, TypeError, ValueError):
+            return ()
+    if raw_topics is None or isinstance(raw_topics, (str, bytes)):
+        raw_topics = (raw_topics,)
+    values: list[str] = []
+    for topic in raw_topics:
+        value = getattr(topic, "value", topic)
+        value = str(value or "").strip().casefold()
+        if value in _FINANCIAL_DOCUMENT_TOPIC_IDS and value not in values:
+            values.append(value)
+    return tuple(values)
+
+
+def _financial_document_topic(text: str) -> str | None:
+    """Return one topic only; mixed clauses must be split before routing."""
+
+    topics = _financial_document_topics(text)
+    return topics[0] if len(topics) == 1 else None
+
+
+def _financial_document_operation(topic: str | None) -> str:
+    if not topic:
+        return "coordinate"
+    try:
+        from ai_chat.application.financial_document_discovery import topic_spec
+        spec = topic_spec(topic)
+        if spec is not None:
+            return str(spec.operation)
+    except (ImportError, AttributeError, TypeError, ValueError):
+        pass
+    return {
+        "loan_industry_breakdown": "breakdown",
+        "borrower_companies": "list",
+        "lender_debt_ranking": "ranking",
+        "collateral_assets": "list",
+    }.get(topic, "coordinate")
 
 
 class InputNormalizer:
@@ -93,6 +261,65 @@ class EntityResolver:
 
 
 class ObligationCompiler:
+    @staticmethod
+    def _g2_two_role_lookup(text: str, tickers: tuple[str, ...], predicates: tuple[str, ...], operation: str) -> bool:
+        """Gate the one supported same-issuer, point-dated two-role lookup.
+
+        This compiler repair is available only in the disposable G2 UI profile.
+        It deliberately declines broad rosters, counts, current-role claims,
+        multiple issuers, and ambiguous/multiple dates.
+        """
+        try:
+            from django.conf import settings
+
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return False
+        except Exception:
+            return False
+        if set(predicates) != {"HAS_EXECUTIVE", "HAS_CHIEF_ACCOUNTANT"} or operation != "lookup":
+            return False
+        if len(tuple(dict.fromkeys(str(ticker).upper() for ticker in tickers if ticker))) != 1:
+            return False
+
+        folded = _fold(text)
+        # Require an explicit observation-day frame. A publication/knowledge
+        # cutoff or an undated/current query is not interchangeable with it.
+        if not any(marker in folded for marker in ("tai ngay", "vao ngay", "as of", "on date")):
+            return False
+        if any(marker in folded for marker in (
+            "hien tai", "hien nay", "bay gio", "moi nhat", "current", "today", "currently",
+            "known as of", "as known", "duoc biet den", "cong bo den", "published as of",
+        )):
+            return False
+        if not re.search(r"\b(?:va|and)\b", folded) or not re.search(r"\b(?:ai|who)\b", folded):
+            return False
+
+        # This slice supports a general-director title plus chief accountant,
+        # not deputy/director variants or a third relation hidden in the text.
+        if not any(term in folded for term in ("tong giam doc", "general director", "chief executive", "ceo")):
+            return False
+        if any(term in folded for term in ("pho tong giam doc", "pho tgd", "pho ceo", "deputy general director", "deputy ceo")):
+            return False
+        if not any(term in folded for term in ("ke toan truong", "chief accountant")):
+            return False
+
+        day_patterns = (
+            r"(?<!\d)(20\d{2})-(\d{2})-(\d{2})(?!\d)",
+            r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)",
+        )
+        matches = [match for pattern in day_patterns for match in re.finditer(pattern, text)]
+        if len(matches) != 1:
+            return False
+        match = matches[0]
+        try:
+            if match.re.pattern == day_patterns[0]:
+                date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+            else:
+                date(int(match.group(3)), int(match.group(2)), int(match.group(1)))
+        except ValueError:
+            return False
+        return True
+
     def compile(self, request: TurnRequest, *, tickers: tuple[str, ...] = ()) -> tuple[Obligation, ...]:
         text, lowered = request.text.strip(), _fold(request.text)
         obligations: list[Obligation] = []
@@ -114,12 +341,18 @@ class ObligationCompiler:
         if corporate:
             actions = ("cash_dividend", "stock_dividend") if any(token in lowered for token in ("co tuc", "cổ tức")) else ()
             obligations.append(Obligation("corporate-action-1", "corporate_action", tickers, operation="history", evidence_requirement="structured", action_types=actions, fetch_all=any(token in lowered for token in ("toan bo", "toàn bộ", "lich su", "lịch sử")), query_text=text))
-        concept = self._concept(lowered)
+        document_topics = _financial_document_topics(text)
+        document_topic = document_topics[0] if len(document_topics) == 1 else None
+        # A bounded document topic is a stronger identity than the broad
+        # ``loans`` business alias.  Retain the finite topic id so the source
+        # adapter can choose the correct table/direction and validation can
+        # reject an unrelated aggregate loan value.
+        concept = document_topic or (None if document_topics else self._concept(lowered))
         # Source words express user context, not an unconditional route.  The
         # governed concept policy decides whether a BCTC can directly answer
         # the concept or is only supporting evidence.
         policy = policy_for_concept(concept)
-        document_obligation = self._looks_document(lowered) and (
+        document_obligation = (bool(document_topics) or self._looks_document(lowered)) and (
             policy is None or policy.document_answer_supported
         )
         margin_fact = (
@@ -132,26 +365,76 @@ class ObligationCompiler:
             document_obligation = False
         if not corporate and relation_predicates:
             operation = self._relationship_operation(lowered, relation_predicates)
-            obligations.append(Obligation(
-                "relationship-1",
-                "relationship",
-                tickers,
-                concept_id="relationship_graph",
-                period=self._period(text),
-                operation=operation,
-                evidence_requirement="any_authoritative",
-                fetch_all=operation in {"complete_set", "set_intersection", "set_difference", "count_compare", "temporal_diff"},
-                query_text=text,
-                relation_predicates=relation_predicates,
-            ))
+            if self._g2_two_role_lookup(text, tickers, relation_predicates, operation):
+                # Keep the two source predicates as independent obligations;
+                # the existing execution-plan path executes each step and
+                # merges only their separately verified claims and receipts.
+                obligations.extend((
+                    Obligation(
+                        "relationship-qt02",
+                        "relationship",
+                        tickers,
+                        concept_id="relationship_graph",
+                        period=self._period(text),
+                        operation="lookup",
+                        evidence_requirement="any_authoritative",
+                        query_text=text,
+                        relation_predicates=("HAS_EXECUTIVE",),
+                    ),
+                    Obligation(
+                        "relationship-qt05",
+                        "relationship",
+                        tickers,
+                        concept_id="relationship_graph",
+                        period=self._period(text),
+                        operation="lookup",
+                        evidence_requirement="any_authoritative",
+                        query_text=text,
+                        relation_predicates=("HAS_CHIEF_ACCOUNTANT",),
+                    ),
+                ))
+            else:
+                obligations.append(Obligation(
+                    "relationship-1",
+                    "relationship",
+                    tickers,
+                    concept_id="relationship_graph",
+                    period=self._period(text),
+                    operation=operation,
+                    evidence_requirement="any_authoritative",
+                    fetch_all=operation in {"complete_set", "set_intersection", "set_difference", "count_compare", "temporal_diff"},
+                    query_text=text,
+                    relation_predicates=relation_predicates,
+                ))
         elif not corporate and (margin_fact or self._looks_structured(lowered)) and not document_obligation:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, concept_id=concept, evidence_requirement="structured", query_text=text))
-        if (
-            document_obligation and not relation_predicates
-        ) or (
-            relation_predicates and self._requires_relationship_document_fusion(lowered)
-        ):
-            obligations.append(Obligation("document-1", "document_fact", tickers, concept_id=concept, operation="coordinate", evidence_requirement="document", period=self._period(text), query_text=text))
+        if document_obligation and not relation_predicates:
+            # Mixed document clauses are independent deliverables.  Emit one
+            # typed obligation per closed topic so a borrower table cannot be
+            # reused as a lender ranking (or vice versa).
+            topics = document_topics or (None,)
+            for index, topic in enumerate(topics, 1):
+                obligations.append(Obligation(
+                    f"document-{index}",
+                    "document_fact",
+                    tickers,
+                    concept_id=topic or concept,
+                    operation=_financial_document_operation(topic),
+                    evidence_requirement="document",
+                    period=self._period(text),
+                    query_text=text,
+                ))
+        elif relation_predicates and self._requires_relationship_document_fusion(lowered):
+            obligations.append(Obligation(
+                "document-1",
+                "document_fact",
+                tickers,
+                concept_id=concept,
+                operation=_financial_document_operation(document_topic),
+                evidence_requirement="document",
+                period=self._period(text),
+                query_text=text,
+            ))
         if not obligations:
             obligations.append(Obligation("structured-1", "structured_fact", tickers, evidence_requirement="structured", query_text=text))
         return tuple(obligations)
@@ -164,6 +447,13 @@ class ObligationCompiler:
             ("HAS_SUBSIDIARY", ("cong ty con", "cty con", "subsidiary", "subsidiaries")),
             ("HAS_ASSOCIATE", ("cong ty lien ket", "cty lien ket", "cong ty lien doanh", "cty lien doanh", "lien doanh lien ket", "associate", "joint venture")),
         )
+        try:
+            from django.conf import settings
+
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                markers = (*markers, ("HAS_CHIEF_ACCOUNTANT", ("ke toan truong", "chief accountant")))
+        except Exception:
+            pass
         direct = tuple(
             predicate
             for predicate, aliases in markers
@@ -206,6 +496,13 @@ class ObligationCompiler:
         if context.get("capability_id") != "relationship_graph":
             return ()
         allowed = {"HAS_BOARD_MEMBER", "HAS_EXECUTIVE", "HAS_SUBSIDIARY", "HAS_ASSOCIATE"}
+        try:
+            from django.conf import settings
+
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                allowed.add("HAS_CHIEF_ACCOUNTANT")
+        except Exception:
+            pass
         predicates: list[str] = []
         for claim in context.get("claims") or ():
             value = str(claim.get("predicate") or "") if isinstance(claim, dict) else ""
@@ -216,7 +513,10 @@ class ObligationCompiler:
 
     @staticmethod
     def _relationship_operation(lowered: str, predicates: tuple[str, ...]) -> str:
-        if any(term in lowered for term in ("khong dong thoi", "ngoai", "tru", "set difference")):
+        if (
+            any(term in lowered for term in ("khong dong thoi", "ngoai tru", "ngoai ra tru", "set difference"))
+            or re.search(r"(?:^| )tru(?: |$)", lowered) is not None
+        ):
             return "set_difference"
         if len(predicates) > 1 and any(
             term in lowered for term in ("dong thoi", "vua", "giao nhau", "both", "intersection")
@@ -238,6 +538,8 @@ class ObligationCompiler:
 
     @staticmethod
     def _looks_document(lowered: str) -> bool:
+        if _financial_document_topics(lowered):
+            return True
         explicit = any(marker in lowered for marker in DOCUMENT_MARKERS)
         coordinate = any(marker in lowered for marker in DOCUMENT_COORDINATE_MARKERS)
         qualitative = any(marker in lowered for marker in DOCUMENT_QUALITATIVE_MARKERS) and is_supported_qualitative_request(lowered)
@@ -272,11 +574,11 @@ class ObligationCompiler:
 class CoverageResolver:
     def __init__(
         self,
-        document_probe: Callable[[Obligation], bool | None] | None = None,
+        document_probe: Callable[[Obligation], object] | None = None,
         corpus_snapshot: str | None = None,
         *,
-        structured_probe: Callable[[Obligation], bool | None] | None = None,
-        relationship_probe: Callable[[Obligation], bool | None] | None = None,
+        structured_probe: Callable[[Obligation], object] | None = None,
+        relationship_probe: Callable[[Obligation], object] | None = None,
     ):
         self.document_probe = document_probe
         self.structured_probe = structured_probe
@@ -285,40 +587,70 @@ class CoverageResolver:
 
     def candidates(self, obligation: Obligation) -> tuple[CandidateRoute, ...]:
         required = obligation.requirements
-        if required and required.unresolved:
+        if _requirements_block_routing(obligation):
             route, capability = ('R3', 'relationship_graph') if obligation.kind == 'relationship' else ('R2', 'document_explanation') if obligation.kind == 'document_fact' else ('R1', 'financial_fact')
-            return (CandidateRoute(obligation.obligation_id, route, capability, 'none', 0.0, 'requirements_unresolved'),)
+            # Preserve the specific request/plan reason so execution and the
+            # final answer can distinguish an unresolved identity from an
+            # unsupported operation or an empty source.
+            reason = next(
+                (
+                    value for value in (required.unresolved if required else ())
+                    if value != "latest_period_unverified"
+                ),
+                "requirements_unresolved",
+            )
+            return (CandidateRoute(obligation.obligation_id, route, capability, 'none', 0.0, reason),)
         if obligation.kind == 'comparison' and not obligation.entities:
             return (CandidateRoute(obligation.obligation_id, 'R1', 'financial_fact', 'none', 0.0, 'missing_input_entity'),)
         if obligation.kind == "document_fact":
-            coverage = self.document_probe(obligation) if self.document_probe else None
-            state = "exact" if coverage is True else "none" if coverage is False else "unknown"
+            result = _probe(
+                self.document_probe,
+                obligation,
+                exact_reason="document_coordinate_coverage",
+            )
+            state = result.status
             if state == 'exact' and required and required.qualitative_concept:
                 state = 'partial'
-            return (CandidateRoute(obligation.obligation_id, "R2", "document_explanation", state, 1.0, "document_coordinate_coverage", self.corpus_snapshot),)
+            return (CandidateRoute(
+                obligation.obligation_id,
+                "R2",
+                "document_explanation",
+                state,
+                1.0 if state == "exact" else 0.9 if state == "partial" else 0.35 if state == "unknown" else 0.0,
+                result.reason_code,
+                result.corpus_snapshot or self.corpus_snapshot,
+            ),)
         if obligation.kind == "research":
             return (CandidateRoute(obligation.obligation_id, "R4", "directional_outlook", "none", 0.0, "runtime_gated"),)
         if obligation.kind == "relationship":
-            graph_coverage = self.relationship_probe(obligation) if self.relationship_probe else None
-            graph_state = "exact" if graph_coverage is True else "none" if graph_coverage is False else "unknown"
+            graph_result = _probe(
+                self.relationship_probe,
+                obligation,
+                exact_reason="graph_relation_covered",
+            )
+            graph_state = graph_result.status
             candidates = [CandidateRoute(
                 obligation.obligation_id,
                 "R3",
                 "relationship_graph",
                 graph_state,
                 1.0 if graph_state == "exact" else 0.35 if graph_state == "unknown" else 0.0,
-                "graph_relation_covered" if graph_state == "exact" else "graph_relation_unavailable",
-                self.corpus_snapshot,
+                graph_result.reason_code,
+                graph_result.corpus_snapshot or self.corpus_snapshot,
             )]
             if self.document_probe is not None:
-                document_coverage = self.document_probe(replace(
-                    obligation,
-                    kind="document_fact",
-                    concept_id=None,
-                    operation="coordinate",
-                    evidence_requirement="document",
-                ))
-                document_state = "exact" if document_coverage is True else "none" if document_coverage is False else "unknown"
+                document_result = _probe(
+                    self.document_probe,
+                    replace(
+                        obligation,
+                        kind="document_fact",
+                        concept_id=None,
+                        operation="coordinate",
+                        evidence_requirement="document",
+                    ),
+                    exact_reason="relationship_document_fallback_covered",
+                )
+                document_state = document_result.status
                 if document_state == 'exact' and required and required.qualitative_concept:
                     document_state = 'partial'
                 candidates.append(CandidateRoute(
@@ -327,8 +659,8 @@ class CoverageResolver:
                     "document_explanation",
                     document_state,
                     0.85 if document_state in {'exact', 'partial'} else 0.45 if document_state == "unknown" else 0.0,
-                    "relationship_document_candidate_found" if document_state == 'partial' else "relationship_document_fallback_covered" if document_state == "exact" else "relationship_document_fallback_unresolved",
-                    self.corpus_snapshot,
+                    document_result.reason_code,
+                    document_result.corpus_snapshot or self.corpus_snapshot,
                 ))
             return tuple(candidates)
         concept_policy = policy_for_concept(obligation.concept_id)
@@ -349,27 +681,34 @@ class CoverageResolver:
         # governed R1 concept owned by another deterministic repository (for
         # example market-cap -> valuation_snapshot) is still valid R1
         # capability coverage; row availability is decided by that handler.
-        structured_coverage = (
-            True
+        structured_result = (
+            ProbeResult("exact", "structured_capability_coverage", discovery_attempted=False)
             if concept_policy is not None
             and concept_policy.primary_route == "R1"
             and concept_policy.capability_id != "financial_fact"
-            else self.structured_probe(obligation)
-            if self.structured_probe
-            else True
+            # A missing structured probe is the legacy capability contract:
+            # the deterministic R1 handler remains eligible and decides row
+            # availability during execution.  Only an injected probe can
+            # report ``unknown``/``none`` here.
+            else (
+                ProbeResult("exact", "structured_capability_coverage", discovery_attempted=False)
+                if self.structured_probe is None
+                else _probe(
+                    self.structured_probe,
+                    obligation,
+                    exact_reason="structured_metric_covered",
+                )
+            )
         )
-        structured_state = (
-            "exact" if structured_coverage is True
-            else "none" if structured_coverage is False
-            else "unknown"
-        )
+        structured_state = structured_result.status
         candidates = [CandidateRoute(
             obligation.obligation_id,
             "R1",
             capability,
             structured_state,
             1.0 if structured_state == "exact" else 0.35 if structured_state == "unknown" else 0.0,
-            "structured_metric_covered" if structured_state == "exact" else "structured_metric_unresolved",
+            structured_result.reason_code,
+            structured_result.corpus_snapshot,
         )]
         if (
             structured_state != "exact"
@@ -382,20 +721,20 @@ class CoverageResolver:
                 evidence_requirement="document",
                 operation="coordinate",
             )
-            document_coverage = self.document_probe(document_obligation)
-            document_state = (
-                "exact" if document_coverage is True
-                else "none" if document_coverage is False
-                else "unknown"
+            document_result = _probe(
+                self.document_probe,
+                document_obligation,
+                exact_reason="document_fallback_covered",
             )
+            document_state = document_result.status
             candidates.append(CandidateRoute(
                 obligation.obligation_id,
                 "R2",
                 "document_explanation",
                 document_state,
                 0.9 if document_state == "exact" else 0.45 if document_state == "unknown" else 0.0,
-                "document_fallback_covered" if document_state == "exact" else "document_fallback_unresolved",
-                self.corpus_snapshot,
+                document_result.reason_code,
+                document_result.corpus_snapshot or self.corpus_snapshot,
             ))
         return tuple(candidates)
 
@@ -474,7 +813,7 @@ class AutomaticRoutePlanner:
         tickers = self.entities.resolve_tickers(request.text, request.ticker)
         obligations = obligations_override or self.compiler.compile(request, tickers=tickers)
         candidates = tuple(candidate for obligation in obligations for candidate in self.coverage.candidates(obligation))
-        coverage_rank = {"exact": 3, "partial": 2, "unknown": 1, "none": 0}
+        coverage_rank = {"exact": 4, "partial": 3, "unknown": 2, "none": 1, "error": 0}
         selected = tuple(
             max(
                 (candidate for candidate in candidates if candidate.obligation_id == obligation.obligation_id),

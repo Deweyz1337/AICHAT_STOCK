@@ -23,9 +23,16 @@ from ai_chat.application.answer_validation import (
 from ai_chat.domain.contracts import AnswerRequirements, Obligation, RequiredFacet, TurnRequest
 from ai_chat.domain.intent import observation_text, reporting_scopes, source_knowledge_cutoff
 from ai_chat.application.qualitative_documents import EXPLANATION_CONCEPT_ID, QUALITATIVE_INTENTS
+from ai_chat.application.financial_document_discovery import (
+    DEPOSIT_AT_BANK_UNSUPPORTED_REASON,
+    DEPOSIT_REQUEST_ASSET_AT_BANK,
+    classify_deposit_request,
+)
 from ai_chat.application.business_semantics import BUSINESS_CONCEPT_POLICIES
 from ai_chat.application.operation_contract import ALLOWED_OPERATIONS, FINANCIAL_OPERATIONS, canonical_operation
 from ai_chat.application.output_requirements import attach_output_requirements
+from ai_chat.application.source_comparison import source_comparison_requested
+from ai_chat.application.relationship_roles import is_role_lookup_query
 
 
 _FINANCIAL_KINDS = {"structured_fact", "document_fact", "comparison"}
@@ -45,11 +52,25 @@ _GOVERNED_CONCEPTS = (
     set(_METRICS_BY_KEY) | set(_CONCEPT_METRICS) | set(_CONCEPT_FACETS)
     | {item.concept_id for item in QUALITATIVE_INTENTS}
     | {item.concept_id for item in BUSINESS_CONCEPT_POLICIES}
+    | {
+        "loan_industry_breakdown",
+        "borrower_companies",
+        "lender_debt_ranking",
+        "collateral_assets",
+    }
 )
+_FINANCIAL_DOCUMENT_TOPIC_IDS = frozenset({
+    "loan_industry_breakdown", "borrower_companies",
+    "lender_debt_ranking", "collateral_assets",
+})
 _QUALITATIVE_BY_ID = {item.concept_id: item for item in QUALITATIVE_INTENTS}
 _RELATION_CONCEPTS = {
     'HAS_SUBSIDIARY': 'subsidiaries', 'HAS_ASSOCIATE': 'associates',
     'HAS_BOARD_MEMBER': 'board_of_directors', 'HAS_EXECUTIVE': 'executive_management',
+    # The G2 test profile gates generation of this predicate in the compiler.
+    # Mapping it here lets a singleton QT05 obligation keep its own concept
+    # instead of inheriting executive_management from a mixed user sentence.
+    'HAS_CHIEF_ACCOUNTANT': 'chief_accountants',
 }
 _CAUSAL_CUES = (
     'chu yeu do', 'nguyen nhan tang', 'nguyen nhan giam',
@@ -175,7 +196,279 @@ def _has_latest_cue(folded: str) -> bool:
                       if "current" in _fold(alias).split()}, key=len, reverse=True)
     for alias in aliases:
         temporal_text = re.sub(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", " ", temporal_text)
-    return any(_contains_phrase(temporal_text, cue) for cue in ("moi nhat", "hien tai", "hien co", "dang vay", "dang nam giu", "latest", "current"))
+    # Include natural Vietnamese progressive/current forms used for source
+    # observations.  Metric aliases were removed above, so ``tài sản hiện
+    # hành`` and ``current ratio`` remain metric wording rather than a latest
+    # publication request.
+    return any(_contains_phrase(temporal_text, cue) for cue in (
+        "moi nhat", "hien tai", "hien co", "hien dang", "dang co",
+        "dang duoc", "dang vay", "dang cho vay", "dang nam giu",
+        "dang the chap", "latest", "current",
+    ))
+
+
+def _financial_document_topics(text: str) -> tuple[str, ...]:
+    """Return every closed document topic in a request."""
+    try:
+        from ai_chat.application.financial_document_discovery import (
+            classify_financial_document_topics,
+        )
+        raw_topics = classify_financial_document_topics(str(text or ""))
+    except (ImportError, AttributeError, TypeError, ValueError):
+        try:
+            from ai_chat.application.financial_document_discovery import (
+                classify_financial_document_request,
+            )
+            raw_topics = (classify_financial_document_request(str(text or "")),)
+        except (ImportError, AttributeError, TypeError, ValueError):
+            return ()
+    if raw_topics is None or isinstance(raw_topics, (str, bytes)):
+        raw_topics = (raw_topics,)
+    values: list[str] = []
+    for topic in raw_topics:
+        value = getattr(topic, "value", topic)
+        value = str(value or "").strip().casefold()
+        if value in _FINANCIAL_DOCUMENT_TOPIC_IDS and value not in values:
+            values.append(value)
+    return tuple(values)
+
+
+def _financial_document_topic(text: str) -> str | None:
+    """Return one topic only; mixed clauses must stay independently typed."""
+
+    topics = _financial_document_topics(text)
+    return topics[0] if len(topics) == 1 else None
+
+
+def _financial_document_operation(topic: str | None) -> str:
+    if not topic:
+        return "coordinate"
+    try:
+        from ai_chat.application.financial_document_discovery import topic_spec
+        spec = topic_spec(topic)
+        if spec is not None:
+            return str(spec.operation)
+    except (ImportError, AttributeError, TypeError, ValueError):
+        pass
+    return {
+        "loan_industry_breakdown": "breakdown",
+        "borrower_companies": "list",
+        "lender_debt_ranking": "ranking",
+        "collateral_assets": "list",
+    }.get(topic, "coordinate")
+
+
+_DEPOSIT_LIABILITY_METRICS = frozenset({
+    "customer_deposits",
+    "change_customer_deposits",
+})
+_DEPOSIT_OWNERSHIP_CONCEPTS = frozenset({
+    "subsidiaries",
+    "associates",
+    "ownership_shareholders",
+    "shareholders",
+})
+def _deposit_request_has_explicit_concept(text: str, concept: str) -> bool:
+    intent = _QUALITATIVE_BY_ID.get(concept)
+    if intent is None:
+        return False
+    folded = _fold(text)
+    return any(_contains_phrase(folded, _fold(alias)) for alias in intent.aliases)
+
+
+def _deposit_obligation_concepts(item: Obligation) -> set[str]:
+    requirements = item.requirements
+    return {
+        str(value).casefold()
+        for value in (
+            item.concept_id,
+            *(requirements.required_concepts if requirements else ()),
+            requirements.qualitative_concept if requirements else None,
+        )
+        if value
+    }
+
+
+def _deposit_obligation_is_explicitly_supported(
+    item: Obligation,
+    text: str,
+    document_topics: tuple[str, ...],
+) -> bool:
+    """Keep a separately requested goal while replacing a deposit surrogate.
+
+    The provider may return one broad node for a mixed request.  This helper
+    only keeps a node whose identity is also visible in the user's wording;
+    a plan-only associates/cash/deposit node therefore cannot survive as an
+    accidental answer to the bank-deposit clause.
+    """
+
+    concepts = _deposit_obligation_concepts(item)
+    if concepts & _DEPOSIT_LIABILITY_METRICS:
+        # ``deposits`` is a broad metric alias.  It must not authorize the
+        # customer-liability metric for an issuer asset-at-bank question.
+        return False
+    if concepts & _DEPOSIT_OWNERSHIP_CONCEPTS:
+        return any(
+            _deposit_request_has_explicit_concept(text, concept)
+            for concept in concepts & _DEPOSIT_OWNERSHIP_CONCEPTS
+        )
+    if any(concept in document_topics for concept in concepts):
+        return True
+    for metric in concepts & set(_METRICS_BY_KEY):
+        spec = _METRICS_BY_KEY[metric]
+        folded = _fold(text)
+        if any(
+            _contains_phrase(folded, _fold(alias))
+            for alias in (spec.label, *spec.aliases)
+        ):
+            return True
+    predicate_concepts = {
+        _RELATION_CONCEPTS[predicate]
+        for predicate in item.relation_predicates
+        if predicate in _RELATION_CONCEPTS
+    }
+    return any(
+        _deposit_request_has_explicit_concept(text, concept)
+        for concept in predicate_concepts
+        if concept not in _DEPOSIT_OWNERSHIP_CONCEPTS
+    )
+
+
+def _deposit_limitation_obligation(
+    obligations: tuple[Obligation, ...],
+    text: str,
+    *,
+    obligation_id: str,
+) -> Obligation:
+    entities = tuple(dict.fromkeys(
+        entity
+        for item in obligations
+        for entity in item.entities
+        if str(entity).strip()
+    ))
+    period = next((item.period for item in obligations if item.period), None)
+    return Obligation(
+        obligation_id,
+        "document_fact",
+        entities,
+        concept_id=None,
+        period=period,
+        operation="lookup",
+        evidence_requirement="document",
+        query_text=text,
+        requirements=AnswerRequirements(
+            # Keep the blocked goal applicable so the route/authority ledger
+            # retains only the deposit-specific reason instead of adding the
+            # generic ``financial_requirement_unresolved`` umbrella.
+            required_concepts=(DEPOSIT_REQUEST_ASSET_AT_BANK,),
+            unresolved=(DEPOSIT_AT_BANK_UNSUPPORTED_REASON,),
+        ),
+    )
+
+
+def _guard_deposit_obligations(
+    text: str,
+    obligations: tuple[Obligation, ...],
+    document_topics: tuple[str, ...],
+) -> tuple[Obligation, ...]:
+    """Stop unsupported issuer-deposit relations before route execution."""
+
+    if any(
+        item.requirements
+        and DEPOSIT_AT_BANK_UNSUPPORTED_REASON in item.requirements.unresolved
+        for item in obligations
+    ):
+        return obligations
+
+    retained = tuple(
+        item
+        for item in obligations
+        if _deposit_obligation_is_explicitly_supported(item, text, document_topics)
+    )
+    # Preserve an explicit associates/borrower/etc. goal in a mixed turn, but
+    # always add a distinct unresolved deposit goal.  If no independent goal
+    # is visible, replace the whole provider plan so an associates, cash, or
+    # customer-deposits surrogate cannot reach retrieval.
+    if retained:
+        base_id = next(
+            (item.obligation_id for item in obligations if item not in retained),
+            "deposit",
+        )
+        return (*retained, _deposit_limitation_obligation(
+            obligations, text, obligation_id=f"{base_id}:deposit_at_bank",
+        ))
+    base_id = obligations[0].obligation_id if obligations else "deposit"
+    return (_deposit_limitation_obligation(
+        obligations, text, obligation_id=base_id,
+    ),)
+
+
+def _topic_applies_to_item(item: Obligation, topic_id: str | None) -> bool:
+    if not topic_id:
+        return False
+    # Keep typed qualitative/explanation requests separate when a broad
+    # sentence happens to mention a company or an asset.
+    if item.concept_id in _QUALITATIVE_BY_ID or item.concept_id == EXPLANATION_CONCEPT_ID:
+        return False
+    concept = str(item.concept_id or "").casefold()
+    if concept in _FINANCIAL_DOCUMENT_TOPIC_IDS:
+        return concept == topic_id
+    # A document route may be generic or use a broad loan alias. Preserve an
+    # explicitly typed receivable/cash/relationship goal even when another
+    # clause happens to mention collateral or borrowing.
+    if item.kind == "document_fact":
+        return not concept or concept in {
+            "loans", "customer_loans", "customer_loan", "debt", "borrowings",
+        }
+    if item.kind not in {"structured_fact", "comparison"}:
+        return False
+    return not concept or concept in {
+        "loans", "customer_loans", "customer_loan", "debt", "borrowings",
+    }
+
+
+def _split_document_topic_obligations(
+    obligations: tuple[Obligation, ...],
+    topics: tuple[str, ...],
+) -> tuple[Obligation, ...]:
+    """Give each mixed document clause its own typed source goal.
+
+    A planner may emit one generic document node for a sentence containing
+    multiple independent topics.  Splitting that node here prevents the
+    first lexical match from silently becoming the identity for every part.
+    Already typed nodes and unrelated numeric metrics are preserved.
+    """
+
+    if len(topics) <= 1:
+        return obligations
+    result: list[Obligation] = []
+    for item in obligations:
+        concept = str(item.concept_id or "").casefold()
+        should_split = (
+            item.kind == "document_fact"
+            and (
+                not concept
+                or concept in {
+                    "loans", "customer_loans", "customer_loan", "debt", "borrowings",
+                }
+            )
+        ) or (
+            item.kind in {"structured_fact", "comparison"}
+            and not concept
+        )
+        if not should_split:
+            result.append(item)
+            continue
+        for index, topic in enumerate(topics, 1):
+            result.append(replace(
+                item,
+                obligation_id=f"{item.obligation_id}:{topic or index}",
+                kind="document_fact",
+                concept_id=topic,
+                operation=_financial_document_operation(topic),
+                evidence_requirement="document",
+            ))
+    return tuple(result)
 
 
 def _assigned_metrics(obligation: Obligation, compiled: AnswerRequirements, *, single: bool, text: str) -> tuple[str, ...]:
@@ -256,6 +549,11 @@ def _has_implicit_relation_list_goal(folded: str, concept: str | None) -> bool:
     explicitly asks to list it.
     """
     if concept not in _ROSTER_QUALITATIVE_CONCEPTS:
+        return False
+    # A named executive role is a single-position lookup, not a request for
+    # the complete executive roster. Explicit list language is handled
+    # separately by _has_explicit_relation_list_goal.
+    if concept == "executive_management" and is_role_lookup_query(folded):
         return False
     if any(cue in folded for cue in (
         'khi nao', 'when', 'vi sao', 'tai sao', 'why', 'the nao', 'how',
@@ -673,7 +971,23 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
     context = request.context if isinstance(request.context, dict) else {}
     text = str(context.get("resolved_query_text") or request.text)
     obligations = _isolate_obligations(request, obligations, text)
+    document_topics = _financial_document_topics(text)
+    deposit_request = classify_deposit_request(text)
+    if deposit_request == DEPOSIT_REQUEST_ASSET_AT_BANK:
+        obligations = _guard_deposit_obligations(text, obligations, document_topics)
+    obligations = _split_document_topic_obligations(obligations, document_topics)
     compiled = compile_answer_obligation(replace(request, text=text))
+    if deposit_request == DEPOSIT_REQUEST_ASSET_AT_BANK:
+        # ``deposits`` is a broad alias for the customer-deposits liability
+        # metric.  Do not let that alias become a numeric requirement on an
+        # issuer's bank-location question, including in a mixed turn.
+        compiled = replace(
+            compiled,
+            metric_keys=tuple(
+                metric for metric in compiled.metric_keys
+                if metric not in _DEPOSIT_LIABILITY_METRICS
+            ),
+        )
     obligations, explanation_metric, explanation_requested = _prepare_explanation_obligations(
         request, text, obligations, compiled,
     )
@@ -696,6 +1010,7 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
             facet_owners.setdefault(facet_id, item.obligation_id)
     assigned: set[str] = set()
     output: list[Obligation] = []
+    document_topic = document_topics[0] if len(document_topics) == 1 else None
     for item in obligations:
         if _is_residual_analysis(item):
             # This is a residual gap produced below, not another source lookup.
@@ -707,10 +1022,39 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
             # become full merely because the numeric goal passed.
             output.append(replace(item, requirements=None))
             continue
+        item_topic = (
+            str(item.concept_id).casefold()
+            if str(item.concept_id or "").casefold() in _FINANCIAL_DOCUMENT_TOPIC_IDS
+            else document_topic
+        )
+        topic_item = _topic_applies_to_item(item, item_topic)
+        if topic_item:
+            # Providers commonly emit a generic ``loans``/null document node
+            # for these requests. Rebind it to the finite topic contract so a
+            # broad loan balance cannot satisfy a borrower, lender, industry,
+            # or collateral question by accident.
+            item = replace(
+                item,
+                kind="document_fact",
+                concept_id=item_topic,
+                operation=_financial_document_operation(item_topic),
+                evidence_requirement="document",
+            )
         explanation_item = _is_explanation_obligation(item, compiled)
-        metrics = _assigned_metrics(item, compiled, single=len(financial) == 1, text=text)
+        guarded_deposit = bool(
+            item.requirements
+            and DEPOSIT_AT_BANK_UNSUPPORTED_REASON in item.requirements.unresolved
+        )
+        metrics = () if topic_item or guarded_deposit else _assigned_metrics(
+            item, compiled, single=len(financial) == 1, text=text,
+        )
         assigned.update(metrics)
         prior = item.requirements or AnswerRequirements()
+        if topic_item and prior.metric_keys:
+            # The topic owns document fields; a planner's broad customer-loan
+            # metric is supporting context and must not become a validator
+            # requirement that rejects the typed topic claims.
+            prior = replace(prior, metric_keys=())
         # A provider's generic fallback may copy an education-only metric
         # into the numeric requirement (for example ROE next to a revenue
         # calculation).  Narrow that stale copy before conflict checks; a
@@ -809,12 +1153,26 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
                 }
             )
         concepts = compiled.required_concepts if item.kind == "relationship" or not financial else ()
+        if topic_item:
+            concepts = (item_topic,)
         if explanation_item:
             concepts = (EXPLANATION_CONCEPT_ID,)
-        elif item.kind == "document_fact" and compiled.qualitative_concept and not metrics:
+        elif topic_item:
+            concepts = (item_topic,)
+        elif (
+            item.kind == "document_fact"
+            and compiled.qualitative_concept
+            and not metrics
+            and not guarded_deposit
+        ):
             concepts = compiled.required_concepts
         local_concept = None
-        if item.kind in {'relationship', 'document_fact'} and not metrics:
+        if (
+            not topic_item
+            and item.kind in {'relationship', 'document_fact'}
+            and not metrics
+            and not guarded_deposit
+        ):
             explicit_relations = {c for c in ('subsidiaries', 'associates')
                 if any(_contains_phrase(folded, _fold(alias)) for alias in _QUALITATIVE_BY_ID[c].aliases)}
             predicate_concepts = {_RELATION_CONCEPTS[p] for p in item.relation_predicates if p in _RELATION_CONCEPTS}
@@ -852,6 +1210,10 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
         op = "lookup" if explanation_item else (
             accepted_operation if accepted_operation in _OPERATIONS and accepted_operation != "lookup" else compiled.operation
         )
+        if guarded_deposit:
+            # The unsupported request is a typed lookup limitation.  Do not
+            # inherit a mixed turn's associates/list operation.
+            op = "lookup"
         if not explanation_item and metrics:
             # Preserve a numeric change deliverable even when a provider
             # labels its source step as a plain lookup. The source operands
@@ -870,6 +1232,19 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
             # clause gives one unambiguous operation (for example growth for
             # net revenue beside a difference for gross profit).
             op = _operation_for_metric_clause(text, item, tuple(metrics), op)
+        # A source relation is distinct from a numeric comparison. Only
+        # explicit two-source/cross-source wording can create it; reference
+        # wording such as "tham khảo" remains an ordinary lookup. A request
+        # with multiple explicit periods keeps its numeric-period semantics.
+        if (
+            not explanation_item
+            and metrics
+            and source_comparison_requested(text)
+            and op in {"lookup", "coordinate", "multi_lookup"}
+            and len(periods) <= 1
+            and not _has_explicit_calculation_goal(folded)
+        ):
+            op = "source_arbitration"
         roster_concept = local_concept or (compiled.qualitative_concept if concepts else None)
         implicit_roster = _has_implicit_relation_list_goal(folded, roster_concept)
         explicit_roster = bool(
@@ -877,7 +1252,7 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
             and _has_explicit_relation_list_goal(folded)
         )
         roster_goal = implicit_roster or explicit_roster
-        if roster_goal:
+        if roster_goal and not guarded_deposit:
             # "which/who/những ... nào" is an independent roster request even
             # when a provider supplied a generic coordinate/lookup operation.
             # A contribution-shaped question is excluded by the helper above;
@@ -948,14 +1323,42 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
             requested_periods=item_periods or (() if latest else prior.requested_periods),
             period_kind=local_kind or prior.period_kind or ("year_to_date" if "luy ke" in folded or "ytd" in folded else "quarter" if re.search(r"\b(?:quy|q)\s*[1-4]\b", folded) else "annual" if re.search(r"\b(?:nam|year)\s+20\d{2}\b", folded) else None),
             requested_scope=scopes[0] if len(scopes) == 1 else prior.requested_scope,
-            qualitative_concept=local_concept or (compiled.qualitative_concept if concepts else prior.qualitative_concept),
-            completeness_required=prior.completeness_required or item.fetch_all or item.operation == 'complete_set' or roster_goal or (compiled.completeness_required if concepts else False),
+            qualitative_concept=(
+                prior.qualitative_concept
+                if guarded_deposit
+                else local_concept or (compiled.qualitative_concept if concepts else prior.qualitative_concept)
+            ),
+            completeness_required=(
+                prior.completeness_required
+                or item.fetch_all
+                or item.operation == 'complete_set'
+                or roster_goal
+                or (topic_item and op in {'list', 'ranking', 'breakdown'})
+                or (compiled.completeness_required if concepts and not guarded_deposit else False)
+            ),
             knowledge_as_of=source_knowledge_cutoff(text, request.known_as_of or prior.knowledge_as_of),
             requested_unit=_unit(text) or prior.requested_unit,
             unresolved=tuple(dict.fromkeys(unresolved)),
         )
         if item.kind in _FINANCIAL_KINDS and not req.applicable:
             req = replace(req, unresolved=tuple(dict.fromkeys((*req.unresolved, "financial_requirement_unresolved"))))
+        # A bounded dated observation can be useful evidence for a latest
+        # request, but it cannot discharge the freshness obligation. Mark the
+        # source item as support so final authority exposes the observation as
+        # a reference while retaining ``latest_period_unverified`` as an
+        # unresolved direct goal.
+        latest_support = bool(
+            item.kind == "document_fact"
+            and req.applicable
+            and set(req.unresolved) == {"latest_period_unverified"}
+            and (
+                item.concept_id
+                or req.required_concepts
+                or req.qualitative_concept
+                or topic_item
+            )
+        )
+        normalized_role = "support" if latest_support else item.answer_role
         if len(scopes) == 2 and item.kind in _FINANCIAL_KINDS and not (item.requirements and item.requirements.requested_scope in scopes):
             for scope in scopes:
                 output.append(replace(
@@ -965,11 +1368,13 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
                         op if str(item.operation or "").lower() in {
                             "difference", "percentage_change", "period_comparison",
                             "ratio", "sum", "aggregation", "comparison",
-                        }
+                            "source_arbitration",
+                        } or op == "source_arbitration"
                         else item.operation
                     ),
                     query_text=item.query_text or text,
                     requirements=replace(req, requested_scope=scope),
+                    answer_role=normalized_role,
                 ))
         else:
             output.append(replace(
@@ -982,11 +1387,13 @@ def normalize_obligations(request: TurnRequest, obligations: tuple[Obligation, .
                     and str(item.operation or "").lower() in {
                         "difference", "percentage_change", "period_comparison",
                         "ratio", "sum", "aggregation", "comparison",
-                    }
+                        "source_arbitration",
+                    } or op == "source_arbitration"
                     else item.operation
                 ),
                 query_text=item.query_text or text,
                 requirements=req,
+                answer_role=normalized_role,
             ))
     # Explicit independent ownership targets may not vanish if the model omits
     # one. Keep a named unresolved obligation; never invent an answer for it.

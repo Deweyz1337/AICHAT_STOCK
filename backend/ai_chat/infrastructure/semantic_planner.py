@@ -44,8 +44,12 @@ Rules:
 - Set period=null when neither the user nor resolved follow-up context requests a period. Never invent latest as a default.
 - A question combining current/latest and named historical years needs separate obligations. Do not apply current/latest to the historical comparison.
 - For numeric change over two periods use difference (currency change), percentage_change (growth percent), or period_comparison (two observations). temporal_diff is for changes in relationship membership, not financial amounts.
+- A request to cite a reference or label a result as tham khảo is still a lookup/source requirement; it is not source_arbitration by itself. Use source_arbitration only for explicit cross-source language such as hai nguồn, hai tài liệu, giữa các nguồn, or source A/source B. Preserve the requested metric and period, and do not turn this relation into numeric comparison.
+- Source comparison does not require choosing a preferred source unless the user explicitly asks which source to prefer, select, or use to resolve a conflict. Retain both source observations when they disagree and do not invent a change rate.
 - Count and set operations describe entities or membership; they are not aliases for comparing numeric values. Maximum/minimum require a defined comparison set; never replace counterparty detail with a company's aggregate metric.
 - Debt group balances (nhóm 2, 3, 4, 5) are document amounts, not npl_ratio. npl_ratio is a percentage and cannot answer a currency amount or each debt group. Keep detail as document_fact with concept_id=null if no canonical metric exists.
+- Bounded financial-document topics use only these finite concept IDs: loan_industry_breakdown (a lender's loan balance by borrower industry), borrower_companies (named companies in the lender-to-borrower direction), lender_debt_ranking (banks/lenders ranked by debt owed by the issuer), and collateral_assets (assets or projects explicitly pledged for the issuer's debt). Use document_fact for these topics and preserve the direction; do not replace one with aggregate loans or a related-party table.
+- A definition such as "thế chấp là gì" is education and does not enter these document topics. If one request contains multiple independent document topics, emit separate document_fact obligations when possible instead of collapsing them into the first topic.
 - A lookup plus causal explanation are separate obligations. Preserve the lookup even when the explanation needs research.
 - A comparison of concepts without requested company values is education; a mixed education-and-values request has separate obligations.
 - A causal attribution or a multi-hop relation path is not a single metric or a single ownership predicate. Use research when no supported operation expresses the request.
@@ -100,6 +104,12 @@ class OpenAICompatibleSemanticPlanner:
             "locale": request.locale or "vi",
             "resolved_tickers": list(tickers),
             "canonical_metric_ids": [metric.key for metric in METRICS],
+            "financial_document_topic_ids": [
+                "loan_industry_breakdown",
+                "borrower_companies",
+                "lender_debt_ranking",
+                "collateral_assets",
+            ],
             "conversation_context": compact_context,
         }
         body = {

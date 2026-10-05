@@ -289,11 +289,15 @@ class SemanticPlannerServiceTests(SimpleTestCase):
                 # Provider diagnostics stay in routing metadata. The final
                 # answer is a deterministic user-facing notice without
                 # internal fallback narration.
-                self.assertIn("Chưa có kết quả", turn.answer.text)
+                self.assertIn("chưa thực hiện kiểm tra nguồn", turn.answer.text.lower())
                 self.assertNotIn("dùng luồng dự phòng", turn.answer.text)
                 self.assertEqual(
                     turn.answer.routing_metadata["semantic_planner"]["error_type"],
                     "TimeoutError",
+                )
+                self.assertIn(
+                    "discovery_not_run",
+                    turn.answer.routing_metadata["answer_authority"]["residual_reasons"],
                 )
 
     def test_explicit_capability_never_calls_semantic_planner(self):

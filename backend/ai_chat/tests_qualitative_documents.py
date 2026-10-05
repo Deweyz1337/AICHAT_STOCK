@@ -5,8 +5,14 @@ from django.test import SimpleTestCase
 from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter
 from ai_chat.application.routing import ObligationCompiler
 from ai_chat.application.routing import AutomaticRoutePlanner
+from ai_chat.application.financial_document_discovery import (
+    FinancialDocumentTopic,
+    classify_financial_document_request,
+)
+from ai_chat.application.executor import is_document_explanation_request
 from ai_chat.domain.contracts import TurnRequest
 from ai_chat.domain.contracts import AuthorizationContext
+from django.test import override_settings
 
 
 class _Repo:
@@ -27,6 +33,64 @@ class _Repo:
 
 class QualitativeDocumentAdapterTests(SimpleTestCase):
     auth = AuthorizationContext("tenant-a", "user-a")
+
+    def test_current_tcb_industry_query_routes_to_bounded_document_topic(self):
+        text = "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?"
+
+        self.assertTrue(is_document_explanation_request(text, has_ticker=True))
+        self.assertEqual(
+            classify_financial_document_request(text),
+            FinancialDocumentTopic.LOAN_INDUSTRY_BREAKDOWN,
+        )
+
+    def test_empty_eligible_corpus_returns_ticker_specific_missing_amount_and_percentage(self):
+        text = "Tỷ lệ cho vay của TCB theo ngành nghề hiện tại là bao nhiêu % và giá trị bao nhiêu?"
+
+        class EmptyEligibleRepository:
+            def __init__(self):
+                self.filters = []
+
+            def search_text(self, query, filters, *, limit=20):
+                self.filters.append(filters)
+                return ()
+
+        repository = EmptyEligibleRepository()
+        answer = ExtractiveDocumentAdapter(repository, corpus_id="empty-reviewed-corpus").answer(
+            text,
+            ticker="TCB",
+            auth=AuthorizationContext("public", "g2-test-user"),
+        )
+
+        self.assertEqual(answer.state, "insufficient")
+        self.assertEqual(answer.degradation, "searched_but_no_support")
+        self.assertIn("TCB", answer.text)
+        self.assertIn("giá trị dư nợ", answer.text)
+        self.assertIn("tỷ lệ", answer.text)
+        self.assertIn("số liệu mới nhất", answer.text)
+        self.assertNotIn("Capability tài liệu tài chính chưa được bật", answer.text)
+        self.assertFalse(answer.claims)
+        self.assertFalse(answer.evidence)
+        self.assertTrue(repository.filters)
+        self.assertTrue(all(item.ticker == "TCB" for item in repository.filters))
+        self.assertTrue(all(item.tenant_key == "public" for item in repository.filters))
+        self.assertTrue(all(item.answer_eligible_only for item in repository.filters))
+        self.assertEqual(answer.routing_metadata["required_source_fields"], ["industry", "amount", "percentage"])
+        self.assertFalse(answer.routing_metadata["latest_period_verified"])
+
+    @override_settings(
+        AI_CHAT_R2_DOCUMENT_ENABLED=True,
+        AI_KNOWLEDGE_TYPED_TABLE_QA_V2_ENABLED=True,
+        AI_CHAT_R2_HYBRID_ENABLED=False,
+    )
+    def test_document_factory_uses_v2_with_lexical_repository_only(self):
+        from ai_chat.application.factory import _document_repository
+        from ai_chat.infrastructure.knowledge import DjangoFinancialNoteKnowledgeRepositoryV2
+        from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
+
+        repository = _document_repository()
+
+        self.assertIsInstance(repository, DjangoFinancialNoteKnowledgeRepositoryV2)
+        self.assertIsInstance(repository.repository, DjangoKnowledgeSearchRepository)
 
     def test_role_only_board_lookup_returns_only_matching_evidence_row(self):
         repo = _Repo(

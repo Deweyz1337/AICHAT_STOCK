@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
-from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest, ExecutionPlan, Obligation
+from ai_chat.domain.contracts import Answer, AuthorizationContext, EvidenceReceipt, TurnRequest, ExecutionPlan, Obligation, is_probe_reason_code
 from ai_chat.domain.intent import (
     financial_document_metadata_obligations,
     narrow_metric_obligations,
@@ -50,6 +50,17 @@ from ai_chat.application.routing import (
     AutomaticRoutePlanner,
     CoverageResolver,
 )
+
+
+def _coverage_probe(adapter):
+    """Prefer a typed bounded probe while accepting legacy bool adapters."""
+    if adapter is None:
+        return None
+    for name in ("probe_coverage_result", "probe_coverage"):
+        candidate = getattr(adapter, name, None)
+        if callable(candidate):
+            return candidate
+    return None
 
 
 # ``\b`` is ASCII-oriented around accented Vietnamese text and can expose
@@ -98,24 +109,28 @@ class DeterministicExecutor:
         self._document = document_repository
         self._relationship = relationship_repository
         self._education = education_resolver or default_education_resolver()
-        universe = getattr(financial_repository, "ticker_universe", None)
-        configured_universe = universe if universe is not None else getattr(financial_repository, "_ticker_overrides", {}).keys()
-        self._entities = EntityResolver(configured_universe or None)
-        document_probe = getattr(document_repository, "probe_coverage", None)
+        try:
+            from django.conf import settings
+
+            g2_test_enabled = bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False))
+        except Exception:
+            g2_test_enabled = False
+        if g2_test_enabled:
+            # The staged snapshot's ticker universe is injected lazily by the
+            # factory; do not query an ORM property while an async view builds
+            # the service object.
+            self._entities = EntityResolver(None, preserve_uncovered=True)
+        else:
+            universe = getattr(financial_repository, "ticker_universe", None)
+            configured_universe = universe if universe is not None else getattr(financial_repository, "_ticker_overrides", {}).keys()
+            self._entities = EntityResolver(configured_universe or None)
+        document_probe = _coverage_probe(document_repository)
         self._route_planner = AutomaticRoutePlanner(
             CoverageResolver(
-                document_probe if callable(document_probe) else None,
+                document_probe,
                 getattr(document_repository, "corpus_id", None),
-                structured_probe=(
-                    getattr(financial_repository, "probe_coverage", None)
-                    if callable(getattr(financial_repository, "probe_coverage", None))
-                    else None
-                ),
-                relationship_probe=(
-                    getattr(relationship_repository, "probe_coverage", None)
-                    if callable(getattr(relationship_repository, "probe_coverage", None))
-                    else None
-                ),
+                structured_probe=_coverage_probe(financial_repository),
+                relationship_probe=_coverage_probe(relationship_repository),
             )
         )
 
@@ -180,17 +195,29 @@ class DeterministicExecutor:
             (step.obligation_id, step.route_id) for step in (effective_plan.steps if effective_plan else ())
         }
         selected_routes = {step.route_id for step in (effective_plan.steps if effective_plan else ())}
-        if effective_plan is not None and any(
-            candidate.route_id == "R2"
-            and candidate.coverage == "none"
+        blocked_document_candidates = tuple(
+            candidate for candidate in (effective_plan.candidates if effective_plan else ())
+            if candidate.route_id == "R2"
+            and candidate.coverage in {"none", "error"}
             and (candidate.obligation_id, candidate.route_id) in selected_pairs
-            for candidate in effective_plan.candidates
-        ) and "R3" not in selected_routes:
+        )
+        if blocked_document_candidates and "R3" not in selected_routes:
+            candidate = blocked_document_candidates[0]
+            reason = str(candidate.reason_code or "")
+            if candidate.coverage == "error" and not is_probe_reason_code(reason):
+                reason = "coverage_probe_error"
+            if not reason:
+                reason = "no_eligible_coverage"
+            text = (
+                "Không thể kiểm tra phạm vi tài liệu do lỗi lập kế hoạch nguồn."
+                if reason in {"planning_error", "coverage_probe_error"}
+                else "Chưa có bằng chứng tài liệu phù hợp cho yêu cầu này."
+            )
             return Answer(
                 state="insufficient",
                 capability_id="document_explanation",
-                text="Chưa có corpus tài liệu đã được publish và kiểm chứng cho yêu cầu này.",
-                degradation="insufficient_data",
+                text=text,
+                degradation=reason,
             )
         if effective_plan is not None and any(step.route_id == "R4" for step in effective_plan.steps):
             return Answer(

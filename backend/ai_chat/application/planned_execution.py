@@ -13,16 +13,25 @@ from ai_chat.application.financial_arithmetic import (
     ArithmeticError, convert_value, decimal_value as _decimal,
     decimal_string as _number, evaluate_binary,
 )
+from ai_chat.application.operation_contract import SOURCE_COMPARISON_OPERATIONS
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
-from ai_chat.domain.contracts import Answer, AuthorizationContext, ExecutionPlan, Obligation, TurnRequest
+from ai_chat.domain.contracts import Answer, AuthorizationContext, ExecutionPlan, Obligation, TurnRequest, is_probe_reason_code
 from clawdata.financial_facts import METRICS
 
 
 _USEFUL = {"full", "conditional", "partial"}
 _FINANCIAL_CAPABILITIES = {"financial_fact", "financial_ratio", "cash_flow", "comparison"}
 _NUMERIC_OPERATIONS = {"difference", "percentage_change", "ratio"}
-_SOURCE_OPERATIONS = {"lookup", "coordinate", "multi_lookup", "comparison", "period_comparison", "list", "breakdown"}
+_SOURCE_OPERATIONS = {
+    "lookup", "coordinate", "multi_lookup", "comparison", "period_comparison",
+    "list", "breakdown",
+} | SOURCE_COMPARISON_OPERATIONS
 _METRIC_SPECS = {metric.key: metric for metric in METRICS}
+_ROUTING_STATUS_REASONS = frozenset({
+    "requirements_unresolved", "unsupported_plan", "discovery_not_run",
+    "no_evidence_found", "partial_evidence_found", "planning_error",
+    "coverage_probe_error", "coverage_unavailable", "source_probe_negative",
+})
 
 
 def _requires_period_basis(metrics: tuple[str, ...]) -> bool:
@@ -71,17 +80,65 @@ def _bind_component(answer: Answer, step_id: str, obligation_id: str) -> Answer:
         receipt.evidence_id: "execution:" + hashlib.sha256(f"{step_id}|{receipt.evidence_id}".encode()).hexdigest()[:40]
         for receipt in bound.evidence
     }
+    reference_list_keys = frozenset({
+        "evidence_ids",
+        "source_evidence_ids",
+        "source_observation_evidence_ids",
+        "industry_evidence_ids",
+        "duplicate_evidence_ids",
+        "conflicting_evidence_ids",
+    })
+    reference_scalar_keys = frozenset({
+        "evidence_id",
+        "source_evidence_id",
+        "industry_evidence_id",
+    })
+
+    def remap_id(value):
+        if value is None:
+            return value
+        return remapping.get(str(value), value)
 
     def remap(value):
         if isinstance(value, dict):
-            return {key: [remapping.get(item, item) for item in items] if key == "evidence_ids" and isinstance(items, (list, tuple)) else remap(items) for key, items in value.items()}
+            remapped = {}
+            for key, items in value.items():
+                if key in reference_list_keys and isinstance(items, (list, tuple, set)):
+                    remapped[key] = [remap_id(item) for item in items]
+                elif key in reference_scalar_keys:
+                    remapped[key] = remap_id(items)
+                else:
+                    remapped[key] = remap(items)
+            return remapped
         if isinstance(value, (list, tuple)):
             return [remap(item) for item in value]
         return value
 
     claims = tuple({**remap(claim), "obligation_id": obligation_id} for claim in bound.claims)
-    receipts = tuple(replace(receipt, evidence_id=remapping[receipt.evidence_id], metadata={**receipt.metadata, "source_evidence_id": receipt.metadata.get("source_evidence_id", receipt.evidence_id)}) for receipt in bound.evidence)
-    return replace(bound, claims=claims, evidence=receipts)
+    receipts = []
+    for receipt in bound.evidence:
+        original_metadata = dict(receipt.metadata or {})
+        metadata = remap(original_metadata)
+        # Keep the original receipt id as audit provenance while all active
+        # claim/fact links use the execution-scoped id above.  This avoids
+        # losing source identity when component results are merged.
+        metadata["source_evidence_id"] = original_metadata.get(
+            "source_evidence_id",
+            receipt.evidence_id,
+        )
+        receipts.append(
+            replace(
+                receipt,
+                evidence_id=remapping[receipt.evidence_id],
+                metadata=metadata,
+            )
+        )
+    return replace(
+        bound,
+        claims=claims,
+        evidence=tuple(receipts),
+        routing_metadata=remap(bound.routing_metadata),
+    )
 
 
 def _merge(answers: list[Answer], capability: str | None = None) -> Answer:
@@ -119,7 +176,21 @@ def _validate_sources(request: TurnRequest, answer: Answer, obligation: Obligati
         return answer
     # Arithmetic is evaluated after collecting its operands. Display-unit
     # conversion happens after the underlying values have passed this check.
-    source_requirement = replace(requirements, operation="lookup", requested_unit=None)
+    source_requirement = replace(
+        requirements,
+        operation="lookup",
+        requested_unit=None,
+        # Preserve a dated source observation for a latest request as
+        # reference evidence. Final authority still sees the original
+        # ``latest_period_unverified`` on ``obligation`` and cannot mark it
+        # as a direct current answer.
+        unresolved=(
+            ()
+            if obligation.answer_role == "support"
+            and set(requirements.unresolved) == {"latest_period_unverified"}
+            else requirements.unresolved
+        ),
+    )
     validated = validate_answer_obligations(request, answer, obligations=(replace(obligation, requirements=source_requirement),))
     claims = []
     for original in validated.claims:
@@ -194,8 +265,11 @@ def _execute_step(executor, request: TurnRequest, auth: AuthorizationContext, pl
             return dispatched
     if step.route_id == "R4":
         return Answer("out_of_scope", "Năng lực nghiên cứu này chưa được bật.", capability or "unknown", degradation="capability_clarification")
-    coverage = next((candidate.coverage for candidate in plan.candidates if candidate.obligation_id == step.obligation_id and candidate.route_id == step.route_id), None)
-    if coverage == "none":
+    candidate = next((candidate for candidate in plan.candidates
+                      if candidate.obligation_id == step.obligation_id
+                      and candidate.route_id == step.route_id), None)
+    coverage = candidate.coverage if candidate is not None else None
+    if coverage in {"none", "error"}:
         periods = required.requested_periods or ((required.requested_period,) if required.requested_period else ()) if required else ()
         if required and required.period_kind == "quarter" and required.knowledge_as_of and len(periods) == 1:
             period = periods[0]
@@ -203,9 +277,24 @@ def _execute_step(executor, request: TurnRequest, auth: AuthorizationContext, pl
             if start > date.fromisoformat(required.knowledge_as_of):
                 quarter = (period.month - 1) // 3 + 1
                 return _missing(capability, "requested_quarter_not_started", f"Tại ngày {required.knowledge_as_of}, quý {quarter}/{period.year} chưa bắt đầu (bắt đầu ngày {start}). Chưa thể có số liệu thực tế cho kỳ này trong BCTC đã công bố đến mốc bạn yêu cầu.")
-        if required and required.unresolved:
-            return _missing(capability, 'requirements_unresolved', 'Chưa hoàn thành: ' + obligation_label(obligation) + '.')
-        return _missing(capability, "no_eligible_coverage", "Chưa tìm được bằng chứng phù hợp cho " + obligation_label(obligation) + ".")
+        reason = str(candidate.reason_code or "") if candidate is not None else ""
+        if required and required.unresolved and not reason:
+            reason = next(
+                (value for value in required.unresolved if value),
+                "requirements_unresolved",
+            )
+        if not reason:
+            reason = "no_eligible_coverage"
+        # A typed source probe already distinguished an empty result from a
+        # planner/adapter error. Retain that reason rather than executing a
+        # failed route or collapsing it into a generic source gap.
+        if reason not in _ROUTING_STATUS_REASONS and not is_probe_reason_code(reason) and coverage == "error":
+            reason = "coverage_probe_error"
+        return _missing(
+            capability,
+            reason,
+            "Chưa tìm được bằng chứng phù hợp cho " + obligation_label(obligation) + ".",
+        )
     if obligation.kind == "education":
         return executor._education.answer(text, request.locale or auth.locale,
             topic_ids=(obligation.concept_id,) if obligation.concept_id else None)

@@ -8,7 +8,12 @@ from ai_chat.application.business_semantics import resolve_business_concept
 from ai_chat.application.catalog import get_capability
 from ai_chat.application.failures import ApplicationFailure
 from ai_chat.application.ports import SemanticPlanner, TurnRepository
-from ai_chat.application.routing import AutomaticRoutePlanner, CoverageResolver, EntityResolver
+from ai_chat.application.routing import (
+    AutomaticRoutePlanner,
+    CoverageResolver,
+    EntityResolver,
+    coerce_probe_result,
+)
 from ai_chat.application.verification import UnverifiedClaims, bind_verified_claims
 from ai_chat.application.answer_validation import (
     apply_delivery_acceptance,
@@ -149,6 +154,83 @@ def _probe_with_tenant(probe, obligation, tenant_key):
     return probe(obligation, tenant_key=tenant_key) if accepts_tenant else probe(obligation)
 
 
+def _coverage_probe(adapter):
+    """Prefer the typed bounded-discovery probe while keeping bool adapters."""
+    if adapter is None:
+        return None
+    for name in ("probe_coverage_result", "probe_coverage"):
+        candidate = getattr(adapter, name, None)
+        if callable(candidate):
+            return candidate
+    return None
+
+
+def _source_arbitration_claim(claim: dict) -> bool:
+    """Identify claims emitted by the bounded source-comparison adapter."""
+
+    return bool(
+        claim.get("source_comparison_source") is True
+        or str(claim.get("operation") or "").lower() == "source_arbitration"
+    )
+
+
+def _merge_source_fallback(
+    answer: Answer,
+    fallback: Answer,
+) -> Answer | None:
+    """Retain R1 and R2 source observations before the final validation pass.
+
+    R2 may have useful additional source evidence while still lacking the
+    independent-source count needed for a full answer.  The ordinary fallback
+    merge intentionally replaces only completed obligations; source
+    arbitration instead keeps every verified source claim, bounded by the
+    adapter, and lets final validation classify duplicate/unknown/conflict.
+    """
+
+    source_claims = tuple(
+        claim for claim in fallback.claims if _source_arbitration_claim(claim)
+    )
+    if not source_claims:
+        return None
+    claims = list(answer.claims)
+    seen = {
+        (
+            str(claim.get("claim_id") or ""),
+            tuple(str(value) for value in claim.get("evidence_ids") or ()),
+        )
+        for claim in claims
+    }
+    for claim in source_claims:
+        signature = (
+            str(claim.get("claim_id") or ""),
+            tuple(str(value) for value in claim.get("evidence_ids") or ()),
+        )
+        if signature in seen:
+            continue
+        seen.add(signature)
+        claims.append(claim)
+    evidence = []
+    seen_evidence = set()
+    for receipt in (*answer.evidence, *fallback.evidence):
+        if receipt.evidence_id in seen_evidence:
+            continue
+        seen_evidence.add(receipt.evidence_id)
+        evidence.append(receipt)
+    return replace(
+        fallback,
+        state=("full" if fallback.state == "full" else "partial"),
+        claims=tuple(claims),
+        evidence=tuple(evidence),
+        routing_metadata={
+            **answer.routing_metadata,
+            **fallback.routing_metadata,
+            "source_fallback_merged": True,
+            "source_fallback_r1_claim_count": len(answer.claims),
+            "source_fallback_r2_claim_count": len(source_claims),
+        },
+    )
+
+
 def _route_observability(route, answer, fallback_candidate):
     """Separate planned attempts, data-qualified routes and actual contributors.
 
@@ -226,20 +308,27 @@ class ChatApplicationService:
         self.semantic_planner_mode = semantic_planner_mode
         self.semantic_planner_min_confidence = semantic_planner_min_confidence
         financial = getattr(executor, "_financial", None)
-        universe = getattr(financial, "ticker_universe", None)
-        configured_universe = universe if universe is not None else getattr(financial, "_ticker_overrides", {}).keys()
-        self.entity_resolver = EntityResolver(configured_universe or None, preserve_uncovered=True)
+        try:
+            from django.conf import settings
+
+            g2_test_enabled = bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False))
+        except Exception:
+            g2_test_enabled = False
+        if g2_test_enabled:
+            self.entity_resolver = EntityResolver(None, preserve_uncovered=True)
+        else:
+            universe = getattr(financial, "ticker_universe", None)
+            configured_universe = universe if universe is not None else getattr(financial, "_ticker_overrides", {}).keys()
+            self.entity_resolver = EntityResolver(configured_universe or None, preserve_uncovered=True)
         document = getattr(executor, "_document", None)
         relationship = getattr(executor, "_relationship", None)
         self.route_planner = AutomaticRoutePlanner(
             CoverageResolver(
-                document_probe=(getattr(document, "probe_coverage", None) if document is not None else None),
+                document_probe=_coverage_probe(document),
                 corpus_snapshot=getattr(document, "corpus_id", None) if document is not None else None,
-                structured_probe=(getattr(financial, "probe_coverage", None) if financial is not None else None),
+                structured_probe=_coverage_probe(financial),
                 relationship_probe=(
-                    getattr(relationship, "probe_coverage", None)
-                    if relationship is not None
-                    else None
+                    _coverage_probe(relationship)
                 ),
             )
         )
@@ -262,7 +351,7 @@ class ChatApplicationService:
             return answer, None
         ticker = str(request.ticker or "").upper()
         document = getattr(self.executor, "_document", None)
-        probe = getattr(document, "probe_coverage", None)
+        probe = _coverage_probe(document)
         if not ticker or document is None or not callable(probe):
             return answer, None
         concept_policy = resolve_business_concept(request.text)
@@ -286,17 +375,35 @@ class ChatApplicationService:
         )
         candidates = []
         for obligation in obligations:
-            coverage = _probe_with_tenant(probe, obligation, auth.tenant_key)
+            try:
+                raw_probe = _probe_with_tenant(probe, obligation, auth.tenant_key)
+            except Exception:
+                raw_probe = {
+                    "status": "error",
+                    "reason_code": "coverage_probe_error",
+                }
+            probe_result = coerce_probe_result(
+                raw_probe,
+                exact_reason="document_fallback_covered",
+            )
             candidates.append(CandidateRoute(
                 obligation.obligation_id, "R2", "document_explanation",
-                "none" if coverage is False else "exact" if coverage is True else "unknown",
-                0.0 if coverage is False else 0.9 if coverage is True else 0.5,
-                f"r1_{answer.state}_document_fallback",
-                getattr(document, "corpus_id", None),
+                probe_result.status,
+                0.0 if probe_result.status in {"none", "error"}
+                else 0.9 if probe_result.status in {"exact", "partial"}
+                else 0.5,
+                probe_result.reason_code or f"r1_{answer.state}_document_fallback",
+                probe_result.corpus_snapshot or getattr(document, "corpus_id", None),
             ))
-        if not candidates or all(item.coverage == "none" for item in candidates):
+        executable_candidates = tuple(
+            item for item in candidates
+            if item.coverage in {"exact", "partial", "unknown"}
+        )
+        # A failed typed probe is a source-planning error. Do not turn it into
+        # an unguarded R2 execution merely because its status is not ``none``.
+        if not executable_candidates:
             return answer, None
-        candidate = next(item for item in candidates if item.coverage != "none")
+        candidate = executable_candidates[0]
         fallback_plan = ExecutionPlan(
             "request-execution/v3",
             "automatic",
@@ -313,7 +420,25 @@ class ChatApplicationService:
             for item in (fallback.routing_metadata.get("semantic_validation") or {}).get("obligations", ())
             if item.get("passed")
         }
-        if answer.claims and resolved:
+        source_obligation_ids = {
+            item.obligation_id
+            for item in obligations
+            if (
+                item.operation == "source_arbitration"
+                or (
+                    item.requirements is not None
+                    and item.requirements.operation == "source_arbitration"
+                )
+            )
+        }
+        source_fallback_merged = bool(source_obligation_ids)
+        if source_fallback_merged:
+            merged = _merge_source_fallback(answer, fallback)
+            if merged is None:
+                source_fallback_merged = False
+            else:
+                fallback = merged
+        if not source_fallback_merged and answer.claims and resolved:
             # Replace complete obligation groups; keep the already accepted
             # groups, including education, if another source cannot finish.
             def owners(claim):
@@ -333,7 +458,7 @@ class ChatApplicationService:
             fallback = replace(answer, state="full" if complete else "partial", claims=claims,
                 evidence=tuple(receipts.values()), degradation=None if complete else "obligations_incomplete",
                 routing_metadata={**answer.routing_metadata, "obligation_results": outcomes, "component_states": states})
-        elif answer.claims or fallback.state == "out_of_scope":
+        elif not source_fallback_merged and (answer.claims or fallback.state == "out_of_scope"):
             fallback = answer
         fallback = replace(
             fallback,
@@ -374,7 +499,7 @@ class ChatApplicationService:
             # in free text is extracted by the executor; inject only a
             # normalized lowercase symbol that the legacy parser would miss.
             legacy_text_tickers = text_tickers
-            document_probe_available = callable(getattr(getattr(self.executor, "_document", None), "probe_coverage", None))
+            document_probe_available = callable(_coverage_probe(getattr(self.executor, "_document", None)))
             if payload_ticker:
                 normalized_text_ticker = payload_ticker
             elif current_text_tickers:
@@ -453,8 +578,8 @@ class ChatApplicationService:
                         semantic_metadata["status"] = "fallback_error"
                         semantic_metadata["error_type"] = str(exc)[:80] or type(exc).__name__
             planner = self.route_planner
-            document_probe = getattr(getattr(self.executor, "_document", None), "probe_coverage", None)
-            relationship_probe = getattr(getattr(self.executor, "_relationship", None), "probe_coverage", None)
+            document_probe = _coverage_probe(getattr(self.executor, "_document", None))
+            relationship_probe = _coverage_probe(getattr(self.executor, "_relationship", None))
             if callable(document_probe) or callable(relationship_probe):
                 def probe(obligation):
                     if not callable(document_probe):
@@ -467,7 +592,7 @@ class ChatApplicationService:
                 planner = AutomaticRoutePlanner(CoverageResolver(
                     probe if callable(document_probe) else None,
                     getattr(getattr(self.executor, "_document", None), "corpus_id", None),
-                    structured_probe=getattr(getattr(self.executor, "_financial", None), "probe_coverage", None),
+                    structured_probe=_coverage_probe(getattr(self.executor, "_financial", None)),
                     relationship_probe=graph_probe if callable(relationship_probe) else None,
                 ))
             obligations = normalize_obligations(

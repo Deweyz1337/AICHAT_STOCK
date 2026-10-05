@@ -21,12 +21,14 @@ _PREDICATE_LABELS = {
     "HAS_EXECUTIVE": "Ban điều hành",
     "HAS_SUBSIDIARY": "Công ty con",
     "HAS_ASSOCIATE": "Công ty liên kết/liên doanh",
+    "HAS_CHIEF_ACCOUNTANT": "Kế toán trưởng",
 }
 _PREDICATE_CONCEPTS = {
     "HAS_BOARD_MEMBER": "board_of_directors",
     "HAS_EXECUTIVE": "executive_management",
     "HAS_SUBSIDIARY": "subsidiaries",
     "HAS_ASSOCIATE": "associates",
+    "HAS_CHIEF_ACCOUNTANT": "chief_accountant",
 }
 _EXHAUSTIVE_OPERATIONS = {
     "complete_set",

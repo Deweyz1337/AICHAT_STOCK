@@ -60,15 +60,21 @@ RELATIONSHIP_ROLES: tuple[RelationshipRole, ...] = (
     RelationshipRole(
         "deputy_chief_executive",
         ("HAS_EXECUTIVE",),
-        ("pho tong giam doc", "pho ceo", "deputy chief executive", "deputy ceo"),
-        ("pho tong giam doc", "pho ceo", "deputy chief executive", "deputy ceo"),
+        ("pho tong giam doc", "pho ceo", "deputy chief executive", "deputy ceo", "deputy general director"),
+        ("pho tong giam doc", "pho ceo", "deputy chief executive", "deputy ceo", "deputy general director"),
     ),
     RelationshipRole(
         "chief_executive",
         ("HAS_EXECUTIVE",),
-        ("tong giam doc", "chief executive officer", "chief executive", "ceo"),
-        ("tong giam doc", "chief executive officer", "chief executive", "ceo"),
-        ("pho tong giam doc", "pho ceo", "deputy chief executive", "deputy ceo"),
+        ("tong giam doc", "chief executive officer", "chief executive", "ceo", "general director"),
+        ("tong giam doc", "chief executive officer", "chief executive", "ceo", "general director"),
+        ("pho tong giam doc", "pho ceo", "deputy chief executive", "deputy ceo", "deputy general director"),
+    ),
+    RelationshipRole(
+        "chief_accountant",
+        ("HAS_CHIEF_ACCOUNTANT",),
+        ("ke toan truong", "chief accountant"),
+        ("ke toan truong", "chief accountant"),
     ),
 )
 
@@ -88,9 +94,16 @@ _ROLE_LOOKUP_SHAPES = (
 
 def resolve_relationship_role(text: str) -> RelationshipRole | None:
     folded = fold_role_text(text)
+    try:
+        from django.conf import settings
+
+        g2_test_enabled = bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False))
+    except Exception:
+        g2_test_enabled = False
     matches = (
         (len(alias), role)
         for role in RELATIONSHIP_ROLES
+        if role.role_id != "chief_accountant" or g2_test_enabled
         for alias in role.query_aliases
         if alias in folded
     )

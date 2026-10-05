@@ -111,17 +111,27 @@ def _unit_context_matches(text: str, start: int, end: int, unit: str | None) -> 
     # Include a small amount of text on both sides: ``%`` and currency labels
     # are commonly placed after the number, while a unit label can precede it
     # in a table-style answer.
-    context = _fold(str(text or "")[max(0, start - 18):end + 24])
+    raw_context = str(text or "")[max(0, start - 24):end + 32]
+    context = _fold(raw_context)
     if normalized in {"%", "percent", "percentage"}:
         return "%" in str(text or "")[max(0, start - 18):end + 24] or any(
             marker in context for marker in ("percent", "percentage", "phan tram")
         )
     if normalized in {"percentage point", "percentage points", "pp", "diem phan tram", "diem %"}:
         return any(marker in context for marker in ("pp", "percentage point", "diem phan tram", "diem %"))
-    if normalized in {"vnd", "dong", "million vnd", "trieu dong", "trieu vnd", "billion vnd", "ty dong", "ty vnd", "thousand vnd", "nghin dong"}:
-        return any(marker in context for marker in (
-            "vnd", "dong", "ty", "billion", "trieu", "million", "nghin", "thousand",
-        ))
+    # A scale token alone is insufficient: ``38 tỷ USD`` must not satisfy a
+    # VND claim just because both displays use ``tỷ``.  Keep the scale-aware
+    # numeric matching above, but require a nearby compatible currency for
+    # recognized currency units.
+    expected_currency: tuple[str, ...] = ()
+    if "vnd" in normalized or "dong" in normalized:
+        expected_currency = ("vnd", "dong")
+    elif "usd" in normalized:
+        expected_currency = ("usd",)
+    elif "eur" in normalized:
+        expected_currency = ("eur",)
+    if expected_currency:
+        return any(marker in context for marker in expected_currency)
     # Unknown units remain compatible with legacy text; the source validator
     # owns the closed unit vocabulary and this gate must not invent one.
     return True
@@ -255,6 +265,92 @@ def _claim_numeric(claim: dict[str, Any]) -> bool:
     )
 
 
+_FACT_LABEL_KEYS = (
+    "industry",
+    "asset_or_project",
+    "lender",
+    "borrower",
+    "label",
+    "subject",
+    "name",
+    "member_name",
+)
+_FACT_AMOUNT_KEYS = ("amount", "value", "value_scaled", "numeric_value", "result", "contribution")
+_FACT_PERCENTAGE_KEYS = ("percentage", "percent", "ratio", "rate")
+
+
+def _fact_numeric_field(fact: dict[str, Any], keys: tuple[str, ...]) -> Any:
+    for key in keys:
+        value = fact.get(key)
+        if value is not None and value != "":
+            return value
+    return None
+
+
+def _fact_label(fact: dict[str, Any]) -> str:
+    for key in _FACT_LABEL_KEYS:
+        value = str(fact.get(key) or "").strip()
+        if value:
+            return value
+    return ""
+
+
+def _fact_row_visible(fact: dict[str, Any], line: str) -> bool:
+    """Check one rendered fact row, keeping labels and values co-located."""
+
+    label = _fact_label(fact)
+    folded_line = _fold(line)
+    if len(_fold(label)) < 3 or _fold(label) not in folded_line:
+        return False
+
+    amount = _fact_numeric_field(fact, _FACT_AMOUNT_KEYS)
+    amount_unit = str(fact.get("amount_unit") or fact.get("unit") or "").strip()
+    if amount is not None:
+        # A typed amount without a source/display unit cannot discharge a
+        # numeric result requirement.  The value and compatible unit must be
+        # visible on the same rendered row as its fact label.
+        if not amount_unit or not _number_visible(amount, line, amount_unit):
+            return False
+
+    percentage = _fact_numeric_field(fact, _FACT_PERCENTAGE_KEYS)
+    percentage_unit = str(fact.get("percentage_unit") or "").strip()
+    if percentage is not None:
+        if percentage_unit not in {"%", "percent", "percentage"}:
+            return False
+        if not _number_visible(percentage, line, "%"):
+            return False
+
+    return amount is not None or percentage is not None or bool(label)
+
+
+def _fact_claim_visible(claim: dict[str, Any], text: str, item: Obligation) -> bool:
+    """Accept a composed table/list when every typed fact row is shown.
+
+    This deliberately does not search the whole answer for an arbitrary
+    number.  Each fact's own label, amount/unit, and present percentage
+    must occur on one rendered line, so a value copied from another row or a
+    source quote cannot satisfy delivery by accident.
+    """
+
+    facts = claim.get("facts")
+    if not isinstance(facts, (list, tuple)) or not facts:
+        return False
+    rows = tuple(line for line in str(text or "").splitlines() if line.strip())
+    if not rows:
+        return False
+    typed_facts = tuple(fact for fact in facts if isinstance(fact, dict))
+    if not typed_facts:
+        return False
+    # Every accepted typed fact must have its own rendered row.  If a source
+    # fact lacks a field (for example VCB's amount-only table lacks a
+    # percentage), the source/semantic validator owns that limitation; this
+    # gate checks only fields that actually exist on the accepted fact.
+    return all(
+        any(_fact_row_visible(fact, line) for line in rows)
+        for fact in typed_facts
+    )
+
+
 def _claim_visible(claim: dict[str, Any], text: str, item: Obligation) -> bool:
     if not str(text or "").strip():
         return False
@@ -264,6 +360,14 @@ def _claim_visible(claim: dict[str, Any], text: str, item: Obligation) -> bool:
         return False
     markers = _claim_markers(claim)
     if markers and not any(_fold(marker) in folded_text for marker in markers):
+        return False
+    if _fact_claim_visible(claim, text, item):
+        return True
+    # A claim carrying typed facts must be discharged through those facts.
+    # Do not fall through to a legacy scalar/quote check when a composed table
+    # omitted a row but happens to contain another number or source excerpt.
+    facts = claim.get("facts")
+    if isinstance(facts, (list, tuple)) and any(isinstance(fact, dict) for fact in facts):
         return False
     if _claim_numeric(claim):
         values = []
@@ -360,12 +464,43 @@ def _derived_claim_matches_item(claim: dict[str, Any], item: Obligation) -> bool
 
 
 def _claim_markers(claim: dict[str, Any]) -> tuple[str, ...]:
-    metric = str(claim.get("metric") or claim.get("metric_key") or "").strip()
+    predicate = str(claim.get("predicate") or claim.get("relation_predicate") or "").upper()
+    relation_claim = predicate in {
+        "HAS_ASSOCIATE", "HAS_SUBSIDIARY", "HAS_BOARD_MEMBER",
+        "HAS_EXECUTIVE", "HAS_CHIEF_ACCOUNTANT", "HAS_SHAREHOLDER",
+    }
+    metric = str(
+        claim.get("metric")
+        or claim.get("metric_key")
+        or claim.get("concept_id")
+        or ""
+    ).strip()
     values = list(_METRIC_TEXT_MARKERS.get(metric, ()))
-    for key in ("label", "metric_label", "subject"):
+    # Keep the registry as the source of ordinary metric wording.  The small
+    # local map above remains for special presentation markers, while labels
+    # and aliases added to the canonical metric registry work automatically.
+    if metric:
+        try:
+            from clawdata.financial_facts import METRICS
+
+            registered = next((item for item in METRICS if item.key == metric), None)
+        except (ImportError, OSError, RuntimeError):
+            registered = None
+        if registered is not None:
+            values.extend((registered.label, *registered.aliases))
+    marker_keys = ("label", "metric_label", "role") if relation_claim else ("label", "metric_label", "subject")
+    for key in marker_keys:
         value = str(claim.get(key) or "").strip()
         if value and not re.fullmatch(r"[A-Za-z0-9_.:-]+", value):
             values.append(value)
+    role = str(claim.get("role") or "").strip().casefold()
+    if predicate == "HAS_CHIEF_ACCOUNTANT" or metric in {"chief_accountant", "chief_accountants"}:
+        values.append("kế toán trưởng")
+    elif predicate == "HAS_EXECUTIVE":
+        if role in {"general director", "chief executive officer", "ceo"}:
+            values.append("tổng giám đốc")
+        elif role in {"deputy general director", "deputy chief executive", "deputy ceo"}:
+            values.append("phó tổng giám đốc")
     return tuple(dict.fromkeys(_fold(value) for value in values if _fold(value)))
 
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
 from dataclasses import replace
@@ -7,7 +8,7 @@ from datetime import date, datetime
 
 from django.conf import settings
 
-from ai_chat.domain.contracts import Answer, AnswerRequirements, AuthorizationContext, EvidenceReceipt, Obligation
+from ai_chat.domain.contracts import Answer, AnswerRequirements, AuthorizationContext, EvidenceReceipt, Obligation, ProbeResult
 from ai_chat.application.report_periods import resolve_qualitative_report_period
 from ai_knowledge.application.answering import FinancialNoteAnswerComposerV1
 from ai_knowledge.application.cell_evidence import extract_table_cell_evidence
@@ -40,7 +41,23 @@ from ai_knowledge.application.typed_query import (
     QueryConstraint,
     QueryPlanningContext,
 )
-from ai_chat.application.qualitative_documents import ExtractiveDocumentAdapter, is_qualitative_request
+from ai_chat.application.qualitative_documents import (
+    ExtractiveDocumentAdapter,
+    FinancialDocumentTopic,
+    classify_financial_document_request,
+    is_financial_document_request,
+    is_qualitative_request,
+)
+from ai_chat.application.financial_document_discovery import relation_lender_aliases
+from ai_chat.application.source_comparison import (
+    compare_sources,
+    required_source_count,
+    source_observations,
+)
+from ai_chat.application.source_comparison_execution import (
+    execute_source_groups,
+    group_source_tables,
+)
 from ai_chat.infrastructure.canonical_retrieval import canonical_table_plan
 from ai_knowledge.application.verified_claims import VerifiedClaimLedger
 from ai_knowledge.infrastructure.repository import DjangoKnowledgeSearchRepository
@@ -254,7 +271,55 @@ def _qualitative_path(text, obligation=None):
             return False
         if requirements.qualitative_concept:
             return True
-    return is_qualitative_request(text)
+        # The four bounded financial-document topics are identified by their
+        # canonical concept ID even when the planner leaves
+        # ``qualitative_concept`` empty.  Keep this dispatch before the typed
+        # table planner so a generic borrower list is handled by the
+        # document adapter rather than rejected as an unsupported operation.
+        topic_ids = {
+            str(getattr(obligation, "concept_id", "") or ""),
+            *(str(value) for value in requirements.required_concepts or () if value),
+        }
+        if topic_ids.intersection(_FINANCIAL_DOCUMENT_TOPIC_IDS):
+            return True
+    return is_qualitative_request(text) or is_financial_document_request(text)
+
+
+_FINANCIAL_DOCUMENT_TOPIC_IDS = frozenset({
+    "loan_industry_breakdown",
+    "borrower_companies",
+    "lender_debt_ranking",
+    "collateral_assets",
+})
+
+
+def _financial_document_path(text, obligation=None) -> bool:
+    """Identify the bounded financial-document adapter explicitly.
+
+    Ordinary qualitative intents (board, management, subsidiaries, and so
+    on) still use their established page-chunk coverage probe.  Only the four
+    document discovery topics should enter the typed topic adapter.
+    """
+
+    requirements = getattr(obligation, "requirements", None)
+    concepts = {
+        str(getattr(obligation, "concept_id", "") or ""),
+        str(getattr(requirements, "qualitative_concept", "") or ""),
+    }
+    return bool(concepts & _FINANCIAL_DOCUMENT_TOPIC_IDS) or is_financial_document_request(text)
+
+
+def _cross_issuer_borrower_path(text, obligation=None) -> bool:
+    """Whether the borrower-company topic names a lender query anchor."""
+
+    requirements = getattr(obligation, "requirements", None)
+    concepts = {
+        str(getattr(obligation, "concept_id", "") or ""),
+        str(getattr(requirements, "qualitative_concept", "") or ""),
+    }
+    if "borrower_companies" in concepts:
+        return True
+    return classify_financial_document_request(text) == FinancialDocumentTopic.BORROWER_COMPANIES
 
 
 def _canonical_filter(requirements, *, ticker, auth, corpus_id, section_types=()):
@@ -530,6 +595,251 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             else receipt for receipt in answer.evidence)
         return replace(answer, evidence=evidence)
 
+    def _source_execution_claims(
+        self,
+        text,
+        plan,
+        source_execution,
+        *,
+        locale,
+        canonical_metrics=(),
+    ):
+        """Render one source execution while retaining source-scoped receipts."""
+
+        execution = source_execution.execution
+        ledger = VerifiedClaimLedger.from_execution(execution)
+        grounded = self.renderer.render(
+            text,
+            plan,
+            execution,
+            ledger,
+            locale=locale,
+        )
+        rendered_claims = tuple(
+            dict(claim)
+            for claim in grounded.claims
+            if str(claim.get("status") or "accepted").lower()
+            not in {"rejected", "invalid", "unverified"}
+        )
+        canonical_metrics = tuple(
+            str(metric).strip()
+            for metric in tuple(canonical_metrics or ())
+            if str(metric).strip()
+        )
+        if len(canonical_metrics) == 1:
+            canonical_metric = canonical_metrics[0]
+            rendered_claims = tuple(
+                {
+                    **claim,
+                    "metric": canonical_metric,
+                }
+                if len(tuple(claim.get("source_cell_ids") or ())) == 1
+                and str(claim.get("metric") or "").strip().casefold()
+                in {"", "value", "amount", "metric", "predicate"}
+                else claim
+                for claim in rendered_claims
+            )
+        if not rendered_claims:
+            return (), (), grounded.text
+        raw_receipts = tuple(
+            EvidenceReceipt(
+                evidence_id=row["evidence_id"],
+                source_type=row["source_type"],
+                source_ref=row["source_ref"],
+                claim_scope=row["claim_scope"],
+                metadata=dict(row.get("metadata") or {}),
+            )
+            for row in grounded.evidence
+        )
+        source_suffix = str(
+            source_execution.group.identity.key
+            or source_execution.group.key
+            or "source"
+        )
+        source_suffix = source_suffix.replace(" ", "_")
+        source_token = hashlib.sha256(source_suffix.encode("utf-8")).hexdigest()[:24]
+        receipt_ids = {}
+        scoped_receipts = []
+        claims_by_cell = {}
+        for claim in rendered_claims:
+            cell_ids = tuple(str(value) for value in claim.get("source_cell_ids") or ())
+            for cell_id in cell_ids:
+                claims_by_cell.setdefault(cell_id, []).append(claim)
+        for receipt in raw_receipts:
+            metadata = dict(receipt.metadata)
+            cell_id = str(metadata.get("cell_id") or "")
+            matching = claims_by_cell.get(cell_id, ())
+            if len(matching) == 1 and len(tuple(matching[0].get("source_cell_ids") or ())) == 1:
+                # This is a one-cell claim, so copying its typed slots into
+                # that one receipt is safe. Multi-cell/derived claims remain
+                # unfilled and cannot be cloned across source receipts.
+                claim = matching[0]
+                # The typed executor's ``predicate`` is often the generic
+                # table measure ``value``.  A canonical metric attached to
+                # the verified claim is stronger source semantics and must
+                # survive on the receipt used by source comparison.  Keep
+                # specific receipt metrics untouched; only replace generic
+                # placeholders so a real contradiction is never hidden.
+                canonical_metric = next(
+                    (
+                        str(claim.get(key)).strip()
+                        for key in ("metric", "concept_id")
+                        if str(claim.get(key) or "").strip()
+                        and str(claim.get(key)).strip().casefold()
+                        not in {"value", "amount", "metric", "predicate"}
+                    ),
+                    None,
+                )
+                receipt_metric = str(metadata.get("metric") or "").strip()
+                if canonical_metric and receipt_metric.casefold() in {
+                    "value", "amount", "metric", "predicate",
+                }:
+                    metadata["metric"] = canonical_metric
+                for key, claim_key in (
+                    ("value", "value"),
+                    ("metric", "metric"),
+                    ("ticker", "ticker"),
+                    ("period", "period"),
+                    ("period_end", "period"),
+                    ("scope", "scope"),
+                    ("unit", "unit"),
+                ):
+                    value = claim.get(claim_key)
+                    if value is not None and not metadata.get(key):
+                        metadata[key] = value
+            # Chat evidence ids are bounded by the API contract. Hash the
+            # original receipt and source identity rather than truncating a
+            # potentially long URL, so distinct source receipts stay distinct.
+            receipt_token = hashlib.sha256(
+                f"{receipt.evidence_id}\x1f{source_suffix}".encode("utf-8")
+            ).hexdigest()[:40]
+            scoped_id = f"source:{source_token}:{receipt_token}"
+            metadata.setdefault("original_evidence_id", receipt.evidence_id)
+            receipt_ids[receipt.evidence_id] = scoped_id
+            scoped_receipts.append(
+                replace(receipt, evidence_id=scoped_id, metadata=metadata)
+            )
+        claims = []
+        for raw_claim in rendered_claims:
+            claim = dict(raw_claim)
+            claim["evidence_ids"] = tuple(
+                receipt_ids[receipt.evidence_id]
+                for receipt in raw_receipts
+                if str(receipt.metadata.get("cell_id") or "")
+                in {str(value) for value in claim.get("source_cell_ids") or ()}
+                and receipt.evidence_id in receipt_ids
+            )
+            claim["operation"] = "source_arbitration"
+            claim["source_comparison_source"] = True
+            claim["verified"] = True
+            claim["verification_status"] = "verified"
+            claims.append(claim)
+        return tuple(claims), tuple(scoped_receipts), grounded.text
+
+    def _answer_source_comparison(
+        self,
+        text,
+        plan,
+        tables,
+        *,
+        requirements,
+        auth,
+    ):
+        """Execute and retain bounded per-publication source observations."""
+
+        batch = execute_source_groups(
+            plan,
+            tables,
+            self.resolver,
+            self.executor,
+        )
+        claims = []
+        evidence = []
+        rendered_text = []
+        for source_execution in batch.results:
+            source_claims, source_receipts, source_text = self._source_execution_claims(
+                text,
+                plan,
+                source_execution,
+                locale=auth.locale,
+                canonical_metrics=tuple(requirements.metric_keys),
+            )
+            if source_claims:
+                claims.extend(source_claims)
+                evidence.extend(source_receipts)
+                if source_text:
+                    rendered_text.append(source_text)
+        required = required_source_count(text) or 2
+        comparison = compare_sources(
+            source_observations(tuple(claims), tuple(evidence)),
+            require_independent=required,
+        )
+        metadata = {
+            "source_comparison": comparison.as_dict(),
+            "source_execution": {
+                "group_count": len(batch.groups),
+                "ready_group_count": len(batch.ready),
+                "truncated": batch.truncated,
+                "max_groups": batch.max_groups,
+            },
+        }
+        if not claims:
+            return Answer(
+                "insufficient",
+                "Đã kiểm tra các nguồn trong phạm vi cho phép nhưng chưa có ô số liệu được kiểm chứng.",
+                "document_explanation",
+                degradation=(
+                    "source_comparison_source_cap_reached"
+                    if batch.truncated
+                    else "source_comparison_no_verified_observation"
+                ),
+                routing_metadata=metadata,
+            )
+        text_parts = list(rendered_text)
+        if comparison.status == "agree" and not batch.truncated:
+            state = "full"
+            degradation = None
+        elif comparison.status == "conflict":
+            state = "partial"
+            degradation = "source_comparison_real_conflict"
+            text_parts.append(
+                "Các nguồn có số liệu khác nhau; chưa chọn nguồn ưu tiên theo yêu cầu."
+            )
+        elif comparison.status == "duplicate":
+            state = "partial"
+            degradation = "source_comparison_same_publication_duplicate"
+            text_parts.append(
+                "Các trích dẫn quy về cùng một ấn phẩm; chưa có đủ nguồn độc lập để đối chiếu."
+            )
+        elif comparison.status in {"single", "unknown"}:
+            state = "partial"
+            degradation = (
+                comparison.reason_code
+                if comparison.reason_code
+                else "source_comparison_missing_second_source"
+            )
+            text_parts.append(
+                "Mới xác minh được một phần nguồn; chưa đủ nguồn độc lập để kết luận đối chiếu."
+            )
+        else:
+            state = "insufficient"
+            degradation = "source_comparison_missing_second_source"
+            text_parts.append("Chưa có đủ nguồn được kiểm chứng để đối chiếu.")
+        if batch.truncated:
+            degradation = degradation or "source_comparison_source_cap_reached"
+            text_parts.append(
+                f"Đã giới hạn việc dò tìm ở tối đa {batch.max_groups} nguồn đã nhận diện."
+            )
+        return Answer(
+            state,
+            "\n".join(part for part in text_parts if part),
+            "document_explanation",
+            claims=tuple(claims),
+            evidence=tuple(evidence),
+            degradation=degradation,
+            routing_metadata=metadata,
+        )
+
     def answer(
         self,
         text: str,
@@ -538,6 +848,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         auth: AuthorizationContext,
         obligation: Obligation | None = None,
     ) -> Answer:
+        requirements = _obligation_requirements(obligation) if obligation is not None else None
         # Qualitative/list/entity facts live in page chunks rather than typed
         # financial tables. Dispatch them first, while retaining the existing
         # numeric coordinate path unchanged.
@@ -545,11 +856,33 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             if obligation is None:
                 return self.qualitative.answer(text, ticker=ticker, auth=auth)
             requirements = _obligation_requirements(obligation)
-            if requirements.unresolved:
+            topic_request = is_financial_document_request(text) or str(
+                obligation.concept_id or requirements.qualitative_concept or ""
+            ) in {
+                "loan_industry_breakdown",
+                "borrower_companies",
+                "lender_debt_ranking",
+                "collateral_assets",
+            }
+            # A latest/current topic can still retrieve a dated source
+            # observation; freshness remains partial until publication dates
+            # are checked. Other unresolved semantics must stay visible.
+            if requirements.unresolved and not (
+                topic_request
+                and set(requirements.unresolved) == {"latest_period_unverified"}
+            ):
                 return Answer("review_required", "Yêu cầu còn phần chưa được xác định để truy xuất.", "document_explanation", degradation="canonical_requirements_unresolved")
-            filters = _canonical_filter(requirements, ticker=(obligation.entities or (ticker,))[0], auth=auth, corpus_id=self.corpus_id)
-            return self._with_source_dates(self.qualitative.answer(text, ticker=filters.ticker, auth=auth,
-                retrieval_filter=filters, concept_id=requirements.qualitative_concept), filters)
+            requested_ticker = (obligation.entities or (ticker,))[0]
+            filters = _canonical_filter(
+                requirements,
+                ticker=(None if _cross_issuer_borrower_path(text, obligation) else requested_ticker),
+                auth=auth,
+                corpus_id=self.corpus_id,
+            )
+            return self._with_source_dates(self.qualitative.answer(text, ticker=requested_ticker, auth=auth,
+                retrieval_filter=filters,
+                concept_id=obligation.concept_id or requirements.qualitative_concept,
+                operation=obligation.operation), filters)
         requested_report_type = _requested_report_type(text)
         requested_consolidation = _requested_consolidation(text)
         plan = self.planner.plan(
@@ -617,6 +950,22 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             ),
             table_title_terms=plan.table_title_terms,
         )
+        if (
+            obligation is not None
+            and requirements is not None
+            and requirements.operation == "source_arbitration"
+        ):
+            source_answer = self._answer_source_comparison(
+                text,
+                plan,
+                tables,
+                requirements=requirements,
+                auth=auth,
+            )
+            return self._with_source_dates(
+                self._with_period_basis(source_answer, obligation),
+                filters,
+            )
         resolved_operations = {
             FinancialOperation.POINT_LOOKUP,
             FinancialOperation.MATRIX_LOOKUP,
@@ -746,8 +1095,116 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             )
         return self._with_source_dates(self._with_period_basis(self._answer(grounded), obligation), filters)
 
-    def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
+    def probe_coverage_result(self, obligation, *, tenant_key: str = "public") -> ProbeResult:
+        """Return typed source coverage for document and numeric obligations.
+
+        The document path delegates to the bounded extractive adapter with the
+        same canonical period/scope/cutoff filter used by ``answer``.  A
+        planner exception remains ``error`` so callers cannot reinterpret it
+        as an empty corpus.
+        """
+
+        ticker = str((getattr(obligation, "entities", ()) or ("",))[0] or "").upper()
+        query = str(getattr(obligation, "query_text", "") or "").strip()
+        relation_path = _cross_issuer_borrower_path(query, obligation)
+        if not ticker and not (relation_path and relation_lender_aliases(query)):
+            return ProbeResult("none", "missing_input_entity", discovery_attempted=False, candidates_found=0)
+        auth = AuthorizationContext(tenant_key, "coverage-probe")
+        if _financial_document_path(query, obligation):
+            requirements = _obligation_requirements(obligation)
+            if requirements.unresolved and set(requirements.unresolved) != {"latest_period_unverified"}:
+                return ProbeResult("unknown", "requirements_unresolved", discovery_attempted=False)
+            try:
+                filters = _canonical_filter(
+                    requirements,
+                    ticker=(None if relation_path else ticker),
+                    auth=auth,
+                    corpus_id=self.corpus_id,
+                )
+                return self.qualitative.probe_coverage_result(
+                    obligation,
+                    tenant_key=tenant_key,
+                    retrieval_filter=filters,
+                )
+            except ValueError as error:
+                return ProbeResult(
+                    "error",
+                    "financial_discovery_error:ValueError",
+                    discovery_attempted=False,
+                )
+            except Exception as error:
+                return ProbeResult(
+                    "error",
+                    f"financial_discovery_error:{type(error).__name__}",
+                    discovery_attempted=False,
+                )
+        if getattr(obligation, "requirements", None) is not None:
+            requirements = _obligation_requirements(obligation)
+            try:
+                planning, filters = self._canonical_plan_and_filter(query, ticker, auth, obligation)
+            except ValueError as error:
+                return ProbeResult(
+                    "error",
+                    "financial_discovery_error:ValueError",
+                    discovery_attempted=False,
+                )
+            except Exception as error:
+                return ProbeResult("error", f"financial_discovery_error:{type(error).__name__}", discovery_attempted=False)
+            if planning.clarification_required:
+                return ProbeResult("unknown", "requirements_unresolved", discovery_attempted=False)
+            try:
+                tables = self._tables(
+                    query,
+                    filters,
+                    limit=50,
+                    table_families=(
+                        ()
+                        if planning.explicit_table_title_terms
+                        else candidate_table_families(planning.table_families)
+                    ),
+                    table_title_terms=planning.table_title_terms,
+                )
+                if requirements.operation == "source_arbitration":
+                    groups, truncated = group_source_tables(tables)
+                    resolved_groups = 0
+                    for group in groups:
+                        if self.resolver.resolve(
+                            planning,
+                            tuple(group.tables),
+                        ).status == ResolutionStatus.RESOLVED:
+                            resolved_groups += 1
+                    return ProbeResult(
+                        "partial" if resolved_groups else "none",
+                        (
+                            "financial_document_partial_observation"
+                            if resolved_groups
+                            else "no_evidence_found"
+                        ),
+                        discovery_attempted=True,
+                        candidates_found=resolved_groups,
+                        corpus_snapshot=self.corpus_id,
+                    )
+                resolved = self.resolver.resolve(planning, tables).status == ResolutionStatus.RESOLVED
+                return ProbeResult(
+                    "exact" if resolved else "none",
+                    "structured_cell_covered" if resolved else "no_evidence_found",
+                    discovery_attempted=True,
+                    candidates_found=len(tables),
+                    corpus_snapshot=self.corpus_id,
+                )
+            except Exception as error:
+                return ProbeResult("error", f"financial_discovery_error:{type(error).__name__}", discovery_attempted=True)
+        return ProbeResult("unknown", "discovery_not_run", discovery_attempted=False)
+
+    def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool | None:
         """Check published typed-table coverage without executing or composing claims."""
+        if _financial_document_path(str(getattr(obligation, "query_text", "") or ""), obligation):
+            typed = self.probe_coverage_result(obligation, tenant_key=tenant_key)
+            if typed.status in {"exact", "partial"}:
+                return True
+            if typed.status == "none":
+                return False
+            return None
         ticker = (obligation.entities or (None,))[0]
         if not ticker:
             return False
@@ -775,7 +1232,7 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
             try:
                 planning, filters = self._canonical_plan_and_filter(query, ticker, auth, obligation)
             except ValueError:
-                return False
+                return None
             if planning.clarification_required:
                 return False
             tables = self._tables(
