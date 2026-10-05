@@ -479,6 +479,12 @@ const aiAnalysis: TranslationDict = {
         cn: '该会话已归档。请开始新对话。',
         tw: '此工作階段已封存。請開始新對話。',
     },
+    'aiTools.chat.error.conversationUnavailable': {
+        vi: 'Phiên chat này không còn khả dụng. Hãy bấm “Chat mới” để tiếp tục.',
+        en: 'This chat is no longer available. Select “New chat” to continue.',
+        cn: '此对话已不可用。请选择“新对话”继续。',
+        tw: '此對話已不可用。請選擇「新對話」繼續。',
+    },
     'aiTools.chat.error.tickerRequired': {
         vi: 'Hãy nêu tên doanh nghiệp hoặc mã chứng khoán ngay trong tin nhắn.',
         en: 'Mention the company name or ticker in your message.',

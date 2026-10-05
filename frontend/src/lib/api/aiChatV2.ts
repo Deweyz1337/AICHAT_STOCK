@@ -259,6 +259,17 @@ export interface ChatV2ApiError extends Error {
     reconciliationError?: unknown
 }
 
+interface ChatResponseContext {
+    /**
+     * Set only for requests whose endpoint explicitly scopes the operation to
+     * an existing conversation.  The server intentionally uses the same
+     * NOT_FOUND code for an unavailable or inaccessible conversation, so the
+     * client must retain that endpoint context without treating every 404 as
+     * a stale session.
+     */
+    conversationId?: string
+}
+
 function asTurn(value: unknown): ChatV2Turn | undefined {
     if (!value || typeof value !== 'object') return undefined
     const turn = value as Partial<ChatV2Turn>
@@ -266,13 +277,17 @@ function asTurn(value: unknown): ChatV2Turn | undefined {
     return turn as ChatV2Turn
 }
 
-async function parseResponse<T>(response: Response): Promise<T> {
+async function parseResponse<T>(response: Response, context?: ChatResponseContext): Promise<T> {
     const body = await response.json().catch(() => ({})) as Record<string, unknown>
     if (!response.ok) {
         const error = body.error as { code?: string; message?: string } | undefined
         const durableTurn = asTurn(body.turn) || asTurn(body)
+        const conversationUnavailable = response.status === 404
+            && error?.code === 'NOT_FOUND'
+            && typeof context?.conversationId === 'string'
+            && context.conversationId.length > 0
         const err = new Error(error?.message || 'Chat request failed') as ChatV2ApiError
-        err.code = error?.code || 'INTERNAL_ERROR'
+        err.code = conversationUnavailable ? 'CONVERSATION_UNAVAILABLE' : error?.code || 'INTERNAL_ERROR'
         err.status = response.status
         err.retryable = typeof error === 'object' && error !== null && 'retryable' in error
             ? Boolean((error as { retryable?: unknown }).retryable)
@@ -281,6 +296,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
         err.turnId = durableTurn?.turn_id || (typeof body.turn_id === 'string' ? body.turn_id : undefined)
         err.conversationId = durableTurn?.conversation_id
             || (typeof body.conversation_id === 'string' ? body.conversation_id : undefined)
+            || (conversationUnavailable ? context?.conversationId : undefined)
         throw err
     }
     return body as T
@@ -334,11 +350,12 @@ export async function listChatV2ConversationTurnsPage(
     options: ChatV2PageOptions = {},
     signal?: AbortSignal,
 ): Promise<{ turns: ChatV2Turn[]; pagination: ChatV2Pagination }> {
+    const url = buildChatV2Url(`/conversations/${encodeURIComponent(conversationId)}/turns${pageQuery(options)}`)
     const response = await chatFetch(
-        buildChatV2Url(`/conversations/${encodeURIComponent(conversationId)}/turns${pageQuery(options)}`),
+        url,
         { credentials: 'include', signal },
     )
-    const payload = await parseResponse<{ turns: ChatV2Turn[]; pagination: ChatV2Pagination }>(response)
+    const payload = await parseResponse<{ turns: ChatV2Turn[]; pagination: ChatV2Pagination }>(response, { conversationId })
     return payload
 }
 
@@ -354,6 +371,9 @@ export async function createChatV2Turn(
 ): Promise<ChatV2Turn> {
     let durableTurnId: string | undefined
     let durableTurn: ChatV2Turn | undefined
+    const responseContext: ChatResponseContext = input.conversation_id
+        ? { conversationId: input.conversation_id }
+        : {}
 
     for (let attempt = 0; ; attempt += 1) {
         throwIfAborted(signal)
@@ -371,7 +391,7 @@ export async function createChatV2Turn(
                 body: JSON.stringify(input),
                 signal,
             })
-            return await parseResponse<ChatV2Turn>(response)
+            return await parseResponse<ChatV2Turn>(response, responseContext)
         } catch (cause) {
             if (isAbortError(cause) || signal?.aborted) throw cause
             const error = cause as ChatV2ApiError

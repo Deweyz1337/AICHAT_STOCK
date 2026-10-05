@@ -19,6 +19,7 @@ function errorMessage(code: string, fallback: string, language: Language): strin
         QUEUE_FULL: 'aiTools.chat.error.busy',
         INVALID_REQUEST: 'aiTools.chat.error.generic',
         UNAUTHENTICATED: 'aiTools.chat.error.generic',
+        CONVERSATION_UNAVAILABLE: 'aiTools.chat.error.conversationUnavailable',
     }
     return (keys[code] && t(keys[code], language)) || fallback
 }
