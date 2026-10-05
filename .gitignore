@@ -71,3 +71,9 @@ output/index_backfill/
 tmp/pdfs/
 tmp/*.log
 scratch/
+!scripts/test_prepare_q2_corpus.py
+
+# Machine-local G2 state and restart checkpoints
+output/r3_g2_ui_20261005/
+output/runtime_git_checkpoint_20261005/
+output/r3_unified_recovery_20260910/corpus_before_unified.dump

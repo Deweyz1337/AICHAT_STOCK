@@ -1,0 +1,13 @@
+# G2 Chat trial checkpoint — 2026-10-05
+
+After Windows/WSL is recovered, run `scripts/resume_g2_chat_local.ps1` from the repository. It reuses healthy loopback services or starts the cached encoder on `127.0.0.1:8011`, the Django Chat backend on `127.0.0.1:8009`, and Vite on `127.0.0.1:5179` (`/ai`). The launcher checks the backend capability-catalog JSON schema, not only its HTTP status. It writes service PIDs and log paths to `output/r3_g2_ui_20261005/local_process_state.json` and `resume_logs/`.
+
+The launcher requires the existing `output/r3_g2_ui_20261005/chat-g2-test.sqlite3`, the repository virtual environment, frontend dependencies, and the cached encoder runtime/model. It does not create or restore a database, import snapshots, install packages, repair WSL/Docker, or stop processes. An occupied unhealthy port is an explicit error; bounded startup waits leave the process and logs for inspection.
+
+The launcher requests profile `config.settings_chat_g2_test` with `AI_CHAT_G2_MAIN_WAREHOUSE_ENABLED=false`, `AI_CHAT_R2_HYBRID_ENABLED=false`, and `AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED=true`. These requested settings apply only to services started by the launcher. A reused healthy service keeps its existing environment; the process manifest records `launch_configuration_applied=false` for that case. The approved inactive G2 snapshots remain in the SQLite default database. PostgreSQL and its active retrieval index must be verified separately before opting into the warehouse profile or hybrid retrieval; encoder health alone is not sufficient. R1 auxiliary CLAW ports remain guarded and unavailable while their dedicated source database/schema is not configured.
+
+The last process inventory is recorded separately at `output/runtime_git_checkpoint_20261005/project_processes.private.json`. This checkpoint preserves the reviewed trial state; the G2 obligation ledger remains provisional and G2_NOT_READY. The native B35 runtime still depends on the existing `C:/Users/PC/.codex/worktrees/49bd/AICHAT_STOCK` worktree, which is not included in the D-branch repository. No source approval, publication, or completeness status is changed by resuming this trial.
+
+The local backup manifest is `output/runtime_git_checkpoint_20261005/checkpoint_manifest.private.json`. It records a consistent SQLite backup with a successful integrity check, source copies, the process inventory, and 46 verified copies of pinned dependencies and review artifacts. These backups and machine files remain local.
+
+Checkpoint validation: 297 backend tests completed successfully with 3 PostgreSQL tests skipped, 18 corpus preparation tests passed, 24 frontend test files passed, and the frontend production build passed. PostgreSQL integration remains pending WSL recovery.
