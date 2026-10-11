@@ -85,11 +85,19 @@ def render_preparation(snapshot):
                       f"Phiên bản: {ref.source_version}; SHA-256: {ref.source_hash}"])
     if type(snapshot.request) is ResearchPreparationRequest:
         from .preparation_catalog import OBJECTIVE_CATALOG
-        covered = {item.observation.reference.obligation_id for item in snapshot.evidence}
+        covered = {
+            item.observation.reference.obligation_id for item in snapshot.evidence
+        }
+        missing = set(snapshot.missing_obligations)
+        requirement_ids = {item.obligation_id for item in snapshot.requirements}
         lines.extend(["", "Trạng thái theo mục tiêu:"])
         for objective_id in snapshot.request.objective_ids:
-            roots = [item.obligation_id for item in snapshot.requirements
-                     if item.obligation_id.split(":")[2] == objective_id]
+            roots = [
+                f"{kind}:{entity}:{objective_id}"
+                for entity in snapshot.request.entity_ids
+                for kind in ("metric", "excerpt")
+                if f"{kind}:{entity}:{objective_id}" in requirement_ids
+            ]
             objective_coverage = sum(root in covered for root in roots)
             state = ("Đủ bằng chứng" if roots and objective_coverage == len(roots)
                      else "Có một phần bằng chứng" if objective_coverage else "Chưa có bằng chứng")
@@ -97,12 +105,35 @@ def render_preparation(snapshot):
         if snapshot.missing_obligations:
             lines.extend(["", "Chưa có bằng chứng đạt yêu cầu:"])
             for objective_id in snapshot.request.objective_ids:
-                gaps = [root.split(":") for root in snapshot.missing_obligations
-                        if root.split(":")[2] == objective_id]
-                for entity in sorted({parts[1] for parts in gaps}):
-                    kinds = {parts[0] for parts in gaps if parts[1] == entity}
-                    labels = ["giá trị" if kind == "metric" else "trích đoạn" for kind in ("metric", "excerpt") if kind in kinds]
-                    lines.append(f"- {OBJECTIVE_CATALOG[objective_id].label} · {entity}: thiếu " + " và ".join(labels))
+                for entity in snapshot.request.entity_ids:
+                    kinds = [
+                        kind for kind in ("metric", "excerpt")
+                        if f"{kind}:{entity}:{objective_id}" in missing
+                    ]
+                    if kinds:
+                        labels = [
+                            "giá trị" if kind == "metric" else "trích đoạn"
+                            for kind in kinds
+                        ]
+                        lines.append(
+                            f"- {OBJECTIVE_CATALOG[objective_id].label} · {entity}: thiếu "
+                            + " và ".join(labels)
+                        )
+        lines.extend(["", "Trạng thái theo mục tiêu và đơn vị:"])
+        for objective_id in snapshot.request.objective_ids:
+            for entity in snapshot.request.entity_ids:
+                roots = [
+                    f"{kind}:{entity}:{objective_id}"
+                    for kind in ("metric", "excerpt")
+                    if f"{kind}:{entity}:{objective_id}" in requirement_ids
+                ]
+                pair_coverage = sum(root in covered for root in roots)
+                pair_state = (
+                    "Đủ bằng chứng" if roots and pair_coverage == len(roots)
+                    else "Có một phần bằng chứng" if pair_coverage
+                    else "Chưa có bằng chứng"
+                )
+                lines.append(f"- {OBJECTIVE_CATALOG[objective_id].label} · {entity}: {pair_state}")
     elif snapshot.missing_obligations:
         lines.extend(["", "Chưa có bằng chứng đạt yêu cầu cho:", *snapshot.missing_obligations])
     lines.extend(["", "Đây là bộ nguồn để kiểm tra và tiếp tục xử lý; không phải kết luận nghiên cứu.",

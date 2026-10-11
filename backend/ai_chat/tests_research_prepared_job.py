@@ -208,8 +208,9 @@ class PreparedJobRequestContractTests(TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
         inventory = json.loads(completed.stdout)
-        self.assertEqual(inventory["baseline"], 202)
-        self.assertGreater(inventory["prepared_v2"], 1)
+        self.assertEqual(inventory["baseline"], 208)
+        self.assertEqual(inventory["prepared_v2"], 63)
+        self.assertEqual(inventory["total"], 271)
         self.assertEqual(inventory["total"], inventory["baseline"] + inventory["prepared_v2"])
 
     def test_runner_command_environment_drops_ambient_database_and_secret_settings(self):

@@ -11,8 +11,17 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
 from ..application.research.local_fixture import compile_fixture, fixture_services
-from ..domain.research_contracts import ResearchContractError, ResearchRequest
+from ..domain.research_contracts import (
+    REQUEST_SCHEMA_VERSION,
+    ResearchContractError,
+    ResearchRequest,
+)
 from ..domain.research_execution import ResearchAuthority
+from ..domain.research_prepared_job import (
+    JOB_REQUEST_SCHEMA_VERSION,
+    ResearchPreparedJobRequest,
+    loads_strict_research_json,
+)
 from ..domain.research_preparation_request import (PREPARATION_REQUEST_SCHEMA_VERSION,
                                                    ResearchPreparationRequest)
 from ..infrastructure.research_repository import ResearchRepository
@@ -111,6 +120,23 @@ def parsed_request(request):
     return ResearchRequest.from_dict(raw)
 
 
+def parsed_job_request(request):
+    """Dispatch only the two known job-request versions without JSON ambiguity."""
+    if request.content_type != "application/json" or len(request.body) > 32768:
+        raise ResearchContractError("invalid_request", "Expected bounded JSON")
+    raw = loads_strict_research_json(request.body)
+    if type(raw) is not dict:
+        raise ResearchContractError("invalid_shape", "Research job request must be a JSON object")
+    version = raw.get("schema_version")
+    if version == JOB_REQUEST_SCHEMA_VERSION:
+        return ResearchPreparedJobRequest.from_dict(raw)
+    if version == REQUEST_SCHEMA_VERSION:
+        return ResearchRequest.from_dict(raw)
+    # Keep the v1 contract's typed error for missing/unknown versions, without
+    # ever trying to interpret a native v2 request as a v1 request.
+    return ResearchRequest.from_dict(raw)
+
+
 def parsed_preparation_request(request):
     if request.content_type != "application/json" or len(request.body) > 32768:
         raise ResearchContractError("invalid_request", "Expected bounded JSON")
@@ -150,7 +176,15 @@ def list_jobs(request, repository, authority):
 @require_http_methods(["POST"])
 @research_endpoint
 def create_job(request, repository, authority):
-    research_request = parsed_request(request)
+    parsed = parsed_job_request(request)
+    if type(parsed) is ResearchPreparedJobRequest:
+        # Public v2 admission remains disabled until the provider gate and
+        # worker path are explicitly approved. This runs before preparation,
+        # source, model configuration, reservation, or outbox access.
+        raise ResearchContractError(
+            "provider_deferred", "Prepared-job provider execution is deferred"
+        )
+    research_request = parsed
     now = timezone.now()
     live = bool(getattr(settings, "RESEARCH_LIVE_MODE", False))
     if live:

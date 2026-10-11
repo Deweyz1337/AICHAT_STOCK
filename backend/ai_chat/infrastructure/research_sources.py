@@ -10,6 +10,7 @@ import unicodedata
 from pathlib import Path
 
 from ..domain.research_evidence import CandidateObservation, ResearchEvidenceReference, ResearchSourceGrant, digest, require
+from ..domain.research_preparation_request import PREPARATION_OBJECTIVE_ORDER
 
 
 def fold(text):
@@ -205,10 +206,17 @@ class GovernedResearchSourceAdapter:
     def _eligible(self, requirement, authority):
         if self.policy_loader is not None:
             require(self.policy_loader() == self.policy, "source_changed", "Source policy changed during execution")
-        parts = requirement.obligation_id.split(":")
-        require(len(parts) == 3 and parts[0] in {"metric", "excerpt"} and parts[1] == requirement.entity_id,
-                "unsupported_scope", "Unknown source requirement")
-        rows = self.warehouse.rows(entity=requirement.entity_id, metric=parts[2],
+        obligation_id = requirement.obligation_id
+        kind = obligation_id.partition(":")[0]
+        require(kind in {"metric", "excerpt"},
+                "unsupported_scope", "Unknown source requirement kind")
+        prefix = f"{kind}:{requirement.entity_id}:"
+        require(obligation_id.startswith(prefix),
+                "unsupported_scope", "Source requirement entity does not match its root")
+        metric = obligation_id[len(prefix):]
+        require(metric in PREPARATION_OBJECTIVE_ORDER,
+                "unsupported_scope", "Unknown source objective")
+        rows = self.warehouse.rows(entity=requirement.entity_id, metric=metric,
                                    period_end=requirement.period_end, corpus_id=self.policy.corpus_id)
         require(len(rows) <= 32, "ambiguous_evidence", "Source result exceeded bounds")
         selected = []
@@ -237,7 +245,8 @@ class GovernedResearchSourceAdapter:
         for row, cell, known in self._eligible(requirement, authority):
             if known > request.as_of:
                 continue
-            excerpt = requirement.obligation_id.startswith("excerpt:")
+            requirement_kind = requirement.obligation_id.partition(":")[0]
+            excerpt = requirement_kind == "excerpt"
             # Explicit note coordinates stay document evidence, even if an R1
             # projection supplied the candidate cell pointer.
             kind = "document" if excerpt or row["metric_key"] == "margin_lending" else "structured"
