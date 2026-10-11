@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from decimal import Context, Decimal, ROUND_DOWN, localcontext
+from decimal import ROUND_DOWN, Context, Decimal, localcontext
 
 from ...domain.research_contracts import (
     ResearchContractError,
@@ -18,7 +18,7 @@ from ...domain.research_execution import (
     ResearchExecutionLease,
     ResearchReservation,
 )
-
+from ...domain.research_prepared_job import ResearchPreparedPlan
 
 _LEASE_OPERATIONS = frozenset({"paid_io", "admit_evidence", "resume", "publish"})
 _TERMINAL_STATES = frozenset({
@@ -75,8 +75,8 @@ def validate_execution_lease(
         _fail("invalid_execution", "lease must be ResearchExecutionLease")
     if type(run) is not ResearchRunSnapshot:
         _fail("invalid_execution", "run must be ResearchRunSnapshot")
-    if type(plan) is not ResearchPlan:
-        _fail("invalid_execution", "plan must be ResearchPlan")
+    if type(plan) not in {ResearchPlan, ResearchPreparedPlan}:
+        _fail("invalid_execution", "plan must be a known research plan version")
     if type(authority) is not ResearchAuthority:
         _fail("invalid_execution", "authority must be ResearchAuthority")
 

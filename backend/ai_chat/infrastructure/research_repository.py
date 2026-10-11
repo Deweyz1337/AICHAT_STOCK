@@ -4,14 +4,14 @@ SQLite is supported only for sequential local tests. Source authority is always
 reloaded through the supplied server-owned port, never an HTTP payload.
 """
 
-from datetime import datetime, timedelta, timezone
+import json
 from dataclasses import replace
+from datetime import timedelta, timezone
 from decimal import Context, Decimal, localcontext
 from uuid import UUID
-import json
 
 from django.db import transaction
-from django.db.models import Max, Q
+from django.db.models import Q
 
 from ..application.research.budget import charge_usage
 from ..application.research.checkpoints import validate_checkpoint
@@ -19,20 +19,44 @@ from ..application.research.evidence import render_artifact, validate_artifact
 from ..application.research.execution import reconcile_costs, validate_execution_lease
 from ..application.research.lifecycle import advance_run, request_cancellation
 from ..domain.research_contracts import (
-    ResearchAnswerState, ResearchCheckpoint as Checkpoint, ResearchPlan, ResearchRequest,
-    ResearchRunSnapshot, ResearchRunState, ResearchUsage as Usage, _aware_datetime,
-    canonical_request_hash, check_request_identity,
+    ResearchAnswerState,
+    ResearchContractError,
+    ResearchPlan,
+    ResearchRequest,
+    ResearchRunSnapshot,
+    ResearchRunState,
+    _aware_datetime,
     _integer,
+    canonical_request_hash,
+    check_request_identity,
+)
+from ..domain.research_contracts import (
+    ResearchCheckpoint as Checkpoint,
+)
+from ..domain.research_contracts import (
+    ResearchUsage as Usage,
 )
 from ..domain.research_evidence import ResearchArtifactManifest, require
 from ..domain.research_execution import (
-    ResearchAttemptCost, ResearchAuthority, ResearchExecutionLease,
+    ResearchAttemptCost,
+    ResearchAuthority,
+    ResearchExecutionLease,
+)
+from ..domain.research_execution import (
     ResearchReservation as Reservation,
 )
 from ..research_store.models import (
-    ChatResearchRun, PublishedResearchArtifact, ResearchCheckpoint, ResearchEvent,
-    ResearchOutbox, ResearchOwner, ResearchReservation, ResearchSettlement,
-    ResearchStepAttempt, ResearchUsage, ResearchProviderGate,
+    ChatResearchRun,
+    PublishedResearchArtifact,
+    ResearchCheckpoint,
+    ResearchEvent,
+    ResearchOutbox,
+    ResearchOwner,
+    ResearchProviderGate,
+    ResearchReservation,
+    ResearchSettlement,
+    ResearchStepAttempt,
+    ResearchUsage,
 )
 
 TERMINAL = {"completed", "failed", "cancelled", "expired"}
@@ -91,6 +115,20 @@ class ResearchRepository:
         require(not allowed or self._identity_active(owner), "authorization_changed", "Current user access changed")
         return owner
 
+    def _owner_identity(self, authority):
+        """Lock the owner identity for economic reconciliation, ignoring stale epochs.
+
+        This deliberately does not authorize evidence or output. It only lets a
+        known cost/usage receipt be recorded against the same tenant/principal
+        after their permission epochs have changed.
+        """
+        require(type(authority) is ResearchAuthority, "invalid_execution", "Invalid authority")
+        owner = self._query(ResearchOwner).select_for_update().filter(
+            tenant_id=authority.tenant_id, principal_id=authority.principal_id
+        ).first()
+        require(owner is not None, "not_found", "Research owner not found")
+        return owner
+
     def _identity_active(self, owner):
         if not owner.tenant_id.startswith("user:"):
             return True  # Explicit internal scopes use the server-owned ledger.
@@ -106,6 +144,19 @@ class ResearchRepository:
         except (ValueError, TypeError, AttributeError):
             require(False, "not_found", "Research run not found")
         run = self._query(ChatResearchRun).select_for_update().filter(pk=run_uuid, owner=owner).first()
+        require(run is not None, "not_found", "Research run not found")
+        return run
+
+    def _run_for_economics(self, run_id, authority):
+        """Lock owner before run while preserving same-owner economic receipts."""
+        owner = self._owner_identity(authority)
+        try:
+            run_uuid = UUID(str(run_id))
+        except (ValueError, TypeError, AttributeError):
+            require(False, "not_found", "Research run not found")
+        run = self._query(ChatResearchRun).select_for_update().filter(
+            pk=run_uuid, owner=owner
+        ).first()
         require(run is not None, "not_found", "Research run not found")
         return run
 
@@ -161,21 +212,23 @@ class ResearchRepository:
                 self._event(run, event, state=event)
             return self.snapshot(run), False
 
-    def acquire(self, run_id, authority, *, now, ttl_seconds=30):
+    def acquire(self, run_id, authority, *, now, ttl_seconds=30, clock=None):
         require(type(ttl_seconds) is int and 1 <= ttl_seconds <= 300, "invalid_execution", "Invalid lease TTL")
+        require(clock is None or callable(clock), "invalid_execution", "Invalid acquisition clock")
         with transaction.atomic(using=self.using):
             run = self._run(run_id, authority)
             if run.state in TERMINAL or run.cancel_requested:
                 return None
-            require(utc(now) < utc(run.deadline), "deadline_exceeded", "Execution deadline exceeded")
-            if run.lease_until and utc(run.lease_until) > utc(now):
+            lease_now = clock() if clock is not None else now
+            require(utc(lease_now) < utc(run.deadline), "deadline_exceeded", "Execution deadline exceeded")
+            if run.lease_until and utc(run.lease_until) > utc(lease_now):
                 return None
             require(run.state in {"queued", "running"}, "invalid_transition", "Run cannot acquire a lease")
             if run.lease_until:
                 self._query(ResearchStepAttempt).filter(run=run, state__in=["prepared", "in_flight"]).update(
                     state="abandoned", cost_outcome="unknown")
             run.lease_epoch += 1
-            run.lease_until = min(utc(now) + timedelta(seconds=ttl_seconds), utc(run.deadline))
+            run.lease_until = min(utc(lease_now) + timedelta(seconds=ttl_seconds), utc(run.deadline))
             run.lease_authorization_epoch = authority.authorization_epoch
             run.lease_policy_epoch = authority.policy_epoch
             run.state = "running"
@@ -264,14 +317,38 @@ class ResearchRepository:
             attempt.save(using=self.using)
 
     def resolve_attempt(self, run_id, authority, attempt_id, *, outcome, actual_cost, actual_usage,
-                        output, now, certified_not_sent=False):
+                        output, now, certified_not_sent=False, clock=None, output_fence=None,
+                        clock_rollback_fallback=None):
         """Usage can reconcile after cancel/lease loss. This cannot publish output."""
         require(type(actual_usage) is Usage, "invalid_usage", "Resolved usage must be explicit")
         require(type(certified_not_sent) is bool, "invalid_cost", "Invalid non-dispatch receipt")
+        require(clock is None or callable(clock), "invalid_cost", "clock must be callable")
+        require(output_fence is None or callable(output_fence), "invalid_cost", "Invalid output fence")
+        require(clock_rollback_fallback is None or callable(clock_rollback_fallback),
+                "invalid_cost", "Invalid clock rollback fallback")
+        fence_error = None
+        clock_rolled_back = False
         with transaction.atomic(using=self.using):
-            run = self._run(run_id, authority, allowed=False)
-            attempt = self._query(ResearchStepAttempt).filter(pk=attempt_id, run=run).first()
+            # Economic reconciliation is identity-scoped. It intentionally
+            # locks owner before run, then suppresses output below unless every
+            # current owner/lease fence still agrees.
+            run = self._run_for_economics(run_id, authority)
+            attempt = self._query(ResearchStepAttempt).select_for_update().filter(pk=attempt_id, run=run).first()
             require(attempt is not None, "not_found", "Attempt not found")
+            try:
+                resolution_now = clock() if clock is not None else now
+            except ResearchContractError as exc:
+                if exc.code != "clock_rollback" or clock_rollback_fallback is None:
+                    raise
+                # Prepared jobs may already have a bounded, trusted usage
+                # receipt when the clock fails while waiting for these locks.
+                # Keep the economic write timestamp at the last observed
+                # instant, suppress all output, then surface the clock error
+                # after this transaction commits.
+                resolution_now = clock_rollback_fallback()
+                fence_error = exc
+                clock_rolled_back = True
+            utc(resolution_now)
             ResearchAttemptCost(str(attempt.pk), attempt.allowance, outcome, actual_cost)
             require(outcome in {"confirmed", "not_sent"}, "invalid_cost", "Unresolved usage cannot be certified")
             require(outcome != "not_sent" or (certified_not_sent and (attempt.state == "prepared"
@@ -285,33 +362,68 @@ class ResearchRepository:
                 require(all(getattr(actual_usage, key) == getattr(allocated, key)
                         for key in ("llm_calls", "tool_calls", "search_calls")),
                         "invalid_usage", "Dispatched calls must remain accounted")
-            output_permitted = (run.state == "running" and not run.cancel_requested and run.owner.allowed
+            output_permitted = (not clock_rolled_back and run.state == "running"
+                and not run.cancel_requested and run.owner.allowed
+                and authority.allowed
+                and authority.authorization_epoch == run.owner.authorization_epoch
+                and authority.policy_epoch == run.owner.policy_epoch
                 and run.lease_authorization_epoch == run.owner.authorization_epoch
                 and run.lease_policy_epoch == run.owner.policy_epoch
                 and self._identity_active(run.owner) and attempt.lease_epoch == run.lease_epoch
-                and run.lease_until is not None and utc(now) < utc(run.lease_until))
+                and run.lease_until is not None and utc(resolution_now) < utc(run.lease_until))
+            if output_permitted and output is not None and output_fence is not None:
+                try:
+                    # Run source access inside a savepoint. A failed query in
+                    # the fence must roll back only that validation attempt so
+                    # the outer transaction can still commit known usage and
+                    # cost with output suppressed.
+                    with transaction.atomic(using=self.using):
+                        fenced_at = output_fence(run, attempt)
+                    if fenced_at is not None:
+                        utc(fenced_at)
+                        resolution_now = fenced_at
+                        output_permitted = (
+                            run.state == "running"
+                            and not run.cancel_requested
+                            and run.owner.allowed
+                            and authority.allowed
+                            and authority.authorization_epoch
+                            == run.owner.authorization_epoch
+                            and authority.policy_epoch == run.owner.policy_epoch
+                            and run.lease_authorization_epoch
+                            == run.owner.authorization_epoch
+                            and run.lease_policy_epoch == run.owner.policy_epoch
+                            and self._identity_active(run.owner)
+                            and attempt.lease_epoch == run.lease_epoch
+                            and run.lease_until is not None
+                            and utc(resolution_now) < utc(run.lease_until)
+                        )
+                except Exception as exc:  # noqa: BLE001 - every ordinary source-fence failure must commit economics
+                    # A stale source fence must suppress output without
+                    # rolling back the known economic receipt. Re-raise only
+                    # after this atomic block commits.
+                    fence_error = exc
+                    output_permitted = False
             if attempt.resolved_at is not None:
                 require((attempt.cost_outcome, attempt.actual_cost, attempt.actual_usage)
                         == (outcome, actual_cost, actual_usage.to_dict())
                         and (not output_permitted or attempt.output_payload == output),
                         "attempt_conflict", "Resolved receipt is immutable")
-                return
-            # Late usage/cost can reconcile without permission to persist new
-            # evidence. Never attach a late output to a cancelled/replaced or
-            # identity-revoked execution; economic receipts remain durable.
-            if not output_permitted:
-                output = None
-            # Prepared unknown is the durable intent before dispatch. A crash
-            # cannot certify non-dispatch; late confirmed receipts need a known
-            # dispatched/abandoned attempt and may resolve costs after fencing.
-            attempt.cost_outcome = outcome
-            attempt.actual_cost = actual_cost
-            attempt.actual_usage = actual_usage.to_dict()
-            attempt.output_payload = output
-            attempt.state = "resolved"
-            attempt.resolved_at = utc(now)
-            attempt.save(using=self.using)
-            self._query(ResearchUsage).create(attempt=attempt, payload=actual_usage.to_dict())
+            else:
+                # Late usage/cost can reconcile without permission to persist
+                # new evidence. Never attach late output after a stale fence.
+                if not output_permitted:
+                    output = None
+                attempt.cost_outcome = outcome
+                attempt.actual_cost = actual_cost
+                attempt.actual_usage = actual_usage.to_dict()
+                attempt.output_payload = output
+                attempt.state = "resolved"
+                attempt.resolved_at = utc(resolution_now)
+                attempt.save(using=self.using)
+                self._query(ResearchUsage).create(attempt=attempt, payload=actual_usage.to_dict())
+        if fence_error is not None:
+            raise fence_error
 
     def record_provider_receipt(self, run_id, authority, attempt_id, receipt):
         """Safe economic metadata survives cancellation/revocation; no draft text."""
@@ -324,8 +436,8 @@ class ResearchRepository:
         if receipt["usage"] is not None:
             Usage.from_dict(receipt["usage"])
         with transaction.atomic(using=self.using):
-            run = self._query(ChatResearchRun).select_for_update().filter(pk=run_id,
-                owner__tenant_id=authority.tenant_id, owner__principal_id=authority.principal_id).first()
+            owner = self._owner_identity(authority)
+            run = self._query(ChatResearchRun).select_for_update().filter(pk=run_id, owner=owner).first()
             require(run is not None, "not_found", "Research run not found")
             attempt = self._query(ResearchStepAttempt).select_for_update().filter(pk=attempt_id, run=run).first()
             require(attempt is not None and attempt.state != "prepared", "attempt_conflict", "Provider attempt was not dispatched")
@@ -436,7 +548,10 @@ class ResearchRepository:
 
     def settle(self, run_id, authority):
         with transaction.atomic(using=self.using):
-            run = self._run(run_id, authority, allowed=False)
+            # Settlement only reconciles already durable economic receipts;
+            # a stale authority epoch must not prevent cleanup for the same
+            # owner identity. This grants no output or source permission.
+            run = self._run_for_economics(run_id, authority)
             reservation = run.reservation
             result = reconcile_costs(Reservation(str(reservation.pk), str(run.pk), reservation.amount), tuple(
                 ResearchAttemptCost(str(item.pk), item.allowance, item.cost_outcome, item.actual_cost)

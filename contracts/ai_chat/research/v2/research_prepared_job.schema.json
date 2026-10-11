@@ -1,0 +1,1562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aichat.local/contracts/ai_chat/research/v2/research_prepared_job.schema.json",
+  "title": "Research prepared job v2 contracts",
+  "description": "Strict source-bound prepared-job DTOs. All references are local; authorization and provider availability remain server gates.",
+  "$ref": "#/$defs/job_request_v2",
+  "$defs": {
+    "accepted_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "$ref": "#/$defs/observation"
+        },
+        "grant": {
+          "$ref": "#/$defs/grant"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "policy_version": {
+          "const": "r4-evidence-admission/v1"
+        },
+        "validator_version": {
+          "const": "r4-factual-validation/v1"
+        }
+      },
+      "required": [
+        "observation",
+        "grant",
+        "accepted_at",
+        "policy_version",
+        "validator_version"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "kind": {
+          "enum": [
+            "fact",
+            "inference",
+            "assumption"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "finding_id",
+        "obligation_id",
+        "kind",
+        "text",
+        "evidence_ids",
+        "value"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_kind": {
+          "enum": [
+            "structured",
+            "document",
+            "graph",
+            "fixture"
+          ]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_kind": {
+          "enum": [
+            "year",
+            "quarter",
+            "ytd",
+            "instant"
+          ]
+        },
+        "known_as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "coverage": {
+          "enum": [
+            "exact",
+            "partial",
+            "none",
+            "error"
+          ]
+        },
+        "missing": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "evidence_id",
+        "obligation_id",
+        "entity_id",
+        "source_id",
+        "source_version",
+        "scope",
+        "unit",
+        "source_kind",
+        "source_hash",
+        "locator",
+        "period_start",
+        "period_end",
+        "period_kind",
+        "known_as_of",
+        "coverage",
+        "missing"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/reference"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "text",
+        "value"
+      ]
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "principal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "authorization_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "access": {
+          "type": "boolean"
+        },
+        "process": {
+          "type": "boolean"
+        },
+        "persist": {
+          "type": "boolean"
+        },
+        "raw_display": {
+          "type": "boolean"
+        },
+        "derived_display": {
+          "type": "boolean"
+        },
+        "fixture": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "principal_id",
+        "source_id",
+        "source_version",
+        "source_hash",
+        "authorization_epoch",
+        "policy_epoch",
+        "source_epoch",
+        "valid_until",
+        "published",
+        "revoked",
+        "access",
+        "process",
+        "persist",
+        "raw_display",
+        "derived_display",
+        "fixture"
+      ]
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+    },
+    "request_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "research_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-request/v1"
+        },
+        "request_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        },
+        "entity_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "answer_kind": {
+          "enum": [
+            "factual_memo",
+            "directional_outlook"
+          ]
+        },
+        "horizon_months": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "enum": [
+            "vi",
+            "en",
+            "zh-CN",
+            "zh-TW"
+          ]
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "idempotency_key",
+        "question",
+        "entity_ids",
+        "as_of",
+        "period_start",
+        "period_end",
+        "answer_kind",
+        "horizon_months",
+        "locale",
+        "timezone"
+      ]
+    },
+    "preparation_request_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-preparation-request/v2"
+        },
+        "request_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "objective_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "dividends_paid",
+              "repayments_of_borrowings",
+              "margin_lending",
+              "net_revenue",
+              "total_assets"
+            ]
+          },
+          "description": "The server parser canonicalizes objective ordering and rejects IDs outside this catalog."
+        },
+        "entity_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "locale": {
+          "const": "vi"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "idempotency_key",
+        "objective_ids",
+        "entity_ids",
+        "as_of",
+        "period_start",
+        "period_end",
+        "locale",
+        "timezone"
+      ]
+    },
+    "prepared_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_kind": {
+          "enum": [
+            "structured",
+            "document",
+            "graph"
+          ]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_kind": {
+          "enum": [
+            "year",
+            "quarter",
+            "ytd",
+            "instant"
+          ]
+        },
+        "known_as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "coverage": {
+          "enum": [
+            "exact",
+            "partial",
+            "none",
+            "error"
+          ]
+        },
+        "missing": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "evidence_id",
+        "obligation_id",
+        "entity_id",
+        "source_id",
+        "source_version",
+        "scope",
+        "unit",
+        "source_kind",
+        "source_hash",
+        "locator",
+        "period_start",
+        "period_end",
+        "period_kind",
+        "known_as_of",
+        "coverage",
+        "missing"
+      ]
+    },
+    "prepared_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/prepared_reference"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "text",
+        "value"
+      ]
+    },
+    "prepared_grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "principal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "authorization_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "access": {
+          "type": "boolean"
+        },
+        "process": {
+          "type": "boolean"
+        },
+        "persist": {
+          "type": "boolean"
+        },
+        "raw_display": {
+          "type": "boolean"
+        },
+        "derived_display": {
+          "type": "boolean"
+        },
+        "fixture": {
+          "const": false
+        }
+      },
+      "required": [
+        "tenant_id",
+        "principal_id",
+        "source_id",
+        "source_version",
+        "source_hash",
+        "authorization_epoch",
+        "policy_epoch",
+        "source_epoch",
+        "valid_until",
+        "published",
+        "revoked",
+        "access",
+        "process",
+        "persist",
+        "raw_display",
+        "derived_display",
+        "fixture"
+      ]
+    },
+    "prepared_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "$ref": "#/$defs/prepared_observation"
+        },
+        "grant": {
+          "$ref": "#/$defs/prepared_grant"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "policy_version": {
+          "const": "r4-evidence-admission/v1"
+        },
+        "validator_version": {
+          "const": "r4-factual-validation/v1"
+        }
+      },
+      "required": [
+        "observation",
+        "grant",
+        "accepted_at",
+        "policy_version",
+        "validator_version"
+      ]
+    },
+    "prepared_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "kind": {
+          "const": "fact"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "finding_id",
+        "obligation_id",
+        "kind",
+        "text",
+        "evidence_ids",
+        "value"
+      ]
+    },
+    "job_request_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-job-request/v2"
+        },
+        "request_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "preparation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "preparation_content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "finalization_mode": {
+          "const": "closed_evidence_selection"
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "idempotency_key",
+        "preparation_id",
+        "preparation_content_hash",
+        "finalization_mode"
+      ]
+    },
+    "binding_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preparation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "preparation_content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "preparation_request_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_preparation_schema": {
+          "enum": [
+            "research-preparation/v1",
+            "research-preparation/v2"
+          ]
+        },
+        "source_policy_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prepared_bundle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "preparation_id",
+        "preparation_content_hash",
+        "preparation_request_hash",
+        "original_preparation_schema",
+        "source_policy_hash",
+        "prepared_bundle_hash"
+      ]
+    },
+    "usage_v1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "search_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "llm_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "tool_calls",
+        "search_calls",
+        "llm_calls",
+        "input_tokens",
+        "output_tokens"
+      ]
+    },
+    "budget_v1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-budget/v1"
+        },
+        "policy_version": {
+          "const": "r4-internal-hard-caps/v1"
+        },
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "max_tool_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "max_search_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "max_llm_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "max_input_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16000
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "finalization_llm_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "finalization_input_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16000
+        },
+        "finalization_output_tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        }
+      },
+      "required": [
+        "schema_version",
+        "policy_version",
+        "max_steps",
+        "max_tool_calls",
+        "max_search_calls",
+        "max_llm_calls",
+        "max_input_tokens",
+        "max_output_tokens",
+        "deadline",
+        "finalization_llm_calls",
+        "finalization_input_tokens",
+        "finalization_output_tokens"
+      ]
+    },
+    "step_v1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "retrieve",
+            "synthesize",
+            "verify",
+            "finalize"
+          ]
+        },
+        "obligation_ids": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "depends_on": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "allocation": {
+          "$ref": "#/$defs/usage_v1"
+        }
+      },
+      "required": [
+        "step_id",
+        "kind",
+        "obligation_ids",
+        "depends_on",
+        "allocation"
+      ]
+    },
+    "gap_v1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "reason_code": {
+          "enum": [
+            "unavailable_source",
+            "unsupported_scope",
+            "source_forbidden",
+            "dependency_error",
+            "insufficient_evidence"
+          ]
+        }
+      },
+      "required": [
+        "obligation_id",
+        "reason_code"
+      ]
+    },
+    "prepared_plan_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-plan/v2"
+        },
+        "plan_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "request_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policy_version": {
+          "const": "r4-internal-hard-caps/v1"
+        },
+        "budget": {
+          "$ref": "#/$defs/budget_v1"
+        },
+        "root_obligation_ids": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/step_v1"
+          },
+          "minItems": 2
+        },
+        "unmet_obligations": {
+          "type": "array",
+          "maxItems": 0,
+          "items": {
+            "$ref": "#/$defs/gap_v1"
+          }
+        },
+        "preparation_binding": {
+          "$ref": "#/$defs/binding_v2"
+        },
+        "source_request": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/research_request"
+            },
+            {
+              "$ref": "#/$defs/preparation_request_v2"
+            }
+          ]
+        },
+        "source_missing_obligations": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "finalization_mode": {
+          "const": "closed_evidence_selection"
+        },
+        "execution_provenance": {
+          "enum": [
+            "test_double",
+            "provider"
+          ]
+        },
+        "source_provenance": {
+          "enum": [
+            "test_double",
+            "governed_source"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "plan_id",
+        "version",
+        "request_hash",
+        "policy_version",
+        "budget",
+        "root_obligation_ids",
+        "steps",
+        "unmet_obligations",
+        "preparation_binding",
+        "source_request",
+        "source_missing_obligations",
+        "finalization_mode",
+        "execution_provenance",
+        "source_provenance"
+      ]
+    },
+    "closed_receipt_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-closed-receipt/v2"
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "attempt_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "step_id": {
+          "enum": [
+            "load-prepared",
+            "finalize"
+          ]
+        },
+        "request_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "preparation_binding": {
+          "$ref": "#/$defs/binding_v2"
+        },
+        "binding_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "closed_evidence_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_missing_obligations": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/prepared_evidence"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/prepared_finding"
+          }
+        },
+        "usage": {
+          "$ref": "#/$defs/usage_v1"
+        },
+        "execution_provenance": {
+          "enum": [
+            "test_double",
+            "provider"
+          ]
+        },
+        "source_provenance": {
+          "enum": [
+            "test_double",
+            "governed_source"
+          ]
+        },
+        "provider_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "attempt_id",
+        "step_id",
+        "request_hash",
+        "plan_version",
+        "plan_content_hash",
+        "preparation_binding",
+        "binding_hash",
+        "closed_evidence_hash",
+        "source_missing_obligations",
+        "evidence",
+        "findings",
+        "usage",
+        "execution_provenance",
+        "source_provenance",
+        "provider_calls"
+      ]
+    },
+    "prepared_artifact_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-artifact/v2"
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "request_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "answer_state": {
+          "enum": [
+            "full",
+            "partial",
+            "insufficient"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/prepared_finding"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/prepared_evidence"
+          }
+        },
+        "missing_obligations": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "source_missing_obligations": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "model_version": {
+          "$ref": "#/$defs/identifier"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "policy_version": {
+          "const": "r4-evidence-admission/v1"
+        },
+        "validator_version": {
+          "const": "r4-factual-validation/v1"
+        },
+        "preparation_binding": {
+          "$ref": "#/$defs/binding_v2"
+        },
+        "binding_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "closed_evidence_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "finalization_mode": {
+          "const": "closed_evidence_selection"
+        },
+        "execution_provenance": {
+          "enum": [
+            "test_double",
+            "provider"
+          ]
+        },
+        "source_provenance": {
+          "enum": [
+            "test_double",
+            "governed_source"
+          ]
+        },
+        "provider_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "prepared_expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "request_hash",
+        "plan_version",
+        "plan_content_hash",
+        "as_of",
+        "answer_state",
+        "findings",
+        "evidence",
+        "missing_obligations",
+        "source_missing_obligations",
+        "limitations",
+        "model_version",
+        "fixture",
+        "policy_version",
+        "validator_version",
+        "preparation_binding",
+        "binding_hash",
+        "closed_evidence_hash",
+        "finalization_mode",
+        "execution_provenance",
+        "source_provenance",
+        "provider_calls",
+        "prepared_expires_at",
+        "expires_at"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "execution_provenance": {
+                    "const": "test_double"
+                  }
+                },
+                "required": [
+                  "execution_provenance"
+                ]
+              },
+              {
+                "properties": {
+                  "source_provenance": {
+                    "const": "test_double"
+                  }
+                },
+                "required": [
+                  "source_provenance"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "fixture": {
+                "const": true
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "fixture": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_provenance": {
+                "const": "test_double"
+              }
+            },
+            "required": [
+              "execution_provenance"
+            ]
+          },
+          "then": {
+            "properties": {
+              "model_version": {
+                "const": "test-double/closed-evidence-selection/v2"
+              },
+              "provider_calls": {
+                "const": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "provider_calls": {
+                "const": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

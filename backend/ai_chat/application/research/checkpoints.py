@@ -5,15 +5,16 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from ...domain.research_contracts import (
+    _TERMINAL_STATES,
     ResearchBudget,
     ResearchCheckpoint,
     ResearchPlan,
     ResearchRunSnapshot,
-    _TERMINAL_STATES,
     _aware_datetime,
     _fail,
     _require,
 )
+from ...domain.research_prepared_job import ResearchPreparedPlan
 
 
 def validate_checkpoint(
@@ -29,7 +30,11 @@ def validate_checkpoint(
              "invalid_checkpoint", "checkpoint must be ResearchCheckpoint")
     _require(type(run) is ResearchRunSnapshot,
              "invalid_checkpoint", "run must be ResearchRunSnapshot")
-    _require(type(plan) is ResearchPlan, "invalid_checkpoint", "plan must be ResearchPlan")
+    _require(
+        type(plan) in {ResearchPlan, ResearchPreparedPlan},
+        "invalid_checkpoint",
+        "plan must be a known research plan version",
+    )
     _aware_datetime(now, "now", "invalid_checkpoint")
 
     if (
