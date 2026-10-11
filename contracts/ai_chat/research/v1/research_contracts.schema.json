@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aichat.local/contracts/ai_chat/research/v1/research_contracts.schema.json",
+  "title": "AI Chat bounded research foundation contracts",
+  "description": "Wire-shape contracts for the initial R4 request, budget, bounded plan, run snapshot, and checkpoint. Cross-field policy is enforced by the domain/application layer.",
+  "oneOf": [
+    { "$ref": "#/$defs/foundation_bundle" },
+    { "$ref": "#/$defs/research_request" },
+    { "$ref": "#/$defs/research_budget" },
+    { "$ref": "#/$defs/research_plan" },
+    { "$ref": "#/$defs/research_run" },
+    { "$ref": "#/$defs/research_checkpoint" }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+    },
+    "request_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool_calls": { "type": "integer", "minimum": 0 },
+        "search_calls": { "type": "integer", "minimum": 0 },
+        "llm_calls": { "type": "integer", "minimum": 0 },
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["tool_calls", "search_calls", "llm_calls", "input_tokens", "output_tokens"]
+    },
+    "research_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "research-request/v1" },
+        "request_id": { "$ref": "#/$defs/identifier" },
+        "idempotency_key": { "$ref": "#/$defs/identifier" },
+        "question": { "type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S" },
+        "entity_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "as_of": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "period_start": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "period_end": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "answer_kind": { "enum": ["factual_memo", "directional_outlook"] },
+        "horizon_months": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1, "maximum": 24 },
+            { "type": "null" }
+          ]
+        },
+        "locale": { "enum": ["vi", "en", "zh-CN", "zh-TW"] },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["schema_version", "request_id", "idempotency_key", "question", "entity_ids", "as_of", "period_start", "period_end", "answer_kind", "horizon_months", "locale", "timezone"]
+    },
+    "research_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "research-budget/v1" },
+        "policy_version": { "const": "r4-internal-hard-caps/v1" },
+        "max_steps": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "max_tool_calls": { "type": "integer", "minimum": 0, "maximum": 128 },
+        "max_search_calls": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "max_llm_calls": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "max_input_tokens": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "max_output_tokens": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "deadline": { "type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:[Zz]|[+-][0-9]{2}:[0-9]{2})$" },
+        "finalization_llm_calls": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "finalization_input_tokens": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "finalization_output_tokens": { "type": "integer", "minimum": 1, "maximum": 100000 }
+      },
+      "required": ["schema_version", "policy_version", "max_steps", "max_tool_calls", "max_search_calls", "max_llm_calls", "max_input_tokens", "max_output_tokens", "deadline", "finalization_llm_calls", "finalization_input_tokens", "finalization_output_tokens"]
+    },
+    "research_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "step_id": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["retrieve", "synthesize", "verify", "finalize"] },
+        "obligation_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "depends_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "allocation": { "$ref": "#/$defs/usage" }
+      },
+      "required": ["step_id", "kind", "obligation_ids", "depends_on", "allocation"]
+    },
+    "research_gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": { "$ref": "#/$defs/identifier" },
+        "reason_code": { "enum": ["unavailable_source", "unsupported_scope", "source_forbidden", "dependency_error", "insufficient_evidence"] }
+      },
+      "required": ["obligation_id", "reason_code"]
+    },
+    "research_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "research-plan/v1" },
+        "plan_id": { "$ref": "#/$defs/identifier" },
+        "version": { "type": "integer", "minimum": 1 },
+        "request_hash": { "$ref": "#/$defs/request_hash" },
+        "policy_version": { "const": "r4-internal-hard-caps/v1" },
+        "budget": { "$ref": "#/$defs/research_budget" },
+        "root_obligation_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/research_step" }
+        },
+        "unmet_obligations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/research_gap" }
+        }
+      },
+      "required": ["schema_version", "plan_id", "version", "request_hash", "policy_version", "budget", "root_obligation_ids", "steps", "unmet_obligations"]
+    },
+    "research_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "research-run/v1" },
+        "run_id": { "$ref": "#/$defs/identifier" },
+        "request_hash": { "$ref": "#/$defs/request_hash" },
+        "plan_version": { "type": "integer", "minimum": 1 },
+        "state": { "enum": ["accepted", "budget_reserved", "queued", "running", "validating", "publishing", "completed", "failed", "cancelled", "expired"] },
+        "cancellation_epoch": { "type": "integer", "minimum": 0 },
+        "cancel_requested": { "type": "boolean" },
+        "answer_state": {
+          "oneOf": [
+            { "enum": ["full", "partial", "insufficient"] },
+            { "type": "null" }
+          ]
+        }
+      },
+      "required": ["schema_version", "run_id", "request_hash", "plan_version", "state", "cancellation_epoch", "cancel_requested", "answer_state"]
+    },
+    "research_checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "research-checkpoint/v1" },
+        "run_id": { "$ref": "#/$defs/identifier" },
+        "request_hash": { "$ref": "#/$defs/request_hash" },
+        "plan_version": { "type": "integer", "minimum": 1 },
+        "cancellation_epoch": { "type": "integer", "minimum": 0 },
+        "completed_step_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "usage": { "$ref": "#/$defs/usage" }
+      },
+      "required": ["schema_version", "run_id", "request_hash", "plan_version", "cancellation_epoch", "completed_step_ids", "usage"]
+    },
+    "foundation_bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "research-foundation-bundle/v1" },
+        "request": { "$ref": "#/$defs/research_request" },
+        "budget": { "$ref": "#/$defs/research_budget" },
+        "plan": { "$ref": "#/$defs/research_plan" },
+        "run": { "$ref": "#/$defs/research_run" },
+        "checkpoint": { "$ref": "#/$defs/research_checkpoint" }
+      },
+      "required": ["schema_version", "request", "budget", "plan", "run", "checkpoint"]
+    },
+    "invalid_foundation_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stable_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+        "contract_type": { "enum": ["request", "budget", "plan", "run", "checkpoint"] },
+        "payload": {},
+        "schema_valid": { "type": "boolean" },
+        "expected_domain_error": { "enum": ["invalid_shape", "unsupported_version", "invalid_field", "invalid_request", "invalid_budget", "invalid_usage", "invalid_step", "invalid_gap", "invalid_plan", "invalid_run", "invalid_checkpoint", "request_conflict", "deadline_exceeded", "budget_exceeded", "finalization_reserve", "finalization_tools_forbidden", "invalid_transition", "stale_cancellation_epoch", "cancellation_requested", "terminal_run", "checkpoint_mismatch", "checkpoint_dependencies", "checkpoint_unknown_step"] }
+      },
+      "required": ["stable_id", "contract_type", "payload", "schema_valid"],
+      "allOf": [
+        {
+          "if": { "properties": { "schema_valid": { "const": true } }, "required": ["schema_valid"] },
+          "then": { "required": ["expected_domain_error"] }
+        }
+      ]
+    },
+    "invalid_foundation_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": "invalid-foundation-catalog/v1" },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/invalid_foundation_case" }
+        }
+      },
+      "required": ["schema_version", "cases"]
+    }
+  }
+}

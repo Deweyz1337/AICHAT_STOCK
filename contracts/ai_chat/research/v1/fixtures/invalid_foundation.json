@@ -1,0 +1,164 @@
+{
+  "schema_version": "invalid-foundation-catalog/v1",
+  "cases": [
+    {
+      "stable_id": "request_period_after_as_of",
+      "contract_type": "request",
+      "schema_valid": true,
+      "expected_domain_error": "invalid_request",
+      "payload": {
+        "schema_version": "research-request/v1",
+        "request_id": "request-invalid-period",
+        "idempotency_key": "idem-invalid-period",
+        "question": "Summarize the selected period.",
+        "entity_ids": ["VCB"],
+        "as_of": "2026-10-05",
+        "period_start": "2025-01-01",
+        "period_end": "2026-10-06",
+        "answer_kind": "factual_memo",
+        "horizon_months": null,
+        "locale": "vi",
+        "timezone": "Asia/Ho_Chi_Minh"
+      }
+    },
+    {
+      "stable_id": "request_factual_horizon",
+      "contract_type": "request",
+      "schema_valid": true,
+      "expected_domain_error": "invalid_request",
+      "payload": {
+        "schema_version": "research-request/v1",
+        "request_id": "request-invalid-horizon",
+        "idempotency_key": "idem-invalid-horizon",
+        "question": "Summarize the selected period.",
+        "entity_ids": ["VCB"],
+        "as_of": "2026-10-05",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "answer_kind": "factual_memo",
+        "horizon_months": 6,
+        "locale": "vi",
+        "timezone": "Asia/Ho_Chi_Minh"
+      }
+    },
+    {
+      "stable_id": "plan_dependency_cycle",
+      "contract_type": "plan",
+      "schema_valid": true,
+      "expected_domain_error": "invalid_plan",
+      "payload": {
+        "schema_version": "research-plan/v1",
+        "plan_id": "plan-invalid-cycle",
+        "version": 1,
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "policy_version": "r4-internal-hard-caps/v1",
+        "budget": {
+          "schema_version": "research-budget/v1",
+          "policy_version": "r4-internal-hard-caps/v1",
+          "max_steps": 2,
+          "max_tool_calls": 1,
+          "max_search_calls": 0,
+          "max_llm_calls": 1,
+          "max_input_tokens": 256,
+          "max_output_tokens": 128,
+          "deadline": "2026-10-05T23:59:59+07:00",
+          "finalization_llm_calls": 1,
+          "finalization_input_tokens": 64,
+          "finalization_output_tokens": 32
+        },
+        "root_obligation_ids": ["reported-revenue"],
+        "steps": [
+          {
+            "step_id": "retrieve-revenue",
+            "kind": "retrieve",
+            "obligation_ids": ["reported-revenue"],
+            "depends_on": ["finalize-memo"],
+            "allocation": { "tool_calls": 1, "search_calls": 0, "llm_calls": 0, "input_tokens": 0, "output_tokens": 0 }
+          },
+          {
+            "step_id": "finalize-memo",
+            "kind": "finalize",
+            "obligation_ids": ["reported-revenue"],
+            "depends_on": ["retrieve-revenue"],
+            "allocation": { "tool_calls": 0, "search_calls": 0, "llm_calls": 1, "input_tokens": 64, "output_tokens": 32 }
+          }
+        ],
+        "unmet_obligations": []
+      }
+    },
+    {
+      "stable_id": "run_answer_before_completion",
+      "contract_type": "run",
+      "schema_valid": true,
+      "expected_domain_error": "invalid_run",
+      "payload": {
+        "schema_version": "research-run/v1",
+        "run_id": "run-invalid-answer",
+        "request_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "plan_version": 1,
+        "state": "running",
+        "cancellation_epoch": 0,
+        "cancel_requested": false,
+        "answer_state": "partial"
+      }
+    },
+    {
+      "stable_id": "request_unknown_property",
+      "contract_type": "request",
+      "schema_valid": false,
+      "payload": {
+        "schema_version": "research-request/v1",
+        "request_id": "request-unknown-field",
+        "idempotency_key": "idem-unknown-field",
+        "question": "Summarize the selected period.",
+        "entity_ids": ["VCB"],
+        "as_of": "2026-10-05",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "answer_kind": "factual_memo",
+        "horizon_months": null,
+        "locale": "vi",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "unreviewed": true
+      }
+    },
+    {
+      "stable_id": "budget_boolean_count",
+      "contract_type": "budget",
+      "schema_valid": false,
+      "payload": {
+        "schema_version": "research-budget/v1",
+        "policy_version": "r4-internal-hard-caps/v1",
+        "max_steps": true,
+        "max_tool_calls": 1,
+        "max_search_calls": 0,
+        "max_llm_calls": 1,
+        "max_input_tokens": 256,
+        "max_output_tokens": 128,
+        "deadline": "2026-10-05T23:59:59+07:00",
+        "finalization_llm_calls": 1,
+        "finalization_input_tokens": 64,
+        "finalization_output_tokens": 32
+      }
+    },
+    {
+      "stable_id": "request_unsupported_version",
+      "contract_type": "request",
+      "schema_valid": false,
+      "payload": {
+        "schema_version": "research-request/v2",
+        "request_id": "request-wrong-version",
+        "idempotency_key": "idem-wrong-version",
+        "question": "Summarize the selected period.",
+        "entity_ids": ["VCB"],
+        "as_of": "2026-10-05",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "answer_kind": "factual_memo",
+        "horizon_months": null,
+        "locale": "vi",
+        "timezone": "Asia/Ho_Chi_Minh"
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "research-foundation-bundle/v1",
+  "request": {
+    "schema_version": "research-request/v1",
+    "request_id": "request-demo-001",
+    "idempotency_key": "idem-demo-001",
+    "question": "Summarize reported revenue for the selected period.",
+    "entity_ids": ["VCB"],
+    "as_of": "2026-10-05",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "answer_kind": "factual_memo",
+    "horizon_months": null,
+    "locale": "vi",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "budget": {
+    "schema_version": "research-budget/v1",
+    "policy_version": "r4-internal-hard-caps/v1",
+    "max_steps": 2,
+    "max_tool_calls": 1,
+    "max_search_calls": 0,
+    "max_llm_calls": 1,
+    "max_input_tokens": 256,
+    "max_output_tokens": 128,
+    "deadline": "2026-10-05T16:59:59Z",
+    "finalization_llm_calls": 1,
+    "finalization_input_tokens": 64,
+    "finalization_output_tokens": 32
+  },
+  "plan": {
+    "schema_version": "research-plan/v1",
+    "plan_id": "plan-demo-001",
+    "version": 1,
+    "request_hash": "b3fb2dea221b97123b8c40fb65e7105991c02bc846acd209324989d7650ec891",
+    "policy_version": "r4-internal-hard-caps/v1",
+    "budget": {
+      "schema_version": "research-budget/v1",
+      "policy_version": "r4-internal-hard-caps/v1",
+      "max_steps": 2,
+      "max_tool_calls": 1,
+      "max_search_calls": 0,
+      "max_llm_calls": 1,
+      "max_input_tokens": 256,
+      "max_output_tokens": 128,
+      "deadline": "2026-10-05T16:59:59Z",
+      "finalization_llm_calls": 1,
+      "finalization_input_tokens": 64,
+      "finalization_output_tokens": 32
+    },
+    "root_obligation_ids": ["reported-revenue"],
+    "steps": [
+      {
+        "step_id": "retrieve-revenue",
+        "kind": "retrieve",
+        "obligation_ids": ["reported-revenue"],
+        "depends_on": [],
+        "allocation": {
+          "tool_calls": 1,
+          "search_calls": 0,
+          "llm_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      {
+        "step_id": "finalize-memo",
+        "kind": "finalize",
+        "obligation_ids": ["reported-revenue"],
+        "depends_on": ["retrieve-revenue"],
+        "allocation": {
+          "tool_calls": 0,
+          "search_calls": 0,
+          "llm_calls": 1,
+          "input_tokens": 64,
+          "output_tokens": 32
+        }
+      }
+    ],
+    "unmet_obligations": []
+  },
+  "run": {
+    "schema_version": "research-run/v1",
+    "run_id": "run-demo-001",
+    "request_hash": "b3fb2dea221b97123b8c40fb65e7105991c02bc846acd209324989d7650ec891",
+    "plan_version": 1,
+    "state": "accepted",
+    "cancellation_epoch": 0,
+    "cancel_requested": false,
+    "answer_state": null
+  },
+  "checkpoint": {
+    "schema_version": "research-checkpoint/v1",
+    "run_id": "run-demo-001",
+    "request_hash": "b3fb2dea221b97123b8c40fb65e7105991c02bc846acd209324989d7650ec891",
+    "plan_version": 1,
+    "cancellation_epoch": 0,
+    "completed_step_ids": [],
+    "usage": {
+      "tool_calls": 0,
+      "search_calls": 0,
+      "llm_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nghiên cứu R4 — môi trường thử</title>
+  <style>
+    body{font:16px/1.6 system-ui,sans-serif;color:#17302f;background:#f3f6f3;margin:0}
+    main{max-width:800px;margin:48px auto;padding:28px;background:white;border-radius:16px}
+    h1{font-size:28px;margin-top:0}button{padding:10px 18px;border:0;border-radius:8px;background:#245c53;color:white;cursor:pointer;margin-right:8px}
+    button:disabled{opacity:.45;cursor:default}.notice{padding:14px;background:#fff4d8;border-radius:8px}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#status{font-weight:600}a{color:#245c53}
+    section{border-top:1px solid #d8e2dd;margin-top:28px;padding-top:20px}h2{font-size:21px}
+    label{display:block;margin:12px 0}select,input{font:inherit;max-width:100%;padding:8px;border:1px solid #abbdb4;border-radius:6px}
+    fieldset{border:1px solid #d8e2dd;border-radius:8px;margin:12px 0;padding:8px 14px}.objective-option{display:flex;align-items:center;gap:10px}.objective-option input{width:auto}
+    .history{list-style:none;padding:0}.history li{margin:8px 0}.history button{color:#245c53;background:#e9f1ec;text-align:left}
+  </style>
+</head>
+<body data-principal="{{ principal_key }}" data-mode="{% if live_mode %}live{% else %}fixture{% endif %}" data-source-only="{{ source_only_mode|yesno:'true,false' }}"><main>
+  <h1>Nghiên cứu R4</h1>
+  {% if live_mode %}
+  <p class="notice">Nghiên cứu nội bộ từ nguồn SSI năm 2025 đã được kiểm chứng. Báo cáo chỉ trình bày dữ kiện trong phạm vi nguồn được phép; chưa đưa ra nhận định triển vọng.</p>
+  {% if source_only_mode %}
+  <p>Đang xây dựng phần nguồn và quản lý nghiên cứu. Bạn có thể kiểm tra và lưu bộ nguồn; phần tạo báo cáo bằng mô hình đang tạm gác.</p>
+  {% else %}<p>Tạo bản tóm tắt cổ tức đã trả, kèm trích đoạn và vị trí nguồn. Nghiên cứu tiếp tục khi bạn đóng hoặc tải lại trang.</p>{% endif %}
+  {% else %}
+  <p class="notice">Môi trường thử bằng dữ liệu tổng hợp. DEMO và số liệu hiển thị không phải dữ kiện tài chính; báo cáo này không dùng nguồn hoặc mô hình trực tiếp.</p>
+  <p>Tạo báo cáo doanh thu DEMO cho năm 2025. Job tiếp tục khi bạn đóng hoặc tải lại trang.</p>
+  {% endif %}
+  <form id="research-form">{% csrf_token %}<button id="start" disabled>{% if live_mode %}Tạo báo cáo{% else %}Tạo báo cáo thử{% endif %}</button><button type="button" id="cancel" disabled>Yêu cầu hủy</button></form>
+  <p id="status" role="status" aria-live="polite">Đang kiểm tra khả dụng…</p>
+  <p id="job"></p><pre id="report"></pre>
+  <details><summary>Các bước xử lý</summary><ul id="events"></ul></details>
+  {% if live_mode %}
+  <section aria-labelledby="source-heading">
+    <h2 id="source-heading">Chuẩn bị và kiểm tra nguồn</h2>
+    <p>Nguồn hiện được phép, báo cáo hợp nhất năm 2025, đơn vị VND. Chọn tối đa ba mục tiêu dữ kiện. Kiểm tra nguồn không gọi mô hình; phần thiếu bằng chứng sẽ được ghi rõ.</p>
+    <form id="source-form">
+      <fieldset><legend>Mục tiêu cần kiểm tra (chọn từ một đến ba)</legend>
+        {% for objective in objectives %}<label class="objective-option"><input class="source-objective" type="checkbox" value="{{ objective.objective_id }}" data-label="{{ objective.label }}" data-legacy-question="{{ objective.legacy_question }}">{{ objective.label }} <small>({{ objective.period_label }})</small></label>{% endfor %}
+      </fieldset>
+      <label>Ngày giới hạn dữ liệu <input id="source-as-of" type="date" value="{{ default_as_of }}" min="2025-12-31" required></label>
+      <button id="prepare" disabled>Chuẩn bị nguồn</button>
+    </form>
+    <p id="source-status" role="status" aria-live="polite"></p>
+    <div id="source-content"></div>
+    <h3>Bộ nguồn đã lưu</h3><ul id="source-history" class="history"></ul>
+    <button id="source-more" type="button" hidden>Xem bộ nguồn trước đó</button>
+  </section>
+  {% endif %}
+  <section aria-labelledby="history-heading">
+    <h2 id="history-heading">Lịch sử nghiên cứu</h2>
+    <p id="history-status" role="status"></p><ul id="job-history" class="history"></ul>
+    <button id="job-more" type="button" hidden>Xem nghiên cứu trước đó</button>
+    <button id="refresh-history" type="button">Làm mới lịch sử</button>
+  </section>
+  <p><a href="/admin/">Quản lý tài khoản thử</a></p>
+</main>
+<script>
+  const start=document.querySelector('#start'), cancel=document.querySelector('#cancel');
+  const status=document.querySelector('#status'), report=document.querySelector('#report');
+  const live=document.body.dataset.mode==='live';
+  const storageKey='r4-'+document.body.dataset.mode+'-job-'+document.body.dataset.principal;
+  const csrf=document.querySelector('[name=csrfmiddlewaretoken]').value;
+  let jobId=localStorage.getItem(storageKey), timer, sequence=0, generation=0, activePoll=null,reportEnabled=false,preparationEnabled=false;
+  const labels={queued:'Đang chờ',running:'Đang xử lý',validating:'Đang kiểm tra',publishing:'Đang lưu báo cáo',completed:'Đã hoàn tất',failed:'Không hoàn tất',cancelled:'Đã hủy',expired:'Hết thời hạn'};
+  async function api(path, options={}) {
+    const response=await fetch(path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json','X-CSRFToken':csrf,...options.headers}});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error_code||'request_failed');
+    return data;
+  }
+  async function poll() {
+    if(!jobId||activePoll===generation)return;
+    const currentGeneration=generation,currentJob=jobId;
+    activePoll=currentGeneration;
+    try {
+      const data=await api('/api/v2/ai/research-jobs/'+currentJob+'?after='+sequence);
+      if(currentGeneration!==generation||currentJob!==jobId)return;
+      document.querySelector('#job').textContent='Mã nghiên cứu: '+jobId;
+      const terminal=['completed','failed','cancelled','expired'].includes(data.job.state);
+      status.textContent=!terminal&&data.job.cancel_requested?'Đã yêu cầu hủy; đang đối soát.':(labels[data.job.state]||data.job.state);
+      for(const event of data.events) {const row=document.createElement('li');row.textContent=(labels[event.event_type]||event.event_type);document.querySelector('#events').append(row)}
+      sequence=data.sequence;
+      cancel.disabled=terminal||data.job.cancel_requested;
+      if(data.job.state==='completed'&&!data.has_more) {const artifact=await api('/api/v2/ai/research-jobs/'+currentJob+'/artifact');if(currentGeneration===generation)report.textContent=artifact.rendered_text}
+      if(data.has_more)timer=setTimeout(poll,0);else if(!terminal)timer=setTimeout(poll,2000);
+    } catch(error) {if(currentGeneration===generation){status.textContent='Không lấy được trạng thái: '+error.message;timer=setTimeout(poll,5000)}}
+    finally {if(activePoll===currentGeneration)activePoll=null}
+  }
+  document.querySelector('#research-form').addEventListener('submit',async event=>{
+    event.preventDefault();start.disabled=true;clearTimeout(timer);generation++;
+    try {
+      const id=crypto.randomUUID();
+      const data=await api('/api/v2/ai/research-jobs',{method:'POST',body:JSON.stringify({schema_version:'research-request/v1',request_id:id,idempotency_key:id,question:live?'Tóm tắt cổ tức đã trả và trích đoạn nguồn.':'Summarize the reported revenue for the selected period.',entity_ids:[live?'SSI':'DEMO'],as_of:'2026-10-08',period_start:'2025-01-01',period_end:'2025-12-31',answer_kind:'factual_memo',horizon_months:null,locale:'vi',timezone:'Asia/Ho_Chi_Minh'})});
+      jobId=data.job_id;localStorage.setItem(storageKey,jobId);sequence=0;document.querySelector('#events').textContent='';report.textContent='';await poll();
+    } catch(error) {status.textContent='Không tạo được nghiên cứu: '+error.message}
+    finally {start.disabled=!reportEnabled;loadHistory('job',true)}
+  });
+  cancel.addEventListener('click',async()=>{cancel.disabled=true;try{await api('/api/v2/ai/research-jobs/'+jobId+'/cancel',{method:'POST'});await poll()}catch(error){status.textContent=error.message}});
+  const cursors={job:null,source:null},historyBusy={job:false,source:false};
+  async function loadHistory(kind,reset=false){
+    if(historyBusy[kind])return;
+    const list=document.querySelector('#'+kind+'-history'),more=document.querySelector('#'+kind+'-more');
+    if(!list)return;
+    historyBusy[kind]=true;more.disabled=true;
+    if(reset){cursors[kind]=null;list.textContent=''}
+    try{
+      const base=kind==='job'?'research-jobs':'research-preparations';
+      const data=await api('/api/v2/ai/'+base+'?limit=10'+(cursors[kind]?'&before='+encodeURIComponent(cursors[kind]):''));
+      for(const item of data.items){
+        const row=document.createElement('li'),button=document.createElement('button');button.type='button';
+        const sourceState={ready:'Đã có bằng chứng',partial:'Còn thiếu bằng chứng',empty:'Chưa có bằng chứng'};
+        button.textContent=item.question+' — '+(kind==='job'?(labels[item.state]||item.state):((item.expired?'Bộ nguồn hết thời hạn':sourceState[item.source_state])+' · '+item.as_of));
+        button.addEventListener('click',()=>kind==='job'?openJob(item.job_id):openPreparation(item.preparation_id));
+        row.append(button);list.append(row);
+      }
+      cursors[kind]=data.next_cursor;more.hidden=!data.next_cursor;
+      document.querySelector('#history-status').textContent='';
+    }catch(error){document.querySelector('#history-status').textContent='Không lấy được lịch sử: '+error.message}
+    finally{historyBusy[kind]=false;more.disabled=false}
+  }
+  function openJob(id){
+    generation++;clearTimeout(timer);jobId=id;sequence=0;report.textContent='';document.querySelector('#events').textContent='';
+    localStorage.setItem(storageKey,id);poll();
+  }
+  const prepare=document.querySelector('#prepare'),sourceStatus=document.querySelector('#source-status'),sourceContent=document.querySelector('#source-content');
+  const preparationKey='r4-source-'+document.body.dataset.principal,pendingKey=preparationKey+'-pending';
+  let sourceGeneration=0;
+  const sourceLabels={ready:'Đã có bằng chứng cho các phần được yêu cầu.',partial:'Đã lưu bộ nguồn; còn phần thiếu bằng chứng.',empty:'Đã lưu kết quả kiểm tra; chưa có bằng chứng đạt yêu cầu.'};
+  const objectiveInputs=Array.from(document.querySelectorAll('.source-objective'));
+  const objectiveById=Object.fromEntries(objectiveInputs.map(input=>[input.value,{label:input.dataset.label,legacyQuestion:input.dataset.legacyQuestion}]));
+  const objectiveIdsForRequest=request=>Array.isArray(request.objective_ids)?request.objective_ids:(objectiveInputs.filter(input=>input.dataset.legacyQuestion===request.question).map(input=>input.value));
+  const objectiveQuestion=ids=>'Chuẩn bị nguồn cho: '+ids.map(id=>objectiveById[id]?.label).filter(Boolean).join(', ')+'.';
+  function syncObjectiveLimit(){const selected=objectiveInputs.filter(input=>input.checked).length;for(const input of objectiveInputs)input.disabled=selected>=3&&!input.checked}
+  function restoreObjectives(request){const ids=new Set(objectiveIdsForRequest(request));for(const input of objectiveInputs)input.checked=ids.has(input.value);syncObjectiveLimit()}
+  for(const input of objectiveInputs)input.addEventListener('change',syncObjectiveLimit);
+  function showPreparation(data){
+    localStorage.setItem(preparationKey,data.manifest.preparation_id);
+    sourceStatus.textContent=sourceLabels[data.source_state]+' Chưa tạo báo cáo bằng mô hình.';
+    const request=data.manifest.request,objectiveIds=objectiveIdsForRequest(request);
+    restoreObjectives(request);
+    document.querySelector('#source-as-of').value=data.manifest.request.as_of;
+    sourceContent.textContent='';
+    const overview=document.createElement('p');overview.textContent=(request.schema_version==='research-preparation-request/v2'?objectiveQuestion(objectiveIds):request.question)+' · Ngày giới hạn dữ liệu: '+request.as_of+'. Số lần gọi mô hình: 0.';sourceContent.append(overview);
+    const isV2=request.schema_version==='research-preparation-request/v2';
+    const obligationParts=root=>{const [kind,entity,objectiveId]=root.split(':');return {kind,entity,objectiveId}};
+    const entityIds=Array.from(new Set([...(Array.isArray(request.entity_ids)?request.entity_ids:[]),...data.manifest.requirements.map(item=>obligationParts(item.obligation_id).entity).filter(Boolean)])).sort();
+    const coveredRoots=new Set(data.manifest.evidence.map(item=>item.observation.reference.obligation_id)),coverage=document.createElement('div'),coverageHeading=document.createElement('p');coverageHeading.textContent='Trạng thái theo mục tiêu:';coverage.append(coverageHeading);
+    for(const objectiveId of objectiveIds){const roots=data.manifest.requirements.filter(item=>obligationParts(item.obligation_id).objectiveId===objectiveId).map(item=>item.obligation_id);
+      if(isV2){for(const entity of entityIds){const entityRoots=roots.filter(root=>obligationParts(root).entity===entity),count=entityRoots.filter(root=>coveredRoots.has(root)).length;
+        const state=entityRoots.length&&count===entityRoots.length?'Đủ bằng chứng':count?'Có một phần bằng chứng':'Chưa có bằng chứng',row=document.createElement('p');row.textContent=(objectiveById[objectiveId]?.label||'Mục tiêu đã lưu')+' · '+entity+': '+state;coverage.append(row)}}
+      else{const count=roots.filter(root=>coveredRoots.has(root)).length,state=roots.length&&count===roots.length?'Đủ bằng chứng':count?'Có một phần bằng chứng':'Chưa có bằng chứng',row=document.createElement('p');row.textContent=(objectiveById[objectiveId]?.label||'Mục tiêu đã lưu')+': '+state;coverage.append(row)}}
+    sourceContent.append(coverage);
+    for(const evidence of data.manifest.evidence){
+      const observation=evidence.observation,reference=observation.reference;
+      const card=document.createElement('article'),meta=document.createElement('p'),text=document.createElement('pre');
+      const page=reference.locator.match(/\|page=([^|]+)/);
+      meta.textContent=reference.entity_id+' · '+(page?'trang '+page[1]+' · ':'')+'công bố '+reference.known_as_of+' · '+reference.unit+' · hợp nhất';
+      text.textContent=observation.text;card.append(meta);
+      if(observation.value===null){const excerpt=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Xem trích đoạn nguồn';excerpt.append(summary,text);card.append(excerpt)}else card.append(text);
+      const provenance=document.createElement('details'),summary=document.createElement('summary'),origin=document.createElement('pre');
+      summary.textContent='Vị trí và phiên bản nguồn';origin.textContent=reference.locator+'\nPhiên bản: '+reference.source_version+'\nSHA-256: '+reference.source_hash;
+      provenance.append(summary,origin);card.append(provenance);sourceContent.append(card);
+    }
+    if(data.manifest.missing_obligations.length){
+      const missing=document.createElement('div'),heading=document.createElement('p');heading.textContent='Chưa có bằng chứng đạt yêu cầu:';missing.append(heading);
+      for(const objectiveId of objectiveIds){const gaps=data.manifest.missing_obligations.filter(root=>obligationParts(root).objectiveId===objectiveId);if(!gaps.length)continue;
+        if(isV2){for(const entity of entityIds){const entityGaps=gaps.filter(root=>obligationParts(root).entity===entity);if(!entityGaps.length)continue;
+          const kinds=new Set(entityGaps.map(root=>obligationParts(root).kind)),parts=['metric','excerpt'].filter(kind=>kinds.has(kind)).map(kind=>kind==='metric'?'giá trị':'trích đoạn');
+          const row=document.createElement('p');row.textContent=(objectiveById[objectiveId]?.label||'Mục tiêu đã lưu')+' · '+entity+': thiếu '+parts.join(' và ');missing.append(row)}}
+        else{const row=document.createElement('p'),parts=gaps.map(root=>obligationParts(root).kind==='metric'?'giá trị':'trích đoạn');
+          const entity=obligationParts(gaps[0]).entity;row.textContent=(objectiveById[objectiveId]?.label||'Mục tiêu đã lưu')+' · '+entity+': thiếu '+[...new Set(parts)].join(' và ');missing.append(row)}}
+      sourceContent.append(missing)
+    }
+    const limitation=document.createElement('p');limitation.textContent='Bộ nguồn chỉ kiểm tra các ô và trích đoạn được yêu cầu. Chưa có kết luận nghiên cứu hoặc nhận định triển vọng.';sourceContent.append(limitation);
+  }
+  async function openPreparation(id){
+    const current=++sourceGeneration;sourceContent.textContent='';sourceStatus.textContent='Đang kiểm tra lại quyền và nguồn…';
+    try{const data=await api('/api/v2/ai/research-preparations/'+id);if(current===sourceGeneration)showPreparation(data)}
+    catch(error){if(current===sourceGeneration){sourceContent.textContent='';sourceStatus.textContent='Không mở được bộ nguồn: '+error.message}}
+  }
+  if(prepare){
+    document.querySelector('#source-form').addEventListener('submit',async event=>{
+      event.preventDefault();prepare.disabled=true;const current=++sourceGeneration;sourceContent.textContent='';sourceStatus.textContent='Đang kiểm tra nguồn…';
+      try{
+        const selected={objective_ids:objectiveInputs.filter(input=>input.checked).map(input=>input.value),as_of:document.querySelector('#source-as-of').value};
+        if(selected.objective_ids.length<1||selected.objective_ids.length>3)throw new Error('Chọn từ một đến ba mục tiêu.');
+        let pending;try{pending=JSON.parse(localStorage.getItem(pendingKey))}catch{}
+        const pendingIds=pending?objectiveIdsForRequest(pending):[];
+        const pendingMatches=pending&&Array.isArray(pending.entity_ids)&&pending.as_of===selected.as_of&&pending.period_start==='2025-01-01'&&pending.period_end==='2025-12-31'&&JSON.stringify([...pending.entity_ids].sort())==='["SSI"]'&&JSON.stringify([...pendingIds].sort())===JSON.stringify([...selected.objective_ids].sort());
+        if(!pendingMatches){const id=crypto.randomUUID();pending={schema_version:'research-preparation-request/v2',request_id:id,idempotency_key:id,objective_ids:selected.objective_ids,entity_ids:['SSI'],as_of:selected.as_of,period_start:'2025-01-01',period_end:'2025-12-31',locale:'vi',timezone:'Asia/Ho_Chi_Minh'}}
+        localStorage.setItem(pendingKey,JSON.stringify(pending));
+        const data=await api('/api/v2/ai/research-preparations',{method:'POST',body:JSON.stringify(pending)});
+        localStorage.removeItem(pendingKey);if(current===sourceGeneration)showPreparation(data);await loadHistory('source',true);
+      }catch(error){if(current===sourceGeneration)sourceStatus.textContent='Không chuẩn bị được bộ nguồn: '+error.message}
+      finally{prepare.disabled=!preparationEnabled}
+    });
+    document.querySelector('#source-more').addEventListener('click',()=>loadHistory('source'));
+  }
+  document.querySelector('#job-more').addEventListener('click',()=>loadHistory('job'));
+  document.querySelector('#refresh-history').addEventListener('click',()=>{loadHistory('job',true);if(live)loadHistory('source',true)});
+  api('/api/v2/ai/research-capabilities').then(data=>{
+    reportEnabled=data.enabled;start.disabled=!reportEnabled;
+    status.textContent=data.enabled?(live?'Sẵn sàng tạo báo cáo.':'Sẵn sàng tạo báo cáo thử.'):(data.unavailable_reason==='provider_quota_exhausted'?'Mô hình tạm hết hạn mức. Trạng thái nghiên cứu trước đó vẫn được lưu.':data.unavailable_reason==='provider_deferred'?'Đang tạm gác mô hình; có thể tiếp tục chuẩn bị nguồn.':'Nghiên cứu chưa được bật trong môi trường này.');
+    preparationEnabled=Boolean(data.preparation_enabled);if(prepare)prepare.disabled=!preparationEnabled;
+    if(jobId)poll();loadHistory('job',true);
+    if(live){loadHistory('source',true);const last=localStorage.getItem(preparationKey);if(last)openPreparation(last)}
+  }).catch(error=>status.textContent=error.message);
+</script></body></html>

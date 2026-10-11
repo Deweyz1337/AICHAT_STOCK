@@ -1,0 +1,1138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aichat.local/contracts/ai_chat/research/v1/research_evidence.schema.json",
+  "title": "R4 evidence, artifact and job API shapes",
+  "description": "Shape only. Admission, current authorization, support and completion require consumer guards.",
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_kind": {
+          "enum": [
+            "structured",
+            "document",
+            "graph",
+            "fixture"
+          ]
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "\\S"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_kind": {
+          "enum": [
+            "year",
+            "quarter",
+            "ytd",
+            "instant"
+          ]
+        },
+        "known_as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "coverage": {
+          "enum": [
+            "exact",
+            "partial",
+            "none",
+            "error"
+          ]
+        },
+        "missing": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "evidence_id",
+        "obligation_id",
+        "entity_id",
+        "source_id",
+        "source_version",
+        "scope",
+        "unit",
+        "source_kind",
+        "source_hash",
+        "locator",
+        "period_start",
+        "period_end",
+        "period_kind",
+        "known_as_of",
+        "coverage",
+        "missing"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/reference"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "reference",
+        "text",
+        "value"
+      ]
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "principal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "source_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "authorization_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
+        "access": {
+          "type": "boolean"
+        },
+        "process": {
+          "type": "boolean"
+        },
+        "persist": {
+          "type": "boolean"
+        },
+        "raw_display": {
+          "type": "boolean"
+        },
+        "derived_display": {
+          "type": "boolean"
+        },
+        "fixture": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "principal_id",
+        "source_id",
+        "source_version",
+        "source_hash",
+        "authorization_epoch",
+        "policy_epoch",
+        "source_epoch",
+        "valid_until",
+        "published",
+        "revoked",
+        "access",
+        "process",
+        "persist",
+        "raw_display",
+        "derived_display",
+        "fixture"
+      ]
+    },
+    "accepted_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "$ref": "#/$defs/observation"
+        },
+        "grant": {
+          "$ref": "#/$defs/grant"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:[Zz]|[+-]\\d{2}:\\d{2})$"
+        },
+        "policy_version": {
+          "const": "r4-evidence-admission/v1"
+        },
+        "validator_version": {
+          "const": "r4-factual-validation/v1"
+        }
+      },
+      "required": [
+        "observation",
+        "grant",
+        "accepted_at",
+        "policy_version",
+        "validator_version"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "kind": {
+          "enum": [
+            "fact",
+            "inference",
+            "assumption"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 100,
+              "pattern": "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "finding_id",
+        "obligation_id",
+        "kind",
+        "text",
+        "evidence_ids",
+        "value"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-artifact/v1"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "request_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "answer_state": {
+          "enum": [
+            "full",
+            "partial",
+            "insufficient"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/accepted_evidence"
+          }
+        },
+        "missing_obligations": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+          },
+          "uniqueItems": true
+        },
+        "limitations": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "policy_version": {
+          "const": "r4-evidence-admission/v1"
+        },
+        "validator_version": {
+          "const": "r4-factual-validation/v1"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "request_hash",
+        "plan_version",
+        "as_of",
+        "answer_state",
+        "findings",
+        "evidence",
+        "missing_obligations",
+        "limitations",
+        "model_version",
+        "fixture",
+        "policy_version",
+        "validator_version"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "enum": [
+            "accepted",
+            "budget_reserved",
+            "queued",
+            "running",
+            "checkpoint",
+            "validating",
+            "publishing",
+            "completed",
+            "cancel_requested",
+            "cancelled",
+            "failed",
+            "expired",
+            "recovery"
+          ]
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "accepted",
+                "budget_reserved",
+                "queued",
+                "running",
+                "checkpoint",
+                "validating",
+                "publishing",
+                "completed",
+                "cancel_requested",
+                "cancelled",
+                "failed",
+                "expired",
+                "recovery"
+              ]
+            },
+            "step_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+            },
+            "reason_code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+            },
+            "answer_state": {
+              "enum": [
+                "full",
+                "partial",
+                "insufficient"
+              ]
+            },
+            "missing_obligations": {
+              "type": "array",
+              "maxItems": 128,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      },
+      "required": [
+        "sequence",
+        "event_type",
+        "payload"
+      ]
+    },
+    "admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-admission/v1"
+        },
+        "job_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "state": {
+          "enum": [
+            "accepted",
+            "budget_reserved",
+            "queued",
+            "running",
+            "validating",
+            "publishing",
+            "completed",
+            "failed",
+            "cancelled",
+            "expired"
+          ]
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "estimate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "const": "internal_credit"
+            },
+            "reserved_allowance": {
+              "type": "string",
+              "pattern": "^\\d+(?:\\.\\d{1,6})?$"
+            },
+            "eta_seconds": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ]
+            }
+          },
+          "required": [
+            "currency",
+            "reserved_allowance",
+            "eta_seconds"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "job_id",
+        "state",
+        "duplicate",
+        "fixture",
+        "estimate"
+      ]
+    },
+    "research_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-run/v1"
+        },
+        "run_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "request_hash": {
+          "$ref": "#/$defs/request_hash"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "accepted",
+            "budget_reserved",
+            "queued",
+            "running",
+            "validating",
+            "publishing",
+            "completed",
+            "failed",
+            "cancelled",
+            "expired"
+          ]
+        },
+        "cancellation_epoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "answer_state": {
+          "oneOf": [
+            {
+              "enum": [
+                "full",
+                "partial",
+                "insufficient"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "request_hash",
+        "plan_version",
+        "state",
+        "cancellation_epoch",
+        "cancel_requested",
+        "answer_state"
+      ]
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+    },
+    "request_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-status/v1"
+        },
+        "job": {
+          "$ref": "#/$defs/research_run"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error_code": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "latest_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "has_more": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "job",
+        "sequence",
+        "error_code",
+        "events"
+      ]
+    },
+    "research_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-request/v1"
+        },
+        "request_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "idempotency_key": {
+          "$ref": "#/$defs/identifier"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "\\S"
+        },
+        "entity_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "answer_kind": {
+          "enum": [
+            "factual_memo",
+            "directional_outlook"
+          ]
+        },
+        "horizon_months": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "enum": [
+            "vi",
+            "en",
+            "zh-CN",
+            "zh-TW"
+          ]
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "schema_version",
+        "request_id",
+        "idempotency_key",
+        "question",
+        "entity_ids",
+        "as_of",
+        "period_start",
+        "period_end",
+        "answer_kind",
+        "horizon_months",
+        "locale",
+        "timezone"
+      ]
+    },
+    "preparation_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "period_kind": {
+          "enum": [
+            "year",
+            "quarter",
+            "ytd",
+            "instant"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^\\S(?:[\\s\\S]{0,126}\\S)?$"
+        },
+        "require_exact": {
+          "const": true
+        }
+      },
+      "required": [
+        "obligation_id",
+        "entity_id",
+        "period_start",
+        "period_end",
+        "period_kind",
+        "scope",
+        "unit",
+        "require_exact"
+      ]
+    },
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-preparation/v1"
+        },
+        "preparation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "request": {
+          "$ref": "#/$defs/research_request"
+        },
+        "request_hash": {
+          "$ref": "#/$defs/request_hash"
+        },
+        "source_policy_hash": {
+          "$ref": "#/$defs/request_hash"
+        },
+        "prepared_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "requirements": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/preparation_requirement"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/accepted_evidence"
+          }
+        },
+        "missing_obligations": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "preparation_id",
+        "request",
+        "request_hash",
+        "source_policy_hash",
+        "prepared_at",
+        "expires_at",
+        "requirements",
+        "evidence",
+        "missing_obligations"
+      ]
+    },
+    "preparation_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-preparation-response/v1"
+        },
+        "manifest": {
+          "$ref": "#/$defs/preparation"
+        },
+        "content_hash": {
+          "$ref": "#/$defs/request_hash"
+        },
+        "source_state": {
+          "enum": [
+            "ready",
+            "partial",
+            "empty"
+          ]
+        },
+        "duplicate": {
+          "type": "boolean"
+        },
+        "model_calls": {
+          "const": 0
+        },
+        "rendered_text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "manifest",
+        "content_hash",
+        "source_state",
+        "duplicate",
+        "model_calls",
+        "rendered_text"
+      ]
+    },
+    "job_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-job-history/v1"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "job_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "state": {
+                "enum": [
+                  "accepted",
+                  "budget_reserved",
+                  "queued",
+                  "running",
+                  "validating",
+                  "publishing",
+                  "completed",
+                  "failed",
+                  "cancelled",
+                  "expired"
+                ]
+              },
+              "answer_state": {
+                "oneOf": [
+                  {
+                    "enum": [
+                      "full",
+                      "partial",
+                      "insufficient"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "error_code": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "question": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "job_id",
+              "created_at",
+              "state",
+              "answer_state",
+              "error_code",
+              "question"
+            ]
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "uuid"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor"
+      ]
+    },
+    "preparation_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "research-preparation-history/v1"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "preparation_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "as_of": {
+                "type": "string",
+                "format": "date"
+              },
+              "source_state": {
+                "enum": [
+                  "ready",
+                  "partial",
+                  "empty"
+                ]
+              },
+              "prepared_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expired": {
+                "type": "boolean"
+              },
+              "question": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "preparation_id",
+              "as_of",
+              "source_state",
+              "prepared_at",
+              "expired",
+              "question"
+            ]
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "uuid"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "items",
+        "next_cursor"
+      ]
+    }
+  }
+}
