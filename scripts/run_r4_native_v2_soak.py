@@ -63,6 +63,11 @@ MAX_UNKNOWN_HOLD_CASES = 32
 MAX_OUTPUT_BYTES = 1024 ** 3
 MAX_POST_CAP_EVIDENCE_GROWTH_BYTES = 16 * 1024 ** 2
 MAX_TERMINAL_PROOF_BYTES = 512 * 1024
+PROGRESS_REPLACE_RETRY_WINERRORS = frozenset({5, 32, 33})
+PROGRESS_REPLACE_MAX_ATTEMPTS = 12
+PROGRESS_REPLACE_RETRY_WINDOW_SECONDS = 1.0
+PROGRESS_REPLACE_RETRY_BASE_SECONDS = 0.01
+PROGRESS_REPLACE_RETRY_MAX_SECONDS = 0.1
 MAX_PROCESS_WORKING_SET_BYTES = 3 * 1024 ** 3
 STARTUP_MIN_AVAILABLE_BYTES = 1024 ** 3
 TIER32_MIN_AVAILABLE_BYTES = 1024 ** 3
@@ -883,8 +888,8 @@ def _append_jsonl(path: Path, value: dict) -> None:
 
 
 def _atomic_progress(path: Path, value: dict) -> None:
-    parent = SAFE_HELPERS._checked_path(path.parent, ROOT)
     reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+    parent = SAFE_HELPERS._checked_path(path.parent, ROOT)
     parent_info = parent.lstat()
     if (not stat.S_ISDIR(parent_info.st_mode)
             or stat.S_ISLNK(parent_info.st_mode)
@@ -892,11 +897,19 @@ def _atomic_progress(path: Path, value: dict) -> None:
         raise SoakError("mutable progress parent is not an existing ordinary directory")
     checked = SAFE_HELPERS._checked_path(path, parent, allow_missing_final=True)
     try:
-        target_info = checked.lstat()
+        initial_target_info = checked.lstat()
     except FileNotFoundError:
-        target_info = None
-    if target_info is not None and not stat.S_ISREG(target_info.st_mode):
-        raise SoakError("mutable progress target must be a regular file when it already exists")
+        initial_target_info = None
+    if initial_target_info is not None and (
+        not stat.S_ISREG(initial_target_info.st_mode)
+        or stat.S_ISLNK(initial_target_info.st_mode)
+        or getattr(initial_target_info, "st_file_attributes", 0) & reparse_flag
+    ):
+        raise SoakError("mutable progress target must be a regular file and not a reparse point when it exists")
+    target_identity = (
+        None if initial_target_info is None
+        else (initial_target_info.st_dev, initial_target_info.st_ino)
+    )
     temp = SAFE_HELPERS._checked_path(
         parent / f".{checked.name}.{os.getpid()}.tmp", parent, allow_missing_final=True,
     )
@@ -906,25 +919,85 @@ def _atomic_progress(path: Path, value: dict) -> None:
         pass
     else:
         raise SoakError("mutable progress temporary path unexpectedly exists")
+    encoded = _json_bytes(value, pretty=True)
     with temp.open("xb") as stream:
-        stream.write(_json_bytes(value, pretty=True))
+        stream.write(encoded)
         stream.flush()
         os.fsync(stream.fileno())
-    parent = SAFE_HELPERS._checked_path(parent, ROOT)
-    parent_info = parent.lstat()
-    if (not stat.S_ISDIR(parent_info.st_mode)
-            or stat.S_ISLNK(parent_info.st_mode)
-            or getattr(parent_info, "st_file_attributes", 0) & reparse_flag):
-        raise SoakError("mutable progress parent changed before atomic replacement")
-    checked = SAFE_HELPERS._checked_path(checked, parent, allow_missing_final=True)
-    try:
-        target_info = checked.lstat()
-    except FileNotFoundError:
-        target_info = None
-    if target_info is not None and not stat.S_ISREG(target_info.st_mode):
-        raise SoakError("mutable progress target changed to a non-regular path before replacement")
-    temp = SAFE_HELPERS._checked_path(temp, parent)
-    os.replace(temp, checked)
+    initial_temp_info = temp.lstat()
+    temp_identity = (initial_temp_info.st_dev, initial_temp_info.st_ino)
+
+    def revalidate_replacement_paths() -> tuple[Path, Path]:
+        checked_parent = SAFE_HELPERS._checked_path(path.parent, ROOT)
+        current_parent_info = checked_parent.lstat()
+        if (not stat.S_ISDIR(current_parent_info.st_mode)
+                or stat.S_ISLNK(current_parent_info.st_mode)
+                or getattr(current_parent_info, "st_file_attributes", 0) & reparse_flag):
+            raise SoakError("mutable progress parent changed before atomic replacement")
+        if (current_parent_info.st_dev, current_parent_info.st_ino) != (
+            parent_info.st_dev, parent_info.st_ino,
+        ):
+            raise SoakError("mutable progress parent identity changed before atomic replacement")
+        checked_target = SAFE_HELPERS._checked_path(path, checked_parent, allow_missing_final=True)
+        try:
+            current_target_info = checked_target.lstat()
+        except FileNotFoundError:
+            current_target_info = None
+        if current_target_info is not None and (
+            not stat.S_ISREG(current_target_info.st_mode)
+            or stat.S_ISLNK(current_target_info.st_mode)
+            or getattr(current_target_info, "st_file_attributes", 0) & reparse_flag
+        ):
+            raise SoakError("mutable progress target changed to a non-regular path before replacement")
+        current_target_identity = (
+            None if current_target_info is None
+            else (current_target_info.st_dev, current_target_info.st_ino)
+        )
+        if current_target_identity != target_identity:
+            raise SoakError("mutable progress target identity changed before atomic replacement")
+        checked_temp = SAFE_HELPERS._checked_path(temp, checked_parent)
+        current_temp_info = checked_temp.lstat()
+        if (not stat.S_ISREG(current_temp_info.st_mode)
+                or stat.S_ISLNK(current_temp_info.st_mode)
+                or getattr(current_temp_info, "st_file_attributes", 0) & reparse_flag):
+            raise SoakError("mutable progress temporary path changed to a non-regular file")
+        if (current_temp_info.st_dev, current_temp_info.st_ino) != temp_identity:
+            raise SoakError("mutable progress temporary file identity changed before replacement")
+        if current_temp_info.st_size != len(encoded) or checked_temp.read_bytes() != encoded:
+            raise SoakError("mutable progress temporary bytes changed before replacement")
+        return checked_target, checked_temp
+
+    retry_deadline = time.monotonic() + PROGRESS_REPLACE_RETRY_WINDOW_SECONDS
+    attempts = 0
+    last_retryable_error: PermissionError | None = None
+    last_retryable_traceback = None
+    while True:
+        if last_retryable_error is not None and time.monotonic() >= retry_deadline:
+            raise last_retryable_error.with_traceback(last_retryable_traceback)
+        checked, temp = revalidate_replacement_paths()
+        if last_retryable_error is not None and time.monotonic() >= retry_deadline:
+            raise last_retryable_error.with_traceback(last_retryable_traceback)
+        attempts += 1
+        try:
+            os.replace(temp, checked)
+            break
+        except PermissionError as exc:
+            if (os.name != "nt"
+                    or getattr(exc, "winerror", None) not in PROGRESS_REPLACE_RETRY_WINERRORS):
+                raise
+            last_retryable_error = exc
+            last_retryable_traceback = exc.__traceback__
+            if attempts >= PROGRESS_REPLACE_MAX_ATTEMPTS:
+                raise
+            remaining = retry_deadline - time.monotonic()
+            if remaining <= 0:
+                raise
+            delay = min(
+                PROGRESS_REPLACE_RETRY_MAX_SECONDS,
+                PROGRESS_REPLACE_RETRY_BASE_SECONDS * (2 ** min(attempts - 1, 4)),
+                remaining,
+            )
+            time.sleep(delay)
     if os.name == "nt":
         # Directory fsync is unavailable on the supported Windows runtime.
         return

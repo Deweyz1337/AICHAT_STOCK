@@ -10,6 +10,7 @@ from __future__ import annotations
 # safe independent bounded cases can continue; broad catches are deliberate.
 # ruff: noqa: BLE001
 import builtins
+import ctypes
 import hashlib
 import importlib.util
 import inspect
@@ -3643,6 +3644,266 @@ class P5HarnessPureContracts(unittest.TestCase):
             with self.assertRaises(supervisor.SAFE_HELPERS.RunnerError):
                 supervisor._atomic_progress(foreign_parent / "progress.json", {"phase": "blocked"})
             self.assertFalse(foreign_parent.exists())
+
+    def test_atomic_progress_retries_real_windows_reader_without_delete_share(self):
+        if os.name != "nt":
+            self.skipTest("requires Windows file-sharing semantics")
+        supervisor = self.load_supervisor_module()
+        root = Path(__file__).resolve().parents[2]
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateFileW.argtypes = [
+            ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p,
+            ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p,
+        ]
+        kernel32.CreateFileW.restype = ctypes.c_void_p
+        kernel32.GetFileSizeEx.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_longlong)]
+        kernel32.GetFileSizeEx.restype = ctypes.c_int
+        kernel32.ReadFile.argtypes = [
+            ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32,
+            ctypes.POINTER(ctypes.c_uint32), ctypes.c_void_p,
+        ]
+        kernel32.ReadFile.restype = ctypes.c_int
+        kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+        kernel32.CloseHandle.restype = ctypes.c_int
+
+        with tempfile.TemporaryDirectory(
+            prefix="p5-progress-share-lock-", dir=root / "output",
+        ) as temporary:
+            parent = Path(temporary)
+            target = parent / "progress.json"
+            initial = {"phase": "old-complete", "sequence": 1}
+            replacement = {"phase": "new-complete", "sequence": 2, "payload": [1, 2, 3]}
+            supervisor._atomic_progress(target, initial)
+            raw_handle = kernel32.CreateFileW(
+                str(target),
+                0x80000000,  # GENERIC_READ
+                0x00000001 | 0x00000002,  # FILE_SHARE_READ | FILE_SHARE_WRITE; deliberately no DELETE
+                None,
+                3,  # OPEN_EXISTING
+                0x00000080,  # FILE_ATTRIBUTE_NORMAL
+                None,
+            )
+            invalid_handle = ctypes.c_void_p(-1).value
+            if raw_handle is None or int(raw_handle) == invalid_handle:
+                raise ctypes.WinError(ctypes.get_last_error())
+            handle = ctypes.c_void_p(raw_handle)
+
+            size = ctypes.c_longlong()
+            if not kernel32.GetFileSizeEx(handle, ctypes.byref(size)):
+                error = ctypes.WinError(ctypes.get_last_error())
+                kernel32.CloseHandle(handle)
+                raise error
+            old_buffer = ctypes.create_string_buffer(size.value)
+            bytes_read = ctypes.c_uint32()
+            if not kernel32.ReadFile(
+                handle, old_buffer, size.value, ctypes.byref(bytes_read), None,
+            ):
+                error = ctypes.WinError(ctypes.get_last_error())
+                kernel32.CloseHandle(handle)
+                raise error
+            self.assertEqual(
+                json.loads(old_buffer.raw[:bytes_read.value].decode("utf-8")), initial,
+            )
+
+            observed_denials = []
+            first_denial = threading.Event()
+            outcome = {}
+            real_replace = supervisor.os.replace
+
+            def observe_replace(source, destination):
+                try:
+                    return real_replace(source, destination)
+                except PermissionError as exc:
+                    if getattr(exc, "winerror", None) in {5, 32, 33}:
+                        observed_denials.append(exc.winerror)
+                        first_denial.set()
+                    raise
+
+            def write_progress():
+                try:
+                    supervisor._atomic_progress(target, replacement)
+                except Exception as exc:
+                    outcome["error"] = exc
+                else:
+                    outcome["status"] = "complete"
+
+            worker = threading.Thread(target=write_progress, name="p5-progress-replace-retry", daemon=True)
+            try:
+                with patch.object(supervisor.os, "replace", side_effect=observe_replace):
+                    worker.start()
+                    try:
+                        self.assertTrue(first_denial.wait(timeout=3.0))
+                        self.assertTrue(worker.is_alive())
+                        self.assertEqual(
+                            json.loads(target.read_text(encoding="utf-8")), initial,
+                            "the old target remains readable and complete while delete sharing is denied",
+                        )
+                    finally:
+                        if not kernel32.CloseHandle(handle):
+                            raise ctypes.WinError(ctypes.get_last_error())
+                        handle = None
+                        worker.join(timeout=4.0)
+            finally:
+                if handle is not None:
+                    kernel32.CloseHandle(handle)
+                if worker.is_alive():
+                    worker.join(timeout=4.0)
+
+            self.assertFalse(worker.is_alive(), "progress writer must finish within the bounded retry window")
+            self.assertEqual(outcome, {"status": "complete"})
+            self.assertTrue(observed_denials, "the test must observe a real Windows replace denial")
+            self.assertTrue(set(observed_denials) <= {5, 32, 33})
+            self.assertEqual(
+                json.loads(target.read_text(encoding="utf-8")), replacement,
+                "the replacement must be complete JSON after the reader releases its handle",
+            )
+            self.assertEqual(list(parent.iterdir()), [target])
+
+    def test_atomic_progress_retry_exhaustion_and_nonretryable_errors_preserve_evidence(self):
+        if os.name != "nt":
+            self.skipTest("retry classification is Windows-specific")
+        supervisor = self.load_supervisor_module()
+        root = Path(__file__).resolve().parents[2]
+
+        def make_sharing_error():
+            error = PermissionError(13, "injected Windows sharing violation")
+            error.winerror = 32
+            return error
+
+        with tempfile.TemporaryDirectory(prefix="p5-progress-exhaustion-", dir=root / "output") as temporary:
+            parent = Path(temporary)
+            target = parent / "progress.json"
+            initial = {"phase": "old", "sequence": 1}
+            replacement = {"phase": "new", "sequence": 2}
+            supervisor._atomic_progress(target, initial)
+            old_bytes = target.read_bytes()
+            expected_temp_bytes = supervisor._json_bytes(replacement, pretty=True)
+            errors = []
+            calls = []
+
+            def always_denied(_source, _destination):
+                calls.append(1)
+                error = make_sharing_error()
+                errors.append(error)
+                raise error
+
+            started = time.monotonic()
+            with (patch.object(supervisor.os, "replace", side_effect=always_denied),
+                  patch.object(supervisor, "PROGRESS_REPLACE_MAX_ATTEMPTS", 3),
+                  patch.object(supervisor, "PROGRESS_REPLACE_RETRY_WINDOW_SECONDS", 0.5),
+                  patch.object(supervisor, "PROGRESS_REPLACE_RETRY_BASE_SECONDS", 0.001),
+                  patch.object(supervisor, "PROGRESS_REPLACE_RETRY_MAX_SECONDS", 0.002),
+                  self.assertRaises(PermissionError) as caught):
+                supervisor._atomic_progress(target, replacement)
+            elapsed = time.monotonic() - started
+            self.assertIs(caught.exception, errors[-1])
+            self.assertEqual(len(calls), 3, "attempt exhaustion must have a strict upper bound")
+            self.assertLess(elapsed, 0.5)
+            self.assertEqual(target.read_bytes(), old_bytes)
+            temporary_files = list(parent.glob(".progress.json.*.tmp"))
+            self.assertEqual(len(temporary_files), 1)
+            self.assertEqual(temporary_files[0].read_bytes(), expected_temp_bytes)
+
+            time_window_dir = parent / "time-window"
+            time_window_dir.mkdir()
+            time_window_target = time_window_dir / "progress.json"
+            supervisor._atomic_progress(time_window_target, initial)
+            time_window_old_bytes = time_window_target.read_bytes()
+            time_window_calls = []
+            time_window_errors = []
+
+            def denied_until_time_window(_source, _destination):
+                time_window_calls.append(1)
+                error = make_sharing_error()
+                time_window_errors.append(error)
+                raise error
+
+            time_window_started = time.monotonic()
+            with (patch.object(supervisor.os, "replace", side_effect=denied_until_time_window),
+                  patch.object(supervisor, "PROGRESS_REPLACE_MAX_ATTEMPTS", 50),
+                  patch.object(supervisor, "PROGRESS_REPLACE_RETRY_WINDOW_SECONDS", 0.025),
+                  patch.object(supervisor, "PROGRESS_REPLACE_RETRY_BASE_SECONDS", 0.01),
+                  patch.object(supervisor, "PROGRESS_REPLACE_RETRY_MAX_SECONDS", 0.01),
+                  self.assertRaises(PermissionError) as time_window_caught):
+                supervisor._atomic_progress(time_window_target, replacement)
+            time_window_elapsed = time.monotonic() - time_window_started
+            self.assertIs(time_window_caught.exception, time_window_errors[-1])
+            self.assertGreaterEqual(len(time_window_calls), 1)
+            self.assertLess(len(time_window_calls), 50, "monotonic retry deadline must cap repeated attempts")
+            self.assertLess(time_window_elapsed, 0.5)
+            self.assertEqual(time_window_target.read_bytes(), time_window_old_bytes)
+            time_window_temp = list(time_window_dir.glob(".progress.json.*.tmp"))
+            self.assertEqual(len(time_window_temp), 1)
+            self.assertEqual(time_window_temp[0].read_bytes(), expected_temp_bytes)
+
+            permanent_dir = parent / "permanent"
+            permanent_dir.mkdir()
+            permanent_target = permanent_dir / "progress.json"
+            supervisor._atomic_progress(permanent_target, initial)
+            permanent_old_bytes = permanent_target.read_bytes()
+            nonretryable = PermissionError(13, "injected nonretryable denial without WinError")
+            permanent_calls = []
+
+            def deny_without_winerror(_source, _destination):
+                permanent_calls.append(1)
+                raise nonretryable
+
+            with (patch.object(supervisor.os, "replace", side_effect=deny_without_winerror),
+                  self.assertRaises(PermissionError) as permanent_caught):
+                supervisor._atomic_progress(permanent_target, replacement)
+            self.assertIs(permanent_caught.exception, nonretryable)
+            self.assertEqual(permanent_calls, [1], "non-WinError or unclassified denials are not retried")
+            self.assertEqual(permanent_target.read_bytes(), permanent_old_bytes)
+            permanent_temp = list(permanent_dir.glob(".progress.json.*.tmp"))
+            self.assertEqual(len(permanent_temp), 1)
+            self.assertEqual(permanent_temp[0].read_bytes(), expected_temp_bytes)
+
+    def test_atomic_progress_revalidates_target_after_transient_replace_denial(self):
+        if os.name != "nt":
+            self.skipTest("retry classification is Windows-specific")
+        supervisor = self.load_supervisor_module()
+        root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(prefix="p5-progress-path-change-", dir=root / "output") as temporary:
+            parent = Path(temporary)
+            target = parent / "progress.json"
+            initial = {"phase": "old", "sequence": 1}
+            replacement = {"phase": "new", "sequence": 2}
+            sidecar = parent / "safe-target.txt"
+            sidecar.write_text("read-only reparse target", encoding="utf-8")
+            supervisor._atomic_progress(target, initial)
+            calls = []
+            mutation = {}
+
+            def change_target_after_denial(source, destination):
+                calls.append((source, destination))
+                target.unlink()
+                try:
+                    os.symlink(sidecar, target, target_is_directory=False)
+                    mutation["kind"] = "symlink"
+                except OSError:
+                    target.mkdir()
+                    mutation["kind"] = "directory"
+                error = PermissionError(13, "injected Windows sharing violation")
+                error.winerror = 32
+                raise error
+
+            expected_guard_errors = (supervisor.SoakError, supervisor.SAFE_HELPERS.RunnerError)
+            with (patch.object(supervisor.os, "replace", side_effect=change_target_after_denial),
+                  self.assertRaises(expected_guard_errors)):
+                supervisor._atomic_progress(target, replacement)
+            self.assertEqual(len(calls), 1, "revalidation must block a second replace call")
+            if mutation["kind"] == "symlink":
+                self.assertTrue(target.is_symlink(), "available Windows symlink must be rejected as a reparse path")
+            else:
+                self.assertTrue(target.is_dir(), "directory substitution must be rejected before retry")
+            print(f"P5_PROGRESS_RETRY_PATH_MUTATION_WITNESS={mutation['kind']}")
+            temporary_files = list(parent.glob(".progress.json.*.tmp"))
+            self.assertEqual(len(temporary_files), 1)
+            self.assertEqual(
+                temporary_files[0].read_bytes(),
+                supervisor._json_bytes(replacement, pretty=True),
+                "path-guard failure retains the complete fsynced temp for diagnosis",
+            )
 
     def test_post_start_exception_still_attempts_every_safe_cleanup_step(self):
         supervisor_module = self.load_supervisor_module()
