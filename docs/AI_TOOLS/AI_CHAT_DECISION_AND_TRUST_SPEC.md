@@ -1,5 +1,7 @@
 # AI Chat Production Decision & Trust Architecture
 
+> R4 scope amendment, 13/10/2026: [Complex Chat](refactor/R4_COMPLEX_CHAT_PLAN_20261013.md) publishes its answer into the same Chat turn; it creates no independent report product. Source, authorization, publication and budget invariants in this specification remain required. The [new execution contract](refactor/R4_COMPLEX_CHAT_CONTRACT.md) keeps model composition separate from R1–R3 source access and requires fresh rights checks for publication, detail, history and follow-up context.
+
 **Trạng thái:** Normative architecture specification<br>
 **Phiên bản:** 1.0<br>
 **Ngày:** 2026-07-16<br>

@@ -55,6 +55,10 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
     except (ChatTurn.DoesNotExist, ValueError):
         return {"turn_id": str(turn_id), "status": "not_found"}
 
+    if turn.capability == "complex_question_answer":
+        from ai_chat.complex_chat_integration import execute_complex_turn
+        return execute_complex_turn(str(turn.id))
+
     terminal = {
         ChatTurn.Status.COMPLETED,
         ChatTurn.Status.FAILED,
@@ -145,6 +149,10 @@ def execute_chat_turn_task(self, turn_id: str) -> dict[str, str]:
 
 
 def enqueue_chat_turn(turn_id: str) -> None:
+    if ChatTurn.objects.filter(pk=turn_id, capability="complex_question_answer").exists():
+        from ai_chat.complex_chat_tasks import enqueue_complex_chat_turn
+        enqueue_complex_chat_turn(turn_id)
+        return
     execute_chat_turn_task.apply_async(
         args=(str(turn_id),),
         queue=getattr(settings, "AI_CHAT_CELERY_QUEUE", None),

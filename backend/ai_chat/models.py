@@ -87,6 +87,42 @@ class ChatEvent(models.Model):
         ordering = ["sequence"]
 
 
+class ComplexChatRun(models.Model):
+    """Fenced execution for one ordinary Chat answer, without a report product."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    turn = models.OneToOneField(ChatTurn, on_delete=models.CASCADE, related_name="complex_run")
+    request_hash = models.CharField(max_length=64)
+    policy_version = models.CharField(max_length=64, default="complex-chat/v1")
+    state = models.CharField(max_length=24, default="queued", db_index=True)
+    lease_epoch = models.PositiveBigIntegerField(default=0)
+    lease_until = models.DateTimeField(null=True, blank=True)
+    cancellation_epoch = models.PositiveBigIntegerField(default=0)
+    queue_deadline = models.DateTimeField()
+    execution_deadline = models.DateTimeField(null=True, blank=True)
+    model_dispatched = models.BooleanField(default=False)
+    source_calls = models.PositiveIntegerField(default=0)
+    model_usage = models.JSONField(default=dict, blank=True)
+    cost_status = models.CharField(max_length=16, default="not_sent")
+    answer_hash = models.CharField(max_length=64, blank=True, default="")
+    error_code = models.CharField(max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "ai_chat_complex_runs_v1"
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(state__in=["queued", "running", "completed", "failed", "cancelled", "expired"]),
+                name="ai_chat_complex_valid_state",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(cost_status__in=["not_sent", "unknown", "confirmed"]),
+                name="ai_chat_complex_valid_cost",
+            ),
+        ]
+
+
 class ChatEvidence(models.Model):
     """Evidence receipts admitted to a turn before publication."""
 

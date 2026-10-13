@@ -1,5 +1,7 @@
 # BIG REFACTOR
 
+> R4 amendment, 13/10/2026: the user-approved [Complex Chat plan](refactor/R4_COMPLEX_CHAT_PLAN_20261013.md) replaces the R4 standalone-report product direction. R4 answers complex questions inside one `ChatTurn`, uses R1–R3 source ports when needed, and has at most one composition call. Its [implementation contract](refactor/R4_COMPLEX_CHAT_CONTRACT.md) governs the new default-off branch. Existing current-news, directional, release and real-provider gates remain separate; mock tests do not grant production acceptance.
+
 > Kế hoạch chuẩn bị cho việc refactor lớn AI Chatbot trong TRADINGWEB.
 >
 > Trạng thái: `FINAL TARGET SPEC v1.1 / READY FOR PHASE 0`

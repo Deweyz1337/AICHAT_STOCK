@@ -15,6 +15,7 @@
     "answer": {"type": ["object", "null"]},
     "error": {"type": ["object", "null"]},
     "evidence": {"type": "array", "items": {"type": "object"}},
-    "events_url": {"type": "string"}
+    "events_url": {"type": "string"},
+    "complex_revalidate_at": {"type": "string", "format": "date-time"}
   }
 }

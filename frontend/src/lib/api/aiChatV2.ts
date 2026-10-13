@@ -197,6 +197,7 @@ export interface ChatV2Turn {
     error: { code: string; message?: string } | null
     evidence: ChatV2Evidence[]
     events_url: string
+    complex_revalidate_at?: string
 }
 
 export interface ChatV2Conversation {
@@ -520,11 +521,13 @@ export async function waitForChatV2Turn(
     const maxReconnectAttempts = Math.max(0, options.maxReconnectAttempts ?? retryDelays.length)
     let cursor = Math.max(0, options.after || 0)
     let reconnectAttempts = 0
+    let complexPending = false
+    let pendingPolls = 0
 
     while (true) {
         throwIfAborted(options.signal)
         try {
-            await streamChatV2Events(turnId, {
+            if (!complexPending) await streamChatV2Events(turnId, {
                 signal: options.signal,
                 locale: options.locale,
                 after: cursor,
@@ -535,11 +538,16 @@ export async function waitForChatV2Turn(
             })
             const turn = await getChatV2Turn(turnId, options.signal)
             if (isTerminalTurn(turn)) return turn
+            complexPending = turn.capability_id === 'complex_question_answer'
+            if (complexPending) {
+                options.onEvent?.({ sequence: turn.sequence, event: 'meta',
+                    data: { capability_id: turn.capability_id, phase: turn.status === 'queued' ? 'queued' : 'processing' } })
+            }
             reconnectAttempts = 0
             // A clean SSE window can end because the server applied its
             // maximum stream duration, not because the turn completed.  Poll
             // with a small delay so reconnects do not spin in a tight loop.
-            await waitForRetry(250, options.signal)
+            await waitForRetry(complexPending ? Math.min(5000, 500 * 2 ** pendingPolls++) : 250, options.signal)
         } catch (cause) {
             if (isAbortError(cause) || options.signal?.aborted) throw cause
 

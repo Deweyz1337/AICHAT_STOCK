@@ -76,6 +76,8 @@ async def _auth_context(request: HttpRequest) -> AuthorizationContext:
     # the same Bearer contract; an invalid Bearer token fails closed rather
     # than silently becoming a guest/free request.
     authorization = request.headers.get("Authorization", "")
+    if authorization and not authorization.lower().startswith("bearer "):
+        raise PermissionError("UNAUTHENTICATED")
     if authorization.lower().startswith("bearer "):
         try:
             bearer_user = await sync_to_async(_jwt_user, thread_sensitive=True)(request)
@@ -160,7 +162,7 @@ async def capabilities_view(request: HttpRequest) -> JsonResponse:
     response = JsonResponse(
         {
             "version": "capability_catalog.v1",
-            "capabilities": _runtime_catalog(auth.service_plan if auth else None),
+            "capabilities": _runtime_catalog(auth.service_plan if auth else None, principal_id=auth.principal_id if auth else None),
         }
     )
     if not request.get_signed_cookie(_CHAT_BINDING_COOKIE, salt=_CHAT_BINDING_SALT, default=None):
@@ -289,7 +291,9 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
                 and descriptor.status == "gated"
                 and getattr(settings, "AI_CHAT_R3_RELATIONSHIP_ENABLED", False)
             )
-            if descriptor.status != "enabled" and not gated_document_enabled and not gated_graph_enabled:
+            from ai_chat.complex_chat_integration import complex_chat_enabled
+            gated_complex_enabled = descriptor.capability_id == "complex_question_answer" and complex_chat_enabled()
+            if descriptor.status != "enabled" and not gated_document_enabled and not gated_graph_enabled and not gated_complex_enabled:
                 return _private_response(JsonResponse({"error": {"code": "CAPABILITY_DISABLED", "message": "Capability is not enabled for R1."}}, status=404))
     except ValueError as exc:
         return _private_response(JsonResponse({"error": {"code": str(exc) or "INVALID_REQUEST"}}, status=400))
@@ -298,6 +302,11 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
         auth = await _auth_context(request)
     except PermissionError:
         return JsonResponse({"error": {"code": "UNAUTHENTICATED"}}, status=401)
+    from ai_chat.complex_chat_integration import complex_chat_enabled, maybe_admit_complex
+    if complex_chat_enabled():
+        complex_response = await sync_to_async(maybe_admit_complex, thread_sensitive=True)(request, turn_request, auth)
+        if complex_response is not None:
+            return complex_response
     route = automatic_route_planner.plan(
         turn_request,
         has_ticker=bool(
@@ -417,6 +426,9 @@ async def events_view(request: HttpRequest, turn_id: str) -> StreamingHttpRespon
     turn = await sync_to_async(_get_owned_turn, thread_sensitive=True)(turn_id, auth)
     if turn is None:
         return _private_response(JsonResponse({"error": {"code": "NOT_FOUND"}}, status=404))
+    if turn.capability == "complex_question_answer":
+        from ai_chat.complex_chat_integration import complex_events_response
+        return complex_events_response(turn)
     if (
         not getattr(settings, "AI_CHAT_V2_ASYNC_EXECUTION", True)
         and turn.status in {ChatTurn.Status.ADMITTED, ChatTurn.Status.QUEUED}
@@ -539,10 +551,36 @@ def _cancel_owned_turn(turn_id: str, auth: AuthorizationContext) -> ChatTurn | N
     turn = _get_owned_turn(turn_id, auth)
     if turn is None:
         return None
+    if turn.capability == "complex_question_answer":
+        from django.utils import timezone
+        from ai_chat.infrastructure.complex_chat_repository import ComplexChatRepository
+        return ComplexChatRepository().cancel(turn_id, auth, now=timezone.now())
     return ChatTurnRepository().request_cancel(turn)
 
 
 def _turn_payload(turn: ChatTurn) -> dict[str, Any]:
+    if turn.capability == "complex_question_answer":
+        from dataclasses import asdict
+        from django.utils import timezone
+        from datetime import timedelta
+        from ai_chat.complex_chat_integration import guarded_complex_answer
+        visibility = []
+        answer = guarded_complex_answer(turn, visibility=visibility) if turn.status == "completed" else None
+        revalidate_at = timezone.now() + timedelta(seconds=20)
+        if answer and answer.degradation != "source_authorization_changed" and visibility:
+            revalidate_at = min(revalidate_at, *visibility)
+        return {
+            "turn_id": str(turn.id), "conversation_id": str(turn.conversation_id),
+            "input_text": turn.input_text, "status": turn.status, "sequence": turn.sequence,
+            "capability_id": turn.capability,
+            "answer": {"state": answer.state, "text": answer.text, "capability_id": answer.capability_id,
+                       "claims": list(answer.claims), "degradation": answer.degradation,
+                       "routing": answer.routing_metadata} if answer else None,
+            "evidence": [asdict(item) for item in answer.evidence] if answer else [],
+            "error": {"code": turn.error_code, "message": "Complex answer unavailable."} if turn.error_code else None,
+            "events_url": f"/api/v2/ai/chat/turns/{turn.id}/events",
+            "complex_revalidate_at": revalidate_at.isoformat(),
+        }
     evidence = [
         {"evidence_id": item.evidence_id, "source_type": item.source_type, "source_ref": item.source_ref, "claim_scope": item.claim_scope, "metadata": item.metadata}
         for item in turn.evidence.all()
@@ -576,7 +614,7 @@ def _conversation_payload(conversation) -> dict[str, Any]:
     }
 
 
-def _runtime_catalog(service_plan: str | None) -> list[dict[str, object]]:
+def _runtime_catalog(service_plan: str | None, *, principal_id: str | None = None) -> list[dict[str, object]]:
     catalog = [dict(item) for item in public_catalog()]
     if not getattr(settings, "AI_CHAT_V2_ENABLED", False):
         for item in catalog:
@@ -597,6 +635,12 @@ def _runtime_catalog(service_plan: str | None) -> list[dict[str, object]]:
                 item["status"] = "enabled"
             if r3_enabled and item["capability_id"] == "relationship_graph" and item["status"] == "gated":
                 item["status"] = "enabled"
+            if item["capability_id"] == "complex_question_answer":
+                from ai_chat.complex_chat_integration import complex_chat_enabled
+                allowed_plans = getattr(settings, "AI_CHAT_COMPLEX_ALLOWED_PLANS", ("premium", "enterprise", "internal"))
+                if (complex_chat_enabled() and type(allowed_plans) in (list, tuple) and service_plan in allowed_plans
+                        and type(principal_id) is str and principal_id.startswith("user:")):
+                    item["status"] = "enabled"
     return catalog
 
 

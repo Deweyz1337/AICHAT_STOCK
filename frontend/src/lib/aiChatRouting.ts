@@ -6,6 +6,7 @@ export function capabilityForChatRoute(mode: ChatRouteMode): string | undefined 
 }
 
 export function routeForCapability(capabilityId?: string | null): ChatRoute | null {
+    if (capabilityId === 'complex_question_answer') return 'R4'
     if (!capabilityId || capabilityId === 'unknown') return null
     if (capabilityId === 'document_explanation') return 'R2'
     if (capabilityId === 'current_news' || capabilityId === 'directional_outlook') return 'R4'

@@ -177,6 +177,11 @@ class ChatTurnRepository:
             .order_by("-created_at")[:8]
         )
         for item in previous:
+            if item.capability == "complex_question_answer":
+                # Keep complex receipts inside their guarded turn. Complex
+                # admission inherits only verified axes through its own path;
+                # ordinary follow-ups cannot clone receipts into token events.
+                return {}
             payload = item.request_payload or {}
             intent = sanitize_intent_context(payload.get("intent_context"))
             # Existing turns need no data migration. Their explicit request is

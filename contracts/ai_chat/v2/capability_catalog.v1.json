@@ -399,6 +399,61 @@
       "ui_copy": {"label_vi": "Kịch bản nghiên cứu", "promise_vi": "Chưa khả dụng trong R1; không tạo buy/sell/hold, target price hoặc kết quả được bảo đảm."},
       "max_steps": 8,
       "max_llm_calls": 1
+    },
+    {
+      "capability_id": "complex_question_answer",
+      "version": "v1",
+      "title": "Trả lời câu hỏi phức tạp",
+      "status": "gated",
+      "release_train": "R4",
+      "exposure": "disabled",
+      "execution_mode": "async",
+      "source_class": "research",
+      "owner": "product",
+      "personas": [
+        "advanced",
+        "internal"
+      ],
+      "service_plans": [
+        "premium",
+        "enterprise",
+        "internal"
+      ],
+      "locales": [
+        "vi",
+        "en",
+        "zh-CN",
+        "zh-TW"
+      ],
+      "input_schema_ref": "chat_turn_request.schema.json",
+      "output_schema_ref": "chat_turn_response.schema.json",
+      "evidence_policy": "required_for_claims",
+      "allowed_output_types": [
+        "observed_fact",
+        "deterministic_calculation",
+        "evidence_bound_inference"
+      ],
+      "coverage": {
+        "universe": "bounded current-rights R1 R2 R3 evidence",
+        "point_in_time": true,
+        "status": "measurement_required"
+      },
+      "freshness": {
+        "policy": "all material evidence timestamped",
+        "max_age_seconds": null
+      },
+      "source_policy": {
+        "authority": "dedicated current complex source grants",
+        "license_status": "approval_required",
+        "display_source": true
+      },
+      "kill_switch": "AI_CHAT_COMPLEX_ENABLED",
+      "ui_copy": {
+        "label_vi": "Câu hỏi phức tạp",
+        "promise_vi": "Trả lời ngay trong Chat theo nguồn có quyền; chưa mở khi chưa nghiệm thu model và nguồn thật."
+      },
+      "max_steps": 8,
+      "max_llm_calls": 1
     }
   ],
   "skills": [

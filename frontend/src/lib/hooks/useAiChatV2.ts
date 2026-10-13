@@ -17,6 +17,7 @@ import {
     type ChatV2Locale,
 } from '../api/aiChatV2'
 import { routeForCapability, routesForRoutingMetadata, type ChatRoute } from '../aiChatRouting'
+import { useAuthStore } from '../store/authStore'
 
 export interface ChatV2Message {
     id: string
@@ -31,6 +32,8 @@ export interface ChatV2Message {
     degradation: string | null
     routeId: string | null
     routes: ChatRoute[]
+    complexRevalidateAt?: number
+    complexPhase?: string
 }
 
 interface ChatV2Error {
@@ -53,10 +56,15 @@ interface ChatOperation {
     controller: AbortController
     turnId: string | null
     cancelRequested: boolean
+    owner: string
 }
 
-const pendingTurnStorageKey = (locale: ChatV2Locale) => `ai_chat_v2_pending_turn:${locale}`
-const transcriptStorageKey = (locale: ChatV2Locale) => `ai_chat_v2_transcript:${locale}`
+function currentOwner(): string {
+    const auth = useAuthStore.getState()
+    return auth.user ? `user:${auth.user.id}` : auth.isAuthenticated ? 'authenticated-pending' : 'guest'
+}
+const pendingTurnStorageKey = (locale: ChatV2Locale) => `ai_chat_v2_pending_turn:${locale}:${currentOwner()}`
+const transcriptStorageKey = (locale: ChatV2Locale) => `ai_chat_v2_transcript:${locale}:${currentOwner()}`
 
 function requestId(): string {
     return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -122,6 +130,8 @@ export function messageFromTurn(turn: ChatV2Turn, status: ChatV2Message['status'
         degradation: turn.answer?.degradation || null,
         routeId: routes.length ? routes.join('+') : fallback,
         routes,
+        complexRevalidateAt: turn.capability_id === 'complex_question_answer'
+            ? Math.min(Date.parse(turn.complex_revalidate_at || '') || Date.now(), Date.now() + 20000) : undefined,
     }
 }
 
@@ -159,6 +169,9 @@ function eventAnswerData(event: ChatV2Event): Record<string, unknown> {
 export function applyChatEvent(message: ChatV2Message, event: ChatV2Event): ChatV2Message {
     const data = eventAnswerData(event)
     let next = message
+    if (event.data.capability_id === 'complex_question_answer' && typeof event.data.phase === 'string') {
+        next = { ...next, complexPhase: event.data.phase }
+    }
     if (typeof data.state === 'string') next = { ...next, state: data.state }
     if (Array.isArray(data.claims)) next = { ...next, claims: data.claims as Record<string, unknown>[] }
     const rawRouting = data.routing ?? data.routing_metadata
@@ -251,6 +264,9 @@ function clearTranscript(locale: ChatV2Locale): void {
 }
 
 export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null; locale?: ChatV2Locale }) {
+    const owner = useAuthStore((auth) => auth.user ? `user:${auth.user.id}` : auth.isAuthenticated ? 'authenticated-pending' : 'guest')
+    const [loadedOwner, setLoadedOwner] = useState<string | null>(null)
+    const [validationTime, setValidationTime] = useState(Date.now())
     const [capabilities, setCapabilities] = useState<ChatV2Capability[]>([])
     const [capabilitiesLoading, setCapabilitiesLoading] = useState(true)
     const [capabilitiesLocale, setCapabilitiesLocale] = useState<ChatV2Locale | null>(null)
@@ -273,13 +289,14 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
             controller: new AbortController(),
             turnId: null,
             cancelRequested: false,
+            owner: currentOwner(),
         }
         operationRef.current = operation
         setOperationBusy(true)
         return operation
     }, [])
 
-    const isCurrentOperation = useCallback((operation: ChatOperation): boolean => operationRef.current === operation, [])
+    const isCurrentOperation = useCallback((operation: ChatOperation): boolean => operationRef.current === operation && operation.owner === currentOwner(), [])
 
     const finishOperation = useCallback((operation: ChatOperation): void => {
         if (!isCurrentOperation(operation)) return
@@ -302,7 +319,7 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
             const next = messageFromTurn(turn, status)
             // A cancel_requested snapshot normally has no answer text yet;
             // retain already-rendered tokens until the terminal snapshot.
-            return next.text ? next : { ...next, text: item.text }
+            return next.text || next.complexRevalidateAt !== undefined ? next : { ...next, text: item.text }
         }))
     }, [])
 
@@ -312,8 +329,8 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
         setPendingTurnId((current) => current === turn.turn_id ? null : current)
     }, [])
 
-    const enabled = capabilitiesLocale === locale && capabilities.some((capability) => capability.status === 'enabled')
-    const loading = capabilitiesLoading || capabilitiesLocale !== locale || hydratedLocale !== locale
+    const enabled = loadedOwner === owner && capabilitiesLocale === locale && capabilities.some((capability) => capability.status === 'enabled')
+    const loading = loadedOwner !== owner || capabilitiesLoading || capabilitiesLocale !== locale || hydratedLocale !== locale
     const isStreaming = activeTurnId !== null
     const canSend = enabled && !loading && !operationBusy && pendingTurnId === null
 
@@ -338,13 +355,14 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
                 if (active) setCapabilitiesLoading(false)
             })
         return () => { active = false }
-    }, [locale])
+    }, [locale, owner])
 
     useEffect(() => {
         const operation = beginOperation('hydrate', true)
         if (!operation) return undefined
 
         setHydratedLocale(null)
+        setLoadedOwner(owner)
         setActiveTurnId(null)
         setConversationId(undefined)
         setMessages([])
@@ -449,7 +467,42 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
         return () => {
             if (isCurrentOperation(operation)) operation.controller.abort()
         }
-    }, [beginOperation, clearPendingIfTerminal, finishOperation, isCurrentOperation, locale, replaceAssistant])
+    }, [beginOperation, clearPendingIfTerminal, finishOperation, isCurrentOperation, locale, owner, replaceAssistant])
+
+    const protectedSnapshotKey = messages.filter((item) => item.status === 'completed' && item.complexRevalidateAt !== undefined)
+        .map((item) => `${item.id}:${item.complexRevalidateAt}`).join('|')
+    useEffect(() => {
+        if (loadedOwner !== owner) return
+        const protectedMessages = protectedSnapshotKey.split('|').filter(Boolean).map((entry) => {
+            const split = entry.lastIndexOf(':')
+            return { id: entry.slice(0, split), complexRevalidateAt: Number(entry.slice(split + 1)) }
+        })
+        if (!protectedMessages.length) return
+        const controller = new AbortController()
+        let active = true
+        const refresh = async (force = false) => {
+            setValidationTime(Date.now())
+            for (const message of protectedMessages) {
+                if (!force && message.complexRevalidateAt! > Date.now()) continue
+                if (force) setMessages((current) => current.map((item) => item.id === message.id
+                    ? { ...item, text: '', evidence: [], claims: [], presentation: null, routing: null } : item))
+                try {
+                    const turn = await getChatV2Turn(message.id, controller.signal)
+                    if (active && currentOwner() === owner) replaceAssistant(messageFromTurn(turn))
+                } catch {
+                    if (active && currentOwner() === owner) setMessages((current) => current.map((item) => item.id === message.id
+                        ? { ...item, text: '', evidence: [], claims: [], presentation: null, routing: null,
+                            state: 'insufficient', degradation: 'source_authorization_changed',
+                            complexRevalidateAt: Date.now() + 20000 } : item))
+                }
+            }
+        }
+        const due = Math.min(...protectedMessages.map((item) => item.complexRevalidateAt!))
+        const timer = window.setTimeout(() => { void refresh() }, Math.max(1, due - Date.now()))
+        const focus = () => { void refresh(true) }
+        window.addEventListener('focus', focus)
+        return () => { active = false; controller.abort(); window.clearTimeout(timer); window.removeEventListener('focus', focus) }
+    }, [loadedOwner, protectedSnapshotKey, owner, replaceAssistant])
 
     useEffect(() => {
         if (hydratedLocale !== locale || !conversationId) return
@@ -577,7 +630,9 @@ export function useAiChatV2({ ticker, locale = 'vi' }: { ticker?: string | null;
     return {
         capabilities,
         loading,
-        messages,
+        messages: loadedOwner === owner ? messages.map((message) => message.status === 'completed'
+            && message.complexRevalidateAt !== undefined && message.complexRevalidateAt <= validationTime
+            ? { ...message, text: '', evidence: [], claims: [], presentation: null, routing: null } : message) : [],
         enabled,
         isStreaming,
         isBusy: operationBusy,

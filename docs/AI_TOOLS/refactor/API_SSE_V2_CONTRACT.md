@@ -1,5 +1,7 @@
 # AI Chat API/SSE v2 Contract
 
+The default-off `complex_question_answer` branch follows the [R4 Complex Chat contract](R4_COMPLEX_CHAT_CONTRACT.md): admission returns the existing turn, SSE carries progress only, and guarded GET supplies the completed answer and citations. Optional `complex_revalidate_at` is the next required client validation time for this branch. No report endpoint is introduced.
+
 The machine-readable source of truth lives in `contracts/ai_chat/v2`. This file is an implementation guide and must
 not override those schemas.
 
