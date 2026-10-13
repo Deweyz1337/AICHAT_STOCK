@@ -1,9 +1,11 @@
 from django.urls import path
 
 from ai_chat.views import cancel_turn_view, capabilities_view, conversation_turns_view, conversations_view, create_turn_view, events_view, get_turn_view, skills_view
+from ai_chat.research_chat_integration import workspace_context
 
 
 urlpatterns = [
+    path("research-workspace", workspace_context, name="ai-chat-research-workspace"),
     path("capabilities", capabilities_view, name="ai-chat-v2-capabilities"),
     path("skills", skills_view, name="ai-chat-v2-skills"),
     path("conversations", conversations_view, name="ai-chat-v2-conversations"),

@@ -1,6 +1,7 @@
 from django.urls import include, path
 
 from ai_chat.views import health_view, readiness_view
+from ai_chat.research_chat_integration import research_chat_urlpatterns
 
 
 urlpatterns = [
@@ -11,4 +12,5 @@ urlpatterns = [
     path("api/v1/core/health/", health_view, name="ai-chat-api-session-health"),
     path("ready/", readiness_view, name="ai-chat-readiness"),
     path("api/v2/ai/chat/", include("ai_chat.urls")),
+    *research_chat_urlpatterns(),
 ]

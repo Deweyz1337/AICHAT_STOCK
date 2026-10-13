@@ -13,6 +13,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from ai_chat.research_chat_integration import research_chat_urlpatterns
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularSwaggerView,
@@ -39,6 +40,8 @@ urlpatterns = [
 
     # R1 clean Chat runtime. Feature-gated until the v2 cutover gate is signed.
     path('api/v2/ai/chat/', include('ai_chat.urls')),
+    # Source preparation is separate from model jobs and stays opt-in.
+    *research_chat_urlpatterns(),
     
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

@@ -1,0 +1,221 @@
+{
+  "schema_version": "r4-frontend-python-fixture/v1",
+  "provenance": "synthetic MemoryWarehouse; Python domain wire/hash; no live warehouse or model calls",
+  "response": {
+    "schema_version": "research-preparation-response/v2",
+    "manifest": {
+      "schema_version": "research-preparation/v2",
+      "preparation_id": "00a8dcd8-9e2b-4655-a364-fa1777e6a734",
+      "request": {
+        "schema_version": "research-preparation-request/v2",
+        "request_id": "34c44fa4-6f69-468c-866d-c5ba018dc6e2",
+        "idempotency_key": "34c44fa4-6f69-468c-866d-c5ba018dc6e2",
+        "objective_ids": [
+          "dividends_paid"
+        ],
+        "entity_ids": [
+          "SSI"
+        ],
+        "as_of": "2026-10-13",
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "locale": "vi",
+        "timezone": "Asia/Ho_Chi_Minh"
+      },
+      "request_hash": "190be1a5551d70346bce5e1e5c3c0efde5fff342bea74a973cc4a9f45c688398",
+      "source_policy_hash": "a9ec59c74895cede2e732b4217ade6d379e344e5e202721d7898d758b435d9b0",
+      "prepared_at": "2026-10-13T11:03:56.723104Z",
+      "expires_at": "2026-10-14T11:03:56.722103Z",
+      "requirements": [
+        {
+          "obligation_id": "metric:SSI:dividends_paid",
+          "entity_id": "SSI",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "period_kind": "year",
+          "scope": "consolidated",
+          "unit": "VND",
+          "require_exact": true
+        },
+        {
+          "obligation_id": "excerpt:SSI:dividends_paid",
+          "entity_id": "SSI",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "period_kind": "year",
+          "scope": "consolidated",
+          "unit": "VND",
+          "require_exact": true
+        }
+      ],
+      "evidence": [
+        {
+          "observation": {
+            "reference": {
+              "evidence_id": "r4-b4ec54648827a5afa44d2018a5f0bbd5",
+              "obligation_id": "metric:SSI:dividends_paid",
+              "entity_id": "SSI",
+              "source_kind": "structured",
+              "source_id": "document-1",
+              "source_version": "source-v1",
+              "source_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "cell=cell-1|chunk=chunk-1|page=20|source=https://example.com/report.pdf",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "period_kind": "year",
+              "known_as_of": "2026-03-27",
+              "scope": "consolidated",
+              "unit": "VND",
+              "coverage": "exact",
+              "missing": []
+            },
+            "text": "SSI: Cổ tức đã trả — -100 VND; cột Năm nay; kỳ 2025-12-31; phạm vi consolidated.",
+            "value": "-100"
+          },
+          "grant": {
+            "tenant_id": "user:1",
+            "principal_id": "1",
+            "source_id": "document-1",
+            "source_version": "source-v1",
+            "source_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authorization_epoch": 1,
+            "policy_epoch": 1,
+            "source_epoch": 647621706145729198,
+            "valid_until": "2026-10-14T11:03:56.722103Z",
+            "published": true,
+            "revoked": false,
+            "access": true,
+            "process": true,
+            "persist": true,
+            "raw_display": true,
+            "derived_display": true,
+            "fixture": false
+          },
+          "accepted_at": "2026-10-13T11:03:56.722103Z",
+          "policy_version": "r4-evidence-admission/v1",
+          "validator_version": "r4-factual-validation/v1"
+        },
+        {
+          "observation": {
+            "reference": {
+              "evidence_id": "r4-449be5ccdbc50547aed2d1fe72381862",
+              "obligation_id": "excerpt:SSI:dividends_paid",
+              "entity_id": "SSI",
+              "source_kind": "document",
+              "source_id": "document-1",
+              "source_version": "source-v1",
+              "source_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "cell=cell-1|chunk=chunk-1|page=20|source=https://example.com/report.pdf",
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "period_kind": "year",
+              "known_as_of": "2026-03-27",
+              "scope": "consolidated",
+              "unit": "VND",
+              "coverage": "exact",
+              "missing": []
+            },
+            "text": "Trích đoạn nguồn SSI, trang 20:\n| Khoản mục | Năm nay |\n|---|---|\n| Cổ tức đã trả | (100) |",
+            "value": null
+          },
+          "grant": {
+            "tenant_id": "user:1",
+            "principal_id": "1",
+            "source_id": "document-1",
+            "source_version": "source-v1",
+            "source_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authorization_epoch": 1,
+            "policy_epoch": 1,
+            "source_epoch": 647621706145729198,
+            "valid_until": "2026-10-14T11:03:56.722103Z",
+            "published": true,
+            "revoked": false,
+            "access": true,
+            "process": true,
+            "persist": true,
+            "raw_display": true,
+            "derived_display": true,
+            "fixture": false
+          },
+          "accepted_at": "2026-10-13T11:03:56.722103Z",
+          "policy_version": "r4-evidence-admission/v1",
+          "validator_version": "r4-factual-validation/v1"
+        }
+      ],
+      "missing_obligations": []
+    },
+    "content_hash": "1ae29cfb069b6b364a59e1cff73fc7e4cc4894634a94138bfe2262154df43087",
+    "source_state": "ready",
+    "duplicate": false,
+    "model_calls": 0,
+    "rendered_text": "Bộ nguồn đã kiểm tra — chưa tạo báo cáo bằng mô hình\nMục tiêu dữ kiện: Chuẩn bị nguồn cho: Cổ tức đã trả.\nNgày giới hạn dữ liệu: 2026-10-13\nThời điểm chuẩn bị: 2026-10-13T11:03:56.723104+00:00\nSố lần gọi mô hình: 0. Phạm vi kiểm tra chỉ gồm các ô và trích đoạn yêu cầu.\n\nSSI: Cổ tức đã trả — -100 VND; cột Năm nay; kỳ 2025-12-31; phạm vi consolidated.\nNguồn: cell=cell-1|chunk=chunk-1|page=20|source=https://example.com/report.pdf\nNgày công bố: 2026-03-27; đơn vị: VND; phạm vi: consolidated.\nPhiên bản: source-v1; SHA-256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\nTrích đoạn nguồn SSI, trang 20:\n| Khoản mục | Năm nay |\n|---|---|\n| Cổ tức đã trả | (100) |\nNguồn: cell=cell-1|chunk=chunk-1|page=20|source=https://example.com/report.pdf\nNgày công bố: 2026-03-27; đơn vị: VND; phạm vi: consolidated.\nPhiên bản: source-v1; SHA-256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\nTrạng thái theo mục tiêu:\n- Cổ tức đã trả: Đủ bằng chứng\n\nTrạng thái theo mục tiêu và đơn vị:\n- Cổ tức đã trả · SSI: Đủ bằng chứng\n\nĐây là bộ nguồn để kiểm tra và tiếp tục xử lý; không phải kết luận nghiên cứu.\nKhông chứng nhận toàn bộ báo cáo, nguồn hiện tại hoặc triển vọng đầu tư."
+  },
+  "payload": {
+    "schema_version": "research-preparation-request/v2",
+    "request_id": "34c44fa4-6f69-468c-866d-c5ba018dc6e2",
+    "idempotency_key": "34c44fa4-6f69-468c-866d-c5ba018dc6e2",
+    "objective_ids": [
+      "dividends_paid"
+    ],
+    "entity_ids": [
+      "SSI"
+    ],
+    "as_of": "2026-10-13",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "locale": "vi",
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "context": {
+    "schema_version": "research-chat-workspace/v1",
+    "enabled": true,
+    "source_validated": false,
+    "model_calls": 0,
+    "provider_required_for_report": true,
+    "principal_id": "1",
+    "scope": {
+      "entity_ids": [
+        "SSI"
+      ],
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31"
+    },
+    "objectives": [
+      {
+        "objective_id": "dividends_paid",
+        "label": "Cổ tức đã trả",
+        "period_kind": "year",
+        "period_label": "Theo kỳ năm"
+      },
+      {
+        "objective_id": "repayments_of_borrowings",
+        "label": "Tiền trả nợ vay",
+        "period_kind": "year",
+        "period_label": "Theo kỳ năm"
+      },
+      {
+        "objective_id": "margin_lending",
+        "label": "Dư nợ cho vay ký quỹ",
+        "period_kind": "instant",
+        "period_label": "Số dư cuối năm"
+      },
+      {
+        "objective_id": "net_revenue",
+        "label": "Doanh thu thuần",
+        "period_kind": "year",
+        "period_label": "Theo kỳ năm"
+      },
+      {
+        "objective_id": "total_assets",
+        "label": "Tổng tài sản",
+        "period_kind": "instant",
+        "period_label": "Số dư cuối năm"
+      }
+    ],
+    "bounds": {
+      "max_objectives": 3,
+      "max_entities": 2
+    },
+    "unavailable_reason": null
+  }
+}

@@ -26,6 +26,8 @@ from ..domain.research_preparation_request import (PREPARATION_REQUEST_SCHEMA_VE
                                                    ResearchPreparationRequest)
 from ..infrastructure.research_repository import ResearchRepository
 from .models import ResearchOwner
+from ..research_chat_integration import research_chat_workspace_enabled
+from .authentication import SharedAuthenticationError, shared_user
 
 ERROR_STATUS = {"not_found": 404, "research_gated": 403, "authorization_changed": 403,
                 "source_forbidden": 403, "request_conflict": 409, "pending_quota": 429,
@@ -61,15 +63,28 @@ def research_page(request):
 def research_endpoint(function):
     @wraps(function)
     def wrapped(request, *args, **kwargs):
-        if not getattr(request, "user", None) or not request.user.is_authenticated:
-            return JsonResponse({"error_code": "authentication_required"}, status=401)
+        bridge_request = getattr(request, "_research_chat_bridge", False) is True
+        if bridge_request and not research_chat_workspace_enabled():
+            response = JsonResponse({"error_code": "research_gated"}, status=403)
+            response["Cache-Control"] = "private, no-store"
+            response["Vary"] = "Cookie, Authorization"
+            return response
+        if bridge_request or research_chat_workspace_enabled():
+            try:
+                user = shared_user(request)
+            except SharedAuthenticationError:
+                return JsonResponse({"error_code": "authentication_required"}, status=401)
+        else:
+            user = getattr(request, "user", None)
+            if not user or not user.is_authenticated:
+                return JsonResponse({"error_code": "authentication_required"}, status=401)
         live = bool(getattr(settings, "RESEARCH_LIVE_MODE", False))
         if not settings.RESEARCH_ENABLED or live == bool(settings.RESEARCH_FIXTURE_MODE):
             return JsonResponse({"error_code": "research_gated"}, status=403)
         try:
             # Never accept tenant/principal/epochs/accepted evidence from JSON.
             using = getattr(settings, "RESEARCH_DATABASE_ALIAS", "default")
-            owner = ResearchOwner.objects.using(using).filter(tenant_id=f"user:{request.user.pk}", principal_id=str(request.user.pk)).first()
+            owner = ResearchOwner.objects.using(using).filter(tenant_id=f"user:{user.pk}", principal_id=str(user.pk)).first()
             if owner is None or not owner.allowed:
                 return JsonResponse({"error_code": "authorization_changed"}, status=403)
             authority = ResearchAuthority(owner.tenant_id, owner.principal_id, owner.authorization_epoch, owner.policy_epoch, owner.allowed)

@@ -5,6 +5,7 @@ import { capabilityForChatRoute, type ChatRouteMode } from '../../lib/aiChatRout
 import { useAiChatV2 } from '../../lib/hooks/useAiChatV2'
 import { ChatMarkdown } from './ChatMarkdown'
 import { ChatSources } from './ChatSources'
+import { ResearchSourceEntry } from './ResearchSourceWorkspace'
 import { chatNoticeKind } from '../../lib/aiChatPresentation'
 import { getLanguageLocale, t, type Language } from '../../lib/store/languageStore'
 
@@ -157,6 +158,7 @@ export function AiChatPanel({ language, ticker = null }: AiChatPanelProps) {
                 {chat.error ? <p role="alert" className="border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-100">{errorMessage(chat.error.code, chat.error.message, language)}</p> : null}
             </div>
 
+            <ResearchSourceEntry />
             <footer className="flex items-center gap-2 border-t border-[#2a2a2a] p-3">
                 <input
                     value={draft}
