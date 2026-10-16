@@ -51,6 +51,40 @@ _PUBLICATION_DECISION_KEYS = (
 )
 
 
+def _tc05_source_scope_state(
+    *, enabled: bool, text: str, payload: dict, prior_context: dict,
+    auth_service_plan: str | None,
+) -> tuple[bool, bool]:
+    """Return (recognized, fully validated) for the optional TC05 contract.
+
+    Keep ordinary turns and G2-disabled deployments out of the historical
+    source contract. A recognized candidate still fails closed when its full
+    original-turn proof is absent or invalid.
+    """
+    if not enabled:
+        return False, False
+    try:
+        from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import (
+            is_tc05_candidate_text, validate_original_turn,
+        )
+
+        candidate = is_tc05_candidate_text(text)
+    except Exception:
+        return False, False
+    if not candidate:
+        return False, False
+    try:
+        validated = validate_original_turn(
+            text=text,
+            payload=payload,
+            prior_context=prior_context,
+            auth_service_plan=auth_service_plan,
+        ) is not None
+    except Exception:
+        validated = False
+    return True, validated
+
+
 def _freeze_publication_value(value):
     """Return a comparison-safe value for the bounded publication pass."""
     if isinstance(value, dict):
@@ -314,6 +348,7 @@ class ChatApplicationService:
             g2_test_enabled = bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False))
         except Exception:
             g2_test_enabled = False
+        self.g2_test_enabled = g2_test_enabled
         if g2_test_enabled:
             self.entity_resolver = EntityResolver(None, preserve_uncovered=True)
         else:
@@ -490,28 +525,309 @@ class ChatApplicationService:
         try:
             payload = turn.request_payload or {}
             payload_ticker = payload.get("ticker")
-            text_tickers = tuple(ticker for ticker in DeterministicExecutor._extract_tickers(turn.input_text)
-                                 if self.entity_resolver.resolve_tickers("", ticker))
             context_reader = getattr(self.repository, "conversation_context", None)
             context = context_reader(turn) if callable(context_reader) else {}
-            current_text_tickers = self.entity_resolver.resolve_tickers(turn.input_text)
-            # Preserve the legacy contract where a ticker explicitly present
-            # in free text is extracted by the executor; inject only a
-            # normalized lowercase symbol that the legacy parser would miss.
+            tc05_prior_context = dict(context) if isinstance(context, dict) else {}
+            tc05_source_tickerless = False
+            tc05_candidate_text = False
+            # The persisted ChatTurn stores input_text in its dedicated column;
+            # request_payload contains selectors and server metadata only. Build
+            # a local proof packet from that authoritative column only when the
+            # payload has no text key. An explicit mismatching text stays intact
+            # so the exact TC05 validator refuses it.
+            tc05_caller_payload = dict(payload) if isinstance(payload, dict) else {}
+            if "text" not in tc05_caller_payload:
+                tc05_caller_payload["text"] = turn.input_text
+            tc05_candidate_text, tc05_source_tickerless = _tc05_source_scope_state(
+                enabled=self.g2_test_enabled,
+                text=turn.input_text,
+                payload=tc05_caller_payload,
+                prior_context=tc05_prior_context,
+                auth_service_plan=auth.service_plan,
+            )
+            if tc05_candidate_text and not tc05_source_tickerless:
+                return self.repository.fail(turn, "INVALID_REQUEST", "tc05_source_scope_unresolved")
+            hpa_tc06_source_tickerless = False
+            vsh8_source_tickerless = False
+            tc08_source_tickerless = False
+            medco_tc04_source_tickerless = False
+            tc03_source_tickerless = False
+            tc07_source_tickerless = False
+            tc02_source_tickerless = False
+            sh09_source_tickerless = False
+            if self.g2_test_enabled:
+                hpa_tc06_prior_context = dict(context) if isinstance(context, dict) else {}
+                hpa_tc06_caller_payload = dict(payload) if isinstance(payload, dict) else {}
+                if "text" not in hpa_tc06_caller_payload:
+                    hpa_tc06_caller_payload["text"] = turn.input_text
+                hpa_tc06_candidate_text = False
+                hpa_tc06_source_tickerless = False
+                try:
+                    from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import (
+                        is_hpa_candidate_text,
+                        validate_original_turn,
+                    )
+
+                    hpa_tc06_candidate_text = is_hpa_candidate_text(turn.input_text)
+                    if hpa_tc06_candidate_text:
+                        hpa_tc06_proof_request = TurnRequest(
+                            text=turn.input_text,
+                            idempotency_key=turn.idempotency_key,
+                            conversation_id=None,
+                            capability_id=payload.get("capability_id"),
+                            ticker=payload.get("ticker"),
+                            known_as_of=payload.get("known_as_of"),
+                            locale=payload.get("locale"),
+                            context={},
+                        )
+                        hpa_tc06_source_tickerless = validate_original_turn(
+                            text=turn.input_text,
+                            payload=hpa_tc06_caller_payload,
+                            prior_context=hpa_tc06_prior_context,
+                            auth_service_plan=auth.service_plan,
+                            auth_locale=auth.locale,
+                            original_turn_request=hpa_tc06_proof_request,
+                        ) is not None
+                except Exception:
+                    hpa_tc06_source_tickerless = False
+                if hpa_tc06_candidate_text and not hpa_tc06_source_tickerless:
+                    return self.repository.fail(turn, "INVALID_REQUEST", "hpa_tc06_source_scope_unresolved")
+                vsh8_source_tickerless = False
+                vsh8_caller_payload = payload
+                if (
+                    isinstance(payload, dict)
+                    and "service_plan" in payload
+                    and auth.service_plan not in (None, "")
+                    and payload.get("service_plan") == auth.service_plan
+                ):
+                    vsh8_caller_payload = {
+                        key: value for key, value in payload.items()
+                        if key != "service_plan"
+                    }
+                try:
+                    from ai_chat.infrastructure.vsh8_current_chat_contract import exact_original_caller_packet
+
+                    vsh8_source_tickerless = exact_original_caller_packet(
+                        text=turn.input_text,
+                        explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"),
+                        prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                        payload=vsh8_caller_payload,
+                    ) is not None
+                except Exception:
+                    vsh8_source_tickerless = False
+                tc08_source_tickerless = False
+                try:
+                    from ai_chat.infrastructure.tc08_distribution_agency_chat_adapter import exact_original_caller_packet
+
+                    tc08_source_tickerless = exact_original_caller_packet(
+                        text=turn.input_text,
+                        explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"),
+                        prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                        payload=payload,
+                    ) is not None
+                except Exception:
+                    tc08_source_tickerless = False
+                medco_tc04_source_tickerless = False
+                try:
+                    from ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter import exact_original_caller_packet
+
+                    medco_tc04_source_tickerless = exact_original_caller_packet(
+                        text=turn.input_text,
+                        explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"),
+                        prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                        payload=payload,
+                    ) is not None
+                except Exception:
+                    medco_tc04_source_tickerless = False
+                tc03_source_tickerless = False
+                try:
+                    from ai_chat.infrastructure.tc03_debt_holding_chat_adapter import exact_original_caller_packet
+
+                    tc03_source_tickerless = exact_original_caller_packet(
+                        text=turn.input_text,
+                        explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"),
+                        prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                        payload=payload,
+                    ) is not None
+                except Exception:
+                    tc03_source_tickerless = False
+                tc07_source_tickerless = False
+                tc07_caller_payload = payload
+                tc07_service_plan_ok = True
+                if isinstance(payload, dict) and "service_plan" in payload:
+                    tc07_service_plan_ok = bool(auth.service_plan not in (None, "") and payload.get("service_plan") == auth.service_plan)
+                    if tc07_service_plan_ok:
+                        tc07_caller_payload = {key: value for key, value in payload.items() if key != "service_plan"}
+                try:
+                    from ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract import exact_original_caller_packet
+
+                    tc07_source_tickerless = bool(tc07_service_plan_ok) and exact_original_caller_packet(
+                        text=turn.input_text, explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"), prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                        payload=tc07_caller_payload,
+                    ) is not None
+                except Exception:
+                    tc07_source_tickerless = False
+                tc02_source_tickerless = False
+                try:
+                    from ai_chat.infrastructure.tc02_bank_branch_chat_adapter import exact_original_caller_packet
+
+                    tc02_source_tickerless = exact_original_caller_packet(
+                        text=turn.input_text,
+                        explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"),
+                        prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                    ) is not None
+                except Exception:
+                    tc02_source_tickerless = False
+                sh09_source_tickerless = False
+                try:
+                    from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import exact_original_caller_packet
+
+                    sh09_source_tickerless = exact_original_caller_packet(
+                        text=turn.input_text,
+                        explicit_payload_ticker=payload_ticker,
+                        known_as_of=payload.get("known_as_of"),
+                        prior_context=context,
+                        explicit_payload_capability_id=payload.get("capability_id"),
+                        explicit_payload_requested_tickers=payload.get("requested_tickers"),
+                        payload=payload,
+                    ) is not None
+                except Exception:
+                    sh09_source_tickerless = False
+            source_tickerless_unit = bool(vsh8_source_tickerless or tc02_source_tickerless or tc03_source_tickerless or tc08_source_tickerless or medco_tc04_source_tickerless or tc05_source_tickerless or tc07_source_tickerless or sh09_source_tickerless or hpa_tc06_source_tickerless)
+            if source_tickerless_unit:
+                text_tickers = ()
+                current_text_tickers = ()
+            else:
+                text_tickers = tuple(ticker for ticker in DeterministicExecutor._extract_tickers(turn.input_text)
+                                     if self.entity_resolver.resolve_tickers("", ticker))
+                current_text_tickers = self.entity_resolver.resolve_tickers(turn.input_text)
+            if vsh8_source_tickerless:
+                normalized_text_ticker = None
+                context = {
+                    **context,
+                    "g2_vsh8_source_tickerless": True,
+                    "g2_vsh8_product_manifest_sha256": "42a36e75704088b1a984b31b078211d1bece129a03c8b54773d527207e0ca72f",
+                    "g2_vsh8_original_payload_ticker": payload_ticker,
+                    "g2_vsh8_original_known_as_of": payload.get("known_as_of"),
+                }
+            elif tc03_source_tickerless:
+                context = {
+                    **context,
+                    "g2_tc03_source_tickerless": True,
+                    "g2_tc03_original_payload_ticker": payload_ticker,
+                    "g2_tc03_original_known_as_of": payload.get("known_as_of"),
+                }
+                normalized_text_ticker = None
+            elif tc05_source_tickerless:
+                context = {
+                    **context,
+                    "g2_tc05_source_eligible_auto": True,
+                    "g2_tc05_product_manifest_sha256": "e931395e1005fd168d34fa2dade7549c80f3b994ec9440ba98f50d05f9158b69",
+                    "g2_tc05_original_payload": dict(tc05_caller_payload),
+                    "g2_tc05_auth_service_plan": auth.service_plan,
+                    "g2_tc05_prior_context": tc05_prior_context,
+                    "g2_tc05_original_payload_ticker": payload_ticker,
+                    "g2_tc05_original_known_as_of": payload.get("known_as_of"),
+                }
+                normalized_text_ticker = None
+            elif hpa_tc06_source_tickerless:
+                from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import PRODUCT_MANIFEST_SHA256
+
+                context = {
+                    **context,
+                    "g2_hpa_tc06_source_eligible_auto": True,
+                    "g2_hpa_tc06_manifest_sha256": PRODUCT_MANIFEST_SHA256,
+                    "g2_hpa_tc06_original_payload": dict(hpa_tc06_caller_payload),
+                    "g2_hpa_tc06_auth_service_plan": auth.service_plan,
+                    "g2_hpa_tc06_auth_locale": auth.locale,
+                    "g2_hpa_tc06_prior_context": hpa_tc06_prior_context,
+                }
+                normalized_text_ticker = None
+            elif tc08_source_tickerless:
+                context = {
+                    **context,
+                    "g2_tc08_source_tickerless": True,
+                    "g2_tc08_original_payload_ticker": payload_ticker,
+                    "g2_tc08_original_known_as_of": payload.get("known_as_of"),
+                }
+                normalized_text_ticker = None
+            elif medco_tc04_source_tickerless:
+                context = {
+                    **context,
+                    "g2_medco_tc04_source_tickerless": True,
+                    "g2_medco_tc04_original_payload_ticker": payload_ticker,
+                    "g2_medco_tc04_original_known_as_of": payload.get("known_as_of"),
+                }
+                normalized_text_ticker = None
+            elif tc07_source_tickerless:
+                # MML is retained only as the printed document filter in the
+                # admitted Native query; it is never the underwriter entity.
+                normalized_text_ticker = None
+                text_tickers = ()
+                current_text_tickers = ()
+                legacy_text_tickers = ()
+                context = {
+                    **context,
+                    "g2_tc07_source_underwriter": True,
+                    "g2_tc07_product_manifest_sha256": "923f04ad76b282b86c308f2726a7befe093c762b34de8e9923ae94ee357abcfc",
+                    "g2_tc07_original_payload_ticker": payload_ticker,
+                    "g2_tc07_original_known_as_of": payload.get("known_as_of"),
+                    "requested_tickers": (),
+                }
+            elif sh09_source_tickerless:
+                normalized_text_ticker = None
+                context = {
+                    **context,
+                    "g2_sh09_source_tickerless": True,
+                    "g2_sh09_original_payload_ticker": payload_ticker,
+                    "g2_sh09_original_known_as_of": payload.get("known_as_of"),
+                }
+            elif tc02_source_tickerless:
+                # BAF occurs in the approved legal report heading and the
+                # branch label is Source context. Neither is a ticker for
+                # this exact request. The original payload and prior context
+                # were checked before this server-only marker is written.
+                text_tickers = ()
+                current_text_tickers = ()
+                legacy_text_tickers = ()
+                normalized_text_ticker = None
+                context = {
+                    **context,
+                    "g2_tc02_source_tickerless": True,
+                    "g2_tc02_original_payload_ticker": payload_ticker,
+                    "g2_tc02_original_known_as_of": payload.get("known_as_of"),
+                }
             legacy_text_tickers = text_tickers
             document_probe_available = callable(_coverage_probe(getattr(self.executor, "_document", None)))
-            if payload_ticker:
-                normalized_text_ticker = payload_ticker
-            elif current_text_tickers:
-                normalized_text_ticker = current_text_tickers[0]
-            elif context.get("intent_context", {}).get("ticker"):
-                normalized_text_ticker = context["intent_context"]["ticker"]
-            elif text_tickers:
-                normalized_text_ticker = (
-                    legacy_text_tickers[0] if document_probe_available else None
-                )
-            else:
-                normalized_text_ticker = context.get("ticker")
+            if not source_tickerless_unit:
+                if payload_ticker:
+                    normalized_text_ticker = payload_ticker
+                elif current_text_tickers:
+                    normalized_text_ticker = current_text_tickers[0]
+                elif context.get("intent_context", {}).get("ticker"):
+                    normalized_text_ticker = context["intent_context"]["ticker"]
+                elif text_tickers:
+                    normalized_text_ticker = legacy_text_tickers[0] if document_probe_available else None
+                else:
+                    normalized_text_ticker = context.get("ticker")
             request = TurnRequest(
                 text=turn.input_text,
                 idempotency_key=turn.idempotency_key,
@@ -522,11 +838,12 @@ class ChatApplicationService:
                 locale=payload.get("locale"),
                 context=context,
             )
-            request = resolve_conversation_request(
-                request, resolved_tickers=current_text_tickers + ((payload_ticker,) if payload_ticker else ()),
-            )
+            if not source_tickerless_unit:
+                request = resolve_conversation_request(
+                    request, resolved_tickers=current_text_tickers + ((payload_ticker,) if payload_ticker else ()),
+                )
             planning_request = replace(request, text=request.context.get("resolved_query_text") or request.text)
-            resolved_tickers = self.entity_resolver.resolve_tickers(
+            resolved_tickers = () if source_tickerless_unit else self.entity_resolver.resolve_tickers(
                 planning_request.text,
                 request.ticker,
             )
@@ -541,7 +858,7 @@ class ChatApplicationService:
                     "provider": getattr(self.semantic_planner, "provider", "unknown"),
                     "model": getattr(self.semantic_planner, "model", "unknown"),
                 }
-                if not request.capability_id:
+                if not request.capability_id and not source_tickerless_unit:
                     semantic_metadata["called"] = True
                     try:
                         semantic_result = self.semantic_planner.plan(
@@ -603,9 +920,63 @@ class ChatApplicationService:
             )
             route = planner.plan(
                 planning_request,
-                has_ticker=bool(resolved_tickers or text_tickers),
+                has_ticker=bool(resolved_tickers or text_tickers or source_tickerless_unit),
                 obligations_override=obligations,
             )
+            sh09_profile = None
+            if sh09_source_tickerless:
+                try:
+                    from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import (
+                        Sh09ChatError,
+                        source_correct_obligation,
+                        source_correct_plan,
+                        validate_normalized_obligation,
+                    )
+
+                    sh09_obligation = source_correct_obligation(request, tuple(obligations))
+                    sh09_profile = validate_normalized_obligation(sh09_obligation, request=request)
+                    if sh09_profile is None:
+                        raise Sh09ChatError("normalized_obligation_not_source_bound")
+                    obligations = (sh09_obligation,)
+                    route = source_correct_plan(request, sh09_obligation, planner=planner)
+                except Exception:
+                    return self.repository.fail(turn, "INVALID_REQUEST", "g2_sh09_request_scope_unsupported")
+            if tc05_source_tickerless:
+                try:
+                    from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import source_route_decision
+
+                    tc05_route = source_route_decision(
+                        request=replace(request, context={}), obligations=obligations,
+                        caller_packet=tc05_caller_payload, auth_service_plan=auth.service_plan,
+                        prior_context=tc05_prior_context,
+                    )
+                    if tc05_route is None:
+                        raise ValueError("tc05_auto_route_requirements_invalid")
+                    route = tc05_route
+                except Exception:
+                    return self.repository.fail(turn, "INVALID_REQUEST", "tc05_source_scope_unresolved")
+            if hpa_tc06_source_tickerless:
+                try:
+                    from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import source_route_decision
+
+                    hpa_route = source_route_decision(
+                        request=replace(request, context={}), obligations=obligations,
+                        caller_packet=hpa_tc06_caller_payload,
+                        auth_service_plan=auth.service_plan, auth_locale=auth.locale,
+                        prior_context=hpa_tc06_prior_context,
+                    )
+                    if hpa_route is None:
+                        raise ValueError("hpa_tc06_auto_route_requirements_invalid")
+                    route = hpa_route
+                    if route.execution_plan is None or len(route.execution_plan.obligations) != 1:
+                        raise ValueError("hpa_tc06_source_plan_missing")
+                    # The generic compiler observation was checked against the
+                    # sealed R1 witness above. From this point through intent,
+                    # execution, composition, and delivery, carry only the
+                    # validated source-scoped R2 obligation that actually ran.
+                    obligations = tuple(route.execution_plan.obligations)
+                except Exception:
+                    return self.repository.fail(turn, "INVALID_REQUEST", "hpa_tc06_source_scope_unresolved")
             save_intent = getattr(self.repository, "save_intent_context", None)
             if callable(save_intent):
                 save_intent(turn, build_intent_context(
@@ -614,10 +985,30 @@ class ChatApplicationService:
             document_requested = (
                 route.route_id == "R2" and not route.requires_ticker
             )
+            sh09_free_vi_vn_entitlement = bool(
+                sh09_profile is not None
+                and auth.service_plan == "free"
+                and auth.locale in {"vi", "vi-VN"}
+                and request.locale in {"vi", "vi-VN"}
+                and auth.locale == request.locale
+                and isinstance(payload, dict)
+                and payload.get("service_plan") == auth.service_plan
+                and payload.get("locale") == request.locale
+            )
+            hpa_tc06_free_vi_entitlement = bool(
+                hpa_tc06_source_tickerless
+                and auth.service_plan == "free"
+                and auth.locale == "vi" and request.locale == "vi"
+                and isinstance(payload, dict)
+                and payload.get("service_plan") == auth.service_plan
+                and payload.get("locale") == request.locale
+            )
             if (
                 self.document_allowed_plans is not None
                 and document_requested
                 and auth.service_plan not in self.document_allowed_plans
+                and not sh09_free_vi_vn_entitlement
+                and not hpa_tc06_free_vi_entitlement
             ):
                 return self.repository.fail(
                     turn,
@@ -635,24 +1026,51 @@ class ChatApplicationService:
                 answer = bind_verified_claims(answer)
             except UnverifiedClaims:
                 return self.repository.fail(turn, "INTERNAL_ERROR", "unverified_claims")
+            vsh8_profile = None
+            tc05_profile = None
+            if tc05_source_tickerless and answer.claims:
+                try:
+                    from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import validate_component_answer
+
+                    if len(obligations) != 1 or not validate_component_answer(
+                        answer, obligation_id=obligations[0].obligation_id, phase="step",
+                    ):
+                        return self.repository.fail(turn, "INTERNAL_ERROR", "tc05_step_projection_mismatch")
+                except Exception:
+                    return self.repository.fail(turn, "INTERNAL_ERROR", "tc05_step_projection_unavailable")
+            if vsh8_source_tickerless and answer.claims:
+                try:
+                    from ai_chat.infrastructure.vsh8_current_chat_contract import (
+                        load_registered_profile,
+                        validate_delivered_answer,
+                    )
+
+                    vsh8_profile = load_registered_profile()
+                    if not validate_delivered_answer(
+                        answer, profile=vsh8_profile, expected_obligation_id="vsh8-source-point-1",
+                    ):
+                        return self.repository.fail(turn, "INTERNAL_ERROR", "vsh8_native_projection_mismatch")
+                except Exception:
+                    return self.repository.fail(turn, "INTERNAL_ERROR", "vsh8_native_projection_unavailable")
             from ai_chat.application.evidence_followup import is_evidence_followup
-            provenance_only = is_evidence_followup(request.text)
+            provenance_only = is_evidence_followup(request.text) and not vsh8_source_tickerless and not sh09_source_tickerless and not hpa_tc06_source_tickerless
             fallback_candidate = None
-            if not provenance_only:
+            if not provenance_only and not vsh8_source_tickerless and not tc05_source_tickerless and not hpa_tc06_source_tickerless:
                 answer = validate_answer_obligations(request, answer, obligations=obligations)
-                answer, fallback_candidate = self._document_fallback(
-                    request,
-                    auth,
-                    route,
-                    answer,
-                )
+                if not sh09_source_tickerless:
+                    answer, fallback_candidate = self._document_fallback(
+                        request,
+                        auth,
+                        route,
+                        answer,
+                    )
             if fallback_candidate is not None:
                 try:
                     answer = bind_verified_claims(answer)
                 except UnverifiedClaims:
                     return self.repository.fail(turn, "INTERNAL_ERROR", "unverified_claims")
                 answer = validate_answer_obligations(request, answer, obligations=obligations)
-            if route.execution_plan is not None:
+            if route.execution_plan is not None and not vsh8_source_tickerless and not tc05_source_tickerless and not hpa_tc06_source_tickerless:
                 reason_codes = [candidate.reason_code for candidate in route.execution_plan.candidates]
                 coverage = [candidate.coverage for candidate in route.execution_plan.candidates]
                 plan_version = route.execution_plan.version
@@ -674,7 +1092,7 @@ class ChatApplicationService:
                         "confidence": confidence,
                     },
                 )
-            if semantic_metadata is not None:
+            if semantic_metadata is not None and not vsh8_source_tickerless and not tc05_source_tickerless and not sh09_source_tickerless and not hpa_tc06_source_tickerless:
                 answer = replace(
                     answer,
                     routing_metadata={
@@ -696,7 +1114,7 @@ class ChatApplicationService:
                     "INTERNAL_ERROR",
                     "unverified_claims",
                 )
-            if not provenance_only:
+            if not provenance_only and not vsh8_source_tickerless and not tc05_source_tickerless and not hpa_tc06_source_tickerless:
                 answer = reconcile_answer_obligations(answer, obligations)
             publication_obligations = () if provenance_only else obligations
             answer = compose_answer(
@@ -704,7 +1122,34 @@ class ChatApplicationService:
                 publication_obligations,
                 locale=request.locale or auth.locale,
             )
-            if not provenance_only:
+            if not provenance_only and tc05_source_tickerless:
+                try:
+                    from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import validate_final_delivery
+
+                    acceptance = validate_final_delivery(
+                        answer, obligation_id=obligations[0].obligation_id,
+                        locale=request.locale or auth.locale,
+                        original_text=request.text,
+                    )
+                    if acceptance.get("valid") is not True:
+                        return self.repository.fail(turn, "INTERNAL_ERROR", "tc05_final_delivery_projection_mismatch")
+                    answer = replace(answer, routing_metadata={**answer.routing_metadata, "delivery_acceptance": acceptance})
+                except Exception:
+                    return self.repository.fail(turn, "INTERNAL_ERROR", "tc05_final_delivery_projection_unavailable")
+            elif not provenance_only and hpa_tc06_source_tickerless:
+                try:
+                    from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import validate_final_delivery
+
+                    acceptance = validate_final_delivery(
+                        answer, obligation_id=obligations[0].obligation_id,
+                        locale=request.locale or auth.locale, original_text=turn.input_text,
+                    )
+                    if acceptance.get("valid") is not True:
+                        return self.repository.fail(turn, "INTERNAL_ERROR", "hpa_tc06_final_delivery_projection_mismatch")
+                    answer = replace(answer, routing_metadata={**answer.routing_metadata, "delivery_acceptance": acceptance})
+                except Exception:
+                    return self.repository.fail(turn, "INTERNAL_ERROR", "hpa_tc06_final_delivery_projection_unavailable")
+            elif not provenance_only and not tc05_source_tickerless and not hpa_tc06_source_tickerless:
                 # The composer is deliberately state-blind. Check its actual
                 # text against the request-derived components before allowing
                 # the existing authority helper to decide publication state.
@@ -735,7 +1180,45 @@ class ChatApplicationService:
                     # projection itself is otherwise well formed.
                     accepted = apply_delivery_acceptance(accepted, acceptance)
                 answer = accepted
-                if not _publication_projection_is_consistent(answer):
+                if vsh8_source_tickerless:
+                    if answer.claims:
+                        try:
+                            from ai_chat.infrastructure.vsh8_current_chat_contract import validate_delivered_answer
+
+                            if not validate_delivered_answer(answer, profile=vsh8_profile, expected_obligation_id="vsh8-source-point-1"):
+                                return self.repository.fail(turn, "INTERNAL_ERROR", "vsh8_final_projection_mismatch")
+                        except Exception:
+                            return self.repository.fail(turn, "INTERNAL_ERROR", "vsh8_final_projection_unavailable")
+                elif sh09_source_tickerless:
+                    try:
+                        from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import validate_delivered_answer
+
+                        if not validate_delivered_answer(answer, request=request, obligations=tuple(obligations), route=route):
+                            return self.repository.fail(turn, "INTERNAL_ERROR", "g2_sh09_final_projection_mismatch")
+                    except Exception:
+                        return self.repository.fail(turn, "INTERNAL_ERROR", "g2_sh09_final_projection_unavailable")
+                elif tc07_source_tickerless and answer.claims:
+                    try:
+                        from ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract import (
+                            load_registered_profile,
+                            validate_delivered_answer,
+                        )
+
+                        _tc07_manifest, _tc07_support = load_registered_profile()
+                        _tc07_profile = (_tc07_support["rule"], _tc07_support["data_profile"])
+                        if not validate_delivered_answer(
+                            answer,
+                            profile=_tc07_profile,
+                            obligation_id="tc07-source-underwriter-1",
+                            expected_execution_step_ids=("step-1",),
+                            request=request,
+                            obligations=obligations,
+                            execution_plan=route.execution_plan,
+                        ):
+                            return self.repository.fail(turn, "INTERNAL_ERROR", "tc07_final_projection_mismatch")
+                    except Exception:
+                        return self.repository.fail(turn, "INTERNAL_ERROR", "tc07_final_projection_unavailable")
+                elif not _publication_projection_is_consistent(answer):
                     return self.repository.fail(
                         turn,
                         "INTERNAL_ERROR",

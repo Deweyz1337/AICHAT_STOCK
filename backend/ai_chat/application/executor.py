@@ -115,6 +115,7 @@ class DeterministicExecutor:
             g2_test_enabled = bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False))
         except Exception:
             g2_test_enabled = False
+        self._g2_test_enabled = g2_test_enabled
         if g2_test_enabled:
             # The staged snapshot's ticker universe is injected lazily by the
             # factory; do not query an ORM property while an async view builds
@@ -133,6 +134,24 @@ class DeterministicExecutor:
                 relationship_probe=_coverage_probe(relationship_repository),
             )
         )
+
+    def _source_tickerless_context(
+        self, module_name: str, function_name: str, request: TurnRequest, *, marker: str,
+    ):
+        """Load optional historical source contracts only for the G2 trial."""
+        if (
+            not self._g2_test_enabled
+            or request is None
+            or request.context.get(marker) is not True
+        ):
+            return None
+        try:
+            from importlib import import_module
+
+            function = getattr(import_module(module_name), function_name)
+            return function(request)
+        except Exception:
+            return None
 
     def execute(self, request: TurnRequest, auth: AuthorizationContext, *, execution_plan: ExecutionPlan | None = None) -> Answer:
         locale = request.locale or auth.locale
@@ -175,6 +194,43 @@ class DeterministicExecutor:
             + list(self._entities.normalizer.tickers(text))
         ))
         tickers = [item for item in tickers if item]
+        tc02_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.tc02_bank_branch_chat_adapter", "source_tickerless_context_packet", request,
+            marker="g2_tc02_source_tickerless",
+        ) is not None
+        tc03_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.tc03_debt_holding_chat_adapter", "source_tickerless_context_profile", request,
+            marker="g2_tc03_source_tickerless",
+        ) is not None
+        tc07_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract", "source_tickerless_context_profile", request,
+            marker="g2_tc07_source_underwriter",
+        ) is not None
+        medco_tc04_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter", "source_tickerless_context_profile", request,
+            marker="g2_medco_tc04_source_tickerless",
+        ) is not None
+        vsh8_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.vsh8_current_chat_contract", "source_tickerless_context_profile", request,
+            marker="g2_vsh8_source_tickerless",
+        ) is not None
+        tc05_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract", "source_tickerless_context_profile", request,
+            marker="g2_tc05_source_eligible_auto",
+        ) is not None
+        hpa_tc06_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract", "source_tickerless_context_profile", request,
+            marker="g2_hpa_tc06_source_eligible_auto",
+        ) is not None
+        sh09_source_tickerless = self._source_tickerless_context(
+            "ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter", "source_tickerless_context_profile", request,
+            marker="g2_sh09_source_tickerless",
+        ) is not None
+        if tc02_source_tickerless or tc03_source_tickerless or medco_tc04_source_tickerless or vsh8_source_tickerless or tc05_source_tickerless or sh09_source_tickerless or hpa_tc06_source_tickerless:
+            # The exact, server-marked source query has no issuer ticker.
+            # Do not reinterpret report text, legal names, or printed issue
+            # codes as a global ticker.
+            tickers = []
         if request.ticker is None and looks_like_education_request(text) and education_resolution.topic_ids:
             education_tokens = self._education.registry.ticker_tokens(education_resolution.topic_ids)
             tickers = [item for item in tickers if item not in education_tokens]
@@ -184,11 +240,11 @@ class DeterministicExecutor:
         if execution_plan is not None:
             selected = tuple(execution_plan.steps)
             route_id = "R2" if any(step.route_id == "R2" for step in selected) else (selected[0].route_id if selected else "R1")
-            requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker
+            requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker and not (tc02_source_tickerless or tc03_source_tickerless or tc07_source_tickerless or medco_tc04_source_tickerless or vsh8_source_tickerless or tc05_source_tickerless or sh09_source_tickerless or hpa_tc06_source_tickerless)
         elif effective_plan is not None:
             selected = tuple(effective_plan.steps)
             route_id = "R2" if any(step.route_id == "R2" for step in selected) else (selected[0].route_id if selected else "R1")
-            requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker
+            requires_ticker = any(step.route_id == "R2" for step in selected) and not ticker and not (tc02_source_tickerless or tc03_source_tickerless or tc07_source_tickerless or medco_tc04_source_tickerless or vsh8_source_tickerless or tc05_source_tickerless or sh09_source_tickerless or hpa_tc06_source_tickerless)
         else:
             route_id, requires_ticker = route.route_id, route.requires_ticker
         selected_pairs = {
@@ -268,7 +324,7 @@ class DeterministicExecutor:
                 )
             return relationship_answer
         if route_id == "R2" and not requires_ticker:
-            document_answer = self._execute_document(text, ticker, auth)
+            document_answer = self._execute_document(text, ticker, auth, request=request)
             # The compiler may produce an education obligation alongside the
             # document fact (for example: "ROE là gì và ROE của OCB...").
             # Preserve both obligations and compose them once at the boundary.
@@ -503,7 +559,17 @@ class DeterministicExecutor:
             )
 
         as_of = temporal.requested_as_of
-        payload = self._financial.fetch_facts(ticker, metrics, as_of)
+        fetch_with_context = getattr(self._financial, "fetch_facts_with_context", None)
+        if callable(fetch_with_context):
+            payload = fetch_with_context(
+                ticker,
+                metrics,
+                as_of,
+                query_text=str(request.context.get("resolved_query_text") or request.text),
+                knowledge_as_of=request.known_as_of,
+            )
+        else:
+            payload = self._financial.fetch_facts(ticker, metrics, as_of)
         return self._answer_from_financial_payload(ticker, metrics, payload, explicit_financial)
 
     def _answer_from_financial_payload(
@@ -514,6 +580,12 @@ class DeterministicExecutor:
         evidence: list[EvidenceReceipt] = []
         claims: list[dict[str, Any]] = []
         for fact in facts:
+            fact_period_fallback = bool(
+                fact.get(
+                    "period_fallback_applied",
+                    payload.get("period_resolution", {}).get("fallback_applied"),
+                )
+            )
             raw_cell_identity = fact.get("cell_id") or "canonical"
             if isinstance(raw_cell_identity, (list, tuple)):
                 cell_identity = "derived-" + "-".join(str(item)[:8] for item in raw_cell_identity)
@@ -565,7 +637,7 @@ class DeterministicExecutor:
                     "period_kind": fact.get("period_kind"),
                     "official_published_at": fact.get("official_published_at"),
                     "operand_sources": fact.get("operand_sources"),
-                    "period_fallback_applied": bool(payload.get("period_resolution", {}).get("fallback_applied")),
+                    "period_fallback_applied": fact_period_fallback,
                     **authority.evidence_metadata(),
                 },
             ))
@@ -583,7 +655,7 @@ class DeterministicExecutor:
                 "scope": scope,
                 "period_end": fact.get("period_end"),
                 "period_kind": fact.get("period_kind"),
-                "period_fallback_applied": bool(payload.get("period_resolution", {}).get("fallback_applied")),
+                "period_fallback_applied": fact_period_fallback,
                 "evidence_ids": [evidence_id],
             })
 
@@ -858,14 +930,35 @@ class DeterministicExecutor:
         ticker: str | None,
         auth: AuthorizationContext,
         obligation: Obligation | None = None,
+        request: TurnRequest | None = None,
     ) -> Answer:
         if not ticker:
-            return Answer(
-                state="out_of_scope",
-                capability_id="document_explanation",
-                text="Cần mã cổ phiếu để tra cứu tài liệu tài chính.",
-                degradation="clarify",
-            )
+            tickerless_packet = None
+            if self._g2_test_enabled and request is not None:
+                scoped_contracts = (
+                    ("ai_chat.infrastructure.tc02_bank_branch_chat_adapter", "source_tickerless_context_packet", "g2_tc02_source_tickerless"),
+                    ("ai_chat.infrastructure.tc03_debt_holding_chat_adapter", "source_tickerless_context_profile", "g2_tc03_source_tickerless"),
+                    ("ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract", "source_tickerless_context_profile", "g2_tc07_source_underwriter"),
+                    ("ai_chat.infrastructure.tc08_distribution_agency_chat_adapter", "source_tickerless_context_profile", "g2_tc08_source_tickerless"),
+                    ("ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter", "source_tickerless_context_profile", "g2_medco_tc04_source_tickerless"),
+                    ("ai_chat.infrastructure.vsh8_current_chat_contract", "source_tickerless_context_profile", "g2_vsh8_source_tickerless"),
+                    ("ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract", "source_tickerless_context_profile", "g2_tc05_source_eligible_auto"),
+                    ("ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter", "source_tickerless_context_profile", "g2_sh09_source_tickerless"),
+                    ("ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract", "source_tickerless_context_profile", "g2_hpa_tc06_source_eligible_auto"),
+                )
+                for module_name, function_name, marker in scoped_contracts:
+                    tickerless_packet = self._source_tickerless_context(
+                        module_name, function_name, request, marker=marker,
+                    )
+                    if tickerless_packet is not None:
+                        break
+            if tickerless_packet is None:
+                return Answer(
+                    state="out_of_scope",
+                    capability_id="document_explanation",
+                    text="Cần mã cổ phiếu để tra cứu tài liệu tài chính.",
+                    degradation="clarify",
+                )
         if self._document is None:
             return Answer(
                 state="out_of_scope",
@@ -884,7 +977,7 @@ class DeterministicExecutor:
                     "insufficient", "Nguồn tài liệu chưa hỗ trợ đầy đủ điều kiện truy xuất của yêu cầu này.",
                     "document_explanation", degradation="retrieval_contract_unsupported",
                 )
-        parameters = {"ticker": ticker, "auth": auth}
+        parameters = {"ticker": ticker or "", "auth": auth}
         if supports_obligation:
             parameters["obligation"] = obligation
         answer = self._document.answer(text, **parameters)

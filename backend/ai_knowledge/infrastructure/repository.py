@@ -5,6 +5,7 @@ import unicodedata
 from functools import reduce
 from operator import or_
 
+from django.conf import settings
 from django.contrib.postgres.search import SearchQuery, SearchRank
 from django.db import connections
 from django.db.models import F, Q, QuerySet, Value
@@ -13,6 +14,9 @@ from django.db.models import FloatField
 from pgvector.django import CosineDistance
 
 from ai_knowledge.application.ports import RetrievalFilter, RetrievedChunk
+from ai_knowledge.application.runtime_statement_tables import (
+    parse_eligible_raw_statement_chunk,
+)
 from ai_knowledge.application.source_temporal import official_publication_date, publication_within_cutoff
 from ai_knowledge.application.typed_tables import TypedFinancialTable
 from ai_knowledge.db_router import knowledge_database_alias
@@ -130,8 +134,22 @@ class DjangoKnowledgeSearchRepository:
     deterministic test fallback and must not be used for retrieval benchmarks.
     """
 
-    def __init__(self, *, database_alias: str | None = None):
+    def __init__(
+        self,
+        *,
+        database_alias: str | None = None,
+        allow_runtime_raw_statement_tables: bool | None = None,
+    ):
         self.database_alias = database_alias or knowledge_database_alias()
+        self.allow_runtime_raw_statement_tables = (
+            bool(getattr(
+                settings,
+                "AI_KNOWLEDGE_RUNTIME_RAW_STATEMENT_TABLES_ENABLED",
+                False,
+            ))
+            if allow_runtime_raw_statement_tables is None
+            else bool(allow_runtime_raw_statement_tables)
+        )
 
     def source_publications(self, filters: RetrievalFilter, version_ids) -> dict[str, str]:
         if filters.knowledge_as_of is None:
@@ -185,10 +203,11 @@ class DjangoKnowledgeSearchRepository:
         table_title_terms: tuple[str, ...] = (),
     ) -> tuple[TypedFinancialTable, ...]:
         bounded_limit = max(1, min(int(limit), 50))
-        queryset = self._eligible_queryset(
+        eligible_queryset = self._eligible_queryset(
             filters,
             database_alias=self.database_alias,
-        ).filter(
+        )
+        queryset = eligible_queryset.filter(
             metadata__has_key="typed_table_contract_v2"
         )
         if filters.latest_period_only:
@@ -264,6 +283,82 @@ class DjangoKnowledgeSearchRepository:
                     break
             if len(tables) >= bounded_limit:
                 break
+        if (
+            self.allow_runtime_raw_statement_tables
+            and len(tables) < bounded_limit
+        ):
+            raw_statement_families = tuple(
+                family for family in table_families
+                if family in {"balance_sheet", "income_statement", "cash_flow"}
+            )
+            if raw_statement_families:
+                raw_queryset = eligible_queryset.filter(
+                    section_type__in=raw_statement_families,
+                ).exclude(
+                    metadata__has_key="typed_table_contract_v2",
+                ).exclude(
+                    metadata__has_key="table_contract",
+                ).order_by(
+                    "-version__document__period_end",
+                    "ordinal",
+                    "chunk_id",
+                )
+                raw_title_matches = []
+                raw_fallback_tables = []
+                annual_context_by_version = {}
+                for chunk in raw_queryset[: bounded_limit * 10]:
+                    # Existing typed/legacy table payloads are never reparsed
+                    # by the fallback; this is exclusively a page-statement
+                    # compatibility lane.
+                    document = chunk.version.document
+                    report_period = document.period_end
+                    report_type = str(document.report_type or "").strip().lower()
+                    context_chunks = ()
+                    if (
+                        report_type == "annual_audited_financial_statement"
+                        and report_period is not None
+                        and report_period.month == 12
+                        and report_period.day == 31
+                    ):
+                        version_id = str(chunk.version_id)
+                        if version_id not in annual_context_by_version:
+                            annual_context_by_version[version_id] = tuple(
+                                KnowledgeChunk.objects.using(
+                                    self.database_alias
+                                )
+                                .select_related("version__document")
+                                .filter(
+                                    version_id=chunk.version_id,
+                                    searchable=True,
+                                    page_start__gte=1,
+                                    page_start__lte=8,
+                                )
+                                .order_by("page_start", "ordinal", "chunk_id")[:24]
+                            )
+                        context_chunks = annual_context_by_version[version_id]
+                    for table in parse_eligible_raw_statement_chunk(
+                        chunk,
+                        annual_basis_chunks=context_chunks,
+                    ):
+                        if table.table_family not in raw_statement_families:
+                            continue
+                        folded_title = _fold_text(
+                            f"{table.note_title} {table.table_title}"
+                        )
+                        target = (
+                            raw_title_matches
+                            if folded_title_terms
+                            and any(term in folded_title for term in folded_title_terms)
+                            else raw_fallback_tables
+                        )
+                        target.append(table)
+                for table in (*raw_title_matches, *raw_fallback_tables):
+                    if table.table_id in seen:
+                        continue
+                    seen.add(table.table_id)
+                    tables.append(table)
+                    if len(tables) >= bounded_limit:
+                        break
         return tuple(tables)
 
     @staticmethod

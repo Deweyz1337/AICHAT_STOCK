@@ -6,6 +6,8 @@ execute the same application service without importing the delivery layer.
 
 from __future__ import annotations
 
+import re
+
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
@@ -33,7 +35,14 @@ def _document_repository():
     if getattr(settings, "AI_KNOWLEDGE_TYPED_TABLE_QA_V2_ENABLED", False):
         from ai_chat.infrastructure.knowledge import DjangoFinancialNoteKnowledgeRepositoryV2
 
-        return DjangoFinancialNoteKnowledgeRepositoryV2()
+        repository = DjangoFinancialNoteKnowledgeRepositoryV2()
+        if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+            from ai_chat.infrastructure.g2_test_financial_snapshot_repository import (
+                G2TestSnapshotFinancialDocumentRepository,
+            )
+
+            return G2TestSnapshotFinancialDocumentRepository(fallback=repository)
+        return repository
     from ai_chat.infrastructure.knowledge import DjangoFinancialNoteKnowledgeRepository
 
     return DjangoFinancialNoteKnowledgeRepository()
@@ -214,6 +223,168 @@ def _g2_test_local_r1_auxiliary_ports() -> dict[str, object]:
     }
 
 
+class _G2FullRuntimeFinancialRepository:
+    """Prefer verified R2 projection facts; use CLAW only for unconstrained gaps."""
+
+    _EXPLICIT_PERIOD = re.compile(r"\b20\d{2}\b|\b\d{1,2}[/-]\d{1,2}[/-]20\d{2}\b")
+
+    def __init__(self, primary, fallback, *, database_alias: str) -> None:
+        self._primary = primary
+        self._fallback = fallback
+        self._database_alias = database_alias
+
+    @staticmethod
+    def _fallback_scope_supported(obligation) -> bool:
+        requirements = getattr(obligation, "requirements", None)
+        if requirements is None:
+            query = str(getattr(obligation, "query_text", "") or "")
+            return not _G2FullRuntimeFinancialRepository._EXPLICIT_PERIOD.search(query)
+        if getattr(requirements, "unresolved", ()):
+            return False
+        return not any((
+            getattr(requirements, "knowledge_as_of", None),
+            getattr(requirements, "requested_scope", None),
+            getattr(requirements, "period_kind", None),
+            getattr(requirements, "requested_period", None),
+            getattr(requirements, "requested_periods", ()),
+        ))
+
+    @staticmethod
+    def _basic_statement_metrics(metrics) -> list[str]:
+        from clawdata.financial_facts import METRICS
+
+        allowed = {
+            item.key
+            for item in METRICS
+            if item.source == "statement" and item.key != "margin_lending"
+        }
+        requested = list(dict.fromkeys(str(item) for item in (metrics or ())))
+        return requested if requested and set(requested).issubset(allowed) else []
+
+    def resolve_metric_keys(self, text: str):
+        return self._primary.resolve_metric_keys(text)
+
+    def ticker_universe(self) -> set[str]:
+        from django.db.utils import OperationalError
+
+        from ai_chat.infrastructure.g2_test_r1_ports import clawdata_read_source_available
+
+        tickers = set(self._primary.ticker_universe())
+        try:
+            if clawdata_read_source_available(self._database_alias):
+                tickers.update(self._fallback.ticker_universe())
+        except OperationalError:
+            # The local warehouse remains useful when the legacy source is
+            # offline; do not turn an optional enrichment into a hard failure.
+            pass
+        return tickers
+
+    def probe_coverage(self, obligation, *, tenant_key: str = "public") -> bool:
+        from ai_chat.infrastructure.g2_test_r1_ports import clawdata_read_source_available
+
+        if self._primary.probe_coverage(obligation, tenant_key=tenant_key):
+            return True
+        if not self._fallback_scope_supported(obligation):
+            return False
+        query_text = str(getattr(obligation, "query_text", "") or "")
+        if self._EXPLICIT_PERIOD.search(query_text):
+            return False
+        requirements = getattr(obligation, "requirements", None)
+        requested_metrics = (
+            getattr(requirements, "metric_keys", ())
+            if requirements is not None
+            else self._fallback.resolve_metric_keys(query_text)[0]
+        )
+        if not self._basic_statement_metrics(requested_metrics):
+            return False
+        if not clawdata_read_source_available(self._database_alias):
+            return False
+        return bool(self._fallback.probe_coverage(obligation))
+
+    def fetch_facts_with_context(
+        self,
+        ticker: str,
+        metric_keys: list[str],
+        as_of: str,
+        *,
+        query_text: str,
+        knowledge_as_of: str | None = None,
+    ) -> dict:
+        normalized_query = str(query_text or "")
+        constrained = bool(
+            knowledge_as_of
+            or self._EXPLICIT_PERIOD.search(normalized_query)
+            or re.search(r"hợp nhất|hop nhat|riêng lẻ|rieng le|consolidated|separate", normalized_query, re.I)
+            or re.search(r"quý|quy|q[1-4]|năm tài chính|nam tai chinh|quarter|fiscal year", normalized_query, re.I)
+        )
+        return self.fetch_facts(
+            ticker,
+            metric_keys,
+            as_of,
+            knowledge_as_of=knowledge_as_of,
+            _allow_claw_fallback=not constrained,
+        )
+
+    def fetch_facts(
+        self,
+        ticker: str,
+        metric_keys: list[str],
+        as_of: str,
+        *,
+        knowledge_as_of: str | None = None,
+        scope: str | None = None,
+        period_kind: str | None = None,
+        _allow_claw_fallback: bool = False,
+    ) -> dict:
+        primary = self._primary.fetch_facts(
+            ticker,
+            metric_keys,
+            as_of,
+            knowledge_as_of=knowledge_as_of,
+            scope=scope,
+            period_kind=period_kind,
+        )
+        # CLAW exposes point-in-time legacy values only. Preserve Source-aware
+        # requirements by leaving all cutoff/scope/duration requests on R2.
+        if not _allow_claw_fallback or knowledge_as_of is not None or scope is not None or period_kind is not None:
+            return primary
+        missing = self._basic_statement_metrics(primary.get("missing_metrics") or ())
+        if not missing:
+            return primary
+
+        from ai_chat.infrastructure.g2_test_r1_ports import clawdata_read_source_available
+
+        if not clawdata_read_source_available(self._database_alias):
+            return primary
+        fallback = self._fallback.fetch_facts(ticker, missing, as_of)
+        fallback_facts = [
+            dict(fact)
+            for fact in (fallback.get("facts") or [])
+            if fact.get("metric") in missing
+        ]
+        primary_facts = [dict(fact) for fact in (primary.get("facts") or [])]
+        primary_period = primary.get("period_resolution") or {}
+        fallback_period = fallback.get("period_resolution") or {}
+        for fact in primary_facts:
+            fact["period_fallback_applied"] = bool(primary_period.get("fallback_applied"))
+        for fact in fallback_facts:
+            fact["period_fallback_applied"] = bool(fallback_period.get("fallback_applied"))
+        returned = {str(fact.get("metric")) for fact in (*primary_facts, *fallback_facts)}
+        primary["facts"] = [*primary_facts, *fallback_facts]
+        primary["missing_metrics"] = [key for key in metric_keys if key not in returned]
+        if fallback_facts:
+            combined_period = dict(primary_period)
+            combined_period["fallback_applied"] = bool(
+                primary_period.get("fallback_applied")
+                or fallback_period.get("fallback_applied")
+            )
+            combined_period["actual_periods"] = list(dict.fromkeys(
+                [*(primary_period.get("actual_periods") or ()), *(fallback_period.get("actual_periods") or ())]
+            ))
+            primary["period_resolution"] = combined_period
+        return primary
+
+
 def build_chat_service() -> ChatApplicationService:
     document_repository = _document_repository()
     relationship_repository = _relationship_repository()
@@ -221,12 +392,21 @@ def build_chat_service() -> ChatApplicationService:
     if getattr(settings, "AI_CHAT_LOCAL_STRUCTURED_R1", False):
         from ai_chat.infrastructure.local_structured import LocalStructuredFinancialRepository
 
+        financial_repository = LocalStructuredFinancialRepository(
+            database_alias=str(
+                getattr(settings, "AI_CHAT_STRUCTURED_DATABASE_ALIAS", "default")
+            )
+        )
+        if getattr(settings, "AI_CHAT_G2_R1_CLAWDATA_FALLBACK_ENABLED", False):
+            database_alias = str(getattr(settings, "CLAWDATA_DATABASE_ALIAS", "default"))
+            financial_repository = _G2FullRuntimeFinancialRepository(
+                financial_repository,
+                ClawdataFinancialRepository(),
+                database_alias=database_alias,
+            )
+
         executor = DeterministicExecutor(
-            LocalStructuredFinancialRepository(
-                database_alias=str(
-                    getattr(settings, "AI_CHAT_STRUCTURED_DATABASE_ALIAS", "default")
-                )
-            ),
+            financial_repository,
             document_repository=document_repository,
             relationship_repository=relationship_repository,
             **_g2_test_local_r1_auxiliary_ports(),

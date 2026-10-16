@@ -295,10 +295,11 @@ class LocalStructuredFinancialRepository:
         return resolve_metric_keys(None, user_message=text)
 
     def ticker_universe(self) -> set[str]:
+        from ai_knowledge.db_router import knowledge_database_alias
         from ai_knowledge.models import KnowledgeDocument
         # A recognized issuer need not already have a normalized financial
         # cell. Keep issuer identity independent from R1 metric coverage.
-        issuers = KnowledgeDocument.objects.using(self.database_alias).filter(
+        issuers = KnowledgeDocument.objects.using(knowledge_database_alias()).filter(
             tenant_key=self.tenant_key, corpus_id=self.corpus_id,
             versions__is_active=True, versions__lifecycle="published",
         ).values_list("ticker", flat=True).distinct()

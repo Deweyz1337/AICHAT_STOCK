@@ -1,0 +1,304 @@
+{
+  "schema": "g2-cn04-accepted-native-output-contract/2",
+  "basis": "Derived from each exact manifest-pinned Native actual-output artifact. The whole serialized answer is pinned after normalizing only the mutually consistent review_snapshot_as_of metadata locations.",
+  "contracts": [
+    {
+      "answer_projection_sha256": "97d95e436fbde110f6e4626ec1b4ba402e5ace536a41c9d7907744cddc7a30b2",
+      "degradation": null,
+      "manifest_sha256": "ee844459da80884f8ab2666aa90f80bfcd3f41ef641b1500e4faa48ee1ad1967",
+      "native_actual_answers_sha256": "57e5415cb75a7b8deccb4d17ef11df85cd88439b197f11f20fb9a1d9981ddc39",
+      "receipts": [
+        {
+          "citation_role": "primary_source_row",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_271646536a5d7969303dc45f20b5e3ec",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_4b8fdfebf96ece8bb511e698c1f0b056",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_777499ebed6d0f038e148fef9d6c5c84",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_d79246e532f63a0810535b3e1ba03a27",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_f0703149d87a9c05a85a7e031bd00813",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        }
+      ],
+      "text_sha256": "7674f5d45bc6273d864a9ec2b2114c9c54c2908bd573a7162721c9608434daa2",
+      "unit_key": "cn04_msn_received_noncurrent_01"
+    },
+    {
+      "answer_projection_sha256": "33b326978b811bbcd9a792ffc24a324ce6132a8b244e77062de1db5fc9e1a570",
+      "degradation": null,
+      "manifest_sha256": "a9deedf785f5110e000c2e51271c4d120836085afef648859ca9dd4cec204a31",
+      "native_actual_answers_sha256": "ba0a8eae9d3cf818909fe497defabf1f07e04555706ecfcbf65052439f78dce6",
+      "receipts": [
+        {
+          "citation_role": "primary_source_row",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_00ae544999f7a817ab7787451b142d9a",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_00b8354ba390d9e3b91f496e985b7ed3",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_133c9d74798c57d10a2e0744ee733749",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_223fc9b1286c4e115b7bf1aae9ef0eb7",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_26d105304e9a920a185e261ffd2fd7f2",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_2bdbde8dab604b844c733100bf0eb4b3",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_4e029f638cbea872eeb3c7186f35577b",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_78d4ff48721c9f3722d6b76b82122686",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_9e414ebfad49933924d0b5ac85c2d6d4",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_a439231b4e537e3a8efa9da438cabef2",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_b38c901a574a5565196cbbdad3146fb8",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_b8bcfd34deabdfdd16605b089c2bab95",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_da917d831820e1954540d6f49c36c706",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_e19c1229db2c5ea8cbb4bb0e3c0525fb",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_e6645f795551b24ad2618d7842b8571e",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_f9e7dd942a13a816b67b34f8da51c554",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        }
+      ],
+      "text_sha256": "fad0d447a413852d13fe6cc9135c676679edf138dbe9d8c685804e9e50b09e10",
+      "unit_key": "cn04_msn_paid_current_01"
+    },
+    {
+      "answer_projection_sha256": "1e3743798b0faa50d78f74270c03018fb4f5c05512c4cf4fd09b687f665e2d91",
+      "degradation": null,
+      "manifest_sha256": "3e910843cf7aa128dd77fadf2290c97662110a95376f4876d639992e8cec9f2a",
+      "native_actual_answers_sha256": "5b04f67df550f154c213b03873e0f95b388ee6c9e017cc43b587fa2f489d21ce",
+      "receipts": [
+        {
+          "citation_role": "primary_source_row",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_00ae544999f7a817ab7787451b142d9a",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_00b8354ba390d9e3b91f496e985b7ed3",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_100ffafdcd85dd0aae84ce2168d990ce",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_223fc9b1286c4e115b7bf1aae9ef0eb7",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_2bdbde8dab604b844c733100bf0eb4b3",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_3cc7db58b524bf2d5c9b5ccd1b1ae465",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_4e029f638cbea872eeb3c7186f35577b",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_6352ee281e977484f2f1258aeac72760",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_9e414ebfad49933924d0b5ac85c2d6d4",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_b8bcfd34deabdfdd16605b089c2bab95",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_da917d831820e1954540d6f49c36c706",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_e19c1229db2c5ea8cbb4bb0e3c0525fb",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_e6645f795551b24ad2618d7842b8571e",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_eebf5a874b823bfd0bea232a62ebc1cf",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_f9e7dd942a13a816b67b34f8da51c554",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_fa6976f25b76cc82869e02e1c03237dd",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        }
+      ],
+      "text_sha256": "b8d9715ca230db5a82d08d2122733420412bf5b96ae0cdc1075b36d9ac258367",
+      "unit_key": "cn04_msn_paid_noncurrent_01"
+    },
+    {
+      "answer_projection_sha256": "a0efc91c0b29229c4c79798b5398d9e7d3a19b24dec3199a98267ebceb4ddb6c",
+      "degradation": null,
+      "manifest_sha256": "f18378c26320a3d27a20982d58943f5929be1d022e5296a5da26db346be91689",
+      "native_actual_answers_sha256": "cb71cb26cf6860e83877245ab4f40887179f9f2ca17e6adb6bddd5f510c99024",
+      "receipts": [
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_06271764ad4fc4d18c8a4374114e4737",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_4e35b46408fac7699f17bd5d894a0c4d",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_a36aa9892d5dfe72c06d8af7de2a7bd2",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "primary_source_row",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_a74891021a893fc227b589c9960b6372",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_cae5ae89c4ea9504c9a691f69b7ed0c8",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        },
+        {
+          "citation_role": "supporting_source_context",
+          "evidence_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/evidence_f0703149d87a9c05a85a7e031bd00813",
+          "page_number_scheme": "pdf_physical_1_based",
+          "source_type": "reviewed_canonical_evidence"
+        }
+      ],
+      "text_sha256": "bc0dd2de037c8bf7e187daa4c6cce4fab03282e73efbdc10db4d48bcd19bbd28",
+      "unit_key": "cn04_msn_received_current_01"
+    }
+  ]
+}

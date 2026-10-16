@@ -127,6 +127,8 @@ class ExecutionCellEvidence:
     table_title: str = ""
     period: str = ""
     position: str = ""
+    source_report_type: str = ""
+    runtime_period_basis_evidence: tuple[dict, ...] = ()
 
 
 def _stable_id(*parts: object) -> str:
@@ -611,6 +613,10 @@ class FinancialTableExecutor:
                     table_title=operand.coordinate.table.table_title,
                     period=operand.coordinate.cell.period,
                     position=operand.coordinate.cell.position,
+                    source_report_type=operand.coordinate.table.report_type,
+                    runtime_period_basis_evidence=(
+                        operand.coordinate.table.runtime_period_basis_evidence
+                    ),
                 )
                 for operand in operands
             ),
@@ -1270,6 +1276,10 @@ class FinancialTableExecutor:
                     table_title=candidate.table.table_title,
                     period=candidate.cell.period,
                     position=candidate.cell.position,
+                    source_report_type=candidate.table.report_type,
+                    runtime_period_basis_evidence=(
+                        candidate.table.runtime_period_basis_evidence
+                    ),
                 )
                 for candidate in candidates.cell_candidates
                 if candidate.cell.cell_id in {

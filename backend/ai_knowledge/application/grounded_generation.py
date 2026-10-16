@@ -335,6 +335,42 @@ class GroundedAnswerRenderer:
                     continue
                 page_match = re.search(r":page:(\d+)", evidence.source_locator)
                 page = int(page_match.group(1)) if page_match else None
+                metadata = {
+                    "document_version_id": evidence.document_version_id,
+                    "table_id": evidence.table_id,
+                    "cell_id": cell_id,
+                    "source_locator": evidence.source_locator,
+                    "page_start": page,
+                    "page_end": page,
+                    "source_line": evidence.source_line,
+                    "table_title": evidence.table_title,
+                    "row_path": list(evidence.row_path),
+                    "column_path": list(evidence.column_path),
+                    "period": evidence.period or claim.period,
+                    "scope": claim.scope,
+                    "ticker": plan.ticker,
+                    "report_type": plan.report_type,
+                    # Keep source classification distinct from the user's
+                    # requested report type; plans intentionally do not set it
+                    # as evidence about a candidate document.
+                    "source_report_type": evidence.source_report_type,
+                    "position": evidence.position,
+                    "verification_status": (
+                        "calculated_from_verified_sources"
+                        if claim.claim_type == "derived"
+                        else "verified"
+                    ),
+                    "parser_version": evidence.parser_version,
+                    "executor_version": execution.trace.executor_version,
+                    "execution_trace_id": execution.trace.trace_id,
+                    "operation": plan.operation.value,
+                    "answer_shape": plan.answer_shape.value,
+                }
+                if evidence.runtime_period_basis_evidence:
+                    metadata["source_period_basis_evidence"] = [
+                        dict(item)
+                        for item in evidence.runtime_period_basis_evidence
+                    ]
                 receipts.append(
                     {
                         "evidence_id": f"{claim.claim_id}:{cell_id}",
@@ -344,39 +380,7 @@ class GroundedAnswerRenderer:
                             f"{evidence.table_id}:line:{evidence.source_line}"
                         ),
                         "claim_scope": claim.claim_id,
-                        "metadata": {
-                            "document_version_id": (
-                                evidence.document_version_id
-                            ),
-                            "table_id": evidence.table_id,
-                            "cell_id": cell_id,
-                            "source_locator": evidence.source_locator,
-                            "page_start": page,
-                            "page_end": page,
-                            "source_line": evidence.source_line,
-                            "table_title": evidence.table_title,
-                            "row_path": list(evidence.row_path),
-                            "column_path": list(evidence.column_path),
-                            "period": evidence.period or claim.period,
-                            "scope": claim.scope,
-                            "ticker": plan.ticker,
-                            "report_type": plan.report_type,
-                            "position": evidence.position,
-                            "verification_status": (
-                                "calculated_from_verified_sources"
-                                if claim.claim_type == "derived"
-                                else "verified"
-                            ),
-                            "parser_version": evidence.parser_version,
-                            "executor_version": (
-                                execution.trace.executor_version
-                            ),
-                            "execution_trace_id": (
-                                execution.trace.trace_id
-                            ),
-                            "operation": plan.operation.value,
-                            "answer_shape": plan.answer_shape.value,
-                        },
+                        "metadata": metadata,
                     }
                 )
         unique = {

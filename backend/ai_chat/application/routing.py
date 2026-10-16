@@ -255,12 +255,550 @@ class EntityResolver:
     def __init__(self, universe: Callable[[], set[str]] | set[str] | None = None, *, legacy_uppercase: bool = False, preserve_uncovered: bool = False):
         self.normalizer = InputNormalizer(universe, legacy_uppercase=legacy_uppercase, preserve_uncovered=preserve_uncovered)
 
+    @staticmethod
+    def _ts05_source_scoped_tickers(
+        text: str, tickers: tuple[str, ...], explicit: str | None,
+    ) -> tuple[str, ...] | None:
+        """Ignore ticker-like words only inside an exact approved TS05 project name.
+
+        A company universe can contain a symbol such as NAM. In a question
+        about “Nam Đồ Sơn”, that token is part of the cited project's name,
+        not a second issuer. Every occurrence outside the registered project
+        name, and every separately supplied ticker, remains in scope.
+        """
+        try:
+            from django.conf import settings
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules_for_code
+            from ai_chat.infrastructure.ts05_policy_chat_contract import (
+                fold_text,
+                is_policy_assertion_question,
+            )
+            rules = approved_chat_unit_rules_for_code(business_code="TS05")
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return None
+
+        matches = [
+            rule for rule in rules
+            if is_policy_assertion_question(text, rule, tickers=())
+        ]
+        if len(matches) != 1:
+            return None
+        rule = matches[0]
+        spec = rule.get("ts05_policy_assertion_rule")
+        if not isinstance(spec, dict):
+            return None
+        folded = fold_text(text)
+        project_spans = []
+        for name in (spec.get("object_name_vi"), spec.get("object_name")):
+            folded_name = fold_text(name)
+            if not folded_name:
+                continue
+            start = 0
+            while True:
+                start = folded.find(folded_name, start)
+                if start < 0:
+                    break
+                project_spans.append((start, start + len(folded_name)))
+                start += len(folded_name)
+
+        # Include an explicit request ticker first, then retain any symbol
+        # found elsewhere in the question. Only text occurrences wholly
+        # inside the approved project-name span may be omitted.
+        explicit_values = (str(explicit).upper(),) if explicit else ()
+        retained = list(explicit_values)
+        for symbol in tickers:
+            folded_symbol = fold_text(symbol)
+            if not folded_symbol:
+                retained.append(symbol)
+                continue
+            occurrences = [
+                match.span()
+                for match in re.finditer(
+                    rf"(?<![a-z0-9]){re.escape(folded_symbol)}(?![a-z0-9])",
+                    folded,
+                )
+            ]
+            entirely_in_project_name = bool(occurrences) and all(
+                any(start <= occurrence_start and occurrence_end <= end for start, end in project_spans)
+                for occurrence_start, occurrence_end in occurrences
+            )
+            if not entirely_in_project_name:
+                retained.append(symbol)
+        effective = tuple(dict.fromkeys(str(value).upper() for value in retained if value))
+        if not is_policy_assertion_question(text, rule, tickers=effective):
+            return None
+        return effective or (str(rule.get("ticker") or "").upper(),)
+
+    @staticmethod
+    def _qt06_source_scoped_tickers(
+        text: str, tickers: tuple[str, ...], explicit: str | None,
+    ) -> tuple[str, ...] | None:
+        """Infer only the UI partition for a uniquely matched QT06 source role.
+
+        The registered source/native ticker remains null. Symbols inside the
+        source's pinned identity names are treated as names; unrelated or
+        explicitly supplied symbols remain part of the request and prevent
+        this source-scoped routing rule from replacing them.
+        """
+        try:
+            from django.conf import settings
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules_for_code
+            from ai_chat.infrastructure.qt06_source_role_chat_contract import (
+                fold_text,
+                is_source_role_question,
+                rule_details,
+            )
+            rules = approved_chat_unit_rules_for_code(business_code="QT06")
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return None
+
+        matches = [
+            rule for rule in rules
+            if rule_details(rule) is not None
+            and is_source_role_question(
+                text, rule, allow_out_of_scope_for_routing=True,
+            )
+        ]
+        if len(matches) != 1:
+            return None
+        rule = matches[0]
+        details = rule_details(rule)
+        if details is None:
+            return None
+        partition = details["ui_partition_ticker"]
+        folded = fold_text(text)
+        identity_spans = []
+        for name in (
+            details["reporter_name"], details["subject_name"],
+            details["object_name"], details["role_raw"],
+        ):
+            folded_name = fold_text(name)
+            if not folded_name:
+                continue
+            start = 0
+            while True:
+                start = folded.find(folded_name, start)
+                if start < 0:
+                    break
+                identity_spans.append((start, start + len(folded_name)))
+                start += len(folded_name)
+
+        retained = [str(explicit).upper()] if explicit else []
+        for symbol in tickers:
+            folded_symbol = fold_text(symbol)
+            occurrences = [
+                match.span()
+                for match in re.finditer(
+                    rf"(?<![a-z0-9]){re.escape(folded_symbol)}(?![a-z0-9])",
+                    folded,
+                )
+            ] if folded_symbol else []
+            contained_in_identity = bool(occurrences) and all(
+                any(start <= occurrence_start and occurrence_end <= end for start, end in identity_spans)
+                for occurrence_start, occurrence_end in occurrences
+            )
+            if not contained_in_identity:
+                retained.append(str(symbol).upper())
+        effective = tuple(dict.fromkeys(value for value in retained if value))
+        if effective and effective != (partition,):
+            return None
+        if not is_source_role_question(
+            text, rule, tickers=effective, allow_out_of_scope_for_routing=True,
+        ):
+            return None
+        return (partition,)
+
+    @staticmethod
+    def _qt07_source_scoped_tickers(
+        text: str, tickers: tuple[str, ...], explicit: str | None,
+    ) -> tuple[str, ...] | None:
+        """Infer the UI partition for an exact reviewed QT07 source-pair question.
+
+        The resolution identifier can contain an uppercase ticker-shaped token
+        (for example, ``NQ``). Ignore such a token only when every occurrence
+        is inside a hash-pinned source-document mention that contains that
+        token. Separately supplied symbols and occurrences elsewhere remain
+        normal requested entities.
+        """
+        try:
+            from django.conf import settings
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules_for_code
+            from ai_chat.infrastructure.qt07_pair_chat_contract import (
+                is_source_pair_intent,
+                is_source_pair_question,
+                load_manifest_for_rule,
+                rule_details,
+            )
+            rules = approved_chat_unit_rules_for_code(business_code="QT07")
+            from ai_chat.application.executor import DeterministicExecutor
+            legacy_tickers = tuple(DeterministicExecutor._extract_tickers(text))
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return None
+
+        matches = []
+        for rule in rules:
+            manifest = load_manifest_for_rule(rule)
+            if manifest is not None and is_source_pair_intent(text, manifest, rule):
+                matches.append((rule, manifest))
+        if len(matches) != 1:
+            return None
+        rule, manifest = matches[0]
+        details = rule_details(manifest, rule)
+        if details is None:
+            return None
+        partition = details["ui_partition_ticker"]
+        if not partition:
+            return None
+        explicit_value = str(explicit or "").strip().upper()
+        if explicit_value and explicit_value != partition:
+            return None
+
+        question = details["question"]
+        document_mentions = question.get("required_document_mentions")
+        source_phrases = []
+        if isinstance(document_mentions, list):
+            for mention in document_mentions:
+                terms = mention.get("terms_any_of") if isinstance(mention, dict) else None
+                if isinstance(terms, list):
+                    source_phrases.extend(str(term) for term in terms if term)
+
+        def fold_with_offsets(value: str) -> tuple[str, list[tuple[int, int]]]:
+            folded_chars: list[str] = []
+            offsets: list[tuple[int, int]] = []
+            for index, raw_char in enumerate(value):
+                translated = raw_char.translate({0x0110: "D", 0x0111: "d"}).casefold()
+                for char in unicodedata.normalize("NFD", translated):
+                    if unicodedata.category(char) == "Mn":
+                        continue
+                    if "a" <= char <= "z" or "0" <= char <= "9":
+                        folded_chars.append(char)
+                        offsets.append((index, index + 1))
+                    elif folded_chars and folded_chars[-1] != " ":
+                        folded_chars.append(" ")
+                        offsets.append((index, index + 1))
+            while folded_chars and folded_chars[-1] == " ":
+                folded_chars.pop()
+                offsets.pop()
+            return "".join(folded_chars), offsets
+
+        folded_text, offsets = fold_with_offsets(text)
+        allowed_spans: list[tuple[int, int, str]] = []
+        for phrase in source_phrases:
+            folded_phrase, _ = fold_with_offsets(phrase)
+            if not folded_phrase:
+                continue
+            cursor = 0
+            while True:
+                start = folded_text.find(folded_phrase, cursor)
+                if start < 0:
+                    break
+                end = start + len(folded_phrase)
+                if end <= len(offsets):
+                    allowed_spans.append((offsets[start][0], offsets[end - 1][1], folded_phrase))
+                cursor = start + 1
+
+        candidates = tuple(dict.fromkeys(
+            str(value).strip().upper()
+            for value in (*tickers, *legacy_tickers)
+            if value
+        ))
+        retained = [explicit_value] if explicit_value else []
+        for symbol in candidates:
+            if symbol == partition:
+                retained.append(symbol)
+                continue
+            occurrences = [
+                match.span()
+                for match in re.finditer(rf"(?<!\w){re.escape(symbol)}(?!\w)", text)
+            ]
+            token = symbol.casefold()
+            context_spans = [
+                (start, end)
+                for start, end, phrase in allowed_spans
+                if re.search(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])", phrase)
+            ]
+            confined_to_source_mention = bool(occurrences) and bool(context_spans) and all(
+                any(start <= occurrence_start and occurrence_end <= end for start, end in context_spans)
+                for occurrence_start, occurrence_end in occurrences
+            )
+            if not confined_to_source_mention:
+                retained.append(symbol)
+
+        effective = tuple(dict.fromkeys(value for value in retained if value))
+        if effective and effective != (partition,):
+            return None
+        if not is_source_pair_question(
+            text, manifest, rule, requested_tickers=effective,
+        ):
+            return None
+        return (partition,)
+
+    def _ftel20_source_scoped_tickers(
+        self, text: str, text_tickers: tuple[str, ...], explicit: str | None,
+    ) -> tuple[str, ...] | None:
+        """Keep FPT names inside the approved counterparty sentence as an object."""
+        try:
+            from ai_chat.infrastructure.ftel20_chat_contract import (
+                resolve_exact_caller,
+                reporter_partition,
+                runtime_packet,
+            )
+
+            _helper, packet = runtime_packet()
+            partition = reporter_partition(packet)
+            if explicit and str(explicit).upper() != partition:
+                return None
+            _helper, _packet, unit = resolve_exact_caller(
+                text, ticker=partition, operation="lookup", fetch_all=False,
+            )
+        except Exception:
+            return None
+        query = unit.query
+        allowed_source_names = tuple(
+            str(query.get(key) or "")
+            for key in ("subject_name", "counterparty_name")
+            if query.get(key)
+        )
+        for symbol in tuple(dict.fromkeys(str(value).upper() for value in text_tickers if value)):
+            if symbol == partition:
+                continue
+            occurrences = list(re.finditer(
+                rf"(?<![A-Za-z0-9]){re.escape(symbol)}(?![A-Za-z0-9])", text, re.IGNORECASE,
+            ))
+            allowed_spans = []
+            for name in allowed_source_names:
+                for match in re.finditer(re.escape(name), text, re.IGNORECASE):
+                    allowed_spans.append((match.start(), match.end()))
+            if not occurrences or any(
+                not any(start <= match.start() and match.end() <= end for start, end in allowed_spans)
+                for match in occurrences
+            ):
+                return None
+        return (partition,)
+
     def resolve_tickers(self, text: str, explicit: str | None = None) -> tuple[str, ...]:
-        values = ((explicit,) if explicit else ()) + self.normalizer.tickers(text)
+        text_tickers = self.normalizer.tickers(text)
+        source_scoped = self._ts05_source_scoped_tickers(text, text_tickers, explicit)
+        if source_scoped is None:
+            source_scoped = self._qt06_source_scoped_tickers(text, text_tickers, explicit)
+        if source_scoped is None:
+            source_scoped = self._qt07_source_scoped_tickers(text, text_tickers, explicit)
+        if source_scoped is None and ObligationCompiler._g2_snapshot_flag_enabled():
+            source_scoped = self._ftel20_source_scoped_tickers(text, text_tickers, explicit)
+        values = source_scoped if source_scoped is not None else ((explicit,) if explicit else ()) + text_tickers
         return tuple(dict.fromkeys(str(value).upper() for value in values if value and str(value).upper() not in _NON_ISSUER_SYMBOLS))
 
 
 class ObligationCompiler:
+    @staticmethod
+    def _g2_associate_subject_scope_only(
+        lowered: str, tickers: tuple[str, ...], predicates: tuple[str, ...],
+    ) -> bool:
+        """Treat a group's subsidiaries as subject scope, not another ask.
+
+        This is deliberately limited to the G2 trial profile. A subsidiary
+        predicate is retained whenever the text independently asks which
+        subsidiaries, lists them, or otherwise names them as a deliverable.
+        """
+        if not ObligationCompiler._g2_snapshot_flag_enabled():
+            return False
+        symbols = tuple(dict.fromkeys(str(value).upper() for value in tickers if value))
+        if symbols != ("MSN",) or not {"HAS_SUBSIDIARY", "HAS_ASSOCIATE"}.issubset(predicates):
+            return False
+        try:
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules
+
+            if not approved_chat_unit_rules(ticker="MSN", business_code="SH02"):
+                return False
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return False
+        has_group_scope = re.search(
+            r"\bnhom\s+masan\b[^,;?.!]{0,48}\bva cac\s+cong ty con\b",
+            lowered,
+        ) is not None
+        if not has_group_scope or not any(alias in lowered for alias in (
+            "cong ty lien ket", "cty lien ket", "cong ty lien doanh",
+            "cty lien doanh", "lien doanh lien ket", "associate", "joint venture",
+        )):
+            return False
+        subsidiary_is_deliverable = ObligationCompiler._g2_explicit_subsidiary_target(lowered)
+        explicit_population = any(marker in lowered for marker in (
+            "toan bo", "day du", "tat ca", "complete list", "entire population",
+        ))
+        return not subsidiary_is_deliverable and not explicit_population
+
+    @staticmethod
+    def _g2_explicit_subsidiary_target(lowered: str) -> bool:
+        return any(re.search(pattern, lowered) for pattern in (
+            r"\bcong ty con\s+(?:nao|gi|which|what)\b",
+            r"\bsubsidiaries\s+(?:which|what)\b",
+            r"\b(?:liet ke|danh sach|list)\b[^?.!;]{0,80}\b(?:cong ty con|subsidiaries)\b",
+            r"\bcong ty con\b[^?.!;]{0,60}\b(?:va|and)\b[^?.!;]{0,60}"
+            r"\b(?:cong ty lien ket|cty lien ket|associates?)\s+(?:nao|gi|which|what)\b",
+        ))
+
+    @staticmethod
+    def _g2_snapshot_flag_enabled() -> bool:
+        try:
+            from django.conf import settings
+
+            return bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False))
+        except Exception:
+            return False
+
+    @staticmethod
+    def _g2_ts04_operations_lookup(text: str, tickers: tuple[str, ...]) -> bool:
+        """Recognize only the staged VSH plant-operation source shape."""
+        try:
+            from django.conf import settings
+
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return False
+        except Exception:
+            return False
+        if tuple(dict.fromkeys(str(value).upper() for value in tickers if value)) != ("VSH",):
+            return False
+        lowered = _fold(text)
+        has_operation = any(term in lowered for term in ("van hanh", "operat"))
+        has_plant_target = any(term in lowered for term in (
+            "nha may", "hydropower plant", "power plant", "plant",
+        ))
+        return has_operation and has_plant_target
+
+    @staticmethod
+    def _g2_mht_visual_ownership_rule(text: str, tickers: tuple[str, ...]) -> dict | None:
+        """Resolve one named MHT chart edge to its approved storage rule."""
+        try:
+            from django.conf import settings
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules
+            rules = approved_chat_unit_rules(ticker="MHT", business_code="SH04")
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return None
+        symbols = tuple(dict.fromkeys(str(value or "").upper() for value in tickers if value))
+        if symbols and symbols != ("MHT",):
+            return None
+        folded = _fold(text)
+        if not folded or not any(term in folded for term in ("so huu", "nam giu", "ownership")):
+            return None
+        matches = []
+        for rule in rules:
+            subject = str(rule.get("selected_subject_name") or "").strip()
+            object_name = str(rule.get("selected_object_name") or "").strip()
+            folded_subject, folded_object = _fold(subject), _fold(object_name)
+            subject_at, object_at = folded.find(folded_subject), folded.find(folded_object)
+            if subject and object_name and subject_at >= 0 and object_at > subject_at:
+                matches.append(rule)
+        return matches[0] if len(matches) == 1 else None
+
+    @staticmethod
+    def _g2_mht_visual_ownership_request(text: str, tickers: tuple[str, ...]) -> bool:
+        """Route a named forward MHT chart question into its fail-closed selector."""
+        return ObligationCompiler._g2_mht_visual_ownership_rule(text, tickers) is not None
+
+    @staticmethod
+    def _g2_ts05_policy_assertion_rule(text: str, tickers: tuple[str, ...]) -> dict | None:
+        """Resolve one request to an approved source-local TS05 rule."""
+        try:
+            from django.conf import settings
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules_for_code
+            from ai_chat.infrastructure.ts05_policy_chat_contract import is_policy_assertion_question
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return None
+        symbols = tuple(dict.fromkeys(str(value or "").upper() for value in tickers if value))
+        if len(symbols) > 1:
+            return None
+        try:
+            rules = approved_chat_unit_rules_for_code(business_code="TS05")
+        except (AttributeError, TypeError, ValueError):
+            return None
+        matches = [
+            rule for rule in rules
+            if is_policy_assertion_question(text, rule, tickers=symbols)
+        ]
+        return matches[0] if len(matches) == 1 else None
+
+    @staticmethod
+    def _g2_qt06_source_role_rule(text: str, tickers: tuple[str, ...]) -> dict | None:
+        """Resolve one manifest-bound source-disclosed role request.
+
+        Out-of-scope variants are routed to the QT06 selector so it can refuse
+        currentness, date, history, or population requests before Native runs.
+        """
+        try:
+            from django.conf import settings
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules_for_code
+            from ai_chat.infrastructure.qt06_source_role_chat_contract import (
+                is_source_role_question,
+                rule_details,
+            )
+            rules = approved_chat_unit_rules_for_code(business_code="QT06")
+        except (ImportError, RuntimeError, AttributeError, TypeError, ValueError):
+            return None
+        symbols = tuple(dict.fromkeys(str(value or "").strip().upper() for value in tickers if value))
+        if len(symbols) > 1:
+            return None
+        matches = [
+            rule for rule in rules
+            if rule_details(rule) is not None
+            and is_source_role_question(
+                text, rule, tickers=symbols, allow_out_of_scope_for_routing=True,
+            )
+        ]
+        return matches[0] if len(matches) == 1 else None
+
+    @staticmethod
+    def _g2_source_transaction_code(text: str, tickers: tuple[str, ...]) -> str | None:
+        """Recognize a registered source-disclosed transaction only in G2 test mode."""
+        try:
+            from django.conf import settings
+
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_test_financial_snapshot_repository import (
+                _SUPPORTED_TICKER_CODE,
+                _request_code,
+            )
+        except (ImportError, RuntimeError, AttributeError):
+            return None
+        symbols = tuple(dict.fromkeys(str(value or "").upper() for value in tickers if value))
+        if len(symbols) != 1:
+            return None
+        ticker = symbols[0]
+        allowed = _SUPPORTED_TICKER_CODE.get(ticker)
+        allowed_codes = {allowed} if isinstance(allowed, str) else set(allowed or ())
+        code = _request_code(text, ticker)
+        # Only TC10 is a source transaction. Balance families retain their
+        # separate requirement and validation contract.
+        return code if code == "TC10" and code in allowed_codes else None
+
+    @staticmethod
+    def _g2_msn_annual_total_case(text: str, tickers: tuple[str, ...]) -> str | None:
+        """Recognize one of the six source-locked MSN annual rows in G2 mode."""
+        try:
+            from django.conf import settings
+
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+            from ai_chat.infrastructure.g2_test_financial_snapshot_repository import _msn_annual_total_intent
+        except (ImportError, RuntimeError, AttributeError):
+            return None
+        symbols = tuple(dict.fromkeys(str(value or "").upper() for value in tickers if value))
+        if symbols != ("MSN",):
+            return None
+        return _msn_annual_total_intent(text, "MSN")
+
     @staticmethod
     def _g2_two_role_lookup(text: str, tickers: tuple[str, ...], predicates: tuple[str, ...], operation: str) -> bool:
         """Gate the one supported same-issuer, point-dated two-role lookup.
@@ -320,12 +858,425 @@ class ObligationCompiler:
             return False
         return True
 
+    @staticmethod
+    def _g2_cross_issuer_role_clauses(
+        text: str,
+        tickers: tuple[str, ...],
+        predicates: tuple[str, ...],
+        operation: str,
+    ) -> tuple[Obligation, ...] | None:
+        """Split two explicit G2 role clauses only when each names one issuer.
+
+        This is deliberately limited to the approved QT01/QT05 shape. The
+        clause text is retained independently so a point day on the QT05
+        observation cannot become a membership date for the QT01 source table.
+        """
+        try:
+            from django.conf import settings
+
+            if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                return None
+        except Exception:
+            return None
+
+        allowed = {"HAS_BOARD_MEMBER", "HAS_CHIEF_ACCOUNTANT"}
+        if set(predicates) != allowed or len(predicates) != 2 or operation not in {"lookup", "list", "complete_set"}:
+            return None
+        issuer_symbols = tuple(dict.fromkeys(str(value).upper() for value in tickers if value))
+        if len(issuer_symbols) != 2:
+            return None
+
+        folded = _fold(text)
+        if any(marker in folded for marker in (
+            "known as of", "as known", "published as of", "published up to",
+            "duoc biet den", "duoc cong bo den", "cong bo den", "tinh den",
+        )):
+            return None
+        if any(marker in folded for marker in (
+            "hien tai", "hien nay", "bay gio", "moi nhat", "duong nhiem",
+            "current", "currently", "today", "now",
+        )):
+            return None
+        if re.search(r"\b(?:bao nhieu|so luong|how many|number of|count|total)\b", folded):
+            return None
+
+        def evaluate_separator(separator):
+            clauses = (
+                text[:separator.start()].strip(" \t\r\n,;"),
+                text[separator.end():].strip(" \t\r\n,;"),
+            )
+            local_predicates: list[str] = []
+            local_tickers: list[str] = []
+            for clause in clauses:
+                found_predicates = ObligationCompiler._relationship_predicates(_fold(clause))
+                if len(found_predicates) != 1 or found_predicates[0] not in allowed:
+                    return None
+                found_tickers = tuple(dict.fromkeys(
+                    match.group(1).upper()
+                    for match in _TICKER_RE.finditer(clause)
+                    if match.group(1).upper() in issuer_symbols
+                ))
+                if len(found_tickers) != 1:
+                    return None
+                local_predicates.append(found_predicates[0])
+                local_tickers.append(found_tickers[0])
+            if set(local_predicates) != allowed or local_tickers[0] == local_tickers[1]:
+                return None
+            return clauses, tuple(local_predicates), tuple(local_tickers)
+
+        # Prefer an explicit semicolon, which can disambiguate a conjunction
+        # inside a clause such as “members and roles”; otherwise accept one
+        # conjunction only when it yields a unique issuer/role partition.
+        semicolons = tuple(re.finditer(r";", text))
+        separators = semicolons or tuple(re.finditer(r"(?i)(?<!\w)(?:và|and)(?!\w)", text))
+        valid_partitions = tuple(
+            (separator, *partition)
+            for separator in separators
+            if (partition := evaluate_separator(separator)) is not None
+        )
+        if len(valid_partitions) != 1:
+            return None
+        _separator, raw_clauses, clause_predicates, clause_tickers = valid_partitions[0]
+
+        # A cutoff is not an observed role date. Multiple dates are ambiguous
+        # for this bounded clause splitter, so leave the original combined ask
+        # to the existing fail-closed route.
+        day_matches = []
+        for pattern in (
+            r"(?<!\d)(20\d{2})-(\d{2})-(\d{2})(?!\d)",
+            r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](20\d{2})(?!\d)",
+        ):
+            for match in re.finditer(pattern, text):
+                try:
+                    if pattern.startswith("(?<!\\d)(20"):
+                        date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+                    else:
+                        date(int(match.group(3)), int(match.group(2)), int(match.group(1)))
+                except ValueError:
+                    return None
+                day_matches.append(match)
+        if len(day_matches) != 1:
+            return None
+
+        # A date before the first issuer in the first clause may be a shared
+        # frame (or an ambiguously associated date). Do not rewrite the user's
+        # wording by moving it to QT05 or stripping it from QT01; fail closed.
+        date_match = day_matches[0] if day_matches else None
+        date_clause_index = 0 if date_match.start() < _separator.start() else 1
+        if clause_predicates[date_clause_index] != "HAS_CHIEF_ACCOUNTANT":
+            return None
+        if date_match and date_match.start() < _separator.start():
+            first_clause_tickers = tuple(
+                match for match in _TICKER_RE.finditer(text[:_separator.start()])
+                if match.group(1).upper() == clause_tickers[0]
+            )
+            if not first_clause_tickers or date_match.start() < first_clause_tickers[0].start():
+                return None
+
+        result: list[Obligation] = []
+        for predicate, ticker, clause in zip(clause_predicates, clause_tickers, raw_clauses):
+            role_key = "qt01" if predicate == "HAS_BOARD_MEMBER" else "qt05"
+            local_operation = ObligationCompiler._relationship_operation(_fold(clause), (predicate,))
+            result.append(Obligation(
+                f"relationship-g2-cross-{role_key}",
+                "relationship",
+                (ticker,),
+                concept_id="relationship_graph",
+                period=ObligationCompiler._period(clause),
+                operation=local_operation,
+                evidence_requirement="any_authoritative",
+                fetch_all=local_operation in {"complete_set", "set_intersection", "set_difference", "count_compare", "temporal_diff"},
+                query_text=clause,
+                relation_predicates=(predicate,),
+            ))
+        return tuple(result)
+
     def compile(self, request: TurnRequest, *, tickers: tuple[str, ...] = ()) -> tuple[Obligation, ...]:
         text, lowered = request.text.strip(), _fold(request.text)
         obligations: list[Obligation] = []
-        relation_predicates = self._relationship_predicates(lowered)
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract import (
+                    source_tickerless_context_profile as _tc07_source_profile,
+                    build_source_obligation as _tc07_build_source_obligation,
+                )
+                if _tc07_source_profile(request) is not None:
+                    _tc07_obligation, _tc07_note = _tc07_build_source_obligation(request)
+                    return (_tc07_obligation,)
+        except Exception:
+            pass
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.domain.contracts import AnswerRequirements as _AnswerRequirements
+                from ai_chat.infrastructure.vsh8_current_chat_contract import (
+                    CONCEPT_ID as _VSH8_CONCEPT_ID,
+                    source_tickerless_context_profile as _vsh8_source_profile,
+                )
+
+                if _vsh8_source_profile(request) is not None:
+                    _day = date(2025, 12, 31)
+                    _requirements = _AnswerRequirements(
+                        required_concepts=(_VSH8_CONCEPT_ID,),
+                        operation="lookup",
+                        requested_period=_day,
+                        period_kind="point",
+                        requested_scope="consolidated",
+                        qualitative_concept=_VSH8_CONCEPT_ID,
+                        requested_unit="VND",
+                    )
+                    return (Obligation(
+                        "vsh8-source-point-1",
+                        "document_fact",
+                        (),
+                        concept_id=_VSH8_CONCEPT_ID,
+                        period=_day.isoformat(),
+                        operation="lookup",
+                        evidence_requirement="document",
+                        fetch_all=False,
+                        query_text=str(request.text),
+                        requirements=_requirements,
+                    ),)
+        except Exception:
+            pass
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.tc08_distribution_agency_chat_adapter import (
+                    CONCEPT_ID as _TC08_CONCEPT_ID,
+                    source_tickerless_context_profile as _tc08_source_profile,
+                )
+                from ai_chat.domain.contracts import AnswerRequirements as _AnswerRequirements
+
+                if _tc08_source_profile(request) is not None:
+                    _requirements = _AnswerRequirements(
+                        required_concepts=(_TC08_CONCEPT_ID,),
+                        operation="lookup",
+                        qualitative_concept=_TC08_CONCEPT_ID,
+                    )
+                    return (Obligation(
+                        "tc08-source-agent-1",
+                        "document_fact",
+                        (),
+                        concept_id=_TC08_CONCEPT_ID,
+                        operation="lookup",
+                        evidence_requirement="document",
+                        fetch_all=False,
+                        # Keep the caller's original bytes through the
+                        # repository/worker boundary; validate its
+                        # NFKC/case/whitespace equivalence before the worker
+                        # selects the pinned Native query.
+                        query_text=str(request.text),
+                        requirements=_requirements,
+                    ),)
+        except Exception:
+            pass
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter import (
+                    CONCEPT_ID as _MEDCO_TC04_CONCEPT_ID,
+                    source_tickerless_context_profile as _medco_tc04_source_profile,
+                )
+                from ai_chat.domain.contracts import AnswerRequirements as _AnswerRequirements
+
+                if _medco_tc04_source_profile(request) is not None:
+                    _requirements = _AnswerRequirements(
+                        required_concepts=(_MEDCO_TC04_CONCEPT_ID,),
+                        operation="lookup",
+                        qualitative_concept=_MEDCO_TC04_CONCEPT_ID,
+                    )
+                    return (Obligation(
+                        "medco-tc04-source-guarantee-1",
+                        "document_fact",
+                        (),
+                        concept_id=_MEDCO_TC04_CONCEPT_ID,
+                        operation="lookup",
+                        evidence_requirement="document",
+                        fetch_all=False,
+                        query_text=str(request.text),
+                        requirements=_requirements,
+                    ),)
+        except Exception:
+            pass
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.tc03_debt_holding_chat_adapter import (
+                    CONCEPT_ID as _TC03_CONCEPT_ID,
+                    source_tickerless_context_profile,
+                )
+                from ai_chat.domain.contracts import AnswerRequirements as _AnswerRequirements
+
+                _tc03_pair = source_tickerless_context_profile(request)
+                if _tc03_pair is not None:
+                    _tc03_rule, _tc03_profile = _tc03_pair
+                    _tc03_query = _tc03_profile["manifest"]["approved_native_query"]
+                    _tc03_day = date.fromisoformat(str(_tc03_query["as_of"]))
+                    _tc03_requirements = _AnswerRequirements(
+                        required_concepts=(_TC03_CONCEPT_ID,),
+                        operation="lookup",
+                        requested_period=_tc03_day,
+                        period_kind="point",
+                        requested_scope=None,
+                        requested_unit="VND",
+                        qualitative_concept=_TC03_CONCEPT_ID,
+                    )
+                    return (Obligation(
+                        "tc03-source-point-1",
+                        "document_fact",
+                        (),
+                        concept_id=_TC03_CONCEPT_ID,
+                        period=_tc03_day.isoformat(),
+                        operation="lookup",
+                        evidence_requirement="document",
+                        fetch_all=False,
+                        query_text=text,
+                        requirements=_tc03_requirements,
+                    ),)
+        except Exception:
+            pass
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.tc02_bank_branch_chat_adapter import (
+                    CONCEPT_ID as _TC02_CONCEPT_ID,
+                    source_tickerless_context_packet,
+                )
+                from ai_chat.domain.contracts import AnswerRequirements as _AnswerRequirements
+
+                if source_tickerless_context_packet(request) is not None:
+                    _rule, _packet = source_tickerless_context_packet(request)
+                    _day = date.fromisoformat(str(_packet.manifest["query_template"]["as_of"]))
+                    _requirements = _AnswerRequirements(
+                        required_concepts=(_TC02_CONCEPT_ID,),
+                        operation="lookup",
+                        requested_period=_day,
+                        period_kind="point",
+                        requested_scope="consolidated",
+                        qualitative_concept=_TC02_CONCEPT_ID,
+                    )
+                    return (Obligation(
+                        "tc02-source-point-1",
+                        "document_fact",
+                        (),
+                        concept_id=_TC02_CONCEPT_ID,
+                        period=_day.isoformat(),
+                        operation="lookup",
+                        evidence_requirement="document",
+                        fetch_all=False,
+                        query_text=text,
+                        requirements=_requirements,
+                    ),)
+        except Exception:
+            pass
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.ftel20_chat_contract import (
+                    CONCEPT_ID as _FTEL20_CONCEPT_ID,
+                    is_ftel20_obligation,
+                    resolve_exact_caller,
+                    reporter_partition,
+                    runtime_packet,
+                )
+                _helper, _packet = runtime_packet()
+                partition = reporter_partition(_packet)
+                if tuple(str(value).upper() for value in tickers if value) in ((), (partition,)):
+                    _helper, packet, unit = resolve_exact_caller(
+                        text,
+                        requested_tickers=tickers,
+                        operation="lookup",
+                        fetch_all=False,
+                        knowledge_as_of=request.known_as_of,
+                        requested_scope="consolidated",
+                    )
+                    from ai_chat.domain.contracts import AnswerRequirements
+                    point = date.fromisoformat(str(unit.query["as_of"]))
+                    requirements = AnswerRequirements(
+                        required_concepts=(_FTEL20_CONCEPT_ID,),
+                        operation="lookup",
+                        requested_period=point,
+                        period_kind="point",
+                        requested_scope="consolidated",
+                        qualitative_concept=_FTEL20_CONCEPT_ID,
+                    )
+                    obligation = Obligation(
+                        "ftel20-point-1",
+                        "document_fact",
+                        entities=(reporter_partition(packet),),
+                        concept_id=_FTEL20_CONCEPT_ID,
+                        period=point.isoformat(),
+                        operation="lookup",
+                        evidence_requirement="document",
+                        fetch_all=False,
+                        query_text=text,
+                        requirements=requirements,
+                    )
+                    if is_ftel20_obligation(obligation):
+                        return (obligation,)
+        except Exception:
+            pass
+        g2_msn_annual_case = self._g2_msn_annual_total_case(text, tickers)
+        g2_mht_visual_rule = self._g2_mht_visual_ownership_rule(text, tickers)
+        g2_mht_visual = g2_mht_visual_rule is not None
+        g2_ts05_policy_rule = self._g2_ts05_policy_assertion_rule(text, tickers)
+        g2_ts05_policy_assertion = g2_ts05_policy_rule is not None
+        g2_qt06_role_rule = self._g2_qt06_source_role_rule(text, tickers)
+        g2_qt06_role = g2_qt06_role_rule is not None
+        g2_qt07_pair_rule = None
+        try:
+            from django.conf import settings
+            if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+                from ai_chat.infrastructure.g2_ui_manifest_registry import approved_chat_unit_rules_for_code
+                from ai_chat.infrastructure.qt07_pair_chat_contract import is_source_pair_intent, load_manifest_for_rule
+
+                matched_qt07 = []
+                for rule in approved_chat_unit_rules_for_code(business_code="QT07"):
+                    manifest = load_manifest_for_rule(rule)
+                    if manifest is not None and is_source_pair_intent(
+                        text, manifest, rule,
+                    ):
+                        matched_qt07.append(rule)
+                if len(matched_qt07) == 1:
+                    g2_qt07_pair_rule = matched_qt07[0]
+        except Exception:
+            g2_qt07_pair_rule = None
+        relationship_tickers = tickers
+        if (g2_ts05_policy_assertion or g2_qt06_role or g2_qt07_pair_rule or g2_mht_visual_rule) and not relationship_tickers:
+            selected_rule = (
+                g2_ts05_policy_rule if g2_ts05_policy_assertion
+                else g2_qt06_role_rule if g2_qt06_role
+                else g2_qt07_pair_rule if g2_qt07_pair_rule
+                else g2_mht_visual_rule
+            )
+            relationship_tickers = (str(selected_rule.get("ticker") or "").upper(),)
+        relation_predicates = (
+            ("CONCURRENT_ROLES",) if g2_qt07_pair_rule
+            else ("HAS_OTHER_ROLE",) if g2_qt06_role
+            else
+            ("INVESTS_IN_PROJECT",) if g2_ts05_policy_assertion
+            else ("HOLDS_EQUITY_IN",) if g2_mht_visual
+            else self._relationship_predicates(lowered)
+        )
+        if g2_msn_annual_case:
+            # “Masan Group and its subsidiaries” identifies the reporting
+            # group for a numeric disclosure row; it is not a subsidiary-list
+            # deliverable. Keep other requests on the ordinary graph route.
+            relation_predicates = ()
+        if not relation_predicates and self._g2_ts04_operations_lookup(text, tickers):
+            relation_predicates = ("OPERATES",)
         if not relation_predicates:
             relation_predicates = self._context_relationship_predicates(request)
+        g2_associate_scope_only = self._g2_associate_subject_scope_only(
+            lowered, tickers, relation_predicates,
+        )
+        if g2_associate_scope_only:
+            relation_predicates = tuple(
+                predicate for predicate in relation_predicates
+                if predicate != "HAS_SUBSIDIARY"
+            )
         curated_education = bool(looks_like_education_request(text) and resolve_education(text, request.locale).topic_ids)
         if not relation_predicates and (curated_education or any(
             token in lowered for token in ("la gi", "what is", "define", "dinh nghia")
@@ -341,18 +1292,27 @@ class ObligationCompiler:
         if corporate:
             actions = ("cash_dividend", "stock_dividend") if any(token in lowered for token in ("co tuc", "cổ tức")) else ()
             obligations.append(Obligation("corporate-action-1", "corporate_action", tickers, operation="history", evidence_requirement="structured", action_types=actions, fetch_all=any(token in lowered for token in ("toan bo", "toàn bộ", "lich su", "lịch sử")), query_text=text))
+        g2_source_transaction_code = self._g2_source_transaction_code(text, tickers)
         document_topics = _financial_document_topics(text)
         document_topic = document_topics[0] if len(document_topics) == 1 else None
         # A bounded document topic is a stronger identity than the broad
         # ``loans`` business alias.  Retain the finite topic id so the source
         # adapter can choose the correct table/direction and validation can
         # reject an unrelated aggregate loan value.
-        concept = document_topic or (None if document_topics else self._concept(lowered))
+        concept = (
+            "g2_qt07_concurrent_roles"
+            if g2_qt07_pair_rule
+            else "g2_source_annual_total"
+            if g2_msn_annual_case
+            else "g2_source_disclosed_transaction"
+            if g2_source_transaction_code == "TC10"
+            else document_topic or (None if document_topics else self._concept(lowered))
+        )
         # Source words express user context, not an unconditional route.  The
         # governed concept policy decides whether a BCTC can directly answer
         # the concept or is only supporting evidence.
         policy = policy_for_concept(concept)
-        document_obligation = (bool(document_topics) or self._looks_document(lowered)) and (
+        document_obligation = (bool(document_topics) or self._looks_document(lowered) or bool(g2_source_transaction_code) or bool(g2_msn_annual_case)) and (
             policy is None or policy.document_answer_supported
         )
         margin_fact = (
@@ -365,7 +1325,18 @@ class ObligationCompiler:
             document_obligation = False
         if not corporate and relation_predicates:
             operation = self._relationship_operation(lowered, relation_predicates)
-            if self._g2_two_role_lookup(text, tickers, relation_predicates, operation):
+            if g2_mht_visual or g2_ts05_policy_assertion or g2_qt07_pair_rule:
+                operation = "lookup"
+            if g2_associate_scope_only and operation == "complete_set":
+                # The source-scoped question asks which associates are
+                # recorded; it does not certify an exhaustive population.
+                operation = "lookup"
+            cross_issuer_roles = self._g2_cross_issuer_role_clauses(
+                text, relationship_tickers, relation_predicates, operation,
+            )
+            if cross_issuer_roles is not None:
+                obligations.extend(cross_issuer_roles)
+            elif self._g2_two_role_lookup(text, relationship_tickers, relation_predicates, operation):
                 # Keep the two source predicates as independent obligations;
                 # the existing execution-plan path executes each step and
                 # merges only their separately verified claims and receipts.
@@ -397,9 +1368,9 @@ class ObligationCompiler:
                 obligations.append(Obligation(
                     "relationship-1",
                     "relationship",
-                    tickers,
-                    concept_id="relationship_graph",
-                    period=self._period(text),
+                    relationship_tickers,
+                    concept_id="g2_qt07_concurrent_roles" if g2_qt07_pair_rule else "relationship_graph",
+                    period=None if (g2_mht_visual or g2_qt07_pair_rule) else self._period(text),
                     operation=operation,
                     evidence_requirement="any_authoritative",
                     fetch_all=operation in {"complete_set", "set_intersection", "set_difference", "count_compare", "temporal_diff"},
@@ -451,7 +1422,21 @@ class ObligationCompiler:
             from django.conf import settings
 
             if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
-                markers = (*markers, ("HAS_CHIEF_ACCOUNTANT", ("ke toan truong", "chief accountant")))
+                markers = (*markers,
+                    ("HAS_CHIEF_ACCOUNTANT", ("ke toan truong", "chief accountant")),
+                    ("HAS_OVERSIGHT_MEMBER", ("ban kiem soat", "supervisory board")),
+                    ("HAS_LEGAL_REPRESENTATIVE", (
+                        "nguoi dai dien phap luat", "nguoi dai dien theo phap luat",
+                        "dai dien phap luat", "legal representative",
+                    )),
+                    ("INDIRECT_CONTROL_PATH", (
+                        "kiem soat gian tiep", "duong di kiem soat", "indirect control", "control path",
+                    )),
+                    ("COMMON_CONTROL", (
+                        "cung ben kiem soat", "cung nguoi kiem soat", "chung ben kiem soat",
+                        "common control", "under common control", "same controlling party",
+                    )),
+                )
         except Exception:
             pass
         direct = tuple(
@@ -501,6 +1486,7 @@ class ObligationCompiler:
 
             if getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
                 allowed.add("HAS_CHIEF_ACCOUNTANT")
+                allowed.add("COMMON_CONTROL")
         except Exception:
             pass
         predicates: list[str] = []
@@ -513,6 +1499,16 @@ class ObligationCompiler:
 
     @staticmethod
     def _relationship_operation(lowered: str, predicates: tuple[str, ...]) -> str:
+        if predicates == ("OPERATES",):
+            if (
+                any(term in lowered for term in (
+                    "nhung nha may", "cac nha may", "nha may thuy dien nao",
+                    "which plants", "which hydropower plants",
+                ))
+                or "which " in lowered and "plant" in lowered
+            ):
+                return "list"
+            return "lookup"
         if (
             any(term in lowered for term in ("khong dong thoi", "ngoai tru", "ngoai ra tru", "set difference"))
             or re.search(r"(?:^| )tru(?: |$)", lowered) is not None

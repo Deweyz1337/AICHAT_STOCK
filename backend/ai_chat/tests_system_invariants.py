@@ -38,6 +38,73 @@ class RegistryInvariantTests(SimpleTestCase):
                     self.assertIn(spec.key, {key for item in items if item.requirements for key in item.requirements.metric_keys})
                     self.assertFalse([reason for item in items if item.requirements for reason in item.requirements.unresolved])
 
+    def test_accumulated_depreciation_alias_is_not_a_ytd_period_cue(self):
+        from datetime import date
+        from ai_chat.application.request_normalization import _explicit_period_kinds
+        from ai_chat.application.routing import ObligationCompiler
+
+        for wording in ("hao mòn lũy kế", "khấu hao lũy kế TSCĐ hữu hình"):
+            with self.subTest(wording=wording):
+                request = TurnRequest(
+                    f"{wording} của DGW năm 2025 theo báo cáo hợp nhất là bao nhiêu?",
+                    "accumulated-depreciation-period",
+                )
+                items = normalize_obligations(
+                    request, ObligationCompiler().compile(request, tickers=("DGW",)),
+                )
+                requirements = [item.requirements for item in items if item.requirements]
+                self.assertTrue(requirements)
+                self.assertFalse([reason for req in requirements for reason in req.unresolved])
+                self.assertTrue(all(req.period_kind == "annual" for req in requirements))
+                self.assertTrue(all(req.requested_period == date(2025, 12, 31) for req in requirements))
+
+        q4_request = TurnRequest(
+            "Hao mòn lũy kế TSCĐ hữu hình của DGW quý IV năm 2025 là bao nhiêu?",
+            "accumulated-depreciation-q4",
+        )
+        q4_items = normalize_obligations(
+            q4_request, ObligationCompiler().compile(q4_request, tickers=("DGW",)),
+        )
+        q4_requirements = [item.requirements for item in q4_items if item.requirements]
+        self.assertTrue(q4_requirements)
+        self.assertFalse([reason for req in q4_requirements for reason in req.unresolved])
+        self.assertTrue(all(req.period_kind == "quarter" for req in q4_requirements))
+        self.assertTrue(all(req.requested_period == date(2025, 12, 31) for req in q4_requirements))
+
+        alias_with_ytd_request = TurnRequest(
+            "Hao mòn lũy kế TSCĐ hữu hình của DGW lũy kế 9 tháng năm 2025 là bao nhiêu?",
+            "accumulated-depreciation-separate-ytd",
+        )
+        alias_with_ytd_items = normalize_obligations(
+            alias_with_ytd_request,
+            ObligationCompiler().compile(alias_with_ytd_request, tickers=("DGW",)),
+        )
+        alias_with_ytd_requirements = [
+            item.requirements for item in alias_with_ytd_items if item.requirements
+        ]
+        self.assertTrue(alias_with_ytd_requirements)
+        self.assertTrue(all(req.period_kind == "year_to_date" for req in alias_with_ytd_requirements))
+        self.assertTrue(all(req.requested_period == date(2025, 9, 30) for req in alias_with_ytd_requirements))
+
+        self.assertEqual(
+            _explicit_period_kinds("Doanh thu lũy kế 9 tháng năm 2025"),
+            ("year_to_date",),
+        )
+        mixed = "Doanh thu quý III năm 2025 lũy kế 9 tháng năm 2025"
+        self.assertEqual(
+            _explicit_period_kinds(mixed), ("quarter", "year_to_date"),
+        )
+        request = TurnRequest(mixed + " của DGW là bao nhiêu?", "mixed-quarter-ytd")
+        items = normalize_obligations(
+            request, ObligationCompiler().compile(request, tickers=("DGW",)),
+        )
+        reasons = [
+            reason for item in items if item.requirements
+            for reason in item.requirements.unresolved
+        ]
+        self.assertIn("mixed_period_kinds_unresolved", reasons)
+        self.assertIn("quarter_and_ytd_semantics_unresolved", reasons)
+
     def test_revalidation_adds_partial_notice_once_and_preserves_markdown(self):
         from dataclasses import replace
         from ai_chat.application.answer_validation import validate_answer_obligations

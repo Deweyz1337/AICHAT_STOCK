@@ -159,6 +159,11 @@ def resolve_conversation_request(request: TurnRequest, *, resolved_tickers: tupl
     overrides = _text_slots(text, previous_period=str(base.get("period") or ""))
     ticker = request.ticker
     explicit_change = re.search(r"(?:(?:đổi|doi|chuyển|chuyen|thay)\s+(?:sang|thành|thanh|qua)|của|cua|quay\s+lại|quay\s+lai)\s+([A-Za-z]{2,5})\b", text, re.IGNORECASE)
+    if explicit_change and _fold(explicit_change.group(0)).split(maxsplit=1)[0] in {"cua", "quay"} and not _is_slot_followup(text):
+        # "của FPT Telecom" in a fresh source question names an organization;
+        # it is not a conversational ticker edit. Keep the short, explicit
+        # follow-up forms ("Của FPT thì sao?" / "Quay lại FPT") available.
+        explicit_change = None
     changed_ticker = None
     if explicit_change:
         candidate = explicit_change.group(1).upper()

@@ -5,6 +5,7 @@ import re
 import unicodedata
 from dataclasses import replace
 from datetime import date, datetime
+from urllib.parse import urlsplit
 
 from django.conf import settings
 
@@ -79,6 +80,12 @@ _ANNUAL_REPORT_RE = re.compile(
     r"bctc|bao cao tai chinh|bao cao kiem toan|kiem toan"
     r")\b.{0,40}\bnam\s+(?P<year>20\d{2})\b"
 )
+_ANNUAL_PERIOD_CONTEXT_RE = re.compile(
+    r"\bcho nam ket thuc ngay 31 thang 12 nam (?P<year>20\d{2})\b"
+)
+_EN_ANNUAL_PERIOD_CONTEXT_RE = re.compile(
+    r"\bfor the year ended (?:31 december|december 31) (?P<year>20\d{2})\b"
+)
 
 
 def _fold(value: str) -> str:
@@ -89,6 +96,96 @@ def _fold(value: str) -> str:
         if unicodedata.category(character) != "Mn"
     )
     return re.sub(r"[^a-z0-9]+", " ", normalized).strip()
+
+
+def _runtime_annual_basis_matches_receipt(receipt: EvidenceReceipt) -> bool:
+    """Validate the ephemeral raw-table annual context before annotating it.
+
+    The annual marker is accepted only when the table-cell receipt and the
+    explicit year-ended source excerpt bind to the same document version and
+    exact cell period. This does not grant a publication date, validity range,
+    or source cutoff.
+    """
+
+    metadata = receipt.metadata or {}
+    document_version_id = str(metadata.get("document_version_id") or "")
+    period = str(metadata.get("period") or "")
+    report_type = str(metadata.get("source_report_type") or "").strip().lower()
+    table_id = str(metadata.get("table_id") or "")
+    parser_version = str(metadata.get("parser_version") or "")
+    source_ref = str(receipt.source_ref or "")
+    column_path = metadata.get("column_path")
+    if (
+        not document_version_id
+        or not re.fullmatch(r"20\d{2}-12-31", period)
+        or report_type != "annual_audited_financial_statement"
+        or not table_id.startswith("runtime-statement:")
+        or not parser_version.startswith("canonical-financial-table-parser/")
+        or not source_ref.startswith(f"{document_version_id}:")
+        or not isinstance(column_path, (list, tuple))
+    ):
+        return False
+    year = period[:4]
+    column_text = _fold(" ".join(str(value) for value in column_path))
+    if (
+        year not in column_text
+        or re.search(
+            r"\b(?:q[1-4]|quy|quarter|ytd|year to date|luy ke|thang|month|months)\b",
+            column_text,
+        )
+    ):
+        return False
+
+    proofs = metadata.get("source_period_basis_evidence")
+    if not isinstance(proofs, (list, tuple)) or not proofs:
+        return False
+    for proof in proofs:
+        if not isinstance(proof, dict):
+            continue
+        excerpt = _fold(str(proof.get("excerpt") or ""))
+        source_uri = str(proof.get("source_uri") or "").strip()
+        try:
+            parsed_source_uri = urlsplit(source_uri)
+        except ValueError:
+            continue
+        source_uri_is_public = (
+            parsed_source_uri.scheme in {"http", "https"}
+            and bool(parsed_source_uri.hostname)
+            and parsed_source_uri.username is None
+            and parsed_source_uri.password is None
+        )
+        source_uri_is_content_addressed = bool(
+            re.fullmatch(r"urn:sha256:[0-9a-f]{64}", source_uri)
+        )
+        match = (
+            _ANNUAL_PERIOD_CONTEXT_RE.search(excerpt)
+            or _EN_ANNUAL_PERIOD_CONTEXT_RE.search(excerpt)
+        )
+        try:
+            page = int(proof.get("page"))
+            line_start = int(proof.get("line_start"))
+            line_end = int(proof.get("line_end"))
+        except (TypeError, ValueError):
+            continue
+        if (
+            proof.get("basis_kind") == "explicit_year_ended_annual_period"
+            and proof.get("document_version_id") == document_version_id
+            and proof.get("period") == period
+            and proof.get("basis_year") == int(year)
+            and proof.get("report_type") == report_type
+            and re.fullmatch(r"[0-9a-f]{64}", str(proof.get("source_sha256") or ""))
+            and re.fullmatch(r"[0-9a-f]{64}", str(proof.get("content_sha256") or ""))
+            and (source_uri_is_public or source_uri_is_content_addressed)
+            and bool(str(proof.get("chunk_id") or ""))
+            and 1 <= page <= 8
+            and line_start > 0
+            and line_start == line_end
+            and proof.get("line_number_basis") == "chunk_content_1based"
+            and match is not None
+            and match.group("year") == year
+        ):
+            return True
+    return False
 
 
 _STRICT_DOCUMENT_METRIC_SUBJECTS: dict[str, tuple[str, ...]] = {
@@ -588,12 +685,27 @@ class DjangoFinancialNoteKnowledgeRepositoryV2:
         if kind not in {"quarter", "year_to_date", "annual"}:
             return answer
         # The annotation records an observed column property, not a copy of
-        # the request. A missing/contradictory source column remains unverified.
-        evidence = tuple(replace(receipt, metadata={**receipt.metadata, "period_kind": kind})
-            if isinstance(receipt.metadata.get("column_path"), (list, tuple))
-            and column_matches_period_kind(receipt.metadata["column_path"], kind)
-            else receipt for receipt in answer.evidence)
-        return replace(answer, evidence=evidence)
+        # the request. For raw statement tables, annual duration may be stated
+        # in a same-version, hash-verified front-matter line instead of the
+        # column header; all other duration kinds still require the column.
+        evidence = []
+        for receipt in answer.evidence:
+            direct_column_basis = (
+                isinstance(receipt.metadata.get("column_path"), (list, tuple))
+                and column_matches_period_kind(receipt.metadata["column_path"], kind)
+            )
+            source_context_basis = (
+                kind == "annual"
+                and _runtime_annual_basis_matches_receipt(receipt)
+            )
+            if direct_column_basis or source_context_basis:
+                metadata = {**receipt.metadata, "period_kind": kind}
+                if source_context_basis and not direct_column_basis:
+                    metadata["period_basis_evidence_verified"] = True
+                evidence.append(replace(receipt, metadata=metadata))
+            else:
+                evidence.append(receipt)
+        return replace(answer, evidence=tuple(evidence))
 
     def _source_execution_claims(
         self,

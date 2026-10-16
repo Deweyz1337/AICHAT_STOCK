@@ -20,7 +20,17 @@ const queuedTurn: ChatV2Turn = {
 try {
   const requests: Array<{ method?: string; idempotencyKey?: string; body?: string }> = [];
   let retryCall = 0;
-  globalThis.fetch = async (_input: RequestInfo | URL, init?: RequestInit) => {
+  let healthBootstraps = 0;
+  globalThis.fetch = async (requestUrl: RequestInfo | URL, init?: RequestInit) => {
+    if (String(requestUrl).endsWith("/core/health/")) {
+      healthBootstraps += 1;
+      assert.equal(init?.method || "GET", "GET");
+      assert.equal(init?.credentials, "include");
+      return new Response(JSON.stringify({ status: "ok" }), {
+        status: 200, headers: { "Content-Type": "application/json" },
+      });
+    }
+    assert.equal(init?.method, "POST", "only turn creation consumes the queue retry budget");
     retryCall += 1;
     requests.push({
       method: init?.method,
@@ -48,6 +58,10 @@ try {
   };
   const retriedTurn = await createChatV2Turn(input, undefined, [0, 0]);
   assert.equal(retriedTurn.turn_id, queuedTurn.turn_id);
+  // The aggregate test runner may already have bootstrapped this module's
+  // session. A fresh standalone run bootstraps once; retries never repeat it.
+  assert.ok(healthBootstraps <= 1);
+  const bootstrapsAfterCreate = healthBootstraps;
   assert.equal(requests.length, 3);
   assert.deepEqual(requests.map((request) => request.method), ["POST", "POST", "POST"]);
   assert.deepEqual(requests.map((request) => request.idempotencyKey), ["stable-key", "stable-key", "stable-key"]);
@@ -70,6 +84,7 @@ try {
   };
 
   const recoveredTurn = await createChatV2Turn(input, undefined, []);
+  assert.equal(healthBootstraps, bootstrapsAfterCreate);
   assert.equal(recoveredTurn.turn_id, queuedTurn.turn_id);
   assert.equal(recoveredTurn.conversation_id, queuedTurn.conversation_id);
   assert.equal(recoveredTurn.status, "queued");

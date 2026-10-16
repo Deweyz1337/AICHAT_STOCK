@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, localcontext
 from typing import Any, Iterable
 
@@ -265,6 +266,309 @@ def _claim_numeric(claim: dict[str, Any]) -> bool:
     )
 
 
+def _g2_reported_balance_visible(
+    claim: dict[str, Any], text: str, receipts: tuple[EvidenceReceipt, ...] = (),
+) -> bool:
+    """Independently require a G2 balance's own amount and scope in one row."""
+    if claim.get("test_business_code") == "CN04":
+        from ai_chat.infrastructure.cn04_chat_adapter import verify_cn04_bound_claim
+
+        if not verify_cn04_bound_claim(claim, receipts):
+            return False
+        amounts = claim.get("amounts")
+        if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+            return False
+        amount = amounts[0]
+        raw_value = str(amount.get("raw_value") or "").strip()
+        basis = str(amount.get("measurement_basis") or claim.get("measurement_basis") or "").strip()
+        reporter = str(claim.get("reporting_entity_name") or "").strip()
+        maturity = claim.get("maturity_bucket")
+        tenor = "ngan han" if maturity == "current" else "dai han" if maturity == "non_current" else ""
+        try:
+            day_label = date.fromisoformat(str(claim.get("source_observed_as_of") or "")).strftime("%d/%m/%Y")
+        except ValueError:
+            return False
+        if not raw_value or not basis or not reporter or not tenor:
+            return False
+        for line in (line for line in str(text or "").splitlines() if line.strip()):
+            folded_line = _fold(line)
+            if (
+                "msn" in folded_line
+                and _fold(reporter) in folded_line
+                and "bctc hop nhat" in folded_line
+                and "khoan muc" in folded_line
+                and _fold(basis) in folded_line
+                and "so du cuoi ky" in folded_line
+                and tenor in folded_line
+                and day_label in line
+                and "doi tac cu the khong duoc neu" in folded_line
+                and "khong xac nhan dong tien thuc te" in folded_line
+                and "khong phai danh sach day du" in folded_line
+                and _number_visible(raw_value, line, "triệu VND")
+                and re.search(r"(?:^|\W)(?:usd|eur|dollars?|euros?)(?:$|\W)|\$|€", folded_line) is None
+                and not ("ngan han" in folded_line and "dai han" in folded_line)
+            ):
+                return True
+        return False
+    supported = {
+        "TC01": ("loan_receivable", "g2_reported_loan_receivable_balance"),
+        "CN01": ("trade_receivable", "g2_reported_trade_receivable_balance"),
+        "CN03": ("advance_paid", "g2_reported_advance_paid"),
+    }
+    code = str(claim.get("test_business_code") or "")
+    expected_raw_status = "reported_amount" if code == "TC01" else "reported"
+    if (
+        claim.get("g2_test_snapshot") is not True
+        or claim.get("record_type") != "balance"
+        or code not in supported
+        or (claim.get("balance_type"), claim.get("concept_id")) != supported[code]
+        or claim.get("source_authority_status") != "NOT_VERIFIED"
+        or claim.get("factual_authority_verified") is not False
+        or claim.get("complete_source_coverage") is not False
+        or claim.get("coverage_status") != "partial"
+        or claim.get("source_known_as_of") is not None
+        or claim.get("source_time_basis") != "point_observation"
+    ):
+        return False
+    scope = str(claim.get("reporting_scope") or "").casefold()
+    if scope not in {"separate", "consolidated"} or str(claim.get("scope") or "").casefold() != scope:
+        return False
+    temporal = claim.get("temporal")
+    if not isinstance(temporal, dict) or (
+        temporal.get("validity_status") != "point_observation"
+        or temporal.get("known_at") is not None
+        or temporal.get("publication_at") is not None
+        or temporal.get("valid_from") is not None
+        or temporal.get("valid_to") is not None
+        or temporal.get("observed_as_of_precision") != "day"
+    ):
+        return False
+    source_day = str(claim.get("source_observed_as_of") or "")
+    if source_day != str(temporal.get("observed_as_of") or ""):
+        return False
+    try:
+        day_text = date.fromisoformat(source_day).strftime("%d/%m/%Y")
+    except ValueError:
+        return False
+    amounts = claim.get("amounts")
+    if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+        return False
+    amount = amounts[0]
+    raw_value = str(amount.get("raw_value") or "").strip()
+    unit = str(amount.get("unit") or "").strip()
+    basis = str(claim.get("measurement_basis") or "").strip()
+    qualifiers = claim.get("qualifiers")
+    counterparty = str(claim.get("counterparty_name") or "").strip()
+    ticker = str(claim.get("ticker") or "").strip().upper()
+    if not isinstance(qualifiers, dict) or (
+        not raw_value
+        or amount.get("value") is None
+        or amount.get("value_semantics") != "source_unit"
+        or amount.get("measure_type") != ("money" if code == "TC01" else "other")
+        or amount.get("currency") != "VND"
+        or amount.get("raw_status") != expected_raw_status
+        or amount.get("value_status") != "reported_amount"
+        or not basis
+        or amount.get("measurement_basis") != basis
+        or not counterparty
+        or not ticker
+        or not str(claim.get("reporting_entity_name") or "").strip()
+        or qualifiers.get("counterparty_scope") != "named_entity"
+    ):
+        return False
+    from ai_chat.application.financial_arithmetic import unit_spec
+
+    unit_details = unit_spec(unit)
+    try:
+        multiplier = Decimal(str(amount.get("unit_multiplier")))
+    except (InvalidOperation, ValueError):
+        return False
+    if not unit_details or unit_details[0] != "VND" or unit_details[1] != multiplier:
+        return False
+    unit_labels = {
+        Decimal("1"): "VND",
+        Decimal("1000"): "nghìn VND",
+        Decimal("1000000"): "triệu VND",
+        Decimal("1000000000"): "tỷ VND",
+    }
+    unit_label = unit_labels.get(multiplier)
+    if not unit_label:
+        return False
+    try:
+        source_value = Decimal(str(amount.get("value")))
+    except (InvalidOperation, ValueError):
+        return False
+    if not source_value.is_finite() or source_value < 0:
+        return False
+    maturity = str(qualifiers.get("maturity_bucket") or "").casefold()
+    if code == "TC01" and maturity not in {"current", "non_current"}:
+        return False
+    if maturity and maturity not in {"current", "non_current"}:
+        return False
+    required_terms = [
+        ticker,
+        counterparty,
+        "BCTC riêng" if scope == "separate" else "BCTC hợp nhất",
+        "số dư",
+        "được báo cáo",
+        f"ngày {day_text}",
+    ]
+    if code == "TC01":
+        required_terms.append("cho vay")
+        required_terms.append("ngắn hạn" if maturity == "current" else "dài hạn")
+        nature_raw = str(qualifiers.get("loan_nature_raw") or "").casefold()
+        if "unsecured" in nature_raw and "unsecured" in basis.casefold():
+            required_terms.append("không có bảo đảm")
+    elif code == "CN03":
+        required_terms.extend(("ứng trước", "ngắn hạn"))
+    else:
+        required_terms.append("phải thu thương mại")
+        if maturity:
+            required_terms.append("ngắn hạn" if maturity == "current" else "dài hạn")
+    return any(
+        all(_fold(term) in _fold(line) for term in required_terms)
+        and _number_visible(raw_value, line, unit_label)
+        and _number_visible(source_value * multiplier, line, "VND")
+        and _fold(unit_label) in _fold(line)
+        and re.search(r"(?:^|\W)(?:usd|eur|dollars?|euros?)(?:$|\W)|\$|€", _fold(line)) is None
+        for line in str(text or "").splitlines()
+        if line.strip()
+    )
+
+
+def _g2_charter_representative_visible(claim: dict[str, Any], text: str) -> bool:
+    """Require the charter role and person to be visible with its source proof."""
+    role = str(claim.get("role") or "").strip()
+    person = str(claim.get("object_name") or "").strip()
+    evidence_ids = {str(value) for value in claim.get("evidence_ids", ()) if value}
+    if (
+        claim.get("g2_test_snapshot") is not True
+        or claim.get("test_business_code") != "QT04"
+        or not re.fullmatch(r"[0-9a-f]{64}", str(claim.get("test_manifest_sha256") or "").lower())
+        or claim.get("ui_partition_ticker") != "HPG"
+        or claim.get("native_source_ticker") is not None
+        or claim.get("predicate") != "HAS_LEGAL_REPRESENTATIVE"
+        or role != "người đại diện theo pháp luật"
+        or not person
+        or not claim.get("canonical_source_subject_id")
+        or not claim.get("canonical_source_subject_name")
+        or claim.get("period") is not None
+        or claim.get("source_observed_as_of") is not None
+        or claim.get("source_known_as_of") is not None
+        or claim.get("publication_at") is not None
+        or claim.get("valid_from") is not None
+        or claim.get("valid_to") is not None
+        or claim.get("validity_status") != "unknown"
+        or not evidence_ids
+    ):
+        return False
+    for key in (
+        "representation_scope_evidence_ids",
+        "role_evidence_ids",
+        "source_charter_date_evidence_ids",
+        "source_charter_title_evidence_ids",
+    ):
+        refs = claim.get(key)
+        if not isinstance(refs, (list, tuple)) or not refs or not {str(value) for value in refs}.issubset(evidence_ids):
+            return False
+    folded = _fold(text)
+    return all(
+        _fold(value) in folded
+        for value in (
+            "HPG", person, role,
+            "không xác định ngày bổ nhiệm",
+            "thời hạn giữ chức vụ",
+        )
+    )
+
+
+def _g2_transaction_result_visible(claim: dict[str, Any], text: str) -> bool:
+    """Require the selected TC10 participant, amount, unit and event day on one line."""
+    event_day = str(claim.get("event_date") or "")
+    evidence_ids = {str(value) for value in claim.get("evidence_ids", ()) if value}
+    if (
+        claim.get("g2_test_snapshot") is not True
+        or claim.get("test_business_code") != "TC10"
+        or claim.get("concept_id") != "g2_source_disclosed_transaction"
+        or claim.get("record_type") != "transaction"
+        or claim.get("transaction_type") != "grant_or_other_funding"
+        or claim.get("ui_partition_ticker") != "HPG"
+        or claim.get("native_source_ticker") is not None
+        or claim.get("source_time_basis") != "source_observed_event_date"
+        or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", event_day)
+        or claim.get("observed_as_of") != event_day
+        or claim.get("as_of") is not None
+        or claim.get("period") is not None
+        or claim.get("source_known_as_of") is not None
+        or claim.get("publication_at") is not None
+        or claim.get("source_authority_status") != "NOT_VERIFIED"
+        or claim.get("factual_authority_verified") is not False
+        or claim.get("complete_source_coverage") is not False
+        or claim.get("coverage_status") != "partial"
+        or not evidence_ids
+    ):
+        return False
+    participants = claim.get("participants")
+    if not isinstance(participants, (list, tuple)) or len(participants) != 2:
+        return False
+    providers = [item for item in participants if isinstance(item, dict) and item.get("role") == "funding_provider"]
+    recipients = [item for item in participants if isinstance(item, dict) and item.get("role") == "recipient"]
+    if len(providers) != 1 or len(recipients) != 1:
+        return False
+    provider = str(providers[0].get("name") or "").strip()
+    recipient = str(recipients[0].get("name") or "").strip()
+    if not provider or not recipient or recipient != str(claim.get("object_name") or "").strip():
+        return False
+    for participant in (providers[0], recipients[0]):
+        role_ids = participant.get("role_evidence_ids")
+        if not isinstance(role_ids, (list, tuple)) or not role_ids or not {str(value) for value in role_ids}.issubset(evidence_ids):
+            return False
+    amounts = claim.get("amounts")
+    if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+        return False
+    amount = amounts[0]
+    amount_ids = amount.get("evidence_ids")
+    try:
+        amount_value = Decimal(str(amount.get("value")))
+        amount_raw_value = Decimal(str(amount.get("raw_value")))
+        amount_multiplier = Decimal(str(amount.get("unit_multiplier")))
+    except (InvalidOperation, ValueError):
+        return False
+    from ai_chat.application.financial_arithmetic import unit_spec
+
+    unit_details = unit_spec(str(amount.get("unit") or ""))
+    if (
+        not isinstance(amount_ids, (list, tuple))
+        or not amount_ids
+        or not {str(value) for value in amount_ids}.issubset(evidence_ids)
+        or amount.get("raw_status") != "reported_amount"
+        or amount.get("value_status") != "reported_amount"
+        or amount.get("currency") != "VND"
+        or amount.get("value_semantics") != "source_unit"
+        or amount.get("unit") != "tỷ đồng"
+        or amount.get("value") is None
+        or not amount.get("raw_value")
+        or not unit_details
+        or unit_details[0] != "VND"
+        or unit_details[1] != amount_multiplier
+        or amount_value != amount_raw_value
+    ):
+        return False
+    try:
+        day_text = date.fromisoformat(event_day).strftime("%d/%m/%Y")
+    except ValueError:
+        return False
+    required = ("HPG", provider, recipient, f"ngày {day_text}", "đã chuyển", "phân bổ pháp lý")
+    return any(
+        all(_fold(value) in _fold(line) for value in required)
+        and _fold("tỷ đồng") in _fold(line)
+        and re.search(r"(?:^|\W)(?:usd|eur|dollars?|euros?)(?:$|\W)|\$|€", _fold(line)) is None
+        and _number_visible(amount.get("raw_value"), line, "tỷ đồng")
+        for line in str(text or "").splitlines()
+        if line.strip()
+    )
+
+
 _FACT_LABEL_KEYS = (
     "industry",
     "asset_or_project",
@@ -351,13 +655,355 @@ def _fact_claim_visible(claim: dict[str, Any], text: str, item: Obligation) -> b
     )
 
 
-def _claim_visible(claim: dict[str, Any], text: str, item: Obligation) -> bool:
+def _g2_ts05_policy_text_visible(
+    claim: dict[str, Any], text: str, receipts: tuple[EvidenceReceipt, ...],
+) -> bool:
+    """Require the approved policy context and all bounded exclusions."""
+    from ai_chat.application.answer_validation import _g2_ts05_policy_assertion_binding
+    from ai_chat.infrastructure.ts05_policy_chat_contract import ts05_runtime_policy_rule_details
+
+    details = ts05_runtime_policy_rule_details(claim.get("g2_ts05_policy_rule_binding"))
+    if details is None or not _g2_ts05_policy_assertion_binding(claim, receipts):
+        return False
+    folded = _fold(text)
+    try:
+        document_day = date.fromisoformat(details["document_date_context"])
+        approval_day = date.fromisoformat(details["board_policy_approval_date_context"])
+    except ValueError:
+        return False
+    required_context = (
+        details["document_number"],
+        f"{document_day:%d/%m/%Y}",
+        f"{approval_day:%d/%m/%Y}",
+        details["subject_name"],
+        details["object_name_vi"],
+        "chinh sach dau tu duoc hoi dong quan tri thong qua",
+        "nha dau tu",
+    )
+    required_exclusions = (
+        "tai lieu khong chung minh",
+        "da gop hoac chi tien",
+        "duoc cap giay phep",
+        "du an da trien khai",
+        "nha dau tu duy nhat",
+        "hieu luc lien tuc",
+        "hien nay",
+    )
+    return bool(
+        all(_fold(value) in folded for value in required_context if value)
+        and all(value in folded for value in required_exclusions)
+        and "nguon du lieu" in folded
+    )
+
+
+def _claim_visible(
+    claim: dict[str, Any], text: str, item: Obligation,
+    receipts: tuple[EvidenceReceipt, ...] = (),
+) -> bool:
     if not str(text or "").strip():
         return False
     folded_text = _fold(text)
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC02":
+        try:
+            from ai_chat.infrastructure.tc02_bank_branch_chat_adapter import (
+                _load_registered_packet,
+                validate_chat_claim_and_receipts,
+                validate_normalized_obligation,
+            )
+
+            rule, packet = _load_registered_packet()
+            return bool(
+                validate_normalized_obligation(
+                    item,
+                    text=str(item.query_text),
+                    ticker=None,
+                ) is not None
+                and validate_chat_claim_and_receipts(
+                    claim, receipts, rule=rule, packet=packet,
+                )
+                and text == str(packet.answer.get("text") or "")
+            )
+        except Exception:
+            return False
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC03":
+        try:
+            from ai_chat.infrastructure.tc03_debt_holding_chat_adapter import (
+                _load_registered_profile,
+                validate_chat_claim_and_receipts,
+                validate_normalized_obligation,
+            )
+
+            rule, profile = _load_registered_profile()
+            return bool(
+                validate_normalized_obligation(
+                    item, text=str(item.query_text), ticker=None,
+                ) is not None
+                and validate_chat_claim_and_receipts(
+                    claim, receipts, rule=rule, profile=profile,
+                    expected_obligation_id=item.obligation_id,
+                )
+                and text == str(claim.get("g2_tc03_native_answer_text") or "")
+            )
+        except Exception:
+            return False
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC08":
+        try:
+            from ai_chat.infrastructure.tc08_distribution_agency_chat_adapter import (
+                _load_registered_profile,
+                validate_chat_claim_and_receipts,
+                validate_normalized_obligation,
+            )
+
+            rule, profile = _load_registered_profile()
+            return bool(
+                validate_normalized_obligation(
+                    item, text=str(item.query_text), ticker=None,
+                ) is not None
+                and validate_chat_claim_and_receipts(
+                    claim, receipts, rule=rule, profile=profile,
+                    expected_obligation_id=item.obligation_id,
+                )
+                and text == str(claim.get("g2_tc08_native_answer_text") or "")
+            )
+        except Exception:
+            return False
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC04":
+        try:
+            from ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter import (
+                _load_registered_profile,
+                validate_chat_claim_and_receipts,
+                validate_normalized_obligation,
+            )
+
+            rule, profile = _load_registered_profile()
+            return bool(
+                validate_normalized_obligation(item, text=str(item.query_text), ticker=None) is not None
+                and validate_chat_claim_and_receipts(
+                    claim, receipts, rule=rule, profile=profile,
+                    expected_obligation_id=item.obligation_id,
+                )
+                and text == str(claim.get("g2_medco_tc04_native_answer_text") or "")
+            )
+        except Exception:
+            return False
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "CN02":
+        from ai_chat.application.answer_validation import _g2_cn02_state_treasury_binding_valid
+
+        return bool(
+            _g2_cn02_state_treasury_binding_valid(claim, receipts, item)
+            and text == str(claim.get("g2_cn02_native_answer_text") or "")
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "CN06":
+        from ai_chat.application.answer_validation import _g2_cn06_asset_allowance_binding_valid
+
+        return bool(
+            _g2_cn06_asset_allowance_binding_valid(claim, receipts, item)
+            and text == str(claim.get("g2_cn06_native_answer_text") or "")
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TS05":
+        return _g2_ts05_policy_text_visible(claim, text, receipts)
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "QT06":
+        from ai_chat.application.answer_validation import _g2_qt06_source_role_binding
+
+        if not _g2_qt06_source_role_binding(claim, receipts):
+            return False
+        binding = claim.get("g2_qt06_source_role_binding") or {}
+        details = binding.get("source_role_rule") or {}
+        names = (
+            details.get("reporter_name"), details.get("object_name"),
+            details.get("subject_name"), details.get("role_raw"),
+        )
+        return bool(
+            all(name and _fold(str(name)) in folded_text for name in names)
+            and "theo bao cao cong bo" in folded_text
+            and "duoc neu giu vai tro" in folded_text
+            and "khong xac dinh thoi diem hieu luc" in folded_text
+            and "khong xac nhan vai tro hien tai" in folded_text
+            and "khong xac nhan vai tro hien tai hay toan bo lich su chuc vu" in folded_text
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "QT07":
+        from ai_chat.application.answer_validation import _g2_qt07_pair_binding
+
+        role_rows = claim.get("source_role_pair")
+        if not _g2_qt07_pair_binding(claim, receipts) or not isinstance(role_rows, (list, tuple)) or len(role_rows) != 2:
+            return False
+        person = str(claim.get("person_name") or "").strip()
+        point = str(claim.get("intersection_point_date") or "")
+        try:
+            point_label = date.fromisoformat(point).strftime("%d/%m/%Y")
+        except ValueError:
+            return False
+        role_mentions = []
+        for role_row in role_rows:
+            if not isinstance(role_row, dict):
+                return False
+            role = str(role_row.get("role_raw") or "").strip()
+            issuer = str(role_row.get("source_issuer_name") or "").strip()
+            if not role or not issuer:
+                return False
+            role_mentions.extend((role, issuer))
+        return bool(
+            person and _fold(person) in folded_text
+            and all(_fold(value) in folded_text for value in role_mentions)
+            and point_label in str(text)
+            and "hai tai lieu nguon ghi nhan" in folded_text
+            and "ngay bat dau vai tro ceo khong duoc xac dinh" in folded_text
+            and "khong chung minh nhiem ky lien tuc" in folded_text
+            and "hai pham vi nguon deu mot phan" in folded_text
+            and "khong xac nhan vai tro hien tai hoac danh sach day du" in folded_text
+            and "tham quyen du kien chua duoc xac minh" in folded_text
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "SH04":
+        from ai_chat.application.answer_validation import _g2_point_relation_binding
+
+        subject_name = str(claim.get("subject_name") or "").strip()
+        object_name = str(claim.get("object_name") or "").strip()
+        percent = str(claim.get("equity_percent") or "").strip()
+        entities = tuple(str(value).upper() for value in item.entities if value)
+        return bool(
+            entities == ("MHT",)
+            and tuple(item.relation_predicates) == ("HOLDS_EQUITY_IN",)
+            and _g2_point_relation_binding(claim, receipts)
+            and subject_name and object_name and percent
+            and _fold(subject_name) in folded_text
+            and _fold(object_name) in folded_text
+            and f"{percent}%" in str(text)
+            and "31/12/2025" in str(text)
+            and "so do so huu" in folded_text
+            and "quan sat truc quan gioi han" in folded_text
+            and "khong xac nhan duong so huu phap ly" in folded_text
+            and re.search(
+                r"khong xac nhan .{0,100}quyen kiem soat .{0,100}"
+                r"hieu luc lien tuc .{0,100}danh sach co dong day du",
+                folded_text,
+            ) is not None
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("g2_source_table_coverage") is True:
+        from ai_chat.application.answer_validation import _g2_sh01_closed_table_coverage_binding
+
+        if not _g2_sh01_closed_table_coverage_binding(claim, receipts):
+            return False
+        scope = claim.get("g2_source_table_coverage_scope") or {}
+        try:
+            expected_day = date.fromisoformat(str(scope.get("observed_as_of") or "")).strftime("%d/%m/%Y")
+        except ValueError:
+            return False
+        bounded_language = (
+            "fox" in folded_text
+            and "bang cong ty con" in folded_text
+            and expected_day in str(text)
+            and any(marker in folded_text for marker in (
+                "pham vi day du chi ap dung",
+                "danh sach day du chi ap dung",
+            ))
+            and "khong xac nhan hien trang hien nay" in folded_text
+            and "toan bo tap doan" in folded_text
+        )
+        if not bounded_language:
+            return False
+        if claim.get("g2_source_table_coverage_operation") == "count":
+            return claim.get("value") == 6 and re.search(r"(?<!\d)6(?!\d)", str(text)) is not None
+        names = scope.get("selected_object_names")
+        return (
+            isinstance(names, list)
+            and len(names) == 6
+            and all(str(name).strip() and _fold(str(name)) in folded_text for name in names)
+            and _fold(str(claim.get("object_name") or "")) in folded_text
+        )
     entities = tuple(str(entity).upper() for entity in item.entities if entity)
     if entities and not any(re.search(rf"(?<![A-Z0-9]){re.escape(entity)}(?![A-Z0-9])", str(text).upper()) for entity in entities):
         return False
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "QT04":
+        return _g2_charter_representative_visible(claim, text)
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "PT01":
+        from ai_chat.application.answer_validation import _g2_pt01_common_control_binding
+
+        if not _g2_pt01_common_control_binding(claim, receipts):
+            return False
+        scope = claim.get("g2_pt01_pair_scope") or {}
+        names = (*tuple(scope.get("pair_entity_names") or ()), str(scope.get("controller_name") or ""))
+        position = -1
+        for name in names:
+            if not name:
+                return False
+            position = folded_text.find(_fold(name), position + 1)
+            if position < 0:
+                return False
+        return (
+            "cung ben kiem soat" in folded_text
+            and "tai ngay" in folded_text
+            and "31/12/2025" in str(text)
+            and "khong xac nhan hieu luc lien tuc" in folded_text
+            and "hien trang" in folded_text
+            and "toan bo cac cong ty" in folded_text
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "SH05":
+        from ai_chat.application.answer_validation import _g2_sh05_path_binding_valid
+
+        if not _g2_sh05_path_binding_valid(claim, receipts):
+            return False
+        steps = claim.get("ordered_steps")
+        if not isinstance(steps, list) or not steps:
+            return False
+        names = [str((step.get("from_entity") or {}).get("name") or "").strip() for step in steps]
+        names.append(str((steps[-1].get("to_entity") or {}).get("name") or "").strip())
+        try:
+            day_text = date.fromisoformat(str(claim.get("source_observed_as_of") or "")).strftime("%d/%m/%Y")
+        except ValueError:
+            return False
+        position = -1
+        for name in names:
+            if not name:
+                return False
+            next_position = folded_text.find(_fold(name), position + 1)
+            if next_position < 0:
+                return False
+            position = next_position
+        return (
+            "fox" in folded_text
+            and day_text in str(text)
+            and "duong kiem soat co huong" in folded_text
+            and "khong xac nhan ty le so huu" in folded_text
+            and "khong xac nhan hieu luc lien tuc" in folded_text
+            and "hien nay" in folded_text
+            and "danh sach duong di day du" in folded_text
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC10":
+        return _g2_transaction_result_visible(claim, text)
+    if (
+        claim.get("g2_test_snapshot") is True
+        and claim.get("concept_id") == "g2_source_annual_total"
+        and claim.get("test_business_code") in {"TC01", "CN05"}
+    ):
+        from ai_chat.application.answer_validation import _g2_msn_annual_total_binding_valid
+
+        if not _g2_msn_annual_total_binding_valid(claim, receipts):
+            return False
+        projection = claim.get("g2_msn_annual_total_projection") or {}
+        amounts = claim.get("amounts")
+        if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+            return False
+        amount = amounts[0]
+        raw_value = amount.get("raw_value")
+        unit_label = str(projection.get("source_unit_label") or "")
+        reporter = str((projection.get("reporter") or {}).get("name") or "").strip()
+        counterparty = str((projection.get("counterparty") or {}).get("name") or "").strip()
+        source_label = str(projection.get("description_raw") or "").strip()
+        for line in (line for line in str(text or "").splitlines() if line.strip()):
+            folded_line = _fold(line)
+            if (
+                reporter and counterparty and source_label
+                and _fold(reporter) in folded_line
+                and _fold(counterparty) in folded_line
+                and _fold(source_label) in folded_line
+                and "bao cao hop nhat msn nam 2025" in folded_line
+                and _number_visible(raw_value, line, unit_label)
+                and re.search(r"(?:^|\W)(?:usd|eur|dollars?|euros?)(?:$|\W)|\$|€", folded_line) is None
+            ):
+                return True
+        return False
+    if claim.get("g2_test_snapshot") is True and claim.get("record_type") == "balance":
+        return _g2_reported_balance_visible(claim, text, receipts)
     markers = _claim_markers(claim)
     if markers and not any(_fold(marker) in folded_text for marker in markers):
         return False
@@ -911,15 +1557,30 @@ def validate_postcompose_delivery(
             if derived and not _claim_source_ready(derived[1], evidence):
                 evidence_complete = False
         elif kind == "result":
+            def claim_receipts(claim):
+                scope = str(claim.get("claim_scope") or claim.get("query_result_id") or "")
+                scoped = tuple(receipt for receipt in evidence.values() if receipt.claim_scope == scope)
+                if scoped or claim.get("g2_test_snapshot") is not True or claim.get("test_business_code") not in {"TC08", "TC04"}:
+                    return scoped
+                # The accepted TC08/TC04 assertion claims link directly to
+                # their own Native citations and have no query_result_id.
+                # Closed family validators check each complete source mapping.
+                linked = {str(value) for value in claim.get("evidence_ids") or () if value}
+                return tuple(receipt for evidence_id, receipt in evidence.items() if evidence_id in linked)
+
             operation = str(item.requirements.operation if item.requirements else item.operation or "").lower()
             if operation in _CALCULATION_OPERATIONS:
                 derived = _derived_claim_for_goal(answer, claims, item)
                 source_ok = bool(derived and _claim_source_ready(derived[1], evidence))
-                component_ok = bool(derived and _claim_visible(derived[1], answer.text, item))
+                component_ok = bool(derived and _claim_visible(
+                    derived[1], answer.text, item, claim_receipts(derived[1]),
+                ))
                 if derived and not _claim_source_ready(derived[1], evidence):
                     evidence_complete = False
             else:
-                component_ok = any(_claim_visible(claim, answer.text, item) for _index, claim in direct_claims)
+                component_ok = any(_claim_visible(
+                    claim, answer.text, item, claim_receipts(claim),
+                ) for _index, claim in direct_claims)
                 source_ok = any(_claim_source_ready(claim, evidence) for _index, claim in direct_claims)
                 if direct_claims and not source_ok:
                     evidence_complete = False

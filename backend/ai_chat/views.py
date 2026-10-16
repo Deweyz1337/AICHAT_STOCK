@@ -128,6 +128,351 @@ def _json_body(request: HttpRequest) -> dict[str, Any]:
     return payload
 
 
+def _tc02_explicit_requested_tickers_conflict(payload: dict[str, Any], text: str) -> bool:
+    """Keep the exact tickerless TC02 caller from losing a ticker-list field.
+
+    The general turn request currently has no ``requested_tickers`` slot.  For
+    the one Source-bound TC02 template, reject that unsupported field before
+    the view admits a turn instead of silently dropping it during DTO
+    construction.  Other questions and disabled G2 test routing keep their
+    existing behavior.
+    """
+
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    requested_tickers = payload.get("requested_tickers")
+    if requested_tickers is None or requested_tickers == [] or requested_tickers == ():
+        return False
+    try:
+        from ai_chat.infrastructure.tc02_bank_branch_chat_adapter import _load_registered_packet
+        from ai_chat.infrastructure.tc02_bank_branch_chat_contract import validate_caller_request
+
+        _rule, packet = _load_registered_packet()
+        validate_caller_request(
+            packet,
+            {
+                "text": text,
+                # create_turn_view currently consumes only `text`, `ticker`,
+                # `known_as_of`, and `capability_id`; query_text/context and
+                # other extras are discarded. Match the primary text alone
+                # here so a contradictory ignored field cannot bypass the
+                # refusal. Explicit payload fields remain subject to the
+                # ordinary request path when the ticker list is absent.
+                "ticker": None,
+                "requested_tickers": [],
+                "knowledge_as_of": None,
+            },
+        )
+    except (ImportError, OSError, KeyError, TypeError, ValueError):
+        return False
+    return True
+
+
+def _tc03_explicit_requested_tickers_conflict(payload: dict[str, Any], text: str) -> bool:
+    """Reject a ticker-list field only for the exact approved TC03 caller.
+
+    The view intentionally consumes the primary ``text`` field and does not
+    carry ``requested_tickers`` into ``TurnRequest``. Check this unsupported
+    selector before that lossy DTO conversion, using the registered TC03
+    caller contract rather than request-controlled capability or ticker hints.
+    """
+
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    requested_tickers = payload.get("requested_tickers")
+    if requested_tickers is None or requested_tickers == [] or requested_tickers == ():
+        return False
+    try:
+        from ai_chat.infrastructure.tc03_debt_holding_chat_adapter import _load_registered_profile
+        from ai_chat.infrastructure.tc03_debt_holding_chat_contract import validate_original_caller
+
+        _rule, profile = _load_registered_profile()
+        validate_original_caller({"text": text}, profile)
+    except (ImportError, OSError, KeyError, TypeError, ValueError):
+        return False
+    return True
+
+
+def _tc08_explicit_selector_conflict(payload: dict[str, Any], text: str) -> bool:
+    """Reject lossy selectors for the one exact Source-local TC08 question."""
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    try:
+        from ai_chat.infrastructure.tc08_distribution_agency_chat_adapter import _load_registered_profile
+        from ai_chat.infrastructure.tc08_distribution_agency_chat_contract import validate_original_caller
+
+        _rule, profile = _load_registered_profile()
+        validate_original_caller({"text": text}, profile)
+    except (ImportError, OSError, KeyError, TypeError, ValueError):
+        return False
+    allowed = {
+        "text", "query_text", "ticker", "known_as_of", "requested_tickers", "tickers",
+        "capability_id", "locale", "idempotency_key", "conversation_id",
+    }
+    if set(payload) - allowed:
+        return True
+    if payload.get("query_text") not in (None, "", text):
+        return True
+    if payload.get("ticker") not in (None, ""):
+        return True
+    if payload.get("known_as_of") not in (None, ""):
+        return True
+    if payload.get("capability_id") not in (None, ""):
+        return True
+    for key in ("requested_tickers", "tickers"):
+        if payload.get(key) not in (None, [], ()):
+            return True
+    return False
+
+
+def _medco_tc04_explicit_selector_conflict(payload: dict[str, Any], text: str) -> bool:
+    """Reject extra caller selectors for the one pinned Medco question."""
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    try:
+        from ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter import _load_registered_profile
+        from ai_chat.infrastructure.medco_tc04_guarantee_chat_contract import validate_original_caller
+
+        _rule, profile = _load_registered_profile()
+        validate_original_caller({"text": text}, profile)
+    except (ImportError, OSError, KeyError, TypeError, ValueError):
+        return False
+    allowed = {
+        "text", "query_text", "ticker", "known_as_of", "requested_tickers", "tickers",
+        "capability_id", "locale", "idempotency_key", "conversation_id",
+    }
+    if set(payload) - allowed:
+        return True
+    if payload.get("query_text") not in (None, "", text):
+        return True
+    if payload.get("ticker") not in (None, ""):
+        return True
+    if payload.get("known_as_of") not in (None, ""):
+        return True
+    if payload.get("capability_id") not in (None, ""):
+        return True
+    return any(payload.get(key) not in (None, [], ()) for key in ("requested_tickers", "tickers"))
+
+
+def _vsh8_explicit_selector_conflict(payload: dict[str, Any], text: str) -> bool:
+    """Reject unsupported selectors before the view drops request fields."""
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    try:
+        from ai_chat.infrastructure.vsh8_current_chat_contract import matches_locked_text
+
+        if not matches_locked_text(text):
+            return False
+    except Exception:
+        return False
+    allowed = {
+        "text", "query_text", "ticker", "known_as_of", "requested_tickers", "tickers",
+        "capability_id", "locale", "idempotency_key", "conversation_id",
+    }
+    if set(payload) - allowed:
+        return True
+    if payload.get("text") not in (None, "") and str(payload.get("text")) != text:
+        # The primary text is already NFKC/case/whitespace-normalized by the
+        # view; retaining a second conflicting text field is never valid.
+        from ai_chat.infrastructure.vsh8_current_chat_contract import _norm
+        if _norm(payload.get("text")) != _norm(text):
+            return True
+    if payload.get("query_text") not in (None, ""):
+        from ai_chat.infrastructure.vsh8_current_chat_contract import _norm
+        if _norm(payload.get("query_text")) != _norm(text):
+            return True
+    if payload.get("ticker") not in (None, ""):
+        return True
+    if payload.get("known_as_of") not in (None, "") or payload.get("capability_id") not in (None, ""):
+        return True
+    return any(payload.get(key) not in (None, [], ()) for key in ("requested_tickers", "tickers"))
+
+
+def _tc07_explicit_selector_conflict(request: HttpRequest, payload: dict[str, Any]) -> bool:
+    """Validate the raw TC07 browser body before TurnRequest drops selectors."""
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    try:
+        from ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract import (
+            is_tc07_candidate_text,
+            validate_http_payload,
+        )
+
+        if not is_tc07_candidate_text(payload.get("text")):
+            return False
+        if _tc07_raw_payload_has_duplicate_keys(request):
+            return True
+        locale_header = request.headers.get("X-Chat-Locale") or request.headers.get("Accept-Language")
+        return validate_http_payload(
+            payload,
+            header_idempotency_key=request.headers.get("Idempotency-Key"),
+            header_locale=locale_header,
+        ) is not True
+    except Exception:
+        # Once the exact locked question is recognized, a broken verifier must
+        # refuse it rather than admit a lossy request through the generic path.
+        try:
+            from ai_chat.infrastructure.tc07_mml_underwriter_current_chat_contract import is_tc07_candidate_text
+            return is_tc07_candidate_text(payload.get("text"))
+        except Exception:
+            return False
+
+
+def _tc07_raw_payload_has_duplicate_keys(request: HttpRequest) -> bool:
+    """Detect JSON members discarded by json.loads before the TC07 guard."""
+    class _DuplicateKey(ValueError):
+        pass
+
+    def unique_object(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise _DuplicateKey("duplicate JSON member")
+            result[key] = value
+        return result
+
+    try:
+        raw = request.body
+        text = raw.decode("utf-8") if isinstance(raw, bytes) else raw
+        json.loads(text, object_pairs_hook=unique_object)
+        return False
+    except _DuplicateKey:
+        return True
+    except Exception:
+        # _json_body has already validated the request. Treat a later parsing
+        # inconsistency as a conflict for this exact Source question.
+        return True
+
+
+def _sh09_explicit_selector_conflict(request: HttpRequest, payload: dict[str, Any]) -> bool:
+    """Reject selectors that the SH09 turn DTO would otherwise discard."""
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    text = payload.get("text")
+    if not isinstance(text, str):
+        return False
+    try:
+        from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import load_profile
+        from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import _norm as _sh09_norm
+
+        _rule, profile = load_profile()
+        approved = str(profile["manifest"]["caller_contract"]["approved_text"])
+        if _sh09_norm(text) != _sh09_norm(approved):
+            return False
+        if _tc07_raw_payload_has_duplicate_keys(request):
+            return True
+        allowed = {
+            "text", "query_text", "ticker", "known_as_of", "requested_tickers", "tickers",
+            "capability_id", "locale", "idempotency_key", "conversation_id",
+        }
+        if set(payload) - allowed:
+            return True
+        if payload.get("query_text") not in (None, "") and _sh09_norm(payload["query_text"]) != _sh09_norm(text):
+            return True
+        if payload.get("ticker") not in (None, ""):
+            return True
+        if payload.get("known_as_of") not in (None, "") or payload.get("capability_id") not in (None, ""):
+            return True
+        if any(payload.get(key) not in (None, "", [], ()) for key in ("requested_tickers", "tickers")):
+            return True
+        def _explicit_vietnamese_locale(value: Any) -> bool:
+            if value in (None, ""):
+                return True
+            language = str(value).split(",", 1)[0].split(";", 1)[0].strip().replace("_", "-").casefold()
+            return language in {"vi", "vi-vn"}
+
+        locale = payload.get("locale")
+        locale_header = request.headers.get("X-Chat-Locale") or request.headers.get("Accept-Language")
+        if not _explicit_vietnamese_locale(locale) or not _explicit_vietnamese_locale(locale_header):
+            return True
+        return False
+    except Exception:
+        # If the exact SH09 question was recognized but its scope contract
+        # cannot be loaded, do not let this request continue through the
+        # lossy generic DTO path.
+        try:
+            from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import load_profile
+            from ai_chat.infrastructure.sh09_hcs_acquisition_chat_adapter import _norm as _sh09_norm
+
+            _rule, profile = load_profile()
+            approved = str(profile["manifest"]["caller_contract"]["approved_text"])
+            return _sh09_norm(text) == _sh09_norm(approved)
+        except Exception:
+            return False
+
+
+def _hpa_tc06_explicit_selector_conflict(request: HttpRequest, payload: dict[str, Any]) -> bool:
+    """Validate the original HPA body before the turn DTO drops selectors."""
+    if not getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False):
+        return False
+    text = payload.get("text")
+    if not isinstance(text, str):
+        return False
+    try:
+        from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import (
+            is_hpa_candidate_text,
+            validate_http_payload,
+        )
+
+        if not is_hpa_candidate_text(text):
+            return False
+        if _tc07_raw_payload_has_duplicate_keys(request):
+            return True
+        if validate_http_payload(payload) is not True:
+            return True
+
+        # Match the actual auth/view locale precedence: X-Chat-Locale wins
+        # when present; otherwise use the browser's Accept-Language. The body
+        # contract independently validates an explicit Vietnamese body locale.
+        def _is_vietnamese(value: Any) -> bool:
+            if value in (None, ""):
+                return True
+            language = (
+                str(value)
+                .split(",", 1)[0]
+                .split(";", 1)[0]
+                .strip()
+                .replace("_", "-")
+                .casefold()
+            )
+            return language in {"vi", "vi-vn"}
+
+        locale_header = request.headers.get("X-Chat-Locale") or request.headers.get("Accept-Language")
+        return not _is_vietnamese(locale_header)
+    except Exception:
+        # If the sealed HPA verifier cannot be loaded for a recognized
+        # question, fail closed before the generic DTO can discard fields.
+        try:
+            from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import is_hpa_candidate_text
+
+            return is_hpa_candidate_text(text)
+        except Exception:
+            return False
+
+
+def _tc05_explicit_selector_conflict(
+    payload: dict[str, Any], text: str, *, enabled: bool,
+) -> bool:
+    """Validate only the exact TC05 caller before the view drops selectors."""
+    if not enabled:
+        return False
+    try:
+        from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import (
+            is_tc05_candidate_text,
+            validate_http_payload,
+        )
+
+        return is_tc05_candidate_text(text) and validate_http_payload(payload) is not True
+    except Exception:
+        # Fail closed only for the recognizable TC05 question family.
+        try:
+            from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import is_tc05_candidate_text
+
+            return is_tc05_candidate_text(text)
+        except Exception:
+            return False
+
+
 def _service() -> ChatApplicationService:
     return build_chat_service()
 
@@ -162,7 +507,12 @@ async def capabilities_view(request: HttpRequest) -> JsonResponse:
     response = JsonResponse(
         {
             "version": "capability_catalog.v1",
-            "capabilities": _runtime_catalog(auth.service_plan if auth else None, principal_id=auth.principal_id if auth else None),
+            "capabilities": _runtime_catalog(
+                auth.service_plan
+                if auth
+                else getattr(settings, "AI_CHAT_G2_PUBLIC_GUEST_PLAN", None),
+                principal_id=auth.principal_id if auth else None,
+            ),
         }
     )
     if not request.get_signed_cookie(_CHAT_BINDING_COOKIE, salt=_CHAT_BINDING_SALT, default=None):
@@ -268,6 +618,99 @@ async def create_turn_view(request: HttpRequest) -> JsonResponse:
         idem = str(request.headers.get("Idempotency-Key") or payload.get("idempotency_key") or "").strip()
         if not text or not idem or len(text) > 8000 or len(idem) > 160:
             raise ValueError("INVALID_REQUEST")
+        if _tc02_explicit_requested_tickers_conflict(payload, text):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "TC02_REQUESTED_TICKERS_UNSUPPORTED",
+                        "message": "This source-scoped balance question does not accept a ticker list.",
+                    }
+                },
+                status=400,
+            ))
+        if _tc03_explicit_requested_tickers_conflict(payload, text):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "TC03_REQUESTED_TICKERS_UNSUPPORTED",
+                        "message": "This source-scoped debt holding question does not accept a ticker list.",
+                    }
+                },
+                status=400,
+            ))
+        if _tc08_explicit_selector_conflict(payload, text):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "TC08_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This source-local agency question does not accept extra tickers, dates, or scope selectors.",
+                    }
+                },
+                status=400,
+            ))
+        if _medco_tc04_explicit_selector_conflict(payload, text):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "MEDCO_TC04_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This Medco guarantee question does not accept extra tickers, dates, or scope selectors.",
+                    }
+                },
+                status=400,
+            ))
+        if _vsh8_explicit_selector_conflict(payload, text):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "VSH8_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This source-scoped bank balance question does not accept a ticker, cutoff, or extra selector.",
+                    }
+                },
+                status=400,
+            ))
+        if _tc07_explicit_selector_conflict(request, payload):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "TC07_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This source-scoped underwriting question does not accept added selectors.",
+                    }
+                },
+                status=400,
+            ))
+        if _sh09_explicit_selector_conflict(request, payload):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "SH09_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This source-scoped acquisition question does not accept extra selectors.",
+                    }
+                },
+                status=400,
+            ))
+        if _hpa_tc06_explicit_selector_conflict(request, payload):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "HPA_TC06_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This source-scoped adviser question does not accept extra selectors.",
+                    }
+                },
+                status=400,
+            ))
+        if _tc05_explicit_selector_conflict(
+            payload, text,
+            enabled=bool(getattr(settings, "AI_CHAT_G2_UI_TEST_SNAPSHOT_ENABLED", False)),
+        ):
+            return _private_response(JsonResponse(
+                {
+                    "error": {
+                        "code": "TC05_REQUEST_SCOPE_UNSUPPORTED",
+                        "message": "This source-scoped arranger question does not accept extra selectors.",
+                    }
+                },
+                status=400,
+            ))
         turn_request = TurnRequest(
             text=text,
             idempotency_key=idem,

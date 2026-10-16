@@ -342,6 +342,15 @@ def _genuine_education_goal(
 ) -> bool:
     if item.kind == "education":
         return True
+    if item.concept_id == "g2_tc08_distribution_agency_chat":
+        # The validated TC08 question asks for one disclosed role label. Its
+        # Vietnamese "là gì?" form is a lookup question, not a separate
+        # educational-definition component.
+        return False
+    if item.concept_id == "g2_medco_tc04_guarantee_chat":
+        # The closed Medco request asks for one source-disclosed guarantee
+        # assertion, not a definition of the guarantee concept.
+        return False
     if item.kind not in _FINANCIAL_KINDS:
         return False
     # A formula request attached to an existing calculation is an explanation

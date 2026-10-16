@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 
 
@@ -128,6 +128,12 @@ class TypedFinancialTable:
     cells: tuple[TypedFinancialCell, ...]
     validation_issues: tuple[str, ...]
     searchable: bool
+    # Read-time evidence for the bounded raw-statement compatibility lane.
+    # This is intentionally excluded from serialized table contracts: it is
+    # re-derived only from same-version, hash-verified source chunks.
+    runtime_period_basis_evidence: tuple[dict, ...] = field(
+        default=(), repr=False, compare=False
+    )
 
     def __post_init__(self) -> None:
         if self.schema_version != TYPED_FINANCIAL_TABLE_SCHEMA_VERSION:

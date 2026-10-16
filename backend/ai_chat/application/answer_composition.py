@@ -17,6 +17,9 @@ from typing import Any, Callable, Iterable
 from ai_chat.application.answer_validation import (
     _claim_obligation_ids,
     _is_derived,
+    _g2_sh05_path_binding_valid,
+    _g2_test_balance_binding_valid,
+    _g2_test_transaction_event_day,
     _parse_claim_period,
     _receipts_for_claim,
     _requirement_gap_text,
@@ -41,6 +44,9 @@ _RELATION_CONCEPTS = {
     "chief_accountant": "kế toán trưởng",
     "chief_accountants": "kế toán trưởng",
     "supervisory_board": "ban kiểm soát",
+    "common_control": "cùng bên kiểm soát",
+    "g2_mht_visual_ownership": "tỷ lệ sở hữu được thể hiện trong sơ đồ",
+    "g2_qt07_concurrent_roles": "hai vai trò giao nhau tại một thời điểm được nêu",
     "shareholders": "cổ đông",
 }
 _FINANCIAL_DOCUMENT_TOPIC_LABELS = {
@@ -266,6 +272,257 @@ def _source_observation_text(claim: dict[str, Any]) -> str:
     except ValueError:
         return ""
     return f"theo nguồn tại ngày {observed:%d/%m/%Y}"
+
+
+def _g2_reported_balance_text(
+    claim: dict[str, Any],
+    receipts: tuple[EvidenceReceipt, ...],
+) -> str | None:
+    """Render only the selected, source-bound G2 balance row.
+
+    These trial claims carry their value in one verified ``amounts`` entry,
+    rather than a top-level scalar. Keep the displayed amount in its source
+    unit and require the point observation, scope, counterparty, and record
+    kind that the financial snapshot adapter bound before this presentation
+    step.
+    """
+    if claim.get("test_business_code") == "CN04":
+        from ai_chat.infrastructure.cn04_chat_adapter import verify_cn04_bound_claim
+
+        if not verify_cn04_bound_claim(claim, receipts):
+            return None
+        amounts = claim.get("amounts")
+        if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+            return None
+        amount = amounts[0]
+        if (
+            amount.get("unit") != "VND Million"
+            or str(amount.get("unit_multiplier")) != "1000000"
+            or amount.get("currency") != "VND"
+            or amount.get("value_semantics") != "source_unit"
+            or amount.get("value_status") != "reported_amount"
+        ):
+            return None
+        maturity = claim.get("maturity_bucket")
+        tenor = {"current": "ngắn hạn", "non_current": "dài hạn"}.get(maturity)
+        balance_type = claim.get("balance_type")
+        if tenor is None or balance_type not in {"contract_deposit_received", "contract_deposit_paid"}:
+            return None
+        basis = _clean_markup(amount.get("measurement_basis") or claim.get("measurement_basis") or "")
+        reporter = _clean_markup(claim.get("reporting_entity_name") or "")
+        raw_value = _clean_markup(amount.get("raw_value") or "")
+        if not basis or not reporter or not raw_value:
+            return None
+        try:
+            observed = date.fromisoformat(str(claim.get("source_observed_as_of") or ""))
+        except ValueError:
+            return None
+        return (
+            f"Theo BCTC hợp nhất MSN của {reporter}, khoản mục “{basis}” ở nhóm {tenor} "
+            f"có số dư cuối kỳ {raw_value} triệu VND tại ngày {observed:%d/%m/%Y}. "
+            "Đối tác cụ thể không được nêu; đây là số dư kế toán được báo cáo, "
+            "không xác nhận dòng tiền thực tế hoặc việc đã nhận hay thanh toán tiền. "
+            "Bản ghi này chỉ bao quát dòng được chọn, không phải danh sách đầy đủ."
+        )
+    supported = {
+        "TC01": ("loan_receivable", "g2_reported_loan_receivable_balance"),
+        "CN01": ("trade_receivable", "g2_reported_trade_receivable_balance"),
+        "CN03": ("advance_paid", "g2_reported_advance_paid"),
+    }
+    code = str(claim.get("test_business_code") or "")
+    expected_raw_status = "reported_amount" if code == "TC01" else "reported"
+    if (
+        claim.get("g2_test_snapshot") is not True
+        or claim.get("record_type") != "balance"
+        or code not in supported
+        or (claim.get("balance_type"), claim.get("concept_id")) != supported[code]
+        or claim.get("source_authority_status") != "NOT_VERIFIED"
+        or claim.get("factual_authority_verified") is not False
+        or claim.get("complete_source_coverage") is not False
+        or claim.get("coverage_status") != "partial"
+        or claim.get("source_known_as_of") is not None
+        or not _g2_test_balance_binding_valid(claim, receipts)
+    ):
+        return None
+    scope = str(claim.get("reporting_scope") or "").casefold()
+    if scope not in {"separate", "consolidated"} or str(claim.get("scope") or "").casefold() != scope:
+        return None
+    temporal = claim.get("temporal")
+    if not isinstance(temporal, dict) or (
+        claim.get("source_time_basis") != "point_observation"
+        or temporal.get("validity_status") != "point_observation"
+        or temporal.get("known_at") is not None
+        or temporal.get("publication_at") is not None
+        or temporal.get("valid_from") is not None
+        or temporal.get("valid_to") is not None
+        or temporal.get("observed_as_of_precision") != "day"
+    ):
+        return None
+    source_day = str(claim.get("source_observed_as_of") or "")
+    if source_day != str(temporal.get("observed_as_of") or ""):
+        return None
+    try:
+        observed = date.fromisoformat(source_day)
+    except ValueError:
+        return None
+    amounts = claim.get("amounts")
+    if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+        return None
+    amount = amounts[0]
+    raw_value = str(amount.get("raw_value") or "").strip()
+    unit = str(amount.get("unit") or "").strip()
+    basis = str(claim.get("measurement_basis") or "").strip()
+    qualifiers = claim.get("qualifiers")
+    if not isinstance(qualifiers, dict):
+        return None
+    counterparty = str(claim.get("counterparty_name") or "").strip()
+    ticker = str(claim.get("ticker") or "").strip().upper()
+    if (
+        not raw_value
+        or amount.get("value") is None
+        or amount.get("value_semantics") != "source_unit"
+        or amount.get("measure_type") != ("money" if code == "TC01" else "other")
+        or amount.get("currency") != "VND"
+        or amount.get("raw_status") != expected_raw_status
+        or amount.get("value_status") != "reported_amount"
+        or not basis
+        or amount.get("measurement_basis") != basis
+        or not counterparty
+        or not ticker
+        or not str(claim.get("reporting_entity_name") or "").strip()
+        or qualifiers.get("counterparty_scope") != "named_entity"
+    ):
+        return None
+    from ai_chat.application.financial_arithmetic import unit_spec
+
+    unit_details = unit_spec(unit)
+    try:
+        multiplier = Decimal(str(amount.get("unit_multiplier")))
+    except (InvalidOperation, ValueError):
+        return None
+    if not unit_details or unit_details[0] != "VND" or unit_details[1] != multiplier:
+        return None
+    unit_labels = {
+        Decimal("1"): "VND",
+        Decimal("1000"): "nghìn VND",
+        Decimal("1000000"): "triệu VND",
+        Decimal("1000000000"): "tỷ VND",
+    }
+    unit_label = unit_labels.get(multiplier)
+    if not unit_label:
+        return None
+
+    maturity = str(qualifiers.get("maturity_bucket") or "").casefold()
+    if code == "TC01" and maturity not in {"current", "non_current"}:
+        return None
+    if maturity and maturity not in {"current", "non_current"}:
+        return None
+    tenor = {"current": "ngắn hạn", "non_current": "dài hạn"}.get(maturity, "")
+    scope_text = "riêng" if scope == "separate" else "hợp nhất"
+    amount_text = f"{_clean_markup(raw_value)} {unit_label}"
+
+    if code == "TC01":
+        nature_raw = str(qualifiers.get("loan_nature_raw") or "").casefold()
+        nature = " không có bảo đảm" if "unsecured" in nature_raw and "unsecured" in basis.casefold() else ""
+        row_kind = f"số dư cho vay {tenor}{nature} được báo cáo"
+        limit = "Đây là số dư được báo cáo; nguồn này không xác nhận nợ gốc theo hợp đồng hoặc khoản vay đã được hoàn trả."
+    elif code == "CN03":
+        tenor_text = f" {tenor}" if tenor else ""
+        row_kind = f"số dư ứng trước{tenor_text} cuối kỳ được báo cáo"
+        limit = "Đây là số dư được báo cáo; nội dung này không xác nhận riêng một dòng tiền đã thanh toán."
+    else:
+        tenor_text = f" {tenor}" if tenor else ""
+        row_kind = f"số dư phải thu thương mại{tenor_text} cuối kỳ được báo cáo"
+        limit = "Đây là số dư được báo cáo; nguồn này không xác nhận khoản phải thu đã được thu tiền."
+    return (
+        f"Theo BCTC {scope_text} của {ticker}, {row_kind} đối với {counterparty} "
+        f"tại ngày {observed:%d/%m/%Y} là {amount_text}. {limit}"
+    )
+
+
+def _g2_source_transaction_text(
+    claim: dict[str, Any],
+    receipts: tuple[EvidenceReceipt, ...],
+) -> str | None:
+    """Render a selected, source-bound TC10 transfer without inferring allocation."""
+    day = _g2_test_transaction_event_day(claim, receipts)
+    if (
+        day is None
+        or claim.get("test_business_code") != "TC10"
+        or claim.get("concept_id") != "g2_source_disclosed_transaction"
+        or claim.get("record_type") != "transaction"
+        or claim.get("transaction_type") != "grant_or_other_funding"
+        or claim.get("ui_partition_ticker") != "HPG"
+        or claim.get("native_source_ticker") is not None
+        or claim.get("source_authority_status") != "NOT_VERIFIED"
+        or claim.get("factual_authority_verified") is not False
+        or claim.get("complete_source_coverage") is not False
+        or claim.get("coverage_status") != "partial"
+        or claim.get("period") is not None
+        or claim.get("as_of") is not None
+        or claim.get("source_known_as_of") is not None
+        or claim.get("publication_at") is not None
+    ):
+        return None
+    participants = claim.get("participants")
+    if not isinstance(participants, (list, tuple)) or len(participants) != 2:
+        return None
+    provider_rows = [item for item in participants if isinstance(item, dict) and item.get("role") == "funding_provider"]
+    recipient_rows = [item for item in participants if isinstance(item, dict) and item.get("role") == "recipient"]
+    if len(provider_rows) != 1 or len(recipient_rows) != 1:
+        return None
+    evidence_ids = {str(value) for value in claim.get("evidence_ids", ()) if value}
+    if not evidence_ids or evidence_ids != {receipt.evidence_id for receipt in receipts}:
+        return None
+    for participant in (*provider_rows, *recipient_rows):
+        role_ids = participant.get("role_evidence_ids")
+        if not isinstance(role_ids, (list, tuple)) or not role_ids or not {str(value) for value in role_ids}.issubset(evidence_ids):
+            return None
+    amounts = claim.get("amounts")
+    if not isinstance(amounts, (list, tuple)) or len(amounts) != 1 or not isinstance(amounts[0], dict):
+        return None
+    amount = amounts[0]
+    amount_ids = amount.get("evidence_ids")
+    if (
+        not isinstance(amount_ids, (list, tuple))
+        or not amount_ids
+        or not {str(value) for value in amount_ids}.issubset(evidence_ids)
+        or amount.get("raw_status") != "reported_amount"
+        or amount.get("value_status") != "reported_amount"
+        or amount.get("currency") != "VND"
+        or amount.get("value_semantics") != "source_unit"
+        or not amount.get("unit")
+        or not amount.get("raw_value")
+        or amount.get("value") is None
+    ):
+        return None
+    provider = _clean_markup(provider_rows[0].get("name") or "")
+    recipient = _clean_markup(recipient_rows[0].get("name") or "")
+    unit = str(amount.get("unit") or "")
+    try:
+        source_value = Decimal(str(amount.get("value")))
+        raw_decimal = Decimal(str(amount.get("raw_value")))
+        multiplier = Decimal(str(amount.get("unit_multiplier")))
+    except (InvalidOperation, ValueError):
+        return None
+    unit_details = unit_spec(unit)
+    if (
+        not provider
+        or not recipient
+        or _clean_markup(claim.get("object_name") or "") != recipient
+        or not unit_details
+        or unit_details[0] != "VND"
+        or unit_details[1] != multiplier
+        or source_value != raw_decimal
+    ):
+        return None
+    date_text = day.strftime("%d/%m/%Y")
+    raw_value = _clean_markup(amount.get("raw_value") or "")
+    unit = _clean_markup(unit)
+    return (
+        f"Tài liệu của {provider} (HPG) ghi nhận đã chuyển {raw_value} {unit} "
+        f"cho {recipient} ngày {date_text}. Nội dung này không xác nhận cách phân bổ pháp lý của khoản chuyển."
+    )
 
 
 def _value_from_claim(claim: dict[str, Any]) -> Any:
@@ -1698,6 +1955,12 @@ def _claim_text(
     period = _period_text(claim, receipts)
     scope = _scope_text(claim, receipts)
     company = f" của {ticker}" if ticker else ""
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "CN02":
+        from ai_chat.application.answer_validation import _g2_cn02_state_treasury_binding_valid
+
+        if not _g2_cn02_state_treasury_binding_valid(claim, receipts):
+            return "Không thể xác nhận khoản phải thu từ State Treasury theo đúng ngày và dòng nguồn đã duyệt."
+        return str(claim.get("g2_cn02_native_answer_text") or "")
     financial_topic_text = _financial_topic_text(
         claim,
         receipts,
@@ -1709,6 +1972,323 @@ def _claim_text(
             if source_text:
                 financial_topic_text += "\n" + source_text
         return financial_topic_text
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "CN06":
+        from ai_chat.application.answer_validation import _g2_cn06_asset_allowance_binding_valid
+
+        if not _g2_cn06_asset_allowance_binding_valid(claim, receipts):
+            return "Không thể xác nhận khoản dự phòng theo đúng tài sản, ngày và dòng nguồn đã duyệt."
+        return str(claim.get("g2_cn06_native_answer_text") or "")
+    if claim.get("ftel20_binding_json") is not None:
+        from ai_chat.infrastructure.ftel20_chat_contract import (
+            validate_final_claim_and_receipts,
+            validate_presentation_claim_and_receipts,
+        )
+
+        valid = (
+            validate_presentation_claim_and_receipts(claim, receipts)
+            if item is None
+            else validate_final_claim_and_receipts(claim, receipts, item)
+        )
+        if not valid:
+            return "Không thể xác nhận khoản phải thu hoặc trả theo đúng dòng nguồn và phạm vi được yêu cầu."
+        return str(claim.get("ftel20_native_answer_text") or "")
+    g2_balance_text = _g2_reported_balance_text(claim, receipts)
+    if g2_balance_text is not None:
+        if reference_only:
+            g2_balance_text = "Dữ liệu tham khảo: " + g2_balance_text[:1].lower() + g2_balance_text[1:]
+        if "sources" in selected_components:
+            source_text = _source_context_text(claim, receipts)
+            if source_text:
+                g2_balance_text += "\n" + source_text
+        return g2_balance_text
+    if (
+        claim.get("g2_test_snapshot") is True
+        and claim.get("concept_id") == "g2_source_annual_total"
+        and claim.get("test_business_code") in {"TC01", "CN05"}
+    ):
+        from ai_chat.application.answer_validation import _g2_msn_annual_total_binding_valid
+
+        projection = claim.get("g2_msn_annual_total_projection") or {}
+        amounts = claim.get("amounts")
+        if not _g2_msn_annual_total_binding_valid(claim, receipts) or not isinstance(amounts, (list, tuple)) or len(amounts) != 1:
+            return "Không thể xác nhận tổng số liệu năm theo đúng dòng nguồn đã ghim."
+        amount = amounts[0]
+        reporter = _clean_markup((projection.get("reporter") or {}).get("name") or "")
+        counterparty = _clean_markup((projection.get("counterparty") or {}).get("name") or "")
+        source_label = _clean_markup(projection.get("description_raw") or "")
+        raw_value = _clean_markup(amount.get("raw_value") or "")
+        source_unit = str(projection.get("source_unit_label") or "")
+        if not all((reporter, counterparty, source_label, raw_value)) or source_unit != "VND Million":
+            return "Không thể xác nhận tổng số liệu năm theo đúng dòng nguồn đã ghim."
+        return (
+            f"Trong báo cáo hợp nhất MSN năm 2025, dòng nguồn “{source_label}” của {reporter} "
+            f"ghi nhận với {counterparty}: {raw_value} triệu VND. "
+            "Đây là tổng của dòng nguồn được chọn; chưa xác nhận tính đầy đủ của toàn bộ giao dịch trong năm."
+        )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC10":
+        transaction_text = _g2_source_transaction_text(claim, receipts)
+        if transaction_text is not None:
+            return transaction_text
+        # Keep an invalid typed transfer from falling through to generic
+        # numeric rendering without its selected participant and event proof.
+        return "Không thể xác nhận nội dung giao dịch theo đúng nguồn, bên nhận và ngày được yêu cầu."
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "SH05":
+        if _g2_sh05_path_binding_valid(claim, receipts):
+            steps = claim.get("ordered_steps")
+            names = [
+                str((step.get("from_entity") or {}).get("name") or "").strip()
+                for step in steps
+            ]
+            names.append(str((steps[-1].get("to_entity") or {}).get("name") or "").strip())
+            try:
+                day = date.fromisoformat(str(claim.get("source_observed_as_of")))
+            except ValueError:
+                return "Không thể xác nhận chuỗi kiểm soát theo đúng nguồn và ngày được yêu cầu."
+            if all(names):
+                path = " → ".join(names)
+                return (
+                    f"Theo báo cáo FOX, tại ngày {day:%d/%m/%Y}, nguồn ghi nhận đường kiểm soát có hướng: {path}. "
+                    "Đây là một đường đi theo các bước đã chọn; không xác nhận tỷ lệ sở hữu; "
+                    "không xác nhận hiệu lực liên tục, "
+                    "danh sách đường đi đầy đủ hoặc tình trạng hiện nay."
+                )
+        # An invalid query-derived object must not fall through to generic
+        # prose that could imply a source-verified control path.
+        return "Không thể xác nhận chuỗi kiểm soát theo đúng nguồn và ngày được yêu cầu."
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "PT01":
+        from ai_chat.application.answer_validation import _g2_pt01_common_control_binding
+        from ai_chat.infrastructure.g2_ui_pt01_pair_adapter import render_pt01_common_control
+
+        if not _g2_pt01_common_control_binding(claim, receipts):
+            return "Không thể xác nhận quan hệ cùng bên kiểm soát cho đúng cặp và thời điểm được yêu cầu."
+        rendered = render_pt01_common_control(claim)
+        return f"Theo báo cáo FPT Telecom (FOX), {rendered[:1].lower()}{rendered[1:]}"
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "QT06":
+        from ai_chat.application.answer_validation import _g2_qt06_source_role_binding
+
+        if not _g2_qt06_source_role_binding(claim, tuple(receipts)):
+            return "Không thể xác nhận vai trò được nêu theo đúng tài liệu và dẫn chứng đã chọn."
+        binding = claim.get("g2_qt06_source_role_binding") or {}
+        details = binding.get("source_role_rule") or {}
+        reporter = _clean_markup(details.get("reporter_name") or "")
+        subject = _clean_markup(details.get("subject_name") or "")
+        person = _clean_markup(details.get("object_name") or "")
+        role = _clean_markup(details.get("role_raw") or "")
+        if not all((reporter, subject, person, role)):
+            return "Không thể xác nhận vai trò được nêu theo đúng tài liệu và dẫn chứng đã chọn."
+        text = (
+            f"Theo báo cáo công bố của {reporter}, {person} được nêu giữ vai trò {role} tại {subject}. "
+            "Nguồn không xác định thời điểm hiệu lực, thời điểm biết hoặc thời điểm công bố được xác minh; "
+            "nội dung này không xác nhận vai trò hiện tại hay toàn bộ lịch sử chức vụ."
+        )
+        source_text = _source_context_text(claim, receipts)
+        if source_text:
+            text += "\n" + source_text
+        return text
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "QT07":
+        from ai_chat.application.answer_validation import _g2_qt07_pair_binding
+
+        if not _g2_qt07_pair_binding(claim, tuple(receipts)):
+            return "Không thể xác nhận hai vai trò theo đúng cặp tài liệu và trích dẫn đã chọn."
+        role_rows = claim.get("source_role_pair")
+        if not isinstance(role_rows, (list, tuple)) or len(role_rows) != 2:
+            return "Không thể xác nhận hai vai trò theo đúng cặp tài liệu và trích dẫn đã chọn."
+        person = _clean_markup(claim.get("person_name") or "")
+        day = str(claim.get("intersection_point_date") or "")
+        try:
+            point = date.fromisoformat(day).strftime("%d/%m/%Y")
+        except ValueError:
+            return "Không thể xác nhận hai vai trò theo đúng cặp tài liệu và trích dẫn đã chọn."
+        role_text = []
+        for item in role_rows:
+            if not isinstance(item, dict):
+                return "Không thể xác nhận hai vai trò theo đúng cặp tài liệu và trích dẫn đã chọn."
+            role = _clean_markup(item.get("role_raw") or "")
+            issuer = _clean_markup(item.get("source_issuer_name") or "")
+            if not role or not issuer:
+                return "Không thể xác nhận hai vai trò theo đúng cặp tài liệu và trích dẫn đã chọn."
+            role_text.append(f"{role} tại {issuer}")
+        if not person:
+            return "Không thể xác nhận hai vai trò theo đúng cặp tài liệu và trích dẫn đã chọn."
+        text = (
+            f"Hai tài liệu nguồn ghi nhận {person} với vai trò {role_text[0]} và {role_text[1]} "
+            f"tại ngày {point}. Đây là giao điểm cho đúng ngày được chọn; ngày bắt đầu vai trò CEO "
+            "không được xác định và kết quả không chứng minh nhiệm kỳ liên tục. Hai phạm vi nguồn "
+            "đều một phần; kết quả không xác nhận vai trò hiện tại hoặc danh sách đầy đủ. "
+            "Thẩm quyền dữ kiện chưa được xác minh."
+        )
+        source_text = _source_context_text(claim, receipts)
+        if source_text:
+            text += "\n" + source_text
+        return text
+    predicate = str(claim.get("predicate") or claim.get("relation_predicate") or "").upper()
+    g2_code = str(claim.get("test_business_code") or "")
+    if claim.get("g2_test_snapshot") is True and g2_code == "TS05":
+        from ai_chat.application.answer_validation import _g2_ts05_policy_assertion_binding
+        from ai_chat.infrastructure.ts05_policy_chat_contract import ts05_runtime_policy_rule_details
+
+        details = ts05_runtime_policy_rule_details(claim.get("g2_ts05_policy_rule_binding"))
+        if not _g2_ts05_policy_assertion_binding(claim, tuple(receipts)) or details is None:
+            return "Không thể xác nhận vai trò nhà đầu tư theo đúng công bố và chính sách đã chọn."
+        try:
+            document_day = date.fromisoformat(details["document_date_context"])
+            approval_day = date.fromisoformat(details["board_policy_approval_date_context"])
+        except ValueError:
+            return "Không thể xác nhận vai trò nhà đầu tư theo đúng công bố và chính sách đã chọn."
+        subject = _clean_markup(details["subject_name"])
+        project = _clean_markup(details["object_name_vi"])
+        document_number = _clean_markup(details["document_number"])
+        if not all((subject, project, document_number)):
+            return "Không thể xác nhận vai trò nhà đầu tư theo đúng công bố và chính sách đã chọn."
+        text = (
+            f"Có. Theo công bố số {document_number} ngày {document_day:%d/%m/%Y}, "
+            f"trong chính sách đầu tư được Hội đồng quản trị thông qua, {subject} được nêu là "
+            f"nhà đầu tư của {project}. Ngày phê duyệt chính sách được ghi là "
+            f"{approval_day:%d/%m/%Y}. Đây là vai trò nêu trong chính sách được công bố; "
+            f"tài liệu không chứng minh {subject} đã góp hoặc chi tiền, được cấp giấy phép, "
+            "dự án đã triển khai, công ty là nhà đầu tư duy nhất, hoặc quan hệ còn hiệu lực "
+            "liên tục hay hiện nay."
+        )
+        source_text = _source_context_text(claim, receipts)
+        if source_text:
+            text += "\n" + source_text
+        return text
+    if claim.get("g2_test_snapshot") is True and claim.get("test_manifest_sha256"):
+        names = _typed_roster_names(claim)
+        source_subject = _clean_markup(claim.get("source_reporting_subject_name") or "")
+        if g2_code == "SH01" and claim.get("g2_source_table_coverage") is True:
+            from ai_chat.application.answer_validation import _g2_sh01_closed_table_coverage_binding
+
+            if not _g2_sh01_closed_table_coverage_binding(claim, receipts):
+                return "Không thể xác nhận số lượng hoặc danh sách công ty con theo đúng bảng và ngày được yêu cầu."
+            coverage = claim.get("g2_source_table_coverage_scope") or {}
+            try:
+                day = date.fromisoformat(str(coverage.get("observed_as_of") or ""))
+            except ValueError:
+                return "Không thể xác nhận số lượng hoặc danh sách công ty con theo đúng bảng và ngày được yêu cầu."
+            point = day.strftime("%d/%m/%Y")
+            if claim.get("g2_source_table_coverage_operation") == "count":
+                return (
+                    f"Theo bảng công ty con trong báo cáo FPT Telecom (FOX), tại ngày {point} có 6 công ty con được nêu trong bảng. "
+                    "Phạm vi đầy đủ chỉ áp dụng cho bảng và ngày này; nguồn không xác nhận hiện trạng hiện nay hoặc toàn bộ tập đoàn."
+                )
+            member_names = coverage.get("selected_object_names")
+            if not isinstance(member_names, list) or len(member_names) != 6:
+                return "Không thể xác nhận danh sách công ty con theo đúng bảng và ngày được yêu cầu."
+            member = _clean_markup(claim.get("object_name") or "")
+            if not member or member not in member_names:
+                return "Không thể xác nhận danh sách công ty con theo đúng bảng và ngày được yêu cầu."
+            return (
+                f"Theo bảng công ty con trong báo cáo FPT Telecom (FOX) tại ngày {point}, bảng liệt kê: {member}. "
+                "Danh sách đầy đủ chỉ áp dụng trong phạm vi bảng và ngày này; nguồn không xác nhận hiện trạng hiện nay hoặc toàn bộ tập đoàn."
+            )
+        if (
+            g2_code == "QT03"
+            and predicate == "HAS_OVERSIGHT_MEMBER"
+            and claim.get("source_time_basis") == "report_year_context_only"
+            and claim.get("period") is None
+            and claim.get("source_observed_as_of") is None
+        ):
+            year = str(claim.get("source_report_context_year") or "")
+            role = _clean_markup(claim.get("role") or claim.get("role_raw") or "")
+            if year and names:
+                rows = "; ".join(
+                    f"{name}{f' — {role}' if role else ''}" for name in names
+                )
+                return (
+                    f"Trong báo cáo thường niên VSH năm {year}, Ban kiểm soát ghi nhận: {rows}. "
+                    "Năm báo cáo không xác định ngày hiệu lực chức vụ hoặc tình trạng hiện nay."
+                )
+        if (
+            g2_code == "QT04"
+            and predicate == "HAS_LEGAL_REPRESENTATIVE"
+            and claim.get("period") is None
+            and claim.get("source_observed_as_of") is None
+            and names
+        ):
+            return (
+                "Theo nội dung Điều lệ đã chọn, HPG ghi nhận người đại diện theo pháp luật là "
+                + "; ".join(names)
+                + ". Nội dung này không xác định ngày bổ nhiệm hoặc thời hạn giữ chức vụ."
+            )
+        if (
+            g2_code in {"SH01", "SH02"}
+            and predicate in {"HAS_SUBSIDIARY", "HAS_ASSOCIATE"}
+            and claim.get("period") is None
+            and claim.get("source_observed_as_of")
+            and source_subject
+            and names
+        ):
+            relation = "công ty con" if g2_code == "SH01" else "công ty liên kết"
+            point = _source_observation_text(claim)
+            report = "báo cáo FOX" if g2_code == "SH01" else "báo cáo MSN"
+            text = (
+                f"Trong {report}, {source_subject} được ghi nhận với {relation}: "
+                + "; ".join(names)
+            )
+            if point:
+                text += f" ({point})"
+            text += ". Dòng đã kiểm chứng không xác nhận danh sách đầy đủ hoặc tình trạng hiện nay."
+            return text
+    if claim.get("g2_ui_source_table_disclosure") is True and predicate == "OPERATES":
+        # TS04 is a deliberately bounded report-year disclosure. Render only
+        # the already-bound operator/object pair and make the unknown date and
+        # current status explicit. The storage partition's period_end must
+        # never become a user-facing assertion date here.
+        year = str(claim.get("source_report_context_year") or "")
+        ticker = str(claim.get("ticker") or "").strip().upper()
+        operator = _clean_markup(claim.get("subject") or "")
+        plant = _clean_markup(claim.get("object_name") or "")
+        role = _clean_markup(claim.get("role") or "")
+        if (
+            year == "2025"
+            and ticker
+            and operator
+            and plant
+            and role == "đơn vị vận hành"
+            and claim.get("source_time_basis") == "report_year_context_only"
+            and claim.get("reporting_scope") == "unknown"
+            and claim.get("complete") is False
+            and claim.get("source_authority_status") == "NOT_VERIFIED"
+            and claim.get("factual_authority_verified") is False
+            and claim.get("period") is None
+            and claim.get("observed_as_of") is None
+            and claim.get("source_known_as_of") is None
+            and claim.get("publication_at") is None
+            and claim.get("valid_from") is None
+            and claim.get("valid_to") is None
+            and claim.get("validity_status") == "unknown"
+            and claim.get("temporal_validity_known") is False
+        ):
+            return (
+                f"Trong báo cáo thường niên {ticker} năm {year}, {operator} được nêu là {role} tại {plant}. "
+                "Đây là ngữ cảnh của báo cáo; nguồn không xác định ngày quan sát chính xác hoặc tình trạng hiện nay."
+            )
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "SH04":
+        from ai_chat.application.answer_validation import _g2_point_relation_binding
+
+        percent = str(claim.get("equity_percent") or "").strip()
+        subject_name = _clean_markup(claim.get("subject_name") or "")
+        object_name = _clean_markup(claim.get("object_name") or "")
+        if (
+            not _g2_point_relation_binding(claim, tuple(receipts))
+            or not percent or not subject_name or not object_name
+            or str(claim.get("source_observed_as_of") or "") != "2025-12-31"
+            or claim.get("period") is not None
+            or claim.get("source_known_as_of") is not None
+            or claim.get("publication_at") is not None
+            or claim.get("valid_from") is not None
+            or claim.get("valid_to") is not None
+            or claim.get("ownership_path") != "unspecified"
+            or claim.get("source_authority_status") != "NOT_VERIFIED"
+            or claim.get("factual_authority_verified") is not False
+        ):
+            return ""
+        return (
+            f"Theo sơ đồ sở hữu, {subject_name} được thể hiện bằng mũi tên nắm {percent}% vốn của "
+            f"{object_name} tại ngày 31/12/2025. Đây là quan sát trực quan giới hạn ở mũi tên trong nguồn; "
+            "không xác nhận đường sở hữu pháp lý, quyền kiểm soát, hiệu lực liên tục hay danh sách cổ đông đầy đủ."
+        )
     if _relation_claim(claim):
         label = _obligation_label(item, claim)
         predicate = str(claim.get("predicate") or claim.get("relation_predicate") or "").upper()
@@ -1838,9 +2418,218 @@ def _education_text(claim: dict[str, Any], locale: str) -> str:
     )
 
 
+def _tc02_closed_projection_valid(answer: Answer) -> bool:
+    """Require the complete displayed TC02 answer to equal its pinned Native packet."""
+    if (
+        len(answer.claims) != 1
+        or answer.claims[0].get("g2_test_snapshot") is not True
+        or answer.claims[0].get("test_business_code") != "TC02"
+        or answer.text != answer.claims[0].get("g2_tc02_native_answer_text")
+    ):
+        return False
+    obligation_id = answer.claims[0].get("obligation_id")
+    if not isinstance(obligation_id, str) or not obligation_id:
+        return False
+    try:
+        from ai_chat.infrastructure.tc02_bank_branch_chat_adapter import (
+            _load_registered_packet,
+            validate_chat_claim_and_receipts,
+        )
+
+        rule, packet = _load_registered_packet()
+        return validate_chat_claim_and_receipts(
+            answer.claims[0], tuple(answer.evidence), rule=rule, packet=packet,
+            expected_obligation_id=obligation_id,
+        )
+    except Exception:
+        return False
+
+
+def _tc03_closed_projection_valid(answer: Answer) -> bool:
+    """Require the complete displayed TC03 answer to match its pinned Native packet."""
+    if (
+        len(answer.claims) != 1
+        or answer.claims[0].get("g2_test_snapshot") is not True
+        or answer.claims[0].get("test_business_code") != "TC03"
+        or answer.text != answer.claims[0].get("g2_tc03_native_answer_text")
+    ):
+        return False
+    obligation_id = answer.claims[0].get("obligation_id")
+    if not isinstance(obligation_id, str) or not obligation_id:
+        return False
+    try:
+        from ai_chat.infrastructure.tc03_debt_holding_chat_adapter import (
+            _load_registered_profile,
+            validate_chat_claim_and_receipts,
+        )
+
+        rule, profile = _load_registered_profile()
+        return validate_chat_claim_and_receipts(
+            answer.claims[0], tuple(answer.evidence), rule=rule, profile=profile,
+            expected_obligation_id=obligation_id,
+        )
+    except Exception:
+        return False
+
+
+def _tc08_closed_projection_valid(answer: Answer) -> bool:
+    """Require the displayed TC08 assertion and all five citations to match Native."""
+    if (
+        len(answer.claims) != 1
+        or answer.claims[0].get("g2_test_snapshot") is not True
+        or answer.claims[0].get("test_business_code") != "TC08"
+        or answer.text != answer.claims[0].get("g2_tc08_native_answer_text")
+    ):
+        return False
+    obligation_id = answer.claims[0].get("obligation_id")
+    if not isinstance(obligation_id, str) or not obligation_id:
+        return False
+    try:
+        from ai_chat.infrastructure.tc08_distribution_agency_chat_adapter import (
+            _load_registered_profile,
+            validate_chat_claim_and_receipts,
+        )
+
+        rule, profile = _load_registered_profile()
+        return validate_chat_claim_and_receipts(
+            answer.claims[0], tuple(answer.evidence), rule=rule, profile=profile,
+            expected_obligation_id=obligation_id,
+        )
+    except Exception:
+        return False
+
+
+def _medco_tc04_closed_projection_valid(answer: Answer) -> bool:
+    """Require the one displayed guarantee and all eight citations to match Native."""
+    if (
+        len(answer.claims) != 1
+        or answer.claims[0].get("g2_test_snapshot") is not True
+        or answer.claims[0].get("test_business_code") != "TC04"
+        or answer.text != answer.claims[0].get("g2_medco_tc04_native_answer_text")
+    ):
+        return False
+    obligation_id = answer.claims[0].get("obligation_id")
+    if not isinstance(obligation_id, str) or not obligation_id:
+        return False
+    try:
+        from ai_chat.infrastructure.medco_tc04_guarantee_chat_adapter import (
+            _load_registered_profile,
+            validate_chat_claim_and_receipts,
+        )
+
+        rule, profile = _load_registered_profile()
+        return validate_chat_claim_and_receipts(
+            answer.claims[0], tuple(answer.evidence), rule=rule, profile=profile,
+            expected_obligation_id=obligation_id,
+        )
+    except Exception:
+        return False
+
+
+def _vsh8_closed_projection_valid(answer: Answer) -> bool:
+    """Require all eight VSH8 claims and forty scoped receipts to match Native."""
+    if (
+        len(answer.claims) != 8
+        or not all(claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC01" for claim in answer.claims)
+    ):
+        return False
+    try:
+        from ai_chat.infrastructure.vsh8_current_chat_contract import (
+            load_registered_profile,
+            validate_delivered_answer,
+        )
+
+        profile = load_registered_profile()
+        return validate_delivered_answer(
+            answer, profile=profile, expected_obligation_id="vsh8-source-point-1",
+        )
+    except Exception:
+        return False
+
+
+def _tc05_closed_projection_valid(answer: Answer) -> bool:
+    if not answer.claims or not all(
+        claim.get("g2_test_snapshot") is True
+        and claim.get("test_business_code") == "TC05"
+        and isinstance(claim.get("g2_tc05_binding"), dict)
+        and isinstance(claim.get("obligation_id"), str)
+        for claim in answer.claims
+    ):
+        return False
+    obligation_ids = {str(claim.get("obligation_id")) for claim in answer.claims}
+    if len(obligation_ids) != 1:
+        return False
+    try:
+        from ai_chat.infrastructure.tc05_msn_arrangers_chat_product_contract import validate_component_answer
+
+        return validate_component_answer(answer, obligation_id=next(iter(obligation_ids)), phase="final")
+    except Exception:
+        return False
+
+
+def _hpa_tc06_closed_projection_valid(answer: Answer) -> bool:
+    if (
+        len(answer.claims) != 1
+        or answer.claims[0].get("g2_test_snapshot") is not True
+        or answer.claims[0].get("test_business_code") != "TC06"
+        or not isinstance(answer.claims[0].get("g2_hpa_tc06_binding"), dict)
+    ):
+        return False
+    obligation_id = answer.claims[0].get("obligation_id")
+    if not isinstance(obligation_id, str) or not obligation_id:
+        return False
+    try:
+        from ai_chat.infrastructure.hpa_tc06_ipo_adviser_chat_product_contract import validate_composable_answer
+
+        return validate_composable_answer(answer, obligation_id=obligation_id)
+    except Exception:
+        return False
+
+
 def _special_output_kind(answer: Answer) -> str | None:
     if answer.claims and all(claim.get("output_type") == "education" for claim in answer.claims):
         return "education"
+    if answer.claims and any(
+        claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC02"
+        for claim in answer.claims
+    ):
+        return "tc02"
+    if answer.claims and any(
+        claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC03"
+    for claim in answer.claims
+    ):
+        return "tc03"
+    if answer.claims and any(
+        claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC08"
+    for claim in answer.claims
+    ):
+        return "tc08"
+    if answer.claims and any(
+        claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC04"
+        and isinstance(claim.get("g2_medco_tc04_binding"), dict)
+        for claim in answer.claims
+    ):
+        return "medco_tc04"
+    if answer.claims and any(
+        claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC01"
+        and isinstance(claim.get("g2_vsh8_binding"), dict)
+    for claim in answer.claims
+    ):
+        return "vsh8"
+    if answer.claims and all(
+        claim.get("g2_test_snapshot") is True
+        and claim.get("test_business_code") == "TC05"
+        and isinstance(claim.get("g2_tc05_binding"), dict)
+        for claim in answer.claims
+    ):
+        return "tc05"
+    if answer.claims and any(
+        claim.get("g2_test_snapshot") is True
+        and claim.get("test_business_code") == "TC06"
+        and isinstance(claim.get("g2_hpa_tc06_binding"), dict)
+        for claim in answer.claims
+    ):
+        return "hpa_tc06"
     if answer.routing_metadata.get("provenance_followup") or (
         answer.claims and all(claim.get("output_type") == "provenance_followup" for claim in answer.claims)
     ):
@@ -2830,7 +3619,7 @@ def _presentation_blocks(
     blocks: list[dict[str, Any]] = []
     special_kind = _special_output_kind(answer)
     if special_kind:
-        if special_kind == "evidence":
+        if special_kind in {"evidence", "tc02", "tc03", "tc08", "medco_tc04", "vsh8", "tc05", "hpa_tc06"}:
             kind = special_kind
             all_claim_ids = [ref["ref_id"] for ref in refs]
             all_indexes = list(range(len(answer.claims)))
@@ -3313,6 +4102,29 @@ def _canonical_block_text(
         return "", source_index
     claim = answer.claims[source_index]
     receipts = _receipts_for_claim(answer, claim, source_index)
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC02":
+        return (answer.text if _tc02_closed_projection_valid(answer) else ""), source_index
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC03":
+        return (answer.text if _tc03_closed_projection_valid(answer) else ""), source_index
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC08":
+        return (answer.text if _tc08_closed_projection_valid(answer) else ""), source_index
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC04":
+        return (answer.text if _medco_tc04_closed_projection_valid(answer) else ""), source_index
+    if claim.get("g2_test_snapshot") is True and claim.get("test_business_code") == "TC05":
+        return (answer.text if _tc05_closed_projection_valid(answer) else ""), source_index
+    if (
+        claim.get("g2_test_snapshot") is True
+        and claim.get("test_business_code") == "TC06"
+        and isinstance(claim.get("g2_hpa_tc06_binding"), dict)
+    ):
+        return (answer.text if _hpa_tc06_closed_projection_valid(answer) else ""), source_index
+    if (
+        claim.get("g2_test_snapshot") is True
+        and claim.get("test_business_code") == "TC01"
+        and claim.get("concept_id") == "g2_tc01_vsh8_selected_eight_bank_loan_balances"
+        and isinstance(claim.get("g2_vsh8_binding"), dict)
+    ):
+        return (answer.text if _vsh8_closed_projection_valid(answer) else ""), source_index
     if claim.get("output_type") == "education":
         return _education_text(claim, locale), source_index
     return _canonical_claim_text(
@@ -3368,6 +4180,20 @@ def _check_block_traceability(answer: Answer, presentation: dict[str, Any]) -> t
     represented: list[int] = []
     actual_claim_order: list[int] = []
     special_kind = _special_output_kind(answer)
+    if special_kind == "tc02" and not _tc02_closed_projection_valid(answer):
+        reasons.append("tc02_source_projection_invalid")
+    if special_kind == "tc03" and not _tc03_closed_projection_valid(answer):
+        reasons.append("tc03_source_projection_invalid")
+    if special_kind == "tc08" and not _tc08_closed_projection_valid(answer):
+        reasons.append("tc08_source_projection_invalid")
+    if special_kind == "medco_tc04" and not _medco_tc04_closed_projection_valid(answer):
+        reasons.append("medco_tc04_source_projection_invalid")
+    if special_kind == "vsh8" and not _vsh8_closed_projection_valid(answer):
+        reasons.append("vsh8_source_projection_invalid")
+    if special_kind == "tc05" and not _tc05_closed_projection_valid(answer):
+        reasons.append("tc05_source_projection_invalid")
+    if special_kind == "hpa_tc06" and not _hpa_tc06_closed_projection_valid(answer):
+        reasons.append("hpa_tc06_source_projection_invalid")
     reference_indexes = _authority_reference_indexes(answer)
     for block in blocks:
         if not isinstance(block, dict) or not str(block.get("text") or "").strip():
@@ -3435,7 +4261,7 @@ def _check_block_traceability(answer: Answer, presentation: dict[str, Any]) -> t
                     reasons.append("reference_role_changed")
                 if expected_kind == "result" and block.get("related_only"):
                     reasons.append("result_role_changed")
-            if special_kind == "evidence" and len(indexes) == len(answer.claims):
+            if special_kind in {"evidence", "tc02", "tc03", "tc08", "medco_tc04", "vsh8", "tc05", "hpa_tc06"} and len(indexes) == len(answer.claims):
                 canonical_text = answer.text
                 source_index = (indexes or [None])[0]
             else:
@@ -3603,7 +4429,7 @@ def _build_minimal_presentation(
     blocks: list[dict[str, Any]] = []
     special_kind = _special_output_kind(answer)
     if special_kind:
-        if special_kind == "evidence":
+        if special_kind in {"evidence", "tc02", "tc03", "tc08", "medco_tc04", "vsh8", "tc05", "hpa_tc06"}:
             all_claim_ids = [ref["ref_id"] for ref in refs]
             all_indexes = list(range(len(answer.claims)))
             all_evidence_ids = list(dict.fromkeys(

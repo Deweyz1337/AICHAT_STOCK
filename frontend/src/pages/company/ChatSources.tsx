@@ -60,6 +60,7 @@ function isOpaqueIdentifier(value: string): boolean {
 
 function sourceVersion(metadata: Record<string, unknown>): string | null {
     return firstString(metadata, [
+        'source_version_id',
         'document_version_id',
         'document_version',
         'version_id',
@@ -69,6 +70,7 @@ function sourceVersion(metadata: Record<string, unknown>): string | null {
 
 function sourceDocumentId(metadata: Record<string, unknown>): string | null {
     return firstString(metadata, [
+        'source_document_id',
         'document_id',
         'document_key',
         'document_uid',
@@ -113,6 +115,7 @@ function locationIdentity(metadata: Record<string, unknown>): string[] {
         'offset_end', asString(metadata.offset_end) || '',
         'source_line', asString(metadata.source_line) || '',
         'source_locator', asString(metadata.source_locator) || '',
+        'source_locator_raw', asString(metadata.source_locator_raw) || '',
     ]
 }
 
@@ -172,6 +175,7 @@ function friendlyLabel(item: ChatV2Evidence, metadata: Record<string, unknown>):
     if (contextual.length) return contextual.join(' · ')
     const sourceRef = asString(item.source_ref)
     if (sourceRef && !isOpaqueIdentifier(sourceRef)
+        && !/^r3-relations\//i.test(sourceRef)
         && !/^(?:execution|qualitative|structured|typed|chunk|source|claim|evidence|cell|r[1-4]):/i.test(sourceRef)) {
         return sourceRef
     }
@@ -227,8 +231,8 @@ function sourceExcerpt(metadata: Record<string, unknown>, claims: readonly ChatV
     const excerpts: string[] = []
     const appendRecordExcerpts = (record: Record<string, unknown>, includeText: boolean) => {
         const keys = includeText
-            ? ['quote', 'excerpt', 'source_excerpt', 'citation_text', 'raw_text', 'text', 'content', 'raw_markdown']
-            : ['quote', 'excerpt', 'source_excerpt', 'citation_text', 'raw_markdown']
+            ? ['quote', 'excerpt', 'excerpt_raw', 'source_excerpt', 'citation_text', 'raw_text', 'text', 'content', 'raw_markdown']
+            : ['quote', 'excerpt', 'excerpt_raw', 'source_excerpt', 'citation_text', 'raw_markdown']
         for (const key of keys) {
             const value = asString(record[key])
             if (value) excerpts.push(value)

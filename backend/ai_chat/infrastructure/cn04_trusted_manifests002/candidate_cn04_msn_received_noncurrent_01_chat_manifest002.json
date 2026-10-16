@@ -1,0 +1,263 @@
+{
+  "schema": "g2-temporary-chat-source-manifest/v1",
+  "candidate_status": "READY_FOR_ROOT_REVIEW",
+  "test_corpus_id": "g2-bounded-chat-test-20261005",
+  "tenant_key": "public",
+  "ticker": "MSN",
+  "native_ticker": "MSN",
+  "business_codes": [
+    "CN04"
+  ],
+  "unit_key": "cn04_msn_received_noncurrent_01",
+  "unit_family_key": "cn04_msn_unnamed_group_point_balance",
+  "report_type": "g2_test_snapshot_cn04",
+  "version_tag": "root-accepted-cn04-selected-deposit-point-001",
+  "consolidated": true,
+  "consolidated_semantics": "Source scope is bound by the reviewed canonical/query; the storage flag is not independent evidence.",
+  "reporting_scope": "consolidated",
+  "period_end": null,
+  "period_end_storage_key": "2025-12-31",
+  "period_end_storage_key_only": true,
+  "storage_partition": {
+    "period_end_value": "2025-12-31",
+    "period_end_semantics": "storage_partition_only_not_query_or_claim_time",
+    "consolidated_semantics": "storage_partition_only_not_source_scope",
+    "explicit_storage_metadata_required": {
+      "source_time_basis": "point_observation"
+    }
+  },
+  "source_time_basis": "point_observation",
+  "observed_as_of": "2025-12-31",
+  "source_known_as_of": null,
+  "official_known_as_of": null,
+  "publication_at": null,
+  "review_kind": "delegated_agent_source_native_review",
+  "reviewer_id": "root-delegated-public-g2",
+  "human_direct_fact_approval": false,
+  "source_authority_status": "NOT_VERIFIED",
+  "factual_authority_verified": false,
+  "complete_source_coverage": false,
+  "scope": "Exactly one Source-disclosed non_current contract_deposit_received balance for the unnamed group, observed at the stated 2025-12-31 point. No named counterparty allocation, cash-flow conclusion, complete population claim, publication/knowledge time, or continuous validity.",
+  "selected_record_ids": [
+    "r3-relations/1.3.0/r3-goi2-20261002-b35/balance_5cb6eebf7ae1c99c2b2cbab6f658e6ba"
+  ],
+  "selected_query_result_ids": [],
+  "queries": [
+    {
+      "name": "MSN disclosed unnamed-group contract deposit balance",
+      "ticker": "MSN",
+      "text": "Theo báo cáo hợp nhất MSN, số dư tiền đặt cọc dài hạn nhận từ các bên thứ ba cho các hợp đồng đầu tư tại ngày 31/12/2025 là bao nhiêu?",
+      "document_id": "r3-relations/1.3.0/r3-goi2-20261002-b35/source_document_6c1b0ed7d45922cd06471dabf8638cef",
+      "business_code": "CN04",
+      "record_type": "balance",
+      "predicate": "balance",
+      "direction": "forward",
+      "role_requirements": [
+        {
+          "business_code": "CN04",
+          "predicate_or_record_type": "balance",
+          "direction": "forward",
+          "object_kind": "unnamed_group",
+          "required_record_fields": [
+            "amounts",
+            "as_of",
+            "balance_type",
+            "counterparty_id",
+            "counterparty_scope",
+            "direction_status",
+            "evidence_ids",
+            "field_evidence",
+            "maturity_bucket",
+            "query_join_eligibility",
+            "reporting_entity_id",
+            "reporting_scope",
+            "temporal"
+          ],
+          "required_field_paths": [
+            "amounts[].currency",
+            "amounts[].period",
+            "amounts[].raw_value",
+            "amounts[].unit",
+            "amounts[].unit_multiplier",
+            "amounts[].value",
+            "amounts[].value_semantics",
+            "field_evidence.amounts[0].currency",
+            "field_evidence.amounts[0].period",
+            "field_evidence.amounts[0].raw_value",
+            "field_evidence.amounts[0].unit",
+            "field_evidence.amounts[0].unit_multiplier",
+            "field_evidence.as_of",
+            "field_evidence.counterparty_scope",
+            "field_evidence.description_raw",
+            "field_evidence.maturity_bucket",
+            "field_evidence.qualifiers.relationship_basis_raw",
+            "field_evidence.temporal.observed_as_of"
+          ],
+          "required_qualifiers": [
+            "counterparty_scope",
+            "relationship_basis_raw"
+          ]
+        }
+      ],
+      "subject_name": "Masan Group Corporation and its subsidiaries",
+      "balance_type": "contract_deposit_received",
+      "as_of": "2025-12-31",
+      "operation": "lookup",
+      "fetch_all": false,
+      "maturity_bucket": "non_current",
+      "source_observation_mode": "source_disclosed_unnamed_group_point_balance"
+    }
+  ],
+  "native_query_template_fields": [
+    "as_of",
+    "balance_type",
+    "business_code",
+    "direction",
+    "document_id",
+    "fetch_all",
+    "maturity_bucket",
+    "name",
+    "operation",
+    "predicate",
+    "record_type",
+    "role_requirements",
+    "source_observation_mode",
+    "subject_name",
+    "text",
+    "ticker"
+  ],
+  "artifacts": {
+    "canonical": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\canonical.json",
+      "sha256": "5fb868eebcd9597b2fd3828dacb283a624c03434f6569dc39efdda1afff549a5"
+    },
+    "source_input": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\source_converter002\\source_input001.json",
+      "sha256": "46a67dd0f3453304c561683abb5c1daa403fba78585ffa2204ec00184c6364de"
+    },
+    "review_bundle": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\root_review_exports001\\review_bundle.json",
+      "sha256": "cc5fddc30286377c6d9bec31c8fdf5a05d5ccd518f309c70f8d91463ec76f578"
+    },
+    "review_evidence_snapshot": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\root_review_exports001\\review_evidence_snapshot.json",
+      "sha256": "8519e794e9c5bbf2c2c30d84c914b2f2160359f5bd9a1eaf789e14b6857c6863"
+    },
+    "producer_config": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_config002.json",
+      "sha256": "de3a9426899eae6696d8b7117fb321330249d401eead92e8bbf6e8b973ecde56"
+    },
+    "human_approval": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_cn04_one_received_bounded_source_native_acceptance002.json",
+      "sha256": "691b880094ec79cdd6a44a77ca368366ca2eef4615922133400284edb2c6b492"
+    },
+    "source_acceptance": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\source_converter002\\root_one_cn04_received_deposit_source_normalization_acceptance002.json",
+      "sha256": "57188f6fd3f4e69788cb5d14dec11ea26cf955a3d08d7efdfebe47866fa2950e"
+    },
+    "native_actual_answers": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\native_answers.json",
+      "sha256": "57e5415cb75a7b8deccb4d17ef11df85cd88439b197f11f20fb9a1d9981ddc39"
+    },
+    "native_actual_receipt": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\receipt.json",
+      "sha256": "f3691eedf1afdc634a5de83d90e725a37ce81de4bac90756c1ea753a393d5fd5"
+    },
+    "native_actual_canonical": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\canonical.json",
+      "sha256": "5fb868eebcd9597b2fd3828dacb283a624c03434f6569dc39efdda1afff549a5"
+    },
+    "native_actual_canonical_records": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\canonical_records.json",
+      "sha256": "21ceb2181e884622fac33d3dac5e80c3afa2654ea587be9998cb3672a2161ecd"
+    },
+    "native_actual_admission": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\admission.json",
+      "sha256": "df6604e63d7d1b5880ba38eb252c43aac5ad114aa0b4e74225fdee13c6a65404"
+    },
+    "native_actual_lineage": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\lineage.json",
+      "sha256": "a902d0295eeb8236703f370936580f1b987a62fac6ab058335f87db64f728707"
+    },
+    "native_actual_comparison": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\comparison.json",
+      "sha256": "e6900ec93742b70dc4e8a646fb7613f95094668dcb258c260202e35453033fe0"
+    },
+    "native_actual_accounting": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\root_native_actual002\\accounting.json",
+      "sha256": "e4d14765bf7a0e74077c1d792180abab8ea6afe58cf14782900022f325488898"
+    },
+    "reviewed_source_profile": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\source_converter002\\reviewed_cn04_source_profile001.json",
+      "sha256": "0115040eeb9fd243ecbf7522e63ecd827c75d35d01055c1e62c38cebd2506a5e"
+    }
+  },
+  "entrypoint": {
+    "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\native_unnamed_group_candidate002\\entrypoint_cn04_candidate002.py",
+    "sha256": "6b3eb2a9f4a0d32b3e597317374a2dfa91a459265c9cad16c6b711406cfaf550"
+  },
+  "components": {
+    "adapter": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\source_converter002\\adapter_cn04_candidate002.py",
+      "sha256": "fdbb83b9ea074ef90f8f2698c66a5c1bc8f5a55d594aba09d90833dd90e4bc06"
+    },
+    "b33_runtime": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\93958c9dcc1f251f85027db0265bde92f3e004bb005bfb8d87de7c147d829b0a\\b33_runtime.py",
+      "sha256": "93958c9dcc1f251f85027db0265bde92f3e004bb005bfb8d87de7c147d829b0a"
+    },
+    "business_contract": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\468eadd543cb3323f5fc3557154ac610991f31011f41893760e7ce765b0ae9aa\\business_contract.py",
+      "sha256": "468eadd543cb3323f5fc3557154ac610991f31011f41893760e7ce765b0ae9aa"
+    },
+    "catalog": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\1251d5e8cb43ff3bb8fdccdf309cbbdfc2a27c92bbd819df8ac474fd5d265f99\\predicates.json",
+      "sha256": "1251d5e8cb43ff3bb8fdccdf309cbbdfc2a27c92bbd819df8ac474fd5d265f99"
+    },
+    "canonical_schema": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\31f02649902007b611cd70b51fe55ade980effbd99c2dc9d54a4b9f367f8971a\\r3-relations.schema.json",
+      "sha256": "31f02649902007b611cd70b51fe55ade980effbd99c2dc9d54a4b9f367f8971a"
+    },
+    "contracts": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\d712c105cc549ce62eab6675a015006a8ec33184884476c9aa1260ffe76787ee\\contracts.py",
+      "sha256": "d712c105cc549ce62eab6675a015006a8ec33184884476c9aa1260ffe76787ee"
+    },
+    "graph_gate_review": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\44ad178f3ef5b4abada1761a4b7a93ec2b53b233e9c9582e70b82b7104aabab5\\graph_gate_review.py",
+      "sha256": "44ad178f3ef5b4abada1761a4b7a93ec2b53b233e9c9582e70b82b7104aabab5"
+    },
+    "graph_staging": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\1dc92007ea8b3795745e552ca436383c4c5d92c1299cf20df52b172a963c079c\\graph_staging.py",
+      "sha256": "1dc92007ea8b3795745e552ca436383c4c5d92c1299cf20df52b172a963c079c"
+    },
+    "native_graph": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\1a9f6846c79e1a04d6792d45e9e7e03142abdd0e293c20379dd5fdec3db569d9\\graph.py",
+      "sha256": "1a9f6846c79e1a04d6792d45e9e7e03142abdd0e293c20379dd5fdec3db569d9"
+    },
+    "native_repository": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\b41042fac9607b7665117219619554422711ecd476acbe100f7966bfee6d0b11\\graph_repository.py",
+      "sha256": "b41042fac9607b7665117219619554422711ecd476acbe100f7966bfee6d0b11"
+    },
+    "public_helper": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\29da4f15ca785d56a9a7c28465119eb2c36163a8316f90734442a8d43f1559e3\\run_source_extract_adapter.py",
+      "sha256": "29da4f15ca785d56a9a7c28465119eb2c36163a8316f90734442a8d43f1559e3"
+    },
+    "relationship_roles": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\current_chat_new_units_preparation001\\pinned_runtime_artifacts001\\1dafa1979033567b5bf88183d1e16afd9d1ff80eada76e4c23057f24ee044761\\relationship_roles.py",
+      "sha256": "1dafa1979033567b5bf88183d1e16afd9d1ff80eada76e4c23057f24ee044761"
+    },
+    "extractor": {
+      "path": "D:\\VSCode\\AICHAT_STOCK\\output\\r3_g2_acceptance_20261005\\cn04_msn_deposit_source_candidate001\\source_converter002\\extractor_cn04_candidate002.py",
+      "sha256": "452f14b8f29cb5852636ed848a5c2de88b2a994975627646fa1e0cfb6286b4f6"
+    }
+  },
+  "selected_balance_contract": {
+    "business_code": "CN04",
+    "record_type": "balance",
+    "balance_type": "contract_deposit_received",
+    "maturity_bucket": "non_current",
+    "as_of": "2025-12-31",
+    "counterparty_id": null,
+    "counterparty_scope": "unnamed_group",
+    "query_join_eligibility": "not_eligible_unnamed_group"
+  }
+}

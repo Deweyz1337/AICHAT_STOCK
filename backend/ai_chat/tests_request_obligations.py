@@ -5,7 +5,7 @@ from datetime import date
 from unittest import TestCase
 from unittest.mock import patch
 
-from ai_chat.application.answer_validation import validate_answer_obligations
+from ai_chat.application.answer_validation import _claim_rejections, validate_answer_obligations
 from ai_chat.application.request_normalization import normalize_obligations
 from ai_chat.application.financial_arithmetic import convert_value, evaluate_binary
 from ai_chat.application.verification import bind_verified_claims
@@ -330,6 +330,103 @@ class NormalizationTests(TestCase):
         request = TurnRequest("Doanh thu thuần MWG quý 3/2025 và lũy kế năm 2025", "period-kind")
         normalized = normalize_obligations(request, (Obligation("revenue", "document_fact", ("MWG",)),))
         self.assertIn("quarter_and_ytd_semantics_unresolved", normalized[0].requirements.unresolved)
+
+    def test_explicit_period_kind_overrides_stale_annual_intent_and_semantic_gate(self):
+        annual_claim = {
+            "claim_id": "msn-revenue-2025",
+            "claim_type": "reported",
+            "ticker": "MSN",
+            "metric": "net_revenue",
+            "label": "Doanh thu thuần",
+            "value": "81621329000000",
+            "unit": "VND",
+            "period": "2025-12-31",
+            "scope": "consolidated",
+            "evidence_ids": ["annual-revenue-cell"],
+        }
+        annual_receipt = EvidenceReceipt(
+            "annual-revenue-cell",
+            "typed_financial_table_cell",
+            "sha256:msn-2025:cell",
+            "msn-revenue-2025",
+            {
+                "ticker": "MSN",
+                "period": "2025-12-31",
+                "period_kind": "annual",
+                "scope": "consolidated",
+                "unit": "VND",
+            },
+        )
+        cases = (
+            ("Doanh thu thuần quý 4 năm 2025 của MSN", "quarter", date(2025, 12, 31), "annual"),
+            ("Doanh thu thuần quý 1 năm 2025 của MSN", "quarter", date(2025, 3, 31), "annual"),
+            ("Doanh thu thuần năm 2025 của MSN", "annual", date(2025, 12, 31), "quarter"),
+            ("Doanh thu thuần lũy kế năm 2025 của MSN", "year_to_date", date(2025, 12, 31), "annual"),
+        )
+        for text, expected_kind, expected_period, inherited_kind in cases:
+            with self.subTest(text=text):
+                request = TurnRequest(text, "period-kind-precedence", ticker="MSN")
+                stale_requirements = AnswerRequirements(
+                    metric_keys=("net_revenue",),
+                    requested_period=date(2025, 12, 31),
+                    requested_scope="consolidated",
+                    period_kind=inherited_kind,
+                )
+                normalized, = normalize_obligations(
+                    request,
+                    (Obligation(
+                        "revenue",
+                        "document_fact",
+                        ("MSN",),
+                        concept_id="net_revenue",
+                        requirements=stale_requirements,
+                    ),),
+                )
+                self.assertEqual(normalized.requirements.period_kind, expected_kind)
+                self.assertEqual(normalized.requirements.requested_period, expected_period)
+                reasons = _claim_rejections(
+                    annual_claim, (annual_receipt,), normalized
+                )
+                if expected_kind == "annual":
+                    self.assertNotIn("period_kind_unverified", reasons)
+                    self.assertNotIn("period_kind_mismatch", reasons)
+                else:
+                    self.assertIn("period_kind_mismatch", reasons)
+
+    def test_mixed_explicit_period_kinds_fail_closed_without_inherited_kind(self):
+        prior = AnswerRequirements(
+            metric_keys=("net_revenue",),
+            requested_period=date(2025, 12, 31),
+            period_kind="annual",
+        )
+
+        q4, = normalize_obligations(
+            TurnRequest("Doanh thu thuần quý 4 năm 2025 của MSN", "q4-year-qualifier", ticker="MSN"),
+            (Obligation("revenue", "document_fact", ("MSN",), concept_id="net_revenue", requirements=prior),),
+        )
+        self.assertEqual(q4.requirements.period_kind, "quarter")
+        self.assertEqual(q4.requirements.requested_period, date(2025, 12, 31))
+        self.assertNotIn("mixed_period_kinds_unresolved", q4.requirements.unresolved)
+
+        mixed, = normalize_obligations(
+            TurnRequest("Doanh thu thuần năm 2025 và quý 1 năm 2026 của MSN", "mixed-year-quarter", ticker="MSN"),
+            (Obligation("revenue", "document_fact", ("MSN",), concept_id="net_revenue", requirements=prior),),
+        )
+        self.assertIsNone(mixed.requirements.period_kind)
+        self.assertIsNone(mixed.requirements.requested_period)
+        self.assertEqual(
+            mixed.requirements.requested_periods,
+            (date(2025, 12, 31), date(2026, 3, 31)),
+        )
+        self.assertIn("mixed_period_kinds_unresolved", mixed.requirements.unresolved)
+
+        quarter_ytd, = normalize_obligations(
+            TurnRequest("Doanh thu thuần quý 4 năm 2025 và lũy kế năm 2025 của MSN", "mixed-quarter-ytd", ticker="MSN"),
+            (Obligation("revenue", "document_fact", ("MSN",), concept_id="net_revenue", requirements=prior),),
+        )
+        self.assertIsNone(quarter_ytd.requirements.period_kind)
+        self.assertIn("mixed_period_kinds_unresolved", quarter_ytd.requirements.unresolved)
+        self.assertIn("quarter_and_ytd_semantics_unresolved", quarter_ytd.requirements.unresolved)
 
     def test_unknown_metric_is_recorded_instead_of_empty_success(self):
         normalized = normalize_obligations(TurnRequest("Chỉ tiêu chưa ánh xạ", "unknown"),

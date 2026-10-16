@@ -115,6 +115,8 @@ def _contains_folded_phrase(haystack: str, needle: str) -> bool:
 def _path_match_score(
     path: tuple[str, ...],
     constraints: tuple[QueryConstraint, ...],
+    *,
+    source_annual_basis: bool = False,
 ) -> tuple[float, bool, tuple[str, ...]]:
     folded_path = tuple(
         _fold(str(value).replace("%", " percentage "))
@@ -151,7 +153,13 @@ def _path_match_score(
                 ),
             )
             if dimension == "period_kind":
-                if column_matches_period_kind(path, constraint.value):
+                if (
+                    column_matches_period_kind(path, constraint.value)
+                    or (
+                        source_annual_basis
+                        and _fold(str(constraint.value)) == "annual"
+                    )
+                ):
                     hits.append(3.0)
                 continue
             if dimension == "row_role" and folded_constraint == "total":
@@ -229,6 +237,63 @@ def _path_match_score(
         elif any(constraint.required for constraint in group):
             required_match = False
     return score, required_match, tuple(matched)
+
+
+def _has_verified_runtime_annual_basis(
+    table: TypedFinancialTable,
+    cell: TypedFinancialCell,
+) -> bool:
+    """Check the ephemeral same-source basis before annual path matching."""
+
+    if (
+        not table.table_id.startswith("runtime-statement:")
+        or not table.parser_version.startswith("canonical-financial-table-parser/")
+        or str(table.report_type).strip().lower()
+        != "annual_audited_financial_statement"
+        or not table.report_period.endswith("-12-31")
+        or cell.period != table.report_period
+        or not table.runtime_period_basis_evidence
+    ):
+        return False
+    year = table.report_period[:4]
+    column_text = _fold(" ".join(str(part) for part in cell.column_path))
+    if (
+        not year.isdigit()
+        or not any(year in str(path_part) for path_part in cell.column_path)
+        or re.search(
+            r"\b(?:q[1-4]|quy|quarter|ytd|year to date|luy ke|thang|month|months)\b",
+            column_text,
+        )
+    ):
+        return False
+    for evidence in table.runtime_period_basis_evidence:
+        excerpt = _fold(str(evidence.get("excerpt") or ""))
+        try:
+            page = int(evidence.get("page"))
+            line_start = int(evidence.get("line_start"))
+            line_end = int(evidence.get("line_end"))
+        except (TypeError, ValueError):
+            continue
+        explicit_basis = (
+            excerpt.startswith("cho nam ket thuc ngay 31 thang 12 nam")
+            or "for the year ended 31 december" in excerpt
+            or "for the year ended december 31" in excerpt
+        )
+        if (
+            evidence.get("basis_kind") == "explicit_year_ended_annual_period"
+            and evidence.get("document_version_id") == table.document_version_id
+            and evidence.get("period") == table.report_period
+            and evidence.get("basis_year") == int(year)
+            and evidence.get("report_type") == "annual_audited_financial_statement"
+            and bool(re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("source_sha256") or "")))
+            and bool(re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("content_sha256") or "")))
+            and 1 <= page <= 8
+            and line_start == line_end
+            and explicit_basis
+            and year in excerpt
+        ):
+            return True
+    return False
 
 
 def path_matches_constraint(
@@ -392,6 +457,9 @@ class HierarchicalTableCandidateBuilder:
             for cell in table.cells:
                 if cell.status in _INELIGIBLE_STATUSES:
                     continue
+                source_annual_basis = _has_verified_runtime_annual_basis(
+                    table, cell
+                )
                 canonical_constraints = tuple(
                     constraint for constraint in plan.row_dimensions
                     if constraint.dimension == "canonical_metric"
@@ -477,6 +545,7 @@ class HierarchicalTableCandidateBuilder:
                     ) = _path_match_score(
                         (*cell.row_path, *cell.column_path),
                         tuple(coordinate_constraints.values()),
+                        source_annual_basis=source_annual_basis,
                     )
                     (
                         hierarchical_row_score,
@@ -493,6 +562,7 @@ class HierarchicalTableCandidateBuilder:
                     ) = _path_match_score(
                         cell.column_path,
                         hierarchical_column_constraints,
+                        source_annual_basis=source_annual_basis,
                     )
                     row_score += hierarchical_row_score
                     row_required = (
@@ -549,6 +619,7 @@ class HierarchicalTableCandidateBuilder:
                     ) = _path_match_score(
                         cell.column_path,
                         path_column_constraints,
+                        source_annual_basis=source_annual_basis,
                     )
                 row_score += canonical_score
                 row_dimensions += canonical_dimensions

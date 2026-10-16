@@ -70,7 +70,52 @@ class GroundedAnswerRendererTests(SimpleTestCase):
             answer.evidence[0]["metadata"].get("verification_status"),
             "verified",
         )
+        self.assertNotIn(
+            "source_period_basis_evidence",
+            answer.evidence[0]["metadata"],
+        )
         self.assertIn("Đã xác minh", answer.text)
+
+    def test_runtime_annual_basis_is_preserved_in_cell_receipt(self):
+        execution = self._execution(period="2025-12-31")
+        basis = {
+            "evidence_id": "a" * 64,
+            "basis_kind": "explicit_year_ended_annual_period",
+            "document_version_id": "anv-q1-2026",
+            "source_sha256": "b" * 64,
+            "chunk_id": "c" * 64,
+            "content_sha256": "d" * 64,
+            "page": 3,
+            "line_start": 2,
+            "line_end": 2,
+            "excerpt": "CHO NĂM KẾT THÚC NGÀY 31 THÁNG 12 NĂM 2025",
+            "period": "2025-12-31",
+            "basis_year": 2025,
+            "report_type": "annual_audited_financial_statement",
+        }
+        execution = replace(
+            execution,
+            evidence=(
+                replace(
+                    execution.evidence[0],
+                    runtime_period_basis_evidence=(basis,),
+                ),
+            ),
+        )
+        answer = self.renderer.render(
+            "Doanh thu năm 2025",
+            replace(
+                self._plan(FinancialOperation.MATRIX_LOOKUP),
+                periods=("2025-12-31",),
+            ),
+            execution,
+            VerifiedClaimLedger.from_execution(execution),
+            locale="vi",
+        )
+        self.assertEqual(
+            answer.evidence[0]["metadata"]["source_period_basis_evidence"],
+            [basis],
+        )
 
     def test_clarification_insufficiency_and_review_remain_distinct(self):
         plan = replace(
@@ -237,6 +282,7 @@ class GroundedAnswerRendererTests(SimpleTestCase):
         value: str = "3200000000",
         predicate: str = "carrying_amount",
         derived: bool = False,
+        period: str = "2026-03-31",
     ) -> ExecutionResult:
         cell = TypedFinancialCell(
             cell_id="cell-1",
@@ -250,7 +296,7 @@ class GroundedAnswerRendererTests(SimpleTestCase):
             scaled_value=value,
             status=TypedValueStatus.NUMERIC,
             measure=predicate,
-            period="2026-03-31",
+            period=period,
             position="closing",
             unit="Triệu VND",
             currency="VND",
@@ -261,7 +307,7 @@ class GroundedAnswerRendererTests(SimpleTestCase):
             value_id="value-1",
             normalized_value=value,
             unit="VND",
-            period="2026-03-31",
+            period=period,
             scope="consolidated",
             measure=predicate,
             source_cell_ids=("cell-1",),
@@ -294,7 +340,7 @@ class GroundedAnswerRendererTests(SimpleTestCase):
                     row_path=cell.row_path,
                     column_path=cell.column_path,
                     table_title="Tài sản cố định hữu hình",
-                    period="2026-03-31",
+                    period=period,
                     position="closing",
                 ),
             ),
