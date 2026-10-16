@@ -117,3 +117,85 @@ source acceptance, real model quality, usage or cost. FULL 4h30 and release
 remain separate gates. The [R4 implementation contract](R4_COMPLEX_CHAT_CONTRACT.md)
 continues to require one ChatTurn, bounded direct source access and at most one
 whole-turn composition dispatch, with current source/owner rights checks.
+
+The timeout follow-up adds an independent request-validation scope in the
+prepared LQ01 child worker. A service ContextVar does not cross a subprocess;
+without this child scope, its repeated profile lookups still run the complete
+validator. The pinned original worker body is retained in a code-only test
+fixture and compiled with synthetic dependencies. Tests compare the original
+and wrapped outputs, require a cold cache for each new request, and verify
+source mutation/removal and revoked authorization still refuse before a
+synthetic Native dispatch. This demonstrates removal of redundant validation
+in the synthetic worker, not the cause or duration of the historical timeout.
+
+Use a fresh output directory to prepare the optional timed LQ01 successor:
+
+```powershell
+.venv/Scripts/python.exe -B scripts/prepare_lq01_validation_successor.py --phase-timing --target output/chat_integration_p1_p2_20261016/lq_pt_runtime/timing_successor_new
+.venv/Scripts/python.exe -B scripts/run_chat_integration_offline.py test ai_chat.tests_lq_worker_scope ai_chat.tests_g2_phase_timing ai_chat.tests_g2_latency_regression --noinput
+```
+
+Preparation only copies and patches exact pinned code; it does not load the
+application, sources or Native entrypoint. Existing Native authorization and
+candidate pins are not updated to authorize the derivative. No service is
+activated by these commands. Existing output directories are never overwritten.
+
+Timing uses monotonic durations and immediately flushed `G2_PHASE_V1` stderr
+events. It records fixed phase names, generated random trace IDs and bounded
+numeric/status fields. It does not record request text, source content, paths,
+request hashes or exception messages. A parent session and each child get
+separate traces; concurrent sessions do not share their event state. The
+subprocess wrapper preserves the original result, exception and timeout and
+parses only the bounded protocol from partial stderr on timeout. It accepts
+both bytes and text, which differ across Python/platform subprocess paths.
+
+Spans distinguish imports, request selection/read, profile hashing and full
+validation, snapshot/storage authorization, Native gate and input preparation,
+Native process wait, output validation/archive and final projection. Parent
+service/repository spans locate work outside the worker deadline. Phase times
+are inclusive and can overlap; do not sum nested spans into total latency.
+`complete` means a balanced telemetry lifecycle, including error exits, not
+Native, source or UI acceptance. A 128-event/64-KiB trace limit, malformed or
+oversized stderr, or a failed telemetry sink is explicitly incomplete/invalid;
+it cannot establish that an unobserved phase did not run.
+
+The historical LQ01 Native subprocess has a separately authorized inner
+timeout inside the outer 45-second worker. The permitted inner range is
+15–300 seconds; its exact historical value was not recovered from the allowed
+evidence. An outer timeout does not prove the inner Native process timed out,
+terminated, or persisted a final receipt. The follow-up preserves all timeout
+values and does not certify descendant-process cleanup.
+
+The PT03 follow-up prepares a separate successor from the exact historical
+p216 repository, p219 service and combined worker. Run the static builder with
+`.venv/Scripts/python.exe -B scripts/prepare_pt03_timing_successor.py`.
+It writes a fresh numbered directory beneath
+`output/lq_pt_timeout_offline_20261016`; it never imports or runs the application.
+The preparation requires the recorded historical code files and refuses a
+missing or changed pin. Its generated provenance lists every derivative hash.
+
+The prepared PT03 runtime selects its derivative worker only with the explicit
+`AI_CHAT_G2_PT03_PHASE_TIMING=1` environment flag. Default dispatch retains the
+original worker. Timing dispatch verifies both the original worker and the
+separately pinned derivative, and retains the stage/core/source checks and
+45-second worker timeout. Preparing this bundle does not authorize activation
+or establish completion within the unchanged 180-second UI budget.
+
+Timing dispatch also uses a separate bootstrap derived from the pinned
+original. After the original worker/stage byte checks and a pinned helper
+load, `source_bundle_validation` covers settings, core and stage preparation
+before `runpy` starts the worker. The original bootstrap and its default
+dispatch remain unchanged. The bootstrap and worker share one canonical
+timing module so their span IDs remain continuous. Interpreter startup and
+the small prelude before the first timing event remain outside this span.
+
+Static inspection also found that PT03's Python trace callback resolved the
+filename before filtering the two verifier functions. The prepared successor
+filters function names first and avoids filesystem work for irrelevant trace
+events. It still checks the resolved origin for relevant call, return and
+exception events and preserves the bounded diagnostic fields, previous-tracer
+bypass and restoration. The generated synthetic probe extracts only the exact
+pinned callback and compares it with the derivative on owned fixture modules.
+Reduced path-resolution calls demonstrate removed instrumentation overhead;
+they do not establish how much this contributed to the historical 186.127623
+seconds. Actual LQ01/PT03 latency and final acceptance remain unproven.

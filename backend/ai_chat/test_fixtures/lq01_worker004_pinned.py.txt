@@ -1,0 +1,122 @@
+"""Source-bound LQ01 worker for one Root-authorized offline Native invocation."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Mapping
+
+try:
+    from ai_chat.infrastructure.lq01_current_chat_adapter004 import (
+        BUSINESS_CODE, SOURCE_TICKER, query_name_for_text, validate_snapshot,
+    )
+    from ai_chat.infrastructure.lq01_current_chat_contract004 import (
+        LQ01Refusal, load_lq01_profile, validate_native_projection,
+        verify_storage_preparation_authorization,
+        run_authorized_native_query,
+    )
+except ImportError:
+    from lq01_current_chat_adapter004 import (
+        BUSINESS_CODE, SOURCE_TICKER, query_name_for_text, validate_snapshot,
+    )
+    from lq01_current_chat_contract004 import (
+        LQ01Refusal, load_lq01_profile, validate_native_projection,
+        verify_storage_preparation_authorization,
+        run_authorized_native_query,
+    )
+
+
+def run_request(request: Mapping[str, Any]) -> dict[str, Any]:
+    allowed_keys = {
+        "snapshot", "business_code", "query_name", "query_text", "requested_tickers",
+        "source_role_filter", "source_table_query_operation", "observed_as_of",
+        "ticker", "operation", "fetch_all", "knowledge_as_of", "period_from",
+        "period_to", "requested_date", "requested_scope",
+    }
+    if set(request) != allowed_keys:
+        raise LQ01Refusal("lq01_worker_request_fields_invalid")
+    if request.get("business_code") != BUSINESS_CODE:
+        raise LQ01Refusal("lq01_worker_code_invalid")
+    query_name = str(request.get("query_name") or "")
+    profile = load_lq01_profile()
+    selected = profile["queries"].get(query_name)
+    if selected is None:
+        raise LQ01Refusal("lq01_worker_query_not_allowlisted")
+    query = selected["query"]
+    query_text = request.get("query_text")
+    if type(query_text) is not str or query_name_for_text(query_text) != query_name or query_text != query.get("text"):
+        raise LQ01Refusal("lq01_worker_original_question_not_allowlisted")
+    requested_tickers = request.get("requested_tickers")
+    if requested_tickers is None:
+        requested_tickers = []
+    if not isinstance(requested_tickers, list) or any(type(value) is not str for value in requested_tickers):
+        raise LQ01Refusal("lq01_worker_request_ticker_set_invalid")
+    normalized_tickers = [value.upper() for value in requested_tickers]
+    allowed_tickers = {SOURCE_TICKER}
+    if "FPT" in query_text.upper():
+        allowed_tickers.add("FPT")
+    if len(normalized_tickers) != len(set(normalized_tickers)) or set(normalized_tickers) - allowed_tickers:
+        raise LQ01Refusal("lq01_worker_request_ticker_set_invalid")
+    if (
+        request.get("ticker") not in (None, "", SOURCE_TICKER)
+        or request.get("operation") != "lookup"
+        or request.get("fetch_all") is not False
+        or request.get("observed_as_of") is not None
+        or request.get("knowledge_as_of") is not None
+        or request.get("period_from") is not None
+        or request.get("period_to") is not None
+        or request.get("requested_date") is not None
+        or request.get("requested_scope") not in (None, "")
+        or request.get("source_role_filter") not in (None, "")
+        or request.get("source_table_query_operation") is not None
+    ):
+        raise LQ01Refusal("lq01_worker_request_scope_invalid")
+    snapshot = request.get("snapshot")
+    if not isinstance(snapshot, Mapping):
+        raise LQ01Refusal("lq01_worker_snapshot_missing")
+    manifest_sha = str(snapshot.get("manifest_sha256") or "").lower()
+    validate_snapshot(snapshot=snapshot, manifest_sha256=manifest_sha)
+    # The preparation authorization remains non-executable. The separate Root
+    # gate is checked by run_authorized_native_query after the request and
+    # snapshot have passed the original closed LQ01 validation.
+    authorization = verify_storage_preparation_authorization()
+    if authorization.get("native_execution_authorized") is not False:
+        raise LQ01Refusal("lq01_storage_preparation_authority_changed")
+    executed = run_authorized_native_query(
+        query_name=query_name,
+        original_question=query_text,
+    )
+    answer = executed.get("answer")
+    if not isinstance(answer, Mapping):
+        raise LQ01Refusal("lq01_native_answer_missing")
+    if executed.get("native_database_used") is not False:
+        raise LQ01Refusal("lq01_native_database_access_detected")
+    validate_native_projection(query_text, query_name, query, answer)
+    return {
+        "status": "PASS",
+        "answer": dict(answer),
+        "native_database_used": False,
+        "entrypoint_sha256": executed["entrypoint_sha256"],
+        "native_invocation_id": executed["invocation_id"],
+        "native_receipt_sha256": executed["receipt_sha256"],
+        "native_answer_sha256": executed["native_answer_sha256"],
+    }
+
+
+def _main(argv: list[str]) -> int:
+    if len(argv) != 2:
+        print(json.dumps({"status": "FAIL", "code": "lq01_worker_request_argument_invalid"}, ensure_ascii=False))
+        return 2
+    try:
+        request = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+        result = run_request(request)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        print(json.dumps({"status": "FAIL", "code": str(exc) or "lq01_worker_refused"}, ensure_ascii=False))
+        return 2
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(_main(sys.argv))

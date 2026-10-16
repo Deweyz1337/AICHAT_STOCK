@@ -7,6 +7,7 @@ It does not import application code, start a worker, load settings, or access a 
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import shutil
@@ -456,7 +457,153 @@ def _write_package_init(path: Path) -> None:
     )
 
 
-def prepare(target: Path, *, source_root: Path) -> dict[str, object]:
+def _patch_worker_request_scope(text: str) -> str:
+    """Give the child its own cache; ContextVars do not cross a subprocess."""
+    text = _replace_once(
+        text,
+        "def run_request(request: Mapping[str, Any]) -> dict[str, Any]:\n",
+        "def _run_request_validated(request: Mapping[str, Any]) -> dict[str, Any]:\n",
+        "worker validated request body",
+    )
+    wrapper = '''def run_request(request: Mapping[str, Any]) -> dict[str, Any]:
+    # This scope only reuses fully validated, live byte-bound profile values.
+    # Native/storage authorization checks remain in the original body.
+    try:
+        from ai_chat.infrastructure.g2_request_validation import request_validation_scope
+    except ImportError:
+        from g2_request_validation import request_validation_scope
+    with request_validation_scope(request):
+        return _run_request_validated(request)
+
+
+'''
+    return _replace_once(text, "def _main(argv: list[str]) -> int:\n", wrapper + "def _main(argv: list[str]) -> int:\n", "worker request scope")
+
+
+_TIMING_IMPORT = '''try:
+    from ai_chat.infrastructure.g2_phase_timing import observed_phase, timed_phase
+except ImportError:
+    from g2_phase_timing import observed_phase, timed_phase
+
+'''
+
+
+def _observe_functions(text: str, phases: dict[str, str]) -> str:
+    """Add observational decorators without rewriting validator bodies."""
+    module = ast.parse(text)
+    lines = text.splitlines(keepends=True)
+    found = set()
+    insertions = []
+    for node in module.body:
+        if isinstance(node, ast.FunctionDef) and node.name in phases:
+            if node.name in found or node.decorator_list:
+                raise RuntimeError("ambiguous timing function: " + node.name)
+            found.add(node.name)
+            insertions.append((node.lineno - 1, f'@observed_phase("{phases[node.name]}")\n'))
+    if found != set(phases):
+        raise RuntimeError("missing timing functions: " + repr(sorted(set(phases) - found)))
+    for offset, decorator in sorted(insertions, reverse=True):
+        lines.insert(offset, decorator)
+    return "".join(lines)
+
+
+def _time_statement(text: str, statement: str, phase: str, label: str) -> str:
+    lines = statement.splitlines(keepends=True)
+    indent = lines[0][:len(lines[0]) - len(lines[0].lstrip())]
+    wrapped = indent + f'with timed_phase("{phase}"):\n'
+    wrapped += "".join("    " + line if line.strip() else line for line in lines)
+    return _replace_once(text, statement, wrapped, label)
+
+
+def _instrument_lq01(text: str, kind: str) -> str:
+    text = _replace_once(text, "from __future__ import annotations\n", "from __future__ import annotations\n\n" + _TIMING_IMPORT, kind + " timing import")
+    if kind == "worker":
+        text = _observe_functions(text, {"_run_request_validated": "request_validation"})
+        start = text.index("try:\n    from ai_chat.infrastructure.lq01_current_chat_adapter004")
+        end = text.index("\n\n\n@observed_phase", start)
+        original_imports = text[start:end] + "\n"
+        text = _time_statement(text, original_imports, "worker_imports", "worker imports")
+        text = _time_statement(text, '        request = json.loads(Path(argv[1]).read_text(encoding="utf-8"))\n', "request_read", "worker request read")
+        return _time_statement(text, '    print(json.dumps(result, ensure_ascii=False, sort_keys=True))\n', "result_serialization", "worker result serialization")
+    if kind == "contract":
+        text = _observe_functions(text, {
+            "_profile_validation_source_paths": "source_bundle_validation",
+            "_load_lq01_profile_uncached": "profile_semantic_validation",
+            "load_lq01_profile": "profile_validation",
+            "verify_storage_preparation_authorization": "authorization_validation",
+            "validate_native_projection": "projection_validation",
+            "_load_native_execution_gate": "native_gate_validation",
+            "_validate_temp_inputs": "temp_input_validation",
+            "_materialize_exact_temp_inputs": "temp_input_materialization",
+            "_validate_native_output": "native_receipt_validation",
+            "_archive_cli_output": "output_archival",
+            "run_authorized_native_query": "native_execution",
+        })
+        statement = '''                completed = subprocess.run(
+                    command, cwd=str(ROOT), capture_output=True, text=True,
+                    encoding="utf-8", errors="replace", timeout=execution["timeout_seconds"],
+                    check=False, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+'''
+        return _time_statement(text, statement, "native_entrypoint_run", "native subprocess wait")
+    if kind == "adapter":
+        return _observe_functions(text, {
+            "product_manifest": "product_manifest_validation",
+            "query_name_for_text": "request_selection",
+            "validate_snapshot": "snapshot_validation",
+        })
+    raise ValueError("unknown timing target")
+
+
+def _instrument_repository(text: str) -> str:
+    """Keep partial child spans on timeout; never include raw stderr in logs."""
+    imports = '''from ai_chat.infrastructure.g2_phase_timing import run_observed_worker
+
+'''
+    text = _replace_once(text, "from __future__ import annotations\n", "from __future__ import annotations\n\n" + imports, "repository timing import")
+    prefix = '''                worker_subphase = "worker_process"
+                worker_subphase_started_ns = time.perf_counter_ns() if code == "LQ01" else 0
+'''
+    anchor = '''                completed = subprocess.run(
+                    [sys.executable, "-X", "utf8", "-B", str(worker_path), str(request_path)],
+'''
+    replacement = '''                worker_runner = subprocess.run
+                if code == "LQ01":
+                    def worker_runner(*args, **kwargs):
+                        return run_observed_worker(
+                            *args, **kwargs,
+                            timing_callback=lambda summary: _LQ01_EXECUTOR_LOGGER.warning(
+                                "G2_WORKER_PHASE_SUMMARY LQ01 %s",
+                                json.dumps(summary, sort_keys=True, separators=(",", ":")),
+                            ),
+                        )
+                completed = worker_runner(
+                    [sys.executable, "-X", "utf8", "-B", str(worker_path), str(request_path)],
+'''
+    text = _replace_once(text, prefix + anchor, prefix + replacement, "LQ worker timing transport")
+    shape_anchor = '''        native_answer = output.get("answer")
+        if not isinstance(native_answer, dict):
+            if code == "LQ01":
+'''
+    text = _replace_once(text, shape_anchor, '        answer_shape_started_ns = time.perf_counter_ns() if code == "LQ01" else 0\n' + shape_anchor, "answer shape start")
+    old_timer = '"answer_shape_validation", time.perf_counter_ns(),'
+    if text.count(old_timer) != 2:
+        raise RuntimeError("answer shape timer anchors changed")
+    return text.replace(old_timer, '"answer_shape_validation", answer_shape_started_ns,')
+
+
+def _instrument_service(text: str) -> str:
+    imports = "from ai_chat.infrastructure.g2_phase_timing import timing_session, timed_phase\n\n"
+    text = _replace_once(text, "from __future__ import annotations\n", "from __future__ import annotations\n\n" + imports, "service timing import")
+    return _replace_once(text, '''        with request_validation_scope(binding):
+            return self._run_in_request_scope(auth, turn)
+''', '''        with timing_session(), timed_phase("service_total"):
+            with request_validation_scope(binding):
+                return self._run_in_request_scope(auth, turn)
+''', "service timing session")
+
+
+def prepare(target: Path, *, source_root: Path, phase_timing: bool = False) -> dict[str, object]:
     repository_root = Path(__file__).resolve().parents[1]
     source_root = source_root.resolve()
     if not source_root.is_dir():
@@ -497,25 +644,31 @@ def prepare(target: Path, *, source_root: Path) -> dict[str, object]:
     service_target = application / "service.py"
 
     contract_text = _patch_contract(inputs["contract"].read_text(encoding="utf-8"))
+    adapter_text = _patch_adapter(inputs["adapter"].read_text(encoding="utf-8"))
+    worker_text = _patch_worker_request_scope(inputs["worker"].read_text(encoding="utf-8"))
+    repository_text = _patch_repository(inputs["repository"].read_text(encoding="utf-8"), infrastructure)
+    if phase_timing:
+        contract_text = _instrument_lq01(contract_text, "contract")
+        adapter_text = _instrument_lq01(adapter_text, "adapter")
+        worker_text = _instrument_lq01(worker_text, "worker")
+        repository_text = _instrument_repository(repository_text)
     contract_target.write_text(contract_text, encoding="utf-8")
-    adapter_target.write_text(
-        _patch_adapter(inputs["adapter"].read_text(encoding="utf-8")), encoding="utf-8",
-    )
+    adapter_target.write_text(adapter_text, encoding="utf-8")
     manifest_target.write_bytes(inputs["manifest"].read_bytes())
-    worker_target.write_bytes(inputs["worker"].read_bytes())
-    repository_target.write_text(
-        _patch_repository(inputs["repository"].read_text(encoding="utf-8"), infrastructure),
-        encoding="utf-8",
-    )
+    worker_target.write_text(worker_text, encoding="utf-8")
+    repository_target.write_text(repository_text, encoding="utf-8")
     contract_sha256 = hashlib.sha256(contract_target.read_bytes()).hexdigest()
-    service_target.write_text(
-        _patch_service(inputs["service"].read_text(encoding="utf-8"), contract_target, contract_sha256),
-        encoding="utf-8",
-    )
+    service_text = _patch_service(inputs["service"].read_text(encoding="utf-8"), contract_target, contract_sha256)
+    if phase_timing:
+        service_text = _instrument_service(service_text)
+    service_target.write_text(service_text, encoding="utf-8")
     helper_source = repository_root / "backend" / "ai_chat" / "infrastructure" / "g2_request_validation.py"
     if not helper_source.is_file():
         raise RuntimeError("tracked request-validation helper missing")
     shutil.copyfile(helper_source, infrastructure / helper_source.name)
+    if phase_timing:
+        timing_source = repository_root / "backend" / "ai_chat" / "infrastructure" / "g2_phase_timing.py"
+        shutil.copyfile(timing_source, infrastructure / timing_source.name)
     for package in (
         resolved_target / "backend" / "ai_chat" / "__init__.py",
         application / "__init__.py",
@@ -541,6 +694,9 @@ def prepare(target: Path, *, source_root: Path) -> dict[str, object]:
         "target": str(resolved_target),
         "runtime_acceptance": "NOT_RUN",
         "pt03_performance": "NOT_PROVEN",
+        "worker_request_cache_scope": True,
+        "phase_timing_enabled_in_prepared_worker": phase_timing,
+        "native_gate_pins_updated": False,
     }
     (resolved_target / "PREPARE_RECEIPT.json").write_text(
         json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8",
@@ -553,12 +709,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=repository_root)
     parser.add_argument("--target", type=Path)
+    parser.add_argument("--phase-timing", action="store_true", help="Prepare opt-in child phase timing; does not execute or activate the worker.")
     args = parser.parse_args(argv)
     source_root = args.source_root.resolve()
     target = args.target or (
         source_root / "output" / "chat_integration_p1_p2_20261016" / "lq_pt_runtime" / "successor_reproduced"
     )
-    receipt = prepare(target, source_root=source_root)
+    receipt = prepare(target, source_root=source_root, phase_timing=args.phase_timing)
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return 0
 
