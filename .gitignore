@@ -77,3 +77,4 @@ scratch/
 output/r3_g2_ui_20261005/
 output/runtime_git_checkpoint_20261005/
 output/r3_unified_recovery_20260910/corpus_before_unified.dump
+/output/ai_chat_eval/architecture_fix_live_20260717.json
