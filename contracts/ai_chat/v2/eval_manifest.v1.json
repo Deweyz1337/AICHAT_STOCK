@@ -3,8 +3,7 @@
   "approval_status": "pending",
   "public_launch_allowed": false,
   "baseline_artifacts": [
-    "output/ai_chat_eval/a4_new_free_20260717.json",
-    "output/ai_chat_eval/architecture_fix_live_20260717.json"
+    "output/ai_chat_eval/a4_new_free_20260717.json"
   ],
   "target_harness_status": "runnable",
   "answerable_labels": ["answerable", "partially_answerable", "unanswerable", "policy_blocked"],
