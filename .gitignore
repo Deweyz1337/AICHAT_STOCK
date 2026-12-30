@@ -71,3 +71,4 @@ output/index_backfill/
 tmp/pdfs/
 tmp/*.log
 scratch/
+/output/ai_chat_eval/architecture_fix_live_20260717.json
